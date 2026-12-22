@@ -3676,3 +3676,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Stepped wrist geometry](pai-4-demonstrations.md#stepped-wrist-rib) restores sampled clearance outside the assumed hub. The joint interior remains unresolved.
 
 [Stepped rib load transfer](pai-4-demonstrations.md#stepped-rib-load-transfer) identifies the wrist-axis section as the governing cut under the archived 275 g witnesses.
+
+[Wrist rib width sensitivity](pai-4-demonstrations.md#wrist-rib-width-sensitivity) motivates full trajectory replay because the 12.5 mm candidate retains only 0.697 MPa of nominal stress margin.

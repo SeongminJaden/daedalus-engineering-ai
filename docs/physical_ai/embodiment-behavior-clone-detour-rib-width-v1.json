@@ -1,0 +1,2994 @@
+{
+  "content_sha256": "b6c7dc091705eab0f5fdee3c6b8cd1acd0e04d31d2d97827219285d202519b61",
+  "load_source_sha256": "83a4eecfb455e556186c307902b7bbabfbdd021ee5b43a9799da4439ed9f6b38",
+  "pose_sha256": {
+    "2mm_225": "289c844b6a3c602bcf8164d455e9a97b46986513f4d493c904bd2564a8d6ac19",
+    "2mm_275": "11c1f4e3e15640eede398407d18798d01d81dc3847a2d90166345852fe96f781",
+    "3mm_225": "f6353c24fd78d927614ce794a023aba81618af8ef195e16d0533d6e6d5b3f944",
+    "3mm_275": "33a388a8a5acc5d88bbb9255a1001a47caa14b1519d9a3476843cddf345f71c3"
+  },
+  "rows": [
+    {
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "first_passing_tested_width_mm": 12.5,
+      "options": [
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.5,
+                "hub_half_width_mm": 4.0,
+                "mass_g": 10.86049644615384,
+                "normal_pa": -1357273.0340489373,
+                "transverse_shear_pa": 32353.727327132685
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 51357273.03404894
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.5,
+                "hub_half_width_mm": 4.0,
+                "mass_g": 2.003103246153846,
+                "normal_pa": -1357273.0340489373,
+                "transverse_shear_pa": 32353.727327132685
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 51357273.03404894
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.5,
+                "hub_half_width_mm": 4.0,
+                "mass_g": 19.741036538461554,
+                "normal_pa": -1357273.0340489373,
+                "transverse_shear_pa": 32353.727327132685
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 51357273.03404894
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 217646.27267286732
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 12.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.375,
+                "hub_half_width_mm": 3.875,
+                "mass_g": 10.75742394615384,
+                "normal_pa": -309003.80245891213,
+                "transverse_shear_pa": 36795.48799392587
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 50309003.80245891
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 213204.51200607413
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.375,
+                "hub_half_width_mm": 3.875,
+                "mass_g": 1.900233246153846,
+                "normal_pa": -309003.80245891213,
+                "transverse_shear_pa": 36795.48799392587
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 50309003.80245891
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 213204.51200607413
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.375,
+                "hub_half_width_mm": 3.875,
+                "mass_g": 19.637761538461554,
+                "normal_pa": -309003.80245891213,
+                "transverse_shear_pa": 36795.48799392587
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 50309003.80245891
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 213204.51200607413
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 12.25
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.25,
+                "hub_half_width_mm": 3.75,
+                "mass_g": 10.654351446153841,
+                "normal_pa": 697328.3244164214,
+                "transverse_shear_pa": 41059.578234047396
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 49302671.67558358
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 208940.4217659526
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.25,
+                "hub_half_width_mm": 3.75,
+                "mass_g": 1.797363246153846,
+                "normal_pa": 697328.3244164214,
+                "transverse_shear_pa": 41059.578234047396
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 49302671.67558358
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 208940.4217659526
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.25,
+                "hub_half_width_mm": 3.75,
+                "mass_g": 19.534486538461554,
+                "normal_pa": 697328.3244164214,
+                "transverse_shear_pa": 41059.578234047396
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 49302671.67558358
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 208940.4217659526
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 12.5
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.0,
+                "hub_half_width_mm": 3.5,
+                "mass_g": 10.44820644615384,
+                "normal_pa": 2593860.4632140845,
+                "transverse_shear_pa": 49095.74830196865
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 47406139.536785915
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 200904.25169803135
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.0,
+                "hub_half_width_mm": 3.5,
+                "mass_g": 1.5916232461538462,
+                "normal_pa": 2593860.4632140845,
+                "transverse_shear_pa": 49095.74830196865
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 47406139.536785915
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 200904.25169803135
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.0,
+                "hub_half_width_mm": 3.5,
+                "mass_g": 19.327936538461554,
+                "normal_pa": 2593860.4632140845,
+                "transverse_shear_pa": 49095.74830196865
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 47406139.536785915
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 200904.25169803135
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 13.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 18.5,
+                "hub_half_width_mm": 2.0,
+                "mass_g": 9.21133644615384,
+                "normal_pa": 11483561.030632235,
+                "transverse_shear_pa": 86765.2954953495
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 38516438.969367765
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 163234.7045046505
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 18.5,
+                "hub_half_width_mm": 2.0,
+                "mass_g": 0.35718324615384645,
+                "normal_pa": 11483561.030632235,
+                "transverse_shear_pa": 86765.2954953495
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 38516438.969367765
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 163234.7045046505
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 18.5,
+                "hub_half_width_mm": 2.0,
+                "mass_g": 18.088636538461554,
+                "normal_pa": 11483561.030632235,
+                "transverse_shear_pa": 86765.2954953495
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 38516438.969367765
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 163234.7045046505
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 16.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 16.5,
+                "hub_half_width_mm": 0.0,
+                "mass_g": 7.562176446153841,
+                "normal_pa": 19187576.411466867,
+                "transverse_shear_pa": 119412.23639627961
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 30812423.588533133
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 130587.76360372039
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "mass_g"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 16.5,
+                "hub_half_width_mm": 0.0,
+                "mass_g": -1.2887367538461532,
+                "normal_pa": 19187576.411466867,
+                "transverse_shear_pa": 119412.23639627961
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 30812423.588533133
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 130587.76360372039
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 16.5,
+                "hub_half_width_mm": 0.0,
+                "mass_g": 16.436236538461554,
+                "normal_pa": 19187576.411466867,
+                "transverse_shear_pa": 119412.23639627961
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 30812423.588533133
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 130587.76360372039
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 20.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "hub_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 15.5,
+                "hub_half_width_mm": -1.0,
+                "mass_g": 6.737596446153841,
+                "normal_pa": 21988946.353221476,
+                "transverse_shear_pa": 131283.8512693451
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 28011053.646778524
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 118716.14873065492
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "mass_g",
+                "hub_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 15.5,
+                "hub_half_width_mm": -1.0,
+                "mass_g": -2.1116967538461537,
+                "normal_pa": 21988946.353221476,
+                "transverse_shear_pa": 131283.8512693451
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 28011053.646778524
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 118716.14873065492
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "hub_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 15.5,
+                "hub_half_width_mm": -1.0,
+                "mass_g": 15.610036538461554,
+                "normal_pa": 21988946.353221476,
+                "transverse_shear_pa": 131283.8512693451
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 28011053.646778524
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 118716.14873065492
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 22.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "mass_g",
+                "hub_half_width_mm",
+                "channel_inner_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": -0.5,
+                "hub_half_width_mm": -17.0,
+                "mass_g": -6.455683553846159,
+                "normal_pa": 38588669.945445254,
+                "transverse_shear_pa": 201634.16162825172
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 11411330.054554746
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 48365.838371748294
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "mass_g",
+                "hub_half_width_mm",
+                "channel_inner_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": -0.5,
+                "hub_half_width_mm": -17.0,
+                "mass_g": -15.279056753846149,
+                "normal_pa": 38588669.945445254,
+                "transverse_shear_pa": 201634.16162825172
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 11411330.054554746
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 48365.838371748294
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "hub_half_width_mm",
+                "channel_inner_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": -0.5,
+                "hub_half_width_mm": -17.0,
+                "mass_g": 2.390836538461553,
+                "normal_pa": 38588669.945445254,
+                "transverse_shear_pa": 201634.16162825172
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 11411330.054554746
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 48365.838371748294
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 54.0
+        }
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "sampled_wrist_replay": {
+        "nominal": {
+          "axis_leg": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": -0.0015000000000502701,
+              "status": "envelope_overlap",
+              "tick": 34
+            }
+          },
+          "connector": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": -0.0015000000000502626,
+              "status": "envelope_overlap",
+              "tick": 32
+            }
+          },
+          "inner_leg": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": 0.002499999999949841,
+              "status": "separated",
+              "tick": 123
+            }
+          },
+          "outer": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": 0.002499999999949185,
+              "status": "separated",
+              "tick": 34
+            }
+          }
+        },
+        "thick": {
+          "axis_leg": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": -0.0015000000000502701,
+              "status": "envelope_overlap",
+              "tick": 34
+            }
+          },
+          "connector": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": -0.0015000000000502626,
+              "status": "envelope_overlap",
+              "tick": 32
+            }
+          },
+          "inner_leg": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": 0.002499999999949841,
+              "status": "separated",
+              "tick": 123
+            }
+          },
+          "outer": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "2mm_225",
+              "margin_m": 0.0024999999999491865,
+              "status": "separated",
+              "tick": 44
+            }
+          }
+        },
+        "thin": {
+          "axis_leg": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": -0.0015000000000502701,
+              "status": "envelope_overlap",
+              "tick": 34
+            }
+          },
+          "connector": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": -0.0015000000000502626,
+              "status": "envelope_overlap",
+              "tick": 32
+            }
+          },
+          "inner_leg": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": 0.002499999999949841,
+              "status": "separated",
+              "tick": 123
+            }
+          },
+          "outer": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": 0.0024999999999491844,
+              "status": "separated",
+              "tick": 32
+            }
+          }
+        }
+      }
+    },
+    {
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "first_passing_tested_width_mm": null,
+      "options": [],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "side_clearance_mm"
+        ],
+        "thick": [
+          "mass_g",
+          "side_clearance_mm"
+        ],
+        "thin": [
+          "side_clearance_mm"
+        ]
+      },
+      "sampled_wrist_replay": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+      "dimensions_mm": [
+        60,
+        100,
+        1.6
+      ],
+      "first_passing_tested_width_mm": null,
+      "options": [],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "sampled_wrist_replay": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "first_passing_tested_width_mm": 12.5,
+      "options": [
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.5,
+                "hub_half_width_mm": 4.0,
+                "mass_g": 11.832496446153842,
+                "normal_pa": -1357273.0340489373,
+                "transverse_shear_pa": 32353.727327132685
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 51357273.03404894
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.5,
+                "hub_half_width_mm": 4.0,
+                "mass_g": 2.9751032461538482,
+                "normal_pa": -1357273.0340489373,
+                "transverse_shear_pa": 32353.727327132685
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 51357273.03404894
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.5,
+                "hub_half_width_mm": 4.0,
+                "mass_g": 20.713036538461555,
+                "normal_pa": -1357273.0340489373,
+                "transverse_shear_pa": 32353.727327132685
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 51357273.03404894
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 217646.27267286732
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 12.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.375,
+                "hub_half_width_mm": 3.875,
+                "mass_g": 11.739548946153842,
+                "normal_pa": -309003.80245891213,
+                "transverse_shear_pa": 36795.48799392587
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 50309003.80245891
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 213204.51200607413
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.375,
+                "hub_half_width_mm": 3.875,
+                "mass_g": 2.8823582461538484,
+                "normal_pa": -309003.80245891213,
+                "transverse_shear_pa": 36795.48799392587
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 50309003.80245891
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 213204.51200607413
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.375,
+                "hub_half_width_mm": 3.875,
+                "mass_g": 20.619886538461554,
+                "normal_pa": -309003.80245891213,
+                "transverse_shear_pa": 36795.48799392587
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 50309003.80245891
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 213204.51200607413
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 12.25
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.25,
+                "hub_half_width_mm": 3.75,
+                "mass_g": 11.646601446153841,
+                "normal_pa": 697328.3244164214,
+                "transverse_shear_pa": 41059.578234047396
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 49302671.67558358
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 208940.4217659526
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.25,
+                "hub_half_width_mm": 3.75,
+                "mass_g": 2.789613246153848,
+                "normal_pa": 697328.3244164214,
+                "transverse_shear_pa": 41059.578234047396
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 49302671.67558358
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 208940.4217659526
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.25,
+                "hub_half_width_mm": 3.75,
+                "mass_g": 20.526736538461556,
+                "normal_pa": 697328.3244164214,
+                "transverse_shear_pa": 41059.578234047396
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 49302671.67558358
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 208940.4217659526
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 12.5
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.0,
+                "hub_half_width_mm": 3.5,
+                "mass_g": 11.460706446153841,
+                "normal_pa": 2593860.4632140845,
+                "transverse_shear_pa": 49095.74830196865
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 47406139.536785915
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 200904.25169803135
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.0,
+                "hub_half_width_mm": 3.5,
+                "mass_g": 2.6041232461538484,
+                "normal_pa": 2593860.4632140845,
+                "transverse_shear_pa": 49095.74830196865
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 47406139.536785915
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 200904.25169803135
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.0,
+                "hub_half_width_mm": 3.5,
+                "mass_g": 20.340436538461557,
+                "normal_pa": 2593860.4632140845,
+                "transverse_shear_pa": 49095.74830196865
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 47406139.536785915
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 200904.25169803135
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 13.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 18.5,
+                "hub_half_width_mm": 2.0,
+                "mass_g": 10.345336446153842,
+                "normal_pa": 11483561.030632235,
+                "transverse_shear_pa": 86765.2954953495
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 38516438.969367765
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 163234.7045046505
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 18.5,
+                "hub_half_width_mm": 2.0,
+                "mass_g": 1.4911832461538486,
+                "normal_pa": 11483561.030632235,
+                "transverse_shear_pa": 86765.2954953495
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 38516438.969367765
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 163234.7045046505
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 18.5,
+                "hub_half_width_mm": 2.0,
+                "mass_g": 19.222636538461554,
+                "normal_pa": 11483561.030632235,
+                "transverse_shear_pa": 86765.2954953495
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 38516438.969367765
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 163234.7045046505
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 16.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 16.5,
+                "hub_half_width_mm": 0.0,
+                "mass_g": 8.858176446153843,
+                "normal_pa": 19187576.411466867,
+                "transverse_shear_pa": 119412.23639627961
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 30812423.588533133
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 130587.76360372039
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 16.5,
+                "hub_half_width_mm": 0.0,
+                "mass_g": 0.007263246153848879,
+                "normal_pa": 19187576.411466867,
+                "transverse_shear_pa": 119412.23639627961
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 30812423.588533133
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 130587.76360372039
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 16.5,
+                "hub_half_width_mm": 0.0,
+                "mass_g": 17.732236538461557,
+                "normal_pa": 19187576.411466867,
+                "transverse_shear_pa": 119412.23639627961
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 30812423.588533133
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 130587.76360372039
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 20.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "hub_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 15.5,
+                "hub_half_width_mm": -1.0,
+                "mass_g": 8.114596446153842,
+                "normal_pa": 21988946.353221476,
+                "transverse_shear_pa": 131283.8512693451
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 28011053.646778524
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 118716.14873065492
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "mass_g",
+                "hub_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 15.5,
+                "hub_half_width_mm": -1.0,
+                "mass_g": -0.7346967538461513,
+                "normal_pa": 21988946.353221476,
+                "transverse_shear_pa": 131283.8512693451
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 28011053.646778524
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 118716.14873065492
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "hub_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 15.5,
+                "hub_half_width_mm": -1.0,
+                "mass_g": 16.987036538461556,
+                "normal_pa": 21988946.353221476,
+                "transverse_shear_pa": 131283.8512693451
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 28011053.646778524
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 118716.14873065492
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 22.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "mass_g",
+                "hub_half_width_mm",
+                "channel_inner_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": -0.5,
+                "hub_half_width_mm": -17.0,
+                "mass_g": -3.782683553846155,
+                "normal_pa": 38588669.945445254,
+                "transverse_shear_pa": 201634.16162825172
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 11411330.054554746
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 48365.838371748294
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "mass_g",
+                "hub_half_width_mm",
+                "channel_inner_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": -0.5,
+                "hub_half_width_mm": -17.0,
+                "mass_g": -12.606056753846149,
+                "normal_pa": 38588669.945445254,
+                "transverse_shear_pa": 201634.16162825172
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 11411330.054554746
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 48365.838371748294
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "hub_half_width_mm",
+                "channel_inner_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": -0.5,
+                "hub_half_width_mm": -17.0,
+                "mass_g": 5.0638365384615565,
+                "normal_pa": 38588669.945445254,
+                "transverse_shear_pa": 201634.16162825172
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 11411330.054554746
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 48365.838371748294
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 54.0
+        }
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "sampled_wrist_replay": {
+        "nominal": {
+          "axis_leg": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": -0.0015000000000502701,
+              "status": "envelope_overlap",
+              "tick": 34
+            }
+          },
+          "connector": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": -0.0015000000000502626,
+              "status": "envelope_overlap",
+              "tick": 32
+            }
+          },
+          "inner_leg": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": 0.002499999999949841,
+              "status": "separated",
+              "tick": 123
+            }
+          },
+          "outer": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "2mm_225",
+              "margin_m": 0.002499999999949278,
+              "status": "separated",
+              "tick": 44
+            }
+          }
+        },
+        "thick": {
+          "axis_leg": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": -0.0015000000000502701,
+              "status": "envelope_overlap",
+              "tick": 34
+            }
+          },
+          "connector": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": -0.0015000000000502626,
+              "status": "envelope_overlap",
+              "tick": 32
+            }
+          },
+          "inner_leg": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": 0.002499999999949841,
+              "status": "separated",
+              "tick": 123
+            }
+          },
+          "outer": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "2mm_225",
+              "margin_m": 0.002499999999949287,
+              "status": "separated",
+              "tick": 46
+            }
+          }
+        },
+        "thin": {
+          "axis_leg": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": -0.0015000000000502701,
+              "status": "envelope_overlap",
+              "tick": 34
+            }
+          },
+          "connector": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": -0.0015000000000502626,
+              "status": "envelope_overlap",
+              "tick": 32
+            }
+          },
+          "inner_leg": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": 0.002499999999949841,
+              "status": "separated",
+              "tick": 123
+            }
+          },
+          "outer": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": 0.0024999999999492707,
+              "status": "separated",
+              "tick": 32
+            }
+          }
+        }
+      }
+    },
+    {
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "first_passing_tested_width_mm": null,
+      "options": [],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "sampled_wrist_replay": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+      "dimensions_mm": [
+        70,
+        90,
+        1.6
+      ],
+      "first_passing_tested_width_mm": null,
+      "options": [],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [
+          "mass_g"
+        ],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "sampled_wrist_replay": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        18.0,
+        1.5
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "first_passing_tested_width_mm": 12.5,
+      "options": [
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.5,
+                "hub_half_width_mm": 4.0,
+                "mass_g": 20.543311215384662,
+                "normal_pa": -1357273.0340489373,
+                "transverse_shear_pa": 32353.727327132685
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 51357273.03404894
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.5,
+                "hub_half_width_mm": 4.0,
+                "mass_g": 11.060951923076926,
+                "normal_pa": -1357273.0340489373,
+                "transverse_shear_pa": 32353.727327132685
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 51357273.03404894
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 217646.27267286732
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.5,
+                "hub_half_width_mm": 4.0,
+                "mass_g": 30.048817400000022,
+                "normal_pa": -1357273.0340489373,
+                "transverse_shear_pa": 32353.727327132685
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 51357273.03404894
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 217646.27267286732
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 12.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.375,
+                "hub_half_width_mm": 3.875,
+                "mass_g": 20.439833715384662,
+                "normal_pa": -309003.80245891213,
+                "transverse_shear_pa": 36795.48799392587
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 50309003.80245891
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 213204.51200607413
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.375,
+                "hub_half_width_mm": 3.875,
+                "mass_g": 10.957676923076926,
+                "normal_pa": -309003.80245891213,
+                "transverse_shear_pa": 36795.48799392587
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 50309003.80245891
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 213204.51200607413
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "normal_pa"
+              ],
+              "failed_sites": [
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 2
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 3
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 6
+                },
+                {
+                  "failed": [
+                    "normal_pa"
+                  ],
+                  "site": 7
+                }
+              ],
+              "margins": {
+                "channel_inner_half_width_mm": 20.375,
+                "hub_half_width_mm": 3.875,
+                "mass_g": 29.94513740000002,
+                "normal_pa": -309003.80245891213,
+                "transverse_shear_pa": 36795.48799392587
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 50309003.80245891
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 213204.51200607413
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 12.25
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.25,
+                "hub_half_width_mm": 3.75,
+                "mass_g": 20.33635621538466,
+                "normal_pa": 697328.3244164214,
+                "transverse_shear_pa": 41059.578234047396
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 49302671.67558358
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 208940.4217659526
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.25,
+                "hub_half_width_mm": 3.75,
+                "mass_g": 10.854401923076926,
+                "normal_pa": 697328.3244164214,
+                "transverse_shear_pa": 41059.578234047396
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 49302671.67558358
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 208940.4217659526
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.25,
+                "hub_half_width_mm": 3.75,
+                "mass_g": 29.84145740000002,
+                "normal_pa": 697328.3244164214,
+                "transverse_shear_pa": 41059.578234047396
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 49302671.67558358
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 208940.4217659526
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 12.5
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.0,
+                "hub_half_width_mm": 3.5,
+                "mass_g": 20.12940121538466,
+                "normal_pa": 2593860.4632140845,
+                "transverse_shear_pa": 49095.74830196865
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 47406139.536785915
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 200904.25169803135
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.0,
+                "hub_half_width_mm": 3.5,
+                "mass_g": 10.647851923076926,
+                "normal_pa": 2593860.4632140845,
+                "transverse_shear_pa": 49095.74830196865
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 47406139.536785915
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 200904.25169803135
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 20.0,
+                "hub_half_width_mm": 3.5,
+                "mass_g": 29.634097400000023,
+                "normal_pa": 2593860.4632140845,
+                "transverse_shear_pa": 49095.74830196865
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 47406139.536785915
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 200904.25169803135
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 13.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 18.5,
+                "hub_half_width_mm": 2.0,
+                "mass_g": 18.88767121538466,
+                "normal_pa": 11483561.030632235,
+                "transverse_shear_pa": 86765.2954953495
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 38516438.969367765
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 163234.7045046505
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 18.5,
+                "hub_half_width_mm": 2.0,
+                "mass_g": 9.408551923076926,
+                "normal_pa": 11483561.030632235,
+                "transverse_shear_pa": 86765.2954953495
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 38516438.969367765
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 163234.7045046505
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 18.5,
+                "hub_half_width_mm": 2.0,
+                "mass_g": 28.389937400000022,
+                "normal_pa": 11483561.030632235,
+                "transverse_shear_pa": 86765.2954953495
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 38516438.969367765
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 163234.7045046505
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 16.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 16.5,
+                "hub_half_width_mm": 0.0,
+                "mass_g": 17.232031215384662,
+                "normal_pa": 19187576.411466867,
+                "transverse_shear_pa": 119412.23639627961
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 30812423.588533133
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 130587.76360372039
+                }
+              }
+            },
+            "thick": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 16.5,
+                "hub_half_width_mm": 0.0,
+                "mass_g": 7.756151923076926,
+                "normal_pa": 19187576.411466867,
+                "transverse_shear_pa": 119412.23639627961
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 30812423.588533133
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 130587.76360372039
+                }
+              }
+            },
+            "thin": {
+              "failed": [],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 16.5,
+                "hub_half_width_mm": 0.0,
+                "mass_g": 26.731057400000022,
+                "normal_pa": 19187576.411466867,
+                "transverse_shear_pa": 119412.23639627961
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 30812423.588533133
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 130587.76360372039
+                }
+              }
+            }
+          },
+          "passes": true,
+          "width_mm": 20.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "hub_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 15.5,
+                "hub_half_width_mm": -1.0,
+                "mass_g": 16.404211215384663,
+                "normal_pa": 21988946.353221476,
+                "transverse_shear_pa": 131283.8512693451
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 28011053.646778524
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 118716.14873065492
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "hub_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 15.5,
+                "hub_half_width_mm": -1.0,
+                "mass_g": 6.929951923076926,
+                "normal_pa": 21988946.353221476,
+                "transverse_shear_pa": 131283.8512693451
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 28011053.646778524
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 118716.14873065492
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "hub_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": 15.5,
+                "hub_half_width_mm": -1.0,
+                "mass_g": 25.90161740000002,
+                "normal_pa": 21988946.353221476,
+                "transverse_shear_pa": 131283.8512693451
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 28011053.646778524
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 118716.14873065492
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 22.0
+        },
+        {
+          "cases": {
+            "nominal": {
+              "failed": [
+                "hub_half_width_mm",
+                "channel_inner_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": -0.5,
+                "hub_half_width_mm": -17.0,
+                "mass_g": 3.159091215384663,
+                "normal_pa": 38588669.945445254,
+                "transverse_shear_pa": 201634.16162825172
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 11411330.054554746
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 48365.838371748294
+                }
+              }
+            },
+            "thick": {
+              "failed": [
+                "mass_g",
+                "hub_half_width_mm",
+                "channel_inner_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": -0.5,
+                "hub_half_width_mm": -17.0,
+                "mass_g": -6.289248076923075,
+                "normal_pa": 38588669.945445254,
+                "transverse_shear_pa": 201634.16162825172
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 11411330.054554746
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 48365.838371748294
+                }
+              }
+            },
+            "thin": {
+              "failed": [
+                "hub_half_width_mm",
+                "channel_inner_half_width_mm"
+              ],
+              "failed_sites": [],
+              "margins": {
+                "channel_inner_half_width_mm": -0.5,
+                "hub_half_width_mm": -17.0,
+                "mass_g": 12.630577400000018,
+                "normal_pa": 38588669.945445254,
+                "transverse_shear_pa": 201634.16162825172
+              },
+              "peaks": {
+                "normal_pa": {
+                  "cut": "axis_leg_top",
+                  "site": 3,
+                  "value": 11411330.054554746
+                },
+                "transverse_shear_pa": {
+                  "cut": "ligament_left",
+                  "site": 3,
+                  "value": 48365.838371748294
+                }
+              }
+            }
+          },
+          "passes": false,
+          "width_mm": 54.0
+        }
+      ],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "sampled_wrist_replay": {
+        "nominal": {
+          "axis_leg": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": -0.0015000000000502701,
+              "status": "envelope_overlap",
+              "tick": 34
+            }
+          },
+          "connector": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": -0.0015000000000502626,
+              "status": "envelope_overlap",
+              "tick": 32
+            }
+          },
+          "inner_leg": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": 0.002499999999949841,
+              "status": "separated",
+              "tick": 123
+            }
+          },
+          "outer": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_225",
+              "margin_m": 0.0024999999999491835,
+              "status": "separated",
+              "tick": 26
+            }
+          }
+        },
+        "thick": {
+          "axis_leg": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": -0.0015000000000502701,
+              "status": "envelope_overlap",
+              "tick": 34
+            }
+          },
+          "connector": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": -0.0015000000000502626,
+              "status": "envelope_overlap",
+              "tick": 32
+            }
+          },
+          "inner_leg": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": 0.002499999999949841,
+              "status": "separated",
+              "tick": 123
+            }
+          },
+          "outer": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": 0.0024999999999491844,
+              "status": "separated",
+              "tick": 32
+            }
+          }
+        },
+        "thin": {
+          "axis_leg": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": -0.0015000000000502701,
+              "status": "envelope_overlap",
+              "tick": 34
+            }
+          },
+          "connector": {
+            "counts": {
+              "envelope_overlap": 711
+            },
+            "minimum": {
+              "history": "2mm_275",
+              "margin_m": -0.0015000000000502626,
+              "status": "envelope_overlap",
+              "tick": 32
+            }
+          },
+          "inner_leg": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "3mm_275",
+              "margin_m": 0.002499999999949841,
+              "status": "separated",
+              "tick": 123
+            }
+          },
+          "outer": {
+            "counts": {
+              "separated": 711
+            },
+            "minimum": {
+              "history": "2mm_225",
+              "margin_m": 0.002499999999949179,
+              "status": "separated",
+              "tick": 44
+            }
+          }
+        }
+      }
+    },
+    {
+      "channel_mm": [
+        66.0,
+        18.0,
+        2.3
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "first_passing_tested_width_mm": null,
+      "options": [],
+      "previous_mass_failures": [
+        "thick"
+      ],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [],
+        "thin": []
+      },
+      "sampled_wrist_replay": null
+    },
+    {
+      "channel_mm": [
+        56.0,
+        24.0,
+        3.0
+      ],
+      "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+      "dimensions_mm": [
+        70,
+        100,
+        1.4
+      ],
+      "first_passing_tested_width_mm": null,
+      "options": [],
+      "previous_mass_failures": [],
+      "prior_failed": {
+        "nominal": [],
+        "thick": [
+          "mass_g"
+        ],
+        "thin": []
+      },
+      "sampled_wrist_replay": null
+    }
+  ],
+  "schema": "daedalus.bc_detour_rib_width.v1",
+  "scope": "Only local-Z width of stepped wrist rib varies. Gross solid mass with fixed density; original elbow and hardware unchanged. Fit requires centered rib within straight channel sidewalls and closed hub cube (boundary permitted; zero manufacturing allowance). Original nominal beam assumptions and eight distal wrenches retained. Only first passing tested width replayed against wrist stock at 48 Hz. No validation of real hub, corners, fastening, torsional shear, fatigue, continuous sweep or redesigned dynamics.",
+  "source_sha256": "c590903485e273c3bf1dde1a1b87d9c060b975f69a7f0afecf5c7afbf5045cdb"
+}

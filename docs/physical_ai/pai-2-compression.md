@@ -16060,3 +16060,16 @@ We drove the 24 roller meshes around the axes defined by their stationary pin ce
 As a negative control we passed the world pivot directly to the local rotation. At 0.05° this displaced 21 of 24 roller axes beyond an illustrative 0.1 mm alignment limit, with a maximum of 1.004 mm. At 1° and 90°, 23 axes exceeded the limit. The unshifted prototype alone cannot reveal this error. The expected displacement follows the chord of the instance translation vector. This fault was injected locally and provides a control for later export comparisons.
 
 Run `python -m scripts.workcell_roller_pivot` for the [72 paired measurements](workcell-roller-pivot-v1.json).
+
+### Camera detection of roller pivot errors
+
+We compared nine overhead rays per roller against correctly driven flat geometry. A change of first-hit owner or an absolute depth difference above 0.5 mm flags a roller. The independent reference labels axes more than 0.1 mm from their stationary pin centers as misaligned.
+
+| Injected rotation about the wrong pivot | Misaligned | Ownership changes | Depth flags | Missed |
+| --- | ---: | ---: | ---: | ---: |
+| 0.05° | 21 | 0 | 12 | 9 |
+| 1° | 23 | 0 | 23 | 0 |
+
+Rollers 03 through 11 escaped detection at 0.05°. Correctly transformed shared geometry produced zero flags at either angle. This idealized camera comparison isolates a mismatch between the depth and alignment thresholds. No service output enters the experiment.
+
+Run `python -m scripts.workcell_roller_camera` for the [paired depth checks](workcell-roller-camera-v1.json).

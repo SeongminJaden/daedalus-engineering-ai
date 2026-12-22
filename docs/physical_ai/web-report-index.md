@@ -483,3 +483,5 @@ WEB 400 · [Yaw acceptance](pai-2-compression.md#yaw-and-reference-acceptance) d
 WEB 400 · [Deck protocol](pai-2-compression.md#deck-reference-decision-protocol) closes the offline reference study. No harmful archived fit was accepted. Two harmless withheld-corner faults were also rejected.
 
 Shared workcell · [Roller pivots](pai-2-compression.md#roller-pivots-in-shared-geometry) establish an offline transform control for a future export. No service failure observed or reported.
+
+Shared workcell · [Overhead roller control](pai-2-compression.md#camera-detection-of-roller-pivot-errors) missed nine injected misalignments at 0.05°. Offline only.

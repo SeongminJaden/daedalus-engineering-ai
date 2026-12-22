@@ -1968,3 +1968,11 @@ Across three tube designs and all three wall cases, the four 225 g witnesses pas
 The eight samples were selected for forearm response. Full motion could produce larger rib loads. These screening thresholds are design assumptions. Torsional shear, stress concentrations, web compliance and bearing contact remain unassessed.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_rib_load` for [section witnesses](embodiment-behavior-clone-detour-rib-load-v1.json).
+
+### Wrist rib width sensitivity
+
+Holding the elbow and the 3 mm wrist rib thickness fixed, we varied the stepped rib width across eight values. The 12 and 12.25 mm sections exceeded the illustrative 50 MPa normal stress threshold. At 12.5 mm the peak fell to 49.303 MPa and transverse shear reached 0.209 MPa. This was the narrowest passing width tested across all three tube designs. The normal stress margin is only 0.697 MPa under the eight archived wrenches.
+
+The 12.5 mm rib leaves 3.75 mm per side within the assumed hub and 20.25 mm per side in the channel. At the thick-wall endpoint the 60 × 100, 70 × 90 and 70 × 100 mm tubes retain 1.797, 2.790 and 10.854 g respectively. In 6,399 outside-hub wrist checks, minimum guarded separation remained 2.500 mm. Inside the cube the connector still overlaps wrist stock. Section stresses exclude stress concentrations and torsional shear. Full trajectory loads and attachment details remain open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_rib_width` for the [width grid and replay](embodiment-behavior-clone-detour-rib-width-v1.json).

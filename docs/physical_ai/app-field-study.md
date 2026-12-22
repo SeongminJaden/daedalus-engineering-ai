@@ -1019,3 +1019,5 @@ Future APP control only · Use [±0.27°](pai-2-compression.md#yaw-and-reference
 Future APP control only · Freeze the [deck protocol](pai-2-compression.md#deck-reference-decision-protocol) before evaluating any APP export. Record vetoes and abstentions separately.
 
 Future APP control only · Compare the [24 roller axes](pai-2-compression.md#roller-pivots-in-shared-geometry) with original stationary pin centers after decoding node transforms. Keep injected pivot faults separate.
+
+Future APP control only · Record the [roller depth and owner checks](pai-2-compression.md#camera-detection-of-roller-pivot-errors) separately from decoded axis positions. Preserve misses as well as flags.

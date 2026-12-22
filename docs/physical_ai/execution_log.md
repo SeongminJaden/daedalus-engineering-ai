@@ -18042,3 +18042,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Stepped rib loading](pai-4-demonstrations.md#stepped-rib-load-transfer) exceeded the illustrative normal stress threshold at 275 g on all three designs. Next screen wider rib sections against stress, mass, hub bounds and channel fit. Preserve the 12 mm failure and recheck clearance before coupled replay.
 
 [Shared roller pivots](pai-2-compression.md#roller-pivots-in-shared-geometry) exposed an injected frame error missed by the prototype alone. Next assess whether the existing overhead camera can distinguish wrong pivot motion from correct rotation using shared and flat source meshes. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Width sensitivity and pivot observability
+
+[Wrist screening](pai-4-demonstrations.md#wrist-rib-width-sensitivity) selected 12.5 mm on the tested grid. Next evaluate 12 and 12.5 mm ribs across full archived substep loads rather than the eight forearm witnesses, preserving trace identities and peak locations before redesign dynamics.
+
+[Overhead roller checks](pai-2-compression.md#camera-detection-of-roller-pivot-errors) missed nine injected axis errors. Next compare absolute depth with roller depth relative to the two fixed pin patches under shared sensor bias. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
