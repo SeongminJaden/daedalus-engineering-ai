@@ -18192,3 +18192,9 @@ WEB remains on completed archives. Seventeen issue reports still have no replies
 [Both crossed estimates](pai-4-demonstrations.md#crossed-payload-estimates-on-endpoint-sections) timed out on thin and thick plants. Exact 275 g released on both. Next test whether a second observation interval before adoption improves estimates under the same three inertial sections. Preserve the same two initial commands and separate actual plant mass properties from controller table setup.
 
 No new WEB data or service response. The 17 issue reports remain open. APP eligibility and cloud billing are unverified. No credit use.
+
+### 2026-12-22 KST — Two-interval payload fit
+
+[The second observation](pai-4-demonstrations.md#payload-estimate-from-two-observation-intervals) reduced nominal-section payload error from +0.763 g to +0.019 g. Thin improved slightly (+6.931 g to +6.721 g); thick worsened (−5.340 g to −5.957 g). Each section retained its actual first two applied torques and a 275 g physical payload; the fit used only nominal-model predictions and two rounded joint observations. The nominal model reproduced all prior estimates. This is an offline fit only; adoption timing and closed-loop response remain untested. Next add paired closed-loop trials at the original adoption tick and compare release, settling, clearance and torque constraints against one-interval and exact-load diagnostic controls.
+
+No beta browser was available in this session. WEB quote, reports and APP eligibility were not rechecked; no upload, service job or credit use.

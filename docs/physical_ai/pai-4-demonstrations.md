@@ -2324,3 +2324,17 @@ We kept each physical endpoint fixed at 275 g and swapped the table estimate ado
 Neither estimate transferred across sections. At the deadline, speed remained 1.082 mm/s on thin with the lower estimate, 1.160 mm/s on thick with its own estimate and 1.353 mm/s on thick with the higher estimate. All crossed runs passed sampled clearance without torque clipping. This comparison isolates compensation choice within the two fixed plants. It does not test a second observation interval or payload adaptation after release failure.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_swap` for the [six endpoint and estimate conditions](embodiment-behavior-clone-detour-wall-swap-v1.json).
+
+### Payload estimate from two observation intervals
+
+We extended the same nominal-model grid fit from one to two observed joint positions before payload adoption. Each physical section retained its own first two applied torque commands; all fits used the nominal candidate model and twelve joint positions rounded to 0.1 mrad. The 275 g physical payload was used only to score error, not as fit input.
+
+| Physical section | One interval error | Two interval error | Two interval estimate |
+| --- | ---: | ---: | ---: |
+| Thin, 1.3 mm | +6.931 g | +6.721 g | 281.721 g |
+| Nominal, 1.4 mm | +0.763 g | +0.019 g | 275.019 g |
+| Thick, 1.5 mm | −5.340 g | −5.957 g | 269.043 g |
+
+The second observation nearly removes the nominal section's error, slightly reduces the thin section's error and increases the thick section's error. A second interval alone does not resolve plant mismatch at the endpoints. This is an offline estimator fit: we have not changed controller adoption timing or run closed-loop trials with these estimates. The nominal model reproduced the archived one-interval estimates exactly.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_two_observations` for the [paired estimates, commands, observation vectors and provenance hashes](embodiment-behavior-clone-detour-wall-two-observations-v1.json).
