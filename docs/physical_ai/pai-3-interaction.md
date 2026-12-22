@@ -777,3 +777,9 @@ Reproduce with `python -m projects.manipulator.embodiment_cartesian_arch_waypoin
 The versioned arch trace example exports four ordered static calls from one held-out synthetic task record and one frozen clone checkpoint. It records commanded and observed TCP positions, accepted joint state, IK success and each waypoint verdict. The third unreachable command remains failed with the preceding joint state retained; the fourth call is still present and passes. Validation regenerates the source projection from pinned source files and rejects altered actions or lineage, even when a changed record is rehashed. This is a reproducibility and schema exercise, not a human demonstration, continuous motion trace or added training sample. [Inspect the example record](embodiment-arch-trace-demo-v1.json).
 
 Validate with `python -m projects.manipulator.embodiment_arch_trace_demo validate docs/physical_ai/embodiment-arch-trace-demo-v1.json`.
+
+### Can the frozen clone run through a versioned inference contract?
+
+The adapter accepts tool and goal XYZ coordinates in arm-base metres and returns the policy displacement and resulting target. Its contract records shapes, identity normalization, mapping, stateless behavior, checkpoint-file/content hashes and protocol hash. Direct comparison reproduced all 80 archived synthetic policy commands. The example deliberately uses a command whose downstream IK fails: policy output alone does not imply reachability. Mutated or incompatible requests and checkpoint bytes fail closed. The adapter uses the existing frozen checkpoint without training or fine-tuning. [Inspect the request, response and source lineage](embodiment-frozen-clone-adapter-v1.json).
+
+Reproduce with `python -m projects.manipulator.embodiment_frozen_clone_adapter`.

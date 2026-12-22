@@ -1,0 +1,102 @@
+{
+  "contract": {
+    "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+    "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+    "protocol": {
+      "action": {
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "field": "tool_delta_xyz",
+        "frame": "arm_base",
+        "unit": "m",
+        "version": "cartesian_action.v1"
+      },
+      "action_shape": [
+        3
+      ],
+      "dtype": "float64",
+      "mapping": "(goal_xyz - tool_xyz) @ weights",
+      "normalization": "identity",
+      "observation": {
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "fields": [
+          "tool_xyz",
+          "goal_xyz"
+        ],
+        "frame": "arm_base",
+        "unit": "m",
+        "version": "cartesian_observation.v1"
+      },
+      "observation_shape": [
+        2,
+        3
+      ],
+      "schema": "daedalus.frozen_clone_adapter.v1",
+      "state": "stateless",
+      "weights_shape": [
+        3,
+        3
+      ]
+    },
+    "protocol_sha256": "21bd7fdfe96644bbc72c4d83e28ef312b4ebcb7465fd53c884f33b18d694d3c4",
+    "weights": [
+      [
+        0.998769445014,
+        -0.00035084041,
+        6.6655408e-05
+      ],
+      [
+        -0.00035084041,
+        0.998393014747,
+        0.00014752916
+      ],
+      [
+        6.6655408e-05,
+        0.00014752916,
+        0.99785323168
+      ]
+    ],
+    "weights_sha256": "6a356da9db4785fd13b393342eec9f7b137718fc80bd8761ba54007fcbf6bc3d"
+  },
+  "knot": 2,
+  "request": {
+    "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+    "goal_xyz": [
+      1.46,
+      0.186,
+      0.046
+    ],
+    "request_sha256": "30fc95c78ebe3b03269de81649555cd1d62a716c01ca0db43161fb7c6521a545",
+    "schema": "daedalus.clone_request.v1",
+    "tool_xyz": [
+      0.45481874410281453,
+      0.18612721237456423,
+      0.03908491018417555
+    ]
+  },
+  "response": {
+    "command_target_xyz_m": [
+      1.4587635747530965,
+      0.1856485664018585,
+      0.04605213690344445
+    ],
+    "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+    "request_sha256": "30fc95c78ebe3b03269de81649555cd1d62a716c01ca0db43161fb7c6521a545",
+    "schema": "daedalus.clone_response.v1",
+    "tool_delta_xyz_m": [
+      1.003944830650282,
+      -0.00047864597270573495,
+      0.0069672267192689005
+    ]
+  },
+  "source_ik_success": false,
+  "source_split": "held_out",
+  "synthetic_source_sha256": "44c3280154722605e11d4d4f1bbf2523f05f1919c2e03f409dc523cb6b4af84c"
+}
