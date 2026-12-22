@@ -18740,3 +18740,7 @@ Integrated each joint's modeled gravity-compensation torque along the three pres
 ### 2026-12-23 KST — AeroPyle WEB and APP read-only checkpoint
 
 Authenticated WEB review found 24 jobs and 17 issue reports. Job 646 remains a DRAFT with no quote or price shown; Job 619 remains the latest completed job. Issues 1 and 4 remain New and no report count or reply changed. No WEB job was submitted and no credit was spent. The Desktop guide still states Ubuntu 24.04 x86-64, 16 GB minimum GPU memory and host approval; APP approval, billing details and eligible cloud GPU remain unverified. No APP installation or cloud test was attempted.
+
+### 2026-12-23 KST — Forearm end-face circular stock preflight
+
+Added a footprint query bound to the audited STEP, manifest and design hashes. On the 50 × 70 × 2 mm hollow rectangle, the joint-axis center lies in the opening and is 23 mm from the nearest material boundary. On a straight rim the largest centered circular footprint is 2.00 mm diameter. At a corner, the analytic witness reaches 2.343146 mm. Four focused tests pass, including both audited ends, four-corner symmetry, tangent and over-limit cases, and invalid sections. This reports ideal nominal face containment with zero ligament; it does not define a machining process, fastener, fit, tolerance, structural capacity or assembly.

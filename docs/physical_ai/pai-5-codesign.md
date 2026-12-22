@@ -305,6 +305,10 @@ The [joint-interface input contract](embodiment-joint-interface-input-v1.json) p
 
 Reproduce with `python -m projects.manipulator.embodiment_joint_interface_input docs/physical_ai/embodiment-joint-interface-input-v1.json`.
 
+### Circular footprint on the audited tube ends
+
+The source-hash-bound stock screen computes signed clearance for a circular footprint at supplied local Y/Z coordinates on either audited blank end. The joint-axis center is in the hollow region, 23 mm from the closest stock. A 2.00 mm circle fits at the straight center of a 2 mm rim, exactly tangent at both sides. The maximum circle on the nominal end face is 2.343146 mm at a corner witness. These ideal limits require zero edge ligament and include no tolerance, drilling process, mating part or load. They identify where a sourced interface could fit geometrically; they do not select a bolt or establish strength. Four focused tests pass for both endpoints, symmetry, limits and invalid inputs. [Run the preflight](../../projects/manipulator/embodiment_forearm_endface_stock.py) with `python -m projects.manipulator.embodiment_forearm_endface_stock proximal 0 0`.
+
 ### Bending on common reachable goal sites
 
 The first two Cartesian goals of the held-out bench transfer were reachable for every length under both policies. Comparing the same goals separates the structural effect of length and posture from the extra goal only the long arm reached. At 2 mm wall and 250 g payload, the teacher poses gave the following static peaks.

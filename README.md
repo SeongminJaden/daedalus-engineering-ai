@@ -1881,3 +1881,5 @@ Across the two archived held-out arch translations, the frozen clone passes five
 An illustrative ±0.2 mm section-corner screen checks all eight width, height and wall endpoint combinations for each 2 mm and 3 mm design at both origins. Three-millimetre sections remain below the 2 mm stress and deflection ranges using frozen nominal loads. The new 3 mm load witnesses reproduce their archived peaks exactly, but corner changes do not rerun dynamics or imply a material allowable. See the [section-corner archive](docs/physical_ai/embodiment-arch-wall-corners-v1.json).
 
 The [signed gravity-work study](docs/physical_ai/pai-5-codesign.md#signed-gravity-work-on-the-prescribed-arch-paths) integrates joint gravity compensation along the held-out arch paths and closes against potential-energy change. It keeps this conservative modeled component separate from electrical or measured energy.
+
+The [end-face stock preflight](docs/physical_ai/pai-5-codesign.md#circular-footprint-on-the-audited-tube-ends) measures circular footprint clearance on both ends of the source-hash-audited forearm blank. It leaves mating hardware and required edge ligament unspecified.
