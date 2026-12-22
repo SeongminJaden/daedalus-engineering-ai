@@ -493,3 +493,5 @@ Shared workcell · [Missing pin controls](pai-2-compression.md#a-missing-or-bias
 Shared workcell · [Bounded pin uncertainty](pai-2-compression.md#bounded-pin-uncertainty) quantifies abstentions under coherent depth errors. Offline only.
 
 WEB 400 · [Reference availability](pai-2-compression.md#reference-availability-on-web-400) shows how pin loss prevents paired calibration at all 24 rollers. Attached to the existing evidence chain only.
+
+WEB 400 · [Deck-relative decomposition](pai-2-compression.md#roller-and-pin-changes-relative-to-the-deck) separates roller and pin surface changes. This extends the existing pin evidence.

@@ -2030,3 +2030,19 @@ The nominal 70 × 100 × 1.4 mm composite reduced RMS position error by 14.2% on
 Both plants were still moving at arrival. This single paired simulation at 48 Hz control and 192 Hz plant integration leaves holding accuracy, return motion, stresses on the altered trajectory and hardware performance unresolved.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite_replay` for [commands and state histories](embodiment-behavior-clone-detour-composite-replay-v1.json).
+
+### First hold under fixed compensation
+
+Neither arm qualified for release during the 1.5 s hold. Each simulation resumed at its own outbound position and velocity with the same carried integral. The controller assumed a 250 g payload while both plants carried 275 g. Release required 13 consecutive pose samples within 0.5 mm and 1 mm/s, plus 12 intervening commands within 0.001 N·m of modeled shoulder and elbow holding torques. Neither window completed on either arm.
+
+| Metric | Original | Composite |
+| --- | ---: | ---: |
+| Final position error (mm) | 29.992 | 5.340 |
+| Final tool speed (mm/s) | 3.267 | 3.781 |
+| Minimum torque headroom (N·m) | 6.304 | 6.289 |
+| Updates at an integral cap | 72 / 72 | 70 / 72 |
+| Torque-clipped updates | 0 | 0 |
+
+The composite finished closer to the target but moved faster at the deadline. Both arms retained actuator headroom. The frequency of integral limiting motivates a matched compensation control. The simulation uses modeled gravity for scoring and does not establish physical release behavior.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite_hold` for [hold commands and pose histories](embodiment-behavior-clone-detour-composite-hold-v1.json).

@@ -1029,3 +1029,5 @@ Future APP control only · Keep [one-pin fallback results](pai-2-compression.md#
 Future APP control only · Apply [bounded pin uncertainty](pai-2-compression.md#bounded-pin-uncertainty) with both pins uncertain unless a separate calibration establishes an exact reference.
 
 Future APP control only · Apply the [WEB 400 availability criteria](pai-2-compression.md#reference-availability-on-web-400) before reporting roller depth. Record exact names and suffix controls separately.
+
+Future APP control only · Retain both [deck-relative vectors](pai-2-compression.md#roller-and-pin-changes-relative-to-the-deck) at matching offsets, with exact-name and suffix controls separated.

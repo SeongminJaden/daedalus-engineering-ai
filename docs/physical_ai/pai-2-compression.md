@@ -16119,3 +16119,18 @@ We applied the roller detector to the archived static export. Each patch require
 No roller had two valid pins. A single-pin fallback gave peak depth residuals of 0.292, 0.346 and 0.172 mm on rollers 13, 17 and 23 respectively. All three exceeded the 0.1 mm gate with a 0.05 mm datum uncertainty. Roller 12 returned `roller-12_1`. Removing numeric suffixes in a separate sensitivity check added this site with a 0.395 mm residual. A suffix match alone cannot verify identity.
 
 Run `python -m scripts.workcell_roller_export artifacts/beta/complex-workcell-001` for the [availability ledger](workcell-roller-export-v1.json). The result extends the reported pin loss. Surface depth differences do not establish physical axis misalignment.
+
+### Roller and pin changes relative to the deck
+
+All four independent bench rays measured a −0.034690 mm height change in the archived WEB 400 export. Subtracting this change from each surface isolates its contribution to the differential depth. The table reports signed export minus source changes at the ray with the largest absolute roller–pin difference in each patch.
+
+| Roller | Roller relative to bench (mm) | Pin relative to bench (mm) | Difference (mm) | Separate patch decisions, roller / pin |
+| --- | ---: | ---: | ---: | --- |
+| 13 | +0.113 | −0.179 | +0.292 | flag / flag |
+| 17 | −0.072 | +0.274 | −0.346 | flag / flag |
+| 23 | +0.232 | +0.060 | +0.172 | flag / abstain |
+| 12, suffix control | −0.002 | +0.393 | −0.395 | pass / flag |
+
+Each decision uses all nine rays, a 0.1 mm threshold and 0.05 mm datum uncertainty. The peak difference at roller 23 is larger on the roller side, whereas the pin contribution dominates at 13 and 17. The suffix control remains separate because mesh identity is ambiguous. Surface changes alone cannot establish a displaced axis.
+
+Run `python -m scripts.workcell_roller_deck artifacts/beta/complex-workcell-001` for the [signed depth vectors](workcell-roller-deck-v1.json).

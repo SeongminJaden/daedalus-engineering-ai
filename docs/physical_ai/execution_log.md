@@ -18072,3 +18072,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Composite replay](pai-4-demonstrations.md#paired-outbound-tracking) reduced RMS position error from 10.062 to 8.636 mm at 275 g in one outbound leg. Both plants retained nonzero arrival speed. Next continue the matched first hold from each exact arrival with the archived controller, preserving settling and torque diagnostics.
 
 [WEB 400 roller references](pai-2-compression.md#reference-availability-on-web-400) yielded no complete pairs and three exact-name one-pin flags. Next separate roller and pin contributions to those residuals with independent deck references. Keep the suffix case separate. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Hold qualification and deck-relative changes
+
+[Paired hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) exhausted 72 updates on both plants. Next isolate payload mismatch by switching compensation to the known 275 g at hold entry with each original arrival, unchanged gains and integral. Use the archived known-payload control for comparison.
+
+[Deck-relative residuals](pai-2-compression.md#roller-and-pin-changes-relative-to-the-deck) flagged all three exact-name roller patches. Next compare local surface variation with a constant vertical shift across each patch to avoid attributing shape changes to axis motion. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

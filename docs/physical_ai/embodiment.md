@@ -3686,3 +3686,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Composite rigid body checks](pai-4-demonstrations.md#composite-rigid-body-model) establish numerical agreement at archived states before closed-loop comparison.
 
 [Paired outbound tracking](pai-4-demonstrations.md#paired-outbound-tracking) compares the original and composite forearm under one frozen controller and a shared payload mismatch.
+
+The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) separates lower outbound tracking error from successful settling. Both arms exhausted their hold budgets.

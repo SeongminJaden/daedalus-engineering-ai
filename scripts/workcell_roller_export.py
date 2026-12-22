@@ -23,7 +23,7 @@ def evaluate(delta, valid):
                 decision=prior.classify(residual[None, :], .05).item())
 
 
-def study(directory):
+def scans(directory):
     raw = (prior.ROOT / "workcell-web-400-pin-retention.jsonl").read_bytes()
     parent = (prior.ROOT / "workcell-roller-uncertainty-v1.json").read_bytes()
     if sha256(raw).hexdigest() != LABELS or sha256(parent).hexdigest() != PARENT:
@@ -43,6 +43,11 @@ def study(directory):
     target, observed = scan("workcell_glb.low.glb", "export")
     if not np.all(expected == np.array(names).reshape(24, 3, 1)) or not np.isfinite(source).all():
         raise ValueError("Unexpected original reference")
+    return labels, names, source, target, expected, observed
+
+
+def study(directory):
+    labels, names, source, target, expected, observed = scans(directory)
     rows = []
     for i, delta in enumerate((target - source) * 1000):
         owned = ((expected[i] == observed[i]) & np.isfinite(target[i])).all(axis=1)

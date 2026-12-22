@@ -1574,3 +1574,5 @@ The [composite archive](embodiment-behavior-clone-detour-composite-v1.json) reta
 The [composite model checks](embodiment-behavior-clone-detour-composite-plant-v1.json) pair nine inertial parameter hashes with eight archived states each. The 72 evaluations reuse the original histories.
 
 The [outbound pair](embodiment-behavior-clone-detour-composite-replay-v1.json) holds reference, controller and starting state fixed. It reuses the original control and adds a simulated composite trajectory with separate applied torque history.
+
+[Paired hold failures](embodiment-behavior-clone-detour-composite-hold-v1.json) retain outbound state continuity, command histories and empty release states. Neither trajectory qualifies for a return leg.
