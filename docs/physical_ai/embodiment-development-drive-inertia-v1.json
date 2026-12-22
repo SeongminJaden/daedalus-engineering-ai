@@ -1,0 +1,651 @@
+{
+  "cases": [
+    {
+      "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "joints": [
+        {
+          "joint": 1,
+          "maximum": {
+            "intervals_above_10nm": 202,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 16.20524157182342,
+            "peak_nm": 16.751289625194335,
+            "peak_tick": 20,
+            "rms_nm": 9.01398386301063,
+            "signed_base_nm": -0.5460480533709151,
+            "signed_increment_nm": -16.20524157182342
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.00860903458503119,
+            "peak_nm": 0.5890051876007335,
+            "peak_tick": 200,
+            "rms_nm": 0.3320901467770498,
+            "signed_base_nm": -0.5806394113542371,
+            "signed_increment_nm": -0.008365776246496318
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 0.5806394113542371,
+            "peak_tick": 200,
+            "rms_nm": 0.3274845073047443,
+            "signed_base_nm": -0.5806394113542371,
+            "signed_increment_nm": -0.0
+          }
+        },
+        {
+          "joint": 2,
+          "maximum": {
+            "intervals_above_10nm": 260,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 27.781833248265357,
+            "peak_nm": 30.637648468721117,
+            "peak_tick": 140,
+            "rms_nm": 17.31107466093643,
+            "signed_base_nm": 3.4516722375354956,
+            "signed_increment_nm": 27.18597623118562
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.006200000000000001,
+            "pair": "bldc_200w/planetary_10",
+            "peak_increment_nm": 0.053827301918514134,
+            "peak_nm": 3.8367132986895394,
+            "peak_tick": 440,
+            "rms_nm": 3.132405265877866,
+            "signed_base_nm": 3.7866522321602365,
+            "signed_increment_nm": 0.05006106652930283
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 3.7866522321602365,
+            "peak_tick": 440,
+            "rms_nm": 3.131444865161474,
+            "signed_base_nm": 3.7866522321602365,
+            "signed_increment_nm": 0.0
+          }
+        },
+        {
+          "joint": 3,
+          "maximum": {
+            "intervals_above_10nm": 220,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 29.035284692993883,
+            "peak_nm": 31.14142959558294,
+            "peak_tick": 319,
+            "rms_nm": 14.335176661468724,
+            "signed_base_nm": 2.1061449025890595,
+            "signed_increment_nm": 29.035284692993883
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0031999999999999997,
+            "pair": "bldc_100w/planetary_10",
+            "peak_increment_nm": 0.02903528469299388,
+            "peak_nm": 2.2555958180790756,
+            "peak_tick": 279,
+            "rms_nm": 2.0840464983649922,
+            "signed_base_nm": 2.2574417046429422,
+            "signed_increment_nm": -0.001845886563866692
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 2.2574417046429422,
+            "peak_tick": 260,
+            "rms_nm": 2.0834457947061567,
+            "signed_base_nm": 2.2574417046429422,
+            "signed_increment_nm": -0.0
+          }
+        },
+        {
+          "joint": 4,
+          "maximum": {
+            "intervals_above_10nm": 1,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 10.015569493904925,
+            "peak_nm": 10.040315808724005,
+            "peak_tick": 319,
+            "rms_nm": 4.175250805432921,
+            "signed_base_nm": -0.024746314819079105,
+            "signed_increment_nm": -10.015569493904925
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.00532077129363699,
+            "peak_nm": 0.0388297868306131,
+            "peak_tick": 73,
+            "rms_nm": 0.018451273712329366,
+            "signed_base_nm": 0.035211457298659266,
+            "signed_increment_nm": 0.003618329531953835
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 0.035211457298659266,
+            "peak_tick": 60,
+            "rms_nm": 0.01693160188093561,
+            "signed_base_nm": 0.035211457298659266,
+            "signed_increment_nm": 0.0
+          }
+        },
+        {
+          "joint": 5,
+          "maximum": {
+            "intervals_above_10nm": 215,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 17.095562926463113,
+            "peak_nm": 17.679581775259024,
+            "peak_tick": 300,
+            "rms_nm": 9.23383205288445,
+            "signed_base_nm": 0.5840188487959099,
+            "signed_increment_nm": 17.095562926463113
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.009082017804683528,
+            "peak_nm": 0.601067688437415,
+            "peak_tick": 260,
+            "rms_nm": 0.549632553277348,
+            "signed_base_nm": 0.5995331223443447,
+            "signed_increment_nm": 0.0015345660930702843
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 0.5995331223443447,
+            "peak_tick": 260,
+            "rms_nm": 0.549305491612985,
+            "signed_base_nm": 0.5995331223443447,
+            "signed_increment_nm": 0.0
+          }
+        },
+        {
+          "joint": 6,
+          "maximum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 9.412461265475986,
+            "peak_nm": 9.412545550697969,
+            "peak_tick": 319,
+            "rms_nm": 3.838322666766805,
+            "signed_base_nm": 8.428522198226248e-05,
+            "signed_increment_nm": 9.412461265475986
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.005000370047284118,
+            "peak_nm": 0.0050846552692663805,
+            "peak_tick": 319,
+            "rms_nm": 0.0020682307711380227,
+            "signed_base_nm": 8.428522198226248e-05,
+            "signed_increment_nm": 0.005000370047284118
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 8.978057631255138e-05,
+            "peak_tick": 200,
+            "rms_nm": 4.978274586335666e-05,
+            "signed_base_nm": 8.978057631255138e-05,
+            "signed_increment_nm": 0.0
+          }
+        }
+      ],
+      "reference_sha256": "3531f213744bf6e1aa689c49dad4200a047a5edee12957ffe8dd5a956cf5b2f3",
+      "source_run_sha256": "f186436174f311ce02fed7ab56e66a477a699e976c1cd1b8b974f59c030f8cbb",
+      "states_sha256": "89b4a60056b0c44e8e3524a688de9d9b0d365fdaebfd7e88ef1fdb0510380fe6",
+      "wall_mm": 2
+    },
+    {
+      "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "joints": [
+        {
+          "joint": 1,
+          "maximum": {
+            "intervals_above_10nm": 203,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 16.205232445044366,
+            "peak_nm": 16.760991878639487,
+            "peak_tick": 20,
+            "rms_nm": 9.017321456374289,
+            "signed_base_nm": -0.5557594335951217,
+            "signed_increment_nm": -16.205232445044366
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.008609029736429819,
+            "peak_nm": 0.6006590244243619,
+            "peak_tick": 200,
+            "rms_nm": 0.3386736217685882,
+            "signed_base_nm": -0.592293661436331,
+            "signed_increment_nm": -0.008365362988030936
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 0.592293661436331,
+            "peak_tick": 200,
+            "rms_nm": 0.33407009770653867,
+            "signed_base_nm": -0.592293661436331,
+            "signed_increment_nm": -0.0
+          }
+        },
+        {
+          "joint": 2,
+          "maximum": {
+            "intervals_above_10nm": 260,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 27.74829617772369,
+            "peak_nm": 30.780639682005173,
+            "peak_tick": 140,
+            "rms_nm": 17.340975826436807,
+            "signed_base_nm": 3.6153927969576203,
+            "signed_increment_nm": 27.16524688504755
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.006200000000000001,
+            "pair": "bldc_200w/planetary_10",
+            "peak_increment_nm": 0.053762323844339654,
+            "peak_nm": 4.020349371743929,
+            "peak_tick": 440,
+            "rms_nm": 3.2727312163520765,
+            "signed_base_nm": 3.9703133459021105,
+            "signed_increment_nm": 0.05003602584181877
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 3.9703133459021105,
+            "peak_tick": 440,
+            "rms_nm": 3.2717058665495626,
+            "signed_base_nm": 3.9703133459021105,
+            "signed_increment_nm": 0.0
+          }
+        },
+        {
+          "joint": 3,
+          "maximum": {
+            "intervals_above_10nm": 220,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 28.99658093854129,
+            "peak_nm": 31.160033152764086,
+            "peak_tick": 319,
+            "rms_nm": 14.345662419655683,
+            "signed_base_nm": 2.1634522142227977,
+            "signed_increment_nm": 28.99658093854129
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0031999999999999997,
+            "pair": "bldc_100w/planetary_10",
+            "peak_increment_nm": 0.028996580938541284,
+            "peak_nm": 2.3183541298924695,
+            "peak_tick": 279,
+            "rms_nm": 2.1442990687593317,
+            "signed_base_nm": 2.320139805978959,
+            "signed_increment_nm": -0.0017856760864892937
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 2.320139805978959,
+            "peak_tick": 260,
+            "rms_nm": 2.1437050101846578,
+            "signed_base_nm": 2.320139805978959,
+            "signed_increment_nm": -0.0
+          }
+        },
+        {
+          "joint": 4,
+          "maximum": {
+            "intervals_above_10nm": 1,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 9.981446764677315,
+            "peak_nm": 10.006148740729875,
+            "peak_tick": 319,
+            "rms_nm": 4.199711912858652,
+            "signed_base_nm": -0.024701976052559485,
+            "signed_increment_nm": -9.981446764677315
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.005302643593734824,
+            "peak_nm": 0.03893921342774162,
+            "peak_tick": 73,
+            "rms_nm": 0.018457441967669384,
+            "signed_base_nm": 0.03520396243354016,
+            "signed_increment_nm": 0.003735250994201459
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 0.03520396243354016,
+            "peak_tick": 60,
+            "rms_nm": 0.016918409771837926,
+            "signed_base_nm": 0.03520396243354016,
+            "signed_increment_nm": 0.0
+          }
+        },
+        {
+          "joint": 5,
+          "maximum": {
+            "intervals_above_10nm": 215,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 17.085180763807507,
+            "peak_nm": 17.669241820523226,
+            "peak_tick": 300,
+            "rms_nm": 9.198068599350714,
+            "signed_base_nm": 0.5840610567157195,
+            "signed_increment_nm": 17.085180763807507
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.009076502280772737,
+            "peak_nm": 0.6010640965986163,
+            "peak_tick": 260,
+            "rms_nm": 0.5496603436143301,
+            "signed_base_nm": 0.5995756575133099,
+            "signed_increment_nm": 0.0014884390853063735
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 0.5995756575133099,
+            "peak_tick": 260,
+            "rms_nm": 0.5493349673208259,
+            "signed_base_nm": 0.5995756575133099,
+            "signed_increment_nm": 0.0
+          }
+        },
+        {
+          "joint": 6,
+          "maximum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 9.378296214077162,
+            "peak_nm": 9.378380459694688,
+            "peak_tick": 319,
+            "rms_nm": 3.8583975173112592,
+            "signed_base_nm": 8.424561752475151e-05,
+            "signed_increment_nm": 9.378296214077162
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.004982219863728492,
+            "peak_nm": 0.005066465481253243,
+            "peak_tick": 319,
+            "rms_nm": 0.0020791841427066104,
+            "signed_base_nm": 8.424561752475151e-05,
+            "signed_increment_nm": 0.004982219863728492
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 8.973977197461039e-05,
+            "peak_tick": 200,
+            "rms_nm": 4.977008105422813e-05,
+            "signed_base_nm": 8.973977197461039e-05,
+            "signed_increment_nm": 0.0
+          }
+        }
+      ],
+      "reference_sha256": "c6577521a0aa483f6ed143901d186db3631ffb5fb58a373239113d42a0736ffa",
+      "source_run_sha256": "e450a65a410e877639d5add4652e79fc4329c31e478d27da045c641580c9d2e6",
+      "states_sha256": "f3b7c05182a4a073ba1337bfdcf1858a2097e0e473ced892a2a7f41d5cc12fcb",
+      "wall_mm": 3
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "joints": [
+        {
+          "joint": 1,
+          "maximum": {
+            "intervals_above_10nm": 203,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 16.205224271693286,
+            "peak_nm": 16.770328518032265,
+            "peak_tick": 20,
+            "rms_nm": 9.020759008875785,
+            "signed_base_nm": -0.5651042463389793,
+            "signed_increment_nm": -16.205224271693286
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.008609025394337055,
+            "peak_nm": 0.6118767450930056,
+            "peak_tick": 200,
+            "rms_nm": 0.34501126709156177,
+            "signed_base_nm": -0.6035117727957757,
+            "signed_increment_nm": -0.00836497229722992
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 0.6035117727957757,
+            "peak_tick": 200,
+            "rms_nm": 0.34040965750741753,
+            "signed_base_nm": -0.6035117727957757,
+            "signed_increment_nm": -0.0
+          }
+        },
+        {
+          "joint": 2,
+          "maximum": {
+            "intervals_above_10nm": 260,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 27.72079569919349,
+            "peak_nm": 30.92148597821861,
+            "peak_tick": 140,
+            "rms_nm": 17.37176204974425,
+            "signed_base_nm": 3.773156791285285,
+            "signed_increment_nm": 27.148329186933324
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.006200000000000001,
+            "pair": "bldc_200w/planetary_10",
+            "peak_increment_nm": 0.053709041667187395,
+            "peak_nm": 4.197306894240443,
+            "peak_tick": 440,
+            "rms_nm": 3.4079735511198423,
+            "signed_base_nm": 4.147291376292492,
+            "signed_increment_nm": 0.050015517947950866
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 4.147291376292492,
+            "peak_tick": 440,
+            "rms_nm": 3.406890645334411,
+            "signed_base_nm": 4.147291376292492,
+            "signed_increment_nm": 0.0
+          }
+        },
+        {
+          "joint": 3,
+          "maximum": {
+            "intervals_above_10nm": 220,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 28.96689431324326,
+            "peak_nm": 31.18556483283168,
+            "peak_tick": 319,
+            "rms_nm": 14.356846919014293,
+            "signed_base_nm": 2.21867051958842,
+            "signed_increment_nm": 28.96689431324326
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0031999999999999997,
+            "pair": "bldc_100w/planetary_10",
+            "peak_increment_nm": 0.028966894313243254,
+            "peak_nm": 2.378813974091639,
+            "peak_tick": 279,
+            "rms_nm": 2.2023607679296493,
+            "signed_base_nm": 2.3805487087504744,
+            "signed_increment_nm": -0.001734734658835273
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 2.3805487087504744,
+            "peak_tick": 260,
+            "rms_nm": 2.2017728408021022,
+            "signed_base_nm": 2.3805487087504744,
+            "signed_increment_nm": -0.0
+          }
+        },
+        {
+          "joint": 4,
+          "maximum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 9.954160035845039,
+            "peak_nm": 9.978824441228292,
+            "peak_tick": 319,
+            "rms_nm": 4.221846400788537,
+            "signed_base_nm": -0.024664405383253585,
+            "signed_increment_nm": -9.954160035845039
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.005288147519042677,
+            "peak_nm": 0.03903685591205271,
+            "peak_tick": 74,
+            "rms_nm": 0.018463593688394356,
+            "signed_base_nm": 0.035197575324601896,
+            "signed_increment_nm": 0.0038392805874508194
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 0.035197575324601896,
+            "peak_tick": 60,
+            "rms_nm": 0.016907307399133882,
+            "signed_base_nm": 0.035197575324601896,
+            "signed_increment_nm": 0.0
+          }
+        },
+        {
+          "joint": 5,
+          "maximum": {
+            "intervals_above_10nm": 215,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 17.0763311431832,
+            "peak_nm": 17.660427793080167,
+            "peak_tick": 300,
+            "rms_nm": 9.16657619657722,
+            "signed_base_nm": 0.5840966498969683,
+            "signed_increment_nm": 17.0763311431832
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.009071800919816075,
+            "peak_nm": 0.6010604097545253,
+            "peak_tick": 260,
+            "rms_nm": 0.5496836609289226,
+            "signed_base_nm": 0.5996114194204526,
+            "signed_increment_nm": 0.001448990334072762
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 0.5996114194204526,
+            "peak_tick": 260,
+            "rms_nm": 0.5493597549032948,
+            "signed_base_nm": 0.5996114194204526,
+            "signed_increment_nm": 0.0
+          }
+        },
+        {
+          "joint": 6,
+          "maximum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 3.2,
+            "pair": "bldc_400w/harmonic_160",
+            "peak_increment_nm": 9.351002638854178,
+            "peak_nm": 9.351086851049471,
+            "peak_tick": 319,
+            "rms_nm": 3.876728981401176,
+            "signed_base_nm": 8.421219529276564e-05,
+            "signed_increment_nm": 9.351002638854178
+          },
+          "minimum": {
+            "intervals_above_10nm": 0,
+            "output_referred_inertia_kg_m2": 0.0017,
+            "pair": "bldc_50w/planetary_10",
+            "peak_increment_nm": 0.004967720151891282,
+            "peak_nm": 0.0050519323471840474,
+            "peak_tick": 319,
+            "rms_nm": 0.0020891742973635206,
+            "signed_base_nm": 8.421219529276564e-05,
+            "signed_increment_nm": 0.004967720151891282
+          },
+          "zero_added_inertia": {
+            "intervals_above_10nm": 0,
+            "peak_increment_nm": 0.0,
+            "peak_nm": 8.970532213539054e-05,
+            "peak_tick": 200,
+            "rms_nm": 4.975944869908593e-05,
+            "signed_base_nm": 8.970532213539054e-05,
+            "signed_increment_nm": 0.0
+          }
+        }
+      ],
+      "reference_sha256": "e5ccb13e03e4d838fd35d86f2948622f4a85c3831ff14220fbe8a6c529b52f68",
+      "source_run_sha256": "d05f2a6102b53d1752f88426efb61044b8715fdc2c469011731901f9c3f64577",
+      "states_sha256": "f4dd0d1ed61a73f8d6bf9a8e2769674a791f3c04071f1860b07d72853aa253d6",
+      "wall_mm": 4
+    }
+  ],
+  "catalog_sha256": "44c2ec4a529cfdf6e15c6533332db3fbd52e6f909000e939efac53fd612bfa4e",
+  "drive_screen_sha256": "b88d0ba838bb991798b08b2e9c012c54bad1f230a29ff2cb30cb8de432fd59d5",
+  "feedback_sha256": "9ffdadbc5e7a88be6f22c437ecb4b35d8d136c7cce496ffff11a86339f59b098",
+  "payload_kg": 0.25,
+  "plant_hz": 400,
+  "schema": "daedalus.inspection_drive_inertia.v1",
+  "scope": "Fixed-motion inverse demand only. Each joint gets the lowest and highest output-referred inertia among its originally passing archetype pairs. Ideal independent shafts, constant ratios, no housing mass, carrier coupling, losses or backlash. Added torque is J times the signed 2.5 ms interval-mean acceleration. Exceedances compare interval means to the simulated 10 Nm cap. The existing loaded feedback model exposes one yaw inertia correction only; six installed drives, changed tracking, clipping, vendor fit, and thermal duty are unassessed.",
+  "trace_sha256": "b6e1f2b54946eb1c3c73e61b936aacb388a300c2231975b9ca31378c2df42b33"
+}

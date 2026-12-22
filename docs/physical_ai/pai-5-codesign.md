@@ -22,6 +22,7 @@ Design parts and tools that robots can handle more effectively while preserving 
 - [ ] Limit initial targets to gripper fingers, assembly jigs and tool plates. Evaluate tolerances, contact surfaces, stiffness, mass and task success together.
 - [ ] Fix requirements in Engineering IR and place mutable geometry/representation variables in Design Genome. Optimization must not change allowed tolerances.
 - [ ] Screen geometry candidates with a fixed policy, then retrain only top candidates with equal budgets. Compare geometry-only, policy-only and joint conditions.
+- [ ] Carry reflected rotor and gearbox inertia into closed-loop dynamics; scalar torque/speed feasibility alone is insufficient.
 - [ ] Use SURROGATE evidence only for screening. Final candidates must pass existing physics solvers and task evaluation. Distinguish physical design changes from visual LOD changes.
 - [ ] Add active sampling near failure boundaries and high-uncertainty regions, retaining a frozen holdout and random-sampling baseline.
 - [ ] When compression enters the design loop, preserve source CAD functional constraints and keep algorithm dependencies in optional adapters.
@@ -228,3 +229,5 @@ The [panel support rating](embodiment.md#support-rating-across-the-wall-toleranc
 The [interactive selector](https://seongminjaden.github.io/daedalus-engineering-ai/#endpoint-selector) exposes endpoint bounds and the objective. The browser compares unrounded measurements before displaying the table. Values equal to the limits qualify.
 
 [Translation bound](embodiment.md#common-translation-bound) identifies the 5.94 mm wall as a candidate for a controller calibration experiment. The geometric fit reduces the maximum residual to 9.583 µm on the same two observations. An independent replay must assess the changed command.
+
+The new [actuator demand screen](embodiment.md#illustrative-actuator-demand-on-loaded-feedback-paths) derives six-joint torque, speed and acceleration from three hash-linked loaded trajectories. Its [reflected-inertia sensitivity](embodiment.md#fixed-motion-reflected-drive-inertia-sensitivity) identifies a critical gap: an archetype pairing can pass the torque/speed-only screen and still demand 31.1 N·m at the elbow when reflected inertia is included on fixed motion. This is an inverse-demand result, not a closed-loop prediction. The next implementation step must incorporate joint-specific inertia and drive mass into the feedback plant before evaluating actuator-constrained design search.

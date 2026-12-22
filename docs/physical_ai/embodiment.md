@@ -246,6 +246,12 @@ The [drive screen archive](embodiment-development-drive-screen-v1.json) derives 
 
 Scalar checks against the repository's generic motor and gearbox archetypes pass 28/26/27/28/28/28 combinations at joints 1–6 for the 2 mm candidate; counts are the same for all three candidates. These are screening results from illustrative archetypes, not component recommendations. The scalar checks do not assess torque-speed curves, continuous thermal duty, backlash, mounting, real ratings or installed-drive mass and inertia. The RMS value covers one move only and does not establish a repeated-cycle thermal rating. Reproduce with `python -m projects.manipulator.embodiment_development_drive_screen` and check with `python -m pytest -q tests/test_embodiment_development_drive_screen.py`.
 
+### Fixed-motion reflected-drive-inertia sensitivity
+
+The [inertia archive](embodiment-development-drive-inertia-v1.json) adds motor rotor and gearbox input inertia from the generic catalog, reflected through the reduction ratio to each joint output. It recomputes ideal acceleration torque on the exact 2.5 ms intervals of the same frozen loaded trajectories. The minimum-inertia scalar-passing pair changes peak shoulder torque by about 0.050 N·m. The maximum-inertia scalar-passing elbow pair produces 31.141–31.186 N·m peaks, with 220 intervals above the existing 10 N·m simulated command cap in each wall case. This exposes a missing inertia constraint in the previous independent scalar screen.
+
+This is an inverse demand calculation on fixed motion. It does not rerun the controller, change trajectory or claim actual clipping. The high-inertia archetypes are illustrative catalog combinations that passed the earlier torque/speed-only filter; their result shows why drive inertia must enter the next co-design screen. Gears are ideal independent shafts, and drive housings, losses, backlash, joint coupling and real component data are absent. Reproduce with `python -m projects.manipulator.embodiment_development_drive_inertia` and check with `python -m pytest -q tests/test_embodiment_development_drive_inertia.py`.
+
 ## Independent Cartesian targets
 
 ```sh
