@@ -1,0 +1,242 @@
+{
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "output_limits_nm": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "results": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_delta_m": -0.02,
+      "policies": {
+        "clone": {
+          "maximum_common_segment_s": null,
+          "minimum_common_segment_s": 0.07813950165280852,
+          "minimum_route_s": 0.15627900330561703,
+          "passes_one_second": true,
+          "peak_at_one_second_nm": 2.6297380322002817,
+          "status": "bounded",
+          "witness": {
+            "boundary_signed_nm": 10.0,
+            "joint": "j2_shoulder",
+            "one_percent_shorter_signed_nm": 10.159452003424901,
+            "sample": 5,
+            "segment": 0
+          }
+        },
+        "teacher": {
+          "maximum_common_segment_s": null,
+          "minimum_common_segment_s": 0.07826764907408039,
+          "minimum_route_s": 0.15653529814816078,
+          "passes_one_second": true,
+          "peak_at_one_second_nm": 2.6299973797635836,
+          "status": "bounded",
+          "witness": {
+            "boundary_signed_nm": 10.000000000000004,
+            "joint": "j2_shoulder",
+            "one_percent_shorter_signed_nm": 10.159475413130338,
+            "sample": 5,
+            "segment": 0
+          }
+        }
+      },
+      "record_id": "def1822265b890667e95f20057f132d0430bf907194bbd8bf3143aa931925ac7",
+      "split": "development",
+      "task": "panel_zigzag",
+      "task_id": "17980f70cadc707a61c22ee9a74aeb4971dd349a0a544c87546e78d99fdb9e34"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "forearm_delta_m": 0.02,
+      "policies": {
+        "clone": {
+          "maximum_common_segment_s": null,
+          "minimum_common_segment_s": 0.07590145817602685,
+          "minimum_route_s": 0.1518029163520537,
+          "passes_one_second": true,
+          "peak_at_one_second_nm": 2.6866589349527055,
+          "status": "bounded",
+          "witness": {
+            "boundary_signed_nm": 10.00000000000002,
+            "joint": "j2_shoulder",
+            "one_percent_shorter_signed_nm": 10.160084689110786,
+            "sample": 5,
+            "segment": 0
+          }
+        },
+        "teacher": {
+          "maximum_common_segment_s": null,
+          "minimum_common_segment_s": 0.0760558842945795,
+          "minimum_route_s": 0.152111768589159,
+          "passes_one_second": true,
+          "peak_at_one_second_nm": 2.686946904933248,
+          "status": "bounded",
+          "witness": {
+            "boundary_signed_nm": 10.000000000000007,
+            "joint": "j2_shoulder",
+            "one_percent_shorter_signed_nm": 10.16012385234126,
+            "sample": 5,
+            "segment": 0
+          }
+        }
+      },
+      "record_id": "bdd60773e4f13146a58957ed58112508369afc7bf1d552439416d7a2f90ebaca",
+      "split": "development",
+      "task": "panel_zigzag",
+      "task_id": "17980f70cadc707a61c22ee9a74aeb4971dd349a0a544c87546e78d99fdb9e34"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_delta_m": -0.02,
+      "policies": {
+        "clone": {
+          "maximum_common_segment_s": null,
+          "minimum_common_segment_s": 0.08368034041687816,
+          "minimum_route_s": 0.16736068083375633,
+          "passes_one_second": true,
+          "peak_at_one_second_nm": 2.8979993527283607,
+          "status": "bounded",
+          "witness": {
+            "boundary_signed_nm": 10.0,
+            "joint": "j2_shoulder",
+            "one_percent_shorter_signed_nm": 10.151188117133916,
+            "sample": 4,
+            "segment": 0
+          }
+        },
+        "teacher": {
+          "maximum_common_segment_s": null,
+          "minimum_common_segment_s": 0.0838132287551216,
+          "minimum_route_s": 0.1676264575102432,
+          "passes_one_second": true,
+          "peak_at_one_second_nm": 2.8983455888727727,
+          "status": "bounded",
+          "witness": {
+            "boundary_signed_nm": 10.000000000000021,
+            "joint": "j2_shoulder",
+            "one_percent_shorter_signed_nm": 10.151203222187124,
+            "sample": 4,
+            "segment": 0
+          }
+        }
+      },
+      "record_id": "ddc6c0c4d36082f217ec9991e1540dc6532592c51d86c25fe74124af9db91c4b",
+      "split": "held_out",
+      "task": "shelf_lift",
+      "task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "forearm_delta_m": 0.02,
+      "policies": {
+        "clone": {
+          "maximum_common_segment_s": null,
+          "minimum_common_segment_s": 0.08439399204855319,
+          "minimum_route_s": 0.16878798409710638,
+          "passes_one_second": true,
+          "peak_at_one_second_nm": 3.0135678026054706,
+          "status": "bounded",
+          "witness": {
+            "boundary_signed_nm": 9.999999999999979,
+            "joint": "j2_shoulder",
+            "one_percent_shorter_signed_nm": 10.150453218339521,
+            "sample": 4,
+            "segment": 0
+          }
+        },
+        "teacher": {
+          "maximum_common_segment_s": null,
+          "minimum_common_segment_s": 0.0845543688518176,
+          "minimum_route_s": 0.1691087377036352,
+          "passes_one_second": true,
+          "peak_at_one_second_nm": 3.014004302163112,
+          "status": "bounded",
+          "witness": {
+            "boundary_signed_nm": 10.000000000000004,
+            "joint": "j2_shoulder",
+            "one_percent_shorter_signed_nm": 10.150482614079472,
+            "sample": 4,
+            "segment": 0
+          }
+        }
+      },
+      "record_id": "cb63294331d817d0d661725c4f39eccf9722e73ab26cd7052cb3129764a55e68",
+      "split": "held_out",
+      "task": "shelf_lift",
+      "task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_delta_m": -0.02,
+      "policies": {
+        "clone": {
+          "knot_statuses": [
+            "reached",
+            "outside_reach_bound"
+          ],
+          "minimum_common_segment_s": null,
+          "status": "missing_waypoint",
+          "unassessed_segments": [
+            0
+          ]
+        },
+        "teacher": {
+          "knot_statuses": [
+            "reached",
+            "outside_reach_bound"
+          ],
+          "minimum_common_segment_s": null,
+          "status": "missing_waypoint",
+          "unassessed_segments": [
+            0
+          ]
+        }
+      },
+      "record_id": "cc977768085f7472cf90d61ea12680ffeba2c436d8d03339a96bf54d9499cda4",
+      "split": "negative_control",
+      "task": "remote_shelf",
+      "task_id": "a0ec68cd6bf172f71d2745935f0cfd1840423bf804f33652139d3f421865439d"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "forearm_delta_m": 0.02,
+      "policies": {
+        "clone": {
+          "knot_statuses": [
+            "reached",
+            "outside_reach_bound"
+          ],
+          "minimum_common_segment_s": null,
+          "status": "missing_waypoint",
+          "unassessed_segments": [
+            0
+          ]
+        },
+        "teacher": {
+          "knot_statuses": [
+            "reached",
+            "outside_reach_bound"
+          ],
+          "minimum_common_segment_s": null,
+          "status": "missing_waypoint",
+          "unassessed_segments": [
+            0
+          ]
+        }
+      },
+      "record_id": "d235db018657ed96aab1c1ee0b95b8691dbc9448ece1317651d0bc3ac9ec03db",
+      "split": "negative_control",
+      "task": "remote_shelf",
+      "task_id": "a0ec68cd6bf172f71d2745935f0cfd1840423bf804f33652139d3f421865439d"
+    }
+  ],
+  "samples_per_segment": 21,
+  "schema": "daedalus.cartesian_policy_retime.v1",
+  "scope": "Prescribed unloaded rest-to-rest quintics between accepted sites; initial approach excluded. One duration shared by all segments. On the fixed normalized grid, tau(T)=g+(tau(1)-g)/T^2. Rigid open-loop inverse dynamics with no friction; no closed-loop, speed, thermal, collision or continuous-time feasibility assessment. Previously evaluated synthetic families.",
+  "source_sha256": "b4285f56918bb06cc13c645f2f81832b7f9397a1a9e8a56fda293be548da0c63",
+  "teacher_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306"
+}

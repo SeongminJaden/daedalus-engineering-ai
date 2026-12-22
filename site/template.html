@@ -163,6 +163,9 @@
 <h3>Does the frozen policy reach finite task waypoints?</h3>
 <p>On both the development panel and held-out shelf tasks, teacher and ridge clone reach 3/3 targets with either forearm length. On the remote negative control both reject the second target and retain the last accepted pose. These results score static waypoint solves only; motion between goals and dynamic tracking are not assessed.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-3-interaction.md#frozen-policy-transfer-to-finite-cartesian-waypoint-families">Review the paired policy runs</a></p>
+<h3>How fast can the fixed routes run within the torque cap?</h3>
+<p>Sampled rest-to-rest retiming puts the shoulder limit at 75.9–78.3 ms per panel segment and 83.7–84.6 ms per shelf segment. The long arm is faster on the development panel; the short arm is faster on the held-out shelf. These are rigid inverse-dynamics estimates over 21 samples per segment without feedback, speed or collision checks.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-3-interaction.md#torque-limited-retiming-of-the-finite-policy-paths">Review the sampled retiming</a></p>
 <h3>Does the alternative posture survive feedback tracking?</h3>
 <p>In one exploratory replay, branch 1 → 4 met the tracking, torque, dwell and support criteria with the original support. Peak deformation increased from 0.876 µm under prescribed motion to 0.962 µm under feedback. The original trial also used a different command correction. Hardware performance remains unverified.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#closed-loop-branch-replay">Read the closed-loop comparison</a></p>

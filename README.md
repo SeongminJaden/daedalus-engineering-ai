@@ -143,6 +143,8 @@ A [translational manipulability ellipsoid](docs/physical_ai/pai-3-interaction.md
 
 Applying the frozen synthetic teacher and ridge clone to the finite panel and held-out shelf waypoint families yields 3/3 accepted goals for both policies on both forearm lengths. The remote-shelf control rejects its second target and retains the last accepted pose. The [paired transfer archive](docs/physical_ai/pai-3-interaction.md#frozen-policy-transfer-to-finite-cartesian-waypoint-families) adds policy-conditioned finite waypoint evidence; it does not include motion between goals or dynamic execution.
 
+Uniform rest-to-rest retiming of those teacher and clone routes puts the sampled shoulder torque limit at 75.9–78.3 ms per panel segment and 83.7–84.6 ms per shelf segment. The long arm is faster on the panel, while the short arm is faster on the held-out shelf. These are rigid inverse-dynamics estimates on 21 samples per segment, with feedback, speed and collision constraints unassessed.
+
 **Example design decision.** Can a six-axis arm hold 3 kg in both an
 extended and a bent pose? Run the following static screen with illustrative
 joint output limits in N·m, ordered from the base to the tool.
