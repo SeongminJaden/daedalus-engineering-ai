@@ -145,6 +145,8 @@ Applying the frozen synthetic teacher and ridge clone to the finite panel and he
 
 Uniform rest-to-rest retiming of those teacher and clone routes puts the sampled shoulder torque limit at 75.9–78.3 ms per panel segment and 83.7–84.6 ms per shelf segment. The long arm is faster on the panel, while the short arm is faster on the held-out shelf. These are rigid inverse-dynamics estimates on 21 samples per segment, with feedback, speed and collision constraints unassessed.
 
+A matched 40 Hz computed-torque tracker on the panel route missed both later 1 mm deadlines by 13.2–17.9 mm on the short arm and 13.8–15.9 mm on the long arm at those durations. Both long-arm runs missed without torque clipping. This shows that the open-loop torque boundary did not establish closed-loop task success in the rigid model; feedback and tracking need their own feasibility checks.
+
 **Example design decision.** Can a six-axis arm hold 3 kg in both an
 extended and a bent pose? Run the following static screen with illustrative
 joint output limits in N·m, ordered from the base to the tool.

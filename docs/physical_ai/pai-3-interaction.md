@@ -508,3 +508,18 @@ At 21 equally spaced samples per segment, the estimated shortest common segment 
 Each route contains two rest-to-rest quintics between the three accepted joint poses. The initial approach is excluded. With the original zero payload and frictionless rigid inverse dynamics, each joint’s motion-dependent torque scales with inverse duration squared at fixed path phase. Intersecting all signed torque constraints gives the sampled boundary. The shoulder governs all eight cases; direct replay at 1% shorter exceeds 10 N·m in each. The four remote-control routes keep null durations because their final IK target failed. No speed limit, tracking controller, collision geometry or between-sample torque bound is included. The small teacher/clone differences are descriptive at this sampling density. [Retiming archive](embodiment-cartesian-policy-retime-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_policy_retime`.
+
+### Feedback at the panel route’s sampled torque boundary
+
+The open-loop torque screen admitted segment durations between 75.901 and 78.268 ms for the unloaded panel route. At those exact design- and policy-specific durations, a 40 Hz computed-torque controller (proportional gain 36, derivative gain 12) missed both subsequent 1 mm deadlines in all four cases. The midpoint plant carried joint position, velocity and the held torque across the first deadline. At 800 Hz integration the errors relative to the registered goals were:
+
+| Forearm and frozen policy | Second goal (mm) | Third goal (mm) | Clipped commands |
+|---|---:|---:|---:|
+| Short, teacher | 13.163 | 17.929 | 1 |
+| Short, clone | 13.243 | 17.688 | 1 |
+| Long, teacher | 13.846 | 15.810 | 0 |
+| Long, clone | 13.960 | 15.868 | 0 |
+
+Both long-arm runs missed without clipping. All runs finished within sampled joint travel limits. Refining the plant from 400 to 800 Hz with the same controller changed the recorded goal errors by at most 0.014 mm and preserved every verdict. The runs begin at rest at their first accepted poses and exclude approach, collision, real actuator dynamics and hardware validation. [Commands, exact deadlines and feedback errors](embodiment-cartesian-retime-feedback-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_retime_feedback`.
