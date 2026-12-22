@@ -1,0 +1,1623 @@
+{
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_length_m": 0.14546153846153848,
+      "knots_sha256": "5ba9a12cdadd119bcb229f2c3baca56b06ef7b73dab5d23734557596034756d4",
+      "policy": "teacher",
+      "runs": [
+        {
+          "plant_hz": 200,
+          "sites": [
+            {
+              "exact_reference_error_m": 4.228604069757813e-08,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": null,
+                  "offset_ticks": -1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                },
+                {
+                  "error_m": 4.228604069757813e-08,
+                  "offset_ticks": 0,
+                  "passes": true,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 4.228604069757813e-08,
+                  "offset_ticks": 1,
+                  "passes": true,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -4.0865531458766924e-08,
+                1.0415646428674208e-08,
+                3.1035279832170026e-09
+              ],
+              "site": 0,
+              "tick": 0,
+              "time_s": 0.0,
+              "tracking": {
+                "actual_error_m": 4.228604069757813e-08,
+                "actual_passes": true,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  -4.0865531458766924e-08,
+                  1.0415646428674208e-08,
+                  3.1035279832170026e-09
+                ],
+                "tool_minus_reference_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tracking_error_m": 0.0
+              }
+            },
+            {
+              "exact_reference_error_m": 2.1752393520301022e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0017061112198499793,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.002669977324779716,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.001992176363548853,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.989574538119321e-06,
+                -2.7490610710056984e-07,
+                -8.352760191496222e-07
+              ],
+              "site": 1,
+              "tick": 7,
+              "time_s": 0.35,
+              "tracking": {
+                "actual_error_m": 0.002669977324779716,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.001964302206304558,
+                  -0.0014118927844165574,
+                  0.0011299798770143463
+                ],
+                "tool_minus_reference_m": [
+                  0.001966291780842677,
+                  -0.0014116178783094568,
+                  0.0011308151530334959
+                ],
+                "tracking_error_m": 0.002671649548893441
+              }
+            },
+            {
+              "exact_reference_error_m": 2.5587047165819573e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.002322974348595329,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.002360210121529367,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0016926700813811874,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -2.37296112404195e-06,
+                -2.2091004245328172e-07,
+                -9.312486690393751e-07
+              ],
+              "site": 2,
+              "tick": 16,
+              "time_s": 0.8,
+              "tracking": {
+                "actual_error_m": 0.002360210121529367,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0017562924202085828,
+                  -0.0013585178384270813,
+                  0.0008002862207753918
+                ],
+                "tool_minus_reference_m": [
+                  0.0017586653813326247,
+                  -0.001358296928384628,
+                  0.0008012174694444311
+                ],
+                "tracking_error_m": 0.002362165087901326
+              }
+            },
+            {
+              "exact_reference_error_m": 3.214228112517745e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.002908139056291931,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0038692176294083747,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": null,
+                  "offset_ticks": 1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -3.0173149935253107e-06,
+                -2.407807379589677e-07,
+                -1.0812479943910532e-06
+              ],
+              "site": 3,
+              "tick": 27,
+              "time_s": 1.35,
+              "tracking": {
+                "actual_error_m": 0.0038692176294083747,
+                "actual_passes": false,
+                "prior_clipped_commands": 3,
+                "tool_minus_goal_m": [
+                  0.003316257499512143,
+                  -0.0019253369611434423,
+                  0.0005160996480418945
+                ],
+                "tool_minus_reference_m": [
+                  0.0033192748145056683,
+                  -0.0019250961804054834,
+                  0.0005171808960362855
+                ],
+                "tracking_error_m": 0.0038718285960574646
+              }
+            }
+          ]
+        },
+        {
+          "plant_hz": 400,
+          "sites": [
+            {
+              "exact_reference_error_m": 4.228604069757813e-08,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": null,
+                  "offset_ticks": -1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                },
+                {
+                  "error_m": 4.228604069757813e-08,
+                  "offset_ticks": 0,
+                  "passes": true,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 4.228604069757813e-08,
+                  "offset_ticks": 1,
+                  "passes": true,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -4.0865531458766924e-08,
+                1.0415646428674208e-08,
+                3.1035279832170026e-09
+              ],
+              "site": 0,
+              "tick": 0,
+              "time_s": 0.0,
+              "tracking": {
+                "actual_error_m": 4.228604069757813e-08,
+                "actual_passes": true,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  -4.0865531458766924e-08,
+                  1.0415646428674208e-08,
+                  3.1035279832170026e-09
+                ],
+                "tool_minus_reference_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tracking_error_m": 0.0
+              }
+            },
+            {
+              "exact_reference_error_m": 2.1752393520301022e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.001708798859704041,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0026718384612592115,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0019933771424767727,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.989574538119321e-06,
+                -2.7490610710056984e-07,
+                -8.352760191496222e-07
+              ],
+              "site": 1,
+              "tick": 7,
+              "time_s": 0.35,
+              "tracking": {
+                "actual_error_m": 0.0026718384612592115,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0019665209217772373,
+                  -0.0014126090601630503,
+                  0.0011296246590888764
+                ],
+                "tool_minus_reference_m": [
+                  0.0019685104963153566,
+                  -0.0014123341540559498,
+                  0.001130459935108026
+                ],
+                "tracking_error_m": 0.0026735109877651726
+              }
+            },
+            {
+              "exact_reference_error_m": 2.5587047165819573e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0023250429981261068,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0023616185774658132,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0016935419617624262,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -2.37296112404195e-06,
+                -2.2091004245328172e-07,
+                -9.312486690393751e-07
+              ],
+              "site": 2,
+              "tick": 16,
+              "time_s": 0.8,
+              "tracking": {
+                "actual_error_m": 0.0023616185774658132,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.00175775577458126,
+                  -0.001359233251361197,
+                  0.000800013694102767
+                ],
+                "tool_minus_reference_m": [
+                  0.001760128735705302,
+                  -0.0013590123413187438,
+                  0.0008009449427718064
+                ],
+                "tracking_error_m": 0.00236357367379651
+              }
+            },
+            {
+              "exact_reference_error_m": 3.214228112517745e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.002910936103186054,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0038726798306639924,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": null,
+                  "offset_ticks": 1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -3.0173149935253107e-06,
+                -2.407807379589677e-07,
+                -1.0812479943910532e-06
+              ],
+              "site": 3,
+              "tick": 27,
+              "time_s": 1.35,
+              "tracking": {
+                "actual_error_m": 0.0038726798306639924,
+                "actual_passes": false,
+                "prior_clipped_commands": 3,
+                "tool_minus_goal_m": [
+                  0.0033195057779373816,
+                  -0.0019267331877435012,
+                  0.0005159744996797761
+                ],
+                "tool_minus_reference_m": [
+                  0.003322523092930907,
+                  -0.0019264924070055423,
+                  0.0005170557476741671
+                ],
+                "tracking_error_m": 0.003875290872116835
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_length_m": 0.14546153846153848,
+      "knots_sha256": "6448010196ecf21ee8f3820619d7db1c8918f1f22286d045bb26c1373dc3e7b4",
+      "policy": "clone",
+      "runs": [
+        {
+          "plant_hz": 200,
+          "sites": [
+            {
+              "exact_reference_error_m": 4.228604069757813e-08,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": null,
+                  "offset_ticks": -1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                },
+                {
+                  "error_m": 4.228604069757813e-08,
+                  "offset_ticks": 0,
+                  "passes": true,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 4.228604069757813e-08,
+                  "offset_ticks": 1,
+                  "passes": true,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -4.0865531458766924e-08,
+                1.0415646428674208e-08,
+                3.1035279832170026e-09
+              ],
+              "site": 0,
+              "tick": 0,
+              "time_s": 0.0,
+              "tracking": {
+                "actual_error_m": 4.228604069757813e-08,
+                "actual_passes": true,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  -4.0865531458766924e-08,
+                  1.0415646428674208e-08,
+                  3.1035279832170026e-09
+                ],
+                "tool_minus_reference_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tracking_error_m": 0.0
+              }
+            },
+            {
+              "exact_reference_error_m": 4.6218345793282805e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.001673011530938578,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0026310970456297693,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.00195742964105825,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.6257918755868683e-05,
+                1.60537830924401e-05,
+                -4.0175759034720426e-05
+              ],
+              "site": 1,
+              "tick": 7,
+              "time_s": 0.35,
+              "tracking": {
+                "actual_error_m": 0.0026310970456297693,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.001948357073258078,
+                  -0.0013938998803032787,
+                  0.0010879427844778522
+                ],
+                "tool_minus_reference_m": [
+                  0.0019646149920139466,
+                  -0.0014099536633957188,
+                  0.0011281185435125726
+                ],
+                "tracking_error_m": 0.0026683951821246223
+              }
+            },
+            {
+              "exact_reference_error_m": 4.655246538648987e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0022900864964167373,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0023266204809214274,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0016627269190978428,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.666309449799286e-05,
+                1.6130861872826197e-05,
+                -4.0364199614895124e-05
+              ],
+              "site": 2,
+              "tick": 16,
+              "time_s": 0.8,
+              "tracking": {
+                "actual_error_m": 0.0023266204809214274,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0017418283532662504,
+                  -0.0013418549814564196,
+                  0.0007606721098748319
+                ],
+                "tool_minus_reference_m": [
+                  0.0017584914477642433,
+                  -0.0013579858433292458,
+                  0.000801036309489727
+                ],
+                "tracking_error_m": 0.0023617952687867653
+              }
+            },
+            {
+              "exact_reference_error_m": 4.690993932725484e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0028759512979641016,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0038340141902768674,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": null,
+                  "offset_ticks": 1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.73075305421877e-05,
+                1.61110950727128e-05,
+                -4.051449629177166e-05
+              ],
+              "site": 3,
+              "tick": 27,
+              "time_s": 1.35,
+              "tracking": {
+                "actual_error_m": 0.0038340141902768674,
+                "actual_passes": false,
+                "prior_clipped_commands": 3,
+                "tool_minus_goal_m": [
+                  0.0032930568889998346,
+                  -0.001904881444652673,
+                  0.00047630643379347566
+                ],
+                "tool_minus_reference_m": [
+                  0.0033103644195420223,
+                  -0.0019209925397253858,
+                  0.0005168209300852473
+                ],
+                "tracking_error_m": 0.003862101604259598
+              }
+            }
+          ]
+        },
+        {
+          "plant_hz": 400,
+          "sites": [
+            {
+              "exact_reference_error_m": 4.228604069757813e-08,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": null,
+                  "offset_ticks": -1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                },
+                {
+                  "error_m": 4.228604069757813e-08,
+                  "offset_ticks": 0,
+                  "passes": true,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 4.228604069757813e-08,
+                  "offset_ticks": 1,
+                  "passes": true,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -4.0865531458766924e-08,
+                1.0415646428674208e-08,
+                3.1035279832170026e-09
+              ],
+              "site": 0,
+              "tick": 0,
+              "time_s": 0.0,
+              "tracking": {
+                "actual_error_m": 4.228604069757813e-08,
+                "actual_passes": true,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  -4.0865531458766924e-08,
+                  1.0415646428674208e-08,
+                  3.1035279832170026e-09
+                ],
+                "tool_minus_reference_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tracking_error_m": 0.0
+              }
+            },
+            {
+              "exact_reference_error_m": 4.6218345793282805e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0016757219755600304,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0026329714410297167,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0019586432000542075,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.6257918755868683e-05,
+                1.60537830924401e-05,
+                -4.0175759034720426e-05
+              ],
+              "site": 1,
+              "tick": 7,
+              "time_s": 0.35,
+              "tracking": {
+                "actual_error_m": 0.0026329714410297167,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0019505737407161106,
+                  -0.0013946157247111957,
+                  0.0010875880064137936
+                ],
+                "tool_minus_reference_m": [
+                  0.0019668316594719792,
+                  -0.0014106695078036358,
+                  0.001127763765448514
+                ],
+                "tracking_error_m": 0.0026702558580793084
+              }
+            },
+            {
+              "exact_reference_error_m": 4.655246538648987e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.00229216901587975,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.002328039592896248,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0016636080422278068,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.666309449799286e-05,
+                1.6130861872826197e-05,
+                -4.0364199614895124e-05
+              ],
+              "site": 2,
+              "tick": 16,
+              "time_s": 0.8,
+              "tracking": {
+                "actual_error_m": 0.002328039592896248,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0017432915710323127,
+                  -0.0013425702739880696,
+                  0.0007603998315779785
+                ],
+                "tool_minus_reference_m": [
+                  0.0017599546655303056,
+                  -0.0013587011358608958,
+                  0.0008007640311928736
+                ],
+                "tracking_error_m": 0.002363203807326791
+              }
+            },
+            {
+              "exact_reference_error_m": 4.690993932725484e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0028787547484928253,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0038374778091822192,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": null,
+                  "offset_ticks": 1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.73075305421877e-05,
+                1.61110950727128e-05,
+                -4.051449629177166e-05
+              ],
+              "site": 3,
+              "tick": 27,
+              "time_s": 1.35,
+              "tracking": {
+                "actual_error_m": 0.0038374778091822192,
+                "actual_passes": false,
+                "prior_clipped_commands": 3,
+                "tool_minus_goal_m": [
+                  0.003296300188568857,
+                  -0.0019062770425972708,
+                  0.0004761815196681694
+                ],
+                "tool_minus_reference_m": [
+                  0.0033136077191110447,
+                  -0.0019223881376699836,
+                  0.000516696015959941
+                ],
+                "tracking_error_m": 0.0038655590851667814
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "forearm_length_m": 0.18546153846153846,
+      "knots_sha256": "89cfca869199a696358da2be0f162f71345931865d694ec379c944b204d68b50",
+      "policy": "teacher",
+      "runs": [
+        {
+          "plant_hz": 200,
+          "sites": [
+            {
+              "exact_reference_error_m": 3.2087917670949597e-09,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": null,
+                  "offset_ticks": -1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                },
+                {
+                  "error_m": 3.2087917670949597e-09,
+                  "offset_ticks": 0,
+                  "passes": true,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 3.2087917670949597e-09,
+                  "offset_ticks": 1,
+                  "passes": true,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -3.084178745726973e-09,
+                8.416325136817449e-10,
+                2.7539204944249107e-10
+              ],
+              "site": 0,
+              "tick": 0,
+              "time_s": 0.0,
+              "tracking": {
+                "actual_error_m": 3.2087917670949597e-09,
+                "actual_passes": true,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  -3.084178745726973e-09,
+                  8.416325136817449e-10,
+                  2.7539204944249107e-10
+                ],
+                "tool_minus_reference_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tracking_error_m": 0.0
+              }
+            },
+            {
+              "exact_reference_error_m": 1.5681743873316348e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0016106045973948025,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0025798312372457273,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0019052227935187436,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.3673453454488005e-06,
+                -1.5496906516365705e-07,
+                -7.520121037621341e-07
+              ],
+              "site": 1,
+              "tick": 7,
+              "time_s": 0.35,
+              "tracking": {
+                "actual_error_m": 0.0025798312372457273,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0018303332486008794,
+                  -0.0014211490926684944,
+                  0.001133906816340076
+                ],
+                "tool_minus_reference_m": [
+                  0.0018317005939463282,
+                  -0.0014209941236033308,
+                  0.001134658828443838
+                ],
+                "tracking_error_m": 0.002581046691197986
+              }
+            },
+            {
+              "exact_reference_error_m": 1.7245166333091419e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0022082831279840185,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.00225136011868115,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0015880278040941347,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.5273697454576407e-06,
+                -5.671266081752613e-08,
+                -7.986757498031072e-07
+              ],
+              "site": 2,
+              "tick": 16,
+              "time_s": 0.8,
+              "tracking": {
+                "actual_error_m": 0.00225136011868115,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0015850240165088403,
+                  -0.0013768999408601823,
+                  0.0008126917028845639
+                ],
+                "tool_minus_reference_m": [
+                  0.001586551386254298,
+                  -0.0013768432281993648,
+                  0.000813490378634367
+                ],
+                "tracking_error_m": 0.0022526893199894585
+              }
+            },
+            {
+              "exact_reference_error_m": 1.9512954232015518e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0031586008440069955,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.004665374628323099,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": null,
+                  "offset_ticks": 1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.7471274341152032e-06,
+                8.443821530867979e-09,
+                -8.689236211815771e-07
+              ],
+              "site": 3,
+              "tick": 27,
+              "time_s": 1.35,
+              "tracking": {
+                "actual_error_m": 0.004665374628323099,
+                "actual_passes": false,
+                "prior_clipped_commands": 3,
+                "tool_minus_goal_m": [
+                  0.0038070596412702606,
+                  -0.0026418005274589373,
+                  0.0005412090940937098
+                ],
+                "tool_minus_reference_m": [
+                  0.003808806768704376,
+                  -0.002641808971280468,
+                  0.0005420780177148914
+                ],
+                "tracking_error_m": 0.004666906064980946
+              }
+            }
+          ]
+        },
+        {
+          "plant_hz": 400,
+          "sites": [
+            {
+              "exact_reference_error_m": 3.2087917670949597e-09,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": null,
+                  "offset_ticks": -1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                },
+                {
+                  "error_m": 3.2087917670949597e-09,
+                  "offset_ticks": 0,
+                  "passes": true,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 3.2087917670949597e-09,
+                  "offset_ticks": 1,
+                  "passes": true,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -3.084178745726973e-09,
+                8.416325136817449e-10,
+                2.7539204944249107e-10
+              ],
+              "site": 0,
+              "tick": 0,
+              "time_s": 0.0,
+              "tracking": {
+                "actual_error_m": 3.2087917670949597e-09,
+                "actual_passes": true,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  -3.084178745726973e-09,
+                  8.416325136817449e-10,
+                  2.7539204944249107e-10
+                ],
+                "tool_minus_reference_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tracking_error_m": 0.0
+              }
+            },
+            {
+              "exact_reference_error_m": 1.5681743873316348e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0016130010050482162,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0025814990900138546,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0019062584674895656,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.3673453454488005e-06,
+                -1.5496906516365705e-07,
+                -7.520121037621341e-07
+              ],
+              "site": 1,
+              "tick": 7,
+              "time_s": 0.35,
+              "tracking": {
+                "actual_error_m": 0.0025814990900138546,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.001832341509911517,
+                  -0.001421857670414639,
+                  0.0011335708658397128
+                ],
+                "tool_minus_reference_m": [
+                  0.0018337088552569658,
+                  -0.0014217027013494754,
+                  0.001134322877943475
+                ],
+                "tracking_error_m": 0.0025827146819380137
+              }
+            },
+            {
+              "exact_reference_error_m": 1.7245166333091419e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0022100452563948254,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0022525163803794016,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0015886682358040845,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.5273697454576407e-06,
+                -5.671266081752613e-08,
+                -7.986757498031072e-07
+              ],
+              "site": 2,
+              "tick": 16,
+              "time_s": 0.8,
+              "tracking": {
+                "actual_error_m": 0.0022525163803794016,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0015861936618556394,
+                  -0.0013775847568678612,
+                  0.0008124530439427465
+                ],
+                "tool_minus_reference_m": [
+                  0.001587721031601097,
+                  -0.0013775280442070437,
+                  0.0008132517196925496
+                ],
+                "tracking_error_m": 0.002253845590618005
+              }
+            },
+            {
+              "exact_reference_error_m": 1.9512954232015518e-06,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0031614503109641014,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.004669360599182796,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": null,
+                  "offset_ticks": 1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.7471274341152032e-06,
+                8.443821530867979e-09,
+                -8.689236211815771e-07
+              ],
+              "site": 3,
+              "tick": 27,
+              "time_s": 1.35,
+              "tracking": {
+                "actual_error_m": 0.004669360599182796,
+                "actual_passes": false,
+                "prior_clipped_commands": 3,
+                "tool_minus_goal_m": [
+                  0.0038109861892894337,
+                  -0.0026432001857953358,
+                  0.0005411150044652454
+                ],
+                "tool_minus_reference_m": [
+                  0.003812733316723549,
+                  -0.0026432086296168666,
+                  0.000541983928086427
+                ],
+                "tracking_error_m": 0.004670892182703302
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "forearm_length_m": 0.18546153846153846,
+      "knots_sha256": "d93ad9c787e1294451f8be4983872db630f0a6d1908affb8fdd40f3968ac642a",
+      "policy": "clone",
+      "runs": [
+        {
+          "plant_hz": 200,
+          "sites": [
+            {
+              "exact_reference_error_m": 3.2087917670949597e-09,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": null,
+                  "offset_ticks": -1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                },
+                {
+                  "error_m": 3.2087917670949597e-09,
+                  "offset_ticks": 0,
+                  "passes": true,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 3.2087917670949597e-09,
+                  "offset_ticks": 1,
+                  "passes": true,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -3.084178745726973e-09,
+                8.416325136817449e-10,
+                2.7539204944249107e-10
+              ],
+              "site": 0,
+              "tick": 0,
+              "time_s": 0.0,
+              "tracking": {
+                "actual_error_m": 3.2087917670949597e-09,
+                "actual_passes": true,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  -3.084178745726973e-09,
+                  8.416325136817449e-10,
+                  2.7539204944249107e-10
+                ],
+                "tool_minus_reference_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tracking_error_m": 0.0
+              }
+            },
+            {
+              "exact_reference_error_m": 4.597378208705244e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.001576565673858812,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.002540317495156742,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0018697384054998775,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.563903515328091e-05,
+                1.6173026063548424e-05,
+                -4.009292265238357e-05
+              ],
+              "site": 1,
+              "tick": 7,
+              "time_s": 0.35,
+              "tracking": {
+                "actual_error_m": 0.002540317495156742,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0018144549231134954,
+                  -0.0014031315490409813,
+                  0.00109187369428633
+                ],
+                "tool_minus_reference_m": [
+                  0.0018300939582667763,
+                  -0.0014193045751045297,
+                  0.0011319666169387135
+                ],
+                "tracking_error_m": 0.002577793202501101
+              }
+            },
+            {
+              "exact_reference_error_m": 4.619850921085692e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0021744340576603516,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0022168832199614256,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0015571001532553336,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.581702013919717e-05,
+                1.6295411505634627e-05,
+                -4.023162550884432e-05
+              ],
+              "site": 2,
+              "tick": 16,
+              "time_s": 0.8,
+              "tracking": {
+                "actual_error_m": 0.0022168832199614256,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0015705901710360015,
+                  -0.0013602191595998014,
+                  0.0007730598705464227
+                ],
+                "tool_minus_reference_m": [
+                  0.0015864071911751987,
+                  -0.001376514571105436,
+                  0.000813291496055267
+                ],
+                "tracking_error_m": 0.0022523150752578516
+              }
+            },
+            {
+              "exact_reference_error_m": 4.635859122630928e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.003126900018527389,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.004631648089117294,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": null,
+                  "offset_ticks": 1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.6036873987712585e-05,
+                1.6360759845179818e-05,
+                -4.030214870796121e-05
+              ],
+              "site": 3,
+              "tick": 27,
+              "time_s": 1.35,
+              "tracking": {
+                "actual_error_m": 0.004631648089117294,
+                "actual_passes": false,
+                "prior_clipped_commands": 3,
+                "tool_minus_goal_m": [
+                  0.003785693733959261,
+                  -0.0026209444282904726,
+                  0.0005013354943534294
+                ],
+                "tool_minus_reference_m": [
+                  0.0038017306079469737,
+                  -0.0026373051881356524,
+                  0.0005416376430613906
+                ],
+                "tracking_error_m": 0.004658530412817887
+              }
+            }
+          ]
+        },
+        {
+          "plant_hz": 400,
+          "sites": [
+            {
+              "exact_reference_error_m": 3.2087917670949597e-09,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": null,
+                  "offset_ticks": -1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                },
+                {
+                  "error_m": 3.2087917670949597e-09,
+                  "offset_ticks": 0,
+                  "passes": true,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 3.2087917670949597e-09,
+                  "offset_ticks": 1,
+                  "passes": true,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -3.084178745726973e-09,
+                8.416325136817449e-10,
+                2.7539204944249107e-10
+              ],
+              "site": 0,
+              "tick": 0,
+              "time_s": 0.0,
+              "tracking": {
+                "actual_error_m": 3.2087917670949597e-09,
+                "actual_passes": true,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  -3.084178745726973e-09,
+                  8.416325136817449e-10,
+                  2.7539204944249107e-10
+                ],
+                "tool_minus_reference_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "tracking_error_m": 0.0
+              }
+            },
+            {
+              "exact_reference_error_m": 4.597378208705244e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.0015789844333223015,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0025419978490694305,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.001870786306204175,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.563903515328091e-05,
+                1.6173026063548424e-05,
+                -4.009292265238357e-05
+              ],
+              "site": 1,
+              "tick": 7,
+              "time_s": 0.35,
+              "tracking": {
+                "actual_error_m": 0.0025419978490694305,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0018164612607205477,
+                  -0.0014038397107271894,
+                  0.0010915381896940343
+                ],
+                "tool_minus_reference_m": [
+                  0.0018321002958738286,
+                  -0.0014200127367907378,
+                  0.0011316311123464179
+                ],
+                "tracking_error_m": 0.0025794605329834534
+              }
+            },
+            {
+              "exact_reference_error_m": 4.619850921085692e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.002176208940108238,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0022180489437061686,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0015577486660314892,
+                  "offset_ticks": 1,
+                  "passes": false,
+                  "status": "observed"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.581702013919717e-05,
+                1.6295411505634627e-05,
+                -4.023162550884432e-05
+              ],
+              "site": 2,
+              "tick": 16,
+              "time_s": 0.8,
+              "tracking": {
+                "actual_error_m": 0.0022180489437061686,
+                "actual_passes": false,
+                "prior_clipped_commands": 0,
+                "tool_minus_goal_m": [
+                  0.0015717597886354406,
+                  -0.0013609038879967283,
+                  0.0007728213837233759
+                ],
+                "tool_minus_reference_m": [
+                  0.0015875768087746378,
+                  -0.001377199299502363,
+                  0.0008130530092322202
+                ],
+                "tracking_error_m": 0.0022534713732662395
+              }
+            },
+            {
+              "exact_reference_error_m": 4.635859122630928e-05,
+              "exact_reference_passes": true,
+              "observed_window": [
+                {
+                  "error_m": 0.003129754345715888,
+                  "offset_ticks": -1,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": 0.0046356333258949405,
+                  "offset_ticks": 0,
+                  "passes": false,
+                  "status": "observed"
+                },
+                {
+                  "error_m": null,
+                  "offset_ticks": 1,
+                  "passes": null,
+                  "status": "outside_schedule"
+                }
+              ],
+              "reference_minus_goal_m": [
+                -1.6036873987712585e-05,
+                1.6360759845179818e-05,
+                -4.030214870796121e-05
+              ],
+              "site": 3,
+              "tick": 27,
+              "time_s": 1.35,
+              "tracking": {
+                "actual_error_m": 0.0046356333258949405,
+                "actual_passes": false,
+                "prior_clipped_commands": 3,
+                "tool_minus_goal_m": [
+                  0.0037896130604844203,
+                  -0.0026223436458183147,
+                  0.0005012414460018281
+                ],
+                "tool_minus_reference_m": [
+                  0.003805649934472133,
+                  -0.0026387044056634945,
+                  0.0005415435947097892
+                ],
+                "tracking_error_m": 0.004662510249767488
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "control_hz": 20,
+  "demo_sha256": "0cbea2f36b1b6123055970db473605ea24af762bc9423aa1aab9ca5491ec0259",
+  "goal_tolerance_m": 0.001,
+  "motion_sha256": "4d7ede58ff414312ac94f9b8d10ae5aab063fbfbdbcfe4c7430623f990bac966",
+  "schema": "daedalus.inspection_policy_deadline_diagnostic.v1",
+  "scope": "Offline scoring of the same eight archived rigid feedback trajectories. Ideal tracking substitutes prescribed FK at the exact deadline. Adjacent samples reuse the original goal without moving the simulated controller clock; no intersample crossing or cause of tracking lag can be inferred. Terminal +1 tick and initial -1 tick are outside the archive.",
+  "source_sha256": "8e1b1960e6ffd7da22d5e5d64acf2582fcb32857753562b2d99cffa20bee5a61",
+  "split": "development",
+  "teacher_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+  "trajectory_group_id": "3c65def96e11fedacc95426c79cb84d37160f6fe2f7d51c5d951306e00de3c83"
+}
