@@ -48,6 +48,8 @@ The [approach archive](embodiment-development-approach-v1.json) links rest-to-re
 
 The [alternate posture archive](embodiment-development-postures-v1.json) preserves eight predetermined IK seeds per design, including the original failed control. Join each candidate by `candidate_sha256` and the selected approach by `design_sha256` plus the aligned source run. Four of eight candidates per design pass the sampled endpoint screen. The selected 100 Hz sampled approaches pass joint, ground and vertical-pedestal screens under their synthetic envelope model; keep task replay, local-+X stock sensitivity and unsampled motion as separate evidence gaps.
 
+The [selected-entry task archive](embodiment-development-posture-task-v1.json) links one task replay per design to its selected approach candidate and run. Require exact task-entry joint and velocity continuity; preserve original ground-failing entries as controls. Each rollout contains 28 samples, while inverse-dynamics estimates are null at the two endpoints. Task-phase collision remains unassessed even though the prior approach screen passes.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

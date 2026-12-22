@@ -119,6 +119,18 @@ The [posture search archive](embodiment-development-postures-v1.json) tests eigh
 
 Each rest-to-rest approach stays within the illustrative 1 rad/s and 8 rad/s² caps and passes the sampled joint, ground and vertical-pedestal screens at 100 Hz. Peak rigid-link torque estimates are 3.34, 3.59 and 3.85 N·m. This resolves the direct-approach endpoint conflict for these prescribed starts and routes. The local-+X base envelope remains a sensitivity that can overlap. The inspection policy has not yet been replayed from these changed postures. Between-sample clearance, orientation, attached tooling, payload, contact dynamics and hardware behavior remain unverified.
 
+### Inspection task from clear entry postures
+
+The [paired task replay](embodiment-development-posture-task-v1.json) starts from the exact selected approach endpoint for each design. The quintic approach ends at zero joint velocity; the position-only synthetic task rollout starts at the same joint state and zero velocity. The three original task replays remain paired controls: they pass the sampled task criterion but their direct approaches failed ground clearance.
+
+| Forearm change | Peak sampled path error | Terminal error | Within 5 mm | Peak interior inverse-dynamics estimate |
+| --- | ---: | ---: | ---: | ---: |
+| −20 mm | 4.807 mm | 1.685 mm | 28/28 | 2.634 N·m |
+| 0 mm | 4.827 mm | 1.219 mm | 28/28 | 2.662 N·m |
+| +20 mm | 4.840 mm | 0.944 mm | 28/28 | 2.688 N·m |
+
+All 84 sampled states passed the 5 mm waypoint, joint-travel and static torque checks. The 78 interior unloaded rigid-link inverse-dynamics estimates stayed below the illustrative 10 N·m bound; six endpoints remain unassessed. The position-only fixture is synthetic and is not evidence from a learned policy. The record joins the prescribed approach and task at a matched joint position and rest velocity, but it does not check collision or clearance during the task phase, continuous motion between samples, tool orientation, payload, compliant deformation or hardware. Reproduce with `python -m projects.manipulator.embodiment_development_posture_task` and check with `python -m pytest -q tests/test_embodiment_development_posture_task.py`.
+
 ## Independent Cartesian targets
 
 ```sh
