@@ -18787,3 +18787,11 @@ Used the exact tool-frame force, offset, free couple, held-out arch poses, desig
 ### 2026-12-23 KST — Paired static stress and actuator-limit screen
 
 Joined the 2/3 mm forearm tool-wrench stress and six-joint holding-torque archives using exact source/task/wrench/design/reference/knot lineage. A caller-defined minimax screen aggregates incremental von Mises stress and per-joint absolute gravity-plus-external torque over teacher and clone. At illustrative 50 kPa and ±3 N·m limits, both wall candidates qualify and remain nondominated across seven peak metrics; at 40 kPa, only 3 mm qualifies. Missing any required limit yields no feasible frontier; the code does not supply a material allowable or motor rating. Two focused tests pass for threshold equality, policy-specific failure, missing limits and lineage mismatches. This is a static screen over one synthetic load and four poses, not a qualified design decision.
+
+### 2026-12-23 KST — AeroPyle gate refresh
+
+Read the authenticated Jobs and Issue Reports screens and the current linked Desktop guide. Job 646 remains a DRAFT without a visible quote; 619 remains the latest completed job and the issue list remains unchanged at 17. The guide still requires APP host approval, which was not found or granted. The displayed balance remained unchanged and no charge was pending. No WEB rerun, APP installation or cloud operation was attempted.
+
+### 2026-12-23 KST — Direct and frozen-policy evaluation coverage audit
+
+Added a provenance-checked pairing audit over the existing synthetic demonstration and frozen policy JSONL records. Both the development and held-out splits contain the complete 3-design × 4-site matrix, with one direct and one fixture-policy evaluation for each cell. Development has 12/12 paired successes; held out has 8/12 paired successes and four paired failures. Each split represents one trajectory group, not twelve independent tasks. Eight focused tests passed, including missing-design, duplicate-row and altered policy, target, seed and row identity controls. The audit checks archived coverage and provenance only; it does not rerun IK or establish statistical or physical generalization.

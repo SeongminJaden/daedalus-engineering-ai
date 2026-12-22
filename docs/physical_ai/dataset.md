@@ -26,6 +26,24 @@ For the content digest, remove the top-level `content_sha256` field and hash the
 
 The audit joins demonstration sources to their derived rows by the canonical `trajectory_group_id` and source-file digest. It rejects cross-split copies of the same ordered trajectory, conflicting output split labels, unknown sources/groups, invalid sample pairing, and malformed JSONL. Same-split copies count as one independent group. The report records source and output file hashes; it verifies lineage and partition inheritance, not evaluation scores or checkpoint identity.
 
+#### Paired demo/policy evaluation coverage
+
+The [pair-coverage audit](../../projects/manipulator/embodiment_demo_pair_coverage.py) verifies that every registered design and site has exactly one direct-IK row and one frozen-fixture-policy row. It checks the demo and policy digests, target, initial seed, forearm change, time, split, row identity, units and evaluator roster, then reports the paired success flags. Both current splits contain one trajectory, four sites and three forearm designs: all 12 development pairs succeed under both evaluators; 8 of 12 held-out pairs succeed under both and the other four fail under both. These are not 24 independent tasks; each split still has one trajectory group. This audit checks completeness and provenance of saved rows; it does not rerun IK, validate a physical outcome, or measure statistical generalization. Reproduce both reports with:
+
+```sh
+python -m projects.manipulator.embodiment_demo_pair_coverage \
+  docs/physical_ai/embodiment-demo-development-v1.json \
+  docs/physical_ai/embodiment-policy-v1.json \
+  docs/physical_ai/embodiment-demo-development-evaluation-v1.jsonl \
+  docs/physical_ai/embodiment-policy-development-evaluation-v1.jsonl
+
+python -m projects.manipulator.embodiment_demo_pair_coverage \
+  docs/physical_ai/embodiment-demo-v1.json \
+  docs/physical_ai/embodiment-policy-v1.json \
+  docs/physical_ai/embodiment-demo-evaluation-v1.jsonl \
+  docs/physical_ai/embodiment-policy-evaluation-v1.jsonl
+```
+
 #### Translation-equivalent Cartesian path audit
 
 Source task IDs include absolute positions, so they can differ even when ordered Cartesian paths are exact translations of one another. The [translation audit](../../projects/manipulator/embodiment_translation_split_audit.py) fingerprints the ordered XYZ displacement sequence using exact rational values parsed from each JSON number, then checks its split assignment while retaining every absolute placement and source hash. Across the registered synthetic training tasks, development tasks and arch-origin evaluations, it finds 12 placements and four exact displacement shapes: training has four placements across two shapes; development has two placements for one shape; held-out has six placements for one shape. No exact translated path crosses split boundaries. The six held-out arch placements therefore probe location transfer within one path shape, not six independent path shapes. Rotation, reversal, resampling and approximate duplicates remain outside this audit. Two focused tests pass. The separate [rigid-path audit](../../projects/manipulator/embodiment_rigid_split_audit.py) uses exact ordered pair distances plus an orientation witness to identify translation-, proper-rotation- and reversal-equivalent paths. It finds the same 12 placements in four rigid-path shapes and no cross-split collision; mirror images of full-dimensional paths remain distinct. Resampling and approximate matches are still not detected. Three focused tests pass.
