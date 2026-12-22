@@ -7,7 +7,7 @@ SOURCE=("embodiment-behavior-clone-detour-composite-known-start-v1.json",
         "4db073a8678b1f1bc92d657ddd4b64c92cbf41fd69e5449c73726c244ffda673")
 
 
-def run(*, zero_integral=False):
+def run(*, zero_integral=False, composite_controller=True):
     hold=timing.timing.prior
     out=hold.outbound
     leg=out.leg
@@ -37,12 +37,19 @@ def run(*, zero_integral=False):
         refs.append((q,v,a+carried))
     if fb.bc._digest(baseline_reference)!=fixed["command_reference_sha256"]:
         raise ValueError("Reference or integral mismatch")
+    ctrl=arm if composite_controller else access.tare.beam.section_arm(base,(50,70,fixed["controller_wall_mm"]))
+    ctrl_hash=fb.bc._digest(ctrl.model_dump(mode="json"))
+    if not composite_controller and ctrl_hash!=fixed["controller_sha256"]:
+        raise ValueError("Stock controller identity mismatch")
     history=[]
     checks=[]
     calls=0
     def inverse(q,v,a):
-        m,g,c=out.plant.plant_terms(arm,q,v,prop,.275)
-        request=m@a+g+c
+        if composite_controller:
+            m,g,c=out.plant.plant_terms(arm,q,v,prop,.275)
+            request=m@a+g+c
+        else:
+            request=access.loaded.payload.torque(ctrl,q,v,a,None,delta=delta,payload_kg=.275)
         history.append(dict(requested_nm=request.tolist(),demanded_acceleration_rad_s2=a.tolist()))
         return request
     def solve(arm,q,v,tau,density):
@@ -58,11 +65,11 @@ def run(*, zero_integral=False):
     stand=np.array(policy["policies"]["learned"]["knots"][0]["q_rad"])
     delta=access.loaded.model.yaw_delta(arm.link("base_column"),2700.)
     state,motion=access.loaded.simulate(arm,initial,refs,delta,solve,stand,steps=4,controller_payload_kg=.275,
-                                       controller_arm=arm,record_poses=True,inverse_model=inverse)
+                                       controller_arm=ctrl,record_poses=True,inverse_model=inverse)
     arrival=leg.stop.mid.leg.observe(arm,state,target)
-    config=dict(fixed,frozen_integral_rad_s2=carried.tolist(),controller_sha256=geometry["section_design_sha256"],controller_wall_mm=1.4,
+    config=dict(fixed,frozen_integral_rad_s2=carried.tolist(),controller_sha256=ctrl_hash,controller_wall_mm=1.4 if composite_controller else fixed["controller_wall_mm"],
                 cases={"composite":dict(actual_final=arrival,motion=motion)})
-    result=hold.composite_hold(config,geometry,read(*leg.extension.SOURCE),composite_controller=True)
+    result=hold.composite_hold(config,geometry,read(*leg.extension.SOURCE),composite_controller=composite_controller)
     if result["status"]!="unreached" and (result["initial_state"]!={k:arrival[k] for k in ("q_rad","v_rad_s")}
             or result["carried_integral_rad_s2"]!=carried.tolist()):
         raise ValueError("Hold did not carry the outbound state")

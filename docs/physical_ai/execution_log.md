@@ -18102,3 +18102,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [One reset at departure](pai-4-demonstrations.md#integral-history-at-departure) qualified the matched composite at hold tick 12. Next test the identical reset with the stock controller on the same composite plant to complete the controller × memory comparison.
 
 [Continuous phase bounds](pai-2-compression.md#continuous-phase-bounds) put roller 23 just above threshold. Next assess sensitivity to depth quantization with a shared grid origin and bounded bin widths. All 17 WEB reports remain New without replies on 2.0.16. No new service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Controller interaction and depth quantization
+
+[Controller and memory](pai-4-demonstrations.md#controller-model-and-integral-history) interact. Clearing the stock integral increased outbound error and failed release. Next test the matched reset at a physical 275 g with controller compensation fixed at 250 g throughout outbound and hold, preserving the successful initial state.
+
+[Shared depth rounding](pai-2-compression.md#depth-quantization-sensitivity) flipped the roller 23 decision for 23.01% of 10 µm grid offsets. Next isolate which lateral rays are necessary to reject the fit by leaving out one X column at a time at native precision. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

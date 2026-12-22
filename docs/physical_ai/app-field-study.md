@@ -1039,3 +1039,5 @@ Future APP control only · Freeze the [nine-ray translation fit](pai-2-compressi
 Future APP control only · Compare [facet rotation and translation](pai-2-compression.md#roller-facet-rotation-and-translation) against the zero-phase model on identical central and outer rays.
 
 For a future authorized APP export, recompute [continuous phase bounds](pai-2-compression.md#continuous-phase-bounds) from the APP depths. Retain an unresolved classification when the bracket spans 0.1 mm. No APP measurements yet.
+
+Preserve full precision depths before applying the [shared grid control](pai-2-compression.md#depth-quantization-sensitivity) to a future APP export. Store the bin width and origin with each derived result.

@@ -16196,3 +16196,17 @@ Let r and R bound the centered inscribed and enclosing disks. At an active upper
 We allowed a numerical margin of 10⁻⁸ mm and stopped at a 0.0001 mm gap or 2,999 evaluations. Only the suffix control reached the cap. Roller 23 exceeds the 0.1 mm criterion by less than a micrometre at the best witness. Measurement uncertainty of that scale could change the decision. This calculation describes the archived polygon model only.
 
 Run `python -m scripts.workcell_roller_phase_bound artifacts/beta/complex-workcell-001` for the [numerical brackets](workcell-roller-phase-bound-v1.json).
+
+### Depth quantization sensitivity
+
+We rounded the 21 archived target depths to the nearest bin on one shared grid and retained the original source geometry. Between successive half-bin crossings, all rounded heights move by the same amount. The free height absorbs that shift. We measured the total length of passing origin intervals divided by the bin width, excluding ties.
+
+| Bin width (µm) | Roller 23 passing origin fraction | Rollers 13, 17 and suffix control 12 |
+| ---: | ---: | ---: |
+| 1, 2, 5 | 0% each | 0% each |
+| 10 | 23.01% | 0% each |
+| 20 | 49.23% | 0% each |
+
+The original lower bound can fall by at most half the range of the rounding errors because a free vertical shift removes their midpoint. Where this bound could cross 0.1 mm, we repeated the angular search with a 0.00001 mm target gap. No interval remained unresolved. Coarse rounding can mask the near-threshold discrepancy. These fractions describe synthetic grid offsets. They do not estimate camera accuracy or WEB encoding precision.
+
+Run `python -m scripts.workcell_roller_quantization artifacts/beta/complex-workcell-001` for the [interval decisions](workcell-roller-quantization-v1.json).

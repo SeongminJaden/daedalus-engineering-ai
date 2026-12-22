@@ -503,3 +503,5 @@ WEB 400 · [Held-out roller rays](pai-2-compression.md#translation-fit-with-held
 WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-translation) failed the held-out depth criterion on all three exact-name rollers. This is a local model comparison.
 
 [Continuous phase bounds](pai-2-compression.md#continuous-phase-bounds) exclude the 0.1 mm fit for all three exact-name patches under the stated model. Offline analysis of job 400 only.
+
+[Depth quantization](pai-2-compression.md#depth-quantization-sensitivity) can mask the roller 23 discrepancy at 10 and 20 µm. Synthetic postprocessing of job 400, with no new service report.

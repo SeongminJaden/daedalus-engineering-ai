@@ -2111,3 +2111,18 @@ Could the composite arm settle with the same controller and a different initial 
 The reset met both motion and command criteria at the earliest eligible tick. Comparing both trajectories at tick 12 avoids comparing different stopping times. The intervention isolates controller memory for this initial state. Payload uncertainty, return motion and physical release remain untested.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_integral_reset` for the [paired simulation](embodiment-behavior-clone-detour-integral-reset-v1.json).
+
+### Controller model and integral history
+
+We crossed the inverse dynamics model with the integral value at departure on the same composite plant. A fourth replay cleared the stock controller integral under the same known 275 g load. The comparison uses a common 250 ms observation time after arrival.
+
+| Controller | Integral | Outbound RMS (mm) | Error at 250 ms (mm) | Release |
+| --- | --- | ---: | ---: | --- |
+| Stock | Inherited | 1.728 | 3.288 | Timeout |
+| Stock | Zero | 5.127 | 8.792 | Timeout |
+| Matched | Inherited | 4.388 | 7.577 | Timeout |
+| Matched | Zero | 0.143 | 0.046 | Tick 12 |
+
+Clearing the integral increased outbound RMS by 3.399 mm with stock dynamics and decreased it by 4.245 mm with matched dynamics. The stock reset reached the command criterion at tick 42. At tick 72 its position error was 0.456 mm and speed was 3.576 mm/s, exceeding the 1 mm/s limit. No torque clipping occurred. The controller ranking reverses with the initial integral on this single simulated trajectory. Generalization to payload errors remains open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_integral_matrix` for the [four conditions and paired differences](embodiment-behavior-clone-detour-integral-matrix-v1.json).
