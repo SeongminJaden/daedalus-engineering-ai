@@ -72,6 +72,8 @@ The [wall-corner archive](embodiment-development-wall-corners-v1.json) perturbs 
 
 The [Pareto feedback archive](embodiment-development-pareto-feedback-v1.json) runs the same source reference on the three short wall variants with matched 250 g plant/controller payloads. Preserve the common policy and reference digest separately from each changed design digest. The two integration rates are a numerical sensitivity check; a 28/28 sample pass is not continuous clearance evidence.
 
+The [feedback geometry archive](embodiment-development-feedback-geometry-v1.json) stores every initial and post-step state from the 400 Hz loaded replay and its per-state ground/stock checks. Verify the substep trace against every twentieth state in the controller tick archive. The 2.5 ms sample spacing still leaves swept clearance between states unresolved.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

@@ -234,6 +234,12 @@ The [loaded feedback archive](embodiment-development-pareto-feedback-v1.json) co
 
 All six runs complete and pass the 5 mm threshold at 28/28 samples without torque clipping or sampled joint-limit violations. The 2 mm wall requests 0.361 N·m less peak torque than the 4 mm wall. Peak task-error differences between walls are smaller than the observed integration sensitivity, so this does not establish an accuracy ranking. These are rigid simulations with exact payload knowledge; swept clearance and elastic response along the actual feedback trajectories remain unassessed. Reproduce with `python -m projects.manipulator.embodiment_development_pareto_feedback` and check with `python -m pytest -q tests/test_embodiment_development_pareto_feedback.py`.
 
+### Sampled clearance on loaded feedback trajectories
+
+The [feedback geometry archive](embodiment-development-feedback-geometry-v1.json) checks the actual 400 Hz state sequence for all three loaded Pareto-arm simulations against the existing synthetic ground, nonadjacent-link stock and pedestal boxes. Each trace contains 541 initial/post-integration states, 2.5 ms apart; 40,575 checks across the three designs had zero sampled failures. Minimum ground clearance was 126.082–126.085 mm at the final state. Minimum guarded nonadjacent box-projection margin was 73.810 mm at the initial wrist/tool pair in both pedestal and stock channels. An optional state observer was added to the simulation with capture disabled by default, preserving the prior replay archive.
+
+This checks discrete rigid configurations, not swept-volume clearance between them. Adjacent components, the payload's solid shape, cables, deformation and hardware are omitted. Reproduce with `python -m projects.manipulator.embodiment_development_feedback_geometry` and check with `python -m pytest -q tests/test_embodiment_development_feedback_geometry.py`.
+
 ## Independent Cartesian targets
 
 ```sh

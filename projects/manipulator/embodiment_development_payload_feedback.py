@@ -10,12 +10,14 @@ SOURCE=("embodiment-development-payload-screen-v1.json",
         "8f50ddbf6370ab88a75bda8f5539c318641675073d237ff4d10527892f5f2f41")
 
 
-def simulate(arm,refs,controller_mass,substeps):
+def simulate(arm,refs,controller_mass,substeps,*,observe_state=None):
     q=np.array(refs[0]["q_rad"])
     v=np.array(refs[0]["qd_rad_s"])
     solve=partial(plant.acceleration,delta=0.,payload_kg=.25)
     rows=[]
     failure=None
+    if observe_state is not None:
+        observe_state(0,q.copy(),v.copy())
     for i,r in enumerate(refs):
         xyz=forward_kinematics(arm,q).tool_position()
         row=dict(step=i,q_rad=q.tolist(),v_rad_s=v.tolist(),target_error_m=float(np.linalg.norm(xyz-r["target_m"])),
@@ -29,6 +31,8 @@ def simulate(arm,refs,controller_mass,substeps):
         row["command"]=dict(requested_nm=tau.tolist(),applied_nm=applied.tolist(),clipped=bool(np.any(applied!=tau)))
         for j in range(substeps):
             q,v=plant.fb.midpoint_step(arm,q,v,applied,.05/substeps,plant_acceleration=solve)
+            if observe_state is not None:
+                observe_state(i*substeps+j+1,q.copy(),v.copy())
             if not np.isfinite([q,v]).all() or not arm.within_limits(q,tol=0.):
                 failure=dict(step=i,substep=j+1,q_rad=q.tolist() if np.isfinite(q).all() else None)
                 break
