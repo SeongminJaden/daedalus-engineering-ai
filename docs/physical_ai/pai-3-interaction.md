@@ -688,3 +688,16 @@ Replaced the long-arm forearm's 50 × 70 mm outer tube with a counterfactual 40 
 The taller equal-mass section lowers worst stress and tip deflection at both walls but slightly raises peak torque and worst waypoint error. Every design still misses both 1 mm deadline checks, and all four remain nondominated across the five minimized objectives (also across the four mechanical metrics alone). No trial clips torque or stops at joint travel. This is a four-design screen on one held-out route with two frozen policies, not a universal ranking. The 40 × 80 mm envelope is illustrative; mounts, packaging and strength allowable are unassessed. [Replay and Pareto archive](embodiment-cartesian-shelf-shape-pareto-v1.json).
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_shape_pareto`.
+
+### Does the equal-mass section ranking survive dimensional corner offsets?
+
+Applied independent ±0.2 mm width, height and wall offsets to both tube shapes. For each of the eight corners, the archived per-design nominal root-stress wrench and distributed deflection load were frozen, and the section and inertia were recomputed. This measures section sensitivity at nominal event loads; it does not rerun the plant under tolerance-induced mass or inertia changes.
+
+| Wall | Matched corner pairs: 40 × 80 lower stress / deflection | Independent corner pairs: lower stress / deflection | Forearm mass range |
+|---|---:|---:|---:|
+| 2 mm | 8/8 / 8/8 | 48/64 / 51/64 | 209.11–255.58 g |
+| 4 mm | 8/8 / 8/8 | 48/64 / 64/64 | 426.24–471.10 g |
+
+With independent offsets, the 2 mm ranking can reverse by as much as 37.06 kPa in stress and 0.0289 µm in tip deflection. At 4 mm, stress can reverse by 7.91 kPa while the taller section retains lower deflection in all 64 cross-corner comparisons. These counts enumerate endpoint combinations only; they do not assign manufacturing probabilities. There is no intermediate-dimension guarantee, dynamic rerun, strength allowable, fit check or physical measurement. [Corner responses and all paired witnesses](embodiment-cartesian-shelf-shape-tolerance-v1.json).
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_shape_tolerance`.
