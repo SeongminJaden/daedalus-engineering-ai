@@ -4,6 +4,10 @@
 
 The primary endpoint is a finding that a GRENETA engineer can reproduce from a specific desktop build, input and preset, and that changes a robotics user's choice of asset or compression setting. Keep separate counts of distinct APP workflows completed, findings reproduced, issues acknowledged and fixes retested. The organizer determines eligibility and rank. No APP scoring weights have been verified. As of 23 December 2026, the study has recorded zero desktop optimizer runs. [Tester guide](https://app.notion.com/p/AeroPyle-Beta-Tester-Guide-42adb5e2c21a811a94a1f04bb60f2979) · [Installer and requirements](https://greneta.ai/download)
 
+## Official feature update reviewed 23 December 2026
+
+The [18 December AeroPyle v0.4.1-canary10 and WEB notice](https://greneta.ai/notice/8000000001) says Desktop keeps 3D data local and uses the local GPU, while WEB does not require a local GPU; both use the same engine. It also describes camera-file inputs for 3DGS-to-mesh, automatic view selection when camera data is absent, and a 3DGS Editor save path that does not use WEB credits. These are organizer statements, not independently verified behavior. No eligible APP host approval is recorded, and this repository currently has no source 3DGS capture bundle with camera files, so no APP test or 3DGS editor test is claimed. If source capture and redistribution rights are established, prioritize a camera-present versus camera-absent comparison and preserve the original camera bundle. The no-credit editor path may be evaluated separately in WEB after confirming the exact workflow and asset; it does not authorize an optimizer job or cloud GPU use.
+
 ## Candidate inputs
 
 Each row has a distinct question. The default workcell archive provides three sizes per row (4, 8 and 16). Sizes are controls within a family. The manifest records source measurements in metres or pixels. All geometry and images in this package are procedural and use no external assets.
