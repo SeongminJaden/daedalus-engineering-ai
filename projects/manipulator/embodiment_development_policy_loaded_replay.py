@@ -34,7 +34,9 @@ def command(request):
                 clipped_joints=(np.flatnonzero(applied!=request)+1).tolist())
 
 
-def run(arm,knots,ticks,goals,hz):
+def run(arm,knots,ticks,goals,hz,*,control_hz=CLOCK):
+    if control_hz <= 0 or hz <= 0 or hz % control_hz:
+        raise ValueError("Plant clock must be a positive multiple of controller cadence")
     q = knots[0].copy()
     v = np.zeros_like(q)
     rows, failure = [], None
@@ -43,7 +45,7 @@ def run(arm,knots,ticks,goals,hz):
         seg = min(int(np.searchsorted(ticks[1:],tick,side="right")),len(knots)-2)
         width = ticks[seg+1]-ticks[seg]
         u = (tick-ticks[seg])/width
-        qr,vr,ar = motion.quintic(knots[seg],knots[seg+1],u,width/CLOCK)
+        qr,vr,ar = motion.quintic(knots[seg],knots[seg+1],u,width/control_hz)
         if tick==ticks[-1]:
             qr=knots[-1]
         xyz = forward_kinematics(arm,q).tool_position()
@@ -56,7 +58,7 @@ def run(arm,knots,ticks,goals,hz):
         desired = ar + plant.fb.KP*(qr-q) + plant.fb.KD*(vr-v)
         tau = plant.torque(arm,q,v,desired,None,delta=0.,payload_kg=LOAD)
         row["command"] = command(tau)
-        for sub in range(hz//CLOCK):
+        for sub in range(hz//control_hz):
             q,v = plant.fb.midpoint_step(arm,q,v,np.array(row["command"]["applied_nm"]),1/hz,plant_acceleration=solve)
             if not np.isfinite([q,v]).all() or not arm.within_limits(q,tol=0.):
                 failure = dict(tick=tick,substep=sub+1,q_rad=q.tolist() if np.isfinite(q).all() else None)
