@@ -2366,3 +2366,16 @@ We repeated the two-observation fit using each simulated forearm's own CAD-deriv
 All three conditioned replays passed sampled clearance without torque clipping. The thin link had two updates of deadline margin; the thick link had eight. This supports plant-model mismatch as a cause of both endpoint timeouts in this simulated trajectory. It assumes the correct section properties are known and that fitting completes before the third command. Manufacturing variation, property uncertainty, estimator runtime and hardware performance remain unverified.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_conditioned` for the [estimates, matched inputs, closed-loop outcomes and provenance](embodiment-behavior-clone-detour-wall-conditioned-v1.json).
+
+### Sensitivity to section-property error
+
+We perturbed only the wall thickness supplied to the section-conditioned estimator by ±0.1 mm while keeping each physical plant fixed. Within each plant, the two commands and rounded observations remained identical; each candidate retained the matching section's mass, center of mass and inertia derived from its assumed CAD thickness.
+
+| Physical wall | Assumed wall −0.1 mm | Matched wall | Assumed wall +0.1 mm |
+| --- | --- | --- | --- |
+| 1.3 mm | 268.871 g · timeout | 275.292 g · release at 70 | 281.721 g · timeout |
+| 1.5 mm | 269.043 g · timeout | 275.234 g · release at 64 | 281.418 g · timeout |
+
+All six replays passed sampled clearance without torque clipping. A 0.1 mm error on either side reversed release on both endpoint plants, despite accurate section-conditioned fits at the matched thickness. The tested offsets do not locate the maximum tolerable error between 0 and 0.1 mm. These synthetic results show a narrow model-validity concern, not a manufacturing tolerance specification. Next bracket the failure boundary with intermediate thickness offsets and quantify whether online design metrology or model selection can meet the existing hold deadline.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_uncertainty` for the [six estimates, outcomes and source hashes](embodiment-behavior-clone-detour-wall-uncertainty-v1.json).
