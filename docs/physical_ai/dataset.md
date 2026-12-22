@@ -76,6 +76,8 @@ The [feedback geometry archive](embodiment-development-feedback-geometry-v1.json
 
 The [drive-demand](embodiment-development-drive-screen-v1.json) and [reflected-inertia](embodiment-development-drive-inertia-v1.json) archives attach six-joint actuator estimates to the same three design hashes, reference and frozen 250 g feedback runs. Pair records by `design_sha256` and joint ID; the inertia archive further records the catalog pairing and 400 Hz interval. These are derived engineering labels from one synthetic task, not independent episodes, physical measurements or learning data. The inertia archive holds motion fixed and must not be used as a closed-loop saturation label.
 
+The [closed-loop drive archive](embodiment-development-drive-feedback-v1.json) pairs zero-, minimum- and maximum-inertia plant runs against the same frozen policy, design, reference, payload and controller. Keep all nine run records grouped by design when splitting; they share a single task and must never be counted as independent demonstrations. Join each added inertia vector to the scalar candidate checks in the preceding archive. They are simulator outputs with idealized drive inertia only.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

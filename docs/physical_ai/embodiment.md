@@ -252,6 +252,12 @@ The [inertia archive](embodiment-development-drive-inertia-v1.json) adds motor r
 
 This is an inverse demand calculation on fixed motion. It does not rerun the controller, change trajectory or claim actual clipping. The high-inertia archetypes are illustrative catalog combinations that passed the earlier torque/speed-only filter; their result shows why drive inertia must enter the next co-design screen. Gears are ideal independent shafts, and drive housings, losses, backlash, joint coupling and real component data are absent. Reproduce with `python -m projects.manipulator.embodiment_development_drive_inertia` and check with `python -m pytest -q tests/test_embodiment_development_drive_inertia.py`.
 
+### Closed-loop tracking with reflected drive inertia
+
+The [closed-loop archive](embodiment-development-drive-feedback-v1.json) inserts each illustrative inertia vector into the plant's joint mass matrix, leaves the 250 g computed-torque controller unchanged, and replays the same references with the same 10 N·m cap. Zero-inertia controls reproduce all original sampled states and commands exactly. Minimum-inertia archetypes pass all 28 task samples on each 2/3/4 mm wall design, with peak error 4.419/4.404/4.392 mm. Maximum-inertia archetypes pass only 2/28 samples, with peak and terminal error 49.447/48.984/48.586 mm. All nine rollouts finish without torque clipping or joint-limit stops.
+
+The large fixed-motion torque demand from the previous section is not realized as a command in this unchanged feedback controller: instead, the simulated arm falls far behind the reference. This is a paired simulation sensitivity, not a validated motor model. Only an ideal joint-local diagonal inertia is added; housing mass, coupling, friction, drive compliance, speed envelopes and thermal behavior remain absent. Reproduce with `python -m projects.manipulator.embodiment_development_drive_feedback` and check with `python -m pytest -q tests/test_embodiment_development_drive_feedback.py`.
+
 ## Independent Cartesian targets
 
 ```sh
