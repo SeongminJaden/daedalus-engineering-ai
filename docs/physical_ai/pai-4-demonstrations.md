@@ -2352,3 +2352,17 @@ We replayed each archived estimate with idealized adoption immediately after the
 Two observations substantially improved nominal tracking, but released two updates later than the one-observation schedule. Endpoint walls still missed release; the thin wall's position error improved slightly, while the thick wall's worsened. All replays passed sampled clearance with no torque clipping and at least 6.323 N·m hold torque headroom. The fit is assumed available immediately after observation two; estimator runtime and online adoption are unverified. These remain simulation results and do not qualify a physical robot.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_two_replay` for the [paired trajectories and common-horizon evidence](embodiment-behavior-clone-detour-wall-two-replay-v1.json).
+
+### Section-conditioned payload model
+
+We repeated the two-observation fit using each simulated forearm's own CAD-derived rigid mass properties for the candidate grid. The physical payload stayed 275 g, the first two torques and observations stayed matched, and controller geometry remained nominal. We adopted the estimate immediately before command three.
+
+| Section | Nominal-model fit | Section-conditioned fit | Hold result: nominal / conditioned |
+| --- | ---: | ---: | --- |
+| Thin, 1.3 mm | 281.721 g | 275.292 g | Timeout / release at update 70 |
+| Nominal, 1.4 mm | 275.019 g | 275.019 g | Release at update 26 / 26 |
+| Thick, 1.5 mm | 269.043 g | 275.234 g | Timeout / release at update 64 |
+
+All three conditioned replays passed sampled clearance without torque clipping. The thin link had two updates of deadline margin; the thick link had eight. This supports plant-model mismatch as a cause of both endpoint timeouts in this simulated trajectory. It assumes the correct section properties are known and that fitting completes before the third command. Manufacturing variation, property uncertainty, estimator runtime and hardware performance remain unverified.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_conditioned` for the [estimates, matched inputs, closed-loop outcomes and provenance](embodiment-behavior-clone-detour-wall-conditioned-v1.json).
