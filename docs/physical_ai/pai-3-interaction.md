@@ -539,3 +539,18 @@ For each 40 Hz command on the development panel, the controller can compute the 
 At 800 Hz plant integration, averaging reduced the short arm’s final error from 4.687 to 1.561 mm for the teacher and from 4.531 to 1.587 mm for the clone. For the long arm the final error changed from 1.720 to 1.692 mm for the teacher and from 1.443 to 1.713 mm for the clone. All four cases lost the intermediate goal they had passed under the original controller. Neither controller clipped any torque at this duration, and the 400 Hz check preserved every verdict. Mean reference acceleration alone did not recover either deadline.
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_hold_feedforward`.
+
+### Hold-end position feedforward on the panel
+
+Three of the four design/policy pairs reached both post-start goals within 1 mm at the frozen 2× durations after changing only the reference acceleration supplied to computed torque. At each 40 Hz update the controller uses **2(q₁ − q₀ − h v₀)/h²**, where q₀ and v₀ are the current reference state, q₁ is the known reference position at the end of the upcoming hold, and h is its actual duration. Under ideal constant joint acceleration this gives the prescribed end position. The rigid plant still integrates the held torque, with current-state feedback and no waypoint reset.
+
+| Forearm / policy | Instantaneous · second / third (mm) | Velocity-targeted · second / third (mm) | Position-targeted · second / third (mm) |
+|---|---:|---:|---:|
+| Short / teacher | 0.809 / 4.687 | 1.312 / 1.561 | 0.770 / 0.865 |
+| Short / clone | 0.737 / 4.531 | 1.369 / 1.587 | 0.728 / 0.841 |
+| Long / teacher | 0.903 / 1.720 | 1.255 / 1.692 | 1.044 / 0.804 |
+| Long / clone | 0.833 / 1.443 | 1.290 / 1.713 | 0.991 / 0.793 |
+
+At 800 Hz the long clone passed its second deadline by 9.38 µm, while the long teacher missed by 44.14 µm. The 400 Hz replay retained all four verdicts. No position-targeted run clipped torque or stopped for joint travel. These are waypoint-position results on one unloaded development route. The controller previews its reference only; actual endpoint velocity, continuous tracking, collision clearance and hardware performance have no pass verdict here. [Paired trials and source hashes](embodiment-cartesian-position-feedforward-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_position_feedforward`.

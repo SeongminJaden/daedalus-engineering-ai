@@ -151,6 +151,8 @@ Uniformly doubling and quadrupling those segment times recovered the intermediat
 
 At the same 2× durations, averaging the reference acceleration across each upcoming 40 Hz command hold improved the short-arm final error to 1.56–1.59 mm. All four cases then missed the intermediate goal, and none met both 1 mm deadlines. The long teacher improved slightly while the long clone worsened. This reference-only feedforward change did not clip torque or trigger a travel stop at either plant rate; see the [paired hold-averaging replay](docs/physical_ai/embodiment-cartesian-hold-feedforward-v1.json).
 
+Targeting the reference position at the end of each upcoming hold then passed both 1 mm deadlines for three of four paired cases at the same 2× durations. The long teacher missed its intermediate goal by 0.044 mm; the long clone passed by 0.009 mm. Both plant rates agreed, with no torque clipping or joint-travel stop. This is a narrow simulated result on one development route, not a general timing guarantee; see the [position-targeted replay](docs/physical_ai/embodiment-cartesian-position-feedforward-v1.json).
+
 **Example design decision.** Can a six-axis arm hold 3 kg in both an
 extended and a bent pose? Run the following static screen with illustrative
 joint output limits in N·m, ordered from the base to the tool.
