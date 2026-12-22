@@ -258,6 +258,10 @@ The [closed-loop archive](embodiment-development-drive-feedback-v1.json) inserts
 
 The large fixed-motion torque demand from the previous section is not realized as a command in this unchanged feedback controller: instead, the simulated arm falls far behind the reference. This is a paired simulation sensitivity, not a validated motor model. Only an ideal joint-local diagonal inertia is added; housing mass, coupling, friction, drive compliance, speed envelopes and thermal behavior remain absent. Reproduce with `python -m projects.manipulator.embodiment_development_drive_feedback` and check with `python -m pytest -q tests/test_embodiment_development_drive_feedback.py`.
 
+### Drive-body mass at joint origins
+
+The [drive-body archive](embodiment-development-drive-body-v1.json) adds the generic catalog motor and gearbox masses as point masses on their parent links at the six joint origins. The first mass is ground-fixed. This deliberately uses the catalog's available mass values without inventing centre-of-mass offsets or body tensors; reflected shaft inertia is zero in this experiment. With the same 250 g payload, task, controller and torque cap, all zero-mass runs reproduce the prior 28 states and commands exactly. The minimum-mass selections total 4.1 kg including 0.65 kg fixed to ground. All three runs finish, but only 2/28 samples remain within 5 mm; terminal error is 309.1, 349.1 and 313.9 mm for 2, 3 and 4 mm walls. The maximum selections total 13.8 kg including 2.3 kg ground-fixed and hit joint travel limits after 1.100, 0.715 and 0.7175 s. This is highly sensitive to the assumed point locations, not evidence about actual motor mounts. Mount geometry, centre-of-mass offsets, intrinsic tensors, cables, friction and hardware remain unmodeled. Reproduce with `python -m projects.manipulator.embodiment_development_drive_body` and check with `python -m pytest -q tests/test_embodiment_development_drive_body.py`.
+
 ## Independent Cartesian targets
 
 ```sh

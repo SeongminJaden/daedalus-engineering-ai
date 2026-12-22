@@ -28,8 +28,8 @@ def plant_solver(inertia):
     return acceleration
 
 
-def simulate(arm, refs, inertia):
-    solve = plant_solver(inertia)
+def simulate(arm, refs, inertia, *, plant_acceleration=None):
+    solve = plant_solver(inertia) if plant_acceleration is None else plant_acceleration
     q, v = np.array(refs[0]["q_rad"]), np.array(refs[0]["qd_rad_s"])
     rows = []
     failure = None

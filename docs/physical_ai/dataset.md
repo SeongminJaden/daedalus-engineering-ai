@@ -78,6 +78,8 @@ The [drive-demand](embodiment-development-drive-screen-v1.json) and [reflected-i
 
 The [closed-loop drive archive](embodiment-development-drive-feedback-v1.json) pairs zero-, minimum- and maximum-inertia plant runs against the same frozen policy, design, reference, payload and controller. Keep all nine run records grouped by design when splitting; they share a single task and must never be counted as independent demonstrations. Join each added inertia vector to the scalar candidate checks in the preceding archive. They are simulator outputs with idealized drive inertia only.
 
+The [drive-body archive](embodiment-development-drive-body-v1.json) pairs generic drive masses with the same three designs and task. Masses are represented as point masses at the parent link's joint origin, with the first mass fixed to ground and zero shaft inertia. Preserve the zero-mass exact-reproduction controls and retain all 18 treatment runs by design/task group. These assumed placements are simulation conditions, not measured motor mount properties or independent episodes.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.
