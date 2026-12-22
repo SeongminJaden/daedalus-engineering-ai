@@ -18048,3 +18048,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Wrist screening](pai-4-demonstrations.md#wrist-rib-width-sensitivity) selected 12.5 mm on the tested grid. Next evaluate 12 and 12.5 mm ribs across full archived substep loads rather than the eight forearm witnesses, preserving trace identities and peak locations before redesign dynamics.
 
 [Overhead roller checks](pai-2-compression.md#camera-detection-of-roller-pivot-errors) missed nine injected axis errors. Next compare absolute depth with roller depth relative to the two fixed pin patches under shared sensor bias. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Full wrist histories and paired pin depth
+
+[Full trace replay](pai-4-demonstrations.md#full-wrist-load-histories) reproduced the 49.303 MPa peak over 2,828 original substeps for the 12.5 mm rib. Next construct composite forearm mass, center of mass and inertia from trimmed tube, inserts, ribs and explicit provisional hardware locations. Verify mass closure and tensor validity before coupled dynamics.
+
+[Paired pin depths](pai-2-compression.md#fixed-pins-as-depth-references) canceled common bias at the tighter gate. Next measure tolerance to a missing or biased single pin and compare abstention with a one-pin fallback. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

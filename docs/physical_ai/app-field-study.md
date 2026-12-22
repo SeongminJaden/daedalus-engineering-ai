@@ -1021,3 +1021,5 @@ Future APP control only · Freeze the [deck protocol](pai-2-compression.md#deck-
 Future APP control only · Compare the [24 roller axes](pai-2-compression.md#roller-pivots-in-shared-geometry) with original stationary pin centers after decoding node transforms. Keep injected pivot faults separate.
 
 Future APP control only · Record the [roller depth and owner checks](pai-2-compression.md#camera-detection-of-roller-pivot-errors) separately from decoded axis positions. Preserve misses as well as flags.
+
+Future APP control only · Verify ownership at both pin patches before applying the [paired depth check](pai-2-compression.md#fixed-pins-as-depth-references). Record any missing reference.

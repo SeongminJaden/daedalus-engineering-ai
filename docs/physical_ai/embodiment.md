@@ -3678,3 +3678,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Stepped rib load transfer](pai-4-demonstrations.md#stepped-rib-load-transfer) identifies the wrist-axis section as the governing cut under the archived 275 g witnesses.
 
 [Wrist rib width sensitivity](pai-4-demonstrations.md#wrist-rib-width-sensitivity) motivates full trajectory replay because the 12.5 mm candidate retains only 0.697 MPa of nominal stress margin.
+
+[Full wrist load histories](pai-4-demonstrations.md#full-wrist-load-histories) retain the original rigid plants and separate load replay from future coupled redesign dynamics.

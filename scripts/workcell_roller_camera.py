@@ -11,7 +11,7 @@ ROOT = pivot.ROOT
 PARENT = "c4d2e17cfc2523de56b14b93351eb38f321ae5cb0910af3cd528514e06e5c526"
 
 
-def observe(data, points, axes, angle, wrong=False):
+def observe(data, points, axes, angle, wrong=False, *, queries=None):
     scene = pivot.load(data)
     for (name, _, _), axis in zip(points, axes, strict=True):
         tf, key = scene.graph[name]
@@ -21,10 +21,10 @@ def observe(data, points, axes, angle, wrong=False):
         motion[:2, :2] = pivot.turn(np.eye(2), np.zeros(2), angle).T
         motion[:2, 3] = center - motion[:2, :2] @ center
         scene.graph.update(frame_to=name, matrix=tf @ motion, geometry=key)
-    return sample(scene, points=points)
+    return sample(scene, points=points if queries is None else queries)
 
 
-def study():
+def inputs():
     raw = (ROOT / "workcell-roller-pivot-v1.json").read_bytes()
     if sha256(raw).hexdigest() != PARENT:
         raise ValueError("Changed pivot baseline")
@@ -41,6 +41,11 @@ def study():
     scene = pivot.load(flat)
     axes = [np.mean([scene.geometry[f"pin-{i:02d}-{j}"].bounds.mean(axis=0)[:2]
                      for j in (0, 1)], axis=0) for i in range(len(points))]
+    return parent, flat, shared, points, axes
+
+
+def study():
+    parent, flat, shared, points, axes = inputs()
     rows = []
     for angle in (.05, 1.):
         ref, owners = observe(flat, points, axes, angle)

@@ -1976,3 +1976,18 @@ Holding the elbow and the 3 mm wrist rib thickness fixed, we varied the stepped 
 The 12.5 mm rib leaves 3.75 mm per side within the assumed hub and 20.25 mm per side in the channel. At the thick-wall endpoint the 60 × 100, 70 × 90 and 70 × 100 mm tubes retain 1.797, 2.790 and 10.854 g respectively. In 6,399 outside-hub wrist checks, minimum guarded separation remained 2.500 mm. Inside the cube the connector still overlaps wrist stock. Section stresses exclude stress concentrations and torsional shear. Full trajectory loads and attachment details remain open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_rib_width` for the [width grid and replay](embodiment-behavior-clone-detour-rib-width-v1.json).
+
+### Full wrist load histories
+
+We reconstructed four original rigid-plant trajectories at 192 Hz and verified their trace hashes, stage boundaries and final states. The 12.5 mm rib stayed below both illustrative thresholds across 2,828 substep starts for every candidate forearm and tube wall variant. The 12 mm control exceeded 50 MPa for most of each 275 g trajectory.
+
+| Original wall | Payload | Samples | 12 mm exceedances | 12.5 mm peak normal stress |
+| --- | ---: | ---: | ---: | ---: |
+| 2 mm | 225 g | 648 | 0 | 45.521 MPa |
+| 2 mm | 275 g | 668 | 536 | 49.303 MPa |
+| 3 mm | 225 g | 752 | 0 | 45.474 MPa |
+| 3 mm | 275 g | 760 | 736 | 49.215 MPa |
+
+Peak normal stress and transverse shear (0.209 MPa) for the wider rib occurred at outbound substep 8, 41.7 ms into the original 2 mm, 275 g case. The full histories reproduced the earlier witness maxima. The new geometry still uses original wrist loads. A coupled model must update mass distribution and inertia before drawing conclusions about controller performance. The section model omits torsional shear, local concentrations and attachment compliance.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_rib_trace` for the [trace identities and peak wrenches](embodiment-behavior-clone-detour-rib-trace-v1.json).

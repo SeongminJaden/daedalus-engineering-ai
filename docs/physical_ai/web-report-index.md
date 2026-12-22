@@ -485,3 +485,5 @@ WEB 400 · [Deck protocol](pai-2-compression.md#deck-reference-decision-protocol
 Shared workcell · [Roller pivots](pai-2-compression.md#roller-pivots-in-shared-geometry) establish an offline transform control for a future export. No service failure observed or reported.
 
 Shared workcell · [Overhead roller control](pai-2-compression.md#camera-detection-of-roller-pivot-errors) missed nine injected misalignments at 0.05°. Offline only.
+
+Shared workcell · [Fixed pin references](pai-2-compression.md#fixed-pins-as-depth-references) cancel an injected additive camera bias on synthetic inputs. No service issue filed.

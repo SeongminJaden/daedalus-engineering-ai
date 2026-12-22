@@ -1,0 +1,3492 @@
+{
+  "bridge_sha256": "e50d7931699bd8b3dd4e7ff9735eb84041d3e139b5d507bb297f49bb1c3a45fd",
+  "cases": [
+    {
+      "case": "2mm_225",
+      "evaluated": [
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47418784.13705582,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206528.65703692072,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45521465.94742164,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198267.51075544386,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47418784.13705582,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206528.65703692072,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45521465.94742164,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198267.51075544386,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47418784.13705582,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206528.65703692072,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45521465.94742164,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198267.51075544386,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47418784.13705582,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206528.65703692072,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45521465.94742164,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198267.51075544386,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47418784.13705582,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206528.65703692072,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45521465.94742164,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198267.51075544386,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47418784.13705582,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206528.65703692072,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45521465.94742164,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198267.51075544386,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47418784.13705582,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206528.65703692072,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45521465.94742164,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198267.51075544386,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47418784.13705582,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206528.65703692072,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45521465.94742164,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198267.51075544386,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47418784.13705582,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206528.65703692072,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45521465.94742164,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198267.51075544386,
+              "wrist_force_n": [
+                -4.380895953003174,
+                -4.956687756152433,
+                0.0003552936780912125
+              ],
+              "wrist_moment_nm": [
+                0.0010627952848902443,
+                -0.001214989682777488,
+                -0.8507940717677059
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        }
+      ],
+      "original_wall_mm": 2,
+      "payload_g": 225,
+      "plant_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "sample_count": 648,
+      "stages": {
+        "destination": {
+          "commands": 51,
+          "end_substep_exclusive": 648,
+          "first_substep": 444,
+          "torque_sha256": "a2fcb60a9a84a80f309fb06eb565cfef2d7be899c4bd9ab69332574c7bc1a0d0",
+          "verified_boundaries": 52
+        },
+        "first_hold": {
+          "commands": 61,
+          "end_substep_exclusive": 344,
+          "first_substep": 100,
+          "torque_sha256": "880496d216f14eb8460808c2cf9614e28d074eedfa60bc6514b9ad78fa1724b6",
+          "verified_boundaries": 62
+        },
+        "inbound": {
+          "commands": 25,
+          "end_substep_exclusive": 444,
+          "first_substep": 344,
+          "torque_sha256": "8d4e5c7033b62705169a89be6fb1c4aafd01027970ccdda4a7e0d753d2056dc5",
+          "verified_boundaries": 26
+        },
+        "outbound": {
+          "commands": 25,
+          "end_substep_exclusive": 100,
+          "first_substep": 0,
+          "torque_sha256": "aba081319abae5d8665e3276db27ea463e1cf681dd5a43a800731e385e0334ce",
+          "verified_boundaries": 26
+        }
+      },
+      "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+    },
+    {
+      "case": "2mm_275",
+      "evaluated": [
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 536,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51357273.03404894,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217646.27267286732,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49302671.67558358,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208940.4217659526,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 536,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51357273.03404894,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217646.27267286732,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49302671.67558358,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208940.4217659526,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 536,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51357273.03404894,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217646.27267286732,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49302671.67558358,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208940.4217659526,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 536,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51357273.03404894,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217646.27267286732,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49302671.67558358,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208940.4217659526,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 536,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51357273.03404894,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217646.27267286732,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49302671.67558358,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208940.4217659526,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 536,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51357273.03404894,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217646.27267286732,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49302671.67558358,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208940.4217659526,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 536,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51357273.03404894,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217646.27267286732,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49302671.67558358,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208940.4217659526,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 536,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51357273.03404894,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217646.27267286732,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49302671.67558358,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208940.4217659526,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 536,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51357273.03404894,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217646.27267286732,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49302671.67558358,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208940.4217659526,
+              "wrist_force_n": [
+                -4.646246264529252,
+                -5.223493582658511,
+                0.013311527305708249
+              ],
+              "wrist_moment_nm": [
+                0.0005820695688674542,
+                -0.004080991445329925,
+                -0.9216736504293346
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        }
+      ],
+      "original_wall_mm": 2,
+      "payload_g": 275,
+      "plant_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "sample_count": 668,
+      "stages": {
+        "destination": {
+          "commands": 54,
+          "end_substep_exclusive": 668,
+          "first_substep": 452,
+          "torque_sha256": "1832c0a549b0814b53c4f198b584729f27e5dba312cf12d3d0be2f96c9634687",
+          "verified_boundaries": 55
+        },
+        "first_hold": {
+          "commands": 63,
+          "end_substep_exclusive": 352,
+          "first_substep": 100,
+          "torque_sha256": "f6d7272df6a1d2f1a4c44cde4abcc28a868a6eb43924d8ce5dc3537b080b9892",
+          "verified_boundaries": 64
+        },
+        "inbound": {
+          "commands": 25,
+          "end_substep_exclusive": 452,
+          "first_substep": 352,
+          "torque_sha256": "e92feb857869da8e5278e7fb2f357a52b8fc844b197f00ce51c96bb1c1dffa15",
+          "verified_boundaries": 26
+        },
+        "outbound": {
+          "commands": 25,
+          "end_substep_exclusive": 100,
+          "first_substep": 0,
+          "torque_sha256": "3ec6cfdbd91c3f68169a6114012d4772bc2df9fc68c3822be61048c7ac08623f",
+          "verified_boundaries": 26
+        }
+      },
+      "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+    },
+    {
+      "case": "3mm_225",
+      "evaluated": [
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47369538.966892175,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206636.148344123,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45474146.71638151,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198370.70241035806,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47369538.966892175,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206636.148344123,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45474146.71638151,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198370.70241035806,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47369538.966892175,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206636.148344123,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45474146.71638151,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198370.70241035806,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47369538.966892175,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206636.148344123,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45474146.71638151,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198370.70241035806,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47369538.966892175,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206636.148344123,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45474146.71638151,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198370.70241035806,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47369538.966892175,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206636.148344123,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45474146.71638151,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198370.70241035806,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47369538.966892175,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206636.148344123,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45474146.71638151,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198370.70241035806,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47369538.966892175,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206636.148344123,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45474146.71638151,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198370.70241035806,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 47369538.966892175,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 206636.148344123,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 45474146.71638151,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 3,
+              "time_s": 0.015625,
+              "value": 198370.70241035806,
+              "wrist_force_n": [
+                -4.3749338106906315,
+                -4.959267537726403,
+                0.0004727471646425147
+              ],
+              "wrist_moment_nm": [
+                0.0011450471905654924,
+                -0.0013190428457203964,
+                -0.8498858058375545
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        }
+      ],
+      "original_wall_mm": 3,
+      "payload_g": 225,
+      "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "sample_count": 752,
+      "stages": {
+        "destination": {
+          "commands": 69,
+          "end_substep_exclusive": 752,
+          "first_substep": 476,
+          "torque_sha256": "3387538a63088b6700a57c4796114998461bfc878fac84580aba6f63b8657e57",
+          "verified_boundaries": 70
+        },
+        "first_hold": {
+          "commands": 69,
+          "end_substep_exclusive": 376,
+          "first_substep": 100,
+          "torque_sha256": "8ff7d62f68d04c983e561f89687cd563498ba7c5a4c72a1ad954e4bc3307c910",
+          "verified_boundaries": 70
+        },
+        "inbound": {
+          "commands": 25,
+          "end_substep_exclusive": 476,
+          "first_substep": 376,
+          "torque_sha256": "f20174f80bfd1edbf96525501ea3cd826f377d413dd1eb73a33223ea83f45c20",
+          "verified_boundaries": 26
+        },
+        "outbound": {
+          "commands": 25,
+          "end_substep_exclusive": 100,
+          "first_substep": 0,
+          "torque_sha256": "bd9cf1f673a34d3f46fa4ea49e84aa8c2e5d1f6ff1b6c7e8f9ff7aff252cd2fc",
+          "verified_boundaries": 26
+        }
+      },
+      "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+    },
+    {
+      "case": "3mm_275",
+      "evaluated": [
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 736,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51265749.60532133,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217545.56149754862,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49214757.15971806,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208843.73903764668,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 736,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51265749.60532133,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217545.56149754862,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49214757.15971806,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208843.73903764668,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 736,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51265749.60532133,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217545.56149754862,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "2b79025c9442aac7ffc5229c876614f96596c17a798be33304cb215bf15c2d42",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49214757.15971806,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208843.73903764668,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 736,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51265749.60532133,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217545.56149754862,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49214757.15971806,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208843.73903764668,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 736,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51265749.60532133,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217545.56149754862,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49214757.15971806,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208843.73903764668,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 736,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51265749.60532133,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217545.56149754862,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "9c55a71be354513429e61b0791ae0b907a072a1d3683b6e84737024594b73bba",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49214757.15971806,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208843.73903764668,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 736,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51265749.60532133,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217545.56149754862,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49214757.15971806,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208843.73903764668,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "nominal",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 736,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51265749.60532133,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217545.56149754862,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49214757.15971806,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208843.73903764668,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thick",
+          "width_mm": 12.5
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 736,
+            "transverse_shear_pa": 0
+          },
+          "passes": false,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 51265749.60532133,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 217545.56149754862,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.0
+        },
+        {
+          "design_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+          "failed_substeps": {
+            "normal_pa": 0,
+            "transverse_shear_pa": 0
+          },
+          "passes": true,
+          "peaks": {
+            "normal_pa": {
+              "cut": "axis_leg_top",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 49214757.15971806,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            },
+            "transverse_shear_pa": {
+              "cut": "ligament_left",
+              "stage": "outbound",
+              "substep": 8,
+              "time_s": 0.041666666666666664,
+              "value": 208843.73903764668,
+              "wrist_force_n": [
+                -4.647925101079352,
+                -5.221076864047468,
+                0.013170581751260782
+              ],
+              "wrist_moment_nm": [
+                0.0006796151070506838,
+                -0.004131384057471544,
+                -0.9200030506869977
+              ]
+            }
+          },
+          "wall_case": "thin",
+          "width_mm": 12.5
+        }
+      ],
+      "original_wall_mm": 3,
+      "payload_g": 275,
+      "plant_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "sample_count": 760,
+      "stages": {
+        "destination": {
+          "commands": 71,
+          "end_substep_exclusive": 760,
+          "first_substep": 476,
+          "torque_sha256": "53b77122ab5af19fc7b22df8893d3712f56b8c93fd06ebe1a8b52e291646c087",
+          "verified_boundaries": 72
+        },
+        "first_hold": {
+          "commands": 69,
+          "end_substep_exclusive": 376,
+          "first_substep": 100,
+          "torque_sha256": "842b5ee3f8ef78f7ef0a6b1d5025b39ab7857b0da2548dac3f22936eb99443b1",
+          "verified_boundaries": 70
+        },
+        "inbound": {
+          "commands": 25,
+          "end_substep_exclusive": 476,
+          "first_substep": 376,
+          "torque_sha256": "9d9f0b0eb58a6855e9eb905852ca9de51ad669c473d3148b8e7e84414d5a3f62",
+          "verified_boundaries": 26
+        },
+        "outbound": {
+          "commands": 25,
+          "end_substep_exclusive": 100,
+          "first_substep": 0,
+          "torque_sha256": "6a20f041f9d6a1502606ebadb93b02aefe1e2302e314ab94e1684f8723010990",
+          "verified_boundaries": 26
+        }
+      },
+      "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+    }
+  ],
+  "content_sha256": "a2d36508bf50af8cad4f1ebfb8ee1389dbd7ba7b777e9ec896eb59e6f8333d38",
+  "limits_pa": {
+    "normal_pa": 50000000.0,
+    "transverse_shear_pa": 250000.0
+  },
+  "original_trace_archive_sha256": "a2afbae2d46e47ec57ce00e2a878a544c6498c05d00308d3e3cc77074bffca43",
+  "schema": "daedalus.bc_detour_rib_trace.v1",
+  "scope": "Pin original rigid traces and eight original load witnesses. Instantaneous wrist wrenches at every right-hand plant substep start for original 2/3 mm plants carrying 225/275 g. Candidate geometry changes only nominal rib section response; assumes clamped seat and full wrist wrench. No remodeled inertia, torsional stress, concentrations, vibration, intersample bound or physical strength qualification.",
+  "source_sha256": "758721f222c25ff8bcd84e504deccb1cf36c7a8a17da7611dc59d75643214332",
+  "stage_archives": {
+    "destination": "bc4ef38a2ae751999203a102a0d54d79f56082aab687dbce6ba85334a11d2ec4",
+    "first_hold": "5ea4b503ddaf469f3e4e5c3b243a445c2b675eb745798e7cba3dbbc5bdb788a2",
+    "inbound": "ad625a5e6eb35a8b4d737ecb721a714acad49089ba508f4bcdb5502abe0cd48f",
+    "outbound": "abda2a5e1dab40ae911b8a48f3782ff3dbcf8f076a3f7242085f32450bdedcbb"
+  }
+}

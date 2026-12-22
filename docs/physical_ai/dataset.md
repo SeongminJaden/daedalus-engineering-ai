@@ -1566,3 +1566,5 @@ The [stepped wrist comparison](embodiment-behavior-clone-detour-stepped-rib-v1.j
 The [rib load archive](embodiment-behavior-clone-detour-rib-load-v1.json) links eight historical response witnesses to section stresses. These are conditional calculations on existing loads.
 
 The [wrist width grid](embodiment-behavior-clone-detour-rib-width-v1.json) retains failed widths and replays the first passing width on frozen poses. Each width shares the original eight load witnesses.
+
+The [full wrist trace comparison](embodiment-behavior-clone-detour-rib-trace-v1.json) applies 18 section variants to each original trajectory. All variants share the four source histories and do not count as independent episodes.

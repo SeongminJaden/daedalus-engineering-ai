@@ -16073,3 +16073,18 @@ We compared nine overhead rays per roller against correctly driven flat geometry
 Rollers 03 through 11 escaped detection at 0.05°. Correctly transformed shared geometry produced zero flags at either angle. This idealized camera comparison isolates a mismatch between the depth and alignment thresholds. No service output enters the experiment.
 
 Run `python -m scripts.workcell_roller_camera` for the [paired depth checks](workcell-roller-camera-v1.json).
+
+### Fixed pins as depth references
+
+At each of nine roller patch offsets we subtracted the average depth change at the matching offsets on both fixed pins. The test applies one shared depth bias to the candidate camera. Each bias covers 96 comparisons across two angles, correct and incorrect pivots and 24 rollers. Of these, 44 exceed the independent 0.1 mm axis threshold and 52 are aligned.
+
+| Depth rule | −0.6 mm bias | Zero bias | +0.6 mm bias |
+| --- | ---: | ---: | ---: |
+| Absolute, 0.5 mm | 0 / 52 | 9 / 0 | 22 / 52 |
+| Paired pins, 0.5 mm | 9 / 0 | 9 / 0 | 9 / 0 |
+| Absolute, 0.1 mm | 0 / 52 | 0 / 0 | 5 / 52 |
+| Paired pins, 0.1 mm | 0 / 0 | 0 / 0 | 0 / 0 |
+
+Entries give misses / false alarms. Pin subtraction cancels a common additive bias algebraically. Tightening the threshold accounts for the remaining nine recoveries. This control assumes both pin patches are present and correctly registered. A single pin error contributes half its magnitude to the corrected depth.
+
+Run `python -m scripts.workcell_roller_datum` for the [per-condition error indices](workcell-roller-datum-v1.json).
