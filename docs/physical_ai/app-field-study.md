@@ -1027,3 +1027,5 @@ Future APP control only · Verify ownership at both pin patches before applying 
 Future APP control only · Keep [one-pin fallback results](pai-2-compression.md#a-missing-or-biased-pin) separate from paired depth checks. Record abstentions when pin patches are absent.
 
 Future APP control only · Apply [bounded pin uncertainty](pai-2-compression.md#bounded-pin-uncertainty) with both pins uncertain unless a separate calibration establishes an exact reference.
+
+Future APP control only · Apply the [WEB 400 availability criteria](pai-2-compression.md#reference-availability-on-web-400) before reporting roller depth. Record exact names and suffix controls separately.

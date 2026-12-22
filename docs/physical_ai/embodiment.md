@@ -3684,3 +3684,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Composite forearm inertia](pai-4-demonstrations.md#composite-forearm-inertia) supplies nine rigid-body parameter sets for controlled dynamic comparisons.
 
 [Composite rigid body checks](pai-4-demonstrations.md#composite-rigid-body-model) establish numerical agreement at archived states before closed-loop comparison.
+
+[Paired outbound tracking](pai-4-demonstrations.md#paired-outbound-tracking) compares the original and composite forearm under one frozen controller and a shared payload mismatch.

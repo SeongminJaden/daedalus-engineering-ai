@@ -1572,3 +1572,5 @@ The [full wrist trace comparison](embodiment-behavior-clone-detour-rib-trace-v1.
 The [composite archive](embodiment-behavior-clone-detour-composite-v1.json) retains each solid and provisional point mass in forearm coordinates. Tube section hashes identify the parent geometry. Use the assembly record and wall case to distinguish inertial variants.
 
 The [composite model checks](embodiment-behavior-clone-detour-composite-plant-v1.json) pair nine inertial parameter hashes with eight archived states each. The 72 evaluations reuse the original histories.
+
+The [outbound pair](embodiment-behavior-clone-detour-composite-replay-v1.json) holds reference, controller and starting state fixed. It reuses the original control and adds a simulated composite trajectory with separate applied torque history.

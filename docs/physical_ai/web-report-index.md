@@ -491,3 +491,5 @@ Shared workcell · [Fixed pin references](pai-2-compression.md#fixed-pins-as-dep
 Shared workcell · [Missing pin controls](pai-2-compression.md#a-missing-or-biased-pin) quantify the reduced depth margin with a single reference. Offline only.
 
 Shared workcell · [Bounded pin uncertainty](pai-2-compression.md#bounded-pin-uncertainty) quantifies abstentions under coherent depth errors. Offline only.
+
+WEB 400 · [Reference availability](pai-2-compression.md#reference-availability-on-web-400) shows how pin loss prevents paired calibration at all 24 rollers. Attached to the existing evidence chain only.

@@ -18066,3 +18066,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Composite plant](pai-4-demonstrations.md#composite-rigid-body-model) passed 72 state checks. Next perform a paired short closed-loop replay under identical commands, initial conditions and payload on the original and nominal 70 × 100 × 1.4 mm composite plant. Retain controller mismatch, tracking and actuator evidence.
 
 [Pin uncertainty](pai-2-compression.md#bounded-pin-uncertainty) produced two abstentions in 96 comparisons with both references bounded by 50 µm. Next compare the offline detector with the existing WEB 400 export using original roller locations and verified pin ownership. Keep absent pins distinct from measured offsets. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Paired outbound tracking and WEB reference availability
+
+[Composite replay](pai-4-demonstrations.md#paired-outbound-tracking) reduced RMS position error from 10.062 to 8.636 mm at 275 g in one outbound leg. Both plants retained nonzero arrival speed. Next continue the matched first hold from each exact arrival with the archived controller, preserving settling and torque diagnostics.
+
+[WEB 400 roller references](pai-2-compression.md#reference-availability-on-web-400) yielded no complete pairs and three exact-name one-pin flags. Next separate roller and pin contributions to those residuals with independent deck references. Keep the suffix case separate. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

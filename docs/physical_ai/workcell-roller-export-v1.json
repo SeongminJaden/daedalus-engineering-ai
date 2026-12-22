@@ -1,0 +1,684 @@
+{
+  "schema": "daedalus.roller_export.v1",
+  "parent_sha256": "873f11bb416bc0e4082ade90cf5521b2c3b233466dc1ba8a77ba79797c4fc297",
+  "labels_sha256": "90c1c15ced9b658ea904ef315680374547ce4fd76d9090738432de5aa13cd84a",
+  "cases": [
+    {
+      "roller": 0,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-00"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.10408627705709
+    },
+    {
+      "roller": 1,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-01"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 45.9824356588206
+    },
+    {
+      "roller": 2,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-02"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.02525495143994
+    },
+    {
+      "roller": 3,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-03"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 45.98278224396479
+    },
+    {
+      "roller": 4,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-04"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.02344751048981
+    },
+    {
+      "roller": 5,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-05"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.097749179756505
+    },
+    {
+      "roller": 6,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-06"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 45.98100885982837
+    },
+    {
+      "roller": 7,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-07"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.10083866353221
+    },
+    {
+      "roller": 8,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-08"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 45.98187295244727
+    },
+    {
+      "roller": 9,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-09"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.02537900534165
+    },
+    {
+      "roller": 10,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-10"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.021439835236876
+    },
+    {
+      "roller": 11,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-11"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 45.98006642720953
+    },
+    {
+      "roller": 12,
+      "roller_suffix_control": {
+        "reference_count": 1,
+        "peak_mm": 0.3951854745335437,
+        "decision": "flag"
+      },
+      "owners": [
+        [
+          "roller-12_1"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "pin-12-1"
+        ]
+      ],
+      "retained": [
+        false,
+        true
+      ],
+      "valid": [
+        false,
+        false,
+        true
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 22.96361778139805
+    },
+    {
+      "roller": 13,
+      "roller_suffix_control": {
+        "reference_count": 1,
+        "peak_mm": 0.2916554058848275,
+        "decision": "flag"
+      },
+      "owners": [
+        [
+          "roller-13"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "pin-13-1"
+        ]
+      ],
+      "retained": [
+        false,
+        true
+      ],
+      "valid": [
+        true,
+        false,
+        true
+      ],
+      "paired": null,
+      "available": {
+        "reference_count": 1,
+        "peak_mm": 0.2916554058848275,
+        "decision": "flag"
+      },
+      "unfiltered_peak_mm": 23.136294724848295
+    },
+    {
+      "roller": 14,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-14"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 45.97465326786065
+    },
+    {
+      "roller": 15,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-15"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 45.982594682302704
+    },
+    {
+      "roller": 16,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-16"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.100427991893845
+    },
+    {
+      "roller": 17,
+      "roller_suffix_control": {
+        "reference_count": 1,
+        "peak_mm": 0.34649824106192106,
+        "decision": "flag"
+      },
+      "owners": [
+        [
+          "roller-17"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "pin-17-1"
+        ]
+      ],
+      "retained": [
+        false,
+        true
+      ],
+      "valid": [
+        true,
+        false,
+        true
+      ],
+      "paired": null,
+      "available": {
+        "reference_count": 1,
+        "peak_mm": 0.34649824106192106,
+        "decision": "flag"
+      },
+      "unfiltered_peak_mm": 23.164830804120186
+    },
+    {
+      "roller": 18,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-18"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.02411091348391
+    },
+    {
+      "roller": 19,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-19"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 45.98266511236015
+    },
+    {
+      "roller": 20,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-20"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.02269841340589
+    },
+    {
+      "roller": 21,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-21"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 46.02398574393707
+    },
+    {
+      "roller": 22,
+      "roller_suffix_control": null,
+      "owners": [
+        [
+          "roller-22"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "bench"
+        ]
+      ],
+      "retained": [
+        false,
+        false
+      ],
+      "valid": [
+        true,
+        false,
+        false
+      ],
+      "paired": null,
+      "available": null,
+      "unfiltered_peak_mm": 45.98171808443574
+    },
+    {
+      "roller": 23,
+      "roller_suffix_control": {
+        "reference_count": 1,
+        "peak_mm": 0.17212267910959866,
+        "decision": "flag"
+      },
+      "owners": [
+        [
+          "roller-23"
+        ],
+        [
+          "bench"
+        ],
+        [
+          "pin-23-1"
+        ]
+      ],
+      "retained": [
+        false,
+        true
+      ],
+      "valid": [
+        true,
+        false,
+        true
+      ],
+      "paired": null,
+      "available": {
+        "reference_count": 1,
+        "peak_mm": 0.17212267910959866,
+        "decision": "flag"
+      },
+      "unfiltered_peak_mm": 23.13621230234336
+    }
+  ],
+  "scope": "Static archived WEB 400. Nine matching owners and finite depths per patch plus three-section pin retention required. Null means unavailable. Roller suffix control normalizes numeric mesh suffixes only. 0.1 mm depth gate with 0.05 mm bounded datum error. Unfiltered peak deliberately ignores ownership. No inference of true shaft alignment or physical bearing fit."
+}

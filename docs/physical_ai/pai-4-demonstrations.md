@@ -2013,3 +2013,20 @@ The candidate model subtracts the original forearm contribution and adds the com
 Independent component quadrature with finite differences of forward kinematics reproduced the forearm gravity torque within 1.07 × 10⁻¹¹ N·m and kinetic energy within 5.36 × 10⁻¹⁷ J. All 72 joint-space mass matrices were positive definite. Recovering acceleration from inverse dynamics gave a maximum discrepancy of 6.00 × 10⁻¹⁴ rad/s². Tests also checked the original-body limit and velocity terms against derivatives of the mass matrix.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite_plant` for the [state checks](embodiment-behavior-clone-detour-composite-plant-v1.json). These numerical checks leave closed-loop performance and physical mass placement open.
+
+### Paired outbound tracking
+
+The nominal 70 × 100 × 1.4 mm composite reduced RMS position error by 14.2% on one 0.521 s outbound leg relative to the 50 × 70 × 2 mm original. Both plants carried 275 g. We fixed the initial state, reference, integral correction and controller model (2.5 mm wall, 250 g compensation). The first torque command matched. Subsequent commands responded to the individual plant states. The baseline reproduced its archived commands, trajectory and arrival exactly.
+
+| Metric | Original | Composite |
+| --- | ---: | ---: |
+| RMS position error (mm) | 10.062 | 8.636 |
+| Arrival position error (mm) | 16.215 | 13.828 |
+| Arrival orientation error (mrad) | 130.257 | 46.645 |
+| Arrival tool speed (mm/s) | 17.338 | 14.273 |
+| Minimum torque headroom (N·m) | 6.345 | 6.297 |
+| Clipped updates out of 25 | 0 | 0 |
+
+Both plants were still moving at arrival. This single paired simulation at 48 Hz control and 192 Hz plant integration leaves holding accuracy, return motion, stresses on the altered trajectory and hardware performance unresolved.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite_replay` for [commands and state histories](embodiment-behavior-clone-detour-composite-replay-v1.json).

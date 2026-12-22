@@ -16111,3 +16111,11 @@ A decision is stable when every admissible datum bias preserves it. We intersect
 Entries count abstentions among 96 synthetic comparisons. Averaging halves the bias bound only when one pin is exact. If both errors can align, the same worst-case bound applies as with one pin. Each pin has a constant offset across its patch. Independent per-ray noise and roller measurement errors remain outside this model.
 
 Run `python -m scripts.workcell_roller_uncertainty` for the [uncertain roller indices](workcell-roller-uncertainty-v1.json).
+
+### Reference availability on WEB 400
+
+We applied the roller detector to the archived static export. Each patch requires nine finite rays with the expected mesh name. Each pin also requires the earlier three-section retention check. Bench geometry occupied 44 of 48 pin patches. Ignoring ownership gave apparent differences of 22.964 to 46.104 mm against the paired reference. These values compare different surfaces.
+
+No roller had two valid pins. A single-pin fallback gave peak depth residuals of 0.292, 0.346 and 0.172 mm on rollers 13, 17 and 23 respectively. All three exceeded the 0.1 mm gate with a 0.05 mm datum uncertainty. Roller 12 returned `roller-12_1`. Removing numeric suffixes in a separate sensitivity check added this site with a 0.395 mm residual. A suffix match alone cannot verify identity.
+
+Run `python -m scripts.workcell_roller_export artifacts/beta/complex-workcell-001` for the [availability ledger](workcell-roller-export-v1.json). The result extends the reported pin loss. Surface depth differences do not establish physical axis misalignment.
