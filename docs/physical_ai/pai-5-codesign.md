@@ -380,3 +380,7 @@ For the same held-out arch origin, frozen teacher and clone, and their three acc
 ### Sampled concurrent shaft demand on the held-out arch
 
 The [paired shaft-power screen](embodiment.md#concurrent-shaft-power-on-the-held-out-arch-reference) sums signed joint output power at each common instant, avoiding the overestimate from adding peaks that occur at different times. Both the 2 mm wall and 3 mm control are compared on the same teacher/clone references. The thinner wall has about 8.4% lower sampled positive peak for both policies, while its peak braking magnitude is also lower. Work closes to endpoint potential change on the nested grid. This one unloaded synthetic route does not establish electrical energy, continuous maxima, actuator thermal feasibility or a general design choice.
+
+### Offset tool-wrench screen at archived arch knots
+
+The [static tool-load screen](embodiment.md#offset-tool-wrench-stress-at-held-out-arch-poses) applies one explicit force, free couple and lever arm at the TCP to the 2/3 mm forearm candidates on identical archived knots. Stress falls with the thicker section for this scenario, while teacher and clone values are nearly identical. The result is incremental static beam stress under an illustrative wrench; it supplies no load probability, material allowable, fatigue or complete gravity-plus-dynamics stress.
