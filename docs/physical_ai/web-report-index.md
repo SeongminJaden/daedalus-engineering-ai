@@ -519,3 +519,5 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Edge removal](pai-2-compression.md#contact-maxima-near-the-footprint-edge) retained all ten newly late contacts in the archived WEB 400 width comparison. No additional service report.
 
 [Lateral placement](pai-2-compression.md#lateral-placement-of-the-contact-tool) changed the direction and count of sampled contact errors in WEB 400. Four coarse-grid decisions changed after refinement. Offline analysis only.
+
+[Shared offsets](pai-2-compression.md#shared-placement-offsets) met the 0.1 mm allowance at four sampled inward positions on WEB 400. This analysis uses archived shifts only.

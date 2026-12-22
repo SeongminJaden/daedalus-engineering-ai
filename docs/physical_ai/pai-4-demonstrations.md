@@ -2231,3 +2231,17 @@ We fixed the geometry, starting state, first torque and sampling convention befo
 Thirty separate forward evaluations at grid midpoints gave a maximum absolute interpolation error of 0.128 g. This measures interpolation on the model, excluding encoder rounding. Timing used repeated queries of one observation after one warmup. One query missed the deadline. Preparation requires advance knowledge of the initial state and applied torque, so the timing applies only to a compatible preloaded table. End-to-end control timing remains open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_pose_table` for the [table, midpoint checks and timing record](embodiment-behavior-clone-detour-pose-table-v1.json).
+
+### Deadline for table adoption
+
+The matched controller started at 250 g. After the first interval we verified the registered geometry, rounded starting position, velocity and applied torque before projecting the new observation onto the table. The query took 1.138 ms including input preparation, within the 20.83 ms budget. The first two commands retained the fixed control and the third adopted 275.763 g.
+
+| Update at command three | Outbound RMS (mm) | Hold outcome |
+| --- | ---: | --- |
+| Table estimate | 1.125 | Released at tick 24 |
+| Earlier simulated full fit with imposed delay | 1.136 | Released at tick 24 |
+| Late estimate discarded, fixed 250 g | 9.847 | Timeout at tick 72 |
+
+The table replay reached 0.388 mm error and 0.098 mm/s at release. It retained 6.344 N·m torque headroom without clipping. We separately injected 20,833,334 ns into the decision rule, one integer nanosecond above the largest accepted time. The rule discarded the estimate. The fallback outcome comes from the verified fixed trial. Discarding stale estimates alone did not ensure successful release.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_table_adoption` for the [query and decision record](embodiment-behavior-clone-detour-table-adoption-v1.json). Table construction, transport and scheduler overhead were excluded. Only one query was timed in this simulation.

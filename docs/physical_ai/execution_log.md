@@ -18150,3 +18150,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Table lookup](pai-4-demonstrations.md#precomputed-payload-response) estimated 275.763 g. The median was 57.2 µs and the worst lookup took 58.97 ms. Next exercise the compatible table inside the matched replay with a one-period adoption budget. Verify the actual first interval against the registered setup and reject stale estimates that miss the deadline. Compare a timely lookup to a timed-out fallback using the existing fixed 250 g replay.
 
 [Lateral shifts](pai-2-compression.md#lateral-placement-of-the-contact-tool) exposed placement sensitivity at 28 of 46 sites. Next determine the longest shared contiguous interval of sampled offsets meeting the allowance on every site, checking sensitivity to pitch and allowance without interpolating between offsets. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Table adoption and placement offsets
+
+[Timely adoption](pai-4-demonstrations.md#deadline-for-table-adoption) released at tick 24. A discarded result leaves the fixed controller at timeout. Next test manufacturing sensitivity of the first-interval estimate by changing the simulated 70 × 100 × 1.4 forearm from nominal to archived thin and thick inertial properties while retaining the nominal controller, 275 g payload, first torque and table. Quantify apparent payload bias before closing the loop.
+
+[Shared offsets](pai-2-compression.md#shared-placement-offsets) passed at 0.625, 0.750, 0.875 and 1 mm inward. Next check whether these four offsets transfer along the roller axis beyond the central patch, retaining exact ownership and excluding occluded sites explicitly. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

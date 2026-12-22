@@ -3712,3 +3712,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [Measured estimation time](pai-4-demonstrations.md#payload-estimator-runtime) exceeded the simulated update budget in all three trials. Treat immediate and single-period compensation as timing assumptions until a faster implementation is measured.
 
 [Precomputed payload response](pai-4-demonstrations.md#precomputed-payload-response) reduced median lookup time to 57.2 µs but missed one deadline. Retain setup compatibility checks and evaluate late-result handling before deployment.
+
+[Timed table adoption](pai-4-demonstrations.md#deadline-for-table-adoption) qualified at hold tick 24 for a nominal composite. The stale-result fallback retained 250 g and missed release. Manufacturing variation remains untested in this replay.

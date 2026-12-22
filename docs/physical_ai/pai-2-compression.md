@@ -16302,3 +16302,19 @@ We translated the 8 mm footprint equally on both surfaces at 46 nominal placemen
 Across the sampled offsets, 28 placements exceeded the allowance at least once and none exceeded it throughout. Refinement from 0.125 to 0.0625 mm pitch changed four of 782 decisions. The next two halvings preserved all decisions. The table uses the finest pitch of 0.015625 mm. These offsets are a sensitivity sweep without a placement probability distribution.
 
 Run `python -m scripts.workcell_roller_placement artifacts/beta/complex-workcell-001` for the [paired shift arrays](workcell-roller-placement-v1.json).
+
+### Shared placement offsets
+
+For each sampled offset of the 8 mm tool we took the largest absolute contact shift across all 46 placements. We retained consecutive samples satisfying the allowance and repeated the calculation at each lateral pitch. Each pitch and the pooled maximum yielded identical longest runs.
+
+| Allowance (mm) | Passing inward offsets (mm) |
+| ---: | --- |
+| 0.075 | 1.000, 0.875 |
+| 0.090 | 1.000, 0.875, 0.750 |
+| 0.100 | 1.000, 0.875, 0.750, 0.625 |
+| 0.110 | 1.000, 0.875, 0.750, 0.625, 0.500 |
+| 0.125 | 1.000, 0.875, 0.750, 0.625, 0.500, 0.375 |
+
+At 0.625 mm inward, the peak shift was 0.09576 mm. At 0.500 mm it rose to 0.10767 mm. Roller 14 on the negative X side limited both placements. The runs reach the inward search boundary. No conclusion extends between samples or beyond that boundary.
+
+Run `python -m scripts.workcell_roller_window` for [sampled offsets and limiting sites](workcell-roller-window-v1.json).
