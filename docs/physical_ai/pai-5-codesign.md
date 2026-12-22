@@ -301,6 +301,10 @@ At zero joint angles the elbow axis passes through the proximal face center at X
 
 Reproduce with `python -m projects.manipulator.embodiment_heldout_interface_readiness`.
 
+The [joint-interface input contract](embodiment-joint-interface-input-v1.json) pins these audited frames and provides source-backed fields for both ends. Component and face identities, transforms, attachment extents, optional pilot/bearing seat, and optional fastener patterns remain null until a drawing or other source is supplied; optional absence also requires a source reference. Offline validation checks structure and design lineage only. It does not infer mating geometry, validate a cited drawing or define an assembled robot.
+
+Reproduce with `python -m projects.manipulator.embodiment_joint_interface_input docs/physical_ai/embodiment-joint-interface-input-v1.json`.
+
 ### Bending on common reachable goal sites
 
 The first two Cartesian goals of the held-out bench transfer were reachable for every length under both policies. Comparing the same goals separates the structural effect of length and posture from the extra goal only the long arm reached. At 2 mm wall and 250 g payload, the teacher poses gave the following static peaks.

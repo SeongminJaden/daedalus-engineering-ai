@@ -1,0 +1,81 @@
+{
+  "audit_sha256": "465d37568faa4c6afd703b45b199c0168d9f52e40c7d49b73f97d27a806ad233",
+  "blank_step_sha256": "cf413c6c7c2b4836db750f08ba98ed3b9f7acb8eebb3137c0737f3192c0aa81c",
+  "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+  "endpoints": {
+    "distal": {
+      "inputs": {
+        "attachment": null,
+        "component": null,
+        "fastening_pattern": null,
+        "pilot_or_bearing_seat": null,
+        "placement": null
+      },
+      "joint": "j4_wrist_roll",
+      "joint_frame_in_forearm_at_zero": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.18546153846153843
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "proximal": {
+      "inputs": {
+        "attachment": null,
+        "component": null,
+        "fastening_pattern": null,
+        "pilot_or_bearing_seat": null,
+        "placement": null
+      },
+      "joint": "j3_elbow",
+      "joint_frame_in_forearm_at_zero": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "frame_convention": "Column vectors; face_to_joint maps face-local metres into joint coordinates.",
+  "schema": "daedalus.joint_interface_inputs.v1"
+}
