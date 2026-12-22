@@ -1,0 +1,165 @@
+{
+  "cap_nm": 3.0,
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "policy": "frozen_clone",
+  "schema": "daedalus.arch_command_cap.v1",
+  "scope": "Hypothetical \u00b1cap on requested output torque in two archived 3 mm arch traces. Fractions count command updates, without weighting by hold length. No modified-command replay or inferred tracking outcome. Shelf lacks full command history.",
+  "seed_sha256": "3ef40b364c15140bda1b876c345e43ef31a75997f6287135f2a01276bd4d0c55",
+  "sources": {
+    "embodiment-arch-middle-wall-v1.json": "7ddd22513078eb75f307a5a37eb49a032987fbb4059f1e8cdd3ee4eb4fcf2be9",
+    "embodiment-arch-origin-wall-v1.json": "5c3e39415b0ea8b416261c7e7e884d460ba171e69aa7045c778246495a318576"
+  },
+  "split": "held_out",
+  "tasks": [
+    {
+      "commands_sha256": "6de032578b48d36f8f602ea34b369ce4ff43fea6224925e1c5cf0b3ef94d70f1",
+      "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+      "joints": [
+        {
+          "command_count": 9,
+          "exceed_count": 0,
+          "exceed_fraction": 0.0,
+          "joint": "j1_base_yaw",
+          "peak_command_index": 2,
+          "peak_excess_nm": 0.0,
+          "peak_signed_requested_nm": 1.3778203188132536,
+          "peak_time_s": 0.05
+        },
+        {
+          "command_count": 9,
+          "exceed_count": 1,
+          "exceed_fraction": 0.1111111111111111,
+          "joint": "j2_shoulder",
+          "peak_command_index": 0,
+          "peak_excess_nm": 0.4841662062588652,
+          "peak_signed_requested_nm": 3.484166206258865,
+          "peak_time_s": 0.0
+        },
+        {
+          "command_count": 9,
+          "exceed_count": 0,
+          "exceed_fraction": 0.0,
+          "joint": "j3_elbow",
+          "peak_command_index": 8,
+          "peak_excess_nm": 0.0,
+          "peak_signed_requested_nm": 2.1641539361971613,
+          "peak_time_s": 0.2
+        },
+        {
+          "command_count": 9,
+          "exceed_count": 0,
+          "exceed_fraction": 0.0,
+          "joint": "j4_wrist_roll",
+          "peak_command_index": 2,
+          "peak_excess_nm": 0.0,
+          "peak_signed_requested_nm": 0.06304842425574579,
+          "peak_time_s": 0.05
+        },
+        {
+          "command_count": 9,
+          "exceed_count": 0,
+          "exceed_fraction": 0.0,
+          "joint": "j5_wrist_pitch",
+          "peak_command_index": 8,
+          "peak_excess_nm": 0.0,
+          "peak_signed_requested_nm": 0.3294357012943351,
+          "peak_time_s": 0.2
+        },
+        {
+          "command_count": 9,
+          "exceed_count": 0,
+          "exceed_fraction": 0.0,
+          "joint": "j6_tool_roll",
+          "peak_command_index": 2,
+          "peak_excess_nm": 0.0,
+          "peak_signed_requested_nm": 0.0003404072700770925,
+          "peak_time_s": 0.05
+        }
+      ],
+      "origin_m": [
+        0.475,
+        0.18,
+        0.03
+      ],
+      "record_id": "6601043aa3a94c258b359c001ea75d01f36ec02ac8d2b5c74d55702de74e19df",
+      "reference_sha256": "6ab05b6d2c6b4a3a9bdad7d5223ce4a022a32975720d07e982b1e9cdca614a00",
+      "run_sha256": "a081670cd32f6710b027cb70809486665a979cb472fd582668f314ec18504292",
+      "task_id": "f61b54f2509be9b03159edcc7e3dbac86b70c8b0852af4d48ff892fd688c4ab1"
+    },
+    {
+      "commands_sha256": "44844e402719baeb627168d2d878a45be7e8f439359333b84e6816d50229dab6",
+      "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+      "joints": [
+        {
+          "command_count": 9,
+          "exceed_count": 0,
+          "exceed_fraction": 0.0,
+          "joint": "j1_base_yaw",
+          "peak_command_index": 2,
+          "peak_excess_nm": 0.0,
+          "peak_signed_requested_nm": 1.3653377038488397,
+          "peak_time_s": 0.05
+        },
+        {
+          "command_count": 9,
+          "exceed_count": 1,
+          "exceed_fraction": 0.1111111111111111,
+          "joint": "j2_shoulder",
+          "peak_command_index": 0,
+          "peak_excess_nm": 0.3502355593338473,
+          "peak_signed_requested_nm": 3.3502355593338473,
+          "peak_time_s": 0.0
+        },
+        {
+          "command_count": 9,
+          "exceed_count": 0,
+          "exceed_fraction": 0.0,
+          "joint": "j3_elbow",
+          "peak_command_index": 8,
+          "peak_excess_nm": 0.0,
+          "peak_signed_requested_nm": 2.053068324875557,
+          "peak_time_s": 0.2
+        },
+        {
+          "command_count": 9,
+          "exceed_count": 0,
+          "exceed_fraction": 0.0,
+          "joint": "j4_wrist_roll",
+          "peak_command_index": 2,
+          "peak_excess_nm": 0.0,
+          "peak_signed_requested_nm": 0.06476349317706626,
+          "peak_time_s": 0.05
+        },
+        {
+          "command_count": 9,
+          "exceed_count": 0,
+          "exceed_fraction": 0.0,
+          "joint": "j5_wrist_pitch",
+          "peak_command_index": 8,
+          "peak_excess_nm": 0.0,
+          "peak_signed_requested_nm": 0.3216404193458514,
+          "peak_time_s": 0.2
+        },
+        {
+          "command_count": 9,
+          "exceed_count": 0,
+          "exceed_fraction": 0.0,
+          "joint": "j6_tool_roll",
+          "peak_command_index": 2,
+          "peak_excess_nm": 0.0,
+          "peak_signed_requested_nm": 0.00046939968723199837,
+          "peak_time_s": 0.05
+        }
+      ],
+      "origin_m": [
+        0.45,
+        0.2,
+        0.03
+      ],
+      "record_id": "2297fa835bcdff8d8ab0e29c29efde06c0ba4eb06beb5276318f3812a1be5c3c",
+      "reference_sha256": "47d41f7ea36e122181d6db585d9e87c2c659d6e2504f6c9b54622cc3ab6ed5c5",
+      "run_sha256": "efbeaed8464da6872acb27319a9b63ef33a74c96ced34bbda4836245fffd971f",
+      "task_id": "fc3f187891723d2fd407f5eac4ee4b774dcf6cb7299bb749ab1bd59c3d8e2161"
+    }
+  ]
+}
