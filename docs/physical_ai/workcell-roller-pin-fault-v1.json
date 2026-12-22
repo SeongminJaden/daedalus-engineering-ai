@@ -1,0 +1,204 @@
+{
+  "schema": "daedalus.roller_pin_fault.v1",
+  "parent_sha256": "0e73a8d522657b0d42251fa6a1b70d19bebe7a248c34a42be99d08540cb2af03",
+  "limit_mm": 0.1,
+  "rows": [
+    {
+      "biased_pin": 0,
+      "other_present": true,
+      "comparisons": 96,
+      "flip_distance_mm": 0.02545749997253638,
+      "witness": {
+        "degrees": 0.05,
+        "wrong_pivot": true,
+        "roller": 2,
+        "misaligned": false
+      },
+      "cases": [
+        {
+          "bias_mm": -0.2,
+          "misses": 2,
+          "false_alarms": 38
+        },
+        {
+          "bias_mm": -0.05,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": -0.02,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": 0.0,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": 0.02,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": 0.05,
+          "misses": 0,
+          "false_alarms": 1
+        },
+        {
+          "bias_mm": 0.2,
+          "misses": 0,
+          "false_alarms": 45
+        }
+      ]
+    },
+    {
+      "biased_pin": 0,
+      "other_present": false,
+      "comparisons": 96,
+      "flip_distance_mm": 0.01272874998626819,
+      "witness": {
+        "degrees": 0.05,
+        "wrong_pivot": true,
+        "roller": 2,
+        "misaligned": false
+      },
+      "cases": [
+        {
+          "bias_mm": -0.2,
+          "misses": 4,
+          "false_alarms": 52
+        },
+        {
+          "bias_mm": -0.05,
+          "misses": 1,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": -0.02,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": 0.0,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": 0.02,
+          "misses": 0,
+          "false_alarms": 1
+        },
+        {
+          "bias_mm": 0.05,
+          "misses": 0,
+          "false_alarms": 1
+        },
+        {
+          "bias_mm": 0.2,
+          "misses": 0,
+          "false_alarms": 52
+        }
+      ]
+    },
+    {
+      "biased_pin": 1,
+      "other_present": true,
+      "comparisons": 96,
+      "flip_distance_mm": 0.02545749997253638,
+      "witness": {
+        "degrees": 0.05,
+        "wrong_pivot": true,
+        "roller": 2,
+        "misaligned": false
+      },
+      "cases": [
+        {
+          "bias_mm": -0.2,
+          "misses": 2,
+          "false_alarms": 38
+        },
+        {
+          "bias_mm": -0.05,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": -0.02,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": 0.0,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": 0.02,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": 0.05,
+          "misses": 0,
+          "false_alarms": 1
+        },
+        {
+          "bias_mm": 0.2,
+          "misses": 0,
+          "false_alarms": 45
+        }
+      ]
+    },
+    {
+      "biased_pin": 1,
+      "other_present": false,
+      "comparisons": 96,
+      "flip_distance_mm": 0.01272874998626819,
+      "witness": {
+        "degrees": 0.05,
+        "wrong_pivot": true,
+        "roller": 2,
+        "misaligned": false
+      },
+      "cases": [
+        {
+          "bias_mm": -0.2,
+          "misses": 4,
+          "false_alarms": 52
+        },
+        {
+          "bias_mm": -0.05,
+          "misses": 1,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": -0.02,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": 0.0,
+          "misses": 0,
+          "false_alarms": 0
+        },
+        {
+          "bias_mm": 0.02,
+          "misses": 0,
+          "false_alarms": 1
+        },
+        {
+          "bias_mm": 0.05,
+          "misses": 0,
+          "false_alarms": 1
+        },
+        {
+          "bias_mm": 0.2,
+          "misses": 0,
+          "false_alarms": 52
+        }
+      ]
+    }
+  ],
+  "scope": "One constant signed depth error across nine rays of the indicated pin. Other pin either clean or unavailable. Strict two-pin policy abstains on every missing pair. Distance is the infimum absolute bias changing a decision, with equality accepted at the depth limit. Synthetic camera model only."
+}

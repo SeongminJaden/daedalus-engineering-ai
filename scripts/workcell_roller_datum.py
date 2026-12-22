@@ -16,7 +16,7 @@ def residuals(delta):
     return delta[:, 0], delta[:, 0] - delta[:, 1:].mean(axis=1)
 
 
-def study():
+def observations():
     raw = (camera.ROOT / "workcell-roller-camera-v1.json").read_bytes()
     if sha256(raw).hexdigest() != PARENT:
         raise ValueError("Changed camera archive")
@@ -32,7 +32,6 @@ def study():
             raise ValueError("Unexpected patch owner")
         return depth.reshape(24, 3, 9)
 
-    cases = []
     for angle in (.05, 1.):
         reference = observe(flat, angle)
         for wrong in (False, True):
@@ -42,15 +41,21 @@ def study():
             if not np.allclose(abs(delta[:, 0]).max(axis=1), [r["peak_depth_mm"] for r in rows],
                                rtol=0, atol=1e-9):
                 raise ValueError("Camera baseline mismatch")
-            for bias in (-.6, 0., .6):
-                for method, error in zip(("absolute", "paired"), residuals(delta + bias), strict=True):
-                    peak = abs(error).max(axis=1)
-                    for limit in (.5, .1):
-                        flags = peak > limit
-                        cases.append(dict(degrees=angle, wrong_pivot=wrong, bias_mm=bias,
-                                          method=method, limit_mm=limit,
-                                          missed=np.flatnonzero(truth & ~flags).tolist(),
-                                          false_alarm=np.flatnonzero(~truth & flags).tolist()))
+            yield angle, wrong, delta, truth
+
+
+def study():
+    cases = []
+    for angle, wrong, delta, truth in observations():
+        for bias in (-.6, 0., .6):
+            for method, error in zip(("absolute", "paired"), residuals(delta + bias), strict=True):
+                peak = abs(error).max(axis=1)
+                for limit in (.5, .1):
+                    flags = peak > limit
+                    cases.append(dict(degrees=angle, wrong_pivot=wrong, bias_mm=bias,
+                                      method=method, limit_mm=limit,
+                                      missed=np.flatnonzero(truth & ~flags).tolist(),
+                                      false_alarm=np.flatnonzero(~truth & flags).tolist()))
     return dict(schema="daedalus.roller_datum.v1", parent_sha256=PARENT, cases=cases,
                 scope="Offline shared minus flat depths with one additive offset on the shared "
                 "camera. Compare nine rays per roller with corresponding offsets at both fixed pins. "

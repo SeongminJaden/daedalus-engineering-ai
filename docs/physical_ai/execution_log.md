@@ -18054,3 +18054,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Full trace replay](pai-4-demonstrations.md#full-wrist-load-histories) reproduced the 49.303 MPa peak over 2,828 original substeps for the 12.5 mm rib. Next construct composite forearm mass, center of mass and inertia from trimmed tube, inserts, ribs and explicit provisional hardware locations. Verify mass closure and tensor validity before coupled dynamics.
 
 [Paired pin depths](pai-2-compression.md#fixed-pins-as-depth-references) canceled common bias at the tighter gate. Next measure tolerance to a missing or biased single pin and compare abstention with a one-pin fallback. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Composite inertia and missing pins
+
+[Composite parameters](pai-4-demonstrations.md#composite-forearm-inertia) closed all nine mass budgets. Next integrate the off-axis center and full inertia tensor into a candidate rigid-body model and check gravitational torque and kinetic energy independently before controlled policy replay.
+
+[Pin faults](pai-2-compression.md#a-missing-or-biased-pin) halved the limiting bias magnitude under single-pin fallback. Next bound reliable decisions under finite per-pin uncertainty and count abstentions near the alignment threshold. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

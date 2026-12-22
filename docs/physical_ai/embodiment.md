@@ -3680,3 +3680,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Wrist rib width sensitivity](pai-4-demonstrations.md#wrist-rib-width-sensitivity) motivates full trajectory replay because the 12.5 mm candidate retains only 0.697 MPa of nominal stress margin.
 
 [Full wrist load histories](pai-4-demonstrations.md#full-wrist-load-histories) retain the original rigid plants and separate load replay from future coupled redesign dynamics.
+
+[Composite forearm inertia](pai-4-demonstrations.md#composite-forearm-inertia) supplies nine rigid-body parameter sets for controlled dynamic comparisons.

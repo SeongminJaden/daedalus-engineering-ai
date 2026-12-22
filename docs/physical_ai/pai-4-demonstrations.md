@@ -1991,3 +1991,17 @@ We reconstructed four original rigid-plant trajectories at 192 Hz and verified t
 Peak normal stress and transverse shear (0.209 MPa) for the wider rib occurred at outbound substep 8, 41.7 ms into the original 2 mm, 275 g case. The full histories reproduced the earlier witness maxima. The new geometry still uses original wrist loads. A coupled model must update mass distribution and inertia before drawing conclusions about controller performance. The section model omits torsional shear, local concentrations and attachment compliance.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_rib_trace` for the [trace identities and peak wrenches](embodiment-behavior-clone-detour-rib-trace-v1.json).
+
+### Composite forearm inertia
+
+The trimmed tube, two inserts and both ribs decompose into 15 rectangular solids with disjoint interiors. Four provisional 3 g point masses represent fastener sets at the two joint origins and the two engagement midpoints on the inner contact plane. All masses are assigned to the forearm. Coordinates use the elbow origin, X toward the wrist and Y along tube height.
+
+| Nominal tube (mm) | Mass (g) | Center of mass XYZ (mm) | Principal moments (10⁻³ kg·m²) |
+| --- | ---: | --- | --- |
+| 60 × 100 × 1.6 | 189.346 | 85.063, −7.956, 0 | 0.34357, 0.44430, 0.58166 |
+| 70 × 90 × 1.6 | 188.353 | 85.131, −7.008, 0 | 0.33941, 0.45932, 0.53779 |
+| 70 × 100 × 1.4 | 179.664 | 84.696, −8.427, 0 | 0.36090, 0.45803, 0.56730 |
+
+All nine wall and tube combinations matched the previous mass budgets within 10⁻¹² kg. Independent volume quadrature reproduced the center and inertia tensor. The tensors are positive definite and satisfy the principal moment triangle inequalities. Their nonzero XY terms matter when expressing inertia in the link frame. Actual hardware allocation, holes, fillets and coupled motion remain unresolved.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite` for the [component placements and full tensors](embodiment-behavior-clone-detour-composite-v1.json).

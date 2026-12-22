@@ -1023,3 +1023,5 @@ Future APP control only · Compare the [24 roller axes](pai-2-compression.md#rol
 Future APP control only · Record the [roller depth and owner checks](pai-2-compression.md#camera-detection-of-roller-pivot-errors) separately from decoded axis positions. Preserve misses as well as flags.
 
 Future APP control only · Verify ownership at both pin patches before applying the [paired depth check](pai-2-compression.md#fixed-pins-as-depth-references). Record any missing reference.
+
+Future APP control only · Keep [one-pin fallback results](pai-2-compression.md#a-missing-or-biased-pin) separate from paired depth checks. Record abstentions when pin patches are absent.

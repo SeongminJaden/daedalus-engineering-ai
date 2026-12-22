@@ -16088,3 +16088,11 @@ At each of nine roller patch offsets we subtracted the average depth change at t
 Entries give misses / false alarms. Pin subtraction cancels a common additive bias algebraically. Tightening the threshold accounts for the remaining nine recoveries. This control assumes both pin patches are present and correctly registered. A single pin error contributes half its magnitude to the corrected depth.
 
 Run `python -m scripts.workcell_roller_datum` for the [per-condition error indices](workcell-roller-datum-v1.json).
+
+### A missing or biased pin
+
+For each roller we applied one constant depth error to all nine rays on one pin. We compared averaging with the other clean pin against using the affected pin alone when its partner was unavailable. For each ray, the accepted bias interval follows from the ±0.1 mm depth gate. Intersecting all nine intervals gives the bias range that keeps the roller unflagged.
+
+Across 96 comparisons per configuration, the smallest absolute bias needed to change a decision approached 25.457 µm with both pins and 12.729 µm with one. The limiting case was roller 02 under the injected 0.05° pivot error. With one pin, +0.02 mm produced one false alarm and −0.05 mm produced one miss. Both biases left the paired decisions unchanged. Abstaining whenever a pin is missing prevents these fallback errors at the cost of all 96 decisions in each missing-pin control.
+
+Run `python -m scripts.workcell_roller_pin_fault` for the [fault sweep and limiting cases](workcell-roller-pin-fault-v1.json).
