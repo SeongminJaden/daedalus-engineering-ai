@@ -727,3 +727,18 @@ Only after the gain lock did the protocol create and evaluate both arch origins,
 This study covers two development families, one held-out family with two origins, two tube geometries and two frozen policies. It is synthetic and uses a small gain grid; it makes no physical or broader generalization claim. [Split, generated references, development rows and held-out trials](embodiment-cartesian-family-gain-v1.json).
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_family_gain`.
+
+### Does the forearm shape ranking persist across additional arch origins?
+
+Held the selected `(Kp,Kd)=(36,12)` controller fixed and predeclared four additional base origins at `(450,180,30)`, `(450,200,30)`, `(475,180,30)` and `(475,200,30)` mm. Each origin used the four original arch offsets. For both 50 × 70 × 2 and 40 × 80 × 2 mm sections, the original synthetic generator produced paired teacher/clone IK references; one shared duration per policy was twice its 4 mm sampled torque-bound minimum. Each design ran at that same route duration, with its own mass and inertia, under the 800 Hz rigid plant and sampled beam model. No target was replaced after a failure.
+
+| Base origin (mm) | Passing design/policy runs | Worst post-start waypoint error |
+|---|---:|---:|
+| (450, 180, 30) | 4/4 | 0.91347 mm |
+| (450, 200, 30) | 4/4 | 0.83741 mm |
+| (475, 180, 30) | 0/4 | 1.10185 mm |
+| (475, 200, 30) | 0/4 | 1.26725 mm |
+
+Both designs pass at the same two origins and fail at the same two. At this family’s worst observed arch path, 50 × 70 × 2 has a lower peak stress/deflection than 40 × 80 × 2 (288.42 kPa/1.281 µm versus 291.00 kPa/1.500 µm), while peak requested torque is nearly identical (3.19318/3.19322 N·m). The taller section’s advantage on the shelf therefore does not carry over uniformly to this task family. All 16 replays have bounded IK/timing, with no torque clipping or joint stop. This covers four translations of one synthetic arch family; it does not establish general design ranking, structural safety or hardware performance. [All references, traces, and sampled structural peaks](embodiment-cartesian-arch-origins-v1.json).
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_arch_origins`.
