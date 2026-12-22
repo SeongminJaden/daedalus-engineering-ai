@@ -2379,3 +2379,16 @@ We perturbed only the wall thickness supplied to the section-conditioned estimat
 All six replays passed sampled clearance without torque clipping. A 0.1 mm error on either side reversed release on both endpoint plants, despite accurate section-conditioned fits at the matched thickness. The tested offsets do not locate the maximum tolerable error between 0 and 0.1 mm. These synthetic results show a narrow model-validity concern, not a manufacturing tolerance specification. Next bracket the failure boundary with intermediate thickness offsets and quantify whether online design metrology or model selection can meet the existing hold deadline.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_uncertainty` for the [six estimates, outcomes and source hashes](embodiment-behavior-clone-detour-wall-uncertainty-v1.json).
+
+### Discrete brackets for section-property error
+
+We added six assumed-thickness offsets per endpoint plant, retaining the original ±0.1 mm endpoints and matched-property result. The closed-loop controller, 275 g payload, two observations, adoption point and 72-update deadline stayed fixed. Each candidate section recomputed its rigid mass properties from the perturbed CAD wall value.
+
+| Physical wall | Error offsets with release | Error offsets that exhausted the budget |
+| --- | --- | --- |
+| 1.3 mm | −0.025 mm (update 72), 0 mm (70) | −0.050 to −0.100 mm; +0.025 to +0.100 mm |
+| 1.5 mm | −0.025 mm (69), 0 mm (64), +0.025 mm (70) | −0.050 to −0.100 mm; +0.050 to +0.100 mm |
+
+The adjacent sampled outcomes bracket status transitions at −0.025/−0.050 mm for both plants, at 0/+0.025 mm for the 1.3 mm plant, and at +0.025/+0.050 mm for the 1.5 mm plant. All 18 replays passed sampled clearance with zero outbound or hold torque clips; minimum hold torque headroom was 6.323 N·m. These are discrete brackets for one synthetic trajectory, not continuous tolerance bounds. The nonmonotonic release at +0.025 mm on the thin plant also rules out treating the response as a simple symmetric tolerance interval. Unsampled offsets, estimator runtime, metrology error and physical robot performance remain unknown.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_bracket` for the [18 replay outcomes, per-case margins and provenance hashes](embodiment-behavior-clone-detour-wall-bracket-v1.json).

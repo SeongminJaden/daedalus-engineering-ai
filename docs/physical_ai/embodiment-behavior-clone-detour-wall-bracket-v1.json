@@ -1,0 +1,542 @@
+{
+  "cases": {
+    "thick": {
+      "fit_inputs_sha256": "21da67ddfdb1b66428d2025d6f8231ce98ac7d311a198c62bc214c0762725135",
+      "negative_transitions_mm": [
+        [
+          -0.025,
+          -0.05
+        ]
+      ],
+      "physical_properties_sha256": "bae89f74f75470b65c9f130b61bd3ec1b52e40273212d2145fc4ee68931ba6b2",
+      "positive_transitions_mm": [
+        [
+          0.025,
+          0.05
+        ]
+      ],
+      "rows": [
+        {
+          "assumed_wall_mm": 1.4,
+          "estimated_kg": 0.26904250965276716,
+          "outcome": {
+            "arrival_error_m": 0.003945624206037728,
+            "common_tick12_error_m": 0.0038345849077153385,
+            "common_tick12_speed_m_s": 0.0020719570045796875,
+            "final_error_m": 0.00020696824005303688,
+            "final_speed_m_s": 0.001271731035266069,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 37,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.32335539371441,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0030222892844223846,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "c377e730d79339612630e7184857a79ed1b02c32569c2ff3e664da8f1afad7bd",
+          "rigid_properties_sha256": "f909ce00fbd2c4294df6463354f557557e334c959c7207b5400047a8835c15b0",
+          "wall_error_mm": -0.1
+        },
+        {
+          "assumed_wall_mm": 1.425,
+          "estimated_kg": 0.27057459570449116,
+          "grid_sha256": "ece6ccbbb8000962f010a8bfdcb167e2c16bb5b5a025a1c14220381fd613e334",
+          "outcome": {
+            "arrival_error_m": 0.0031518620099942594,
+            "common_tick12_error_m": 0.0029988497031196463,
+            "common_tick12_speed_m_s": 0.0017559332374666905,
+            "final_error_m": 0.00016252557706814818,
+            "final_speed_m_s": 0.0010011214220810648,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 35,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.323820845310876,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.002563323335656813,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "ad452b978daeba40be118d34244628f2997ea7c5faa9d260e15555aac6918542",
+          "rigid_properties_sha256": "181bf197021a496623f87fd00bedc1c1165a1aa36d2db1d01a4a5f5697b1e69c",
+          "wall_error_mm": -0.075
+        },
+        {
+          "assumed_wall_mm": 1.45,
+          "estimated_kg": 0.2721337439297503,
+          "grid_sha256": "9183b4c839564617184f6165dbbcfca3e8c873a7019ff6c7ba21bf8872ed4de7",
+          "outcome": {
+            "arrival_error_m": 0.002400270462606246,
+            "common_tick12_error_m": 0.002228075697024826,
+            "common_tick12_speed_m_s": 0.0014476968004137852,
+            "final_error_m": 0.00013097626484490196,
+            "final_speed_m_s": 0.0007526922873888139,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 34,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.323674355037568,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0021260248991479772,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "cacf6a165aaba1fbc04cb55b0f5c9282a57f39c84f26cab63427d562df548151",
+          "rigid_properties_sha256": "225550cb8dcfa44888db1bc0ba9f19c0e64d72917d72906e922639fb3461092e",
+          "wall_error_mm": -0.05
+        },
+        {
+          "assumed_wall_mm": 1.475,
+          "estimated_kg": 0.2736869732356543,
+          "grid_sha256": "a38927559ab8e10b71b72b0f810122dfc70985737965176ff93441f949974f1e",
+          "outcome": {
+            "arrival_error_m": 0.001763745210040728,
+            "common_tick12_error_m": 0.0016308315405247204,
+            "common_tick12_speed_m_s": 0.0011656546517947195,
+            "final_error_m": 0.00015914402361472352,
+            "final_speed_m_s": 0.0006420831131908907,
+            "first_end_ticks": {
+              "combined": 69,
+              "command": 31,
+              "kinematic": 69
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.323781384519849,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0017377892503264377,
+            "sampled_clearance": true,
+            "status": "released",
+            "stopping_tick": 69
+          },
+          "replay_sha256": "7740f0f083242392e1ccaf0fdd5d92aa9449b4f6723638de2bc18da9ebdf3929",
+          "rigid_properties_sha256": "8e7f5776370a97d259f218e9f324c5be22b3c64eb9c463a47cc8efef8141cd14",
+          "wall_error_mm": -0.025
+        },
+        {
+          "assumed_wall_mm": 1.5,
+          "estimated_kg": 0.2752343135573463,
+          "outcome": {
+            "arrival_error_m": 0.0013816704602774886,
+            "common_tick12_error_m": 0.0014081609143118555,
+            "common_tick12_speed_m_s": 0.0009335768685174346,
+            "final_error_m": 0.00024391527961469572,
+            "final_speed_m_s": 0.0006754781872613324,
+            "first_end_ticks": {
+              "combined": 64,
+              "command": 26,
+              "kinematic": 64
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.324072310822526,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0014309289093522729,
+            "sampled_clearance": true,
+            "status": "released",
+            "stopping_tick": 64
+          },
+          "replay_sha256": "4c990d310d09c8f310b3ae485bb7e86cd40f35b4cc9b1cdb9e6d22d0874a18b6",
+          "rigid_properties_sha256": "038091b18b22012e4a2f50994e9553b2361e9f3b81902b14a6659bc21bb8391a",
+          "wall_error_mm": 0.0
+        },
+        {
+          "assumed_wall_mm": 1.525,
+          "estimated_kg": 0.27677579467662816,
+          "grid_sha256": "34a552678d74433932359dd49095c6aaaa36b3ea4e8d03e820948e07b5916fb3",
+          "outcome": {
+            "arrival_error_m": 0.0014440537299261157,
+            "common_tick12_error_m": 0.0016860669509508848,
+            "common_tick12_speed_m_s": 0.0007959882434432006,
+            "final_error_m": 0.00022878432069139146,
+            "final_speed_m_s": 0.0006340954327222403,
+            "first_end_ticks": {
+              "combined": 70,
+              "command": 14,
+              "kinematic": 70
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.323485318656863,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0012573421546904526,
+            "sampled_clearance": true,
+            "status": "released",
+            "stopping_tick": 70
+          },
+          "replay_sha256": "90d5f977ffbcadd0543c27b4a380741dac374bb9525810c011fb62bc4d2dbae9",
+          "rigid_properties_sha256": "c6d2ff8fd171ce255979ff64468094b08d0c641e206ab769391da410aaa47139",
+          "wall_error_mm": 0.025
+        },
+        {
+          "assumed_wall_mm": 1.55,
+          "estimated_kg": 0.27831144622171156,
+          "grid_sha256": "d9d1edee1cff4ac70baf91a92977188becc2294e6302891f2002aef6858d9d9c",
+          "outcome": {
+            "arrival_error_m": 0.0018899555053690622,
+            "common_tick12_error_m": 0.002269887065043456,
+            "common_tick12_speed_m_s": 0.0008024216824709575,
+            "final_error_m": 0.0002643362757084429,
+            "final_speed_m_s": 0.0007756406177458703,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 19,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.323271425268899,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0012644266915170994,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "54730bea9eb38451455049dcabc1540eabc9f125537a19d0ed623f7d0b44acf9",
+          "rigid_properties_sha256": "261d3edf9c4815bc2909938f2cbb61774f01652906e1637b05499b525b4d8cd6",
+          "wall_error_mm": 0.05
+        },
+        {
+          "assumed_wall_mm": 1.575,
+          "estimated_kg": 0.27984129766701943,
+          "grid_sha256": "f6558068195c0563428ef05a45e43706c42c7019f78019d0efc39c567d418ca1",
+          "outcome": {
+            "arrival_error_m": 0.0025107944948312227,
+            "common_tick12_error_m": 0.002971362728786471,
+            "common_tick12_speed_m_s": 0.00094923592676715,
+            "final_error_m": 0.00033041671647189824,
+            "final_speed_m_s": 0.0010086669450335714,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 25,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.3232087667285315,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.001442481843305083,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "4f0dda67ece4d12f8adaf1550f3474c20112c9948e1a99e1a2d4a5537f196455",
+          "rigid_properties_sha256": "9bf1c6f3cdb8320053a148c71090eb2e6179c14728ae3fce1ddfce5b83e71cf4",
+          "wall_error_mm": 0.075
+        },
+        {
+          "assumed_wall_mm": 1.6,
+          "estimated_kg": 0.2814184298586775,
+          "outcome": {
+            "arrival_error_m": 0.0032213124046516915,
+            "common_tick12_error_m": 0.003740280561698932,
+            "common_tick12_speed_m_s": 0.0011937957863802267,
+            "final_error_m": 0.0004030132816034711,
+            "final_speed_m_s": 0.001266876990205129,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 30,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.323157112742794,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0017456548035628015,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "99f411b3882689b3cb53afa9e9fd17077cde9e86493a96f94e2e50755411e8ca",
+          "rigid_properties_sha256": "a9dc59d9d93c7a8f8c8f08b7315feea7690d54e6f221d06666fc812caa86068f",
+          "wall_error_mm": 0.1
+        }
+      ]
+    },
+    "thin": {
+      "fit_inputs_sha256": "ae65ef696ffa9a2aa5443e7b50a3218c6965fad7967c60559154b00cb9f51882",
+      "negative_transitions_mm": [
+        [
+          -0.025,
+          -0.05
+        ]
+      ],
+      "physical_properties_sha256": "84f005db0568d3584fbfe4b9d32dc0c42308695a9ab7d04a14948c3d02aef207",
+      "positive_transitions_mm": [
+        [
+          0.0,
+          0.025
+        ]
+      ],
+      "rows": [
+        {
+          "assumed_wall_mm": 1.2,
+          "estimated_kg": 0.26887056494923245,
+          "outcome": {
+            "arrival_error_m": 0.004467005420933152,
+            "common_tick12_error_m": 0.004308418690319933,
+            "common_tick12_speed_m_s": 0.0027417189839763945,
+            "final_error_m": 0.00014176099355790432,
+            "final_speed_m_s": 0.001228072145699224,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 20,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.358589280308639,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.003334868629273348,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "42cfc6c327e53ccce9109a4b7c86785387af96ae940efa2ed853ff12b01f6d95",
+          "rigid_properties_sha256": "d275d4caebac32dafb73a16475f5dcd01ab3790d677e80055a746f14d8e5c398",
+          "wall_error_mm": -0.1
+        },
+        {
+          "assumed_wall_mm": 1.225,
+          "estimated_kg": 0.27045475657370865,
+          "grid_sha256": "02e36161a60b3ffa005335743c7118559076c1089a0db4703a54bef8659b251c",
+          "outcome": {
+            "arrival_error_m": 0.0036011404947861926,
+            "common_tick12_error_m": 0.0033851347281437633,
+            "common_tick12_speed_m_s": 0.0024128267377949704,
+            "final_error_m": 0.00010022073108811539,
+            "final_speed_m_s": 0.0009440246952841273,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 16,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.359365012271423,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0028376302773474448,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "4e96d9623931634befaa42f6608241d592773b980f38fba3e02055c9fbd03d6c",
+          "rigid_properties_sha256": "678915d9a533c416abfe73a2c959cb8d181f6a5c1b60c5e247ef1582905602ec",
+          "wall_error_mm": -0.075
+        },
+        {
+          "assumed_wall_mm": 1.25,
+          "estimated_kg": 0.2720732813053501,
+          "grid_sha256": "d22aa97e525be4cb19dcfd810ed4bdea01e742bf547e1dc0401da756219e1075",
+          "outcome": {
+            "arrival_error_m": 0.00275972981579075,
+            "common_tick12_error_m": 0.002508595154153579,
+            "common_tick12_speed_m_s": 0.002078525038960622,
+            "final_error_m": 7.987615590157509e-05,
+            "final_speed_m_s": 0.0007035041560420824,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 29,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.359999971909427,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0023550187429652258,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "075c86e4fa862b016b256ae19814eea1ef65a425fdb5b92452d9bbf4712f9db2",
+          "rigid_properties_sha256": "77e2c78566b696495e432e210e9da21222136e1905d033706185625ba528cbd8",
+          "wall_error_mm": -0.05
+        },
+        {
+          "assumed_wall_mm": 1.275,
+          "estimated_kg": 0.27368558490631256,
+          "grid_sha256": "7b537151a24595dee963b7ac3319c947774b5a6943885f3eb62eb53b00740f87",
+          "outcome": {
+            "arrival_error_m": 0.002003190188603951,
+            "common_tick12_error_m": 0.0017770424961509824,
+            "common_tick12_speed_m_s": 0.0017474118580030466,
+            "final_error_m": 9.625836094521569e-05,
+            "final_speed_m_s": 0.000568935066656383,
+            "first_end_ticks": {
+              "combined": 72,
+              "command": 34,
+              "kinematic": 72
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.3604782961162245,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0019139376961551922,
+            "sampled_clearance": true,
+            "status": "released",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "2116ed87f930501d0b64c6bcdea93048a3d1ea1f0fcb7987279187db90227d6d",
+          "rigid_properties_sha256": "18dd4159d92a93c47b2ae338ec157d675d00884302c2eddfa450a0c6bd926d71",
+          "wall_error_mm": -0.025
+        },
+        {
+          "assumed_wall_mm": 1.3,
+          "estimated_kg": 0.2752916989720967,
+          "outcome": {
+            "arrival_error_m": 0.0014402715407872387,
+            "common_tick12_error_m": 0.0013939070443180553,
+            "common_tick12_speed_m_s": 0.00142017092531605,
+            "final_error_m": 0.00015807623191073397,
+            "final_speed_m_s": 0.0006545185204225853,
+            "first_end_ticks": {
+              "combined": 70,
+              "command": 37,
+              "kinematic": 70
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.3608184247100725,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.001541867770321134,
+            "sampled_clearance": true,
+            "status": "released",
+            "stopping_tick": 70
+          },
+          "replay_sha256": "4d1ce3d26c33a4d246bd68ade888f66d62197ccedfe20b948d9cc9f15d2103d8",
+          "rigid_properties_sha256": "d7baa14d182f52e08af958cedfe6b44e67b9a977519674fb4728c7195f4f49a2",
+          "wall_error_mm": 0.0
+        },
+        {
+          "assumed_wall_mm": 1.325,
+          "estimated_kg": 0.2768916549435754,
+          "grid_sha256": "9449b9b68b724ca98b821a59678cc39dd0daae10bc5e48ef892aa3317b5576ed",
+          "outcome": {
+            "arrival_error_m": 0.001311680081790522,
+            "common_tick12_error_m": 0.0015945512299171045,
+            "common_tick12_speed_m_s": 0.0010987177182272066,
+            "final_error_m": 0.00018667359208842695,
+            "final_speed_m_s": 0.0007774479311000494,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 38,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.361043870893705,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0012898594341326365,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "e9eeda1d6dcda4c6106bd113052696ee940a70fcd0abf11d525b7cab090fedef",
+          "rigid_properties_sha256": "f46b38234fd04d692d91db178da089cb7a51cf8210bf6c1c59cdc45929454bb2",
+          "wall_error_mm": 0.025
+        },
+        {
+          "assumed_wall_mm": 1.35,
+          "estimated_kg": 0.2784854841063525,
+          "grid_sha256": "0d23f7a48bfb55da01830346f7c0dbb4a4d85182a4a20456f3c7c5dcb7bcea0a",
+          "outcome": {
+            "arrival_error_m": 0.0016952785892013654,
+            "common_tick12_error_m": 0.002203575048319769,
+            "common_tick12_speed_m_s": 0.0007885159277434188,
+            "final_error_m": 0.00024082919671660836,
+            "final_speed_m_s": 0.0010164861131492402,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 39,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.361175031148461,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.001224029417291836,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "678e8a134f0d9ae1f7cc07487dc4938cf9d2ce02dc4202505df119b7e674561a",
+          "rigid_properties_sha256": "20bf9237fcc8c39fc33c2f7511f7ed23a0d7bcba18ca53c269cc287e8b179ed0",
+          "wall_error_mm": 0.05
+        },
+        {
+          "assumed_wall_mm": 1.375,
+          "estimated_kg": 0.28006399793537223,
+          "grid_sha256": "a927232f00397e7357eb17db1f1496a5a29c453d2d49a22a055fa600f2401684",
+          "outcome": {
+            "arrival_error_m": 0.0023327473216436996,
+            "common_tick12_error_m": 0.0029595079464765773,
+            "common_tick12_speed_m_s": 0.00051006622340336,
+            "final_error_m": 0.0002972651342884934,
+            "final_speed_m_s": 0.001279267769699145,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 40,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.361233648560937,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0013616747372236465,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "b907849f6066edf382edbaebf4f7602cb8fdbe7e8f774d1b7521acf28566d956",
+          "rigid_properties_sha256": "324842ba4ddf4723765933ee5b416511219acfbcf15bfbbeb885dd995f5a2a35",
+          "wall_error_mm": 0.075
+        },
+        {
+          "assumed_wall_mm": 1.4,
+          "estimated_kg": 0.28172115645667667,
+          "outcome": {
+            "arrival_error_m": 0.003099114703811608,
+            "common_tick12_error_m": 0.00380824026317861,
+            "common_tick12_speed_m_s": 0.00033974132490834015,
+            "final_error_m": 0.0003589609103137431,
+            "final_speed_m_s": 0.0015662829407016249,
+            "first_end_ticks": {
+              "combined": null,
+              "command": 40,
+              "kinematic": null
+            },
+            "hold_clips": 0,
+            "hold_torque_headroom_nm": 6.361235528544739,
+            "integral_cap_updates": 0,
+            "outbound_clips": 0,
+            "outbound_rms_m": 0.0016633487544048696,
+            "sampled_clearance": true,
+            "status": "budget_exhausted",
+            "stopping_tick": 72
+          },
+          "replay_sha256": "c1cf6199919c8f47cb37ff69a958dd041ee557169bbb09944585277d3a33f984",
+          "rigid_properties_sha256": "f909ce00fbd2c4294df6463354f557557e334c959c7207b5400047a8835c15b0",
+          "wall_error_mm": 0.1
+        }
+      ]
+    }
+  },
+  "content_sha256": "24eaefe92595feba7f33a2f6d5c005561e36b187f92efbe174d47cb7f1716dc1",
+  "schema": "daedalus.bc_detour_wall_bracket.v1",
+  "scope": "Adjacent tested offsets with different observed status, ordered outward from matched geometry. Unsampled offsets and monotonicity unverified. Synthetic single-trajectory brackets only.",
+  "source_sha256": "a669540d775352c97c1ae3063c91fc21d626f80355ef8fcf0845b6bdab1aee1b"
+}
