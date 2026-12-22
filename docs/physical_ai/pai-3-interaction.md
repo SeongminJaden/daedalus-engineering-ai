@@ -465,3 +465,9 @@ The registered `bench-transfer-001` source contains four manually authored base-
 | 185.46 mm | 3/4 | 3/4 |
 
 Only the long arm reached the third site; its goal errors there were 0.006 mm for the teacher and 0.149 mm for the clone. The final command exceeded the outer reach bound for all six pairs. Every candidate respected joint travel and static torque limits. The [static transfer archive](embodiment-heldout-policy-retarget-v1.json) retains failed candidates, signed joint positions, errors, seeds, and hashes. A rejected candidate's reported distance is measured at the solver's returned pose and does not bound the closest reachable point. This compares static reach on one reused holdout; it does not evaluate controller gains, timed tracking or generalization to other tasks. Reproduce with `python -m projects.manipulator.embodiment_heldout_policy_retarget`.
+
+### Sampling density of the retargeted panel segment
+
+The short arm’s first retargeted panel-zigzag segment still exceeds the historical exploratory 1 mm screen on every nested grid. Reusing the original knots and one-second quintic, peak timed errors at 25, 50, 100, 200, 400 and 800 intervals are respectively 1.022649, 1.022649, 1.023177, 1.023377, 1.023393 and 1.023413 mm. The 800-interval peak cross-track distance is 1.010371 mm. The difference between the original 100-interval timed maximum and the finest sampled value is 0.236 µm, the largest such difference among all 16 assessed segments. All copied and retargeted classifications are unchanged, and four segments with unsolved endpoint IK remain unassessed. Grid differences measure sampling sensitivity; the continuous maximum remains unknown. [Nested-grid archive](embodiment-segment-convergence-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_segment_convergence`.
