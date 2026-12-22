@@ -2289,3 +2289,11 @@ The same nominal table and controller were applied to three simulated wall thick
 The final metrics use each run's stopping time. The [paired archive](embodiment-behavior-clone-detour-table-wall-matrix-v1.json) also records common hold ticks through tick 24. Both endpoints missed the sustained speed criterion. Separate fixed-compensation controls are needed to isolate estimation bias from plant variation.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_table_wall_matrix` to reproduce the comparison.
+
+### Separating section and payload effects
+
+The thin and thick runs changed actual forearm properties and the resulting first-interval load estimate together. We have not yet isolated those contributions with paired fixed-estimate trials. The three-section comparison also ends at each trial's own stop tick. Common hold samples through tick 24 are available in [the archive](embodiment-behavior-clone-detour-table-wall-matrix-v1.json), but they do not remove the coupled design change.
+
+Before attributing either endpoint failure to payload estimation, compare nominal, thin and thick simulated plants under both a common fixed 275 g compensation and their own table estimates. Keep the same controller geometry and initial state. Score at shared ticks and against actual gravity for each plant.
+
+The first two commands also matched across the fixed 275.763 g and section-specific runs, since both schedules adopted at command three. This intervention isolates table mass choice on each physical section. It does not separate the section's mass, center of mass and inertia effects.

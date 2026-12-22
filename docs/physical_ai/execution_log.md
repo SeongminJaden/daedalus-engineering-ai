@@ -18174,3 +18174,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Both wall endpoints](pai-4-demonstrations.md#three-forearm-sections-in-closed-loop) timed out. Next isolate plant inertia from estimated load with fixed compensation controls at common ticks.
 
 [Axial holdout](pai-2-compression.md#axial-holdout-for-height-correction) reduced deviations from 41 to six and introduced four. WEB has 17 New reports without replies on 2.0.16. No service job or cloud launch. Pricing and APP eligibility remain pending.
+
+### 2026-12-22 KST — Section and payload confounding
+
+The three wall runs change section inertia and table estimate together. The thin and thick endpoint results therefore cannot assign the timeout to either factor. Next run a 2 × 3 comparison with common 275 g compensation versus per-section estimate on nominal, thin and thick plants. Score common ticks and actual gravity before drawing a design conclusion.
+
+WEB remains on archived geometry because no distinct approved asset and verified quote are available. The 17 reports have no replies. APP approval, cloud eligibility and billing remain unverified. No spend.
