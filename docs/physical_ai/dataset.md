@@ -26,6 +26,12 @@ For the content digest, remove the top-level `content_sha256` field and hash the
 
 The audit joins demonstration sources to their derived rows by the canonical `trajectory_group_id` and source-file digest. It rejects cross-split copies of the same ordered trajectory, conflicting output split labels, unknown sources/groups, invalid sample pairing, and malformed JSONL. Same-split copies count as one independent group. The report records source and output file hashes; it verifies lineage and partition inheritance, not evaluation scores or checkpoint identity.
 
+#### Translation-equivalent Cartesian path audit
+
+Source task IDs include absolute positions, so they can differ even when ordered Cartesian paths are exact translations of one another. The [translation audit](../../projects/manipulator/embodiment_translation_split_audit.py) fingerprints the ordered XYZ displacement sequence using exact rational values parsed from each JSON number, then checks its split assignment while retaining every absolute placement and source hash. Across the registered synthetic training tasks, development tasks and arch-origin evaluations, it finds 12 placements and four exact displacement shapes: training has four placements across two shapes; development has two placements for one shape; held-out has six placements for one shape. No exact translated path crosses split boundaries. The six held-out arch placements therefore probe location transfer within one path shape, not six independent path shapes. Rotation, reversal, resampling and approximate duplicates remain outside this audit. Two focused tests pass.
+
+Reproduce with `python -m projects.manipulator.embodiment_translation_split_audit`.
+
 ```sh
 python -m projects.manipulator.embodiment_demo_split_audit \
   docs/physical_ai/embodiment-demo-v1.json \

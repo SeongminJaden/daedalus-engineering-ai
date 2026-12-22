@@ -18744,3 +18744,7 @@ Authenticated WEB review found 24 jobs and 17 issue reports. Job 646 remains a D
 ### 2026-12-23 KST — Forearm end-face circular stock preflight
 
 Added a footprint query bound to the audited STEP, manifest and design hashes. On the 50 × 70 × 2 mm hollow rectangle, the joint-axis center lies in the opening and is 23 mm from the nearest material boundary. On a straight rim the largest centered circular footprint is 2.00 mm diameter. At a corner, the analytic witness reaches 2.343146 mm. Four focused tests pass, including both audited ends, four-corner symmetry, tangent and over-limit cases, and invalid sections. This reports ideal nominal face containment with zero ligament; it does not define a machining process, fastener, fit, tolerance, structural capacity or assembly.
+
+### 2026-12-23 KST — Exact translated-path split audit
+
+Added an audit across the frozen clone's training source, registered development/held-out tasks and four additional arch-origin evaluations. Exact displacement-sequence fingerprints reveal 12 Cartesian placements in four path shapes: training 4/2 shapes, development 2/1, held-out 6/1. No exact translated path crosses a split boundary. The six held-out arch placements therefore test translation within one geometric command sequence, rather than six independent shapes. Two focused tests pass, including a translated training path relabeled with a different family name. The exact comparison does not detect rotations, reversals, resampling or approximate duplicates. No policy was trained and no new task simulation ran.

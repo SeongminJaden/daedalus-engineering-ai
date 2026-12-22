@@ -1883,3 +1883,5 @@ An illustrative ±0.2 mm section-corner screen checks all eight width, height an
 The [signed gravity-work study](docs/physical_ai/pai-5-codesign.md#signed-gravity-work-on-the-prescribed-arch-paths) integrates joint gravity compensation along the held-out arch paths and closes against potential-energy change. It keeps this conservative modeled component separate from electrical or measured energy.
 
 The [end-face stock preflight](docs/physical_ai/pai-5-codesign.md#circular-footprint-on-the-audited-tube-ends) measures circular footprint clearance on both ends of the source-hash-audited forearm blank. It leaves mating hardware and required edge ligament unspecified.
+
+The [Cartesian split audit](docs/physical_ai/dataset.md#translation-equivalent-cartesian-path-audit) checks exact translated copies across synthetic policy splits. Its current six held-out arch placements share one ordered path shape, so they measure placement transfer within that family rather than six independent task shapes.
