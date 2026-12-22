@@ -40,6 +40,8 @@ Join [policy evaluations](embodiment-policy-evaluation-v1.jsonl) to the direct d
 
 The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and shares its held-out partition. Keep both together even though the extra waypoint changes the trajectory hash. The loader requires declared static evaluation and kinematic rollout permissions. Within a trajectory, `pair_id` matches steps at the same configured interval across speed caps and designs. Group rows by `run_id` and order by `step`. The [terminal subset](embodiment-rollout-v1.jsonl) retains six final states. Use `all_goals_so_far` to check sampled position tracking separately from terminal success.
 
+The [inspection-stair rollout](embodiment-development-rollout-v1.jsonl) applies a 50 ms update, 1 rad/s speed cap and 8 rad/s² acceleration cap to the four-site development demo. Its [inverse-dynamics records](embodiment-development-dynamics-v1.jsonl) join one-to-one by `source_row_id`. The 84 states are three design variants at 28 scheduled samples each. Preserve the two unassessed dynamics endpoints per design and keep terminal goal tolerance and `all_goals_so_far` separate from joint travel, static torque and interior dynamic torque verdicts.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

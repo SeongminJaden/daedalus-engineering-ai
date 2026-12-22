@@ -10,11 +10,12 @@
   "provenance": {
     "kind": "synthetic",
     "creator": "Daedalus Engineering AI",
-    "method": "Authored in base-frame metres as four inspection sites on a descending lateral staircase. Timestamps order static sites; no physical capture."
+    "method": "Authored in base-frame metres as four inspection sites on a descending lateral staircase. Timestamps prescribe a synthetic schedule; no physical capture."
   },
   "permitted_use": [
     "static_evaluation",
-    "redistribution"
+    "redistribution",
+    "kinematic_rollout"
   ],
   "samples": [
     {
@@ -50,5 +51,5 @@
       ]
     }
   ],
-  "content_sha256": "21710c245850205d6c3794e826910af2f2595724757821e339768370c6072030"
+  "content_sha256": "6efc406229156950349a8131b659388008fb57d45173abb415d5c2b91ba10a7d"
 }

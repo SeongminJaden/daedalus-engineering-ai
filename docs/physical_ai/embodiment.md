@@ -71,6 +71,18 @@ These targets come from reference kinematics. Orientation, path continuity, coll
 
 The synthetic [path-transfer benchmark](embodiment-cartesian-path-transfer-v1.json) adds a development zigzag, a held-out shelf lift and an unreachable negative-control family. Targets are independently authored in the arm base frame. Each path starts from the same seed and carries the successful joint solution forward between waypoint IK solves. Pair by `task_id`, `design_sha256` and `forearm_delta_m`; keep every design variant in the task's split. `copied_position_error_m` measures unchanged reference joint angles on the changed design; the `reference` and `retarget` arrays preserve each waypoint decision and static torque screen. The held-out task uses the same frozen solver protocol, without policy training or task-specific tuning. These are discrete, unloaded knot checks, not a continuous trajectory, collision or dynamic feasibility result.
 
+### Time-scaled inspection path
+
+The [development inspection path](embodiment-demo-development-v1.json) now has a separate 50 ms closed-loop kinematic replay under the same frozen synthetic Cartesian fixture. The replay applies 1 rad/s joint speed and 8 rad/s² acceleration caps. All three designs completed the 1.35 s schedule; only the forearm shortened by 20 mm met the 5 mm terminal goal limit. The nominal and longer designs ended 13.635 and 10.140 mm from the final target. However, all designs started 158–188 mm from the first target at time zero, and none met every sampled reference (`all_goals_so_far` remained false). These results compare terminal position only; none completed the full waypoint path criterion. All 84 recorded states passed joint travel and sampled static holding torque. Of 78 interior rigid-link inverse-dynamics estimates, none exceeded the illustrative 10 N·m limit; the two endpoints per design are unassessed.
+
+| Forearm change | Terminal error | Final goal limit | Peak interior torque estimate |
+| --- | ---: | --- | ---: |
+| −20 mm | 1.268 mm | Pass | 3.770 N·m |
+| 0 mm | 13.635 mm | Fail | 3.889 N·m |
+| +20 mm | 10.140 mm | Fail | 4.115 N·m |
+
+This paired simulation exposes a terminal-goal difference under a fixed synthetic fixture, limits and timing, but the initial condition makes all-sample tracking fail on all three designs. A follow-up must register or solve a common Cartesian start before comparing full path success. The simulation also omits payload, collision, elastic link feedback, motor limits, contact and physical calibration. It is not a learned-policy or hardware result. Reproduce with `python -m projects.manipulator.embodiment_dynamics docs/physical_ai/embodiment-policy-v1.json docs/physical_ai/embodiment-demo-development-v1.json --dt-s 0.05 --joint-speeds-rad-s 1 1 1 1 1 1 --joint-accelerations-rad-s2 8 8 8 8 8 8 --expect-split development --summary`.
+
 ## Independent Cartesian targets
 
 ```sh
