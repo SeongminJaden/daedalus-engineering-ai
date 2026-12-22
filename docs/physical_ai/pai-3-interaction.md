@@ -742,3 +742,17 @@ Held the selected `(Kp,Kd)=(36,12)` controller fixed and predeclared four additi
 Both designs pass at the same two origins and fail at the same two. At this family’s worst observed arch path, 50 × 70 × 2 has a lower peak stress/deflection than 40 × 80 × 2 (288.42 kPa/1.281 µm versus 291.00 kPa/1.500 µm), while peak requested torque is nearly identical (3.19318/3.19322 N·m). The taller section’s advantage on the shelf therefore does not carry over uniformly to this task family. All 16 replays have bounded IK/timing, with no torque clipping or joint stop. This covers four translations of one synthetic arch family; it does not establish general design ranking, structural safety or hardware performance. [All references, traces, and sampled structural peaks](embodiment-cartesian-arch-origins-v1.json).
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_arch_origins`.
+
+### How do TCP point loads change arch tracking and forearm response?
+
+Held the four arch origins, both 2 mm forearm shapes, teacher/clone references and `(Kp,Kd)=(36,12)` gains fixed. Added a known 0, 0.25 or 0.5 kg point payload at the tool center, represented consistently in inverse dynamics, plant acceleration and the distributed beam wrench. For each origin/policy/load, computed one common segment duration using the 50 × 70 × 4 mm reference arm, 21 samples per segment and twice the finite torque-bound minimum; then replayed both candidate shapes at that same duration. Each shape still used its own mass and inertia.
+
+| TCP payload | Segment duration | Worst post-start error | Peak requested torque | Peak root stress, 50 × 70 / 40 × 80 | Peak tip deflection, 50 × 70 / 40 × 80 |
+|---|---:|---:|---:|---:|---:|
+| 0 g | 69.1–75.0 ms | 1.2673 mm | 3.1932 N·m | 288.42 / 291.00 kPa | 1.281 / 1.500 µm |
+| 250 g | 86.6–95.0 ms | 0.6698 mm | 4.3792 N·m | 430.21 / 430.55 kPa | 2.040 / 1.954 µm |
+| 500 g | 106.4–118.9 ms | 0.5547 mm | 5.6063 N·m | 542.73 / 539.76 kPa | 2.672 / 2.637 µm |
+
+Both shapes pass 4/8 distinct policy/origin paths unloaded, and 8/8 at each loaded level; there is no torque clipping or joint stop. Since the timing grows with payload, the success improvement combines controller-aware retiming with load. The 50 × 70 mm section has lower peak stress at 250 g; the 40 × 80 mm section has slightly lower stress at 500 g and lower peak deflection at both loaded levels. No material allowable, fatigue model, payload uncertainty, contact, or physical measurement is included. [All matched route, timing and structural records](embodiment-cartesian-arch-payload-v1.json).
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_arch_payload`.
