@@ -22,13 +22,13 @@ def sweep(source, target, x):
     return [[shift(c, w) for c in CENTERS] for w in WIDTHS]
 
 
-def patches(directory, pitch):
+def patches(directory, pitch, extent=8):
     raw = (prior.ROOT / "workcell-roller-contact-v1.json").read_bytes()
     if sha256(raw).hexdigest() != PARENT:
         raise ValueError("Changed contact control")
     parent = json.loads(raw)
     points = [p for p in prior.sites() if p[0].startswith("roller-")]
-    offsets = np.array([(x,z) for x in np.arange(-8,8+pitch/2,pitch) for z in (-1,0,1)])
+    offsets = np.array([(x,z) for x in np.arange(-extent,extent+pitch/2,pitch) for z in (-1,0,1)])
     lookup = [tuple(p) for p in offsets]
     control = [lookup.index(tuple(p)) for p in parent["offsets_xz_mm"]]
     hashes = json.loads((prior.ROOT / "workcell-web-400.json").read_bytes())["geometry"]

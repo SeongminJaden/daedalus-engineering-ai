@@ -16286,3 +16286,19 @@ We isolated the ten placements where widening from 4 to 8 mm introduced a deviat
 The source maximum increased more than the export maximum in every affected placement. This difference accounts for the later predicted contact. Removing both outer columns from both surfaces still left shifts between −0.151 and −0.122 mm. The discrepancy therefore extends into the neighboring samples. Peak location alone cannot tell which of the 30 placements will cross the threshold.
 
 Run `python -m scripts.workcell_roller_edges artifacts/beta/complex-workcell-001` for the [paired maxima and edge removal control](workcell-roller-edges-v1.json).
+
+### Lateral placement of the contact tool
+
+We translated the 8 mm footprint equally on both surfaces at 46 nominal placements (23 rollers, centers at ±4 mm). Each placement used 17 offsets from 1 mm inward to 1 mm outward in 0.125 mm steps. We retained three axial samples and refined the lateral pitch independently.
+
+| Offset relative to nominal | Early by over 0.1 mm | Late by over 0.1 mm |
+| --- | ---: | ---: |
+| 1 mm inward | 0 | 0 |
+| 0.5 mm inward | 0 | 1 |
+| Nominal | 0 | 11 |
+| 0.5 mm outward | 6 | 11 |
+| 1 mm outward | 16 | 3 |
+
+Across the sampled offsets, 28 placements exceeded the allowance at least once and none exceeded it throughout. Refinement from 0.125 to 0.0625 mm pitch changed four of 782 decisions. The next two halvings preserved all decisions. The table uses the finest pitch of 0.015625 mm. These offsets are a sensitivity sweep without a placement probability distribution.
+
+Run `python -m scripts.workcell_roller_placement artifacts/beta/complex-workcell-001` for the [paired shift arrays](workcell-roller-placement-v1.json).

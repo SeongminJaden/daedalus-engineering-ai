@@ -3710,3 +3710,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [One period of estimation delay](pai-4-demonstrations.md#one-control-period-of-estimation-delay) extended simulated hold time by 125 ms. Measure estimator runtime independently before choosing an adoption schedule.
 
 [Measured estimation time](pai-4-demonstrations.md#payload-estimator-runtime) exceeded the simulated update budget in all three trials. Treat immediate and single-period compensation as timing assumptions until a faster implementation is measured.
+
+[Precomputed payload response](pai-4-demonstrations.md#precomputed-payload-response) reduced median lookup time to 57.2 µs but missed one deadline. Retain setup compatibility checks and evaluate late-result handling before deployment.

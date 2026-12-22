@@ -517,3 +517,5 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Contact footprint width](pai-2-compression.md#contact-footprint-width) changed first-contact decisions on WEB 400. Halving lateral pitch preserved every decision. This offline analysis adds no service report.
 
 [Edge removal](pai-2-compression.md#contact-maxima-near-the-footprint-edge) retained all ten newly late contacts in the archived WEB 400 width comparison. No additional service report.
+
+[Lateral placement](pai-2-compression.md#lateral-placement-of-the-contact-tool) changed the direction and count of sampled contact errors in WEB 400. Four coarse-grid decisions changed after refinement. Offline analysis only.

@@ -1053,3 +1053,5 @@ Repeat the [fixed contact comparison](pai-2-compression.md#fixed-contact-height)
 Use the [footprint sweep](pai-2-compression.md#contact-footprint-width) on future APP data at both lateral pitches and identical centers. Report newly introduced deviations separately from the total count.
 
 For future APP contact tests, retain paired [maximum locations and edge removal controls](pai-2-compression.md#contact-maxima-near-the-footprint-edge). Score against the source on identical locations before comparing with WEB.
+
+For future APP data, mirror [lateral offsets](pai-2-compression.md#lateral-placement-of-the-contact-tool) around each roller and check threshold stability under pitch refinement before comparing contact counts.

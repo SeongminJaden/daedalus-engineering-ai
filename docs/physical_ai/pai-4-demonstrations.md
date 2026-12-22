@@ -2213,3 +2213,21 @@ We timed the bounded fit against a 20.83 ms control period using the archived 0.
 The median required 697 control periods. Even the fastest invocation exceeded the simulated outbound duration of 25 periods. The earlier release times describe imposed update schedules. This implementation cannot support either schedule on the measured host. Three observations provide no worst-case latency guarantee.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_fit_timing` to repeat the [local benchmark](embodiment-behavior-clone-detour-fit-timing-v1.json). Compare the deterministic fit receipt separately from variable elapsed times.
+
+### Precomputed payload response
+
+We fixed the geometry, starting state, first torque and sampling convention before querying the next joint positions. The table contains 31 simulated joint vectors from 100 to 400 g in 10 g steps. The query projects the observed vector onto each adjacent segment and interpolates mass on the nearest segment. A setup mismatch prevents reuse.
+
+| Measurement | Result |
+| --- | ---: |
+| Offline preparation | 8.918 s |
+| Median lookup including setup check | 57.2 µs |
+| Maximum lookup | 58.97 ms |
+| Lookups within 20.83 ms | 999 of 1,000 |
+| Estimated mass | 275.763 g |
+| Difference from full fit | +0.060 g |
+| Difference from simulated load | +0.763 g |
+
+Thirty separate forward evaluations at grid midpoints gave a maximum absolute interpolation error of 0.128 g. This measures interpolation on the model, excluding encoder rounding. Timing used repeated queries of one observation after one warmup. One query missed the deadline. Preparation requires advance knowledge of the initial state and applied torque, so the timing applies only to a compatible preloaded table. End-to-end control timing remains open.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_pose_table` for the [table, midpoint checks and timing record](embodiment-behavior-clone-detour-pose-table-v1.json).

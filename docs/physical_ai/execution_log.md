@@ -18144,3 +18144,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Estimator timing](pai-4-demonstrations.md#payload-estimator-runtime) missed 20.83 ms on all three runs. Next construct a precomputed mass-to-pose table for fixed initial geometry, measured starting state and first torque. Use a predetermined mass grid independent of the next position, project the observed pose onto each segment and reject incompatible setup inputs. Separate offline preparation, online lookup timing and approximation error.
 
 [Contact edge controls](pai-2-compression.md#contact-maxima-near-the-footprint-edge) retained all ten deviations after edge removal. Next quantify lateral placement sensitivity around centers ±4 mm for the 8 mm tool, keeping source and export paired. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Precomputed response and placement sensitivity
+
+[Table lookup](pai-4-demonstrations.md#precomputed-payload-response) estimated 275.763 g. The median was 57.2 µs and the worst lookup took 58.97 ms. Next exercise the compatible table inside the matched replay with a one-period adoption budget. Verify the actual first interval against the registered setup and reject stale estimates that miss the deadline. Compare a timely lookup to a timed-out fallback using the existing fixed 250 g replay.
+
+[Lateral shifts](pai-2-compression.md#lateral-placement-of-the-contact-tool) exposed placement sensitivity at 28 of 46 sites. Next determine the longest shared contiguous interval of sampled offsets meeting the allowance on every site, checking sensitivity to pitch and allowance without interpolating between offsets. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
