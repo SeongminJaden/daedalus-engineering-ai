@@ -46,6 +46,8 @@ The [common-start comparison](embodiment-development-aligned-v1.json) links thre
 
 The [approach archive](embodiment-development-approach-v1.json) links rest-to-rest quintics to those three task-entry poses by `design_sha256` and aligned `run_id`. Preserve each sample's clearance and torque witness, and keep the vertical-pedestal and local-+X stock checks distinct. All three fail the ground-plane screen at their endpoint. These synthetic sampled envelopes are not a continuous collision certificate or physical measurement.
 
+The [alternate posture archive](embodiment-development-postures-v1.json) preserves eight predetermined IK seeds per design, including the original failed control. Join each candidate by `candidate_sha256` and the selected approach by `design_sha256` plus the aligned source run. Four of eight candidates per design pass the sampled endpoint screen. The selected 100 Hz sampled approaches pass joint, ground and vertical-pedestal screens under their synthetic envelope model; keep task replay, local-+X stock sensitivity and unsampled motion as separate evidence gaps.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

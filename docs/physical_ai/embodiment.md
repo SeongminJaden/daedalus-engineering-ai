@@ -107,6 +107,18 @@ The [rest-to-rest approach archive](embodiment-development-approach-v1.json) con
 
 All three paths fail ground clearance at the destination. The failure cannot be repaired by changing only duration or intermediate route while keeping the same endpoint. The vertical-pedestal stock model remains separated from nonadjacent links at all 246 samples per design, while the alternative local-+X base envelope overlaps; retain both as distinct model sensitivities. Peak sampled torque is 3.240, 3.481 and 3.732 N·m. These are 100 Hz samples of synthetic envelopes, not a continuous swept-volume certificate. Mounts, cables, adjacent-link contact and physical geometry remain unmodeled. Next search alternative IK solutions at the same Cartesian task entry and reject any endpoint that fails ground clearance before replaying an approach.
 
+### Alternate clear task-entry postures
+
+The [posture search archive](embodiment-development-postures-v1.json) tests eight predetermined IK seeds per arm at the same Cartesian task-entry position. The original seed remains a failing control. Four of eight candidates per design pass the sampled endpoint ground, joint and torque screens. From the passing set, the endpoint with the largest sampled ground gap was selected; all 24 attempts and rejected candidates remain in the archive.
+
+| Forearm change | Selected endpoint ground gap | Cartesian position error | Approach duration | Minimum sampled ground gap | Minimum pedestal stock gap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| −20 mm | 135.54 mm | 0.042 µm | 3.75 s | 63.49 mm | 73.81 mm |
+| 0 mm | 139.05 mm | 0.452 µm | 3.75 s | 63.49 mm | 72.18 mm |
+| +20 mm | 142.55 mm | 0.003 µm | 3.75 s | 63.49 mm | 70.61 mm |
+
+Each rest-to-rest approach stays within the illustrative 1 rad/s and 8 rad/s² caps and passes the sampled joint, ground and vertical-pedestal screens at 100 Hz. Peak rigid-link torque estimates are 3.34, 3.59 and 3.85 N·m. This resolves the direct-approach endpoint conflict for these prescribed starts and routes. The local-+X base envelope remains a sensitivity that can overlap. The inspection policy has not yet been replayed from these changed postures. Between-sample clearance, orientation, attached tooling, payload, contact dynamics and hardware behavior remain unverified.
+
 ## Independent Cartesian targets
 
 ```sh
