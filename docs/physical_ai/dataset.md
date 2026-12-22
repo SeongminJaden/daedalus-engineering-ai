@@ -42,6 +42,8 @@ The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and
 
 The [inspection-stair rollout](embodiment-development-rollout-v1.jsonl) applies a 50 ms update, 1 rad/s speed cap and 8 rad/s² acceleration cap to the four-site development demo. Its [inverse-dynamics records](embodiment-development-dynamics-v1.jsonl) join one-to-one by `source_row_id`. The 84 states are three design variants at 28 scheduled samples each. Preserve the two unassessed dynamics endpoints per design and keep terminal goal tolerance and `all_goals_so_far` separate from joint travel, static torque and interior dynamic torque verdicts.
 
+The [common-start comparison](embodiment-development-aligned-v1.json) links three IK-initialized design replays to the unchanged-start baseline by its file digest. Each row preserves the initial solve, all 28 timed states, interior and endpoint dynamics assessments, and separate RMS, maximum sampled and terminal errors. The common start is an analytic position-only solve at rest; it does not include an approach trajectory. Count each design replay as a paired condition on one synthetic task, not a new independent task group. Keep the 5 mm sampled waypoint verdict separate from orientation, collision, between-sample tracking and hardware evidence.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

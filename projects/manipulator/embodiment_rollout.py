@@ -43,7 +43,7 @@ def _braking_velocity(distance,velocity,h,accelerations,speeds):
     return direction*np.minimum(speed,speeds)
 
 
-def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expected_split=None,accelerations=None,braking=False,hold_s=0.,reference_arm=None,*,length_changes=(-.02,0.,.02)):
+def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expected_split=None,accelerations=None,braking=False,hold_s=0.,reference_arm=None,*,length_changes=(-.02,0.,.02),initial_q_rad=None):
     if braking and accelerations is None:
         raise ValueError("Braking requires explicit acceleration limits")
     if not math.isfinite(dt) or dt<=0:
@@ -75,7 +75,11 @@ def rollout_rows(policy_path,demo_path,dt=.1,speeds=(1.,)*6,limits=(10.,)*6,expe
         if hold_s:
             run_id = _digest(["final_hold.v1",run_id,hold_s])
         velocity = np.zeros(6)
-        q = np.array(SEED)
+        q = np.array(SEED if initial_q_rad is None else initial_q_rad, dtype=float)
+        if initial_q_rad is not None:
+            if q.shape != (arm.dof,) or not np.isfinite(q).all() or not arm.within_limits(q,tol=0.):
+                raise ValueError("Invalid initial joint position for this design")
+            run_id = _digest(["initial_q_rad.v1",run_id,q.tolist()])
         all_limits_pass = True
         all_goals_pass = True
         for i,(t,h,goal) in enumerate(schedule):

@@ -83,6 +83,18 @@ The [development inspection path](embodiment-demo-development-v1.json) now has a
 
 This paired simulation exposes a terminal-goal difference under a fixed synthetic fixture, limits and timing, but the initial condition makes all-sample tracking fail on all three designs. A follow-up must register or solve a common Cartesian start before comparing full path success. The simulation also omits payload, collision, elastic link feedback, motor limits, contact and physical calibration. It is not a learned-policy or hardware result. Reproduce with `python -m projects.manipulator.embodiment_dynamics docs/physical_ai/embodiment-policy-v1.json docs/physical_ai/embodiment-demo-development-v1.json --dt-s 0.05 --joint-speeds-rad-s 1 1 1 1 1 1 --joint-accelerations-rad-s2 8 8 8 8 8 8 --expect-split development --summary`.
 
+### Common-start replay
+
+The [aligned comparison](embodiment-development-aligned-v1.json) resolves the initial-condition confound by solving position-only IK independently for each arm at the same first Cartesian target. Each resulting pose starts at rest and is within 1 µm of that point. The remaining 27 scheduled transitions reuse the same demonstration, synthetic policy, 50 ms period, 1 rad/s speed cap and 8 rad/s² acceleration cap as the earlier replay. The unchanged-start results remain in the archive as a paired baseline.
+
+| Forearm change | Path RMS | Maximum sampled error | Terminal error | Samples within 5 mm |
+| --- | ---: | ---: | ---: | ---: |
+| −20 mm | 2.843 mm | 4.980 mm | 1.234 mm | 28/28 |
+| 0 mm | 2.479 mm | 4.659 mm | 1.864 mm | 28/28 |
+| +20 mm | 2.455 mm | 4.679 mm | 1.775 mm | 28/28 |
+
+All three pass the sampled waypoint criterion under this start condition. The shortened arm is only 0.020 mm inside the tolerance, so the pass is sensitive to numerical, model and sampling assumptions. This does not validate the approach to the first point, tool orientation, motion between samples, collision clearance, payload handling, compliant deformation, motor capability or physical behavior. The reported 26 interior torque estimates per design are unloaded rigid-link calculations under an illustrative 10 N·m bound; the two endpoints remain unassessed. Reproduce with `python -m projects.manipulator.embodiment_development_aligned` and check with `python -m pytest -q tests/test_embodiment_development_aligned.py`.
+
 ## Independent Cartesian targets
 
 ```sh
