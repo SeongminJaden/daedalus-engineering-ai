@@ -1,0 +1,159 @@
+{
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "family": "arch",
+  "groups": [
+    {
+      "cases": [
+        {
+          "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+          "governing_rms_nm": 2.336534347204399,
+          "joint_rms_nm": {
+            "j1_base_yaw": 0.7619393337716117,
+            "j2_shoulder": 2.336534347204399,
+            "j3_elbow": 1.278907648043684,
+            "j4_wrist_roll": 0.036475201109861,
+            "j5_wrist_pitch": 0.20900198088450478,
+            "j6_tool_roll": 0.00019503117594986446
+          },
+          "passes_all": false,
+          "passing_deadlines": 2,
+          "peak_deflection_m": 1.28086199602075e-06,
+          "peak_stress_pa": 288416.6688079457,
+          "run_sha256": "60c0ce8ce30ae200dd2e72314f7fac666299dc42b5681f84cca2094f8130f8d0",
+          "wall_mm": 2,
+          "worst_error_m": 0.0010005696027894334
+        },
+        {
+          "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+          "governing_rms_nm": 2.549591516552799,
+          "joint_rms_nm": {
+            "j1_base_yaw": 0.8024727975708605,
+            "j2_shoulder": 2.549591516552799,
+            "j3_elbow": 1.360025685064571,
+            "j4_wrist_roll": 0.0364796031814284,
+            "j5_wrist_pitch": 0.20900165335577464,
+            "j6_tool_roll": 0.00019501278883597662
+          },
+          "passes_all": false,
+          "passing_deadlines": 2,
+          "peak_deflection_m": 9.269029739743396e-07,
+          "peak_stress_pa": 212325.61280685055,
+          "run_sha256": "a081670cd32f6710b027cb70809486665a979cb472fd582668f314ec18504292",
+          "wall_mm": 3,
+          "worst_error_m": 0.0010038598391851014
+        }
+      ],
+      "origin_m": [
+        0.475,
+        0.18,
+        0.03
+      ],
+      "record_id": "6601043aa3a94c258b359c001ea75d01f36ec02ac8d2b5c74d55702de74e19df",
+      "reference_sha256": "6ab05b6d2c6b4a3a9bdad7d5223ce4a022a32975720d07e982b1e9cdca614a00",
+      "segment_s": 0.07362501071079322,
+      "task_id": "f61b54f2509be9b03159edcc7e3dbac86b70c8b0852af4d48ff892fd688c4ab1"
+    },
+    {
+      "cases": [
+        {
+          "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+          "governing_rms_nm": 2.184906005322198,
+          "joint_rms_nm": {
+            "j1_base_yaw": 0.7713834654933038,
+            "j2_shoulder": 2.184906005322198,
+            "j3_elbow": 1.2304270467562461,
+            "j4_wrist_roll": 0.03828773028799188,
+            "j5_wrist_pitch": 0.20509190882891173,
+            "j6_tool_roll": 0.00027420773532257957
+          },
+          "passes_all": true,
+          "passing_deadlines": 3,
+          "peak_deflection_m": 1.207736024112428e-06,
+          "peak_stress_pa": 272774.14561482106,
+          "run_sha256": "2c338d1385f24bd6c988c420eb2679e7ca3bd832cf5f781e4a650375f7ed0b98",
+          "wall_mm": 2,
+          "worst_error_m": 0.0008188282590888626
+        },
+        {
+          "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+          "governing_rms_nm": 2.383827784143237,
+          "joint_rms_nm": {
+            "j1_base_yaw": 0.8108528049691417,
+            "j2_shoulder": 2.383827784143237,
+            "j3_elbow": 1.3076168185557,
+            "j4_wrist_roll": 0.03829125824119306,
+            "j5_wrist_pitch": 0.20509207556061212,
+            "j6_tool_roll": 0.00027419543774903903
+          },
+          "passes_all": true,
+          "passing_deadlines": 3,
+          "peak_deflection_m": 8.740549800269895e-07,
+          "peak_stress_pa": 200972.83959219558,
+          "run_sha256": "efbeaed8464da6872acb27319a9b63ef33a74c96ced34bbda4836245fffd971f",
+          "wall_mm": 3,
+          "worst_error_m": 0.0008192493860834729
+        }
+      ],
+      "origin_m": [
+        0.45,
+        0.2,
+        0.03
+      ],
+      "record_id": "2297fa835bcdff8d8ab0e29c29efde06c0ba4eb06beb5276318f3812a1be5c3c",
+      "reference_sha256": "47d41f7ea36e122181d6db585d9e87c2c659d6e2504f6c9b54622cc3ab6ed5c5",
+      "segment_s": 0.07051919457369803,
+      "task_id": "fc3f187891723d2fd407f5eac4ee4b774dcf6cb7299bb749ab1bd59c3d8e2161"
+    }
+  ],
+  "missing": [
+    {
+      "origin_m": [
+        0.475,
+        0.18,
+        0.03
+      ],
+      "policy": "teacher"
+    },
+    {
+      "origin_m": [
+        0.45,
+        0.2,
+        0.03
+      ],
+      "policy": "adapted_clone"
+    }
+  ],
+  "policy": "frozen_clone",
+  "schema": "daedalus.arch_wall_origins.v1",
+  "scope": "Two previously evaluated translations of one synthetic family. Policy-specific segment durations may differ between origins. Worst observed values are sample maxima without structural allowables.",
+  "seed_sha256": "3ef40b364c15140bda1b876c345e43ef31a75997f6287135f2a01276bd4d0c55",
+  "sources": {
+    "embodiment-arch-middle-wall-v1.json": "7ddd22513078eb75f307a5a37eb49a032987fbb4059f1e8cdd3ee4eb4fcf2be9",
+    "embodiment-arch-origin-wall-v1.json": "5c3e39415b0ea8b416261c7e7e884d460ba171e69aa7045c778246495a318576"
+  },
+  "split": "held_out",
+  "wall_summary": [
+    {
+      "passing_deadlines": 5,
+      "passing_routes": 1,
+      "wall_mm": 2,
+      "worst": {
+        "governing_rms_nm": 2.336534347204399,
+        "peak_deflection_m": 1.28086199602075e-06,
+        "peak_stress_pa": 288416.6688079457,
+        "worst_error_m": 0.0010005696027894334
+      }
+    },
+    {
+      "passing_deadlines": 5,
+      "passing_routes": 1,
+      "wall_mm": 3,
+      "worst": {
+        "governing_rms_nm": 2.549591516552799,
+        "peak_deflection_m": 9.269029739743396e-07,
+        "peak_stress_pa": 212325.61280685055,
+        "worst_error_m": 0.0010038598391851014
+      }
+    }
+  ]
+}
