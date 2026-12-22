@@ -16225,3 +16225,11 @@ We removed each three-ray lateral column in turn, refit the polygon to the remai
 For roller 13, dropping the +4 mm column reduced the fitted peak to 0.024 mm while the excluded rays reached 0.308 mm. The +4 and +8 mm columns each carry information required for rejection on both 13 and 23. Roller 17 retained its failure under every single omission. This analysis tests missing samples on fixed patches. It does not establish an occlusion rate.
 
 Run `python -m scripts.workcell_roller_columns artifacts/beta/complex-workcell-001` for the [28 omission trials](workcell-roller-columns-v1.json).
+
+### Minimum common depth columns
+
+A passing fit remains feasible after removing any subset of its observations. Single omissions therefore require −8, +1, +4 and +8 mm in every common rejection set for rollers 13, 17 and 23. With just these four columns roller 17 admits a fit below 0.069 mm. We checked all eight supersets including the four-column baseline.
+
+Adding any one of −4, −1 or 0 mm restored rejection at 0.1 mm on all three exact-name patches. Each minimum uses 15 rays instead of 21, with all three axial offsets retained per column. The suffix control 12 admitted a fit on every five-column minimum. Including that control requires at least six columns and omitting −1 mm alone suffices.
+
+These minima describe the archived WEB 400 depths and fixed candidate locations. They give no guarantee for new exports. Run `python -m scripts.workcell_roller_minimum artifacts/beta/complex-workcell-001` for the [subset bounds and witnesses](workcell-roller-minimum-v1.json).

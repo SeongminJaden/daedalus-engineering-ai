@@ -1588,3 +1588,5 @@ The [integral intervention](embodiment-behavior-clone-detour-integral-reset-v1.j
 The [controller and memory matrix](embodiment-behavior-clone-detour-integral-matrix-v1.json) joins three archived conditions with one new stock replay. All four share a development trajectory and belong to the same split.
 
 The [payload intervention](embodiment-behavior-clone-detour-reset-payload-v1.json) separates simulated load from controller compensation. Retain the timeout and integral-cap events alongside the successful reset in the same development split.
+
+The [hold correction record](embodiment-behavior-clone-detour-reset-recovery-v1.json) hashes the reused outbound evidence. Count the shared prefix once when calculating independent trajectory counts.

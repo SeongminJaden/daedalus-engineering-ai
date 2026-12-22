@@ -3700,3 +3700,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [Controller ranking reverses](pai-4-demonstrations.md#controller-model-and-integral-history) when the initial integral changes. Preserve both factors when screening simulated release on the composite arm.
 
 [Underestimating payload by 25 g](pai-4-demonstrations.md#payload-error-after-reset) reversed the release decision on the matched composite trajectory. Include payload estimation error in controller comparisons.
+
+[Correcting mass at hold entry](pai-4-demonstrations.md#payload-correction-at-hold-entry) did not recover release. Evaluate payload identification before arrival using only observations available to the controller.

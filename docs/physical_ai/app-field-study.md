@@ -1043,3 +1043,5 @@ For a future authorized APP export, recompute [continuous phase bounds](pai-2-co
 Preserve full precision depths before applying the [shared grid control](pai-2-compression.md#depth-quantization-sensitivity) to a future APP export. Store the bin width and origin with each derived result.
 
 For a future APP comparison, retain the [seven lateral columns](pai-2-compression.md#missing-depth-columns) and log coverage before fitting. Mark an incomplete patch separately if any expected ray misses or changes owner.
+
+For a future APP export, compare all [three reduced sampling sets](pai-2-compression.md#minimum-common-depth-columns) with the full 21-ray reference. Retain the full patch for the primary decision. Report any disagreement separately.

@@ -2142,3 +2142,17 @@ We retained the 275 g simulated load and used 250 g for inverse dynamics in both
 The underestimated case ended at 2.426 mm error and 1.811 mm/s. Its integral reached the cap on 28 hold updates while torque retained 6.326 N·m of headroom. Exact payload compensation was material to the earlier result. This pair cannot establish the allowable mass error or the performance of a payload estimator.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_reset_payload` for the [payload intervention](embodiment-behavior-clone-detour-reset-payload-v1.json).
+
+### Payload correction at hold entry
+
+We replayed the hold from the archived 250 g compensation trial. The simulated load remained 275 g. The controller received the exact mass immediately before the first hold command. Arrival position, velocity, integral, gains and deadline stayed fixed. This intervention assumes perfect knowledge at a specified time.
+
+| Compensation | Error at tick 12 (mm) | Speed at tick 12 (mm/s) | Error at tick 72 (mm) | Speed at tick 72 (mm/s) |
+| --- | ---: | ---: | ---: | ---: |
+| 250 g throughout | 16.629 | 6.571 | 2.426 | 1.811 |
+| 275 g from hold entry | 8.198 | 40.843 | 2.714 | 4.285 |
+| 275 g from departure | 0.046 | 0.162 | Released | Released |
+
+Late correction eliminated all 28 integral-cap events and left 6.201 N·m of torque headroom. The smaller early error coincided with higher speed. Both trials starting with a mass underestimate missed the 72-command deadline. No payload estimation or physical measurement entered this comparison.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_reset_recovery` for the [hold intervention and outbound digest](embodiment-behavior-clone-detour-reset-recovery-v1.json).

@@ -507,3 +507,5 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Depth quantization](pai-2-compression.md#depth-quantization-sensitivity) can mask the roller 23 discrepancy at 10 and 20 µm. Synthetic postprocessing of job 400, with no new service report.
 
 [Missing depth columns](pai-2-compression.md#missing-depth-columns) changed six of 21 single omissions on exact-name patches from failure to pass. This is offline sensitivity analysis of WEB 400.
+
+[Minimum common columns](pai-2-compression.md#minimum-common-depth-columns) preserved rejection with 15 rays per exact-name roller on archived WEB 400. The suffix control needed separate coverage.
