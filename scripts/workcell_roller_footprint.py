@@ -22,7 +22,7 @@ def sweep(source, target, x):
     return [[shift(c, w) for c in CENTERS] for w in WIDTHS]
 
 
-def scan_grid(directory, pitch):
+def patches(directory, pitch):
     raw = (prior.ROOT / "workcell-roller-contact-v1.json").read_bytes()
     if sha256(raw).hexdigest() != PARENT:
         raise ValueError("Changed contact control")
@@ -41,7 +41,6 @@ def scan_grid(directory, pitch):
 
     source, original = scan("workcell.glb", "source")
     target, observed = scan("workcell_glb.low.glb", "export")
-    rows = []
     for old in parent["cases"]:
         i = old["roller"]
         name = f"roller-{i:02d}"
@@ -49,7 +48,12 @@ def scan_grid(directory, pitch):
             raise ValueError("Changed dense ownership")
         a, b = source[i]*1000, target[i]*1000
         np.testing.assert_allclose(b[control]-a[control], old["point_shifts_mm"], atol=1e-8, rtol=0)
-        rows.append(dict(roller=i, shifts_mm=sweep(a, b, offsets[:,0])))
+        yield i, offsets, a, b
+
+
+def scan_grid(directory, pitch):
+    rows = [dict(roller=i, shifts_mm=sweep(a, b, offsets[:,0]))
+            for i, offsets, a, b in patches(directory, pitch)]
     return dict(schema="daedalus.roller_footprint.v1", parent_sha256=PARENT,
                 centers_mm=CENTERS, widths_mm=WIDTHS, pitch_mm=pitch, cases=rows,
                 scope="WEB 400 sampled first contact. Rows by X width, columns by X center. "

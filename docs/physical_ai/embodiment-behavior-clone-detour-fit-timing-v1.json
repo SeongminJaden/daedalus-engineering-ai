@@ -1,0 +1,44 @@
+{
+  "deterministic_evidence": {
+    "delay_archive_sha256": "65775db7ee819cdd569e40dad7dbfe2ae6d10777ff1ff8ab4447c86a52fefabf",
+    "fit_archive_sha256": "49dbfdf0213d9232e09cf2ec029f8bf4dc471e29a98b132a1dd183882f4ce1a0",
+    "observations_sha256": "3f46412ac030983206e29205137bc461e03a9ff930afa256b2244dcc47c2dcbd",
+    "reproduced_fit": {
+      "estimate_kg": 0.27570214015436595,
+      "evaluations": 25,
+      "grid_response_span_rad": 0.018181548809874687,
+      "refinement_bracket_kg": [
+        0.26,
+        0.30000000000000004
+      ],
+      "residual_norm_rad": 4.4121021784684286e-05,
+      "residual_rad": [
+        2.6222087381316816e-06,
+        2.263623488907296e-05,
+        -9.634060990304505e-06,
+        2.487091834834504e-05,
+        -4.195591730732362e-06,
+        -2.6427424280073622e-05
+      ],
+      "status": "interior"
+    },
+    "rigid_properties_sha256": "7eee258a70730d5f2272028e794dee5a47b35a8ae62fc0c95de85af9506468e4"
+  },
+  "measured_timing": {
+    "clock": "perf_counter_ns",
+    "control_period_ms": 20.833333333333332,
+    "elapsed_ns": [
+      14525910875,
+      21132971208,
+      5552591958
+    ],
+    "maximum_ms": 21132.971208,
+    "median_ms": 14525.910875,
+    "median_periods": 697.243722,
+    "minimum_ms": 5552.591958,
+    "trials_within_one_period": 0,
+    "warmups_excluded": 1
+  },
+  "schema": "daedalus.bc_detour_fit_timing.v1",
+  "scope": "One warmup followed by three sequential complete bounded fits; each fit starts with an empty candidate cache and recomputes physical predictions. Monotonic elapsed time excludes imports, file loading, model construction, receipt checks and serialization. Wall times are empirical and not part of any deterministic simulation digest. No worst-case timing guarantee, target hardware or control replay."
+}

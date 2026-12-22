@@ -1051,3 +1051,5 @@ For a future APP export, compare all [three reduced sampling sets](pai-2-compres
 Repeat the [fixed contact comparison](pai-2-compression.md#fixed-contact-height) on future APP exports. Score pointwise shifts and first contact separately using identical source offsets and owner checks.
 
 Use the [footprint sweep](pai-2-compression.md#contact-footprint-width) on future APP data at both lateral pitches and identical centers. Report newly introduced deviations separately from the total count.
+
+For future APP contact tests, retain paired [maximum locations and edge removal controls](pai-2-compression.md#contact-maxima-near-the-footprint-edge). Score against the source on identical locations before comparing with WEB.

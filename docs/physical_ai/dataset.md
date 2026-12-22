@@ -1596,3 +1596,5 @@ The [first-command estimates](embodiment-behavior-clone-detour-first-fit-v1.json
 The [early payload update](embodiment-behavior-clone-detour-first-update-v1.json) stores the estimate receipt, command-two state and payload schedule. Its first interval overlaps the fixed 250 g baseline. Keep both in the same development split.
 
 The [one-period delay](embodiment-behavior-clone-detour-first-delay-v1.json) stores observation and adoption ticks separately. Its estimator receipt is shared with immediate adoption, and its first two commands match the fixed 250 g trial.
+
+The [estimator timing archive](embodiment-behavior-clone-detour-fit-timing-v1.json) keeps variable wall times separate from the deterministic fit receipt. Repeated timings share one observation and add no trajectories.

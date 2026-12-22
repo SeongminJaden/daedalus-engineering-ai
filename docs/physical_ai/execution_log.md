@@ -18138,3 +18138,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [One-period delay](pai-4-demonstrations.md#one-control-period-of-estimation-delay) retained release at tick 24. Next benchmark the actual bounded first-interval estimator on archived inputs against the 20.83 ms budget, excluding file loading. Keep timing separate from deterministic simulation digests and avoid hardware identifiers.
 
 [Contact width](pai-2-compression.md#contact-footprint-width) reduced total deviations but introduced ten when widening from 4 to 8 mm. Next isolate these ten transitions with paired source and export peak locations, testing whether a boundary peak explains the direction. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Estimator deadline and contact maxima
+
+[Estimator timing](pai-4-demonstrations.md#payload-estimator-runtime) missed 20.83 ms on all three runs. Next construct a precomputed mass-to-pose table for fixed initial geometry, measured starting state and first torque. Use a predetermined mass grid independent of the next position, project the observed pose onto each segment and reject incompatible setup inputs. Separate offline preparation, online lookup timing and approximation error.
+
+[Contact edge controls](pai-2-compression.md#contact-maxima-near-the-footprint-edge) retained all ten deviations after edge removal. Next quantify lateral placement sensitivity around centers ±4 mm for the 8 mm tool, keeping source and export paired. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

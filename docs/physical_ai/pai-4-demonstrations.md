@@ -2199,3 +2199,17 @@ We delayed adoption of the 275.702 g estimate by one 48 Hz period (20.83 ms). Th
 The delay added 125 ms to the time needed for release on this trajectory. The delayed replay ended at 0.359 mm error and 0.122 mm/s speed without torque clipping or integral saturation. We imposed the delay in simulation. Actual estimation runtime remains unmeasured.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_first_delay` for the [delayed commands and hold](embodiment-behavior-clone-detour-first-delay-v1.json).
+
+### Payload estimator runtime
+
+We timed the bounded fit against a 20.83 ms control period using the archived 0.1 mrad observations. Each invocation began with an empty candidate cache and evaluated 25 forward predictions. We excluded one warmup, model setup, file access, archive verification and serialization. Each fit reproduced 275.702 g.
+
+| Sequential trial | Elapsed time (s) | Within one period |
+| --- | ---: | --- |
+| 1 | 14.526 | No |
+| 2 | 21.133 | No |
+| 3 | 5.553 | No |
+
+The median required 697 control periods. Even the fastest invocation exceeded the simulated outbound duration of 25 periods. The earlier release times describe imposed update schedules. This implementation cannot support either schedule on the measured host. Three observations provide no worst-case latency guarantee.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_fit_timing` to repeat the [local benchmark](embodiment-behavior-clone-detour-fit-timing-v1.json). Compare the deterministic fit receipt separately from variable elapsed times.

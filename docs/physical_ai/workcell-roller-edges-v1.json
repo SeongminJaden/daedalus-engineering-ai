@@ -1,0 +1,305 @@
+{
+  "schema": "daedalus.roller_edges.v1",
+  "parent_sha256": "b826e844c749c51c969221d53761b12e88d72d3a9940efe78e29df18b4c4f4ad",
+  "counts": {
+    "both": {
+      "total": 30,
+      "introduced": 10
+    },
+    "export": {
+      "total": 16,
+      "introduced": 0
+    },
+    "neither": {
+      "total": 145,
+      "introduced": 0
+    },
+    "source": {
+      "total": 16,
+      "introduced": 0
+    }
+  },
+  "cases": [
+    {
+      "roller": 1,
+      "center_mm": 4,
+      "source": {
+        "narrow_x_mm": [
+          2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.2633187533227783,
+        "edge_advantage_mm": 0.016457238156476706
+      },
+      "export": {
+        "narrow_x_mm": [
+          2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.15384505950225957,
+        "edge_advantage_mm": 0.009615316218855696
+      },
+      "edge": "both",
+      "narrow_mm": -0.019714410303890872,
+      "wide_mm": -0.12918810412440962,
+      "without_edges_mm": -0.12234618218678861
+    },
+    {
+      "roller": 3,
+      "center_mm": -4,
+      "source": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.26331894951078993,
+        "edge_advantage_mm": 0.016457434344374633
+      },
+      "export": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.15384505950225957,
+        "edge_advantage_mm": 0.009615316218855696
+      },
+      "edge": "both",
+      "narrow_mm": -0.019366626443911628,
+      "wide_mm": -0.128840516452442,
+      "without_edges_mm": -0.12199839832692305
+    },
+    {
+      "roller": 6,
+      "center_mm": -4,
+      "source": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.26331819150095725,
+        "edge_advantage_mm": 0.016457386968795618
+      },
+      "export": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.15384396517390542,
+        "edge_advantage_mm": 0.00961524782348988
+      },
+      "edge": "both",
+      "narrow_mm": -0.02113872130951222,
+      "wide_mm": -0.13061294763656406,
+      "without_edges_mm": -0.12377080849125832
+    },
+    {
+      "roller": 8,
+      "center_mm": -4,
+      "source": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.26331819150084357,
+        "edge_advantage_mm": 0.01645738696868193
+      },
+      "export": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.15384615384618883,
+        "edge_advantage_mm": 0.00961538461535838
+      },
+      "edge": "both",
+      "narrow_mm": -0.020278696494301585,
+      "wide_mm": -0.12975073414895633,
+      "without_edges_mm": -0.12290873179563278
+    },
+    {
+      "roller": 11,
+      "center_mm": -4,
+      "source": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.2633197075249427,
+        "edge_advantage_mm": 0.01645748172029471
+      },
+      "export": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.15384396517390542,
+        "edge_advantage_mm": 0.009615247823376194
+      },
+      "edge": "both",
+      "narrow_mm": -0.022077111303246966,
+      "wide_mm": -0.13155285365428426,
+      "without_edges_mm": -0.12471061975736575
+    },
+    {
+      "roller": 13,
+      "center_mm": -4,
+      "source": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.2633134295298305,
+        "edge_advantage_mm": 0.01645120372540987
+      },
+      "export": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.15384615384607514,
+        "edge_advantage_mm": 0.009615384615244693
+      },
+      "edge": "both",
+      "narrow_mm": -0.0212210236336432,
+      "wide_mm": -0.13068829931739856,
+      "without_edges_mm": -0.12385248020723338
+    },
+    {
+      "roller": 14,
+      "center_mm": -4,
+      "source": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.26331656850948093,
+        "edge_advantage_mm": 0.016454342704832925
+      },
+      "export": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.19046277051711513,
+        "edge_advantage_mm": 0.011903923157319696
+      },
+      "edge": "both",
+      "narrow_mm": -0.08242667101285406,
+      "wide_mm": -0.15528046900521986,
+      "without_edges_mm": -0.15073004945770663
+    },
+    {
+      "roller": 15,
+      "center_mm": 4,
+      "source": {
+        "narrow_x_mm": [
+          2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.2633197075249427,
+        "edge_advantage_mm": 0.01645748172029471
+      },
+      "export": {
+        "narrow_x_mm": [
+          2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.15384396517379173,
+        "edge_advantage_mm": 0.009615247823376194
+      },
+      "edge": "both",
+      "narrow_mm": -0.01955547892669074,
+      "wide_mm": -0.12903122127784172,
+      "without_edges_mm": -0.12218898738092321
+    },
+    {
+      "roller": 19,
+      "center_mm": -4,
+      "source": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.26331656850948093,
+        "edge_advantage_mm": 0.016454342704832925
+      },
+      "export": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.15686103858422484,
+        "edge_advantage_mm": 0.00980381491137905
+      },
+      "edge": "both",
+      "narrow_mm": -0.02401222861419683,
+      "wide_mm": -0.13046775853945292,
+      "without_edges_mm": -0.12381723074599904
+    },
+    {
+      "roller": 22,
+      "center_mm": -4,
+      "source": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.26331667549459326,
+        "edge_advantage_mm": 0.016457292218433395
+      },
+      "export": {
+        "narrow_x_mm": [
+          -2.0
+        ],
+        "wide_x_mm": [
+          0.0
+        ],
+        "gain_mm": 0.15384396517379173,
+        "edge_advantage_mm": 0.009615247823262507
+      },
+      "edge": "both",
+      "narrow_mm": -0.02043348561539915,
+      "wide_mm": -0.12990619593620067,
+      "without_edges_mm": -0.12306415154102979
+    }
+  ],
+  "scope": "WEB 400. Widen from 4 to 8 mm at 0.125 mm pitch. Edge means an outer column beats all interior heights by over 1e-8 mm. Remove both outer columns from both surfaces as a sensitivity check. Sampled geometry only."
+}

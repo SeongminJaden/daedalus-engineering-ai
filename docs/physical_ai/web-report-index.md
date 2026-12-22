@@ -515,3 +515,5 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Fixed contact height](pai-2-compression.md#fixed-contact-height) stayed within allowance on 23 broad patches, while 171 individual point probes exceeded it. Offline analysis of WEB 400 only.
 
 [Contact footprint width](pai-2-compression.md#contact-footprint-width) changed first-contact decisions on WEB 400. Halving lateral pitch preserved every decision. This offline analysis adds no service report.
+
+[Edge removal](pai-2-compression.md#contact-maxima-near-the-footprint-edge) retained all ten newly late contacts in the archived WEB 400 width comparison. No additional service report.

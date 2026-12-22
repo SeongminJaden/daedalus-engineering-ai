@@ -16278,3 +16278,11 @@ We placed each tool at nine lateral centers from −4 to +4 mm in 1 mm increment
 All 11 deviations at 8 mm occurred at the two outermost centers. Widening from 4 to 8 mm introduced ten new deviations while removing others. Aggregate counts therefore conceal changes at individual placements. Halving lateral pitch to 0.125 mm changed shifts by at most 0.00470 mm and preserved all 1,035 threshold decisions. Axial coverage and contact forces remain unverified.
 
 Run `python -m scripts.workcell_roller_footprint artifacts/beta/complex-workcell-001` for [paired footprint shifts at both pitches](workcell-roller-footprint-v1.json).
+
+### Contact maxima near the footprint edge
+
+We isolated the ten placements where widening from 4 to 8 mm introduced a deviation beyond ±0.1 mm. At 0.125 mm pitch, 30 of 207 placements had an outer column higher than every interior sample on both surfaces. All ten new deviations fell in this group. Each maximum occurred at the nominal roller center X = 0, on the edge of an offset tool.
+
+The source maximum increased more than the export maximum in every affected placement. This difference accounts for the later predicted contact. Removing both outer columns from both surfaces still left shifts between −0.151 and −0.122 mm. The discrepancy therefore extends into the neighboring samples. Peak location alone cannot tell which of the 30 placements will cross the threshold.
+
+Run `python -m scripts.workcell_roller_edges artifacts/beta/complex-workcell-001` for the [paired maxima and edge removal control](workcell-roller-edges-v1.json).
