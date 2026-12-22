@@ -288,3 +288,9 @@ Six of nine archived designs are nondominated when minimizing forearm mass, peak
 | 185.46 mm | 232.35, 342.51, 448.67 | 3/4 | 3/4 | 2, 3, 4 mm |
 
 At each wall thickness the short arm dominates the nominal arm: both policies reach the same sites, while the short arm has lower mass, stress and deflection. The long arm gains a site for each policy. Increasing wall thickness trades additional mass for lower stress and bending within each length. Reach counts come from unloaded 4 mm IK; the 250 g beam peaks in the preceding table cover each length's own accepted sites. This exploratory reuse of one held-out group supplies neither a unique winner nor a material allowable. The [Pareto archive](embodiment-heldout-policy-pareto-v1.json) lists each competitor, its source hashes, and the poses governing its structural peaks. Reproduce with `python -m projects.manipulator.embodiment_heldout_policy_pareto`.
+
+### Full-scale CAD blank for the long 2 mm frontier forearm
+
+The STEP blank uses the archived 185.461538 mm link length, 70 mm height, 50 mm width and 2 mm wall. Its proximal face sits at link-frame X = 0. Reimport recovered one solid with a through-opening, volume 86.054154 cm³ and implied mass 232.346215 g at the structural archive's assumed density of 2700 kg/m³. These checks establish geometry and mass consistency. Joint interfaces, material qualification and manufacturing qualification remain unassessed. [STEP blank](../../artifacts/design/heldout-long-2mm-forearm/forearm.step) · [Readback and design provenance](../../artifacts/design/heldout-long-2mm-forearm/manifest.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_heldout_forearm_cad --output /tmp/heldout-forearm`. The manifest records the checksum of each exported file, including its STEP header timestamp.

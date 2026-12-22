@@ -1,0 +1,37 @@
+{
+  "density_kg_m3": 2700.0,
+  "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+  "frame": "X from proximal face, Y height, Z width",
+  "kernel": "build123d",
+  "length_m": 0.18546153846153846,
+  "outer_height_m": 0.07,
+  "outer_width_m": 0.05,
+  "pareto_sha256": "8c65cb58e9338bded13992f343b26aa13ba3db0dd802096329bf8ed72e897c37",
+  "readback": {
+    "analytic_volume_m3": 8.605415384615393e-05,
+    "archived_mass_kg": 0.2323462153846156,
+    "bounds_m": [
+      [
+        8.995471034722868e-15,
+        -0.035,
+        -0.025
+      ],
+      [
+        0.185461538461538,
+        0.035,
+        0.025
+      ]
+    ],
+    "mass_kg": 0.23234621538460368,
+    "solid_count": 1,
+    "volume_m3": 8.605415384614951e-05
+  },
+  "schema": "daedalus.heldout_forearm_cad.v1",
+  "scope": "Full-scale tube blank. Joint interfaces and manufacturing qualification unassessed.",
+  "section_case_sha256": "b9b31a7d8062619f2462b96dfed30b7f1d1f1c2f356278b84f3671afe90ec499",
+  "source_design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+  "step_file": "forearm.step",
+  "step_sha256": "cf413c6c7c2b4836db750f08ba98ed3b9f7acb8eebb3137c0737f3192c0aa81c",
+  "structure_sha256": "a5c17cbf92c148aeb91dfe54f040a6ffd9fc3b4a11b7edef571a04b6a07eadf6",
+  "wall_thickness_m": 0.002
+}
