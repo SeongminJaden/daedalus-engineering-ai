@@ -41,6 +41,8 @@ The [bounded alternate-posture search](docs/physical_ai/embodiment.md#alternate-
 
 The [paired approach-to-task replay](docs/physical_ai/embodiment.md#inspection-task-from-clear-entry-postures) starts from those exact task-entry joint states at rest. All 28 sampled waypoints remain within 5 mm on all three designs, with peak errors of 4.807–4.840 mm. This connects the sampled task sequence to each selected entry pose, while collision during the task phase remains unassessed.
 
+The [controller strategy comparison](docs/physical_ai/embodiment.md#velocity-strategy-and-geometry-ranking-on-clear-entries) holds the clear entry, task and caps fixed. Stopping-distance control reverses the peak-error ordering across three forearm lengths, while increasing terminal error on each. The study is one synthetic development path, so this metric-specific interaction does not select a design.
+
 The [task-phase envelope screen](docs/physical_ai/embodiment.md#sampled-clearance-during-inspection) now checks the modeled links at the same 28 samples. All 84 selected-posture states clear the sampled ground and vertical-pedestal screens; all 84 original-posture controls penetrate the modeled ground. Clearance between ticks and omitted hardware remain unverified.
 
 The [paired forearm stress and deflection screen](docs/physical_ai/embodiment.md#forearm-stress-and-deflection-during-inspection) reconstructs self-weight and interior inertial loads for the same task states. Peak modeled root stress rises from 91.74 to 112.49 kPa and free-end bending from 0.268 to 0.515 µm across the 145.46–185.46 mm forearms. No structural allowable is defined, so these are demand estimates, not pass/fail results.

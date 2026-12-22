@@ -1,6 +1,6 @@
 # PAI-3 · Interaction evaluation
 
-Status: **PLANNED** · As of: 2026-12-18 · Depends on: PAI-1, PAI-2
+Status: **IN PROGRESS** · As of: 2026-12-22 · Depends on: PAI-1, PAI-2
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
@@ -445,3 +445,7 @@ The [infeasible example](embodiment.md#minimal-changes-to-infeasible-limits) has
 A synthetic shelf-lift family tests three base-frame waypoints held out from the development panel zigzag. Both forearm variants use the same initial joint angles, solver budget, 1 mm position tolerance and 10 N·m per-joint static limit. Each successful waypoint supplies the starting angles for the next solve. Copying the reference arm’s joint angles to a forearm shortened or lengthened by 20 mm produced held-out position errors of 19.847–20.159 mm. Retargeting reached all three points on each arm; the largest residual was 0.609 mm on the shorter arm and 0.969 mm on the longer arm. A separate unreachable final waypoint failed the geometric reach bound on both variants. These checks cover unloaded static poses. Motion between waypoints, tool orientation and hardware performance remain unassessed. [Waypoint records and protocol](embodiment-cartesian-path-transfer-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_path_transfer`.
+
+### Velocity-strategy transfer across clear entry poses
+
+On the selected 145.46, 165.46 and 185.46 mm forearms, the [paired retarget-braking study](embodiment-development-retarget-braking-v1.json) switches from the baseline acceleration-limited command to stopping-distance velocity control while holding the synthetic development task fixed. Every rollout completes all 28 samples within 5 mm. Peak-error ordering reverses across the three designs, but RMS and terminal-error ordering do not; stopping-distance control increases terminal error on every design. This is one development trajectory and a controller-strategy sensitivity, not a held-out design recommendation. The two archived baselines must reproduce exactly before extending the comparison to more paths.
