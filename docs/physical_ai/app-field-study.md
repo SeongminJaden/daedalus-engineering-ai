@@ -1041,3 +1041,5 @@ Future APP control only · Compare [facet rotation and translation](pai-2-compre
 For a future authorized APP export, recompute [continuous phase bounds](pai-2-compression.md#continuous-phase-bounds) from the APP depths. Retain an unresolved classification when the bracket spans 0.1 mm. No APP measurements yet.
 
 Preserve full precision depths before applying the [shared grid control](pai-2-compression.md#depth-quantization-sensitivity) to a future APP export. Store the bin width and origin with each derived result.
+
+For a future APP comparison, retain the [seven lateral columns](pai-2-compression.md#missing-depth-columns) and log coverage before fitting. Mark an incomplete patch separately if any expected ray misses or changes owner.

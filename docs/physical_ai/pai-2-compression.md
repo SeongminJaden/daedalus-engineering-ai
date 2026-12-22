@@ -16210,3 +16210,18 @@ We rounded the 21 archived target depths to the nearest bin on one shared grid a
 The original lower bound can fall by at most half the range of the rounding errors because a free vertical shift removes their midpoint. Where this bound could cross 0.1 mm, we repeated the angular search with a 0.00001 mm target gap. No interval remained unresolved. Coarse rounding can mask the near-threshold discrepancy. These fractions describe synthetic grid offsets. They do not estimate camera accuracy or WEB encoding precision.
 
 Run `python -m scripts.workcell_roller_quantization artifacts/beta/complex-workcell-001` for the [interval decisions](workcell-roller-quantization-v1.json).
+
+### Missing depth columns
+
+We removed each three-ray lateral column in turn, refit the polygon to the remaining 18 native WEB 400 depths, then evaluated the missing column without moving the polygon. The complete patches all exceeded 0.1 mm. The table lists omissions that changed the retained fit to a pass.
+
+| Roller | Omitted X yielding a pass (mm) | Peak on omitted rays for those fits (mm) |
+| --- | --- | ---: |
+| 13 | +4, +8 | 0.308–0.492 |
+| 17 | None | — |
+| 23 | −8, +1, +4, +8 | 0.109–0.406 |
+| 12, suffix control | −8, −4, 0, +4, +8 | 0.166–0.493 |
+
+For roller 13, dropping the +4 mm column reduced the fitted peak to 0.024 mm while the excluded rays reached 0.308 mm. The +4 and +8 mm columns each carry information required for rejection on both 13 and 23. Roller 17 retained its failure under every single omission. This analysis tests missing samples on fixed patches. It does not establish an occlusion rate.
+
+Run `python -m scripts.workcell_roller_columns artifacts/beta/complex-workcell-001` for the [28 omission trials](workcell-roller-columns-v1.json).

@@ -18108,3 +18108,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Controller and memory](pai-4-demonstrations.md#controller-model-and-integral-history) interact. Clearing the stock integral increased outbound error and failed release. Next test the matched reset at a physical 275 g with controller compensation fixed at 250 g throughout outbound and hold, preserving the successful initial state.
 
 [Shared depth rounding](pai-2-compression.md#depth-quantization-sensitivity) flipped the roller 23 decision for 23.01% of 10 µm grid offsets. Next isolate which lateral rays are necessary to reject the fit by leaving out one X column at a time at native precision. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Payload error and missing columns
+
+[Payload underestimate](pai-4-demonstrations.md#payload-error-after-reset) caused a timeout with 28 integral-cap updates. Next test recovery by switching compensation from 250 g to 275 g at hold entry only, carrying the actual arrival state and integral. Treat the switch as an oracle intervention.
+
+[Column omissions](pai-2-compression.md#missing-depth-columns) identified four mandatory columns across exact-name patches (−8, +1, +4, +8 mm). Next find the smallest common rejecting subset by testing those four and their supersets at native precision, keeping the suffix control separate. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

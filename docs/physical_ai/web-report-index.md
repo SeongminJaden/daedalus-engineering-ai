@@ -505,3 +505,5 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Continuous phase bounds](pai-2-compression.md#continuous-phase-bounds) exclude the 0.1 mm fit for all three exact-name patches under the stated model. Offline analysis of job 400 only.
 
 [Depth quantization](pai-2-compression.md#depth-quantization-sensitivity) can mask the roller 23 discrepancy at 10 and 20 µm. Synthetic postprocessing of job 400, with no new service report.
+
+[Missing depth columns](pai-2-compression.md#missing-depth-columns) changed six of 21 single omissions on exact-name patches from failure to pass. This is offline sensitivity analysis of WEB 400.

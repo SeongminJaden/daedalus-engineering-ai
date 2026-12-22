@@ -1586,3 +1586,5 @@ The [matched controller trial](embodiment-behavior-clone-detour-matched-geometry
 The [integral intervention](embodiment-behavior-clone-detour-integral-reset-v1.json) links the failed matched control by digest. Raw kinematics stay fixed while the acceleration command digest changes. Compare hold poses at common ticks through tick 12.
 
 The [controller and memory matrix](embodiment-behavior-clone-detour-integral-matrix-v1.json) joins three archived conditions with one new stock replay. All four share a development trajectory and belong to the same split.
+
+The [payload intervention](embodiment-behavior-clone-detour-reset-payload-v1.json) separates simulated load from controller compensation. Retain the timeout and integral-cap events alongside the successful reset in the same development split.

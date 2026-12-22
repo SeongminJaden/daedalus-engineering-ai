@@ -2126,3 +2126,19 @@ We crossed the inverse dynamics model with the integral value at departure on th
 Clearing the integral increased outbound RMS by 3.399 mm with stock dynamics and decreased it by 4.245 mm with matched dynamics. The stock reset reached the command criterion at tick 42. At tick 72 its position error was 0.456 mm and speed was 3.576 mm/s, exceeding the 1 mm/s limit. No torque clipping occurred. The controller ranking reverses with the initial integral on this single simulated trajectory. Generalization to payload errors remains open.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_integral_matrix` for the [four conditions and paired differences](embodiment-behavior-clone-detour-integral-matrix-v1.json).
+
+### Payload error after reset
+
+We retained the 275 g simulated load and used 250 g for inverse dynamics in both outbound motion and hold. The two replays share the composite geometry, initial joint state, departure reset, kinematics and gains. Gravity residuals use the simulated load. Both sampled clearance checks passed.
+
+| Metric | 275 g compensation | 250 g compensation |
+| --- | ---: | ---: |
+| Outbound RMS position error (mm) | 0.143 | 9.847 |
+| Arrival error (mm) | 0.0695 | 15.722 |
+| Error after 250 ms of hold (mm) | 0.046 | 16.629 |
+| Speed after 250 ms of hold (mm/s) | 0.162 | 6.571 |
+| Release | Tick 12 | Timeout at 72 |
+
+The underestimated case ended at 2.426 mm error and 1.811 mm/s. Its integral reached the cap on 28 hold updates while torque retained 6.326 N·m of headroom. Exact payload compensation was material to the earlier result. This pair cannot establish the allowable mass error or the performance of a payload estimator.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_reset_payload` for the [payload intervention](embodiment-behavior-clone-detour-reset-payload-v1.json).

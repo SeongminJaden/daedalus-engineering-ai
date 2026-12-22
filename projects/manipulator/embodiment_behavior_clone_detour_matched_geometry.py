@@ -7,7 +7,9 @@ SOURCE=("embodiment-behavior-clone-detour-composite-known-start-v1.json",
         "4db073a8678b1f1bc92d657ddd4b64c92cbf41fd69e5449c73726c244ffda673")
 
 
-def run(*, zero_integral=False, composite_controller=True):
+def run(*, zero_integral=False, composite_controller=True, controller_payload_kg=.275):
+    if not np.isfinite(controller_payload_kg) or controller_payload_kg < 0:
+        raise ValueError("Invalid controller payload")
     hold=timing.timing.prior
     out=hold.outbound
     leg=out.leg
@@ -46,10 +48,10 @@ def run(*, zero_integral=False, composite_controller=True):
     calls=0
     def inverse(q,v,a):
         if composite_controller:
-            m,g,c=out.plant.plant_terms(arm,q,v,prop,.275)
+            m,g,c=out.plant.plant_terms(arm,q,v,prop,controller_payload_kg)
             request=m@a+g+c
         else:
-            request=access.loaded.payload.torque(ctrl,q,v,a,None,delta=delta,payload_kg=.275)
+            request=access.loaded.payload.torque(ctrl,q,v,a,None,delta=delta,payload_kg=controller_payload_kg)
         history.append(dict(requested_nm=request.tolist(),demanded_acceleration_rad_s2=a.tolist()))
         return request
     def solve(arm,q,v,tau,density):
@@ -64,10 +66,10 @@ def run(*, zero_integral=False, composite_controller=True):
         return acceleration
     stand=np.array(policy["policies"]["learned"]["knots"][0]["q_rad"])
     delta=access.loaded.model.yaw_delta(arm.link("base_column"),2700.)
-    state,motion=access.loaded.simulate(arm,initial,refs,delta,solve,stand,steps=4,controller_payload_kg=.275,
+    state,motion=access.loaded.simulate(arm,initial,refs,delta,solve,stand,steps=4,controller_payload_kg=controller_payload_kg,
                                        controller_arm=ctrl,record_poses=True,inverse_model=inverse)
     arrival=leg.stop.mid.leg.observe(arm,state,target)
-    config=dict(fixed,frozen_integral_rad_s2=carried.tolist(),controller_sha256=ctrl_hash,controller_wall_mm=1.4 if composite_controller else fixed["controller_wall_mm"],
+    config=dict(fixed,controller_payload_kg=controller_payload_kg,frozen_integral_rad_s2=carried.tolist(),controller_sha256=ctrl_hash,controller_wall_mm=1.4 if composite_controller else fixed["controller_wall_mm"],
                 cases={"composite":dict(actual_final=arrival,motion=motion)})
     result=hold.composite_hold(config,geometry,read(*leg.extension.SOURCE),composite_controller=composite_controller)
     if result["status"]!="unreached" and (result["initial_state"]!={k:arrival[k] for k in ("q_rad","v_rad_s")}
