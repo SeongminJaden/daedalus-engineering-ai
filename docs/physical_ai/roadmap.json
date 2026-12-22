@@ -42,7 +42,7 @@
         "PAI-1",
         "PAI-2"
       ],
-      "summary": "Compare copied commands, sequential IK and paired velocity strategies on development and held-out Cartesian tasks across forearm variants. A stopping-distance retargeter reverses the peak-error ranking on one clear-entry development path but worsens terminal error for all designs; broader task and held-out evaluation remains required."
+      "summary": "Compare copied commands, sequential IK and paired velocity strategies on development and held-out Cartesian tasks across forearm variants. A 101-sample segment replay finds one intermediate error above the 1 mm exploratory screen despite passing knots; this does not bound continuous motion. Keep held-out families grouped and extend to unseen tasks before generalizing."
     },
     {
       "id": "PAI-4",
