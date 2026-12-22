@@ -1,6 +1,7 @@
 """Matched sampled feedback on the previously retimed development panel route."""
 import json
 import math
+from fractions import Fraction
 
 import numpy as np
 from core.assembly import forward_kinematics
@@ -12,13 +13,23 @@ SOURCE = ("embodiment-cartesian-policy-retime-v1.json",
 CONTROL_HZ = 40
 
 
-def replay(arm, trial, dt, hz, *, hold_acceleration=None):
+def command_times(finish, phase=0.0):
+    """Initialize at rest at zero, then command on the shifted periodic clock."""
+    if not 0 <= phase < 1:
+        raise ValueError("Command phase must be in [0, 1)")
+    offset = Fraction(str(phase))
+    times = [float((i + offset) / CONTROL_HZ) for i in range(math.ceil(finish * CONTROL_HZ))]
+    return sorted({0.0, *(t for t in times if t < finish)})
+
+
+def replay(arm, trial, dt, hz, *, hold_acceleration=None, command_phase=0.0):
     rows = trial["rows"]
     knots = [np.array(r["retained_q_rad"]) for r in rows]
     q, v = knots[0].copy(), np.zeros_like(knots[0])
     goals = {i*dt:i for i in range(len(knots))}
     finish = max(goals)
-    ticks = {i/CONTROL_HZ:i for i in range(math.ceil(finish*CONTROL_HZ))}
+    updates = command_times(finish, command_phase)
+    ticks = dict(zip(updates, updates[1:] + [finish]))
     # Splitting the plant integration at an exact deadline does not issue a new command.
     clock = sorted(set(goals) | set(ticks) | {i/hz for i in range(math.ceil(finish*hz))})
     commands, sites, failure = [], [], None
@@ -35,7 +46,7 @@ def replay(arm, trial, dt, hz, *, hold_acceleration=None):
             i = min(int(t/dt),len(knots)-2)
             qr,vr,ar = retime.policy.segments.quintic(knots[i],knots[i+1],(t-i*dt)/dt,dt)
             if hold_acceleration is not None:
-                end = min((ticks[t]+1)/CONTROL_HZ, finish)
+                end = ticks[t]
                 ar = hold_acceleration(knots, dt, t, end, vr)
             tau = fb.requested_torque(arm,q,v,ar+fb.KP*(qr-q)+fb.KD*(vr-v))
             applied = np.clip(tau,-10.,10.)

@@ -554,3 +554,18 @@ Three of the four design/policy pairs reached both post-start goals within 1 mm 
 At 800 Hz the long clone passed its second deadline by 9.38 µm, while the long teacher missed by 44.14 µm. The 400 Hz replay retained all four verdicts. No position-targeted run clipped torque or stopped for joint travel. These are waypoint-position results on one unloaded development route. The controller previews its reference only; actual endpoint velocity, continuous tracking, collision clearance and hardware performance have no pass verdict here. [Paired trials and source hashes](embodiment-cartesian-position-feedforward-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_position_feedforward`.
+
+### Position-targeted feedback with a shifted command clock
+
+The same four development panel replays use three phases of the 25 ms command period. All start from the same rest state with a command at time zero. In the original phase the next command comes at 25 ms. The two shifted phases shorten this first hold to 10 or 20 ms, then command every 25 ms. The position-targeted feedforward uses the actual hold length, including the shortened final hold. This preserves both physical waypoint deadlines and allows the number of commands before the deadline to change with phase. The zero-phase controls come from the pinned position-feedforward archive.
+
+| Forearm / policy | 0 ms · intermediate / final (mm) | 10 ms · intermediate / final (mm) | 20 ms · intermediate / final (mm) |
+|---|---:|---:|---:|
+| Short / teacher | 0.770 / 0.865 | 1.507 / 1.239 | 1.094 / 0.929 |
+| Short / clone | 0.728 / 0.841 | 1.437 / 1.201 | 1.021 / 0.873 |
+| Long / teacher | 1.044 / 0.804 | 1.858 / 0.854 | 1.319 / 0.931 |
+| Long / clone | 0.991 / 0.793 | 1.775 / 0.797 | 1.243 / 0.957 |
+
+At 800 Hz three pairs passed both 1 mm deadlines at zero phase. All four missed the intermediate goal at each shifted phase. At 10 ms the short-arm runs received one extra command and also missed the final goal. At 20 ms all four met the final goal. The 400 Hz check preserved every waypoint verdict and gave the largest observed error, 1.859 mm for the long teacher at 10 ms. No torque clipping or travel stops occurred. These three phases on one unloaded development path establish sampled clock sensitivity only. [All command times, torques, errors and source hashes](embodiment-cartesian-command-phase-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_command_phase`.

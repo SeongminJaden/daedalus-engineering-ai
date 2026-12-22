@@ -153,6 +153,8 @@ At the same 2× durations, averaging the reference acceleration across each upco
 
 Targeting the reference position at the end of each upcoming hold then passed both 1 mm deadlines for three of four paired cases at the same 2× durations. The long teacher missed its intermediate goal by 0.044 mm; the long clone passed by 0.009 mm. Both plant rates agreed, with no torque clipping or joint-travel stop. This is a narrow simulated result on one development route, not a general timing guarantee; see the [position-targeted replay](docs/physical_ai/embodiment-cartesian-position-feedforward-v1.json).
 
+That pass depended on the 40 Hz command phase. Shortening the initial hold by 10 or 20 ms while keeping both waypoint deadlines fixed made all four arm/policy pairs miss the intermediate goal. Both plant rates agreed, with no clipping. The zero-phase result is therefore sensitive to command timing; it does not establish robust tracking across update phases. See the [phase sweep](docs/physical_ai/embodiment-cartesian-command-phase-v1.json).
+
 **Example design decision.** Can a six-axis arm hold 3 kg in both an
 extended and a bent pose? Run the following static screen with illustrative
 joint output limits in N·m, ordered from the base to the tool.
