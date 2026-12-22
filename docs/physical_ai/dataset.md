@@ -64,6 +64,8 @@ The [payload screen](embodiment-development-payload-screen-v1.json) pairs zero a
 
 The [payload-feedback archive](embodiment-development-payload-feedback-v1.json) pairs two controller mass models against one 250 g plant on the longest 4 mm-wall design. Retain the shared reference and initial state, controller and plant payloads, update and integration rates, torque clipping decisions and complete sample errors. The known-load result is model-matching evidence only; do not label it payload estimation or learned-policy transfer.
 
+The [payload-mismatch archive](embodiment-development-payload-mismatch-v1.json) adds controller mass assumptions at 125, 375 and 500 g against the same 250 g plant. The discrete sweep supports exact source, reference and initial-state identity checks; it does not identify a continuous tolerance band between sampled estimates.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.
