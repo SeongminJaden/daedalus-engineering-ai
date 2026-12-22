@@ -245,3 +245,14 @@ The [housing centre and inertia sensitivity](embodiment.md#housing-centre-and-in
 ### What caused the early waypoint misses?
 
 At the original deadlines of 0.35 and 0.80 s, the frozen teacher and clone references place the tool within 0.047 mm of the requested Cartesian targets. In the eight archived loaded replays, the actual tool was 2.578–2.674 mm from the reference at the first deadline and 2.252–2.364 mm away at the second. Each miss occurred before the first clipped command. Perfect tracking of those references would have passed the 1 mm criterion. Scoring the observed tool one 50 ms tick earlier or later against the same target recovered none of the 16 early misses. These samples distinguish plant tracking error from reference placement at the deadline. They leave intersample crossings and the contribution of individual controller terms unresolved. The [diagnostic archive](embodiment-development-policy-deadline-diagnostic-v1.json) records signed base-frame residuals and missing time-window samples. Reproduce it with `python -m projects.manipulator.embodiment_development_policy_deadline_diagnostic`.
+
+### Joint commands at the two early deadlines
+
+On the eight archived loaded replays, the shoulder position-feedback contribution was positive at both deadlines, while velocity feedback was negative. The ranges below span both arm designs, both frozen policies and both plant rates. Each term uses the full loaded joint-space mass matrix. Feedforward includes gravity and velocity bias at the observed state; reference velocity and acceleration were zero at both knots.
+
+| Time | Shoulder feedforward (N·m) | Position feedback (N·m) | Velocity feedback (N·m) | Requested shoulder torque (N·m) |
+|---|---:|---:|---:|---:|
+| 0.35 s | 9.006 to 9.028 | +0.058 to +0.060 | −0.108 to −0.106 | 8.958 to 8.981 |
+| 0.80 s | 9.377 to 9.416 | +0.052 to +0.054 | −0.121 to −0.118 | 9.311 to 9.349 |
+
+The [command archive](embodiment-development-policy-deadline-commands-v1.json) includes all six signed joint position and velocity residuals, torque components, and applied commands at each deadline. Their sums reproduce the 16 recorded six-joint commands within 2 × 10⁻¹⁵ N·m. None clipped. Each command acted on the next interval, after the waypoint error was scored. These values describe the controller's response to that state; they do not establish what caused the miss. Reproduce with `python -m projects.manipulator.embodiment_development_policy_deadline_commands`.
