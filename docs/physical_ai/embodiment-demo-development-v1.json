@@ -1,0 +1,54 @@
+{
+  "schema": "daedalus.synthetic_cartesian_demo.v1",
+  "demo_id": "inspection-stair-development-001",
+  "frame": "arm_base",
+  "units": {
+    "position": "m",
+    "time": "s"
+  },
+  "split": "development",
+  "provenance": {
+    "kind": "synthetic",
+    "creator": "Daedalus Engineering AI",
+    "method": "Authored in base-frame metres as four inspection sites on a descending lateral staircase. Timestamps order static sites; no physical capture."
+  },
+  "permitted_use": [
+    "static_evaluation",
+    "redistribution"
+  ],
+  "samples": [
+    {
+      "t": 0.0,
+      "xyz": [
+        0.437,
+        0.231,
+        -0.054
+      ]
+    },
+    {
+      "t": 0.35,
+      "xyz": [
+        0.453,
+        0.219,
+        -0.036
+      ]
+    },
+    {
+      "t": 0.8,
+      "xyz": [
+        0.469,
+        0.207,
+        -0.018
+      ]
+    },
+    {
+      "t": 1.35,
+      "xyz": [
+        0.485,
+        0.195,
+        0.0
+      ]
+    }
+  ],
+  "content_sha256": "21710c245850205d6c3794e826910af2f2595724757821e339768370c6072030"
+}

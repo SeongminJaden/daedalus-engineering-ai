@@ -23,11 +23,14 @@ The audit joins demonstration sources to their derived rows by the canonical `tr
 ```sh
 python -m projects.manipulator.embodiment_demo_split_audit \
   docs/physical_ai/embodiment-demo-v1.json \
+  docs/physical_ai/embodiment-demo-development-v1.json \
   --output docs/physical_ai/embodiment-demo-evaluation-v1.jsonl \
-  --output docs/physical_ai/embodiment-policy-evaluation-v1.jsonl
+  --output docs/physical_ai/embodiment-policy-evaluation-v1.jsonl \
+  --output docs/physical_ai/embodiment-demo-development-evaluation-v1.jsonl \
+  --output docs/physical_ai/embodiment-policy-development-evaluation-v1.jsonl
 ```
 
-On the archived sample, one held-out trajectory yielded 12 demo-evaluation rows and 12 synthetic-policy rows. The audit found no duplicate source and no split conflicts. These 24 records are paired observations from one synthetic trajectory, not 24 independent task examples.
+The current archive covers two distinct synthetic trajectories, one held out and one for development, with 24 direct-IK rows and 24 synthetic-policy rows across three arm designs. The audit found no duplicate source or cross-split copies. Each trajectory remains one task group; the 48 records are paired observations, not 48 independent tasks. The new development path is distinct from earlier independent Cartesian target fixtures and the held-out shelf path.
 
 ### Frozen controller evaluation v1
 

@@ -29,7 +29,7 @@ behind each result.
 
 An [independently authored held-out shelf path](docs/physical_ai/pai-3-interaction.md#retargeting-an-independent-cartesian-waypoint-path) changes forearm length by ±20 mm. Reusing the reference joint angles misses the Cartesian points by about 20 mm; sequential IK reaches all three within the 1 mm knot limit and the illustrative 10 N·m static screen. Unreachable targets remain explicit failures. Motion continuity, collision and dynamic feasibility are still open.
 
-Before policy comparisons, the [cross-file dataset audit](docs/physical_ai/dataset.md#cross-file-split-audit) checks that source demos and derived evaluations retain the same trajectory group and split. The archived 24 demo/policy rows resolve to one held-out synthetic path, so they are not counted as independent tasks.
+Before policy comparisons, the [cross-file dataset audit](docs/physical_ai/dataset.md#cross-file-split-audit) checks that source demos and derived evaluations retain the same trajectory group and split. The current 48 demo/policy rows resolve to two distinct synthetic paths, one development and one held out, so they are counted as two task groups rather than 48 independent tasks.
 
 A [closed-loop simulation](docs/physical_ai/pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) tracks both references on [two forearm lengths](docs/physical_ai/pai-4-demonstrations.md#forearm-length-and-policy-interaction) under a common Cartesian goal. Across [two starting positions](docs/physical_ai/pai-4-demonstrations.md#forearm-length-at-two-origins), shortening the forearm by 20 mm reduced simulated endpoint error by 13.4 to 14.2 µm for both references.
 
