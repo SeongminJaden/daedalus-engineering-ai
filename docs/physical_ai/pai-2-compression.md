@@ -16318,3 +16318,19 @@ For each sampled offset of the 8 mm tool we took the largest absolute contact sh
 At 0.625 mm inward, the peak shift was 0.09576 mm. At 0.500 mm it rose to 0.10767 mm. Roller 14 on the negative X side limited both placements. The runs reach the inward search boundary. No conclusion extends between samples or beyond that boundary.
 
 Run `python -m scripts.workcell_roller_window` for [sampled offsets and limiting sites](workcell-roller-window-v1.json).
+
+### Axial transfer of contact offsets
+
+We froze the four lateral offsets selected at the roller midpoint and the nominal control. Each 8 mm footprint was evaluated at ±50, ±100, ±150 and ±190 mm along the roller axis. We used 0.015625 mm lateral pitch and three axial samples per section. All 368 off-center placements retained the expected owner over the union of the five footprints. The midpoint control reproduced the selection data. Roller 12 remained excluded.
+
+| Inward displacement (mm) | Off-center shifts exceeding 0.1 mm | Maximum absolute shift (mm) |
+| ---: | ---: | ---: |
+| 0 | 67 | 0.299 |
+| 0.625 | 52 | 0.240 |
+| 0.750 | 52 | 0.228 |
+| 0.875 | 42 | 0.216 |
+| 1.000 | 41 | 0.204 |
+
+Moving 1 mm inward removed 26 deviations without introducing new ones. The same 41 placements exceeded the allowance under every tested displacement. The four offsets therefore cannot guarantee axial coverage, even on the same export. Counts describe paired geometric samples and do not imply independent trials.
+
+Run `python -m scripts.workcell_roller_axial artifacts/beta/complex-workcell-001` for [station-level shifts and exclusions](workcell-roller-axial-v1.json).

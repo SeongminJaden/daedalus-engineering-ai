@@ -1602,3 +1602,5 @@ The [estimator timing archive](embodiment-behavior-clone-detour-fit-timing-v1.js
 The [payload response table](embodiment-behavior-clone-detour-pose-table-v1.json) separates the fixed setup and simulated mass grid from the query. Its 1,000 timings repeat a single observation. The 30 midpoint checks serve as interpolation controls.
 
 The [deadline intervention](embodiment-behavior-clone-detour-table-adoption-v1.json) records one measured query and a synthetic expiry decision. The expired branch references the fixed control. Count no additional trajectory for that branch.
+
+The [wall sensitivity triplet](embodiment-behavior-clone-detour-table-wall-v1.json) records the physical property digest separately from the nominal table identity. The load label is constant. Keep the three first observations together when splitting by trajectory.

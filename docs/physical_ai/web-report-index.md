@@ -521,3 +521,5 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Lateral placement](pai-2-compression.md#lateral-placement-of-the-contact-tool) changed the direction and count of sampled contact errors in WEB 400. Four coarse-grid decisions changed after refinement. Offline analysis only.
 
 [Shared offsets](pai-2-compression.md#shared-placement-offsets) met the 0.1 mm allowance at four sampled inward positions on WEB 400. This analysis uses archived shifts only.
+
+[Axial transfer](pai-2-compression.md#axial-transfer-of-contact-offsets) found 41 off-center placements outside allowance for every tested displacement. All retained the expected owner in WEB 400.

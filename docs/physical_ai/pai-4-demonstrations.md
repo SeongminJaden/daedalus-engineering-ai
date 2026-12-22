@@ -2245,3 +2245,17 @@ The matched controller started at 250 g. After the first interval we verified th
 The table replay reached 0.388 mm error and 0.098 mm/s at release. It retained 6.344 N·m torque headroom without clipping. We separately injected 20,833,334 ns into the decision rule, one integer nanosecond above the largest accepted time. The rule discarded the estimate. The fallback outcome comes from the verified fixed trial. Discarding stale estimates alone did not ensure successful release.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_table_adoption` for the [query and decision record](embodiment-behavior-clone-detour-table-adoption-v1.json). Table construction, transport and scheduler overhead were excluded. Only one query was timed in this simulation.
+
+### Forearm wall variation and payload bias
+
+The nominal table assumes the 70 × 100 mm forearm has a 1.4 mm wall. We varied only the simulated forearm mass, center of mass and inertia using the archived section models. Each case shared the unrounded initial state, nominal first torque, 275 g payload and 0.1 mrad position bins.
+
+| Wall (mm) | Assembly mass (g) | Payload estimate (g) | Error (g) |
+| ---: | ---: | ---: | ---: |
+| 1.3 | 170.159 | 281.931 | +6.931 |
+| 1.4 | 179.664 | 275.763 | +0.763 |
+| 1.5 | 189.146 | 269.660 | −5.340 |
+
+The estimator attributed some of the changed arm dynamics to the payload. The thinner case shifted the estimate upward by 6.169 g relative to nominal. The thicker case shifted it downward by 6.103 g. When given the actual nonnominal properties, the setup check rejected reuse. The table above assumes those differences were hidden. This test ends at the first position observation and does not establish release success.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_table_wall` for [first-interval observations and property digests](embodiment-behavior-clone-detour-table-wall-v1.json).

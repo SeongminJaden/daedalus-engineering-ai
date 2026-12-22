@@ -1057,3 +1057,5 @@ For future APP contact tests, retain paired [maximum locations and edge removal 
 For future APP data, mirror [lateral offsets](pai-2-compression.md#lateral-placement-of-the-contact-tool) around each roller and check threshold stability under pitch refinement before comparing contact counts.
 
 For future APP exports, evaluate the [four WEB-selected offsets](pai-2-compression.md#shared-placement-offsets) before any APP-specific selection. Preserve the worst site at each offset and the nominal zero-offset control.
+
+Repeat the [axial transfer control](pai-2-compression.md#axial-transfer-of-contact-offsets) at identical stations on future APP output. Report ownership exclusions before comparing persistent shifts across offsets.

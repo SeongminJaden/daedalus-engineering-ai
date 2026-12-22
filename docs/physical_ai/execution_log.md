@@ -18156,3 +18156,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Timely adoption](pai-4-demonstrations.md#deadline-for-table-adoption) released at tick 24. A discarded result leaves the fixed controller at timeout. Next test manufacturing sensitivity of the first-interval estimate by changing the simulated 70 × 100 × 1.4 forearm from nominal to archived thin and thick inertial properties while retaining the nominal controller, 275 g payload, first torque and table. Quantify apparent payload bias before closing the loop.
 
 [Shared offsets](pai-2-compression.md#shared-placement-offsets) passed at 0.625, 0.750, 0.875 and 1 mm inward. Next check whether these four offsets transfer along the roller axis beyond the central patch, retaining exact ownership and excluding occluded sites explicitly. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Manufacturing bias and axial transfer
+
+[Hidden wall variation](pai-4-demonstrations.md#forearm-wall-variation-and-payload-bias) shifted apparent mass by +6.169 and −6.103 g. Next replay the thin plant under the nominal controller and table with its 281.931 g estimate from command three. Preserve actual thin inertia through hold and score residuals against actual gravity. Compare with nominal and keep the thick case for a paired follow-up.
+
+[Axial transfer](pai-2-compression.md#axial-transfer-of-contact-offsets) exposed 41 placements outside tolerance at every tested displacement. Next separate persistent roller-side effects from axial changes with paired end sections and sign checks before considering another mitigation. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

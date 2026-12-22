@@ -1,0 +1,169 @@
+{
+  "cases": {
+    "nominal": {
+      "apparent_payload_error_g": 0.7625165481851548,
+      "assembly_mass_kg": 0.1796636437846154,
+      "estimate_shift_from_nominal_g": 0.0,
+      "exactly_matches_table_model": true,
+      "lookup": {
+        "estimate_kg": 0.2757625165481852,
+        "fraction": 0.5762516548185149,
+        "residual_norm_rad": 4.3966877112566e-05,
+        "segment_kg": [
+          0.27,
+          0.28
+        ]
+      },
+      "observed_q1_rad": [
+        -0.08320000000000001,
+        -0.531,
+        1.2603,
+        -0.0171,
+        -0.1409,
+        0.0094
+      ],
+      "physical_properties_sha256": "7eee258a70730d5f2272028e794dee5a47b35a8ae62fc0c95de85af9506468e4",
+      "q1_rad": [
+        -0.08324241795400138,
+        -0.5309811681877317,
+        1.2602785741086837,
+        -0.017062329015600126,
+        -0.14088419783075487,
+        0.00936059544513296
+      ],
+      "wall_mm": 1.4
+    },
+    "thick": {
+      "apparent_payload_error_g": -5.340051348870112,
+      "assembly_mass_kg": 0.18914559807692308,
+      "estimate_shift_from_nominal_g": -6.102567897055266,
+      "exactly_matches_table_model": false,
+      "lookup": {
+        "estimate_kg": 0.2696599486511299,
+        "fraction": 0.9659948651129873,
+        "residual_norm_rad": 0.0001828492572469245,
+        "segment_kg": [
+          0.26,
+          0.27
+        ]
+      },
+      "observed_q1_rad": [
+        -0.08320000000000001,
+        -0.5311,
+        1.2603,
+        -0.0171,
+        -0.1406,
+        0.0094
+      ],
+      "physical_properties_sha256": "bae89f74f75470b65c9f130b61bd3ec1b52e40273212d2145fc4ee68931ba6b2",
+      "q1_rad": [
+        -0.08324329303098768,
+        -0.5310654751697833,
+        1.2602649322267174,
+        -0.017069456808762273,
+        -0.14058501192003608,
+        0.009368372895142002
+      ],
+      "wall_mm": 1.5
+    },
+    "thin": {
+      "apparent_payload_error_g": 6.9314331470197725,
+      "assembly_mass_kg": 0.17015854260000002,
+      "estimate_shift_from_nominal_g": 6.168916598834617,
+      "exactly_matches_table_model": false,
+      "lookup": {
+        "estimate_kg": 0.2819314331470198,
+        "fraction": 0.1931433147019796,
+        "residual_norm_rad": 0.00014051121322938208,
+        "segment_kg": [
+          0.28,
+          0.29
+        ]
+      },
+      "observed_q1_rad": [
+        -0.08320000000000001,
+        -0.5309,
+        1.2603,
+        -0.0171,
+        -0.14120000000000002,
+        0.0094
+      ],
+      "physical_properties_sha256": "84f005db0568d3584fbfe4b9d32dc0c42308695a9ab7d04a14948c3d02aef207",
+      "q1_rad": [
+        -0.08324151236827214,
+        -0.5308948235934794,
+        1.260292470830485,
+        -0.017055156201313454,
+        -0.14119043420816826,
+        0.009352751041475142
+      ],
+      "wall_mm": 1.2999999999999998
+    }
+  },
+  "composite_source_sha256": "15fa38e02c37ce52c6c70d97650b939a96f6c2df1c6eb7b2af3fa2836243870e",
+  "content_sha256": "f6e12cbae551053a64ff90323cf9d84fdf171f277f2c1de37086b18632af3b81",
+  "initial_controller_payload_kg": 0.25,
+  "initial_state": {
+    "q_rad": [
+      -0.08324497243268719,
+      -0.5309075859895912,
+      1.2599969095414965,
+      -0.017085695401781467,
+      -0.13970994556059294,
+      0.009385483331086056
+    ],
+    "v_rad_s": [
+      -3.710177990823951e-05,
+      0.003082955702451258,
+      -0.0020487196588008768,
+      -0.00021482030192560673,
+      -0.0011319396809066986,
+      0.00023920246819684985
+    ]
+  },
+  "nominal_setup": {
+    "applied_nm": [
+      4.10678071841803e-06,
+      3.541435492565961,
+      1.692806880074711,
+      -0.0010641787157631712,
+      0.4982392000343117,
+      -2.1553249315046864e-09
+    ],
+    "bin_rad": 0.0001,
+    "density_kg_m3": 2700.0,
+    "grid_origin_rad": 0.0,
+    "integrator": "explicit-midpoint",
+    "plant_hz": 192,
+    "point_payload_tool_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "q0_rad": [
+      -0.08320000000000001,
+      -0.5309,
+      1.26,
+      -0.0171,
+      -0.13970000000000002,
+      0.0094
+    ],
+    "rigid_properties_sha256": "7eee258a70730d5f2272028e794dee5a47b35a8ae62fc0c95de85af9506468e4",
+    "section_sha256": "7aa02cacd9afb05dafcfcc786ecd822bc514ec5e8de21abf9923ee38ca977ad0",
+    "substeps": 4,
+    "v0_rad_s": [
+      -3.710177990823951e-05,
+      0.003082955702451258,
+      -0.0020487196588008768,
+      -0.00021482030192560673,
+      -0.0011319396809066986,
+      0.00023920246819684985
+    ]
+  },
+  "physical_payload_kg": 0.275,
+  "schema": "daedalus.bc_detour_table_wall.v1",
+  "scope": "Four midpoint substeps at the common unrounded physical initial state and fixed nominal torque. Only actual forearm mass, COM and inertia change to archived tube-wall cases. Lookup retains the declared nominal model under deliberately unobserved manufacturing variation. If actual properties are furnished for compatibility, nonnominal tables must be rejected. First observation only; no subsequent commands, inferred wall classification, universal error bound or physical measurement.",
+  "source_sha256": "709c9f5b0e910cb92f7b185f914c72a7eaa8ef45b4e295195b13bf914655bd86",
+  "table_sha256": "2e3fed77d549ddfac0be98f972730a9c98d2878cf4cc27e69ae805a0981b55a1",
+  "table_source_sha256": "f29585e1aeb2345d8a42b994d1d76363fa5ca6d3faf5aade088b03c05ba87d39"
+}

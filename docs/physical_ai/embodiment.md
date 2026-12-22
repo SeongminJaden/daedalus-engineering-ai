@@ -3714,3 +3714,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [Precomputed payload response](pai-4-demonstrations.md#precomputed-payload-response) reduced median lookup time to 57.2 µs but missed one deadline. Retain setup compatibility checks and evaluate late-result handling before deployment.
 
 [Timed table adoption](pai-4-demonstrations.md#deadline-for-table-adoption) qualified at hold tick 24 for a nominal composite. The stale-result fallback retained 250 g and missed release. Manufacturing variation remains untested in this replay.
+
+[Hidden wall variation](pai-4-demonstrations.md#forearm-wall-variation-and-payload-bias) shifted the inferred load by about 6.1 g in either direction. Evaluate actual and assumed inertial properties separately when comparing controllers.
