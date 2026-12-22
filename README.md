@@ -41,6 +41,8 @@ The [bounded alternate-posture search](docs/physical_ai/embodiment.md#alternate-
 
 The [paired approach-to-task replay](docs/physical_ai/embodiment.md#inspection-task-from-clear-entry-postures) starts from those exact task-entry joint states at rest. All 28 sampled waypoints remain within 5 mm on all three designs, with peak errors of 4.807–4.840 mm. This connects the sampled task sequence to each selected entry pose, while collision during the task phase remains unassessed.
 
+The [task-phase envelope screen](docs/physical_ai/embodiment.md#sampled-clearance-during-inspection) now checks the modeled links at the same 28 samples. All 84 selected-posture states clear the sampled ground and vertical-pedestal screens; all 84 original-posture controls penetrate the modeled ground. Clearance between ticks and omitted hardware remain unverified.
+
 A [closed-loop simulation](docs/physical_ai/pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) tracks both references on [two forearm lengths](docs/physical_ai/pai-4-demonstrations.md#forearm-length-and-policy-interaction) under a common Cartesian goal. Across [two starting positions](docs/physical_ai/pai-4-demonstrations.md#forearm-length-at-two-origins), shortening the forearm by 20 mm reduced simulated endpoint error by 13.4 to 14.2 µm for both references.
 
 A [gravity calculation](docs/physical_ai/pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) estimates forearm stress and tool displacement at all eight endpoints. A [wall thickness study](docs/physical_ai/pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) compares six forearm designs at fixed poses, followed by a [dynamic replay with a 3 mm wall](docs/physical_ai/pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall).

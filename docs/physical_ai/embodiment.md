@@ -131,6 +131,12 @@ The [paired task replay](embodiment-development-posture-task-v1.json) starts fro
 
 All 84 sampled states passed the 5 mm waypoint, joint-travel and static torque checks. The 78 interior unloaded rigid-link inverse-dynamics estimates stayed below the illustrative 10 N·m bound; six endpoints remain unassessed. The position-only fixture is synthetic and is not evidence from a learned policy. The record joins the prescribed approach and task at a matched joint position and rest velocity, but it does not check collision or clearance during the task phase, continuous motion between samples, tool orientation, payload, compliant deformation or hardware. Reproduce with `python -m projects.manipulator.embodiment_development_posture_task` and check with `python -m pytest -q tests/test_embodiment_development_posture_task.py`.
 
+### Sampled clearance during inspection
+
+The [task-phase geometry archive](embodiment-development-task-geometry-v1.json) checks moving outer-link boxes at the same 28 task ticks as the selected-entry replay. In the selected postures, all 84 states across three designs have positive sampled ground and vertical-pedestal margins. Minimum ground gaps are 126.25, 129.61 and 133.00 mm; minimum nonadjacent vertical-pedestal margins are 73.81, 72.18 and 70.61 mm for short, nominal and long forearms. The original-posture task controls fail the ground screen at all 84 samples, with worst penetrations of 20.40, 31.13 and 40.71 mm.
+
+These are signed margins for synthetic outer boxes sampled every 50 ms. Adjacent joints, end tooling beyond the modeled links, cables, workcell fixtures and swept volumes between samples remain outside the model. A positive sampled margin does not certify collision-free motion or physical fit. The local-+X base-envelope sensitivity remains recorded separately; the primary ground and vertical-pedestal screen passed for the selected task states. Reproduce with `python -m projects.manipulator.embodiment_development_task_geometry` and check with `python -m pytest -q tests/test_embodiment_development_task_geometry.py`.
+
 ## Independent Cartesian targets
 
 ```sh

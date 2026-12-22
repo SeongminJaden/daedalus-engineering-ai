@@ -50,6 +50,8 @@ The [alternate posture archive](embodiment-development-postures-v1.json) preserv
 
 The [selected-entry task archive](embodiment-development-posture-task-v1.json) links one task replay per design to its selected approach candidate and run. Require exact task-entry joint and velocity continuity; preserve original ground-failing entries as controls. Each rollout contains 28 samples, while inverse-dynamics estimates are null at the two endpoints. Task-phase collision remains unassessed even though the prior approach screen passes.
 
+The [task-phase geometry archive](embodiment-development-task-geometry-v1.json) joins the position-only geometry checks by `source_row_id` to each task rollout and dynamics row. It preserves all per-link ground and nonadjacent pair witnesses for selected entries and original controls. Results cover the 28 sample times only; do not infer swept clearance between ticks or hardware fit.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.
