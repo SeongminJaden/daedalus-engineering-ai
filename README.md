@@ -1780,3 +1780,5 @@ on them.
 ## Repository
 
 `SeongminJaden/daedalus-engineering-ai`
+
+A follow-up [housing placement and inertia sensitivity](docs/physical_ai/embodiment.md#housing-centre-and-inertia-sensitivity) shows that shifting those assumed masses by 10 mm along parent links changes terminal error by 18.86 mm. The result strengthens the case for measured mount frames and mass properties before comparing hardware-realistic designs.

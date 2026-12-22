@@ -1668,3 +1668,5 @@ The [thin replay](embodiment-behavior-clone-detour-table-wall-replay-v1.json) re
 The [three-section comparison](embodiment-behavior-clone-detour-table-wall-matrix-v1.json) retains common hold clocks and separate physical property hashes. Preserve the two timeouts.
 
 The [exact load controls](embodiment-behavior-clone-detour-wall-exact-v1.json) reuse the thin and thick initial command records with a changed post-command-three controller mass. Count the shared prefix once when estimating independent trajectories.
+
+The [housing archive](embodiment-development-drive-housing-v1.json) uses the 4 mm design to pair the joint-origin baseline with 10 mm parent-local +X centre offsets and an illustrative 20 mm isotropic cube inertia. Keep its four runs within the same policy, design and task group. Neither the offset nor cube dimensions describe a vendor part; these rows are sensitivity conditions, not training episodes or measured hardware data.

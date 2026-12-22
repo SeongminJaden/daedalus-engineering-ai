@@ -65,7 +65,7 @@
         "PAI-3",
         "PAI-4"
       ],
-      "summary": "Use policy trajectories to propose feasible links, joints and drives. Initial hash-linked loaded-trajectory output torque, speed and acceleration screens use illustrative scalar motor/gearbox archetypes. A fixed-motion sensitivity shows reflected drive inertia can exceed the existing torque cap; an idealized inertia-aware plant replay shows large tracking loss for high-inertia pairs. Real actuator co-design still needs torque-speed, thermal, mounting and installed-mass models. Compare design-only, policy-only and joint search at equal computational budgets."
+      "summary": "Use policy trajectories to propose feasible links, joints and drives. Hash-linked loaded-trajectory torque, speed and acceleration screens use illustrative motor/gearbox archetypes. Fixed-motion reflected inertia and closed-loop plant studies expose tracking sensitivity; catalog drive mass changes tracking sharply, and an explicit parent-local CoM offset changes terminal error by 18.86 mm on the 4 mm case. These are placement sensitivities, not motor predictions. Real actuator co-design still needs measured mount frames, CoM, inertia tensors, torque-speed and thermal data. Compare design-only, policy-only and joint search at equal computational budgets."
     },
     {
       "id": "PAI-6",
