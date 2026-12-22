@@ -16334,3 +16334,11 @@ We froze the four lateral offsets selected at the roller midpoint and the nomina
 Moving 1 mm inward removed 26 deviations without introducing new ones. The same 41 placements exceeded the allowance under every tested displacement. The four offsets therefore cannot guarantee axial coverage, even on the same export. Counts describe paired geometric samples and do not imply independent trials.
 
 Run `python -m scripts.workcell_roller_axial artifacts/beta/complex-workcell-001` for [station-level shifts and exclusions](workcell-roller-axial-v1.json).
+
+### Opposite axial sections
+
+We paired negative and positive axial positions at equal distances from the midpoint, holding lateral side fixed. A persistent shift exceeds 0.1 mm at all five tested displacements. Of 184 pairs, 143 had no persistent member and 41 had exactly one. In all 41 the axial offset and lateral center had the same sign in the workcell frame. Nine shifts were consistently early and 32 were consistently late. No persistent site reversed direction across the five choices.
+
+At 1 mm inward, we also fitted a single vertical correction per roller across both lateral sides and all nine stations. The midpoint of the extreme shifts minimizes the maximum absolute residual. Only roller 17 exceeded 0.1 mm after fitting, with a residual of 0.11053 mm. The correction uses the evaluation points themselves. Its performance on unseen stations remains unknown.
+
+Run `python -m scripts.workcell_roller_pairs` for [paired directions and constant-height fits](workcell-roller-pairs-v1.json). The sign association is specific to this frame and export.

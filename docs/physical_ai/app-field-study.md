@@ -1059,3 +1059,5 @@ For future APP data, mirror [lateral offsets](pai-2-compression.md#lateral-place
 For future APP exports, evaluate the [four WEB-selected offsets](pai-2-compression.md#shared-placement-offsets) before any APP-specific selection. Preserve the worst site at each offset and the nominal zero-offset control.
 
 Repeat the [axial transfer control](pai-2-compression.md#axial-transfer-of-contact-offsets) at identical stations on future APP output. Report ownership exclusions before comparing persistent shifts across offsets.
+
+Use the [paired section test](pai-2-compression.md#opposite-axial-sections) in the same workcell frame for future APP exports. Preserve side and station signs and count missing pairs separately.

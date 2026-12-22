@@ -18162,3 +18162,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Hidden wall variation](pai-4-demonstrations.md#forearm-wall-variation-and-payload-bias) shifted apparent mass by +6.169 and −6.103 g. Next replay the thin plant under the nominal controller and table with its 281.931 g estimate from command three. Preserve actual thin inertia through hold and score residuals against actual gravity. Compare with nominal and keep the thick case for a paired follow-up.
 
 [Axial transfer](pai-2-compression.md#axial-transfer-of-contact-offsets) exposed 41 placements outside tolerance at every tested displacement. Next separate persistent roller-side effects from axial changes with paired end sections and sign checks before considering another mitigation. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Thin forearm and paired axial sections
+
+[Thin replay](pai-4-demonstrations.md#thinner-forearm-in-closed-loop) timed out at 1.603 mm/s despite 0.367 mm position error. Next use the same run_case function for the thick endpoint and compare all three sections at common ticks. Keep the nominal controller and true gravity scoring. Then separate inertia from estimate bias using fixed compensation controls.
+
+[Paired sections](pai-2-compression.md#opposite-axial-sections) isolated 41 unilateral shifts. Next test the constant vertical correction by leaving out both sides of one axial station at a time and scoring held-out residuals against uncorrected depths. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

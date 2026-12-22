@@ -3716,3 +3716,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [Timed table adoption](pai-4-demonstrations.md#deadline-for-table-adoption) qualified at hold tick 24 for a nominal composite. The stale-result fallback retained 250 g and missed release. Manufacturing variation remains untested in this replay.
 
 [Hidden wall variation](pai-4-demonstrations.md#forearm-wall-variation-and-payload-bias) shifted the inferred load by about 6.1 g in either direction. Evaluate actual and assumed inertial properties separately when comparing controllers.
+
+[Thinner forearm in closed loop](pai-4-demonstrations.md#thinner-forearm-in-closed-loop) changed the release decision while preserving the external dimensions. The rigid model captures mass and inertia effects only.

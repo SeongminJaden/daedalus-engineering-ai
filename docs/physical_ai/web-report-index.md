@@ -523,3 +523,5 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Shared offsets](pai-2-compression.md#shared-placement-offsets) met the 0.1 mm allowance at four sampled inward positions on WEB 400. This analysis uses archived shifts only.
 
 [Axial transfer](pai-2-compression.md#axial-transfer-of-contact-offsets) found 41 off-center placements outside allowance for every tested displacement. All retained the expected owner in WEB 400.
+
+[Opposite axial sections](pai-2-compression.md#opposite-axial-sections) isolated 41 unilateral persistent deviations among 184 pairs. This diagnostic reuses WEB 400.

@@ -1604,3 +1604,5 @@ The [payload response table](embodiment-behavior-clone-detour-pose-table-v1.json
 The [deadline intervention](embodiment-behavior-clone-detour-table-adoption-v1.json) records one measured query and a synthetic expiry decision. The expired branch references the fixed control. Count no additional trajectory for that branch.
 
 The [wall sensitivity triplet](embodiment-behavior-clone-detour-table-wall-v1.json) records the physical property digest separately from the nominal table identity. The load label is constant. Keep the three first observations together when splitting by trajectory.
+
+The [thin replay](embodiment-behavior-clone-detour-table-wall-replay-v1.json) retains separate controller and plant property hashes. Keep the timeout even though position error alone fell within tolerance.

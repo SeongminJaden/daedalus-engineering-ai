@@ -1,0 +1,1596 @@
+{
+  "schema": "daedalus.roller_pairs.v1",
+  "parent_sha256": "97ed5a6585f77a12216d6a1c17c433b67734348f4b67cdf384a069125d72efc5",
+  "pairs": [
+    {
+      "roller": 0,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.016472205852324784
+    },
+    {
+      "roller": 0,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.029825906333158514
+    },
+    {
+      "roller": 0,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.04345960896756651
+    },
+    {
+      "roller": 0,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.022526711664694332
+    },
+    {
+      "roller": 0,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.040556462858942766
+    },
+    {
+      "roller": 0,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "early",
+      "difference_mm": 0.08069350749106974
+    },
+    {
+      "roller": 0,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "early",
+      "difference_mm": 0.12097364586227677
+    },
+    {
+      "roller": 0,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "early",
+      "difference_mm": 0.1523852855187524
+    },
+    {
+      "roller": 1,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -3.317017149839785e-05
+    },
+    {
+      "roller": 1,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -6.594616652755292e-05
+    },
+    {
+      "roller": 1,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -5.059249330585658e-05
+    },
+    {
+      "roller": 1,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.00010229773150793875
+    },
+    {
+      "roller": 1,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.05887363647516519
+    },
+    {
+      "roller": 1,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "late",
+      "difference_mm": -0.1016659009956955
+    },
+    {
+      "roller": 1,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "late",
+      "difference_mm": -0.13156128719893356
+    },
+    {
+      "roller": 1,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "late",
+      "difference_mm": -0.15595270921997528
+    },
+    {
+      "roller": 2,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1102230246251565e-13
+    },
+    {
+      "roller": 2,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1102230246251565e-13
+    },
+    {
+      "roller": 2,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1102230246251565e-13
+    },
+    {
+      "roller": 2,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1102230246251565e-13
+    },
+    {
+      "roller": 2,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1102230246251565e-13
+    },
+    {
+      "roller": 2,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1102230246251565e-13
+    },
+    {
+      "roller": 2,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1102230246251565e-13
+    },
+    {
+      "roller": 2,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1102230246251565e-13
+    },
+    {
+      "roller": 3,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.05887316243424756
+    },
+    {
+      "roller": 3,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.10153306304272469
+    },
+    {
+      "roller": 3,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.13144641013085323
+    },
+    {
+      "roller": 3,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.15594999466594928
+    },
+    {
+      "roller": 3,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -2.0175365600394457e-05
+    },
+    {
+      "roller": 3,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -4.081922266863103e-05
+    },
+    {
+      "roller": 3,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -6.09890389302592e-05
+    },
+    {
+      "roller": 3,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.00016283137671546655
+    },
+    {
+      "roller": 4,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 4,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 4,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 4,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 4,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 4,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 4,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 4,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 5,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.02092410791654231
+    },
+    {
+      "roller": 5,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.03307777204208939
+    },
+    {
+      "roller": 5,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.040442139533358734
+    },
+    {
+      "roller": 5,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.03212888886250376
+    },
+    {
+      "roller": 5,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.019436399393057968
+    },
+    {
+      "roller": 5,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.04016963209352298
+    },
+    {
+      "roller": 5,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.06067717760116498
+    },
+    {
+      "roller": 5,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.07611803697005204
+    },
+    {
+      "roller": 6,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.06045255659370419
+    },
+    {
+      "roller": 6,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.10342737677837555
+    },
+    {
+      "roller": 6,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.13309137818551253
+    },
+    {
+      "roller": 6,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.15766312971288166
+    },
+    {
+      "roller": 6,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.00025581137219621297
+    },
+    {
+      "roller": 6,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 3.9230515502808316e-05
+    },
+    {
+      "roller": 6,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.00022381654640746262
+    },
+    {
+      "roller": 6,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 4.33311273528858e-05
+    },
+    {
+      "roller": 7,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.039991383061321883
+    },
+    {
+      "roller": 7,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "early",
+      "positive": "nonpersistent",
+      "difference_mm": -0.08034348577246053
+    },
+    {
+      "roller": 7,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "early",
+      "positive": "nonpersistent",
+      "difference_mm": -0.12130360898565673
+    },
+    {
+      "roller": 7,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "early",
+      "positive": "nonpersistent",
+      "difference_mm": -0.15240634936108943
+    },
+    {
+      "roller": 7,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0021405971283305902
+    },
+    {
+      "roller": 7,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.0017699735830323249
+    },
+    {
+      "roller": 7,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.005464929804355201
+    },
+    {
+      "roller": 7,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.03863538571791114
+    },
+    {
+      "roller": 8,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.060454539533849605
+    },
+    {
+      "roller": 8,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.10222919439761835
+    },
+    {
+      "roller": 8,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.13247636409197128
+    },
+    {
+      "roller": 8,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.15668027376192217
+    },
+    {
+      "roller": 8,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0002457465587690777
+    },
+    {
+      "roller": 8,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1024985369090246e-06
+    },
+    {
+      "roller": 8,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.00030819048602026555
+    },
+    {
+      "roller": 8,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -6.690373610673817e-05
+    },
+    {
+      "roller": 9,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 9,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 9,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 9,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 9,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 9,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 9,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 9,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 10,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -1.1102230246251565e-13
+    },
+    {
+      "roller": 10,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 10,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -1.1102230246251565e-13
+    },
+    {
+      "roller": 10,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -1.1102230246251565e-13
+    },
+    {
+      "roller": 10,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -1.1102230246251565e-13
+    },
+    {
+      "roller": 10,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 10,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -1.1102230246251565e-13
+    },
+    {
+      "roller": 10,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -1.1102230246251565e-13
+    },
+    {
+      "roller": 11,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.06045255659370419
+    },
+    {
+      "roller": 11,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.10404696164512117
+    },
+    {
+      "roller": 11,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.13430241785383767
+    },
+    {
+      "roller": 11,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.15853193839610036
+    },
+    {
+      "roller": 11,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0002812714138267225
+    },
+    {
+      "roller": 11,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -8.465126377643628e-07
+    },
+    {
+      "roller": 11,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.00033873449512000775
+    },
+    {
+      "roller": 11,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -4.923744245655115e-05
+    },
+    {
+      "roller": 13,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.06045453953396063
+    },
+    {
+      "roller": 13,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.10343111747457279
+    },
+    {
+      "roller": 13,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.13309673341033168
+    },
+    {
+      "roller": 13,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.15766848725606852
+    },
+    {
+      "roller": 13,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.00018137572144194536
+    },
+    {
+      "roller": 13,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 4.154620758534122e-05
+    },
+    {
+      "roller": 13,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.00022038115232714262
+    },
+    {
+      "roller": 13,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 4.771034700645771e-05
+    },
+    {
+      "roller": 14,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.07476405382955686
+    },
+    {
+      "roller": 14,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.12727841304915888
+    },
+    {
+      "roller": 14,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.16527790622689054
+    },
+    {
+      "roller": 14,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.1951256153779335
+    },
+    {
+      "roller": 14,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.00024302467815928708
+    },
+    {
+      "roller": 14,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 7.860992390362753e-05
+    },
+    {
+      "roller": 14,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.0002765702115103963
+    },
+    {
+      "roller": 14,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 3.863442654683524e-05
+    },
+    {
+      "roller": 15,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 2.0672488054707117e-05
+    },
+    {
+      "roller": 15,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 4.081900761843116e-05
+    },
+    {
+      "roller": 15,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 6.148540965256188e-05
+    },
+    {
+      "roller": 15,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.0001628305585921197
+    },
+    {
+      "roller": 15,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.058873240312729
+    },
+    {
+      "roller": 15,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "late",
+      "difference_mm": -0.10153258922174224
+    },
+    {
+      "roller": 15,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "late",
+      "difference_mm": -0.1314471996455291
+    },
+    {
+      "roller": 15,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "late",
+      "difference_mm": -0.15595130601397944
+    },
+    {
+      "roller": 16,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.00023958803319068522
+    },
+    {
+      "roller": 16,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.004342051906580657
+    },
+    {
+      "roller": 16,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.012761615159395667
+    },
+    {
+      "roller": 16,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.028428879156550124
+    },
+    {
+      "roller": 16,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.040474040910343234
+    },
+    {
+      "roller": 16,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "early",
+      "difference_mm": 0.08021193084994938
+    },
+    {
+      "roller": 16,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "early",
+      "difference_mm": 0.12031424757863451
+    },
+    {
+      "roller": 16,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "early",
+      "difference_mm": 0.1536471183257726
+    },
+    {
+      "roller": 17,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.07008064889890697
+    },
+    {
+      "roller": 17,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.11027042208389126
+    },
+    {
+      "roller": 17,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.13365737661763522
+    },
+    {
+      "roller": 17,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.14430420803512867
+    },
+    {
+      "roller": 17,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.01986321534941382
+    },
+    {
+      "roller": 17,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.040001812812939797
+    },
+    {
+      "roller": 17,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.06007207406832915
+    },
+    {
+      "roller": 17,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.07638822057065564
+    },
+    {
+      "roller": 18,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 18,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 18,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 18,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 18,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 18,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 18,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 18,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 19,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.061574113001006126
+    },
+    {
+      "roller": 19,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.10602338167542413
+    },
+    {
+      "roller": 19,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.13655378360255543
+    },
+    {
+      "roller": 19,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.15996035999832348
+    },
+    {
+      "roller": 19,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0002576086470806871
+    },
+    {
+      "roller": 19,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 3.8861224127551e-05
+    },
+    {
+      "roller": 19,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0003552067384671176
+    },
+    {
+      "roller": 19,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -7.192732909278021e-05
+    },
+    {
+      "roller": 20,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 20,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 20,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 20,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 20,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 20,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 20,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 20,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 21,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 21,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 21,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 21,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1102230246251565e-13
+    },
+    {
+      "roller": 21,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 21,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 21,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0
+    },
+    {
+      "roller": 21,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 1.1102230246251565e-13
+    },
+    {
+      "roller": 22,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.06045484883354657
+    },
+    {
+      "roller": 22,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.10258489287051642
+    },
+    {
+      "roller": 22,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.1325087520813728
+    },
+    {
+      "roller": 22,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "late",
+      "positive": "nonpersistent",
+      "difference_mm": 0.15704442133512853
+    },
+    {
+      "roller": 22,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.00017194102608364403
+    },
+    {
+      "roller": 22,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -6.057484791543999e-05
+    },
+    {
+      "roller": 22,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -7.862519135759527e-05
+    },
+    {
+      "roller": 22,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 4.552587784534268e-05
+    },
+    {
+      "roller": 23,
+      "center_mm": -4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.020242362872679998
+    },
+    {
+      "roller": 23,
+      "center_mm": -4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.035797511468427246
+    },
+    {
+      "roller": 23,
+      "center_mm": -4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.04471345600054466
+    },
+    {
+      "roller": 23,
+      "center_mm": -4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": -0.037259368630637724
+    },
+    {
+      "roller": 23,
+      "center_mm": 4,
+      "distance_mm": 50,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.02006849293589852
+    },
+    {
+      "roller": 23,
+      "center_mm": 4,
+      "distance_mm": 100,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.03971337947783482
+    },
+    {
+      "roller": 23,
+      "center_mm": 4,
+      "distance_mm": 150,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.06009150117980422
+    },
+    {
+      "roller": 23,
+      "center_mm": 4,
+      "distance_mm": 190,
+      "negative": "nonpersistent",
+      "positive": "nonpersistent",
+      "difference_mm": 0.0765905305851744
+    }
+  ],
+  "controls": [
+    {
+      "roller": 0,
+      "subtract_mm": 0.07142532472348417,
+      "residual_mm": 0.0761926427593762
+    },
+    {
+      "roller": 1,
+      "subtract_mm": -0.08740677428431542,
+      "residual_mm": 0.07802750347574161
+    },
+    {
+      "roller": 2,
+      "subtract_mm": -0.009438570340691843,
+      "residual_mm": 5.551115123125783e-14
+    },
+    {
+      "roller": 3,
+      "subtract_mm": -0.0871537750717355,
+      "residual_mm": 0.07797499733297464
+    },
+    {
+      "roller": 4,
+      "subtract_mm": -0.009470737600048018,
+      "residual_mm": 0.0
+    },
+    {
+      "roller": 5,
+      "subtract_mm": 0.0172027064776481,
+      "residual_mm": 0.0541892982138803
+    },
+    {
+      "roller": 6,
+      "subtract_mm": -0.08806399083494121,
+      "residual_mm": 0.07888524390120555
+    },
+    {
+      "roller": 7,
+      "subtract_mm": 0.07135681582354225,
+      "residual_mm": 0.07620317468054472
+    },
+    {
+      "roller": 8,
+      "subtract_mm": -0.08763827116642364,
+      "residual_mm": 0.07844226165731882
+    },
+    {
+      "roller": 9,
+      "subtract_mm": -0.009313143228717458,
+      "residual_mm": 0.0
+    },
+    {
+      "roller": 10,
+      "subtract_mm": -0.009466025160553837,
+      "residual_mm": 5.551115123125783e-14
+    },
+    {
+      "roller": 11,
+      "subtract_mm": -0.08854266675356603,
+      "residual_mm": 0.07935560769073424
+    },
+    {
+      "roller": 13,
+      "subtract_mm": -0.08814029445847194,
+      "residual_mm": 0.07888792343635487
+    },
+    {
+      "roller": 14,
+      "subtract_mm": -0.10685099129020825,
+      "residual_mm": 0.09763122187828044
+    },
+    {
+      "roller": 15,
+      "subtract_mm": -0.08729902358334263,
+      "residual_mm": 0.07797565300698972
+    },
+    {
+      "roller": 16,
+      "subtract_mm": 0.0714632102692403,
+      "residual_mm": 0.0768235591628863
+    },
+    {
+      "roller": 17,
+      "subtract_mm": -0.039168906519060354,
+      "residual_mm": 0.11052522511717511
+    },
+    {
+      "roller": 18,
+      "subtract_mm": -0.009725399229831844,
+      "residual_mm": 0.0
+    },
+    {
+      "roller": 19,
+      "subtract_mm": -0.08923306938307674,
+      "residual_mm": 0.08005508546754525
+    },
+    {
+      "roller": 20,
+      "subtract_mm": -0.010042269851906482,
+      "residual_mm": 0.0
+    },
+    {
+      "roller": 21,
+      "subtract_mm": -0.009597103198089041,
+      "residual_mm": 5.551115123125783e-14
+    },
+    {
+      "roller": 22,
+      "subtract_mm": -0.08771681737779202,
+      "residual_mm": 0.07852221066756426
+    },
+    {
+      "roller": 23,
+      "subtract_mm": 0.014429405226612513,
+      "residual_mm": 0.05692494960790606
+    }
+  ],
+  "scope": "WEB 400. Persistence requires exceeding 0.1 mm at all five lateral choices. Differences are positive-Z minus negative-Z shifts at 1 mm inward. One fitted height per roller at that displacement is an in-sample diagnostic across 18 placements. No physical alignment inferred."
+}

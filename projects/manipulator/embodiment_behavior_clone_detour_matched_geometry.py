@@ -7,7 +7,7 @@ SOURCE=("embodiment-behavior-clone-detour-composite-known-start-v1.json",
         "4db073a8678b1f1bc92d657ddd4b64c92cbf41fd69e5449c73726c244ffda673")
 
 
-def run(*, zero_integral=False, composite_controller=True, controller_payload_kg=.275, first_interval_fit=None, fit_delay_ticks=0):
+def run(*, zero_integral=False, composite_controller=True, controller_payload_kg=.275, first_interval_fit=None, fit_delay_ticks=0, plant_wall_case="nominal"):
     if fit_delay_ticks not in (0,1) or (fit_delay_ticks and first_interval_fit is None):
         raise ValueError("Expected an immediate or one-command-delayed first interval fit")
     if not np.isfinite(controller_payload_kg) or controller_payload_kg < 0:
@@ -21,6 +21,7 @@ def run(*, zero_integral=False, composite_controller=True, controller_payload_kg
     fixed=previous["outbound"]
     geometry=next(r for r in read(*out.plant.SOURCE)["candidates"] if r["dimensions_mm"]==[70,100,1.4])
     prop=geometry["cases"]["nominal"]
+    plant_prop=geometry["cases"][plant_wall_case]
     _,_,policy,_,_,base,_=access.loaded.model.source.matched.inputs()
     arm=access.tare.beam.section_arm(base,geometry["dimensions_mm"])
     if (fb.bc._digest(arm.model_dump(mode="json"))!=geometry["section_design_sha256"] or
@@ -70,7 +71,7 @@ def run(*, zero_integral=False, composite_controller=True, controller_payload_kg
         return request
     def solve(arm,q,v,tau,density):
         nonlocal calls
-        m,g,c=out.plant.plant_terms(arm,q,v,prop,.275,density=density)
+        m,g,c=out.plant.plant_terms(arm,q,v,plant_prop,.275,density=density)
         acceleration=np.linalg.solve(m,tau-g-c)
         if calls%8==0:
             history[-1]["applied_nm"]=tau.tolist()
@@ -85,7 +86,9 @@ def run(*, zero_integral=False, composite_controller=True, controller_payload_kg
     arrival=leg.stop.mid.leg.observe(arm,state,target)
     config=dict(fixed,controller_payload_kg=controller_payload_kg,frozen_integral_rad_s2=carried.tolist(),controller_sha256=ctrl_hash,controller_wall_mm=1.4 if composite_controller else fixed["controller_wall_mm"],
                 cases={"composite":dict(actual_final=arrival,motion=motion)})
-    result=hold.composite_hold(config,geometry,read(*leg.extension.SOURCE),composite_controller=composite_controller)
+    config["physical_rigid_properties_sha256"]=fb.bc._digest(plant_prop)
+    result=hold.composite_hold(config,geometry,read(*leg.extension.SOURCE),composite_controller=composite_controller,
+                               plant_wall_case=plant_wall_case)
     if result["status"]!="unreached" and (result["initial_state"]!={k:arrival[k] for k in ("q_rad","v_rad_s")}
             or result["carried_integral_rad_s2"]!=carried.tolist()):
         raise ValueError("Hold did not carry the outbound state")

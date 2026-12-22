@@ -8,7 +8,7 @@ SOURCE = ("embodiment-behavior-clone-detour-composite-replay-v1.json",
           "2f5fdd000ca0b0bce336a6b220d31fd98b1008802b38d385ad5ceb789a9fab3e")
 
 
-def composite_hold(src, geometry, protocol, *, composite_controller=False):
+def composite_hold(src, geometry, protocol, *, composite_controller=False, plant_wall_case="nominal"):
     leg = outbound.leg
     access, fb = leg.hold.access,leg.hold.fb
     _,_,policy,_,_,base,_ = access.loaded.model.source.matched.inputs()
@@ -20,6 +20,9 @@ def composite_hold(src, geometry, protocol, *, composite_controller=False):
     prop = geometry["cases"]["nominal"]
     if fb.bc._digest(prop)!=src["nominal_rigid_properties_sha256"]:
         raise ValueError("Composite properties differ")
+    actual=geometry["cases"][plant_wall_case]
+    if fb.bc._digest(actual)!=src.get("physical_rigid_properties_sha256",src["nominal_rigid_properties_sha256"]):
+        raise ValueError("Physical hold properties differ")
     origin = src["cases"]["composite"]
     arrival = origin["actual_final"]
     if origin["motion"]["termination"]!="complete":
@@ -39,7 +42,7 @@ def composite_hold(src, geometry, protocol, *, composite_controller=False):
     poses,commands = [dict(tick=0,**pose0)],[]
     delta = access.loaded.model.yaw_delta(ctrl.link("base_column"),2700.)
     def terms(q,v):
-        return outbound.plant.plant_terms(arm,q,v,prop,src["physical_payload_kg"])
+        return outbound.plant.plant_terms(arm,q,v,actual,src["physical_payload_kg"])
     def solve(arm,pos,vel,tau,density):
         mat,g,c = terms(pos,vel)
         return np.linalg.solve(mat,tau-g-c)

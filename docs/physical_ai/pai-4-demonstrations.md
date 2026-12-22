@@ -2259,3 +2259,19 @@ The nominal table assumes the 70 × 100 mm forearm has a 1.4 mm wall. We varied 
 The estimator attributed some of the changed arm dynamics to the payload. The thinner case shifted the estimate upward by 6.169 g relative to nominal. The thicker case shifted it downward by 6.103 g. When given the actual nonnominal properties, the setup check rejected reuse. The table above assumes those differences were hidden. This test ends at the first position observation and does not establish release success.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_table_wall` for [first-interval observations and property digests](embodiment-behavior-clone-detour-table-wall-v1.json).
+
+### Thinner forearm in closed loop
+
+We used the 1.3 mm wall properties for the simulated plant during outbound motion and hold. The controller and response table retained the nominal 1.4 mm model. The physical load in simulation remained 275 g. Both replays began with 250 g compensation and adopted their respective estimates at command three. We evaluated the hold torque residual against gravity for the actual simulated section.
+
+| Measurement | Nominal | Thin |
+| --- | ---: | ---: |
+| Estimated load (g) | 275.763 | 281.931 |
+| Outbound RMS error (mm) | 1.125 | 1.709 |
+| Arrival error (mm) | 0.193 | 3.200 |
+| Error at 250 ms of hold (mm) | 0.277 | 3.918 |
+| Release | Tick 24 | Timeout at 72 |
+
+The thin case met the command criterion at tick 41. At the deadline the position error was 0.367 mm, but speed remained 1.603 mm/s against a 1 mm/s limit. Torque headroom was 6.361 N·m, with no clipping or integral saturation. This comparison changes both actual inertia and the resulting estimate. It cannot isolate the contribution of estimation bias to the timeout.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_table_wall_replay` for [thin and nominal outcomes](embodiment-behavior-clone-detour-table-wall-replay-v1.json). The replay assumes timely adoption and rigid links. It does not measure bending, fatigue or hardware performance.
