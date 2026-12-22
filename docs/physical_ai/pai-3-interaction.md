@@ -569,3 +569,19 @@ The same four development panel replays use three phases of the 25 ms command pe
 At 800 Hz three pairs passed both 1 mm deadlines at zero phase. All four missed the intermediate goal at each shifted phase. At 10 ms the short-arm runs received one extra command and also missed the final goal. At 20 ms all four met the final goal. The 400 Hz check preserved every waypoint verdict and gave the largest observed error, 1.859 mm for the long teacher at 10 ms. No torque clipping or travel stops occurred. These three phases on one unloaded development path establish sampled clock sensitivity only. [All command times, torques, errors and source hashes](embodiment-cartesian-command-phase-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_command_phase`.
+
+### One acceleration blend across the three command phases
+
+For each hold, a fixed scalar α weights the position-targeted acceleration by α and the velocity-targeted acceleration by 1 − α. The same weight applies to every joint, arm, policy and command. Five weights (0, 0.25, 0.5, 0.75, 1) use the original starts, routes, gains, 1 mm deadlines, 40 Hz update clock and torque caps. Each weight has 24 trials: four arm/policy pairs, three phases and two integration rates. The comparison ranks complete weights by their largest post-start waypoint error across all 24 trials and retains tied minima. It also counts trials passing both deadlines, so a reduction in the worst error can be distinguished from a recovered pass.
+
+| Position weight α | Worst waypoint error (mm) | 800 Hz pairs passing both deadlines at 0 / 10 / 20 ms | Trials passing both deadlines, both rates |
+|---:|---:|---:|---:|
+| 0 | 1.865 | 0 / 0 / 0 | 0 / 24 |
+| 0.25 | 1.529 | 0 / 0 / 0 | 0 / 24 |
+| 0.50 | 1.256 | 0 / 0 / 0 | 0 / 24 |
+| 0.75 | 1.310 | 4 / 0 / 2 | 12 / 24 |
+| 1 | 1.859 | 3 / 0 / 0 | 6 / 24 |
+
+The equal blend minimized worst error. Its limiting sample was the long clone’s final waypoint at 20 ms and 400 Hz. The 0.75 weight gave the most passes: both short arms also passed at 20 ms, while both long-arm policies passed only at zero phase. No tested weight passed both deadlines for any pair at 10 ms. Both integration rates gave the same trial-level verdicts, with zero torque clipping and zero travel stops. Selection and scoring used the same unloaded development route and three sampled clock phases. [All 120 trials, endpoint controls, and limiting witnesses](embodiment-cartesian-feedforward-blend-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_feedforward_blend`.

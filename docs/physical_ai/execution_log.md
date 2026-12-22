@@ -18577,3 +18577,7 @@ Retained the 2× durations and position-targeted feedforward but shifted only th
 ### 2026-12-23 KST — AeroPyle queue and approval refresh
 
 Read-only authenticated Chrome refresh at 00:49 KST: 17 issue reports and their replies/statuses are unchanged; job history remains at 24, with #646 still DRAFT and no quote in its summary and #619 latest completed. The account header is unchanged from the prior check. No data, quote, upload or run was started, and no AeroPyle credits were used. APP host approval remains unverified; cloud shortlist terms remain candidates only.
+
+### 2026-12-23 KST — Blended hold acceleration across command phases
+
+Swept five fixed weights between velocity-targeted (α=0) and position-targeted (α=1) reference acceleration over four arm/policy pairs, three command phases and 400/800 Hz plant integrations. All 120 trials completed without torque clipping or travel stops. The preregistered score minimizes worst post-start error across the 24 trials per weight and retains ties: α=0.5 uniquely minimizes it at 1.256 mm, but has no complete 1 mm passes. α=0.75 gives the most complete pair-trials (12/24); no tested weight passes both deadlines at the 10 ms phase. Trial verdicts agree across integration rates. This same-grid selection is exploratory and not a robust controller claim; all trials remain on one unloaded development route. Tests pass for the acceleration integral, archive lineage, completeness/ties and failures. The exact blend archive preserves each control and score witness.

@@ -1,0 +1,4217 @@
+{
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_delta_m": -0.02,
+      "policy": "clone",
+      "record_id": "def1822265b890667e95f20057f132d0430bf907194bbd8bf3143aa931925ac7",
+      "reference_sha256": "51e7bf490056383c2a20938c971e07bcfc23e32ce1a87ff6fd902216523c08eb",
+      "runs": [
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-hold-feedforward-v1.json",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "a3729bccfc4990fca078651a5de577b60ebfc459d0846a9ca3376aabf64a656c",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.001368030471457178,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0012102832253651837
+            },
+            {
+              "error_m": 0.001588085991397624,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0015363141229176147
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "fd26dc2de435c40ee9fd9605b233cdeceac6b3a4d26a481336b9c18784ba3ef9",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013650985665180084,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0011912350124503607
+            },
+            {
+              "error_m": 0.001558637293499828,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0015086792172827829
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "805cc02076cd6e43bb79d85e1a3ef791ecdefceb2fc57eff0d755fec783c6977",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.001441426748671136,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0013188770991322866
+            },
+            {
+              "error_m": 0.0016035336329782053,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0015519806581885454
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-hold-feedforward-v1.json",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "cc3632a9a7f97775019a4a53cbb252130799406d15364d9801ae8269361efe89",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.001369397956962107,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0012120675139572845
+            },
+            {
+              "error_m": 0.0015872012892571151,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.001535488612789635
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "9b7dfa91fb2f6a3c7521f81169f2afcbf9ebb670145e0074dde8badabcd52dde",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013664226223042198,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0011930126183155594
+            },
+            {
+              "error_m": 0.001557802072369527,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0015079062734922497
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "3b9abe69bd0f0a4787af723bb2e6373c01334b16288e213a3a58dad503e1d7fe",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0014428732847635007,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0013206914211750583
+            },
+            {
+              "error_m": 0.0016026664299192855,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.001551172655177335
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "aec5711d2c7b05212d441b5d41a8f9233229ac59d8d6c89f7aa6888eb7e668e4",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010746514951918476,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0008620119281963243
+            },
+            {
+              "error_m": 0.001354519308622818,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.001310369962136879
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "36d638f76d02a676f77bd3e7d3a667ad30a6223ba9bd66548e83acedff6abb58",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009171191546973327,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0006161128517411268
+            },
+            {
+              "error_m": 0.0012587412890953267,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0012298499520339537
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "1a1fa346da425e1e89cd7b757d7d58ec235cb86d661ad750375b5f077101d216",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010193181985459466,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0008214622696686223
+            },
+            {
+              "error_m": 0.0013319300856923144,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.001291689768515336
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "3c97b09cea441fda101b3dc1d1b34cc949889df1b2b36f2705ee46f430e270c7",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.001075804163314652,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0008637851599323358
+            },
+            {
+              "error_m": 0.0013535661241314038,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.001309492279183457
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "39c42e895a63a3d7334637e31f6e48b15e970f46e115295d2231ccb182b6a321",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009179095497271535,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0006177879177487252
+            },
+            {
+              "error_m": 0.0012581140435013293,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0012293223095116781
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "e28815bf83b4a2b3d7af6c2c20f53a00620f4b11d69a2762e5ddbe4150ea577a",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010204622808700967,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0008232586726293041
+            },
+            {
+              "error_m": 0.0013310571905820066,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0012908989394130232
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "956a0f2c912c60d43ce18fb18ced93543e61a7aa369569785733d74d1d8f3e29",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008322906343926292,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.000524274331740223
+            },
+            {
+              "error_m": 0.0011423310243216945,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.001109550593414167
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "6842a25d8ac0edb72554b58d8b770b2b6d6c71db7da83f02cb27b0acda6d7137",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007311352477863439,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0002332211040116338
+            },
+            {
+              "error_m": 0.0010681522836829388,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0010724218274831602
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "5cd6c40ebb1ca7981a2c7e26826cfd6ef9bfd3124b94e2d76d3679dc9ed16d23",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007217020233018571,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0003596494658601875
+            },
+            {
+              "error_m": 0.0010994341597403295,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0010770363134943457
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "ae42b939f647d65b75d4cd46b8167196de0e2f2fdabcac26d8807b7026910520",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008329965208473631,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0005259573127766826
+            },
+            {
+              "error_m": 0.0011413034169175428,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.00110862421948659
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "dda1c1ac30d7c06c68c1d0d1e3db87e406daf624e264a4dc14a978be2839a964",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007305978326765237,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.000232857914230501
+            },
+            {
+              "error_m": 0.0010679264754897071,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0010723332285712808
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "64c4d9f282940eebc211e14e11bfb93766fb0a34a04fffee275f4d7b4d2fc691",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.000722001780149676,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.00036112537669025745
+            },
+            {
+              "error_m": 0.0010985965343817102,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0010763171702279045
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "40d459d86bb674e4a5af32e2bd9fa12bcf7182d81c904cf5e3b77231ecf4f51d",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0006963993946646176,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0002452626155755552
+            },
+            {
+              "error_m": 0.000964671897791863,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0009488636550237363
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "e3b99deaf923ee165656bfa7ee5e554f92b36b9fbe4fa6be254ad7234361cba2",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009715899149641093,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0006660108837340535
+            },
+            {
+              "error_m": 0.0010460397080213947,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0010881521963911484
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "2a65b15a6e4fe794dc4060dc5276b2ef995b7aef63dac934a2e44cb8ee9954bb",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007234621242969811,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.00032130039327778615
+            },
+            {
+              "error_m": 0.000934150920180119,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0009383189914553499
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "2725c175e6c06c671df5c280eb358dca7c5dd147940b02dd58976eb17adce633",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0006962770022877689,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.00024615787033777775
+            },
+            {
+              "error_m": 0.00096358397562731,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.00094791750385538
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "1add58e5cc10ec55e3a46a6d845ea6244f0741019a75c8ea5ed2966ecf5c0def",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.000969996069054115,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0006641512615521364
+            },
+            {
+              "error_m": 0.0010463762128499223,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0010886157135001457
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "c9fcef770bb7530b8f827605cb37b2b95b279f113ff0620f8362c4a4e018f3bf",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.000722400474501743,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.00031991579246287444
+            },
+            {
+              "error_m": 0.0009334444238596642,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0009377779339716809
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "df54d6ffaa82c90d71918472a6625ef3d106026228235055bde155826062c838",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007291334179106931,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0003144894872093875
+            },
+            {
+              "error_m": 0.0008424626379235628,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.000850173045741536
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "060053e113bae32d93cef700ad13bea3f4795289145a60a35583f4fe2ec2e79c",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0014385795176616297,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0012438844171420627
+            },
+            {
+              "error_m": 0.0011997855964008867,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0012687776302224005
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "ed0c1a7a53c41aad88d099a61e1e56e232a54cf3c29c9398808245d99ede5c89",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.001023122635613586,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0007723984253469525
+            },
+            {
+              "error_m": 0.0008734225663937645,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.000909367806593165
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "c4c1adf10f479e7033a19cc22436f9589f29b94db9874c226eee42a77a9f136d",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007280606213817349,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0003130127653266219
+            },
+            {
+              "error_m": 0.0008413773394373932,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0008492835962245463
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "e6e6dae75848fd657de60a926e32f7e53bf0e4fdb5fe66066ff38277bcc6af41",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0014366735636887529,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0012419335390569022
+            },
+            {
+              "error_m": 0.0012006181155615587,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.001269690435024732
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "6d6780a0b8668660c458f71ce162e294262089c29085bac103113bd017210981",
+          "sites": [
+            {
+              "error_m": 0.00013213826695973062,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010213744653764993,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15627900330561703,
+              "tracking_error_m": 0.0007705157266789406
+            },
+            {
+              "error_m": 0.0008729937212230457,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31255800661123406,
+              "tracking_error_m": 0.0009091305951261878
+            }
+          ]
+        }
+      ],
+      "segment_s": 0.15627900330561703,
+      "task_id": "17980f70cadc707a61c22ee9a74aeb4971dd349a0a544c87546e78d99fdb9e34"
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_delta_m": -0.02,
+      "policy": "teacher",
+      "record_id": "def1822265b890667e95f20057f132d0430bf907194bbd8bf3143aa931925ac7",
+      "reference_sha256": "060e7d8da90560a729e06980763db746b1f5ce5246f635e9531f465b041f05ac",
+      "runs": [
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-hold-feedforward-v1.json",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "d8bb699292ecc734bbeb9dd2bd9319e8626ac004d3cf047ec9bde8b2098ff4be",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013104636388228735,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.001218568821576326
+            },
+            {
+              "error_m": 0.0015616062744992316,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0015389971358572062
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "38e197173ce8d7c9a13a2c1cf7330e1a48403f1e890c63a1f1055726dfcf151e",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.001310977023002709,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0011977059239329446
+            },
+            {
+              "error_m": 0.0015445125430731718,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0015222691466252563
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "c1b272d92927823554b7969d0735b5342c36e93c67434a4059462d94627f4eb5",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013760888642848402,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0013208841672040447
+            },
+            {
+              "error_m": 0.0015719861369960359,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0015495452013248117
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-hold-feedforward-v1.json",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "cef676f9995bdb87c424063b0b305d926d744da7f2440569927e1d1bd4cf3f0b",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013117853009373547,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0012203628362742233
+            },
+            {
+              "error_m": 0.001560746216946929,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0015381645690137925
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "f989831dccc6b5fd87e05ce5ac4b86272fb581d7acf19e3323e16d866c5aaf14",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013122423572629785,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0011994888456755433
+            },
+            {
+              "error_m": 0.0015436947872720444,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.001521479820397653
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "f72a499f2109f07888a44e824ddbb064bae035c5f6e7b8665cf608fecfd0739b",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013774941471434655,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0013227067929509264
+            },
+            {
+              "error_m": 0.0015711476980181654,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.001548734455382431
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "fd1b771d0f3c9f6de25afb380e23fbc77e4dcd8fcc95fda47cc365c8a95afbee",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.00102555606101659,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0008685958604304803
+            },
+            {
+              "error_m": 0.0013355818035565782,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0013147458241965174
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "f87056c1babc8bd3affbb5aac01a2924ed8de4327d2428c856e946ecaf5e4462",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008869193595473267,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0006226287935042509
+            },
+            {
+              "error_m": 0.00125488533580317,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.001238301881975447
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "ff6b460f752ccf651e74e36ebe9fc47195fd754229794bd8273910ca148a14c3",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009678752461398701,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0008225989466526561
+            },
+            {
+              "error_m": 0.0013126292296233128,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0012931534180256618
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "c0596af62121f04d12d8308c7833956ba11da25ace0985ede2dbf21e960370be",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010266214160449337,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0008703799604922143
+            },
+            {
+              "error_m": 0.0013346713956932455,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.001313869444195912
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "a3f3a7a850fbe5c38579c4ba40bd87096b41de37317823f82dca10df7e07d0b3",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008875640595004277,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0006243113914473137
+            },
+            {
+              "error_m": 0.0012542861723427066,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0012377461224844961
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "b4968aa04b109f0a31676d12bf81378faa58afc88a2d2e1dafe555b951990e24",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009689158500268445,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0008244039787445903
+            },
+            {
+              "error_m": 0.0013118176708588486,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0012923789919865765
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "846442b433936a7fcdeb081a2ad09b1820eee35295778ca1df59cd5bb2c46077",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008018552125696539,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0005289498656516814
+            },
+            {
+              "error_m": 0.0011338065760734828,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.001115820112375361
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "b17fed6f01a76c303fc8fdfa2654f97de694dd202c5a1339f66549128ab18cc3",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007543796838796746,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.00023169687295320894
+            },
+            {
+              "error_m": 0.0010795101562658424,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.00107272018909104
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "de10c554ff280c4052139e80fb1ab5d9093e44c27e03a83f54c2eb8789462f00",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007086788079181053,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0003598278648364477
+            },
+            {
+              "error_m": 0.0010989436970429598,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0010844827720695176
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "97f7d71e9e107136ad509d0a91384f9926abf8b1d394da96a608073c08a090fb",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.000802395922641802,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0005306472173106466
+            },
+            {
+              "error_m": 0.001132849993435471,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0011149072613542519
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "9c52ad75de648c4d7376cd8ddf2dc60a481c483a358c071bb9eb6f602a84146b",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007536494014501033,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0002313888735000544
+            },
+            {
+              "error_m": 0.0010793210639558697,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0010725916075286059
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "0754f043f56c2e1bf3b79b058cbcf0b1d618ed040b8da42b1d22858ba978e23c",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007087481802879415,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.00036131296284331644
+            },
+            {
+              "error_m": 0.0010982183918962054,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.001083808885726666
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "b836a6c672f444450e7ef4ac8c2cfa2e0e5518b8a8fe9e311ca56b194d0ba945",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.000700643259623177,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.00024671134866606563
+            },
+            {
+              "error_m": 0.0009704564462601174,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0009570589208739243
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "4a5fdc3f7686e78b9f18e2ad95500c54ac59360b1922465685739d8f11fc5389",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010325541953621004,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.000657776185684707
+            },
+            {
+              "error_m": 0.0010735993655403798,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0010791645126153743
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "69de4c1b23e1988d16d019815b7e1592c08c8c182a2209252c9c256ce91fb7ae",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007681773407396545,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.000321410223817368
+            },
+            {
+              "error_m": 0.0009603572271073905,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0009538144036210742
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "7949048b1d5d3565665f282a2bb7c5a67afe307c49b0c4b0827ebb9865910a83",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007002899642741245,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0002476406638071385
+            },
+            {
+              "error_m": 0.0009694825386649214,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0009561430979112827
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "4f68e3570f4582d7c6d9678c0b251e1833527ddf47b0b02ccb6080d43b92b005",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.001030896780683057,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0006559100239085659
+            },
+            {
+              "error_m": 0.0010739616915432756,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0010795889094075259
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "699ffb3ef89e5192eb7461053354d77beae2aa2eb8e4b45fce6b2295129206b7",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007669486345843431,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0003200195784445149
+            },
+            {
+              "error_m": 0.0009598285770181106,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0009533544689599446
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "c157cd91e811fc6e7c5b5c1760acff394c1dfb998e6075215c2b5c0e80a5453e",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007716971229367065,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0003125068973324295
+            },
+            {
+              "error_m": 0.0008663506361891286,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0008598011031567632
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "7d78df79c1d140c5dbeee314dafd6ae84840bdfd134bc4893b241e908727593e",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.00150929220282729,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0012347971041710968
+            },
+            {
+              "error_m": 0.001237681587020835,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.001253112908964464
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "717714613dbc9418e19826a175ada8c04f76aaddd0ca6fb7d1155cd9fae341bc",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010956855524732276,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0007734910205546017
+            },
+            {
+              "error_m": 0.0009294835473740655,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0009329205062567532
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "95cf225c8d45507cca5a6ff9af2a599c19f8b732e7d6ca06e4e59e8d95f5392e",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0007704618352075279,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.00031103311048503757
+            },
+            {
+              "error_m": 0.0008654343378047813,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0008589611123350791
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 14,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "a50dbb92656856380e4e9d671bf8ff796283c351ae7cc098a5d300b718d922b8",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.001507364422837343,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.0012328389436111005
+            },
+            {
+              "error_m": 0.001238518867792262,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0012539974457935416
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "39e5d4fe586f45b362ff9510dfdab72db2fbfc07b4e3c87ca40b2818bdaefaa6",
+          "sites": [
+            {
+              "error_m": 8.285693801523133e-05,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010938848674633202,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.15653529814816078,
+              "tracking_error_m": 0.000771600820930386
+            },
+            {
+              "error_m": 0.000929277340322401,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.31307059629632156,
+              "tracking_error_m": 0.0009327923019776371
+            }
+          ]
+        }
+      ],
+      "segment_s": 0.15653529814816078,
+      "task_id": "17980f70cadc707a61c22ee9a74aeb4971dd349a0a544c87546e78d99fdb9e34"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "forearm_delta_m": 0.02,
+      "policy": "clone",
+      "record_id": "bdd60773e4f13146a58957ed58112508369afc7bf1d552439416d7a2f90ebaca",
+      "reference_sha256": "ffb5247be268ee9c32a66a1c7f121e87f46d197ec762a8fef2d7058877f93e23",
+      "runs": [
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-hold-feedforward-v1.json",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "d8163a915a6a6c5cdd8fb7502607d02bd3f66ef2138847a4cb5077d1c3c52664",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0012883181049424194,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0010876737288416478
+            },
+            {
+              "error_m": 0.0017134570055853725,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0016598556940313122
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "ae3438d85b7c91859d9cd6304f08dd689df1938b7b15484abe780bb6582dc868",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013340152398796398,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0011974215674813169
+            },
+            {
+              "error_m": 0.0018647987100220715,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.001807320054865079
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "b6c29903e335f002621f6bc8a9b326c0bfd14d987688a04451f75c92a92a54a4",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0014389664984105492,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.00130704268104246
+            },
+            {
+              "error_m": 0.0018398926352878478,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0017856225802851146
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-hold-feedforward-v1.json",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "77e031924c42652527fb50f47d9e620aef8f86e8446d8310f1ee87bcf9704db4",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0012896845807251083,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.001089183036507587
+            },
+            {
+              "error_m": 0.0017126140407887826,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.00165901876524622
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "9f6cadbfc87b61fd82575ce5bab55eb3b39eeeae1fa050da75b19b3cb16377bf",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013354314541883443,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0011989254045922692
+            },
+            {
+              "error_m": 0.0018639207800760541,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0018064444204366852
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "ce7dc39cabfc44698dd24a8cb47c83fea5e8c2a1f20ab0bc1e2aab4f66a2a0c5",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0014403963937930499,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0013085402007958595
+            },
+            {
+              "error_m": 0.001839086456718087,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0017848233278702928
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "b9893ed45a3118e6c0e9535008da927647663fe0198a2b1fffcec77389e8236a",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010559594366928266,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0007714501595567357
+            },
+            {
+              "error_m": 0.0014381633972080908,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0013896332156435173
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "faad0b1e645977b1932b20203fe5b6450a0184c3e8b2eb540dde4d63814d0ab6",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009136477898831019,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0006088727466737656
+            },
+            {
+              "error_m": 0.0014510429893193806,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0014023132839309038
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "2e6048aedb3d170c8d43a73fed4524f3143ea9634ea7ab182275129eb17d6510",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010556860252515544,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0008185364029727535
+            },
+            {
+              "error_m": 0.0015286556402340184,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0014753930084645717
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "bc0b04cbdf2e2951bbe6b2db09bf21ca50a9d986466471d3a22a9f2f3c87cc5f",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010571630185101668,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0007729375792670377
+            },
+            {
+              "error_m": 0.0014371976268943815,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0013886755707610801
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "4a8bc7de8d6fbce659034a6e2dd7409a15ce46dd6520235b369f15e9683dff8d",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.00091472309166711,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0006103250022478748
+            },
+            {
+              "error_m": 0.0014500662218095545,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0014013437037482524
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "4a72ed2d4f87b58aa1b1cf218d0f2fe8d16daf6a9d4648f7d8325bc9e9ef7c0a",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010569517235636482,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0008200409376999361
+            },
+            {
+              "error_m": 0.0015276049708848002,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0014743442728656151
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "e7813b94e2afdfdb4bdb628de9bdd985d01c35e1287904cb3af0b1b5efcb6d15",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009058157824178408,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0005066880539210632
+            },
+            {
+              "error_m": 0.0011817299091417576,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.001141323427502155
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "77b8e7fcdfeaa2db67f7d88ddb0b2cff4853bd8b2a1bfd6625f7dd3468ed1177",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008649067488680648,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.00040541014067245235
+            },
+            {
+              "error_m": 0.0010852407465529216,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.001053808377276208
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "eddd78d5e3a88113a420ee0d6d593c38300cad4cf0b256f065bf9cff3b3fe629",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008415019171669817,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0004246845291515972
+            },
+            {
+              "error_m": 0.0012560309785603495,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.001205878978814595
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "9d237a6227f04686f4ab8146120a1a50f758305a5d226a42de3b1b279cf18cd3",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.000906659803895838,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.000507950134330889
+            },
+            {
+              "error_m": 0.0011806064863934664,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0011402142503321956
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "df155cf0eefa5af5f02d9a3a31c484d696f767f6aa43bdef9a7c3baadff29939",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008649571887766039,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0004052576458390131
+            },
+            {
+              "error_m": 0.0010841620922170043,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0010527557004028445
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "527d2d311226527c26432029bb424913c9450d790b8530e81a82810a655f1614",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008422004135806258,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0004258172830100048
+            },
+            {
+              "error_m": 0.0012546518205231638,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0012044938486395168
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "5d58b3136158e13efee834b4046b33696eeb2d7d623a5355818030b0d0146da8",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008809809263135231,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.00040967900731237285
+            },
+            {
+              "error_m": 0.0009581410740200357,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0009313009445696783
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "fd6038913dadfd4ed7baf5dfb339099dd777b97fa01d2bb35acbd07736f21440",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0012330936630939814,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0009031625193053595
+            },
+            {
+              "error_m": 0.0008304310903578048,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0008330485884147316
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "a3a51d6719c1a1d148e68b95add183abcf3321fbd3c3a2d1552c5889ee96a4e9",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009230480757438413,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0004897589974709922
+            },
+            {
+              "error_m": 0.001051590613353476,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0010093002464008818
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "6e6845a43131ab81ccff3848aa03e9f67dcc53ceb9ac5a03e8ab4b92e9bcc2d7",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008812527959812633,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0004099629274748693
+            },
+            {
+              "error_m": 0.0009568311072171196,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0009300237621911154
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "da6f0d59ccb073be036df37ca364137590b76a5ca354f7985772c5ba72a78b3b",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.00123233977500268,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0009020093239223912
+            },
+            {
+              "error_m": 0.0008293625236435993,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0008320619370621903
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "dcc0f441eff4208676e6da96838f46c485a964c6e3283dda3aacf61702d34b76",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009228422562338776,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0004891540440123754
+            },
+            {
+              "error_m": 0.0010498227796553858,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0010075233171495772
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "f8a75e23ca826ebcb0a262983e8a5999f710afe432de309e69c8aed688184a21",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009909241369561955,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0005731097650214675
+            },
+            {
+              "error_m": 0.0007940795457998906,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.000789170048194658
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "ecd3ed5d2b37a8060b274aaf621062b648be69f55a49a51b425bb216bf6e81f0",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0017756914634533677,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.001525031620033451
+            },
+            {
+              "error_m": 0.0007978747356933194,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.000843995616108849
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "3048d64b7a8cd2f877d2fb70e1bbbf37ea8569ae392ec1b13b8934a5da2e965f",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.00124361044851777,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.000921380539292823
+            },
+            {
+              "error_m": 0.0009589736901229163,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0009319700738181411
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "22328351077e90780b5be0920b1b26c89e2d0ad5ef33d447d4b3a3c9adbc0c3a",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.000990615367042108,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0005723681401256002
+            },
+            {
+              "error_m": 0.0007926105968375858,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.000787781048974885
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "b9b3190af22173de447936cd18d759a0906f0ab2e22e3aa4f0aacaa5da76e078",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0017746001507649687,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.0015236846595410062
+            },
+            {
+              "error_m": 0.0007971752902518827,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0008434174097094588
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "7a8e7ff223b94b6c6a6f5bf33a508e2aa6fe8e576febb92d7863f5d6ca2c9b93",
+          "sites": [
+            {
+              "error_m": 0.0005575962425882448,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0012428071127421271,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.1518029163520537,
+              "tracking_error_m": 0.000920183193363528
+            },
+            {
+              "error_m": 0.0009569053063939598,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.3036058327041074,
+              "tracking_error_m": 0.0009299165636612408
+            }
+          ]
+        }
+      ],
+      "segment_s": 0.1518029163520537,
+      "task_id": "17980f70cadc707a61c22ee9a74aeb4971dd349a0a544c87546e78d99fdb9e34"
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "forearm_delta_m": 0.02,
+      "policy": "teacher",
+      "record_id": "bdd60773e4f13146a58957ed58112508369afc7bf1d552439416d7a2f90ebaca",
+      "reference_sha256": "926facc461b2401d3e7e7e9094189dd43b16b3fde98ecc511f298dfa49bd747b",
+      "runs": [
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-hold-feedforward-v1.json",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "c6bd5bd99aaea2b24653e46f3ed449d13337e76d9a728990110f7a1b3ef71271",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0012533382435890531,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0011041184668821088
+            },
+            {
+              "error_m": 0.00169306209020151,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0016793660535928568
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "002ba53d2eb9b1e6e59ace56dd3b71d99b99b8da8dd3185a6395564a47bcaf7e",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0012814343140537274,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.001199024534084301
+            },
+            {
+              "error_m": 0.0018167926867535022,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0018023960392975732
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "7f388cf3de343f467b98c06d493d809f3459774e8d4222f4f1f6d8af2ba2badc",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013859155282405589,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.001315048014081213
+            },
+            {
+              "error_m": 0.0018118282677980805,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0017981262079915731
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-hold-feedforward-v1.json",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "75dc0d8ffb1ad46dafa37f188dd69ff047824b569170887373328bcd6881e13c",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0012546753724144556,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0011056354715266695
+            },
+            {
+              "error_m": 0.001692212731392799,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0016785218104923148
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "72c310627fee41bf0c0f87c7efe0462d700d2aec0294c73add995602cc432617",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0012828259311101582,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0012005373351585726
+            },
+            {
+              "error_m": 0.0018159052063658598,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0018015126692895451
+            }
+          ]
+        },
+        {
+          "alpha": 0.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "207f6afc6d2bc125aa0c711b23b138c4de6f6447a573432b721eeaa647810546",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.001387330409912164,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0013165530797018628
+            },
+            {
+              "error_m": 0.001811012341933006,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0017973154430997978
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "5d0318a0c797d35cb08bd52d5c3196f94653297544ac88c339b7ac2532e6d5b7",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010351206937187249,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0007843736077420479
+            },
+            {
+              "error_m": 0.0014229544230248215,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0014098883803013412
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "10ab4ffa415ce347d4d3dceb30da5c9efbca7dfcc4c18f9101f735fd4ccecb84",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008995690928212657,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0006114962616927878
+            },
+            {
+              "error_m": 0.0014113306007356593,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0013984962243788405
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "d2e5bcc4e406a9ceb70d4bc75f3e54cf5a59afa1855e4644389f422b4ae75dc4",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010216326563845597,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0008235528084738285
+            },
+            {
+              "error_m": 0.0015012247306077382,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.001487256803954281
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "6ae42bef6d181d7c91cdba44fa86ef3d158129cc941b2ea3668758ba9ab7fc2f",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010362600587734579,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.000785871767182149
+            },
+            {
+              "error_m": 0.0014219754125661943,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0014089152775816952
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "680a4cb27d1f1143201898b1b824cd1241164296e82b005184465aeb3b877858",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009005350083328472,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0006129538884061226
+            },
+            {
+              "error_m": 0.0014103537504954458,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.00139752553588072
+            }
+          ]
+        },
+        {
+          "alpha": 0.25,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "8138e347e5b7123972176e11b93a4990b672dd0593c7800e9005304ea3d84e04",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010228367525067852,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0008250654932235648
+            },
+            {
+              "error_m": 0.0015001673132071058,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0014862037825133733
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "1de11ce8ff67f4b9679b494d69264872fab48f01d1754f250fdf508d8ba9a1f0",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009083202624904354,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0005134684600215096
+            },
+            {
+              "error_m": 0.001173103989694688,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0011611506072997369
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "b9da675bdd3b9051e9b3371ab3e34288538f13a15cad569bc7121540eddff2b5",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.000912954239788752,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.00040716104357775004
+            },
+            {
+              "error_m": 0.0010631655029337426,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0010536768695442332
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "43287d249aea2194c0fffdce6dd0ba08001a970bb0ab45f31c02b2edfc14fac1",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.000849205795566864,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0004247413864492533
+            },
+            {
+              "error_m": 0.0012288257163852007,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0012148768451522524
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "7b1136f38f97038545c62e226cd8cd8203f5c739201344d2bb4e18ca6c188dd5",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009090530242096723,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0005147563984844006
+            },
+            {
+              "error_m": 0.0011719589697358516,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0011600129089602532
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "e38e39ec2bcf48c7466e8445404411f5bfde0ef9449a71d6d6d0aac2503ee896",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009128688743978209,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.00040701141110817803
+            },
+            {
+              "error_m": 0.0010621160571994339,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0010526391299223237
+            }
+          ]
+        },
+        {
+          "alpha": 0.5,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "24bb3e06970588b44b7a3fb5c1896147c35be5058f02fa68268b7d4a42c8081e",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0008497614997493493,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.00042588896550862897
+            },
+            {
+              "error_m": 0.0012274432545906762,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0012134968715710624
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "da21f1991648eeff93c90767c8c72d5c2e04a44b72cdcd4b2a437b747007a479",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009119072719958092,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0004053512938400301
+            },
+            {
+              "error_m": 0.0009582514262154465,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0009483629831459096
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "9be93ee9c409a211990c1a380b75ba53503d01ae1fe7eb77bc19345827a85edd",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.00130989567744346,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0009023245794116928
+            },
+            {
+              "error_m": 0.0008435343022958103,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0008410559827985798
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "e00e9a5035e310c9370b93086986b97aa1881815ac8266b8312fed766e8bb7d5",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009764477314254439,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0004860962318985449
+            },
+            {
+              "error_m": 0.0010246092397475349,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0010115968825546696
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": true,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "e00ec1ba1778cb56a7c59235c1e593a1463ebd4d4ddc5ef0e99a8b10958f24aa",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009120527930456899,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.00040567755133307724
+            },
+            {
+              "error_m": 0.0009569120116187309,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0009470343063086991
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "eebdf3d5e4828a96502067d77d331262fa39d4f4d6f4b274e24217110462159d",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013090869176520584,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0009011642826893775
+            },
+            {
+              "error_m": 0.0008425697023751234,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0008401166009484048
+            }
+          ]
+        },
+        {
+          "alpha": 0.75,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "replayed",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "ad127e8adfb2d98bdcfb6d14c003b2bf95c2027b5e8d648befbad193dc64267f",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0009761238398578165,
+              "passes": true,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.00048548310046976325
+            },
+            {
+              "error_m": 0.0010228431218701924,
+              "passes": false,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.00100983123432334
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 400,
+          "run_sha256": "44876bc5abf4f48a730578d49686e978ae19e1d1ca0be659d701888fd46addb3",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.001044540344903375,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0005632285308958831
+            },
+            {
+              "error_m": 0.0008054193539104414,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0007992700967418717
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 400,
+          "run_sha256": "21f6b81a8aeea1783dbf640f4e6f3f25bc4e3335385ebc2a9ad75951f876fa22",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0018593515225673457,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0015231869599000988
+            },
+            {
+              "error_m": 0.0008549582098832296,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0008617563806764133
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 400,
+          "run_sha256": "a65d401bac1d4c8ac84f5f344a90d6b0ab079b3b841060cbd7987ed067307caa",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013194886349905306,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0009199530246645018
+            },
+            {
+              "error_m": 0.0009333792888116615,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0009231614884872828
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.0,
+          "plant_hz": 800,
+          "run_sha256": "d5ce398e813d1c316646762a9ccb70a0303b680ebec40df7bc8cd5643e301de2",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0010441372592163733,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0005624914730037087
+            },
+            {
+              "error_m": 0.0008039182592400526,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0007977885383873725
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.4,
+          "plant_hz": 800,
+          "run_sha256": "38df89e54c2ca234a96edf2af2e5da0763a4dd64ec60a9d2ea05f6aa479ed92a",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0018582349900402677,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.0015218305596583549
+            },
+            {
+              "error_m": 0.0008544169881009424,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.0008612485025808969
+            }
+          ]
+        },
+        {
+          "alpha": 1.0,
+          "clipped_commands": 0,
+          "command_count": 13,
+          "failure": null,
+          "origin": "embodiment-cartesian-command-phase-v1.json",
+          "passes_all": false,
+          "phase": 0.8,
+          "plant_hz": 800,
+          "run_sha256": "29c7cc6025c77cd1473cbf99c6fd7594fc51790c525cfa627730bc9996664199",
+          "sites": [
+            {
+              "error_m": 0.0006329105006514839,
+              "passes": true,
+              "site": 0,
+              "time_s": 0.0,
+              "tracking_error_m": 0.0
+            },
+            {
+              "error_m": 0.0013186276642455567,
+              "passes": false,
+              "site": 1,
+              "time_s": 0.152111768589159,
+              "tracking_error_m": 0.000918742799147622
+            },
+            {
+              "error_m": 0.0009313258295663737,
+              "passes": true,
+              "site": 2,
+              "time_s": 0.304223537178318,
+              "tracking_error_m": 0.000921112131419895
+            }
+          ]
+        }
+      ],
+      "segment_s": 0.152111768589159,
+      "task_id": "17980f70cadc707a61c22ee9a74aeb4971dd349a0a544c87546e78d99fdb9e34"
+    }
+  ],
+  "control_hz": 40,
+  "kd": 12.0,
+  "kp": 36.0,
+  "schema": "daedalus.cartesian_feedforward_blend.v1",
+  "scope": "Sampled phases on one frozen unloaded development route; selection and scoring use identical cases.",
+  "source_sha256": {
+    "embodiment-cartesian-command-phase-v1.json": "25d6359149fc260a2cfc9943d18cf95bf29c6147a4c8609b9ac66f40a3e22bef",
+    "embodiment-cartesian-hold-feedforward-v1.json": "4ec4e1cd79e1a3e553868206b4936bb42abe8ef86d044f3114676b5591529b0f",
+    "embodiment-cartesian-policy-transfer-v1.json": "b4285f56918bb06cc13c645f2f81832b7f9397a1a9e8a56fda293be548da0c63"
+  },
+  "split": "development",
+  "summary": {
+    "metric": "Minimize worst post-start error across four arm/policy cases, three phases and both plant rates; exclude incomplete schedules; retain ties.",
+    "minimizing_alphas": [
+      0.5
+    ],
+    "scores": [
+      {
+        "alpha": 0.0,
+        "both_deadlines_pass": 0,
+        "complete": true,
+        "trials": 24,
+        "worst_observed_m": 0.0018647987100220715,
+        "worst_witness": {
+          "phase": 0.4,
+          "plant_hz": 400,
+          "policy": "clone",
+          "record_id": "bdd60773e4f13146a58957ed58112508369afc7bf1d552439416d7a2f90ebaca",
+          "site": 2
+        }
+      },
+      {
+        "alpha": 0.25,
+        "both_deadlines_pass": 0,
+        "complete": true,
+        "trials": 24,
+        "worst_observed_m": 0.0015286556402340184,
+        "worst_witness": {
+          "phase": 0.8,
+          "plant_hz": 400,
+          "policy": "clone",
+          "record_id": "bdd60773e4f13146a58957ed58112508369afc7bf1d552439416d7a2f90ebaca",
+          "site": 2
+        }
+      },
+      {
+        "alpha": 0.5,
+        "both_deadlines_pass": 0,
+        "complete": true,
+        "trials": 24,
+        "worst_observed_m": 0.0012560309785603495,
+        "worst_witness": {
+          "phase": 0.8,
+          "plant_hz": 400,
+          "policy": "clone",
+          "record_id": "bdd60773e4f13146a58957ed58112508369afc7bf1d552439416d7a2f90ebaca",
+          "site": 2
+        }
+      },
+      {
+        "alpha": 0.75,
+        "both_deadlines_pass": 12,
+        "complete": true,
+        "trials": 24,
+        "worst_observed_m": 0.00130989567744346,
+        "worst_witness": {
+          "phase": 0.4,
+          "plant_hz": 400,
+          "policy": "teacher",
+          "record_id": "bdd60773e4f13146a58957ed58112508369afc7bf1d552439416d7a2f90ebaca",
+          "site": 1
+        }
+      },
+      {
+        "alpha": 1.0,
+        "both_deadlines_pass": 6,
+        "complete": true,
+        "trials": 24,
+        "worst_observed_m": 0.0018593515225673457,
+        "worst_witness": {
+          "phase": 0.4,
+          "plant_hz": 400,
+          "policy": "teacher",
+          "record_id": "bdd60773e4f13146a58957ed58112508369afc7bf1d552439416d7a2f90ebaca",
+          "site": 1
+        }
+      }
+    ]
+  }
+}

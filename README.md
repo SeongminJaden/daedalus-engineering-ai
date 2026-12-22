@@ -155,6 +155,8 @@ Targeting the reference position at the end of each upcoming hold then passed bo
 
 That pass depended on the 40 Hz command phase. Shortening the initial hold by 10 or 20 ms while keeping both waypoint deadlines fixed made all four arm/policy pairs miss the intermediate goal. Both plant rates agreed, with no clipping. The zero-phase result is therefore sensitive to command timing; it does not establish robust tracking across update phases. See the [phase sweep](docs/physical_ai/embodiment-cartesian-command-phase-v1.json).
 
+A five-point blend between position-targeted and velocity-targeted acceleration reduced the worst error over 24 phase/design/policy/rate trials to 1.256 mm at equal weight, but no trial passed both deadlines. A 0.75 position weight produced the most paired passes (12/24), yet every 10 ms phase trial still missed the intermediate goal. The finite grid does not establish a robust setting; see the [blend study](docs/physical_ai/embodiment-cartesian-feedforward-blend-v1.json).
+
 **Example design decision.** Can a six-axis arm hold 3 kg in both an
 extended and a bent pose? Run the following static screen with illustrative
 joint output limits in N·m, ordered from the base to the tool.
