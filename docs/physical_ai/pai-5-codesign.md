@@ -384,3 +384,7 @@ The [paired shaft-power screen](embodiment.md#concurrent-shaft-power-on-the-held
 ### Offset tool-wrench screen at archived arch knots
 
 The [static tool-load screen](embodiment.md#offset-tool-wrench-stress-at-held-out-arch-poses) applies one explicit force, free couple and lever arm at the TCP to the 2/3 mm forearm candidates on identical archived knots. Stress falls with the thicker section for this scenario, while teacher and clone values are nearly identical. The result is incremental static beam stress under an illustrative wrench; it supplies no load probability, material allowable, fatigue or complete gravity-plus-dynamics stress.
+
+### Joint-space demand under the offset tool wrench
+
+The [paired actuator screen](embodiment.md#actuator-hold-demand-for-the-offset-tool-wrench) maps the same TCP force/couple/offset used in the forearm stress study through the full six-axis geometric Jacobian and adds link self-weight. It checks all 16 accepted design/policy knots against a declared symmetric output-torque scenario and retains a zero-wrench equilibrium control. The 3 mm section has greater holding demand but lower modeled incremental root stress for this scenario. The input limits are hypothetical and do not establish installed motor ratings, temperature, tracking or task feasibility.
