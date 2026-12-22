@@ -600,3 +600,18 @@ The shelf lift had already been evaluated for IK and sampled open-loop torque. I
 At 800 Hz, position-targeted feedforward reduced every post-start error. The closest result, the long clone’s final waypoint, missed by 4.20 µm. Both controllers missed both deadlines on every pair at both integration rates, without torque clipping or joint travel stops. The three zero-phase panel successes thus did not recur on this shelf route. The result covers one previously registered synthetic held-out path, one clock phase and an unloaded rigid plant. [Frozen identities, exact errors and command traces](embodiment-cartesian-shelf-feedback-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_feedback`.
+
+### Does uniform slowing recover closed-loop tracking on the held-out shelf?
+
+This is an exploratory follow-up on the same registered held-out shelf path after observing its 2× result. It compares 2×, 3× and 4× each policy/design route's sampled torque-bound segment duration. The 2× position-targeted traces are reused exactly; 3× and 4× use the same frozen 40 Hz controller, gains, phase, ±10 N·m cap, initial states and 400/800 Hz integration. No design or policy is retuned.
+
+| Forearm / policy | Peak sampled prescribed torque (2× / 3× / 4×, N·m) | Intermediate error at 4× (mm) | Final error at 4× (mm) |
+|---|---:|---:|---:|
+| Short / teacher | 4.415 / 3.385 / 3.077 | 0.972 | 1.262 |
+| Short / clone | 4.415 / 3.387 / 3.078 | 0.948 | 1.286 |
+| Long / teacher | 4.441 / 3.412 / 3.105 | 1.041 | 1.100 |
+| Long / clone | 4.442 / 3.413 / 3.107 | 1.014 | 1.119 |
+
+No design/policy pair meets both post-start 1 mm deadlines at any tested multiplier. At 4×, both short-arm cases pass the intermediate deadline but miss the final one. Final errors are non-monotonic: every case worsens at 3× versus 2×, then improves at 4× without matching its 2× final error. The torque figures are sampled prescribed inverse-dynamics demands, distinct from clipped feedback commands; closed-loop runs report no clipping or travel stops. This is one exploratory synthetic path in an unloaded rigid model. It does not certify between-sample torque, collision clearance, actuator feasibility or hardware performance. [Full samples, traces and exact controls](embodiment-cartesian-shelf-slowing-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_slowing`.

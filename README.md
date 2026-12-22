@@ -1825,3 +1825,5 @@ A follow-up [housing placement and inertia sensitivity](docs/physical_ai/embodim
 
 
 Transferred the unchanged 40 Hz position-targeted controller to the registered held-out shelf route at twice each policy’s torque-bound segment duration. It reduced both waypoint errors in all four design/policy pairs, but every case still missed both 1 mm deadlines at 400 and 800 Hz. The long clone came closest at 1.004 mm final error; no torque clipping or joint travel stop occurred. This single unloaded rigid simulation does not certify collision clearance or hardware tracking. See the [paired shelf feedback replay](docs/physical_ai/embodiment-cartesian-shelf-feedback-v1.json).
+
+An exploratory 2×/3×/4× retiming of that held-out shelf route found no setting that met both 1 mm deadlines. At 4×, the short-arm teacher and clone reached the intermediate point (0.972/0.948 mm) but missed the final one (1.262/1.286 mm). Errors first worsened at 3×, so slower was not monotonically better in this sampled rigid model. The [shelf retiming archive](docs/physical_ai/embodiment-cartesian-shelf-slowing-v1.json) retains paired controls and inverse-dynamics samples.

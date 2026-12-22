@@ -18589,3 +18589,11 @@ Transferred the unchanged 40 Hz position-targeted controller to the registered h
 ### 2026-12-23 KST — AeroPyle status refresh
 
 Read-only authenticated UI check at 01:09 KST shows 231 monthly credits and 0 accumulated. Job history remains 24 records, with #646 DRAFT and no quote/cost shown in its summary; #619 remains latest completed. The 17 issue reports and replies are unchanged. No source selection, quote, upload, run or debit occurred. APP host approval remains unverified; no APP cloud run was performed.
+
+### 2026-12-23 KST — Exploratory held-out shelf retiming under feedback
+
+After the 2× shelf result, compared fixed position-targeted feedback at 2×, 3× and 4× each policy/design route's sampled torque-bound segment duration. The four exact 2× records were reused from the pinned prior archive; only durations changed at 3×/4×. Every trace retained the frozen 40 Hz clock, gains, zero phase, ±10 N·m command bound, initial state and route. At 800 Hz, short teacher intermediate/final errors were 1.483/1.134, 1.132/1.314 and 0.972/1.262 mm at 2×/3×/4×; short clone 1.419/1.141, 1.094/1.322 and 0.948/1.286 mm; long teacher 1.521/1.010, 1.183/1.213 and 1.041/1.100 mm; long clone 1.460/1.004, 1.143/1.222 and 1.014/1.119 mm. No case met both 1 mm deadlines. At 4× only the short-arm cases reached the intermediate deadline. Errors worsened at 3× and improved at 4×, remaining non-monotonic. Peak sampled prescribed torque declined from 4.415–4.442 N·m at 2× to 3.077–3.107 N·m at 4×; feedback had zero clips and travel stops. Two focused tests passed, including independent byte-for-byte study regeneration, exact inherited controls, physical deadlines and affine inverse-square torque scaling over 42 samples per trial. This is exploratory reuse of one held-out synthetic route in an unloaded rigid model, not a continuous torque, collision, actuator or hardware guarantee.
+
+### 2026-12-23 KST — AeroPyle status refresh
+
+Read-only authenticated Chrome check at 01:19 KST shows 231 monthly credits and 0 accumulated; the Web guide remains edited Dec 8. The job list remains 24 records: #646 is DRAFT without quote/cost in its summary and #619 is latest completed. All 17 issue statuses and replies are unchanged. No quote, source selection, upload, run or debit occurred. APP host approval remains unverified; no APP cloud run was performed.
