@@ -14,6 +14,8 @@ The [policy-call budget archive](embodiment-development-policy-budget-v1.json) c
 
 The [static payload capacity archive](embodiment-development-policy-capacity-v1.json) joins those exact policy positions to their forearm designs and computes signed gravity torque intervals for a point mass at the tool. Keep policy, design and all four sampled holds together. Capacity is the upper endpoint of the feasible mass interval; retain its lower endpoint and boundary witnesses because gravity can oppose payload torque at some poses. These are static samples, not loaded controller episodes or hardware payload ratings.
 
+The [moving capacity archive](embodiment-development-policy-motion-capacity-v1.json) reuses the same six policy/design conditions and point-payload model, with a prescribed rest-to-rest quintic over the demonstration time gaps. Each segment has nested 21- and 41-sample grids; keep both results and the complete per-sample inverse dynamics. The timestamp gaps are motion assumptions, not measured policy runtime. These rows are sampled inverse dynamics, not observed loaded trajectories.
+
 ### Synthetic Cartesian demonstration v1
 
 The [input](embodiment-demo-v1.json) specifies one complete trajectory with 1–1,000 positions in metres in the arm base frame. Timestamps in seconds must increase strictly from a nonnegative start. The loader requires synthetic provenance, a declared creator and method, and permission for static evaluation. Review provenance and rights independently before accepting external data. A matching digest checks integrity only.
