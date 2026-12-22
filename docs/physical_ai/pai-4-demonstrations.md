@@ -2338,3 +2338,17 @@ We extended the same nominal-model grid fit from one to two observed joint posit
 The second observation nearly removes the nominal section's error, slightly reduces the thin section's error and increases the thick section's error. A second interval alone does not resolve plant mismatch at the endpoints. This is an offline estimator fit: we have not changed controller adoption timing or run closed-loop trials with these estimates. The nominal model reproduced the archived one-interval estimates exactly.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_two_observations` for the [paired estimates, commands, observation vectors and provenance hashes](embodiment-behavior-clone-detour-wall-two-observations-v1.json).
+
+### Two-observation estimates in closed loop
+
+We replayed each archived estimate with idealized adoption immediately after the second observed command, then compared it at common hold updates with the one-observation estimate and the exact-load diagnostic. The first two commands, rounded joint observations, and pre-adoption state matched each reference. The actual payload remained 275 g in all plants.
+
+| Section | Release update: one / two / exact | Position error at update 24: one / two / exact |
+| --- | --- | --- |
+| Thin, 1.3 mm | Timeout / timeout / 69 | 3.445 / 3.355 / 1.183 mm |
+| Nominal, 1.4 mm | 24 / 26 / 26 | 0.388 / 0.035 / 0.027 mm |
+| Thick, 1.5 mm | Timeout / timeout / 64 | 2.798 / 3.078 / 1.157 mm |
+
+Two observations substantially improved nominal tracking, but released two updates later than the one-observation schedule. Endpoint walls still missed release; the thin wall's position error improved slightly, while the thick wall's worsened. All replays passed sampled clearance with no torque clipping and at least 6.323 N·m hold torque headroom. The fit is assumed available immediately after observation two; estimator runtime and online adoption are unverified. These remain simulation results and do not qualify a physical robot.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_two_replay` for the [paired trajectories and common-horizon evidence](embodiment-behavior-clone-detour-wall-two-replay-v1.json).
