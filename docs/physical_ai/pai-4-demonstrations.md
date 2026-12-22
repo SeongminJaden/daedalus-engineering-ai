@@ -2297,3 +2297,17 @@ The thin and thick runs changed actual forearm properties and the resulting firs
 Before attributing either endpoint failure to payload estimation, compare nominal, thin and thick simulated plants under both a common fixed 275 g compensation and their own table estimates. Keep the same controller geometry and initial state. Score at shared ticks and against actual gravity for each plant.
 
 The first two commands also matched across the fixed 275.763 g and section-specific runs, since both schedules adopted at command three. This intervention isolates table mass choice on each physical section. It does not separate the section's mass, center of mass and inertia effects.
+
+### Exact load as a diagnostic control
+
+The six condition comparison used the true 275 g payload for the thin and thick plants from command three. Both initial commands matched the section-specific estimate runs. We kept actual wall properties in the plant and scored each hold against its own gravity.
+
+| Section | Exact load release update | Estimated load release update |
+| --- | ---: | ---: |
+| Thin, 1.3 mm | 69 | Timeout |
+| Nominal, 1.4 mm | 26 | 24 |
+| Thick, 1.5 mm | 64 | Timeout |
+
+At hold update 24 the exact and estimated errors were 1.183 and 3.445 mm on the thin section. On the thick section they were 1.157 and 2.798 mm. Exact load knowledge recovered both endpoint releases within the 72 update budget. The diagnostic uses ground truth, so it does not validate a payload estimator. Slower settling persists on both endpoint sections.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_exact` for the [paired trajectories and six conditions](embodiment-behavior-clone-detour-wall-exact-v1.json).

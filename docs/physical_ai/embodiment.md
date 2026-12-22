@@ -3720,3 +3720,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [Thinner forearm in closed loop](pai-4-demonstrations.md#thinner-forearm-in-closed-loop) changed the release decision while preserving the external dimensions. The rigid model captures mass and inertia effects only.
 
 [Both wall endpoints](pai-4-demonstrations.md#three-forearm-sections-in-closed-loop) missed release under the nominal table and controller. The comparison changes plant inertia and estimated load together.
+
+The [six section and load conditions](pai-4-demonstrations.md#exact-load-as-a-diagnostic-control) show exact payload compensation restoring the two endpoint releases in simulation. This is an oracle condition, with true payload supplied at update three.

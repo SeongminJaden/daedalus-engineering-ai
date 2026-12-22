@@ -18180,3 +18180,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 The three wall runs change section inertia and table estimate together. The thin and thick endpoint results therefore cannot assign the timeout to either factor. Next run a 2 × 3 comparison with common 275 g compensation versus per-section estimate on nominal, thin and thick plants. Score common ticks and actual gravity before drawing a design conclusion.
 
 WEB remains on archived geometry because no distinct approved asset and verified quote are available. The 17 reports have no replies. APP approval, cloud eligibility and billing remain unverified. No spend.
+
+### 2026-12-22 KST — Exact payload control
+
+[True 275 g compensation](pai-4-demonstrations.md#exact-load-as-a-diagnostic-control) recovered release on both forearm endpoints at updates 69 and 64. Next test the same grid lookup on the exact-load plant to separate estimator bias from inertia variation, then evaluate whether one additional observed interval reduces the bias. Do not treat oracle mass as deployable.
+
+WEB remains on completed archives. Seventeen issue reports still have no replies. APP approval and cloud terms remain unverified. No credit use.

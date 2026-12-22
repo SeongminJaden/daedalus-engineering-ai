@@ -1608,3 +1608,5 @@ The [wall sensitivity triplet](embodiment-behavior-clone-detour-table-wall-v1.js
 The [thin replay](embodiment-behavior-clone-detour-table-wall-replay-v1.json) retains separate controller and plant property hashes. Keep the timeout even though position error alone fell within tolerance.
 
 The [three-section comparison](embodiment-behavior-clone-detour-table-wall-matrix-v1.json) retains common hold clocks and separate physical property hashes. Preserve the two timeouts.
+
+The [exact load controls](embodiment-behavior-clone-detour-wall-exact-v1.json) reuse the thin and thick initial command records with a changed post-command-three controller mass. Count the shared prefix once when estimating independent trajectories.
