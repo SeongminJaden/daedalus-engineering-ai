@@ -1,0 +1,970 @@
+{
+  "cases": [
+    {
+      "adapted": false,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "path_sha256": "88a3e27e42fe75d748684929448dc72392819a1d5a7d18f2ae283c6e6f2aeaed",
+      "rates": [
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.1564005112648667,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.4437236806950366,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.4437236806950366,
+              "rms_nm": 0.8414838230113288
+            },
+            {
+              "integral_squared_nm2_s": 1.6768336738687941,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.778320788360397,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.778320788360397,
+              "rms_nm": 2.7553176902290817
+            },
+            {
+              "integral_squared_nm2_s": 0.4569075587182667,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.26767147627019,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.26767147627019,
+              "rms_nm": 1.4382714461050345
+            },
+            {
+              "integral_squared_nm2_s": 0.00029400363678421687,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.0630466443413671,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.0630466443413671,
+              "rms_nm": 0.03648404968221775
+            },
+            {
+              "integral_squared_nm2_s": 0.00964802797835905,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.3294193419447333,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.3294193419447333,
+              "rms_nm": 0.2089998451112648
+            },
+            {
+              "integral_squared_nm2_s": 8.398298340991201e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.00034040701438654966,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.00034040701438654966,
+              "rms_nm": 0.000194994488558237
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 2,
+          "plant_hz": 400,
+          "run_sha256": "45030150e7b4bb03bda4690daa86ec19831b1824fc742170571888912a458c18",
+          "status": "complete"
+        },
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.156400505514865,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.4437146537280259,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.4437146537280259,
+              "rms_nm": 0.8414838075429221
+            },
+            {
+              "integral_squared_nm2_s": 1.6768511419221124,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.778320788360397,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.778320788360397,
+              "rms_nm": 2.75533204165574
+            },
+            {
+              "integral_squared_nm2_s": 0.4569187804169805,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.2676960872894556,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.2676960872894556,
+              "rms_nm": 1.4382891080471834
+            },
+            {
+              "integral_squared_nm2_s": 0.00029398869979420546,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.06304550251521775,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.06304550251521775,
+              "rms_nm": 0.03648312287598233
+            },
+            {
+              "integral_squared_nm2_s": 0.009648169350481597,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.32942296107146096,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.32942296107146096,
+              "rms_nm": 0.20900137633834798
+            },
+            {
+              "integral_squared_nm2_s": 8.398598986026952e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.0003404072400661668,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.0003404072400661668,
+              "rms_nm": 0.00019499797876529752
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 2,
+          "plant_hz": 800,
+          "run_sha256": "c766d0f7e5e6194068dd7cc5db95f1fd7bc6d16d41add10c750b532471fc2603",
+          "status": "complete"
+        },
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.1564005211910422,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.4437123857828924,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.4437123857828924,
+              "rms_nm": 0.8414838497142977
+            },
+            {
+              "integral_squared_nm2_s": 1.6768556116434477,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.778320788360397,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.778320788360397,
+              "rms_nm": 2.7553357138833743
+            },
+            {
+              "integral_squared_nm2_s": 0.4569216933408422,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.2677023788259882,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.2677023788259882,
+              "rms_nm": 1.4382936926912877
+            },
+            {
+              "integral_squared_nm2_s": 0.00029398482754241747,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.06304521147739636,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.06304521147739636,
+              "rms_nm": 0.03648288260772869
+            },
+            {
+              "integral_squared_nm2_s": 0.009648206023151147,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.32942389659960547,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.32942389659960547,
+              "rms_nm": 0.20900177354484634
+            },
+            {
+              "integral_squared_nm2_s": 8.398677470119921e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.0003404073059481211,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.0003404073059481211,
+              "rms_nm": 0.00019499888988176858
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 2,
+          "plant_hz": 1600,
+          "run_sha256": "2cc432dbaa08f831bacfb3a0077dc8bbf19d2d399a270960b86c3b29b9397008",
+          "status": "complete"
+        }
+      ],
+      "wall_mm": 4
+    },
+    {
+      "adapted": true,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "path_sha256": "691ef50dfe87c1f5af8ae12ae5262df1a158cb9f6efca99391c2f9337d9a527f",
+      "rates": [
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.16316271475773556,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.5031815647374107,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.5031815647374107,
+              "rms_nm": 0.8594827178354862
+            },
+            {
+              "integral_squared_nm2_s": 1.6687348749381195,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.731957679945035,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.731957679945035,
+              "rms_nm": 2.748655797153547
+            },
+            {
+              "integral_squared_nm2_s": 0.4567165300504066,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.2686157340127817,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.2686157340127817,
+              "rms_nm": 1.4379707509241055
+            },
+            {
+              "integral_squared_nm2_s": 0.0003071203907837577,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.06563320779613502,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.06563320779613502,
+              "rms_nm": 0.037289023715623315
+            },
+            {
+              "integral_squared_nm2_s": 0.009591419853948093,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.3293742465413682,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.3293742465413682,
+              "rms_nm": 0.20838580799541845
+            },
+            {
+              "integral_squared_nm2_s": 8.744249510899902e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.00035458017325463775,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.00035458017325463775,
+              "rms_nm": 0.0001989701639742197
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 1,
+          "plant_hz": 400,
+          "run_sha256": "d2bb7b05a9c64047541c4809a45b6549b997c583cd25b426e798b41050617141",
+          "status": "complete"
+        },
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.1631627174645004,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.5031720973756408,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.5031720973756408,
+              "rms_nm": 0.8594827249646199
+            },
+            {
+              "integral_squared_nm2_s": 1.6687524154779139,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.731957679945035,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.731957679945035,
+              "rms_nm": 2.7486702430611687
+            },
+            {
+              "integral_squared_nm2_s": 0.45672786213699107,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.2686403900444683,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.2686403900444683,
+              "rms_nm": 1.4379885903353213
+            },
+            {
+              "integral_squared_nm2_s": 0.0003071049575732728,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.0656319894067656,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.0656319894067656,
+              "rms_nm": 0.037288086792190346
+            },
+            {
+              "integral_squared_nm2_s": 0.009591563094455177,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.3293779060780013,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.3293779060780013,
+              "rms_nm": 0.20838736403080307
+            },
+            {
+              "integral_squared_nm2_s": 8.744555725313665e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.0003545806862733145,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.0003545806862733145,
+              "rms_nm": 0.00019897364780657414
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 1,
+          "plant_hz": 800,
+          "run_sha256": "3768cd50171cbec4a49b540a0a5291f0849c36720dd248b2ba0032e932e59458",
+          "status": "complete"
+        },
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.16316273587074576,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.5031697191866562,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.5031697191866562,
+              "rms_nm": 0.8594827734433709
+            },
+            {
+              "integral_squared_nm2_s": 1.6687569011923578,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.731957679945035,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.731957679945035,
+              "rms_nm": 2.748673937360398
+            },
+            {
+              "integral_squared_nm2_s": 0.45673080230735985,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.268646691395507,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.268646691395507,
+              "rms_nm": 1.4379932188296505
+            },
+            {
+              "integral_squared_nm2_s": 0.00030710095798435193,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.06563167885734675,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.06563167885734675,
+              "rms_nm": 0.037287843980244935
+            },
+            {
+              "integral_squared_nm2_s": 0.00959160023686088,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.3293788521738784,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.3293788521738784,
+              "rms_nm": 0.2083877675104262
+            },
+            {
+              "integral_squared_nm2_s": 8.744635638912594e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.0003545808250929651,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.0003545808250929651,
+              "rms_nm": 0.0001989745569816346
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 1,
+          "plant_hz": 1600,
+          "run_sha256": "c8b0a6afd915c9574a4cffd025fba195c78aa87722a17d68bfa0eb0aaa45528a",
+          "status": "complete"
+        }
+      ],
+      "wall_mm": 4
+    },
+    {
+      "adapted": false,
+      "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+      "path_sha256": "8c80b623da71f436da77a2725ea212d9dd58d80744c84205c66d94ea09ebd9e4",
+      "rates": [
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.1282293598441998,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.3093584095942505,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.3093584095942505,
+              "rms_nm": 0.7619393870959318
+            },
+            {
+              "integral_squared_nm2_s": 1.2058305196494725,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.17889812032516,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.17889812032516,
+              "rms_nm": 2.3365217225495822
+            },
+            {
+              "integral_squared_nm2_s": 0.36125557902410876,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.05660010791094,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.05660010791094,
+              "rms_nm": 1.2788922882184925
+            },
+            {
+              "integral_squared_nm2_s": 0.0002938751991258423,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.06305292623944293,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.06305292623944293,
+              "rms_nm": 0.03647607964850896
+            },
+            {
+              "integral_squared_nm2_s": 0.009648084449388297,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.3294479809030421,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.3294479809030421,
+              "rms_nm": 0.20900045676056359
+            },
+            {
+              "integral_squared_nm2_s": 8.401173270794626e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.00034040653168421545,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.00034040653168421545,
+              "rms_nm": 0.00019502786124136543
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 2,
+          "plant_hz": 400,
+          "run_sha256": "75137a6e4706df837a72d4b523eaede64e9b99421b4c6c9f5ee89caf22dde4a0",
+          "status": "complete"
+        },
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.1282293418959396,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.3093508118539994,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.3093508118539994,
+              "rms_nm": 0.7619393337716117
+            },
+            {
+              "integral_squared_nm2_s": 1.2058435503309837,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.17889812032516,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.17889812032516,
+              "rms_nm": 2.336534347204399
+            },
+            {
+              "integral_squared_nm2_s": 0.36126425662098816,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.0566216430415345,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.0566216430415345,
+              "rms_nm": 1.278907648043684
+            },
+            {
+              "integral_squared_nm2_s": 0.00029386104313027406,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.06305182422125052,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.06305182422125052,
+              "rms_nm": 0.036475201109861
+            },
+            {
+              "integral_squared_nm2_s": 0.009648225166115342,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.3294514699679336,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.3294514699679336,
+              "rms_nm": 0.20900198088450478
+            },
+            {
+              "integral_squared_nm2_s": 8.401458847192928e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.0003404067172747174,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.0003404067172747174,
+              "rms_nm": 0.00019503117594986446
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 2,
+          "plant_hz": 800,
+          "run_sha256": "552ad77d662b053eab64df296ed256729e2d47dd66a0ecf46a4b53d75fb2d0ec",
+          "status": "complete"
+        },
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.12822935046391096,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.3093489028977505,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.3093489028977505,
+              "rms_nm": 0.7619393592270737
+            },
+            {
+              "integral_squared_nm2_s": 1.2058468905164665,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.17889812032516,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.17889812032516,
+              "rms_nm": 2.336537583301113
+            },
+            {
+              "integral_squared_nm2_s": 0.361266508114888,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.056627144242974,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.056627144242974,
+              "rms_nm": 1.2789116332819535
+            },
+            {
+              "integral_squared_nm2_s": 0.00029385738102803883,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.06305154334836709,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.06305154334836709,
+              "rms_nm": 0.03647497383180766
+            },
+            {
+              "integral_squared_nm2_s": 0.009648261681803367,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.3294523706486502,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.3294523706486502,
+              "rms_nm": 0.20900237638957322
+            },
+            {
+              "integral_squared_nm2_s": 8.401533197543187e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.00034040677297006346,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.00034040677297006346,
+              "rms_nm": 0.0001950320389311886
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 2,
+          "plant_hz": 1600,
+          "run_sha256": "107687450947c2ce74e5da047b075bbe722a71ca469cade52d1e5cd654e4d204",
+          "status": "complete"
+        }
+      ],
+      "wall_mm": 2
+    },
+    {
+      "adapted": true,
+      "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+      "path_sha256": "847ad1588189e953df8dffa5555a6a31755eb91c2bcaa55894a8954afe9fcbc5",
+      "rates": [
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.13379579511247916,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.3632870947789832,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.3632870947789832,
+              "rms_nm": 0.7783015933581277
+            },
+            {
+              "integral_squared_nm2_s": 1.1997345225803406,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.136317235514316,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.136317235514316,
+              "rms_nm": 2.3306081730629127
+            },
+            {
+              "integral_squared_nm2_s": 0.360993954739588,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.0574287558501947,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.0574287558501947,
+              "rms_nm": 1.278429112146837
+            },
+            {
+              "integral_squared_nm2_s": 0.00030699583758772597,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.06563996436018635,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.06563996436018635,
+              "rms_nm": 0.03728146163539606
+            },
+            {
+              "integral_squared_nm2_s": 0.009591476301497322,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.3294030670923684,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.3294030670923684,
+              "rms_nm": 0.20838642119195389
+            },
+            {
+              "integral_squared_nm2_s": 8.747088839881447e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.0003545812163435055,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.0003545812163435055,
+              "rms_nm": 0.00019900246496811738
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 1,
+          "plant_hz": 400,
+          "run_sha256": "4308568615c1edbd494b081e1f55f04d36f6e40d5d0333e5d63a501243cdf4a9",
+          "status": "complete"
+        },
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.1337957843653662,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.3632791111047597,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.3632791111047597,
+              "rms_nm": 0.778301562099689
+            },
+            {
+              "integral_squared_nm2_s": 1.199747611980726,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.136317235514316,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.136317235514316,
+              "rms_nm": 2.330620886784047
+            },
+            {
+              "integral_squared_nm2_s": 0.3610027186115525,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.057450327397736,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.057450327397736,
+              "rms_nm": 1.2784446303029005
+            },
+            {
+              "integral_squared_nm2_s": 0.00030698122210775353,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.06563878958582964,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.06563878958582964,
+              "rms_nm": 0.03728057417557647
+            },
+            {
+              "integral_squared_nm2_s": 0.009591618861036665,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.3294065930644467,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.3294065930644467,
+              "rms_nm": 0.20838796982539107
+            },
+            {
+              "integral_squared_nm2_s": 8.747379269806835e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.00035458167996743324,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.00035458167996743324,
+              "rms_nm": 0.00019900576868392303
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 1,
+          "plant_hz": 800,
+          "run_sha256": "11f3ef346b7496963d69bdc8ca5ba122aea195be291820b05ef666071c30e2bb",
+          "status": "complete"
+        },
+        {
+          "clipped_commands": 0,
+          "duration_s": 0.22087503213237966,
+          "joints": [
+            {
+              "integral_squared_nm2_s": 0.13379579522684523,
+              "joint": "j1_base_yaw",
+              "peak_abs_nm": 1.3632771055410964,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 1.3632771055410964,
+              "rms_nm": 0.7783015936907662
+            },
+            {
+              "integral_squared_nm2_s": 1.199750965331447,
+              "joint": "j2_shoulder",
+              "peak_abs_nm": 3.136317235514316,
+              "peak_hold_s": [
+                0.0,
+                0.025
+              ],
+              "peak_signed_nm": 3.136317235514316,
+              "rms_nm": 2.330624143878995
+            },
+            {
+              "integral_squared_nm2_s": 0.3610049914279836,
+              "joint": "j3_elbow",
+              "peak_abs_nm": 2.057455836425861,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 2.057455836425861,
+              "rms_nm": 1.2784486547398906
+            },
+            {
+              "integral_squared_nm2_s": 0.0003069774421447611,
+              "joint": "j4_wrist_roll",
+              "peak_abs_nm": 0.06563849017109917,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.06563849017109917,
+              "rms_nm": 0.03728034465074829
+            },
+            {
+              "integral_squared_nm2_s": 0.009591655840340798,
+              "joint": "j5_wrist_pitch",
+              "peak_abs_nm": 0.329407503387127,
+              "peak_hold_s": [
+                0.2,
+                0.22087503213237966
+              ],
+              "peak_signed_nm": 0.329407503387127,
+              "rms_nm": 0.2083883715320684
+            },
+            {
+              "integral_squared_nm2_s": 8.747454864326397e-09,
+              "joint": "j6_tool_roll",
+              "peak_abs_nm": 0.0003545818062051932,
+              "peak_hold_s": [
+                0.05,
+                0.075
+              ],
+              "peak_signed_nm": 0.0003545818062051932,
+              "rms_nm": 0.0001990066285822142
+            }
+          ],
+          "passes_all": false,
+          "passing_post_start": 1,
+          "plant_hz": 1600,
+          "run_sha256": "304dd1633b4971a04e5fc58aba97da45651517acfac30b35d5198abc29f6987a",
+          "status": "complete"
+        }
+      ],
+      "wall_mm": 2
+    }
+  ],
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "fit_sha256": "7098eafc0f7d37dd17fd2d095feaf12f90c5d1e7f913d868211e8cdfbbf406cf",
+  "record_id": "6601043aa3a94c258b359c001ea75d01f36ec02ac8d2b5c74d55702de74e19df",
+  "schema": "daedalus.arch_drive_duty.v1",
+  "scope": "Squared applied output torque integrated exactly over the archived zero-order holds, including the short final hold. One simulated movement from initial rest through its final deadline. No stationary return or repeated-cycle duty, motor losses, thermal model, or vendor rating.",
+  "seed_sha256": "3ef40b364c15140bda1b876c345e43ef31a75997f6287135f2a01276bd4d0c55",
+  "segment_s": 0.07362501071079322,
+  "source_sha256": "869273eeaefbcd4e5418428d1ad313b148842ec1ddfb1736d12016fbf82f917b",
+  "split": "held_out",
+  "task_id": "f61b54f2509be9b03159edcc7e3dbac86b70c8b0852af4d48ff892fd688c4ab1"
+}
