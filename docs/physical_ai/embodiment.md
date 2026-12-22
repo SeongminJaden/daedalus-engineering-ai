@@ -149,6 +149,24 @@ The [paired beam-response archive](embodiment-development-task-structure-v1.json
 
 Gravity response is available at all 84 states. Motion-dependent response is available at 78 interior states; the 12 run endpoints (selected and original controls) have no dynamic accelerations and remain null. The longer forearm has higher modeled instantaneous stress and free-end bending under these unloaded task histories. No allowable stress, fatigue criterion, vibration response or hardware measurement is specified, so this does not qualify a structure as safe. The beam is uniform and clamped, tool payload is zero, and structural deformation does not feed back into task tracking or clearance. Reproduce with `python -m projects.manipulator.embodiment_development_task_structure` and check with `python -m pytest -q tests/test_embodiment_development_task_structure.py`.
 
+### Wall-thickness tradeoff on the frozen task
+
+The [wall sweep archive](embodiment-development-wall-screen-v1.json) keeps the selected joint positions, velocities and accelerations fixed while rebuilding each forearm at 4, 3 and 2 mm wall thickness. It recomputes section properties, mass, inertia, inverse-dynamics torque, downstream distributed loads and beam response. The 4 mm condition reproduces the prior task archive. These are conditional design-load comparisons, not closed-loop replays of each redesign.
+
+| Forearm length | Wall | Mass | Peak joint torque | Peak root normal stress | Peak end deflection |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 145.46 mm | 4 mm | 351.9 g | 2.634 N·m | 91.7 kPa | 0.268 µm |
+|  | 3 mm | 268.6 g | 2.472 N·m | 111.5 kPa | 0.331 µm |
+|  | 2 mm | 182.2 g | 2.303 N·m | 151.9 kPa | 0.459 µm |
+| 165.46 mm | 4 mm | 400.3 g | 2.662 N·m | 101.8 kPa | 0.377 µm |
+|  | 3 mm | 305.6 g | 2.484 N·m | 122.9 kPa | 0.463 µm |
+|  | 2 mm | 207.3 g | 2.300 N·m | 166.0 kPa | 0.638 µm |
+| 185.46 mm | 4 mm | 448.7 g | 2.688 N·m | 112.5 kPa | 0.515 µm |
+|  | 3 mm | 342.5 g | 2.496 N·m | 134.9 kPa | 0.628 µm |
+|  | 2 mm | 232.3 g | 2.298 N·m | 180.8 kPa | 0.859 µm |
+
+Reducing the wall from 4 to 2 mm lowers link mass by 48.2% at each length. Recomputed peak torque also falls on these fixed unloaded motions, while root stress and bending displacement rise. All assessed torque values remain below the illustrative 10 N·m cap, but that cap is not a structural allowable. The archive leaves motion-dependent endpoint response null and supplies no fatigue, buckling, vibration or manufacturing tolerance study. Controller adaptation, deflection feedback, payload, and closed-loop path tracking for the thinner designs remain open. Reproduce with `python -m projects.manipulator.embodiment_development_wall_screen` and check with `python -m pytest -q tests/test_embodiment_development_wall_screen.py`.
+
 ## Independent Cartesian targets
 
 ```sh

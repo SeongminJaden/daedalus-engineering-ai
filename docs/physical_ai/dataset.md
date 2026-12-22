@@ -54,6 +54,8 @@ The [task-phase geometry archive](embodiment-development-task-geometry-v1.json) 
 
 The [forearm structure archive](embodiment-development-task-structure-v1.json) joins reconstructed gravity and interior inertial beam responses to those same motion rows. Elbow projection error is retained as a load consistency check. Keep endpoint dynamic response null, original-posture controls separate, and modeled demand distinct from a structural allowable or physical measurement.
 
+The [wall-thickness sweep](embodiment-development-wall-screen-v1.json) applies 4, 3 and 2 mm sections to the same selected task states and recomputes section mass and inertia. Pair each candidate by `design_sha256`, keep the 4 mm control byte-for-byte reproducible, and treat thinner-wall outcomes as frozen-trajectory loads until retuned replay is available. Endpoint motion-dependent values remain null.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.
