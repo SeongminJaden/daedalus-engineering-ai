@@ -453,3 +453,15 @@ On the selected 145.46, 165.46 and 185.46 mm forearms, the [paired retarget-brak
 ### Segment-level Cartesian fidelity
 
 The [segment-transfer archive](embodiment-cartesian-segment-transfer-v1.json) resamples the unchanged joint interpolation between prior sequential-IK knot solutions. One of eight development and previously evaluated shelf segments exceeds the exploratory 1 mm intermediate-error screen, even though both knots pass. The short arm's first panel segment reaches 1.023 mm timed error and 1.010 mm geometric distance from the chord. Copied joint commands fail the same segment screen across all eight cases. Unreachable negative-control segments stay unassessed. This is a 101-sample kinematic comparison with a one-second quintic; it does not prove error bounds between samples or establish collision, dynamic or hardware feasibility.
+
+### Sequential static policy transfer on the held-out bench demo
+
+The registered `bench-transfer-001` source contains four manually authored base-frame positions. It previously supported fixed-seed static evaluations. Here the frozen synthetic teacher and its ridge clone each use one policy call per site and warm-start numerical IK from the last accepted solve. The checkpoint links to the separate terrace and dogleg training families. All 24 records share one held-out trajectory group. The study uses the existing 0.1 mm IK and 1 mm goal tolerances and 10 N·m static screen.
+
+| Forearm length | Teacher sites passed | Clone sites passed |
+|---|---:|---:|
+| 145.46 mm | 2/4 | 2/4 |
+| 165.46 mm | 2/4 | 2/4 |
+| 185.46 mm | 3/4 | 3/4 |
+
+Only the long arm reached the third site; its goal errors there were 0.006 mm for the teacher and 0.149 mm for the clone. The final command exceeded the outer reach bound for all six pairs. Every candidate respected joint travel and static torque limits. The [static transfer archive](embodiment-heldout-policy-retarget-v1.json) retains failed candidates, signed joint positions, errors, seeds, and hashes. A rejected candidate's reported distance is measured at the solver's returned pose and does not bound the closest reachable point. This compares static reach on one reused holdout; it does not evaluate controller gains, timed tracking or generalization to other tasks. Reproduce with `python -m projects.manipulator.embodiment_heldout_policy_retarget`.
