@@ -141,6 +141,8 @@ At each accepted frozen bench pose, a [local Jacobian calculation](docs/physical
 
 A [translational manipulability ellipsoid](docs/physical_ai/pai-3-interaction.md#weakest-local-translation-at-the-bench-poses) shows rank three across all accepted poses, while condition number ranges from 4.036 to 14.324. The weakest axis at the long arm’s third teacher goal nearly aligns with the next chord. No operational singularity threshold is defined, and these local derivatives do not prove finite reach.
 
+Applying the frozen synthetic teacher and ridge clone to the finite panel and held-out shelf waypoint families yields 3/3 accepted goals for both policies on both forearm lengths. The remote-shelf control rejects its second target and retains the last accepted pose. The [paired transfer archive](docs/physical_ai/pai-3-interaction.md#frozen-policy-transfer-to-finite-cartesian-waypoint-families) adds policy-conditioned finite waypoint evidence; it does not include motion between goals or dynamic execution.
+
 **Example design decision.** Can a six-axis arm hold 3 kg in both an
 extended and a bent pose? Run the following static screen with illustrative
 joint output limits in N·m, ordered from the base to the tool.

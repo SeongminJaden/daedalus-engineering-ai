@@ -487,3 +487,11 @@ All 14 accepted poses have translational Jacobian rank three. The ten rejected s
 The least well-conditioned pose is the long arm at the teacher’s third goal (condition number 14.324, compared with 14.274 for the clone). Its weakest base-frame direction is ±(0.99694, 0.06020, 0.04989), with 0.05236 m/rad along that axis. The next-goal direction has absolute cosine 0.99694 with this axis, explaining why the previous chord-specific calculation approaches the worst directional demand there. Local rank does not establish reach of the next goal. [Ellipsoid archive](embodiment-heldout-manipulability-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_heldout_manipulability`.
+
+### Frozen policy transfer to finite Cartesian waypoint families
+
+The panel zigzag, shelf lift and remote-shelf control already had fixed targets and direct IK controls. Replaying the frozen synthetic teacher and its ridge clone adds one policy query per goal under the original joint seed, 100-iteration IK budget, 1 mm position criterion and 10 N·m static limits. Every teacher replay reproduced the archived direct-target solve status and joint vector within 10⁻¹⁰ rad. Neither policy was fitted on these path sequences.
+
+Both policies reached 3/3 goals on the development panel and 3/3 on the previously evaluated held-out shelf with either forearm length. On the shelf the largest original-goal errors were 0.609 mm (teacher) and 0.625 mm (clone) for the short arm, and 0.969 mm and 0.918 mm for the long arm. The clone preserved the site-count result without consistently reducing error. Both arms and policies retained their first accepted state when the second remote target failed the reach bound. The three families retain their distinct splits; this is finite static waypoint transfer with no inter-waypoint motion or hardware assessment. [Paired commands, achieved goals and failed solves](embodiment-cartesian-policy-transfer-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_policy_transfer`.
