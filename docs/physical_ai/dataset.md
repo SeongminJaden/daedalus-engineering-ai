@@ -1582,3 +1582,5 @@ The [known-payload intervention](embodiment-behavior-clone-detour-composite-know
 The [known-from-start pair](embodiment-behavior-clone-detour-composite-known-start-v1.json) preserves matched outbound initial conditions. Release and timeout terminate at different times. The 275 g value is privileged simulator information.
 
 The [matched controller trial](embodiment-behavior-clone-detour-matched-geometry-v1.json) retains the same composite plant and reference as its stock-controller parent. The timeout remains a failed release.
+
+The [integral intervention](embodiment-behavior-clone-detour-integral-reset-v1.json) links the failed matched control by digest. Raw kinematics stay fixed while the acceleration command digest changes. Compare hold poses at common ticks through tick 12.

@@ -3694,3 +3694,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [Known payload from command zero](pai-4-demonstrations.md#known-payload-from-the-first-command) reverses the forearm tracking ranking while controller geometry remains fixed.
 
 [Controller matching](pai-4-demonstrations.md#matching-the-controller-to-the-composite) reduced terminal position error while increasing outbound error and terminal speed. The carried integral remains a potential confounder.
+
+[Integral history at departure](pai-4-demonstrations.md#integral-history-at-departure) changed the simulated release decision with geometry fixed. Preserve controller memory as an explicit input in design comparisons.

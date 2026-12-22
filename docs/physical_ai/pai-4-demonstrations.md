@@ -2095,3 +2095,19 @@ We changed the inverse dynamics used to command the nominal composite arm. The t
 The matched controller ended within the position tolerance but exceeded the 1 mm/s speed threshold. Neither controller sustained the motion window. The matched hold retained 6.349 N·m of torque headroom without clipping or integral saturation. The inherited integral correction remained active during outbound motion, including 5.236 rad/s² on joint five. Its effect requires a separate intervention.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_matched_geometry` for the [matched commands and hold](embodiment-behavior-clone-detour-matched-geometry-v1.json). This single simulation leaves controller robustness and hardware operation unverified.
+
+### Integral history at departure
+
+Could the composite arm settle with the same controller and a different initial integral? We zeroed all six integral corrections once before the 25 outbound commands. The correction remained fixed in transit. The hold resumed integration from that value at the simulated arrival state. Both trials used identical joint initial conditions, quintic kinematics, gains, matched rigid dynamics and known 275 g load.
+
+| Measurement | Inherited | Reset |
+| --- | ---: | ---: |
+| Outbound RMS error (mm) | 4.388 | 0.143 |
+| Arrival error (mm) | 7.132 | 0.0695 |
+| Error at 250 ms of hold (mm) | 7.577 | 0.0460 |
+| Speed at 250 ms of hold (mm/s) | 3.164 | 0.162 |
+| First combined window | None in 72 ticks | Tick 12 |
+
+The reset met both motion and command criteria at the earliest eligible tick. Comparing both trajectories at tick 12 avoids comparing different stopping times. The intervention isolates controller memory for this initial state. Payload uncertainty, return motion and physical release remain untested.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_integral_reset` for the [paired simulation](embodiment-behavior-clone-detour-integral-reset-v1.json).

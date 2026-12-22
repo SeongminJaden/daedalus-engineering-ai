@@ -1037,3 +1037,5 @@ Future APP control only · Preserve the nine signed depth changes per site for t
 Future APP control only · Freeze the [nine-ray translation fit](pai-2-compression.md#translation-fit-with-held-out-roller-rays) before evaluating the twelve outer rays.
 
 Future APP control only · Compare [facet rotation and translation](pai-2-compression.md#roller-facet-rotation-and-translation) against the zero-phase model on identical central and outer rays.
+
+For a future authorized APP export, recompute [continuous phase bounds](pai-2-compression.md#continuous-phase-bounds) from the APP depths. Retain an unresolved classification when the bracket spans 0.1 mm. No APP measurements yet.

@@ -7,7 +7,7 @@ SOURCE=("embodiment-behavior-clone-detour-composite-known-start-v1.json",
         "4db073a8678b1f1bc92d657ddd4b64c92cbf41fd69e5449c73726c244ffda673")
 
 
-def study():
+def run(*, zero_integral=False):
     hold=timing.timing.prior
     out=hold.outbound
     leg=out.leg
@@ -24,13 +24,18 @@ def study():
             fixed["controller_payload_kg"]!=fixed["physical_payload_kg"] or fixed["physical_payload_kg"]!=.275):
         raise ValueError("Composite plant or known payload differs")
     initial=tuple(np.array(fixed["initial_state"][k]) for k in ("q_rad","v_rad_s"))
-    carried=np.array(fixed["frozen_integral_rad_s2"])
+    inherited=np.array(fixed["frozen_integral_rad_s2"])
+    carried=np.zeros_like(inherited) if zero_integral else inherited
     start,target,n=leg.protocol()
     refs=[]
+    baseline_reference=[]
+    kinematics=[]
     for i in range(n+1):
         q,v,a=fb.dynamics.quintic(start,target,i/n,n/fb.HZ)
+        kinematics.append([x.tolist() for x in (q,v,a)])
+        baseline_reference.append([x.tolist() for x in (q,v,a+inherited)])
         refs.append((q,v,a+carried))
-    if fb.bc._digest([[x.tolist() for x in r] for r in refs])!=fixed["command_reference_sha256"]:
+    if fb.bc._digest(baseline_reference)!=fixed["command_reference_sha256"]:
         raise ValueError("Reference or integral mismatch")
     history=[]
     checks=[]
@@ -55,19 +60,26 @@ def study():
     state,motion=access.loaded.simulate(arm,initial,refs,delta,solve,stand,steps=4,controller_payload_kg=.275,
                                        controller_arm=arm,record_poses=True,inverse_model=inverse)
     arrival=leg.stop.mid.leg.observe(arm,state,target)
-    config=dict(fixed,controller_sha256=geometry["section_design_sha256"],controller_wall_mm=1.4,
+    config=dict(fixed,frozen_integral_rad_s2=carried.tolist(),controller_sha256=geometry["section_design_sha256"],controller_wall_mm=1.4,
                 cases={"composite":dict(actual_final=arrival,motion=motion)})
     result=hold.composite_hold(config,geometry,read(*leg.extension.SOURCE),composite_controller=True)
     if result["status"]!="unreached" and (result["initial_state"]!={k:arrival[k] for k in ("q_rad","v_rad_s")}
-            or result["carried_integral_rad_s2"]!=fixed["frozen_integral_rad_s2"]):
+            or result["carried_integral_rad_s2"]!=carried.tolist()):
         raise ValueError("Hold did not carry the outbound state")
-    return fb.bc.seal(dict(schema="daedalus.bc_detour_matched_geometry.v1",source_sha256=SOURCE[1],
+    data=dict(
         composite_sha256=out.plant.SOURCE[1], section_sha256=geometry["section_design_sha256"],
-        rigid_properties_sha256=fb.bc._digest(prop),command_reference_sha256=fixed["command_reference_sha256"],
+        rigid_properties_sha256=fb.bc._digest(prop),command_reference_sha256=fb.bc._digest([[x.tolist() for x in r] for r in refs]),
         initial_state=fixed["initial_state"],frozen_integral_rad_s2=carried.tolist(),payload_kg=.275,
         controller_hz=48,plant_hz=192,motion=motion,arrival=arrival,commands=history,hold=result,
-        max_unclipped_command_start_accel_error_rad_s2=max(checks,default=None),
-        stock_controller_comparison=previous["comparison"]["composite_from_start"],
+        max_unclipped_command_start_accel_error_rad_s2=max(checks,default=None))
+    return data,fb.bc._digest(kinematics),previous["comparison"]["composite_from_start"]
+
+
+def study():
+    data,_,stock=run()
+    return timing.timing.prior.outbound.plant.prior.fb.bc.seal(dict(
+        schema="daedalus.bc_detour_matched_geometry.v1",source_sha256=SOURCE[1],**data,
+        stock_controller_comparison=stock,
         scope="Only inverse-dynamics model changed on the nominal composite; same physical arm, known payload, reference, "
         "limits, feedback and carried integral as the midpoint-stock controller control. No retuning or reset. "
         "Rigid modeled plant, sample-based release and stock-box checks; no physical sensing, structural or hardware qualification."))

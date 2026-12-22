@@ -18096,3 +18096,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Matched inverse dynamics](pai-4-demonstrations.md#matching-the-controller-to-the-composite) finished at 0.484 mm error but 2.624 mm/s and missed release. Next isolate the inherited integral by zeroing it at outbound start for the matched controller, preserving initial joint state, reference kinematics, gains and 275 g compensation. Carry the chosen integral into hold without a second reset.
 
 [Facet phase](pai-2-compression.md#roller-facet-rotation-and-translation) reduced central residuals but did not qualify the outer rays. Next bound continuous angular gaps for the all-ray fit, especially roller 23 at 0.102 mm. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Integral intervention and continuous phase
+
+[One reset at departure](pai-4-demonstrations.md#integral-history-at-departure) qualified the matched composite at hold tick 12. Next test the identical reset with the stock controller on the same composite plant to complete the controller × memory comparison.
+
+[Continuous phase bounds](pai-2-compression.md#continuous-phase-bounds) put roller 23 just above threshold. Next assess sensitivity to depth quantization with a shared grid origin and bounded bin widths. All 17 WEB reports remain New without replies on 2.0.16. No new service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

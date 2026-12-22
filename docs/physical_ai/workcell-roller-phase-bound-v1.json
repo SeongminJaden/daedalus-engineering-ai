@@ -1,0 +1,56 @@
+{
+  "schema": "daedalus.roller_phase_bound.v1",
+  "parent_sha256": "40eb5f6877a089b6769764f9906026bb55e1daf8b3c0f98c649b26d2fdc1dc01",
+  "cases": [
+    {
+      "roller": 12,
+      "suffix_only": true,
+      "lower_mm": 0.11723320489604216,
+      "upper_mm": 0.11739078091618987,
+      "evaluations": 2999,
+      "slope_mm_per_rad": 5.312825217002693,
+      "angle_deg": 7.49908447265625,
+      "dx_mm": 0.007599568575392013,
+      "dy_mm": 0.04106803114573232,
+      "decision": "fail"
+    },
+    {
+      "roller": 13,
+      "suffix_only": false,
+      "lower_mm": 0.13657615242916785,
+      "upper_mm": 0.13667416884493294,
+      "evaluations": 285,
+      "slope_mm_per_rad": 5.312825217003516,
+      "angle_deg": 2.62298583984375,
+      "dx_mm": 0.11381810040512505,
+      "dy_mm": -0.01574902054140992,
+      "decision": "fail"
+    },
+    {
+      "roller": 17,
+      "suffix_only": false,
+      "lower_mm": 0.1516154418650527,
+      "upper_mm": 0.15170806498935635,
+      "evaluations": 145,
+      "slope_mm_per_rad": 5.312825217002693,
+      "angle_deg": -0.38177490234375,
+      "dx_mm": 0.037943062010991235,
+      "dy_mm": 0.05833106235450103,
+      "decision": "fail"
+    },
+    {
+      "roller": 23,
+      "suffix_only": false,
+      "lower_mm": 0.1006829763442858,
+      "upper_mm": 0.10078266145130771,
+      "evaluations": 125,
+      "slope_mm_per_rad": 5.31311260084273,
+      "angle_deg": -1.08306884765625,
+      "dx_mm": -0.008577175154859396,
+      "dy_mm": 0.06356608623925553,
+      "decision": "fail"
+    }
+  ],
+  "scope": "Offline WEB 400. Numerical bounds on minimum peak error over 21 rays, \u00b17.5 degrees, \u00b12 mm X and free Y. Diagnostic fit only.",
+  "guard_mm": 1e-08
+}

@@ -16179,3 +16179,20 @@ We rotated each 24-sided source profile about the nominal axis at 61 angles from
 The central fits conceal larger surface differences away from the center. Even the separate all-ray fits exceeded 0.1 mm at every sampled angle. Roller 23 lies within 0.003 mm of the threshold and merits finer angular resolution. The grid cannot exclude a passing intermediate angle.
 
 Run `python -m scripts.workcell_roller_phase_fit artifacts/beta/complex-workcell-001` for the [phase and translation estimates](workcell-roller-phase-fit-v1.json).
+
+### Continuous phase bounds
+
+For the 21 archived WEB 400 rays per roller, we minimized peak absolute depth error over ±7.5° of phase, ±2 mm of horizontal shift and free height. Each midpoint uses the piecewise linear translation solver. These are in-sample diagnostic bounds.
+
+| Roller | Lower bound (mm) | Witness upper bound (mm) |
+| --- | ---: | ---: |
+| 13 | 0.13657 | 0.13668 |
+| 17 | 0.15161 | 0.15171 |
+| 23 | 0.10068 | 0.10079 |
+| 12, suffix control | 0.11723 | 0.11740 |
+
+Let r and R bound the centered inscribed and enclosing disks. At an active upper edge with unit normal n and contact point p, n·p ≥ r. Since |x| ≤ 10 mm after translation, the vertical normal component is at least (r − 10)/R. Differentiating the supporting line gives an absolute height derivative bounded by R√(R² − r²)/(r − 10) per radian. Taking the maximum over rays and minimum over translations preserves this bound. We subtract the bound times each angular half-width from its midpoint error and refine the lowest interval first.
+
+We allowed a numerical margin of 10⁻⁸ mm and stopped at a 0.0001 mm gap or 2,999 evaluations. Only the suffix control reached the cap. Roller 23 exceeds the 0.1 mm criterion by less than a micrometre at the best witness. Measurement uncertainty of that scale could change the decision. This calculation describes the archived polygon model only.
+
+Run `python -m scripts.workcell_roller_phase_bound artifacts/beta/complex-workcell-001` for the [numerical brackets](workcell-roller-phase-bound-v1.json).
