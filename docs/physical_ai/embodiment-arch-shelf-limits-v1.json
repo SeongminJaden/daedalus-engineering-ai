@@ -1,0 +1,106 @@
+{
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+  "limits_basis": "Caller-supplied scenario budgets; omitted structural limits remain unassessed.",
+  "schema": "daedalus.arch_shelf_limits.v1",
+  "scope": "Registered actuator clamp and sampled beam maxima on existing simulations. No material allowable, hardware rating, intersample or thermal guarantee.",
+  "source_sha256": "0fdce2da807805756152e9afb93c8879fb30b1e16c41351b506a9612f4ec1bcc",
+  "split": "held_out",
+  "tasks": [
+    {
+      "clipped_commands": 0,
+      "deadline_pass": false,
+      "drive_nm": {
+        "demand": 3.484166206258865,
+        "limit": 10,
+        "margin": 6.515833793741135,
+        "status": "pass"
+      },
+      "failure": null,
+      "family": "arch",
+      "feedback_sha256": "a081670cd32f6710b027cb70809486665a979cb472fd582668f314ec18504292",
+      "origin_m": [
+        0.475,
+        0.18,
+        0.03
+      ],
+      "record_id": "6601043aa3a94c258b359c001ea75d01f36ec02ac8d2b5c74d55702de74e19df",
+      "root_stress_pa": {
+        "demand": 212325.61280685055,
+        "limit": null,
+        "margin": null,
+        "status": "unassessed"
+      },
+      "sampled_status": "fail",
+      "task_id": "f61b54f2509be9b03159edcc7e3dbac86b70c8b0852af4d48ff892fd688c4ab1",
+      "tip_deflection_m": {
+        "demand": 9.269029739743396e-07,
+        "limit": null,
+        "margin": null,
+        "status": "unassessed"
+      }
+    },
+    {
+      "clipped_commands": 0,
+      "deadline_pass": true,
+      "drive_nm": {
+        "demand": 3.3502355593338473,
+        "limit": 10,
+        "margin": 6.649764440666153,
+        "status": "pass"
+      },
+      "failure": null,
+      "family": "arch",
+      "feedback_sha256": "efbeaed8464da6872acb27319a9b63ef33a74c96ced34bbda4836245fffd971f",
+      "origin_m": [
+        0.45,
+        0.2,
+        0.03
+      ],
+      "record_id": "2297fa835bcdff8d8ab0e29c29efde06c0ba4eb06beb5276318f3812a1be5c3c",
+      "root_stress_pa": {
+        "demand": 200972.83959219558,
+        "limit": null,
+        "margin": null,
+        "status": "unassessed"
+      },
+      "sampled_status": "unassessed",
+      "task_id": "fc3f187891723d2fd407f5eac4ee4b774dcf6cb7299bb749ab1bd59c3d8e2161",
+      "tip_deflection_m": {
+        "demand": 8.740549800269895e-07,
+        "limit": null,
+        "margin": null,
+        "status": "unassessed"
+      }
+    },
+    {
+      "clipped_commands": 0,
+      "deadline_pass": false,
+      "drive_nm": {
+        "demand": 4.165204376904886,
+        "limit": 10,
+        "margin": 5.834795623095114,
+        "status": "pass"
+      },
+      "failure": null,
+      "family": "shelf_lift",
+      "feedback_sha256": "6a3ad77caee9f06b47de266d40652e9e5650da5d1d32305994057dea15298ee1",
+      "origin_m": null,
+      "record_id": "cb63294331d817d0d661725c4f39eccf9722e73ab26cd7052cb3129764a55e68",
+      "root_stress_pa": {
+        "demand": 174865.99567860208,
+        "limit": null,
+        "margin": null,
+        "status": "unassessed"
+      },
+      "sampled_status": "fail",
+      "task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087",
+      "tip_deflection_m": {
+        "demand": 8.66625841935596e-07,
+        "limit": null,
+        "margin": null,
+        "status": "unassessed"
+      }
+    }
+  ]
+}
