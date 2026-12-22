@@ -2046,3 +2046,18 @@ Neither arm qualified for release during the 1.5 s hold. Each simulation resumed
 The composite finished closer to the target but moved faster at the deadline. Both arms retained actuator headroom. The frequency of integral limiting motivates a matched compensation control. The simulation uses modeled gravity for scoring and does not establish physical release behavior.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite_hold` for [hold commands and pose histories](embodiment-behavior-clone-detour-composite-hold-v1.json).
+
+### Known payload at hold entry
+
+At the first hold command we changed the controller payload from 250 g to the simulated 275 g. Within each arm comparison the arrival pose, velocity, carried integral, controller geometry, gains and 72-update budget stayed fixed.
+
+| Plant | Fixed final error (mm) | Corrected final error (mm) | Corrected final speed (mm/s) | Updates at integral cap after correction |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 29.992 | 1.677 | 3.498 | 59 |
+| Composite | 5.340 | 2.773 | 6.427 | 3 |
+
+The ranking by final position error reversed. Neither corrected trajectory sustained the motion window for release. The original first satisfied the command residual window at tick 47. The composite never satisfied that window. Neither clipped torque.
+
+For comparison, the original arm with 275 g compensation from outbound start reproduced its archived release at tick 62. It entered the hold at a different state. This experiment assumes known payload and uses simulated gravity in scoring. A separate composite trial with compensation throughout the motion is needed for the timing comparison.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite_known_hold` for the [controlled intervention](embodiment-behavior-clone-detour-composite-known-hold-v1.json).

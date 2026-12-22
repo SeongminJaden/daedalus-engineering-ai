@@ -1031,3 +1031,5 @@ Future APP control only · Apply [bounded pin uncertainty](pai-2-compression.md#
 Future APP control only · Apply the [WEB 400 availability criteria](pai-2-compression.md#reference-availability-on-web-400) before reporting roller depth. Record exact names and suffix controls separately.
 
 Future APP control only · Retain both [deck-relative vectors](pai-2-compression.md#roller-and-pin-changes-relative-to-the-deck) at matching offsets, with exact-name and suffix controls separated.
+
+Future APP control only · Preserve the nine signed depth changes per site for the [constant shift test](pai-2-compression.md#constant-shift-test-on-web-400).

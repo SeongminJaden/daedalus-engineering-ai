@@ -16134,3 +16134,18 @@ All four independent bench rays measured a −0.034690 mm height change in the a
 Each decision uses all nine rays, a 0.1 mm threshold and 0.05 mm datum uncertainty. The peak difference at roller 23 is larger on the roller side, whereas the pin contribution dominates at 13 and 17. The suffix control remains separate because mesh identity is ambiguous. Surface changes alone cannot establish a displaced axis.
 
 Run `python -m scripts.workcell_roller_deck artifacts/beta/complex-workcell-001` for the [signed depth vectors](workcell-roller-deck-v1.json).
+
+### Constant shift test on WEB 400
+
+For each nine-ray vector we fitted the constant vertical translation minimizing the largest absolute residual. The midpoint of the minimum and maximum depth changes achieves the lower bound of half their range. The differential column fits the signed roller minus pin vector separately.
+
+| Roller | Roller residual (mm) | Pin residual (mm) | Differential residual (mm) |
+| --- | ---: | ---: | ---: |
+| 13 | 0.105 | 0.177 | 0.254 |
+| 17 | 0.129 | 0.190 | 0.315 |
+| 23 | 0.129 | 0.091 | 0.109 |
+| 12, suffix control | 0.012 | 0.141 | 0.150 |
+
+No constant offset brought every differential ray within 0.1 mm. All three exact-name roller patches exceeded that threshold even after independent recentering. Their variation along X exceeded 0.20 mm while variation along Z stayed below 0.002 mm. The result rules out a uniform height correction at this tolerance. Lateral displacement and altered surface profiles can both change these depths.
+
+Run `python -m scripts.workcell_roller_shift` for the [extremal rays and feasible intervals](workcell-roller-shift-v1.json).

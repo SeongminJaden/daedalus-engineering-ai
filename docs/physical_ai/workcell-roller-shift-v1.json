@@ -1,0 +1,162 @@
+{
+  "schema": "daedalus.roller_shift.v1",
+  "parent_sha256": "f9bcc7b45c701b603302c465b80f734c7391cacfb2b087026d13cec159ab14b2",
+  "limit_mm": 0.1,
+  "cases": [
+    {
+      "roller": 12,
+      "suffix_only": true,
+      "body": {
+        "shift_mm": 0.010087152558180268,
+        "residual_mm": 0.011946234305837411,
+        "extrema": [
+          1,
+          3
+        ],
+        "feasible_shift_mm": [
+          -0.07796661313598233,
+          0.09814091825234286
+        ],
+        "x_span_mm": 0.023892468611674822,
+        "z_span_mm": 1.1102230246251565e-13
+      },
+      "pin": {
+        "shift_mm": 0.2523419925082315,
+        "residual_mm": 0.14098440027776604,
+        "extrema": [
+          2,
+          0
+        ],
+        "feasible_shift_mm": null,
+        "x_span_mm": 0.22483553066943163,
+        "z_span_mm": 0.2819688005555321
+      },
+      "differential": {
+        "shift_mm": -0.24499198726318783,
+        "residual_mm": 0.15019348727035586,
+        "extrema": [
+          0,
+          5
+        ],
+        "feasible_shift_mm": null,
+        "x_span_mm": 0.23179434877040883,
+        "z_span_mm": 0.28196880055542106
+      }
+    },
+    {
+      "roller": 13,
+      "suffix_only": false,
+      "body": {
+        "shift_mm": 0.007687720646909479,
+        "residual_mm": 0.10489529796525732,
+        "extrema": [
+          3,
+          8
+        ],
+        "feasible_shift_mm": null,
+        "x_span_mm": 0.20858141467028357,
+        "z_span_mm": 0.0012091812602310625
+      },
+      "pin": {
+        "shift_mm": -0.0015871193722594157,
+        "residual_mm": 0.1774852679004013,
+        "extrema": [
+          8,
+          2
+        ],
+        "feasible_shift_mm": null,
+        "x_span_mm": 0.3549705358008026,
+        "z_span_mm": 0.08060641643370392
+      },
+      "differential": {
+        "shift_mm": 0.037244680071490954,
+        "residual_mm": 0.25441072581333657,
+        "extrema": [
+          2,
+          8
+        ],
+        "feasible_shift_mm": null,
+        "x_span_mm": 0.5088214516266731,
+        "z_span_mm": 0.07939723517347286
+      }
+    },
+    {
+      "roller": 17,
+      "suffix_only": false,
+      "body": {
+        "shift_mm": 0.048629248632692246,
+        "residual_mm": 0.12902700075312357,
+        "extrema": [
+          3,
+          8
+        ],
+        "feasible_shift_mm": null,
+        "x_span_mm": 0.25665357576754033,
+        "z_span_mm": 0.0014004257387068009
+      },
+      "pin": {
+        "shift_mm": 0.08408119633790401,
+        "residual_mm": 0.19007805608955985,
+        "extrema": [
+          8,
+          2
+        ],
+        "feasible_shift_mm": null,
+        "x_span_mm": 0.3801561121791197,
+        "z_span_mm": 0.17380178098358456
+      },
+      "differential": {
+        "shift_mm": -0.0314225659622247,
+        "residual_mm": 0.31507567509969636,
+        "extrema": [
+          2,
+          8
+        ],
+        "feasible_shift_mm": null,
+        "x_span_mm": 0.6301513501993927,
+        "z_span_mm": 0.17520220672229136
+      }
+    },
+    {
+      "roller": 23,
+      "suffix_only": false,
+      "body": {
+        "shift_mm": 0.10313815242263269,
+        "residual_mm": 0.1288127479548984,
+        "extrema": [
+          5,
+          6
+        ],
+        "feasible_shift_mm": null,
+        "x_span_mm": 0.2566583377472398,
+        "z_span_mm": 0.000967158162779036
+      },
+      "pin": {
+        "shift_mm": 0.0547345919661435,
+        "residual_mm": 0.09110597890993333,
+        "extrema": [
+          3,
+          8
+        ],
+        "feasible_shift_mm": [
+          0.04584057087607682,
+          0.06362861305621018
+        ],
+        "x_span_mm": 0.154460664226308,
+        "z_span_mm": 0.08601234960814441
+      },
+      "differential": {
+        "shift_mm": 0.0634025942368166,
+        "residual_mm": 0.10872008487278206,
+        "extrema": [
+          2,
+          6
+        ],
+        "feasible_shift_mm": null,
+        "x_span_mm": 0.1929280686822077,
+        "z_span_mm": 0.08697950777081243
+      }
+    }
+  ],
+  "scope": "Static paired WEB 400 depths. One unrestricted vertical shift per nine-ray vector. Half-range is the minimum attainable maximum residual. Intervals use the inclusive 0.1 mm gate. Span along one axis holds the other fixed. A fit does not identify rigid motion or establish alignment."
+}

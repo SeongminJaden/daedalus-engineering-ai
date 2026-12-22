@@ -1576,3 +1576,5 @@ The [composite model checks](embodiment-behavior-clone-detour-composite-plant-v1
 The [outbound pair](embodiment-behavior-clone-detour-composite-replay-v1.json) holds reference, controller and starting state fixed. It reuses the original control and adds a simulated composite trajectory with separate applied torque history.
 
 [Paired hold failures](embodiment-behavior-clone-detour-composite-hold-v1.json) retain outbound state continuity, command histories and empty release states. Neither trajectory qualifies for a return leg.
+
+The [known-payload intervention](embodiment-behavior-clone-detour-composite-known-hold-v1.json) reuses both fixed-compensation arrivals. The historical known-from-start arm is a separate control with a different arrival.

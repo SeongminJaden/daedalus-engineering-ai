@@ -18078,3 +18078,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Paired hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) exhausted 72 updates on both plants. Next isolate payload mismatch by switching compensation to the known 275 g at hold entry with each original arrival, unchanged gains and integral. Use the archived known-payload control for comparison.
 
 [Deck-relative residuals](pai-2-compression.md#roller-and-pin-changes-relative-to-the-deck) flagged all three exact-name roller patches. Next compare local surface variation with a constant vertical shift across each patch to avoid attributing shape changes to axis motion. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Payload timing and local depth variation
+
+[Known payload at hold entry](pai-4-demonstrations.md#known-payload-at-hold-entry) reduced final position error to 1.677 mm original and 2.773 mm composite. Neither released. Next apply known 275 g from outbound start on the nominal composite, retaining the fixed midpoint controller geometry and matching the original tick-62 control.
+
+[Constant shift tests](pai-2-compression.md#constant-shift-test-on-web-400) left over 0.1 mm residual on all three exact-name roller bodies. Next bound a lateral translation plus height change against the actual source cross-section and check held-out rays. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

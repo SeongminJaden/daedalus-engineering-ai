@@ -3688,3 +3688,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 [Paired outbound tracking](pai-4-demonstrations.md#paired-outbound-tracking) compares the original and composite forearm under one frozen controller and a shared payload mismatch.
 
 The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) separates lower outbound tracking error from successful settling. Both arms exhausted their hold budgets.
+
+[Correcting payload at hold entry](pai-4-demonstrations.md#known-payload-at-hold-entry) reverses the position-error ranking while leaving both release failures intact.
