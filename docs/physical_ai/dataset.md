@@ -62,6 +62,8 @@ The [strength-basis archive](embodiment-development-strength-basis-v1.json) link
 
 The [payload screen](embodiment-development-payload-screen-v1.json) pairs zero and 250 g point-load responses at every exact pose on the 4 mm-wall runs. It reuses the prescribed unloaded trajectory; this archive contains no loaded task rollout. Keep gravity results for all poses separate from the 26 assessed interior dynamic rows per design and payload. Payload rotational inertia and six endpoint dynamics per design remain unmodeled or unassessed.
 
+The [payload-feedback archive](embodiment-development-payload-feedback-v1.json) pairs two controller mass models against one 250 g plant on the longest 4 mm-wall design. Retain the shared reference and initial state, controller and plant payloads, update and integration rates, torque clipping decisions and complete sample errors. The known-load result is model-matching evidence only; do not label it payload estimation or learned-policy transfer.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

@@ -53,6 +53,8 @@ The [strength-basis screen](docs/physical_ai/embodiment.md#coupon-strength-refer
 
 A [250 g payload sensitivity screen](docs/physical_ai/embodiment.md#tool-payload-sensitivity-on-fixed-inspection-paths) recomputes torque and beam demand on the same 4 mm-wall task poses. Peak torque rises by 1.25 N·m and the longest forearm reaches 183.2 kPa and 0.887 µm under the point-load model; loaded task tracking is still untested.
 
+A [payload-aware controller diagnostic](docs/physical_ai/embodiment.md#known-payload-feedback-on-the-inspection-path) then compares a frozen zero-payload model with a model given the exact 250 g tool load on the longest forearm. The matched model stays within 5 mm at all 28 samples; the mismatched model passes only the initial point. This remains rigid simulation evidence.
+
 A [closed-loop simulation](docs/physical_ai/pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) tracks both references on [two forearm lengths](docs/physical_ai/pai-4-demonstrations.md#forearm-length-and-policy-interaction) under a common Cartesian goal. Across [two starting positions](docs/physical_ai/pai-4-demonstrations.md#forearm-length-at-two-origins), shortening the forearm by 20 mm reduced simulated endpoint error by 13.4 to 14.2 µm for both references.
 
 A [gravity calculation](docs/physical_ai/pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) estimates forearm stress and tool displacement at all eight endpoints. A [wall thickness study](docs/physical_ai/pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) compares six forearm designs at fixed poses, followed by a [dynamic replay with a 3 mm wall](docs/physical_ai/pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall).
