@@ -1,0 +1,1216 @@
+{
+  "pareto_sha256": "8c65cb58e9338bded13992f343b26aa13ba3db0dd802096329bf8ed72e897c37",
+  "payload_kg": 0.25,
+  "policies": {
+    "clone": {
+      "cases": [
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 205089.4563881169,
+            "tip_transverse_deflection_m": 6.951649486511092e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 205089.4563881169,
+            "tip_transverse_deflection_m": 6.951649486511092e-07
+          },
+          "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+          "length_m": 0.14546153846153848,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+              "response": {
+                "extreme_root_normal_stress_pa": 200496.2201671048,
+                "tip_transverse_deflection_m": 6.766114982829581e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+              "response": {
+                "extreme_root_normal_stress_pa": 205089.4563881169,
+                "tip_transverse_deflection_m": 6.951649486511092e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 2
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 147539.67376673326,
+            "tip_transverse_deflection_m": 4.93807815159491e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 147539.67376673326,
+            "tip_transverse_deflection_m": 4.93807815159491e-07
+          },
+          "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "length_m": 0.14546153846153848,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+              "response": {
+                "extreme_root_normal_stress_pa": 144282.74676141722,
+                "tip_transverse_deflection_m": 4.807087179767791e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+              "response": {
+                "extreme_root_normal_stress_pa": 147539.67376673326,
+                "tip_transverse_deflection_m": 4.93807815159491e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 3
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 119177.01887650536,
+            "tip_transverse_deflection_m": 3.943647085905071e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 119177.01887650536,
+            "tip_transverse_deflection_m": 3.943647085905071e-07
+          },
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "length_m": 0.14546153846153848,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+              "response": {
+                "extreme_root_normal_stress_pa": 116579.37013023096,
+                "tip_transverse_deflection_m": 3.8396337587389895e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+              "response": {
+                "extreme_root_normal_stress_pa": 119177.01887650536,
+                "tip_transverse_deflection_m": 3.943647085905071e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 4
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 218074.3735349895,
+            "tip_transverse_deflection_m": 9.416330339191271e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 218074.3735349895,
+            "tip_transverse_deflection_m": 9.416330339191271e-07
+          },
+          "design_sha256": "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+          "length_m": 0.16546153846153847,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+              "response": {
+                "extreme_root_normal_stress_pa": 215379.87189522776,
+                "tip_transverse_deflection_m": 9.281139842628951e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+              "response": {
+                "extreme_root_normal_stress_pa": 218074.3735349895,
+                "tip_transverse_deflection_m": 9.416330339191271e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 2
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 157728.3398956541,
+            "tip_transverse_deflection_m": 6.711949983205612e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 157728.3398956541,
+            "tip_transverse_deflection_m": 6.711949983205612e-07
+          },
+          "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+          "length_m": 0.16546153846153847,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+              "response": {
+                "extreme_root_normal_stress_pa": 155803.63094306827,
+                "tip_transverse_deflection_m": 6.616002793981525e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+              "response": {
+                "extreme_root_normal_stress_pa": 157728.3398956541,
+                "tip_transverse_deflection_m": 6.711949983205612e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 3
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 128027.6683116148,
+            "tip_transverse_deflection_m": 5.3775193300221e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 128027.6683116148,
+            "tip_transverse_deflection_m": 5.3775193300221e-07
+          },
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "length_m": 0.16546153846153847,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+              "response": {
+                "extreme_root_normal_stress_pa": 126481.88201119294,
+                "tip_transverse_deflection_m": 5.300957293577129e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+              "response": {
+                "extreme_root_normal_stress_pa": 128027.6683116148,
+                "tip_transverse_deflection_m": 5.3775193300221e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 4
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 266500.4857528316,
+            "tip_transverse_deflection_m": 1.4603288274180216e-06
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 231592.9536125275,
+            "tip_transverse_deflection_m": 1.239029041071263e-06
+          },
+          "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+          "length_m": 0.18546153846153846,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+              "response": {
+                "extreme_root_normal_stress_pa": 230299.74560131875,
+                "tip_transverse_deflection_m": 1.2318657055531367e-06
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+              "response": {
+                "extreme_root_normal_stress_pa": 231592.9536125275,
+                "tip_transverse_deflection_m": 1.239029041071263e-06
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+              "response": {
+                "extreme_root_normal_stress_pa": 266500.4857528316,
+                "tip_transverse_deflection_m": 1.4603288274180216e-06
+              },
+              "sample": 2,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 2
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 193805.05548679535,
+            "tip_transverse_deflection_m": 1.0460086804365408e-06
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 168404.3096260168,
+            "tip_transverse_deflection_m": 8.863025758641211e-07
+          },
+          "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+          "length_m": 0.18546153846153846,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+              "response": {
+                "extreme_root_normal_stress_pa": 167458.1430314545,
+                "tip_transverse_deflection_m": 8.811141791713832e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+              "response": {
+                "extreme_root_normal_stress_pa": 168404.3096260168,
+                "tip_transverse_deflection_m": 8.863025758641211e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+              "response": {
+                "extreme_root_normal_stress_pa": 193805.05548679535,
+                "tip_transverse_deflection_m": 1.0460086804365408e-06
+              },
+              "sample": 2,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 3
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 158110.56494862662,
+            "tip_transverse_deflection_m": 8.418285678592385e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 137348.14791624135,
+            "tip_transverse_deflection_m": 7.1241479748669e-07
+          },
+          "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+          "length_m": 0.18546153846153846,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+              "response": {
+                "extreme_root_normal_stress_pa": 136571.3718846745,
+                "tip_transverse_deflection_m": 7.081967044754952e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+              "response": {
+                "extreme_root_normal_stress_pa": 137348.14791624135,
+                "tip_transverse_deflection_m": 7.1241479748669e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+              "response": {
+                "extreme_root_normal_stress_pa": 158110.56494862662,
+                "tip_transverse_deflection_m": 8.418285678592385e-07
+              },
+              "sample": 2,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 4
+        }
+      ],
+      "common_samples": [
+        0,
+        1
+      ]
+    },
+    "teacher": {
+      "cases": [
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 205098.80067034336,
+            "tip_transverse_deflection_m": 6.952023585879758e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 205098.80067034336,
+            "tip_transverse_deflection_m": 6.952023585879758e-07
+          },
+          "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+          "length_m": 0.14546153846153848,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+              "response": {
+                "extreme_root_normal_stress_pa": 200486.52991316855,
+                "tip_transverse_deflection_m": 6.765709104230207e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+              "response": {
+                "extreme_root_normal_stress_pa": 205098.80067034336,
+                "tip_transverse_deflection_m": 6.952023585879758e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 2
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 147546.32373642785,
+            "tip_transverse_deflection_m": 4.93834301489902e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 147546.32373642785,
+            "tip_transverse_deflection_m": 4.93834301489902e-07
+          },
+          "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "length_m": 0.14546153846153848,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+              "response": {
+                "extreme_root_normal_stress_pa": 144275.88339472105,
+                "tip_transverse_deflection_m": 4.806800904534338e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+              "response": {
+                "extreme_root_normal_stress_pa": 147546.32373642785,
+                "tip_transverse_deflection_m": 4.93834301489902e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 3
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 119182.34139518447,
+            "tip_transverse_deflection_m": 3.943857957136746e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 119182.34139518447,
+            "tip_transverse_deflection_m": 3.943857957136746e-07
+          },
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "length_m": 0.14546153846153848,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+              "response": {
+                "extreme_root_normal_stress_pa": 116573.90207453708,
+                "tip_transverse_deflection_m": 3.8394066543263575e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+              "response": {
+                "extreme_root_normal_stress_pa": 119182.34139518447,
+                "tip_transverse_deflection_m": 3.943857957136746e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 4
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 218080.3674074746,
+            "tip_transverse_deflection_m": 9.4166302645897e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 218080.3674074746,
+            "tip_transverse_deflection_m": 9.4166302645897e-07
+          },
+          "design_sha256": "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+          "length_m": 0.16546153846153847,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+              "response": {
+                "extreme_root_normal_stress_pa": 215375.31194154389,
+                "tip_transverse_deflection_m": 9.280882512055965e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+              "response": {
+                "extreme_root_normal_stress_pa": 218080.3674074746,
+                "tip_transverse_deflection_m": 9.4166302645897e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 2
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 157732.6333979262,
+            "tip_transverse_deflection_m": 6.712163304968363e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 157732.6333979262,
+            "tip_transverse_deflection_m": 6.712163304968363e-07
+          },
+          "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+          "length_m": 0.16546153846153847,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+              "response": {
+                "extreme_root_normal_stress_pa": 155800.38064310094,
+                "tip_transverse_deflection_m": 6.615820613830143e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+              "response": {
+                "extreme_root_normal_stress_pa": 157732.6333979262,
+                "tip_transverse_deflection_m": 6.712163304968363e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 3
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 128031.12568054529,
+            "tip_transverse_deflection_m": 5.377689895023339e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 128031.12568054529,
+            "tip_transverse_deflection_m": 5.377689895023339e-07
+          },
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "length_m": 0.16546153846153847,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+              "response": {
+                "extreme_root_normal_stress_pa": 126479.27694337221,
+                "tip_transverse_deflection_m": 5.300812258550324e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+              "response": {
+                "extreme_root_normal_stress_pa": 128031.12568054529,
+                "tip_transverse_deflection_m": 5.377689895023339e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+              "response": null,
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 4
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 266531.05733581545,
+            "tip_transverse_deflection_m": 1.4605642010515867e-06
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 231596.19876739007,
+            "tip_transverse_deflection_m": 1.239048078183931e-06
+          },
+          "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+          "length_m": 0.18546153846153846,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+              "response": {
+                "extreme_root_normal_stress_pa": 230302.77348699872,
+                "tip_transverse_deflection_m": 1.2318807297907869e-06
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+              "response": {
+                "extreme_root_normal_stress_pa": 231596.19876739007,
+                "tip_transverse_deflection_m": 1.239048078183931e-06
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+              "response": {
+                "extreme_root_normal_stress_pa": 266531.05733581545,
+                "tip_transverse_deflection_m": 1.4605642010515867e-06
+              },
+              "sample": 2,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 2
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 193827.18696585155,
+            "tip_transverse_deflection_m": 1.0461791917629787e-06
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 168406.67026146737,
+            "tip_transverse_deflection_m": 8.863162815921189e-07
+          },
+          "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+          "length_m": 0.18546153846153846,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+              "response": {
+                "extreme_root_normal_stress_pa": 167460.290888627,
+                "tip_transverse_deflection_m": 8.811247963883036e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+              "response": {
+                "extreme_root_normal_stress_pa": 168406.67026146737,
+                "tip_transverse_deflection_m": 8.863162815921189e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+              "response": {
+                "extreme_root_normal_stress_pa": 193827.18696585155,
+                "tip_transverse_deflection_m": 1.0461791917629787e-06
+              },
+              "sample": 2,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 3
+        },
+        {
+          "all_accepted_peaks": {
+            "extreme_root_normal_stress_pa": 158128.60684141295,
+            "tip_transverse_deflection_m": 8.419672133966464e-07
+          },
+          "common_peaks": {
+            "extreme_root_normal_stress_pa": 137350.07586079827,
+            "tip_transverse_deflection_m": 7.124258794656218e-07
+          },
+          "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+          "length_m": 0.18546153846153846,
+          "sites": [
+            {
+              "goal_m": [
+                0.39,
+                0.18,
+                0.03
+              ],
+              "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+              "response": {
+                "extreme_root_normal_stress_pa": 136573.08553779242,
+                "tip_transverse_deflection_m": 7.082051424423381e-07
+              },
+              "sample": 0,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.48,
+                0.22,
+                0.05
+              ],
+              "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+              "response": {
+                "extreme_root_normal_stress_pa": 137350.07586079827,
+                "tip_transverse_deflection_m": 7.124258794656218e-07
+              },
+              "sample": 1,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.6,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+              "response": {
+                "extreme_root_normal_stress_pa": 158128.60684141295,
+                "tip_transverse_deflection_m": 8.419672133966464e-07
+              },
+              "sample": 2,
+              "status": "reached"
+            },
+            {
+              "goal_m": [
+                0.8,
+                0.16,
+                0.03
+              ],
+              "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+              "response": null,
+              "sample": 3,
+              "status": "outside_reach_bound"
+            }
+          ],
+          "wall_mm": 4
+        }
+      ],
+      "common_samples": [
+        0,
+        1
+      ]
+    }
+  },
+  "retarget_sha256": "8f19981260af151fc2bf06a6d1ec8fbc66273a8572be1c09f5bfbff35201178e",
+  "schema": "daedalus.heldout_common_sites.v1",
+  "scope": "Exploratory static 250 g load comparison on reused synthetic held-out goals. Each design and policy retains its own solved joint poses. No strength threshold or motion.",
+  "split": "held_out",
+  "structural_sha256": "a5c17cbf92c148aeb91dfe54f040a6ffd9fc3b4a11b7edef571a04b6a07eadf6",
+  "trajectory_group_id": "4a46fcd7811d5cd1bb3713dcec85921c2a3c6248022c370d756cc03db13c442c"
+}

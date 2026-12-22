@@ -300,3 +300,17 @@ Reproduce with `python -m projects.manipulator.embodiment_heldout_forearm_cad --
 At zero joint angles the elbow axis passes through the proximal face center at X = 0 along local +Z. The wrist-roll axis passes through the distal face center at X = 185.461538 mm along local +X. The selected design supplies both kinematic frames. It leaves the mating components, mounting face offsets and clocking, attachment profiles and fastening features unspecified. The catalog face patterns used elsewhere in the manipulator project have no recorded assignment to this blank. Assembled geometry, interface volume and assembled mass remain unknown. [Interface readiness audit](embodiment-heldout-interface-readiness-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_heldout_interface_readiness`.
+
+### Bending on common reachable goal sites
+
+The first two Cartesian goals of the held-out bench transfer were reachable for every length under both policies. Comparing the same goals separates the structural effect of length and posture from the extra goal only the long arm reached. At 2 mm wall and 250 g payload, the teacher poses gave the following static peaks.
+
+| Length (mm) | Common-site root stress (kPa) | Common-site tip deflection (µm) |
+|---:|---:|---:|
+| 145.46 | 205.10 | 0.695 |
+| 165.46 | 218.08 | 0.942 |
+| 185.46 | 231.60 | 1.239 |
+
+Including its third reachable goal raises the long arm’s teacher peaks to 266.53 kPa and 1.461 µm. Under the frozen clone its common-site peaks are 231.59 kPa and 1.239 µm. The short, nominal and long arms retain that ascending order for both metrics at every wall thickness under each policy. This exploratory comparison reuses the registered 250 g static evaluations and each design’s own IK pose. Unreachable goals retain null responses. Material allowables and motion remain unassessed. [Paired site archive](embodiment-heldout-common-sites-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_heldout_common_sites`.
