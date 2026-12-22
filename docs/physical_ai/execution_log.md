@@ -18795,3 +18795,11 @@ Read the authenticated Jobs and Issue Reports screens and the current linked Des
 ### 2026-12-23 KST — Direct and frozen-policy evaluation coverage audit
 
 Added a provenance-checked pairing audit over the existing synthetic demonstration and frozen policy JSONL records. Both the development and held-out splits contain the complete 3-design × 4-site matrix, with one direct and one fixture-policy evaluation for each cell. Development has 12/12 paired successes; held out has 8/12 paired successes and four paired failures. Each split represents one trajectory group, not twelve independent tasks. Eight focused tests passed, including missing-design, duplicate-row and altered policy, target, seed and row identity controls. The audit checks archived coverage and provenance only; it does not rerun IK or establish statistical or physical generalization.
+
+### 2026-12-23 KST — AeroPyle WEB and APP read-only checkpoint
+
+Refreshed the authenticated Jobs and Issue Reports screens and both tester guides. Job 646 remains a DRAFT with no quote, Job 619 remains latest completed and the 17-report list has no visible reply or status changes. The APP guide still requires host approval; no approval appeared in this review. The displayed balance was unchanged and no charge was pending. No service operation, retry or cloud launch was made.
+
+### 2026-12-23 KST — One bounded Cartesian action across forearm designs
+
+Applied each of the four registered development Cartesian actions once from the same frozen seed on each 145.46/165.46/185.46 mm forearm. The existing DLS IK performed exactly one update at 0.01 m/rad damping and a 0.2 rad joint-step norm cap. Starting Jacobian condition was 16.430/16.567/16.728 for short/nominal/long designs; worst forward-kinematics residual was 146.203/160.715/176.133 mm. All 12 paired rows and source/policy digests are retained in `embodiment-cartesian-action-step-v1.json`. Two focused tests pass for an independent SVD solution, a lost singular direction, contract/finite-input checks and design/site pairing. This deliberately tests only one capped action from the start pose: it does not roll out repeated commands, assess a velocity or timing limit, or establish task success, learned morphology conditioning or hardware behavior.
