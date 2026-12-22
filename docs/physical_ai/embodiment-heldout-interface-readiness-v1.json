@@ -1,0 +1,199 @@
+{
+  "assembled_mass_kg": null,
+  "assembled_step": null,
+  "basis": "The pinned arm defines tube stock and two revolute joints. The blank STEP contains only that stock. Catalog face patterns and topology flanges in the separate manipulator design pipeline have no mounting part or placement assignment in the pinned arm.",
+  "blank_manifest_sha256": "fea95b71440150b3f9dfbcc4fd3de68fbf6a1e2c1aa54ce1b1f42e9c37050bef",
+  "blank_step_sha256": "cf413c6c7c2b4836db750f08ba98ed3b9f7acb8eebb3137c0737f3192c0aa81c",
+  "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+  "endpoints": {
+    "distal": {
+      "axis_in_forearm": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "blank_face_center_m": [
+        0.185461538461538,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "axis": [
+          1.0,
+          0.0,
+          0.0
+        ],
+        "child": "wrist_roll_body",
+        "lower_limit": -3.14,
+        "name": "j4_wrist_roll",
+        "origin": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.18546153846153846
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "parent": "forearm",
+        "type": "revolute",
+        "upper_limit": 3.14
+      },
+      "joint_frame_in_forearm_at_zero": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.18546153846153843
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "missing_design_inputs": [
+        "mating component identity and housing/output face",
+        "mating face transform relative to joint (offset and clocking)",
+        "attachment profile and axial stock extent",
+        "shaft/pilot or bearing seat diameter and depth, if applicable",
+        "fastening pattern, hole diameters and depths, if applicable"
+      ]
+    },
+    "proximal": {
+      "axis_in_forearm": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "blank_face_center_m": [
+        8.995471034722868e-15,
+        0.0,
+        0.0
+      ],
+      "joint": {
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "child": "forearm",
+        "lower_limit": -3.14,
+        "name": "j3_elbow",
+        "origin": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.19303846153846152
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "parent": "upper_arm",
+        "type": "revolute",
+        "upper_limit": 3.14
+      },
+      "joint_frame_in_forearm_at_zero": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "missing_design_inputs": [
+        "mating component identity and housing/output face",
+        "mating face transform relative to joint (offset and clocking)",
+        "attachment profile and axial stock extent",
+        "shaft/pilot or bearing seat diameter and depth, if applicable",
+        "fastening pattern, hole diameters and depths, if applicable"
+      ]
+    }
+  },
+  "forearm": {
+    "com_fraction": 0.5,
+    "genome": {
+      "material_id": "alsi10mg_slm",
+      "section": {
+        "outer_height_m": 0.07,
+        "outer_width_m": 0.05,
+        "wall_thickness_m": 0.002
+      },
+      "structure": null,
+      "topology": null
+    },
+    "length_m": 0.18546153846153846,
+    "name": "forearm"
+  },
+  "interface_volume_m3": null,
+  "pareto_sha256": "8c65cb58e9338bded13992f343b26aa13ba3db0dd802096329bf8ed72e897c37",
+  "retarget_sha256": "8f19981260af151fc2bf06a6d1ec8fbc66273a8572be1c09f5bfbff35201178e",
+  "schema": "daedalus.heldout_interface_readiness.v1",
+  "source_design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+  "status": "joint_frames_verified_interface_geometry_missing"
+}
