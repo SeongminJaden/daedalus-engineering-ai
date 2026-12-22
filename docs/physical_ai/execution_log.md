@@ -18186,3 +18186,9 @@ WEB remains on archived geometry because no distinct approved asset and verified
 [True 275 g compensation](pai-4-demonstrations.md#exact-load-as-a-diagnostic-control) recovered release on both forearm endpoints at updates 69 and 64. Next test the same grid lookup on the exact-load plant to separate estimator bias from inertia variation, then evaluate whether one additional observed interval reduces the bias. Do not treat oracle mass as deployable.
 
 WEB remains on completed archives. Seventeen issue reports still have no replies. APP approval and cloud terms remain unverified. No credit use.
+
+### 2026-12-22 KST — Crossed payload estimates
+
+[Both crossed estimates](pai-4-demonstrations.md#crossed-payload-estimates-on-endpoint-sections) timed out on thin and thick plants. Exact 275 g released on both. Next test whether a second observation interval before adoption improves estimates under the same three inertial sections. Preserve the same two initial commands and separate actual plant mass properties from controller table setup.
+
+No new WEB data or service response. The 17 issue reports remain open. APP eligibility and cloud billing are unverified. No credit use.

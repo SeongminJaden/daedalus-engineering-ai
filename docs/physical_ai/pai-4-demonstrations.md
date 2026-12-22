@@ -2311,3 +2311,16 @@ The six condition comparison used the true 275 g payload for the thin and thick 
 At hold update 24 the exact and estimated errors were 1.183 and 3.445 mm on the thin section. On the thick section they were 1.157 and 2.798 mm. Exact load knowledge recovered both endpoint releases within the 72 update budget. The diagnostic uses ground truth, so it does not validate a payload estimator. Slower settling persists on both endpoint sections.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_exact` for the [paired trajectories and six conditions](embodiment-behavior-clone-detour-wall-exact-v1.json).
+
+### Crossed payload estimates on endpoint sections
+
+We kept each physical endpoint fixed at 275 g and swapped the table estimate adopted at command three. The first two commands and adoption state were identical within each plant. The estimates came from the opposite section's first interval.
+
+| Physical wall | 269.660 g estimate | Exact 275 g | 281.931 g estimate |
+| --- | ---: | ---: | ---: |
+| Thin, 1.3 mm | Timeout at 72 | Release at 69 | Timeout at 72 |
+| Thick, 1.5 mm | Timeout at 72 | Release at 64 | Timeout at 72 |
+
+Neither estimate transferred across sections. At the deadline, speed remained 1.082 mm/s on thin with the lower estimate, 1.160 mm/s on thick with its own estimate and 1.353 mm/s on thick with the higher estimate. All crossed runs passed sampled clearance without torque clipping. This comparison isolates compensation choice within the two fixed plants. It does not test a second observation interval or payload adaptation after release failure.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_wall_swap` for the [six endpoint and estimate conditions](embodiment-behavior-clone-detour-wall-swap-v1.json).
