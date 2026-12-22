@@ -18732,3 +18732,11 @@ Reused the 3.0 N·m active replay and 10 N·m baseline, then ran only 3.1, 3.2 a
 ### 2026-12-23 KST — Paired wall thickness under an active torque cap
 
 Replayed only the 2 mm forearm at ±3 N·m on the same held-out arch route and compared it with the archived 3 mm ±3 N·m replay and 2 mm ±10 N·m baseline. Both capped arms clip one initial shoulder command. The 2 mm peak request exceeds the cap by 0.051 N·m versus 0.350 N·m for 3 mm. The 2 mm deadlines pass 3/3 at 0.836/0.805/0.878 mm; the 3 mm deadlines fail 3/3 at 2.012/2.567/2.883 mm. Sampled stress and tip deflection are higher for 2 mm (272.91 kPa, 1.209 µm) than 3 mm (201.53 kPa, 0.877 µm). Two focused tests pass for source-control identity, active clamping and geometry mismatch rejection. This is one synthetic route with no material allowable, not a safety or broad ranking claim.
+
+### 2026-12-23 KST — Signed gravity work on held-out arch paths
+
+Integrated each joint's modeled gravity-compensation torque along the three prescribed straight joint-space segments for the held-out arch origin (450, 200, 30) mm, comparing 2 mm and 3 mm forearms under the frozen teacher and clone references. The net potential rises were 43.903 and 43.464 mJ for the 2 mm teacher/clone pair and 50.391 and 49.886 mJ for 3 mm. Each summed joint integral closed against independently evaluated potential change within 2.8e-16 J; 8- versus 16-point Gauss–Legendre differences were below the 1e-10 J check. Two focused regressions pass for path reversal, zero motion, paired design/reference identity and closure. This is gravity work along prescribed paths at zero payload, excluding approach, tracking, inertia, dissipation, electrical consumption, motor efficiency and repeated duty. It does not rank walls generally or establish hardware energy.
+
+### 2026-12-23 KST — AeroPyle WEB and APP read-only checkpoint
+
+Authenticated WEB review found 24 jobs and 17 issue reports. Job 646 remains a DRAFT with no quote or price shown; Job 619 remains the latest completed job. Issues 1 and 4 remain New and no report count or reply changed. No WEB job was submitted and no credit was spent. The Desktop guide still states Ubuntu 24.04 x86-64, 16 GB minimum GPU memory and host approval; APP approval, billing details and eligible cloud GPU remain unverified. No APP installation or cloud test was attempted.
