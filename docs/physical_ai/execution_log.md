@@ -18748,3 +18748,11 @@ Added a footprint query bound to the audited STEP, manifest and design hashes. O
 ### 2026-12-23 KST — Exact translated-path split audit
 
 Added an audit across the frozen clone's training source, registered development/held-out tasks and four additional arch-origin evaluations. Exact displacement-sequence fingerprints reveal 12 Cartesian placements in four path shapes: training 4/2 shapes, development 2/1, held-out 6/1. No exact translated path crosses a split boundary. The six held-out arch placements therefore test translation within one geometric command sequence, rather than six independent shapes. Two focused tests pass, including a translated training path relabeled with a different family name. The exact comparison does not detect rotations, reversals, resampling or approximate duplicates. No policy was trained and no new task simulation ran.
+
+### 2026-12-23 KST — Finite-resolution encoder pose readback
+
+Quantized retained joint states at 32 teacher/clone knots on four held-out translations and recomputed tool positions by forward kinematics. With ideal zero-phase 12-bit-per-turn grids, maximum apparent position shift was 0.670 mm and maximum goal error 0.985 mm; all 32 positions still met the 1 mm screen. At 16 bits, the shift fell to 0.040 mm, maximum goal error was 0.936 mm, and all 32 still passed. The 32-bit readback agreed within 1 nm. Two focused tests pass for ties, invalid resolution/angles, exact archive FK and convergence. This is an ideal static quantizer with no encoder phase, feedback, backlash, calibration, noise or vendor specification. The four routes share one shape and are not independent task families.
+
+### 2026-12-23 KST — AeroPyle gate refresh
+
+Read-only refresh found no new WEB activity: 24 jobs, #646 still DRAFT with no visible quote, #619 latest completed, and 17 issue reports with no status/reply changes. The Desktop guide remains dated Dec 8 and says APP requires host approval. Gmail showed the previously recorded Dec 22 response for resolved issue #12 and the Dec 18 combined leaderboard email; no APP approval was present in the searched Greneta mail. No job was launched, no cloud resource was provisioned and no credit was spent.

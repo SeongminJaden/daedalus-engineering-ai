@@ -1885,3 +1885,5 @@ The [signed gravity-work study](docs/physical_ai/pai-5-codesign.md#signed-gravit
 The [end-face stock preflight](docs/physical_ai/pai-5-codesign.md#circular-footprint-on-the-audited-tube-ends) measures circular footprint clearance on both ends of the source-hash-audited forearm blank. It leaves mating hardware and required edge ligament unspecified.
 
 The [Cartesian split audit](docs/physical_ai/dataset.md#translation-equivalent-cartesian-path-audit) checks exact translated copies across synthetic policy splits. Its current six held-out arch placements share one ordered path shape, so they measure placement transfer within that family rather than six independent task shapes.
+
+The [encoder pose-readback screen](docs/physical_ai/pai-4-demonstrations.md#cartesian-pose-readback-with-finite-resolution-joint-encoders) converts ideal finite-resolution joint readings back into tool positions. It measures static quantization sensitivity at frozen synthetic policy knots, not closed-loop controller performance.
