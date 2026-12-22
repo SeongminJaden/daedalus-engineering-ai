@@ -629,3 +629,17 @@ Applied the existing unloaded forearm section and distributed-beam model to ever
 Both peaks occurred for the long forearm with the clone policy, immediately after the 25 ms command update. Stress and deflection fell with longer holds in each design/policy pair, but this did not recover both task deadlines. These are instantaneous clamped-beam equilibria at 7,805 sampled states, driven by reconstructed rigid motion and archived commands. No vibration or deformation feedback is modeled, and there is no material allowable, continuous-time bound or hardware measurement. [Full time series and peak witnesses](embodiment-cartesian-shelf-structure-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_structure`.
+
+### Refining the governing structural peak by plant rate
+
+Refined the long-arm clone's 2× held-out shelf replay from the existing 400/800 Hz traces to 1,600 Hz, keeping the reference, controller, torque commands, geometry and load model fixed. Root stress and forearm-tip deflection reached their maxima on the right side of the same 25 ms torque update at each rate.
+
+| Plant rate | Peak root stress (kPa) | Peak tip deflection (µm) | Intermediate / final error (mm) |
+|---:|---:|---:|---:|
+| 400 Hz | 144.4784603 | 0.703029763 | 1.459096 / 1.003978 |
+| 800 Hz | 144.4784086 | 0.703029386 | 1.459642 / 1.004195 |
+| 1,600 Hz | 144.4783956 | 0.703029291 | 1.459777 / 1.004239 |
+
+The 800-to-1,600 Hz peak changes are −0.0131 Pa and −0.0952 pm, about one quarter of the preceding 400-to-800 Hz changes. The task still misses both 1 mm deadlines at 1,600 Hz, without clipping or a travel stop. This is a numerical consistency check for one sampled unloaded rigid-arm trajectory. It establishes no continuous-time structural bound, material allowable or hardware behavior. [Full refined states and peak reconstruction](embodiment-cartesian-shelf-peak-refinement-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_peak_refinement`.
