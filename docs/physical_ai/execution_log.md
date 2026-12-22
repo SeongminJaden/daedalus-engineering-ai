@@ -18132,3 +18132,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Closed-loop compensation](pai-4-demonstrations.md#early-payload-update-in-closed-loop) restored simulated release at tick 18 with the 0.1 mrad fit and zero latency. Next replay a one-command processing delay, using the same first-interval observations and estimate but applying it only from command three onward. Preserve the first two fixed-control commands and verify continuity.
 
 [Fixed contact](pai-2-compression.md#fixed-contact-height) passed on all broad patches but missed local deviations. Next compare contiguous footprint widths at common centers using the same stored depths or verified scenes. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Delayed adoption and contact width
+
+[One-period delay](pai-4-demonstrations.md#one-control-period-of-estimation-delay) retained release at tick 24. Next benchmark the actual bounded first-interval estimator on archived inputs against the 20.83 ms budget, excluding file loading. Keep timing separate from deterministic simulation digests and avoid hardware identifiers.
+
+[Contact width](pai-2-compression.md#contact-footprint-width) reduced total deviations but introduced ten when widening from 4 to 8 mm. Next isolate these ten transitions with paired source and export peak locations, testing whether a boundary peak explains the direction. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

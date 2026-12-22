@@ -7,7 +7,9 @@ SOURCE=("embodiment-behavior-clone-detour-composite-known-start-v1.json",
         "4db073a8678b1f1bc92d657ddd4b64c92cbf41fd69e5449c73726c244ffda673")
 
 
-def run(*, zero_integral=False, composite_controller=True, controller_payload_kg=.275, first_interval_fit=None):
+def run(*, zero_integral=False, composite_controller=True, controller_payload_kg=.275, first_interval_fit=None, fit_delay_ticks=0):
+    if fit_delay_ticks not in (0,1) or (fit_delay_ticks and first_interval_fit is None):
+        raise ValueError("Expected an immediate or one-command-delayed first interval fit")
     if not np.isfinite(controller_payload_kg) or controller_payload_kg < 0:
         raise ValueError("Invalid controller payload")
     hold=timing.timing.prior
@@ -46,12 +48,15 @@ def run(*, zero_integral=False, composite_controller=True, controller_payload_kg
     history=[]
     checks=[]
     calls=0
+    pending_mass=None
     def inverse(q,v,a):
-        nonlocal controller_payload_kg
+        nonlocal controller_payload_kg, pending_mass
         if first_interval_fit is not None and len(history)==1:
-            controller_payload_kg=first_interval_fit(initial[0],initial[1],history[0]["applied_nm"],q)
-            if not np.isfinite(controller_payload_kg) or controller_payload_kg < 0:
+            pending_mass=first_interval_fit(initial[0],initial[1],history[0]["applied_nm"],q)
+            if not np.isfinite(pending_mass) or pending_mass < 0:
                 raise ValueError("Invalid first-interval payload estimate")
+        if pending_mass is not None and len(history)==1+fit_delay_ticks:
+            controller_payload_kg=pending_mass
         if composite_controller:
             m,g,c=out.plant.plant_terms(arm,q,v,prop,controller_payload_kg)
             request=m@a+g+c
@@ -60,7 +65,7 @@ def run(*, zero_integral=False, composite_controller=True, controller_payload_kg
         history.append(dict(requested_nm=request.tolist(),demanded_acceleration_rad_s2=a.tolist()))
         if first_interval_fit is not None:
             history[-1]["controller_payload_kg"]=controller_payload_kg
-            if len(history)==2:
+            if len(history)==2+fit_delay_ticks:
                 history[-1]["update_state"]=dict(q_rad=q.tolist(),v_rad_s=v.tolist())
         return request
     def solve(arm,q,v,tau,density):

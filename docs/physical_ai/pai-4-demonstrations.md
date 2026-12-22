@@ -2184,3 +2184,18 @@ The first command retained the 250 g compensation on the 275 g simulated load. A
 The estimated controller completed the combined window at tick 18 with 0.355 mm error and 0.132 mm/s tool speed. It retained 6.344 N·m of hold torque headroom without clipping or integral saturation. This single simulated trajectory assumes immediate computation, exact torque and initial velocity, matched rigid dynamics and unrounded feedback outside the estimator. The result establishes no hardware timing guarantee.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_first_update` for the [fit receipt, command history and hold](embodiment-behavior-clone-detour-first-update-v1.json).
+
+### One control period of estimation delay
+
+We delayed adoption of the 275.702 g estimate by one 48 Hz period (20.83 ms). The controller retained 250 g compensation for the first two commands. We verified the archived estimator inputs at the first sample and reconstructed both position and velocity at the second sample. No second-interval observation entered the fit.
+
+| Compensation schedule | Outbound RMS (mm) | Release time from hold entry |
+| --- | ---: | ---: |
+| Known 275 g | 0.143 | 250 ms |
+| Estimate from command two | 0.560 | 375 ms |
+| Estimate from command three | 1.136 | 500 ms |
+| Fixed 250 g | 9.847 | Timeout at 1,500 ms |
+
+The delay added 125 ms to the time needed for release on this trajectory. The delayed replay ended at 0.359 mm error and 0.122 mm/s speed without torque clipping or integral saturation. We imposed the delay in simulation. Actual estimation runtime remains unmeasured.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_first_delay` for the [delayed commands and hold](embodiment-behavior-clone-detour-first-delay-v1.json).

@@ -513,3 +513,5 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Transfer to 20 remaining rollers](pai-2-compression.md#transfer-to-remaining-rollers) showed that every reduced set missed at least six of 14 full-fit failures. Same WEB 400 export, no new report.
 
 [Fixed contact height](pai-2-compression.md#fixed-contact-height) stayed within allowance on 23 broad patches, while 171 individual point probes exceeded it. Offline analysis of WEB 400 only.
+
+[Contact footprint width](pai-2-compression.md#contact-footprint-width) changed first-contact decisions on WEB 400. Halving lateral pitch preserved every decision. This offline analysis adds no service report.

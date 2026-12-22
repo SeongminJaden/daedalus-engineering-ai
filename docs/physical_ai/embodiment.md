@@ -3706,3 +3706,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [One-command payload fitting](pai-4-demonstrations.md#payload-identification-from-one-command) uses only the first two position readings, initial velocity and applied torque. The next experiment must preserve that first command when changing compensation.
 
 [Updating compensation after one command](pai-4-demonstrations.md#early-payload-update-in-closed-loop) restored simulated release under idealized timing. Test computation delay before treating the fit as an online control option.
+
+[One period of estimation delay](pai-4-demonstrations.md#one-control-period-of-estimation-delay) extended simulated hold time by 125 ms. Measure estimator runtime independently before choosing an adoption schedule.

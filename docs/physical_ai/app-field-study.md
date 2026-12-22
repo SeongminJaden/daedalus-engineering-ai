@@ -1049,3 +1049,5 @@ For a future APP export, compare all [three reduced sampling sets](pai-2-compres
 [Within-scene transfer](pai-2-compression.md#transfer-to-remaining-rollers) supports keeping 21 rays on every eligible APP patch. Record reduced-set misses against the full fit and exclude ownership mismatches from the denominator.
 
 Repeat the [fixed contact comparison](pai-2-compression.md#fixed-contact-height) on future APP exports. Score pointwise shifts and first contact separately using identical source offsets and owner checks.
+
+Use the [footprint sweep](pai-2-compression.md#contact-footprint-width) on future APP data at both lateral pitches and identical centers. Report newly introduced deviations separately from the total count.

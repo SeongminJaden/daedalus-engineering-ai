@@ -16262,3 +16262,19 @@ For a horizontal tool descending along negative Y, we compared the maximum sourc
 First-contact shifts ranged from −0.060 to +0.069 mm. Individual points crossed the allowance in both directions, with 114 earlier and 57 later. A flat tool can encounter the highest sample at nearly the expected height even when a narrow probe would encounter a different surface. These sampled heights omit between-ray geometry, tool compliance and contact forces.
 
 Run `python -m scripts.workcell_roller_contact artifacts/beta/complex-workcell-001` for [per-point shifts and patch maxima](workcell-roller-contact-v1.json).
+
+### Contact footprint width
+
+We placed each tool at nine lateral centers from −4 to +4 mm in 1 mm increments on each of 23 exact-name rollers. At each placement we sampled a contiguous lateral interval at 0.25 mm pitch and three axial offsets (−1, 0, +1 mm). Width zero retains the axial line. The first contact shift compares the highest export and source samples in the same footprint.
+
+| Width (mm) | Early by over 0.1 mm | Late by over 0.1 mm | Total outside allowance per 207 placements |
+| ---: | ---: | ---: | ---: |
+| 0 | 54 | 18 | 72 |
+| 1 | 54 | 17 | 71 |
+| 2 | 48 | 17 | 65 |
+| 4 | 32 | 16 | 48 |
+| 8 | 0 | 11 | 11 |
+
+All 11 deviations at 8 mm occurred at the two outermost centers. Widening from 4 to 8 mm introduced ten new deviations while removing others. Aggregate counts therefore conceal changes at individual placements. Halving lateral pitch to 0.125 mm changed shifts by at most 0.00470 mm and preserved all 1,035 threshold decisions. Axial coverage and contact forces remain unverified.
+
+Run `python -m scripts.workcell_roller_footprint artifacts/beta/complex-workcell-001` for [paired footprint shifts at both pitches](workcell-roller-footprint-v1.json).
