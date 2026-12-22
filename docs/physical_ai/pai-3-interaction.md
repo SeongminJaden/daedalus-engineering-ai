@@ -701,3 +701,11 @@ Applied independent ±0.2 mm width, height and wall offsets to both tube shapes.
 With independent offsets, the 2 mm ranking can reverse by as much as 37.06 kPa in stress and 0.0289 µm in tip deflection. At 4 mm, stress can reverse by 7.91 kPa while the taller section retains lower deflection in all 64 cross-corner comparisons. These counts enumerate endpoint combinations only; they do not assign manufacturing probabilities. There is no intermediate-dimension guarantee, dynamic rerun, strength allowable, fit check or physical measurement. [Corner responses and all paired witnesses](embodiment-cartesian-shelf-shape-tolerance-v1.json).
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_shape_tolerance`.
+
+### Do the selected tolerance reversals persist under closed-loop replay?
+
+Replayed the preselected 2 mm opposite-corner pair that had the largest frozen-load reversals, along with same-positive and same-negative offset controls. Both frozen long-arm policies used the same accepted shelf knots, 2× duration and 800 Hz integration; each perturbed design supplied its own mass/inertia and distributed beam loading. Across the opposite corners, 50.2 × 70.2 × 2.2 mm gives 218.553 kPa peak stress and 1.09785 µm tip deflection, while 39.8 × 79.8 × 1.8 mm gives 249.829 kPa and 1.11093 µm. Thus, the taller section's disadvantage persists dynamically, but is smaller than the frozen-load screen predicted: +31.276 kPa and +0.01307 µm. At matched +0.2 mm offsets the taller tube reduces stress/deflection by 8.118 kPa/0.17615 µm; at −0.2 mm the reductions are 9.516 kPa/0.21242 µm.
+
+All eight policy replays miss both 1 mm deadlines; there is no torque clipping or travel stop. The clone governs the structural maxima in all comparisons. This validates only two preselected opposite corners and two matched controls on one synthetic path. It does not estimate manufacturing probability or establish allowable strength, fit, other interior dimensions or another task. [Replay traces and matched witnesses](embodiment-cartesian-shelf-corner-replay-v1.json).
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_corner_replay`.
