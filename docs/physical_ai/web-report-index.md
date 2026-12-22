@@ -497,3 +497,5 @@ WEB 400 · [Reference availability](pai-2-compression.md#reference-availability-
 WEB 400 · [Deck-relative decomposition](pai-2-compression.md#roller-and-pin-changes-relative-to-the-deck) separates roller and pin surface changes. This extends the existing pin evidence.
 
 WEB 400 · [Constant shift control](pai-2-compression.md#constant-shift-test-on-web-400) rejects a uniform height correction for all three exact-name roller patches at 0.1 mm. Existing evidence only.
+
+WEB 400 · [Held-out roller rays](pai-2-compression.md#translation-fit-with-held-out-roller-rays) reject bounded translation on the three exact-name patches. Local analysis of the existing export.

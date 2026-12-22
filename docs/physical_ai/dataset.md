@@ -1578,3 +1578,5 @@ The [outbound pair](embodiment-behavior-clone-detour-composite-replay-v1.json) h
 [Paired hold failures](embodiment-behavior-clone-detour-composite-hold-v1.json) retain outbound state continuity, command histories and empty release states. Neither trajectory qualifies for a return leg.
 
 The [known-payload intervention](embodiment-behavior-clone-detour-composite-known-hold-v1.json) reuses both fixed-compensation arrivals. The historical known-from-start arm is a separate control with a different arrival.
+
+The [known-from-start pair](embodiment-behavior-clone-detour-composite-known-start-v1.json) preserves matched outbound initial conditions. Release and timeout terminate at different times. The 275 g value is privileged simulator information.

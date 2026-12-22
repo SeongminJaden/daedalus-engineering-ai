@@ -2061,3 +2061,20 @@ The ranking by final position error reversed. Neither corrected trajectory susta
 For comparison, the original arm with 275 g compensation from outbound start reproduced its archived release at tick 62. It entered the hold at a different state. This experiment assumes known payload and uses simulated gravity in scoring. A separate composite trial with compensation throughout the motion is needed for the timing comparison.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite_known_hold` for the [controlled intervention](embodiment-behavior-clone-detour-composite-known-hold-v1.json).
+
+### Known payload from the first command
+
+The ranking of the two forearms depends on the controller payload. With 250 g compensation and a 275 g load the composite reduced outbound RMS position error. Supplying 275 g from command zero reversed the ranking. Both controllers retained the same 2.5 mm stock geometry, starting state, reference and carried integral.
+
+| Metric with 275 g compensation throughout | Original | Composite |
+| --- | ---: | ---: |
+| Outbound RMS position error (mm) | 0.297 | 1.728 |
+| Arrival position error (mm) | 0.597 | 2.957 |
+| First command window (tick) | 12 | 31 |
+| First combined window (tick) | 62 | None by 72 |
+| Position error at termination (mm) | 0.339 | 0.771 |
+| Tool speed at termination (mm/s) | 0.563 | 1.267 |
+
+Termination times differ. The original released at tick 62. The composite exhausted the 1.5 s hold without satisfying the motion window. Neither hold clipped torque or reached an integral cap. A matched composite controller remains to be tested. The true simulated payload was supplied directly.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite_known_start` for [paired outbound traces and hold evidence](embodiment-behavior-clone-detour-composite-known-start-v1.json).

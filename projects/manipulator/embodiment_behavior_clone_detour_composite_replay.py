@@ -10,9 +10,9 @@ CONTROL = ("embodiment-behavior-clone-detour-payload-v1.json",
            "4f91824f1de8cf048cea6612420a6e288426d4077075ad86d8d2654321b89099")
 
 
-def study():
+def paired_motion(control_source, controller_payload_kg):
     fb,access=leg.hold.fb,leg.hold.access
-    controls=fb.dynamics.load(*CONTROL)
+    controls=fb.dynamics.load(*control_source)
     reference=controls["cases"]["2mm"]["275"]["motion"]
     verified=fb.dynamics.load(*SOURCE)
     composite=fb.dynamics.load(*plant.SOURCE)
@@ -49,7 +49,7 @@ def study():
                 return access.loaded.payload.acceleration(arm,q,v,tau,density,delta=delta,payload_kg=.275)
             M,G,C=plant.plant_terms(arm,q,v,case,.275,density=density)
             return np.linalg.solve(M,tau-G-C)
-        state,motion=access.loaded.simulate(arm,initial,refs,delta,solve,stand,steps=4,controller_payload_kg=.25,
+        state,motion=access.loaded.simulate(arm,initial,refs,delta,solve,stand,steps=4,controller_payload_kg=controller_payload_kg,
                                            controller_arm=ctrl,record_poses=True)
         final=leg.stop.mid.leg.observe(arm,state,target)
         if label=="original" and (motion!=reference["motion"] or final!=reference["arrival"] or applied!=reference["applied_commands_nm"]):
@@ -59,14 +59,18 @@ def study():
     if rows["original"]["applied_commands_nm"][0]!=rows["composite"]["applied_commands_nm"][0]:
         raise ValueError("First command differs before feedback divergence")
     return fb.bc.seal(dict(schema="daedalus.bc_detour_composite_replay.v1",source_sha256=SOURCE[1],
-        baseline_sha256=CONTROL[1],reference_sha256=leg.DETOUR[1],nominal_rigid_properties_sha256=receipt["rigid_properties_sha256"],
+        baseline_sha256=control_source[1],reference_sha256=leg.DETOUR[1],nominal_rigid_properties_sha256=receipt["rigid_properties_sha256"],
         initial_state=reference["initial_state"],frozen_integral_rad_s2=integral.tolist(),controller_sha256=fb.bc._digest(ctrl.model_dump(mode="json")),
         command_reference_sha256=fb.bc._digest([[x.tolist() for x in r] for r in refs]),
-        physical_payload_kg=.275,controller_payload_kg=.25,controller_wall_mm=2.5,controller_hz=48,plant_hz=192,
-        planned_updates=n,cases=rows,scope="Same closed-loop reference and controller, 275 g at TCP, 250 g fixed compensation. "
+        physical_payload_kg=.275,controller_payload_kg=controller_payload_kg,controller_wall_mm=2.5,controller_hz=48,plant_hz=192,
+        planned_updates=n,cases=rows,scope="Same closed-loop reference and controller, 275 g at TCP, "+f"{controller_payload_kg*1000:g} g fixed compensation. "
         "Applied torques may diverge with actual feedback. Nominal composite in original kinematic frames; "
         "clearance is the existing outer-box diagnostic, including a full-length stock proxy. No contact forces, "
         "sampled redesigned structural loads, hold qualification or physical attachment validation."))
+
+
+def study():
+    return paired_motion(CONTROL,.25)
 
 
 if __name__=="__main__":

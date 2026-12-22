@@ -1033,3 +1033,5 @@ Future APP control only · Apply the [WEB 400 availability criteria](pai-2-compr
 Future APP control only · Retain both [deck-relative vectors](pai-2-compression.md#roller-and-pin-changes-relative-to-the-deck) at matching offsets, with exact-name and suffix controls separated.
 
 Future APP control only · Preserve the nine signed depth changes per site for the [constant shift test](pai-2-compression.md#constant-shift-test-on-web-400).
+
+Future APP control only · Freeze the [nine-ray translation fit](pai-2-compression.md#translation-fit-with-held-out-roller-rays) before evaluating the twelve outer rays.

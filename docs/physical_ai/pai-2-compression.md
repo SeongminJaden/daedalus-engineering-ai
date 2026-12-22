@@ -16149,3 +16149,18 @@ For each nine-ray vector we fitted the constant vertical translation minimizing 
 No constant offset brought every differential ray within 0.1 mm. All three exact-name roller patches exceeded that threshold even after independent recentering. Their variation along X exceeded 0.20 mm while variation along Z stayed below 0.002 mm. The result rules out a uniform height correction at this tolerance. Lateral displacement and altered surface profiles can both change these depths.
 
 Run `python -m scripts.workcell_roller_shift` for the [extremal rays and feasible intervals](workcell-roller-shift-v1.json).
+
+### Translation fit with held-out roller rays
+
+We translated each source roller profile by up to 2 mm along X and allowed an unrestricted vertical offset. For fixed X translation the optimal vertical offset is the midpoint of the extreme depth differences. The polygonal profile makes the residuals piecewise linear. We evaluated profile breakpoints and pairwise crossings to minimize the maximum absolute residual.
+
+| Roller | Fitted X (mm) | Central peak (mm) | Held-out peak (mm) | All-ray refit peak (mm) |
+| --- | ---: | ---: | ---: | ---: |
+| 13 | 0.584 | 0.028 | 0.283 | 0.159 |
+| 17 | 0.949 | 0.004 | 0.578 | 0.159 |
+| 23 | 0.949 | 0.004 | 0.508 | 0.125 |
+| 12, suffix control | 0.000 | 0.012 | 0.228 | 0.147 |
+
+Each central nine-ray fit passed 0.1 mm. Freezing that fit and testing 12 additional rays at X offsets ±4 and ±8 mm exposed discrepancies at every site. A separate fit to all 21 rays also exceeded 0.1 mm. The bounded translation model is insufficient. Rotation and local surface changes remain possible explanations.
+
+Run `python -m scripts.workcell_roller_translation artifacts/beta/complex-workcell-001` for [fits and signed residuals](workcell-roller-translation-v1.json).

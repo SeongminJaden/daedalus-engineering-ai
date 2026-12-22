@@ -3690,3 +3690,5 @@ All four [returns with online compensation](pai-4-demonstrations.md#return-with-
 The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) separates lower outbound tracking error from successful settling. Both arms exhausted their hold budgets.
 
 [Correcting payload at hold entry](pai-4-demonstrations.md#known-payload-at-hold-entry) reverses the position-error ranking while leaving both release failures intact.
+
+[Known payload from command zero](pai-4-demonstrations.md#known-payload-from-the-first-command) reverses the forearm tracking ranking while controller geometry remains fixed.
