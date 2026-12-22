@@ -18756,3 +18756,7 @@ Quantized retained joint states at 32 teacher/clone knots on four held-out trans
 ### 2026-12-23 KST — AeroPyle gate refresh
 
 Read-only refresh found no new WEB activity: 24 jobs, #646 still DRAFT with no visible quote, #619 latest completed, and 17 issue reports with no status/reply changes. The Desktop guide remains dated Dec 8 and says APP requires host approval. Gmail showed the previously recorded Dec 22 response for resolved issue #12 and the Dec 18 combined leaderboard email; no APP approval was present in the searched Greneta mail. No job was launched, no cloud resource was provisioned and no credit was spent.
+
+### 2026-12-23 KST — Static TCP force ball under joint torque limits
+
+Computed the all-direction base-frame force radius at four frozen knots for both 2/3 mm forearms and teacher/clone references, including modeled arm gravity and the registered ±10 N·m joint clamps. The minimum across poses was 16.687 N for 2 mm and 16.279 N for 3 mm; the final-knot shoulder limited each pair. A finite-difference FK check recovered the boundary and a 0.1% larger witness exceeded the clamp in all 16 cases. Two focused tests passed. This is one static actuator-only screen with no external couple, payload, contact, structural allowable, duty rating or interpolation between knots; it is not evidence that either arm can safely sustain that force.
