@@ -49,6 +49,8 @@ A [frozen-motion wall sweep](docs/physical_ai/embodiment.md#wall-thickness-trade
 
 The [section-specific task replay](docs/physical_ai/embodiment.md#task-replay-with-thinner-walls) confirms the same 28 sampled points stay within 5 mm for all nine length-and-wall combinations. This is kinematic command replay with recomputed torque, not deformation-coupled motion or hardware evidence.
 
+The [strength-basis screen](docs/physical_ai/embodiment.md#coupon-strength-reference-and-design-allowable) finds traceable AlSi10Mg coupon yield references, but the forearms have no registered machine, orientation or qualified part allowable. Their design factors of safety remain unassessed.
+
 A [closed-loop simulation](docs/physical_ai/pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) tracks both references on [two forearm lengths](docs/physical_ai/pai-4-demonstrations.md#forearm-length-and-policy-interaction) under a common Cartesian goal. Across [two starting positions](docs/physical_ai/pai-4-demonstrations.md#forearm-length-at-two-origins), shortening the forearm by 20 mm reduced simulated endpoint error by 13.4 to 14.2 µm for both references.
 
 A [gravity calculation](docs/physical_ai/pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) estimates forearm stress and tool displacement at all eight endpoints. A [wall thickness study](docs/physical_ai/pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) compares six forearm designs at fixed poses, followed by a [dynamic replay with a 3 mm wall](docs/physical_ai/pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall).

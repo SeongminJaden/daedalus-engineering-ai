@@ -58,6 +58,8 @@ The [wall-thickness sweep](embodiment-development-wall-screen-v1.json) applies 4
 
 The [wall replay archive](embodiment-development-wall-replay-v1.json) evaluates the nine section-specific runs on the same demonstration and preserves task rows, dynamics and structural row matches. Require 28 samples per design and verify that selected poses, policy, target and sample pairing agree before transferring a beam response. These are kinematic replays: torque and deflection do not feed back into commanded motion.
 
+The [strength-basis archive](embodiment-development-strength-basis-v1.json) links each wall-replay design digest to traceable printed-material coupon records. Keep coupon yield references distinct from part allowables: machine, orientation and a qualified part allowable are absent, so design factors of safety remain null. Preserve the unassessed endpoint states.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

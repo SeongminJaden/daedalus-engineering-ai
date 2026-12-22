@@ -1,0 +1,235 @@
+{
+  "content_sha256": "b742608e4e9482128c2a454ea72c80796dea34f221f72dae25c2cd875c7fa6af",
+  "references": {
+    "alsi10mg_slm_eos_m290/axis_x": {
+      "document_title": "EOS Aluminium AlSi10Mg Material Data Sheet, mechanical properties, as manufactured state",
+      "document_url": "https://www.eos.info/var/assets/03_system-related-assets/material-related-contents/metal-materials-and-examples/metal-material-datasheet/aluminium/material_datasheet_eos_aluminium-alsi10mg_en_web.pdf",
+      "machine": "EOS M 290, 30 micrometre layer, argon, MaterialSet AlSi10Mg_FlexM291 2.01",
+      "recorded_on": "2026-09-04",
+      "reported_as": "horizontal: yield 270 MPa, UTS 450 MPa, elongation 10.2 %, 108 samples",
+      "standard": "ISO 6892-1 B10 on machined turned samples",
+      "yield_pa": 270000000.0
+    },
+    "alsi10mg_slm_eos_m290/axis_z": {
+      "document_title": "EOS Aluminium AlSi10Mg Material Data Sheet, mechanical properties, as manufactured state",
+      "document_url": "https://www.eos.info/var/assets/03_system-related-assets/material-related-contents/metal-materials-and-examples/metal-material-datasheet/aluminium/material_datasheet_eos_aluminium-alsi10mg_en_web.pdf",
+      "machine": "EOS M 290, 30 micrometre layer, argon, MaterialSet AlSi10Mg_FlexM291 2.01",
+      "recorded_on": "2026-09-04",
+      "reported_as": "vertical: yield 230 MPa, UTS 460 MPa, elongation 6.3 %, 261 samples",
+      "standard": "ISO 6892-1 B10 on machined turned samples",
+      "yield_pa": 230000000.0
+    },
+    "alsi10mg_slm_renam500/axis_x": {
+      "document_title": "RenAM 500 series material data sheet, Aluminium AlSi10Mg, properties of additively manufactured components, as built",
+      "document_url": "https://www.renishaw.com/resourcecentre/download/data-sheet-renam-500-series-aluminium-alsi10mg-material-data-sheet--138868",
+      "machine": "Renishaw RenAM 500 series, 30 micrometre layer, continuous wave, single laser per part, stripe scan",
+      "recorded_on": "2026-09-04",
+      "reported_as": "horizontal (XY): UTS 424 +/- 4 MPa, yield 283 +/- 4 MPa, modulus 72 +/- 2 GPa, elongation 10 +/- 1 %",
+      "standard": "ASTM E8 at ambient temperature, machined before testing, 16 samples",
+      "yield_pa": 283000000.0
+    },
+    "alsi10mg_slm_renam500/axis_z": {
+      "document_title": "RenAM 500 series material data sheet, Aluminium AlSi10Mg, properties of additively manufactured components, as built",
+      "document_url": "https://www.renishaw.com/resourcecentre/download/data-sheet-renam-500-series-aluminium-alsi10mg-material-data-sheet--138868",
+      "machine": "Renishaw RenAM 500 series, 30 micrometre layer, continuous wave, single laser per part, stripe scan",
+      "recorded_on": "2026-09-04",
+      "reported_as": "vertical (Z): UTS 442 +/- 9 MPa, yield 263 +/- 8 MPa, modulus 70 +/- 5 GPa, elongation 6 +/- 1 %",
+      "standard": "ASTM E8 at ambient temperature, machined before testing, 16 samples",
+      "yield_pa": 263000000.0
+    }
+  },
+  "rows": [
+    {
+      "assessed_interior_ticks": 26,
+      "coupon_yield_to_peak_normal_demand": {
+        "alsi10mg_slm_eos_m290/axis_x": 2943.184209252807,
+        "alsi10mg_slm_eos_m290/axis_z": 2507.1569189931315,
+        "alsi10mg_slm_renam500/axis_x": 3084.893078587201,
+        "alsi10mg_slm_renam500/axis_z": 2866.8794334573636
+      },
+      "design_allowable_pa": null,
+      "design_factor_of_safety": null,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "governing_step": 4,
+      "material_id": "alsi10mg_slm",
+      "peak_absolute_root_normal_stress_pa": 91737.37720906893,
+      "unassessed_ticks": [
+        0,
+        27
+      ],
+      "wall_mm": 4
+    },
+    {
+      "assessed_interior_ticks": 26,
+      "coupon_yield_to_peak_normal_demand": {
+        "alsi10mg_slm_eos_m290/axis_x": 2421.497342556849,
+        "alsi10mg_slm_eos_m290/axis_z": 2062.75699551139,
+        "alsi10mg_slm_renam500/axis_x": 2538.0879553466234,
+        "alsi10mg_slm_renam500/axis_z": 2358.717781823894
+      },
+      "design_allowable_pa": null,
+      "design_factor_of_safety": null,
+      "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "forearm_change_m": -0.02,
+      "governing_step": 4,
+      "material_id": "alsi10mg_slm",
+      "peak_absolute_root_normal_stress_pa": 111501.25802529608,
+      "unassessed_ticks": [
+        0,
+        27
+      ],
+      "wall_mm": 3
+    },
+    {
+      "assessed_interior_ticks": 26,
+      "coupon_yield_to_peak_normal_demand": {
+        "alsi10mg_slm_eos_m290/axis_x": 1777.8105186867706,
+        "alsi10mg_slm_eos_m290/axis_z": 1514.4311825850268,
+        "alsi10mg_slm_renam500/axis_x": 1863.4088029198372,
+        "alsi10mg_slm_renam500/axis_z": 1731.7191348689653
+      },
+      "design_allowable_pa": null,
+      "design_factor_of_safety": null,
+      "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "forearm_change_m": -0.02,
+      "governing_step": 4,
+      "material_id": "alsi10mg_slm",
+      "peak_absolute_root_normal_stress_pa": 151872.20300588786,
+      "unassessed_ticks": [
+        0,
+        27
+      ],
+      "wall_mm": 2
+    },
+    {
+      "assessed_interior_ticks": 26,
+      "coupon_yield_to_peak_normal_demand": {
+        "alsi10mg_slm_eos_m290/axis_x": 2652.1670857091453,
+        "alsi10mg_slm_eos_m290/axis_z": 2259.2534433818646,
+        "alsi10mg_slm_renam500/axis_x": 2779.864019465512,
+        "alsi10mg_slm_renam500/axis_z": 2583.407198301871
+      },
+      "design_allowable_pa": null,
+      "design_factor_of_safety": null,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "governing_step": 4,
+      "material_id": "alsi10mg_slm",
+      "peak_absolute_root_normal_stress_pa": 101803.54075535422,
+      "unassessed_ticks": [
+        0,
+        27
+      ],
+      "wall_mm": 4
+    },
+    {
+      "assessed_interior_ticks": 26,
+      "coupon_yield_to_peak_normal_demand": {
+        "alsi10mg_slm_eos_m290/axis_x": 2197.4151848882952,
+        "alsi10mg_slm_eos_m290/axis_z": 1871.8721945344737,
+        "alsi10mg_slm_renam500/axis_x": 2303.216656753287,
+        "alsi10mg_slm_renam500/axis_z": 2140.4451615763764
+      },
+      "design_allowable_pa": null,
+      "design_factor_of_safety": null,
+      "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+      "forearm_change_m": 0.0,
+      "governing_step": 4,
+      "material_id": "alsi10mg_slm",
+      "peak_absolute_root_normal_stress_pa": 122871.63657409846,
+      "unassessed_ticks": [
+        0,
+        27
+      ],
+      "wall_mm": 3
+    },
+    {
+      "assessed_interior_ticks": 26,
+      "coupon_yield_to_peak_normal_demand": {
+        "alsi10mg_slm_eos_m290/axis_x": 1626.3196742878583,
+        "alsi10mg_slm_eos_m290/axis_z": 1385.3834262452126,
+        "alsi10mg_slm_renam500/axis_x": 1704.6239549017182,
+        "alsi10mg_slm_renam500/axis_z": 1584.1558308803953
+      },
+      "design_allowable_pa": null,
+      "design_factor_of_safety": null,
+      "design_sha256": "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+      "forearm_change_m": 0.0,
+      "governing_step": 4,
+      "material_id": "alsi10mg_slm",
+      "peak_absolute_root_normal_stress_pa": 166019.02090265806,
+      "unassessed_ticks": [
+        0,
+        27
+      ],
+      "wall_mm": 2
+    },
+    {
+      "assessed_interior_ticks": 26,
+      "coupon_yield_to_peak_normal_demand": {
+        "alsi10mg_slm_eos_m290/axis_x": 2400.182278745675,
+        "alsi10mg_slm_eos_m290/axis_z": 2044.5997189315008,
+        "alsi10mg_slm_renam500/axis_x": 2515.746610685281,
+        "alsi10mg_slm_renam500/axis_z": 2337.9553307781944
+      },
+      "design_allowable_pa": null,
+      "design_factor_of_safety": null,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "forearm_change_m": 0.02,
+      "governing_step": 4,
+      "material_id": "alsi10mg_slm",
+      "peak_absolute_root_normal_stress_pa": 112491.45633268356,
+      "unassessed_ticks": [
+        0,
+        27
+      ],
+      "wall_mm": 4
+    },
+    {
+      "assessed_interior_ticks": 26,
+      "coupon_yield_to_peak_normal_demand": {
+        "alsi10mg_slm_eos_m290/axis_x": 2002.0920828450146,
+        "alsi10mg_slm_eos_m290/axis_z": 1705.4858483494568,
+        "alsi10mg_slm_renam500/axis_x": 2098.489109056071,
+        "alsi10mg_slm_renam500/axis_z": 1950.1859918082919
+      },
+      "design_allowable_pa": null,
+      "design_factor_of_safety": null,
+      "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+      "forearm_change_m": 0.02,
+      "governing_step": 4,
+      "material_id": "alsi10mg_slm",
+      "peak_absolute_root_normal_stress_pa": 134858.93197096328,
+      "unassessed_ticks": [
+        0,
+        27
+      ],
+      "wall_mm": 3
+    },
+    {
+      "assessed_interior_ticks": 26,
+      "coupon_yield_to_peak_normal_demand": {
+        "alsi10mg_slm_eos_m290/axis_x": 1493.4323722670367,
+        "alsi10mg_slm_eos_m290/axis_z": 1272.1831319311796,
+        "alsi10mg_slm_renam500/axis_x": 1565.3383753761905,
+        "alsi10mg_slm_renam500/axis_z": 1454.7137552082618
+      },
+      "design_allowable_pa": null,
+      "design_factor_of_safety": null,
+      "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+      "forearm_change_m": 0.02,
+      "governing_step": 4,
+      "material_id": "alsi10mg_slm",
+      "peak_absolute_root_normal_stress_pa": 180791.58120172448,
+      "unassessed_ticks": [
+        0,
+        27
+      ],
+      "wall_mm": 2
+    }
+  ],
+  "schema": "daedalus.inspection_strength_basis.v1",
+  "scope": "Coupon tensile yields divided by sampled peak absolute normal stress are descriptive reference ratios. Candidate manufacturing machine, orientation, part-specific guaranteed allowable and compression/fatigue/buckling criteria are unregistered. No design safety factor or qualification. No external source re-verification.",
+  "source_sha256": "20a94b4fc335884f0a492c41c4acbe68dd0c1d9c6f74d007f5237f1f45020059"
+}

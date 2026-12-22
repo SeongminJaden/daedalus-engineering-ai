@@ -179,6 +179,10 @@ The [section-specific replay archive](embodiment-development-wall-replay-v1.json
 
 All 234 interior torque estimates across the nine variants meet the illustrative 10 N·m bound; the 18 endpoint dynamic responses remain unassessed. The kinematic integrator does not use torque or beam deflection to update pose, and there is no motor model, link compliance, structural allowable or hardware trial. This verifies dataset and calculation continuity for the thinner sections; it does not validate real thin-wall task tracking. Reproduce with `python -m projects.manipulator.embodiment_development_wall_replay` and check with `python -m pytest -q tests/test_embodiment_development_wall_replay.py`.
 
+### Coupon strength reference and design allowable
+
+The [strength-basis archive](embodiment-development-strength-basis-v1.json) joins each of the nine replay designs to the existing AlSi10Mg printed-material records by exact design digest. Stored tensile coupon yield references range from 230 to 283 MPa across the EOS M 290 and Renishaw RenAM 500 records and their listed orientations. The maximum sampled root normal-stress demand is 0.181 MPa for the 185.46 mm, 2 mm-wall forearm. Coupon-to-demand ratios are descriptive comparisons only: neither data sheet states a guaranteed minimum, and the candidate has no registered printer, build orientation, qualified part allowable, or validated compression, fatigue, buckling and defect criteria. Therefore the archive deliberately keeps all nine design allowables and factors of safety null. Do not interpret the large coupon ratios as structural qualification. Reproduce with `python -m projects.manipulator.embodiment_development_strength_basis` and check with `python -m pytest -q tests/test_embodiment_development_strength_basis.py`.
+
 ## Independent Cartesian targets
 
 ```sh
