@@ -657,3 +657,11 @@ Held the long-arm clone's accepted shelf knots, 2× timing, controller gains, co
 Both plant rates give the same fail verdict: no wall meets either 1 mm deadline pair, and no run clips torque or hits a travel stop. Thinning reduces mass and requested torque while increasing modeled stress, deflection and waypoint error. This is one frozen policy and shelf path at one timing, with unloaded rigid-body feedback and instantaneous beam response. No strength allowable, fatigue assessment or hardware behavior is established. [Full design hashes, traces and structural witnesses](embodiment-cartesian-shelf-wall-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_wall`.
+
+### Does the wall effect depend on arm length and frozen policy?
+
+Expanded the same held-out shelf protocol to the full 2 × 2 × 3 arm-length, frozen-policy and wall-thickness roster. Each 2/3/4 mm comparison holds that record's route, knots, controller and 2× duration fixed; each length/policy pair retains its independently registered reference and duration. Six cells reuse verified archives and six use new replay. All 12 cells miss both post-start 1 mm deadlines at 400 and 800 Hz, with no clipping or travel stop. Moving from 4 to 2 mm reduces requested torque in every pair but increases both waypoint errors, beam stress and tip displacement. At 800 Hz, peak root stress rises by 84.98/85.16 kPa for short teacher/clone and 92.16/92.43 kPa for long teacher/clone. Tip deflection rises by 0.287/0.287 µm and 0.495/0.496 µm, respectively. Thus, in this sample the longer arm has a larger wall-thinning penalty, while the policy-dependent difference is small and not a general ranking. No material allowable is registered.
+
+This is a factorial contrast over one synthetic held-out route per record, not a population estimate. The rigid tracking and one-way clamped-beam model omit contact, deformation feedback, vibration, continuous-time guarantees and hardware. [Archive with all paired hashes and contrasts](embodiment-cartesian-shelf-wall-factorial-v1.json).
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_wall_factorial`.
