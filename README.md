@@ -29,6 +29,8 @@ behind each result.
 
 An [independently authored held-out shelf path](docs/physical_ai/pai-3-interaction.md#retargeting-an-independent-cartesian-waypoint-path) changes forearm length by ±20 mm. Reusing the reference joint angles misses the Cartesian points by about 20 mm; sequential IK reaches all three within the 1 mm knot limit and the illustrative 10 N·m static screen. Unreachable targets remain explicit failures. Motion continuity, collision and dynamic feasibility are still open.
 
+Before policy comparisons, the [cross-file dataset audit](docs/physical_ai/dataset.md#cross-file-split-audit) checks that source demos and derived evaluations retain the same trajectory group and split. The archived 24 demo/policy rows resolve to one held-out synthetic path, so they are not counted as independent tasks.
+
 A [closed-loop simulation](docs/physical_ai/pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) tracks both references on [two forearm lengths](docs/physical_ai/pai-4-demonstrations.md#forearm-length-and-policy-interaction) under a common Cartesian goal. Across [two starting positions](docs/physical_ai/pai-4-demonstrations.md#forearm-length-at-two-origins), shortening the forearm by 20 mm reduced simulated endpoint error by 13.4 to 14.2 µm for both references.
 
 A [gravity calculation](docs/physical_ai/pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) estimates forearm stress and tool displacement at all eight endpoints. A [wall thickness study](docs/physical_ai/pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) compares six forearm designs at fixed poses, followed by a [dynamic replay with a 3 mm wall](docs/physical_ai/pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall).

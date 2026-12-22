@@ -14,7 +14,20 @@ The [multi-waypoint path-transfer archive](embodiment-cartesian-path-transfer-v1
 
 The [input](embodiment-demo-v1.json) specifies one complete trajectory with 1–1,000 positions in metres in the arm base frame. Timestamps in seconds must increase strictly from a nonnegative start. The loader requires synthetic provenance, a declared creator and method, and permission for static evaluation. Review provenance and rights independently before accepting external data. A matching digest checks integrity only.
 
-For the content digest, remove the top-level `content_sha256` field and hash the UTF-8 encoding of Python `json.dumps(doc, sort_keys=True, separators=(",", ":"))` using SHA-256. The [output](embodiment-demo-evaluation-v1.jsonl) also identifies the original file bytes. Keep all rows with the same `trajectory_group_id` together. This key covers frame, units and ordered samples and survives a change of split label. Use `--expect-split` to reject an unexpected assignment. The loader evaluates one file at a time. Cross-file split auditing remains open.
+For the content digest, remove the top-level `content_sha256` field and hash the UTF-8 encoding of Python `json.dumps(doc, sort_keys=True, separators=(",", ":"))` using SHA-256. The [output](embodiment-demo-evaluation-v1.jsonl) also identifies the original file bytes. Keep all rows with the same `trajectory_group_id` together. This key covers frame, units and ordered samples and survives a change of split label. Use `--expect-split` to reject an unexpected assignment. The loader evaluates one file at a time; run the [cross-file split audit](#cross-file-split-audit) to check multiple source demos and derived evaluation files together.
+
+#### Cross-file split audit
+
+The audit joins demonstration sources to their derived rows by the canonical `trajectory_group_id` and source-file digest. It rejects cross-split copies of the same ordered trajectory, conflicting output split labels, unknown sources/groups, invalid sample pairing, and malformed JSONL. Same-split copies count as one independent group. The report records source and output file hashes; it verifies lineage and partition inheritance, not evaluation scores or checkpoint identity.
+
+```sh
+python -m projects.manipulator.embodiment_demo_split_audit \
+  docs/physical_ai/embodiment-demo-v1.json \
+  --output docs/physical_ai/embodiment-demo-evaluation-v1.jsonl \
+  --output docs/physical_ai/embodiment-policy-evaluation-v1.jsonl
+```
+
+On the archived sample, one held-out trajectory yielded 12 demo-evaluation rows and 12 synthetic-policy rows. The audit found no duplicate source and no split conflicts. These 24 records are paired observations from one synthetic trajectory, not 24 independent task examples.
 
 ### Frozen controller evaluation v1
 
