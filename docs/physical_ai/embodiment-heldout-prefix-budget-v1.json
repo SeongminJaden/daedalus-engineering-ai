@@ -1,0 +1,987 @@
+{
+  "cases": [
+    {
+      "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "length_m": 0.14546153846153848,
+      "minimum_rating_for_both_nm": [
+        2.539508584134029,
+        3.493589295877398,
+        null,
+        null
+      ],
+      "policies": {
+        "clone": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.539508584134029,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+                "sample": 0,
+                "signed_nm": 2.539508584134029
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.49230468121605,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+                "sample": 1,
+                "signed_nm": 3.49230468121605
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ],
+        "teacher": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.537354847047822,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+                "sample": 0,
+                "signed_nm": 2.537354847047822
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.493589295877398,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+                "sample": 1,
+                "signed_nm": 3.493589295877398
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ]
+      },
+      "wall_mm": 2
+    },
+    {
+      "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "length_m": 0.14546153846153848,
+      "minimum_rating_for_both_nm": [
+        2.6464697202610115,
+        3.6705316979378124,
+        null,
+        null
+      ],
+      "policies": {
+        "clone": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.6464697202610115,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+                "sample": 0,
+                "signed_nm": 2.6464697202610115
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.6691543754027074,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+                "sample": 1,
+                "signed_nm": 3.6691543754027074
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ],
+        "teacher": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.644157904266942,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+                "sample": 0,
+                "signed_nm": 2.644157904266942
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.6705316979378124,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+                "sample": 1,
+                "signed_nm": 3.6705316979378124
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ]
+      },
+      "wall_mm": 3
+    },
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "length_m": 0.14546153846153848,
+      "minimum_rating_for_both_nm": [
+        2.749541360528831,
+        3.8410398308323934,
+        null,
+        null
+      ],
+      "policies": {
+        "clone": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.749541360528831,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+                "sample": 0,
+                "signed_nm": 2.749541360528831
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.839573171618941,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+                "sample": 1,
+                "signed_nm": 3.839573171618941
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ],
+        "teacher": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.747077213950821,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+                "sample": 0,
+                "signed_nm": 2.747077213950821
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.8410398308323934,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+                "sample": 1,
+                "signed_nm": 3.8410398308323934
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ]
+      },
+      "wall_mm": 4
+    },
+    {
+      "design_sha256": "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+      "length_m": 0.16546153846153847,
+      "minimum_rating_for_both_nm": [
+        2.4907251706706095,
+        3.4960778650373285,
+        null,
+        null
+      ],
+      "policies": {
+        "clone": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.4907251706706095,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+                "sample": 0,
+                "signed_nm": 2.4907251706706095
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.4947164582205383,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+                "sample": 1,
+                "signed_nm": 3.4947164582205383
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ],
+        "teacher": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.488139274874297,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+                "sample": 0,
+                "signed_nm": 2.488139274874297
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.4960778650373285,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+                "sample": 1,
+                "signed_nm": 3.4960778650373285
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ]
+      },
+      "wall_mm": 2
+    },
+    {
+      "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+      "length_m": 0.16546153846153847,
+      "minimum_rating_for_both_nm": [
+        2.6023300346381593,
+        3.6912906993473076,
+        null,
+        null
+      ],
+      "policies": {
+        "clone": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.6023300346381593,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+                "sample": 0,
+                "signed_nm": 2.6023300346381593
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.689817297470346,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+                "sample": 1,
+                "signed_nm": 3.689817297470346
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ],
+        "teacher": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.599528154877977,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+                "sample": 0,
+                "signed_nm": 2.599528154877977
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.6912906993473076,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+                "sample": 1,
+                "signed_nm": 3.6912906993473076
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ]
+      },
+      "wall_mm": 3
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "length_m": 0.16546153846153847,
+      "minimum_rating_for_both_nm": [
+        2.7098765399159808,
+        3.879404885136924,
+        null,
+        null
+      ],
+      "policies": {
+        "clone": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.7098765399159808,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+                "sample": 0,
+                "signed_nm": 2.7098765399159808
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.8778235607474336,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+                "sample": 1,
+                "signed_nm": 3.8778235607474336
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ],
+        "teacher": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.7068665301542505,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+                "sample": 0,
+                "signed_nm": 2.7068665301542505
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.879404885136924,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+                "sample": 1,
+                "signed_nm": 3.879404885136924
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 3,
+            "witnesses": []
+          },
+          {
+            "first_unassessed": {
+              "sample": 2,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ]
+      },
+      "wall_mm": 4
+    },
+    {
+      "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+      "length_m": 0.18546153846153846,
+      "minimum_rating_for_both_nm": [
+        2.4381851294141974,
+        3.4902591714077182,
+        4.580787945555612,
+        null
+      ],
+      "policies": {
+        "clone": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.4381851294141974,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+                "sample": 0,
+                "signed_nm": 2.4381851294141974
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.488825639028537,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+                "sample": 1,
+                "signed_nm": 3.488825639028537
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 4.579583427643089,
+            "sites": 3,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+                "sample": 2,
+                "signed_nm": 4.579583427643089
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 3,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ],
+        "teacher": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.4351667555382943,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+                "sample": 0,
+                "signed_nm": 2.4351667555382943
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.4902591714077182,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+                "sample": 1,
+                "signed_nm": 3.4902591714077182
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 4.580787945555612,
+            "sites": 3,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+                "sample": 2,
+                "signed_nm": 4.580787945555612
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 3,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ]
+      },
+      "wall_mm": 2
+    },
+    {
+      "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+      "length_m": 0.18546153846153846,
+      "minimum_rating_for_both_nm": [
+        2.55219495262591,
+        3.7015240673390037,
+        4.875977439682389,
+        null
+      ],
+      "policies": {
+        "clone": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.55219495262591,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+                "sample": 0,
+                "signed_nm": 2.55219495262591
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.6999588613790184,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+                "sample": 1,
+                "signed_nm": 3.6999588613790184
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 4.874678207794776,
+            "sites": 3,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+                "sample": 2,
+                "signed_nm": 4.874678207794776
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 3,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ],
+        "teacher": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.548894413809638,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+                "sample": 0,
+                "signed_nm": 2.548894413809638
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.7015240673390037,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+                "sample": 1,
+                "signed_nm": 3.7015240673390037
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 4.875977439682389,
+            "sites": 3,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+                "sample": 2,
+                "signed_nm": 4.875977439682389
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 3,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ]
+      },
+      "wall_mm": 3
+    },
+    {
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "length_m": 0.18546153846153846,
+      "minimum_rating_for_both_nm": [
+        2.6620589640844687,
+        3.9051066034182425,
+        5.160432770386374,
+        null
+      ],
+      "policies": {
+        "clone": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.6620589640844687,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+                "sample": 0,
+                "signed_nm": 2.6620589640844687
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.9034145120076635,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+                "sample": 1,
+                "signed_nm": 3.9034145120076635
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 5.159042268668221,
+            "sites": 3,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+                "sample": 2,
+                "signed_nm": 5.159042268668221
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 3,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ],
+        "teacher": [
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 2.658486520871114,
+            "sites": 1,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+                "sample": 0,
+                "signed_nm": 2.658486520871114
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 3.9051066034182425,
+            "sites": 2,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+                "sample": 1,
+                "signed_nm": 3.9051066034182425
+              }
+            ]
+          },
+          {
+            "first_unassessed": null,
+            "minimum_rating_nm": 5.160432770386374,
+            "sites": 3,
+            "witnesses": [
+              {
+                "joint": "j2_shoulder",
+                "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+                "sample": 2,
+                "signed_nm": 5.160432770386374
+              }
+            ]
+          },
+          {
+            "first_unassessed": {
+              "sample": 3,
+              "status": "outside_reach_bound"
+            },
+            "minimum_rating_nm": null,
+            "sites": 4,
+            "witnesses": []
+          }
+        ]
+      },
+      "wall_mm": 4
+    }
+  ],
+  "parent_output_limits_nm": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "parent_sha256": "cb81d5664947d17fe4a9cd0740a3c4b523571b37ac4a0e6d97fc920825bab7fc",
+  "payload_kg": 0.25,
+  "schema": "daedalus.heldout_prefix_budget.v1",
+  "scope": "Exploratory static gravity on frozen, previously assessed poses in goal order. Minimum symmetric common torque rating across six joints. First unavailable IK pose blocks every longer prefix. Alternate poses, inter-goal loads, actuator selection and tracking unassessed.",
+  "split": "held_out",
+  "trajectory_group_id": "4a46fcd7811d5cd1bb3713dcec85921c2a3c6248022c370d756cc03db13c442c"
+}

@@ -18501,3 +18501,11 @@ Added a hash-pinned replay of all nine forearm designs at the previously evaluat
 ### 2026-12-22 KST — AeroPyle queue and APP gate refresh
 
 Authenticated read-only Chrome refresh at 23:09 KST shows 17 issue reports with the previous statuses and no new replies: #1/#4 New, #2–3 Resolved, #5–9 In progress, #10–16 Resolved, and #17 In progress. Job history remains at 24 records; #646 workcell-reuse-001 remains DRAFT with no quote or cost fields in its summary, and #619 remains the latest completed job. The Web and Desktop guides still show the Dec 8 edit date; the Desktop guide continues to require host approval, which is unverified. No source was selected, quote requested, job started, upload made or credit spent. Private budget ledger remains unchanged.
+
+### 2026-12-22 KST — AeroPyle queue recheck
+
+Authenticated read-only Chrome refresh at 23:19 KST shows no new issue replies or status changes: #1/#4 New, #2–3 Resolved, #5–9 In progress, #10–16 Resolved, and #17 In progress. Job history remains at 24 records; #646 workcell-reuse-001 is still DRAFT with no quote/cost fields in its summary, and #619 is still latest completed. Guides remain at the Dec 8 revision; Desktop participation still requires host approval, which is unverified. No source selection, quote, run, upload or debit occurred. Private budget ledger remains unchanged.
+
+### 2026-12-22 KST — Minimum static joint rating for ordered goal prefixes
+
+Derived a policy-paired threshold archive from the six-joint holding records without changing the poses or rerunning IK. For each chronological goal prefix, the threshold is the maximum absolute loaded torque over every joint and both frozen policies; the first unavailable IK pose blocks longer prefixes. The minimum rating across both policies at two goals is 3.4903 N·m for the long 2 mm arm, just below 3.4936 N·m for the short arm. At 3 mm wall the short/long ordering reverses (3.6705/3.7015 N·m). Only the long design reaches the third goal, requiring 4.5808/4.8760/5.1604 N·m at 2/3/4 mm walls; fourth-goal results remain null. Two focused regressions pass, checking each attainable threshold at and immediately below its exact boundary, preserving ties and propagating the first IK failure. These are finite static pose-set thresholds, not continuous motion limits or actuator selections.
