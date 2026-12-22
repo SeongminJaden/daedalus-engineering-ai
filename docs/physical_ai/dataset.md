@@ -44,6 +44,8 @@ The [inspection-stair rollout](embodiment-development-rollout-v1.jsonl) applies 
 
 The [common-start comparison](embodiment-development-aligned-v1.json) links three IK-initialized design replays to the unchanged-start baseline by its file digest. Each row preserves the initial solve, all 28 timed states, interior and endpoint dynamics assessments, and separate RMS, maximum sampled and terminal errors. The common start is an analytic position-only solve at rest; it does not include an approach trajectory. Count each design replay as a paired condition on one synthetic task, not a new independent task group. Keep the 5 mm sampled waypoint verdict separate from orientation, collision, between-sample tracking and hardware evidence.
 
+The [approach archive](embodiment-development-approach-v1.json) links rest-to-rest quintics to those three task-entry poses by `design_sha256` and aligned `run_id`. Preserve each sample's clearance and torque witness, and keep the vertical-pedestal and local-+X stock checks distinct. All three fail the ground-plane screen at their endpoint. These synthetic sampled envelopes are not a continuous collision certificate or physical measurement.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

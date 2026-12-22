@@ -40,7 +40,9 @@ def boxes(arm, q, names):
     return result, pedestal
 
 
-def assess(arm, a, b):
+def assess(arm, a, b, *, duration=DURATION_S, intervals=INTERVALS):
+    if not np.isfinite(duration) or duration <= 0 or type(intervals) is not int or intervals < 1:
+        raise ValueError('Expected a positive finite duration and positive integer interval count')
     joints = arm.actuated_joints()
     names = [j.child for j in joints]
     travel = [min(min(x, y)-j.lower_limit, j.upper_limit-max(x, y)) for j, x, y in zip(joints, a, b, strict=True)]
@@ -51,13 +53,13 @@ def assess(arm, a, b):
             worst[channel] = dict(margin=float(margin), **witness)
         if not passes and channel not in failures:
             failures[channel] = dict(margin=float(margin), **witness)
-    for tick in range(INTERVALS+1):
-        u = tick/INTERVALS
-        q, v, acc = design.fb.dynamics.quintic(a, b, u, DURATION_S)
+    for tick in range(intervals+1):
+        u = tick/intervals
+        q, v, acc = design.fb.dynamics.quintic(a, b, u, duration)
         tau = inverse_dynamics(arm, q, v, acc, design.prior.DENSITY)
         i = int(np.argmax(abs(tau)))
         margin = design.fb.dynamics.LIMIT_NM - abs(tau[i])
-        witness = dict(tick=tick, time_s=u*DURATION_S)
+        witness = dict(tick=tick, time_s=u*duration)
         record("torque_nm", margin, dict(**witness, joint=joints[i].name, signed_nm=float(tau[i])), margin>=0)
         stock, pedestal = boxes(arm, q, names)
         for name in names[1:]:

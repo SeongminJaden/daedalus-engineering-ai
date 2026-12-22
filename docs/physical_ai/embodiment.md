@@ -95,6 +95,18 @@ The [aligned comparison](embodiment-development-aligned-v1.json) resolves the in
 
 All three pass the sampled waypoint criterion under this start condition. The shortened arm is only 0.020 mm inside the tolerance, so the pass is sensitive to numerical, model and sampling assumptions. This does not validate the approach to the first point, tool orientation, motion between samples, collision clearance, payload handling, compliant deformation, motor capability or physical behavior. The reported 26 interior torque estimates per design are unloaded rigid-link calculations under an illustrative 10 N·m bound; the two endpoints remain unassessed. Reproduce with `python -m projects.manipulator.embodiment_development_aligned` and check with `python -m pytest -q tests/test_embodiment_development_aligned.py`.
 
+### Approach to the common start
+
+The [rest-to-rest approach archive](embodiment-development-approach-v1.json) connects a common joint seed to each design's IK task-entry pose with an unwrapped joint quintic. A shared 2.45 s duration is the shortest 50 ms multiple meeting the analytic 1 rad/s speed and 8 rad/s² acceleration limits. Each trajectory was screened at 100 Hz for joint travel, rigid-link torque, ground clearance and two nonadjacent-stock envelope models.
+
+| Forearm change | Joint limits | Peak speed | Peak acceleration | First sampled ground violation | Worst ground margin |
+| --- | --- | ---: | ---: | ---: | ---: |
+| −20 mm | Pass | 0.818 rad/s | 1.028 rad/s² | 1.49 s | −20.40 mm |
+| 0 mm | Pass | 0.905 rad/s | 1.137 rad/s² | 1.36 s | −31.13 mm |
+| +20 mm | Pass | 0.987 rad/s | 1.241 rad/s² | 1.27 s | −40.71 mm |
+
+All three paths fail ground clearance at the destination. The failure cannot be repaired by changing only duration or intermediate route while keeping the same endpoint. The vertical-pedestal stock model remains separated from nonadjacent links at all 246 samples per design, while the alternative local-+X base envelope overlaps; retain both as distinct model sensitivities. Peak sampled torque is 3.240, 3.481 and 3.732 N·m. These are 100 Hz samples of synthetic envelopes, not a continuous swept-volume certificate. Mounts, cables, adjacent-link contact and physical geometry remain unmodeled. Next search alternative IK solutions at the same Cartesian task entry and reject any endpoint that fails ground clearance before replaying an approach.
+
 ## Independent Cartesian targets
 
 ```sh

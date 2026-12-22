@@ -1,0 +1,263 @@
+{
+  "cases": [
+    {
+      "aligned_run_id": "7d4989044a76bd47d81c86449e2ee7a38babc2e4325e6e3290f2eed5f5cf9dc4",
+      "approach_passes": false,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "goal_error_m": 1.1726925209179496e-07,
+      "peak_acceleration_rad_s2": 1.0281000764157904,
+      "peak_speed_rad_s": 0.8180189701243323,
+      "required_duration_s": 2.0041464768046144,
+      "screen": {
+        "end_q_rad": [
+          0.12189106653024305,
+          -0.8395220914966524,
+          1.568878120962461,
+          0.011620904008159611,
+          -0.2510615022147817,
+          -6.292056415673891e-19
+        ],
+        "first_failed_samples": {
+          "ground_m": {
+            "link": "upper_arm",
+            "margin": -3.696391363554319e-05,
+            "tick": 149,
+            "time_s": 1.49
+          },
+          "self_stock_m": {
+            "margin": -0.0006008325076378267,
+            "pair": [
+              "base_column",
+              "forearm"
+            ],
+            "status": "envelope_overlap",
+            "tick": 143,
+            "time_s": 1.4300000000000002
+          }
+        },
+        "minimum_continuous_travel_margin_rad": 1.5711218790375392,
+        "passes_primary": false,
+        "start_q_rad": [
+          0.0,
+          -0.25,
+          0.5,
+          0.0,
+          -0.25,
+          0.0
+        ],
+        "travel_limiting_joint": "j3_elbow",
+        "worst": {
+          "ground_m": {
+            "link": "upper_arm",
+            "margin": -0.020395914099057208,
+            "tick": 245,
+            "time_s": 2.45
+          },
+          "self_pedestal_m": {
+            "margin": 0.0605910422379283,
+            "pair": [
+              "base_column",
+              "forearm"
+            ],
+            "status": "separated",
+            "tick": 245,
+            "time_s": 2.45
+          },
+          "self_stock_m": {
+            "margin": -0.041499355781744726,
+            "pair": [
+              "base_column",
+              "forearm"
+            ],
+            "status": "envelope_overlap",
+            "tick": 245,
+            "time_s": 2.45
+          },
+          "torque_nm": {
+            "joint": "j2_shoulder",
+            "margin": 6.760279191769394,
+            "signed_nm": 3.239720808230606,
+            "tick": 0,
+            "time_s": 0.0
+          }
+        }
+      }
+    },
+    {
+      "aligned_run_id": "4c64c63c3f5b3f6339aec2e3474e8739925b6f271ef4a22d11013545fb288575",
+      "approach_passes": false,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "goal_error_m": 4.111694166381114e-10,
+      "peak_acceleration_rad_s2": 1.1370810930449102,
+      "peak_speed_rad_s": 0.9047308973297549,
+      "required_duration_s": 2.2165906984578996,
+      "screen": {
+        "end_q_rad": [
+          0.12157927861315149,
+          -0.9359961148031966,
+          1.6821817058442132,
+          0.012649563264671353,
+          -0.3001054252697642,
+          9.405962432580318e-19
+        ],
+        "first_failed_samples": {
+          "ground_m": {
+            "link": "upper_arm",
+            "margin": -0.00037643567487471996,
+            "tick": 136,
+            "time_s": 1.36
+          },
+          "self_stock_m": {
+            "margin": -0.0005810405160173967,
+            "pair": [
+              "base_column",
+              "forearm"
+            ],
+            "status": "envelope_overlap",
+            "tick": 131,
+            "time_s": 1.31
+          }
+        },
+        "minimum_continuous_travel_margin_rad": 1.457818294155787,
+        "passes_primary": false,
+        "start_q_rad": [
+          0.0,
+          -0.25,
+          0.5,
+          0.0,
+          -0.25,
+          0.0
+        ],
+        "travel_limiting_joint": "j3_elbow",
+        "worst": {
+          "ground_m": {
+            "link": "forearm",
+            "margin": -0.031132601156507317,
+            "tick": 245,
+            "time_s": 2.45
+          },
+          "self_pedestal_m": {
+            "margin": 0.0457155238317473,
+            "pair": [
+              "base_column",
+              "forearm"
+            ],
+            "status": "separated",
+            "tick": 245,
+            "time_s": 2.45
+          },
+          "self_stock_m": {
+            "margin": -0.059284476168252685,
+            "pair": [
+              "base_column",
+              "forearm"
+            ],
+            "status": "envelope_overlap",
+            "tick": 245,
+            "time_s": 2.45
+          },
+          "torque_nm": {
+            "joint": "j2_shoulder",
+            "margin": 6.518774982914823,
+            "signed_nm": 3.481225017085177,
+            "tick": 0,
+            "time_s": 0.0
+          }
+        }
+      }
+    },
+    {
+      "aligned_run_id": "bd52368c4b0d461d72c59c2cb1465247220d5090f03d55f58b94eed3ee25ede3",
+      "approach_passes": false,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "forearm_change_m": 0.02,
+      "goal_error_m": 4.105737582162783e-11,
+      "peak_acceleration_rad_s2": 1.2408746168834952,
+      "peak_speed_rad_s": 0.9873153396653831,
+      "required_duration_s": 2.4189225821801887,
+      "screen": {
+        "end_q_rad": [
+          0.12115945828642448,
+          -1.0288071215642611,
+          1.7900920438294339,
+          0.013876736454598887,
+          -0.35994565406949397,
+          -4.776770924600294e-19
+        ],
+        "first_failed_samples": {
+          "ground_m": {
+            "link": "upper_arm",
+            "margin": -0.0007454528936076121,
+            "tick": 127,
+            "time_s": 1.27
+          },
+          "self_stock_m": {
+            "margin": -9.982716672770577e-05,
+            "pair": [
+              "base_column",
+              "forearm"
+            ],
+            "status": "envelope_overlap",
+            "tick": 122,
+            "time_s": 1.22
+          }
+        },
+        "minimum_continuous_travel_margin_rad": 1.3499079561705662,
+        "passes_primary": false,
+        "start_q_rad": [
+          0.0,
+          -0.25,
+          0.5,
+          0.0,
+          -0.25,
+          0.0
+        ],
+        "travel_limiting_joint": "j3_elbow",
+        "worst": {
+          "ground_m": {
+            "link": "forearm",
+            "margin": -0.040711269244361484,
+            "tick": 245,
+            "time_s": 2.45
+          },
+          "self_pedestal_m": {
+            "margin": 0.030432350311917628,
+            "pair": [
+              "base_column",
+              "forearm"
+            ],
+            "status": "separated",
+            "tick": 245,
+            "time_s": 2.45
+          },
+          "self_stock_m": {
+            "margin": -0.07000000000004468,
+            "pair": [
+              "base_column",
+              "forearm"
+            ],
+            "status": "envelope_overlap",
+            "tick": 206,
+            "time_s": 2.06
+          },
+          "torque_nm": {
+            "joint": "j2_shoulder",
+            "margin": 6.268076086751095,
+            "signed_nm": 3.731923913248905,
+            "tick": 0,
+            "time_s": 0.0
+          }
+        }
+      }
+    }
+  ],
+  "content_sha256": "b7490a9e76e7267094b5be05a2e347d751dfb11e8b2b202b60a631c4e6ce2104",
+  "dt_s": 0.01,
+  "duration_s": 2.45,
+  "sample_count": 246,
+  "schema": "daedalus.inspection_approach.v1",
+  "scope": "Common joint rest start; Cartesian start positions vary by design. Rest-to-rest unwrapped joint quintic to frozen task-entry position and velocity. Shortest common 50 ms multiple satisfying analytic 1 rad/s and 8 rad/s\u00b2 caps for these direct paths. Inverse dynamics and clearance sampled at 100 Hz. Y=0 ground, vertical pedestal, moving outer stock boxes; local +X base reported separately. Adjacent links, mounts, cables, feedback and continuous swept clearance unassessed.",
+  "source_sha256": "39acb5050dfb9821cfd75e28c8bd0b8182a36bb2a567c012ed5275946b95a41d"
+}
