@@ -2078,3 +2078,20 @@ The ranking of the two forearms depends on the controller payload. With 250 g co
 Termination times differ. The original released at tick 62. The composite exhausted the 1.5 s hold without satisfying the motion window. Neither hold clipped torque or reached an integral cap. A matched composite controller remains to be tested. The true simulated payload was supplied directly.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite_known_start` for [paired outbound traces and hold evidence](embodiment-behavior-clone-detour-composite-known-start-v1.json).
+
+### Matching the controller to the composite
+
+We changed the inverse dynamics used to command the nominal composite arm. The two trials share the simulated plant, known 275 g load, initial state, trajectory, feedback gains and carried integral. The matched controller uses the same modeled mass, center and inertia as the plant from command zero.
+
+| Metric | Stock controller | Matched controller |
+| --- | ---: | ---: |
+| Outbound RMS position error (mm) | 1.728 | 4.388 |
+| Arrival error (mm) | 2.957 | 7.132 |
+| Hold deadline error (mm) | 0.771 | 0.484 |
+| Hold deadline speed (mm/s) | 1.267 | 2.624 |
+| First command window | Tick 31 | None |
+| Release by tick 72 | No | No |
+
+The matched controller ended within the position tolerance but exceeded the 1 mm/s speed threshold. Neither controller sustained the motion window. The matched hold retained 6.349 N·m of torque headroom without clipping or integral saturation. The inherited integral correction remained active during outbound motion, including 5.236 rad/s² on joint five. Its effect requires a separate intervention.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_matched_geometry` for the [matched commands and hold](embodiment-behavior-clone-detour-matched-geometry-v1.json). This single simulation leaves controller robustness and hardware operation unverified.

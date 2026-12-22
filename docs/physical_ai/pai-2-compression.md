@@ -16164,3 +16164,18 @@ We translated each source roller profile by up to 2 mm along X and allowed an un
 Each central nine-ray fit passed 0.1 mm. Freezing that fit and testing 12 additional rays at X offsets ±4 and ±8 mm exposed discrepancies at every site. A separate fit to all 21 rays also exceeded 0.1 mm. The bounded translation model is insufficient. Rotation and local surface changes remain possible explanations.
 
 Run `python -m scripts.workcell_roller_translation artifacts/beta/complex-workcell-001` for [fits and signed residuals](workcell-roller-translation-v1.json).
+
+### Roller facet rotation and translation
+
+We rotated each 24-sided source profile about the nominal axis at 61 angles from −7.5° through +7.5° in 0.25° steps. At each angle we optimized lateral translation within ±2 mm and allowed a free vertical offset. Nine central rays selected the model. The twelve outer rays were withheld until scoring.
+
+| Roller | Selected phase | Central peak (mm) | Held-out peak (mm) | All-ray refit peak (mm) |
+| --- | ---: | ---: | ---: | ---: |
+| 13 | −3.00° | 0.0015 | 0.300 | 0.137 |
+| 17 | −0.25° | 0.0018 | 0.551 | 0.154 |
+| 23 | −0.25° | 0.0016 | 0.487 | 0.102 |
+| 12, suffix control | +0.25° | 0.0107 | 0.265 | 0.117 |
+
+The central fits conceal larger surface differences away from the center. Even the separate all-ray fits exceeded 0.1 mm at every sampled angle. Roller 23 lies within 0.003 mm of the threshold and merits finer angular resolution. The grid cannot exclude a passing intermediate angle.
+
+Run `python -m scripts.workcell_roller_phase_fit artifacts/beta/complex-workcell-001` for the [phase and translation estimates](workcell-roller-phase-fit-v1.json).

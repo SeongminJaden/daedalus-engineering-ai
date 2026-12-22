@@ -8,13 +8,13 @@ SOURCE = ("embodiment-behavior-clone-detour-composite-replay-v1.json",
           "2f5fdd000ca0b0bce336a6b220d31fd98b1008802b38d385ad5ceb789a9fab3e")
 
 
-def composite_hold(src, geometry, protocol):
+def composite_hold(src, geometry, protocol, *, composite_controller=False):
     leg = outbound.leg
     access, fb = leg.hold.access,leg.hold.fb
     _,_,policy,_,_,base,_ = access.loaded.model.source.matched.inputs()
     dims = geometry["dimensions_mm"]
     arm = access.tare.beam.section_arm(base,dims)
-    ctrl = access.tare.beam.section_arm(base,(50,70,src["controller_wall_mm"]))
+    ctrl = arm if composite_controller else access.tare.beam.section_arm(base,(50,70,src["controller_wall_mm"]))
     if fb.bc._digest(ctrl.model_dump(mode="json"))!=src["controller_sha256"] or fb.bc._digest(arm.model_dump(mode="json"))!=geometry["section_design_sha256"]:
         raise ValueError("Arm identity differs")
     prop = geometry["cases"]["nominal"]
@@ -49,8 +49,13 @@ def composite_hold(src, geometry, protocol):
     first = dict(kinematic=None,command=None,combined=None)
     for tick in range(72):
         integral = np.clip(integral+protocol["ki_s3"]*(target-q)/48,-caps,caps)
-        request = access.loaded.payload.torque(ctrl,q,v,fb.KP*(target-q)-13.2*v+integral,None,delta=delta,
-                                              payload_kg=src["controller_payload_kg"])
+        demanded=fb.KP*(target-q)-13.2*v+integral
+        if composite_controller:
+            mat,g,c=outbound.plant.plant_terms(ctrl,q,v,prop,src["controller_payload_kg"])
+            request=mat@demanded+g+c
+        else:
+            request=access.loaded.payload.torque(ctrl,q,v,demanded,None,delta=delta,
+                                                payload_kg=src["controller_payload_kg"])
         if not np.isfinite(request).all():
             failure = dict(reason="nonfinite_command",tick=tick)
             break

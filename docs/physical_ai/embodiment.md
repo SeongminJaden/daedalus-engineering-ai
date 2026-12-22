@@ -3692,3 +3692,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [Correcting payload at hold entry](pai-4-demonstrations.md#known-payload-at-hold-entry) reverses the position-error ranking while leaving both release failures intact.
 
 [Known payload from command zero](pai-4-demonstrations.md#known-payload-from-the-first-command) reverses the forearm tracking ranking while controller geometry remains fixed.
+
+[Controller matching](pai-4-demonstrations.md#matching-the-controller-to-the-composite) reduced terminal position error while increasing outbound error and terminal speed. The carried integral remains a potential confounder.

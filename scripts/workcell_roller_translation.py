@@ -35,7 +35,7 @@ def solve(profile, x, y, bound=2.):
     return float(shift), float((errors.max()+errors.min())/2), float(np.ptp(errors)/2)
 
 
-def study(directory):
+def patches(directory):
     raw = (prior.ROOT / "workcell-roller-shift-v1.json").read_bytes()
     if sha256(raw).hexdigest() != PARENT:
         raise ValueError("Changed shift results")
@@ -50,7 +50,6 @@ def study(directory):
     x = np.repeat([-1.,0.,1.,-8.,-4.,4.,8.], 3)
     z = np.tile([-1.,0.,1.], 7)
     offsets = np.column_stack((x,z))/1000
-    rows = []
     for ref in json.loads(raw)["cases"]:
         i = ref["roller"]
         name = f"roller-{i:02d}"
@@ -74,6 +73,13 @@ def study(directory):
         flat = np.ptp(y[:9]-np.interp(x[:9], *profile.T))/2
         if abs(flat-ref["body"]["residual_mm"]) > 1e-8:
             raise ValueError("Changed zero-shift fit")
+        yield ref, xy[hull.vertices] * 1000 - [origin*1000, 780.], profile, x, y, z
+
+
+def study(directory):
+    rows = []
+    for ref, _, profile, x, y, z in patches(directory):
+        i = ref["roller"]
         dx, dy, peak = solve(profile,x[:9],y[:9])
         joint = solve(profile,x,y)
         errors = y - np.interp(x-dx,*profile.T) - dy

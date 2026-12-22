@@ -499,3 +499,5 @@ WEB 400 · [Deck-relative decomposition](pai-2-compression.md#roller-and-pin-cha
 WEB 400 · [Constant shift control](pai-2-compression.md#constant-shift-test-on-web-400) rejects a uniform height correction for all three exact-name roller patches at 0.1 mm. Existing evidence only.
 
 WEB 400 · [Held-out roller rays](pai-2-compression.md#translation-fit-with-held-out-roller-rays) reject bounded translation on the three exact-name patches. Local analysis of the existing export.
+
+WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-translation) failed the held-out depth criterion on all three exact-name rollers. This is a local model comparison.

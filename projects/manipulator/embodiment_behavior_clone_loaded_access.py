@@ -13,9 +13,11 @@ SOURCE_SHA = "3ecd05bce2037129f0f74b8a8122ba5874241dd39fb2fb1dd1bb59ca17d60e4a"
 STEPS = 4
 
 
-def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,controller_payload_kg=0.,record_poses=False,controller_arm=None,payload_update=None):
+def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,controller_payload_kg=0.,record_poses=False,controller_arm=None,payload_update=None,inverse_model=None):
     if steps not in (4,8) or not np.isfinite(controller_payload_kg) or controller_payload_kg<0:
         raise ValueError("Unsupported integration rate or controller mass")
+    if inverse_model is not None and payload_update is not None:
+        raise ValueError("Custom inverse model cannot adopt a separate payload update")
     torque=(partial(payload.torque,payload_kg=controller_payload_kg) if controller_payload_kg else model.torque)
     command_arm = arm if controller_arm is None else controller_arm
     command_delta = delta if controller_arm is None else model.yaw_delta(command_arm.link("base_column"),model.source.DENSITY)
@@ -42,7 +44,9 @@ def simulate(arm,state,refs,delta,solve,stand_start,hold=False,*,steps=STEPS,con
             if not np.isfinite(updated) or updated<0:
                 raise ValueError("Invalid updated controller payload")
             torque=partial(payload.torque,payload_kg=updated)
-        request=torque(command_arm,q,v,accel+fb.KP*(goal-q)+fb.KD*(speed-v),None,delta=command_delta)
+        demanded=accel+fb.KP*(goal-q)+fb.KD*(speed-v)
+        request=(torque(command_arm,q,v,demanded,None,delta=command_delta) if inverse_model is None
+                 else inverse_model(q,v,demanded))
         if not np.isfinite(request).all():
             status="nonfinite_request"
             failure=dict(tick=i)

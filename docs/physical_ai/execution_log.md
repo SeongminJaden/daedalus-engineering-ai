@@ -18090,3 +18090,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Known compensation from start](pai-4-demonstrations.md#known-payload-from-the-first-command) reversed the ranking. Original released at tick 62. Composite missed the 72-tick motion gate. Next isolate controller geometry by using the composite mass model for inverse dynamics from command zero, holding feedback gains, initial state, payload and trajectory fixed.
 
 [Roller translation](pai-2-compression.md#translation-fit-with-held-out-roller-rays) passed on central rays but failed all outer tests. Next assess source facet rotation about the roller axis using held-out depths before interpreting surface changes. All 17 reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Controller geometry and facet phase
+
+[Matched inverse dynamics](pai-4-demonstrations.md#matching-the-controller-to-the-composite) finished at 0.484 mm error but 2.624 mm/s and missed release. Next isolate the inherited integral by zeroing it at outbound start for the matched controller, preserving initial joint state, reference kinematics, gains and 275 g compensation. Carry the chosen integral into hold without a second reset.
+
+[Facet phase](pai-2-compression.md#roller-facet-rotation-and-translation) reduced central residuals but did not qualify the outer rays. Next bound continuous angular gaps for the all-ray fit, especially roller 23 at 0.102 mm. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

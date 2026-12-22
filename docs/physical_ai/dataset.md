@@ -1580,3 +1580,5 @@ The [outbound pair](embodiment-behavior-clone-detour-composite-replay-v1.json) h
 The [known-payload intervention](embodiment-behavior-clone-detour-composite-known-hold-v1.json) reuses both fixed-compensation arrivals. The historical known-from-start arm is a separate control with a different arrival.
 
 The [known-from-start pair](embodiment-behavior-clone-detour-composite-known-start-v1.json) preserves matched outbound initial conditions. Release and timeout terminate at different times. The 275 g value is privileged simulator information.
+
+The [matched controller trial](embodiment-behavior-clone-detour-matched-geometry-v1.json) retains the same composite plant and reference as its stock-controller parent. The timeout remains a failed release.

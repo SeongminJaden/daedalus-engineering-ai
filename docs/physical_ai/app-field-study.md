@@ -1035,3 +1035,5 @@ Future APP control only · Retain both [deck-relative vectors](pai-2-compression
 Future APP control only · Preserve the nine signed depth changes per site for the [constant shift test](pai-2-compression.md#constant-shift-test-on-web-400).
 
 Future APP control only · Freeze the [nine-ray translation fit](pai-2-compression.md#translation-fit-with-held-out-roller-rays) before evaluating the twelve outer rays.
+
+Future APP control only · Compare [facet rotation and translation](pai-2-compression.md#roller-facet-rotation-and-translation) against the zero-phase model on identical central and outer rays.
