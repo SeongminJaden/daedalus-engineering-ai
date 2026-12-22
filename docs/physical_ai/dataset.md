@@ -60,6 +60,8 @@ The [wall replay archive](embodiment-development-wall-replay-v1.json) evaluates 
 
 The [strength-basis archive](embodiment-development-strength-basis-v1.json) links each wall-replay design digest to traceable printed-material coupon records. Keep coupon yield references distinct from part allowables: machine, orientation and a qualified part allowable are absent, so design factors of safety remain null. Preserve the unassessed endpoint states.
 
+The [payload screen](embodiment-development-payload-screen-v1.json) pairs zero and 250 g point-load responses at every exact pose on the 4 mm-wall runs. It reuses the prescribed unloaded trajectory; this archive contains no loaded task rollout. Keep gravity results for all poses separate from the 26 assessed interior dynamic rows per design and payload. Payload rotational inertia and six endpoint dynamics per design remain unmodeled or unassessed.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.
