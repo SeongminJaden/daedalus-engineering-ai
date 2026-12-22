@@ -198,6 +198,9 @@
 <h3>What structural demand appears during shelf tracking?</h3>
 <p>Across 7,805 sampled states, the long clone had the largest modeled response just after a command update: root stress fell from 144.478 kPa at 2× to 101.822 kPa at 4×, and forearm-tip deflection from 0.70303 to 0.49081 µm. This one-way unloaded beam estimate defines no strength pass and has no vibration or hardware evidence.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-cartesian-shelf-structure-v1.json">Inspect time series and peak witnesses</a></p>
+<h3>Does a taller equal-mass tube improve stiffness?</h3>
+<p>At matched area and mass, the illustrative 40 × 80 mm section reduced sampled stress and tip deflection versus 50 × 70 mm at both 2 and 4 mm walls. Torque and worst waypoint error increased slightly, and all designs still missed both 1 mm deadlines. All four remained Pareto-nondominated; mounting and packaging are unassessed.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-cartesian-shelf-shape-pareto-v1.json">Inspect the equal-mass shape screen</a></p>
 <h3>What explains the stress increase in the thinner wall?</h3>
 <p>At the shared sampled peak event, a symmetric section/load decomposition attributes +99.42–113.32 kPa of the 4-to-2 mm change to section properties; changed effective load offsets 14.45–20.89 kPa. About 94% of the net rise is local z-axis bending. This is a counterfactual algebraic analysis, not a new simulation or strength verdict.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-cartesian-shelf-stress-attribution-v1.json">Inspect matched-event stress terms</a></p>

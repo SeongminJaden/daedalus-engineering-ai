@@ -673,3 +673,18 @@ Reconstructed all 24 archived root-stress peak witnesses from the 2/3/4 mm facto
 These are counterfactual algebraic decompositions at a shared sampled event, not new motion simulations or global peak searches. The model remains unloaded, one-way and without a strength allowable. [All event, section, wrench and substitution records](embodiment-cartesian-shelf-stress-attribution-v1.json).
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_stress_attribution`.
+
+### Does the higher equal-mass tube section improve shelf tracking stiffness?
+
+Replaced the long-arm forearm's 50 × 70 mm outer tube with a counterfactual 40 × 80 mm section at the same 2 or 4 mm wall. The outer perimeters match, so each wall pair has identical analytical section area and mass; the centerline, joints, frozen policy, route, duration and controller remain fixed. Reused the original 50 × 70 mm cases and reran the taller section with its changed inertia at both plant rates.
+
+| Width × height × wall | Mass | Peak torque | Peak stress | Tip deflection | Worst waypoint error |
+|---|---:|---:|---:|---:|---:|
+| 50 × 70 × 2 mm | 232.35 g | 3.84454 N·m | 236.91 kPa | 1.1993 µm | 1.53926 mm |
+| 40 × 80 × 2 mm | 232.35 g | 3.84511 N·m | 228.16 kPa | 1.0069 µm | 1.53937 mm |
+| 50 × 70 × 4 mm | 448.67 g | 4.47413 N·m | 144.48 kPa | 0.7030 µm | 1.52108 mm |
+| 40 × 80 × 4 mm | 448.67 g | 4.47519 N·m | 138.80 kPa | 0.5883 µm | 1.52129 mm |
+
+The taller equal-mass section lowers worst stress and tip deflection at both walls but slightly raises peak torque and worst waypoint error. Every design still misses both 1 mm deadline checks, and all four remain nondominated across the five minimized objectives (also across the four mechanical metrics alone). No trial clips torque or stops at joint travel. This is a four-design screen on one held-out route with two frozen policies, not a universal ranking. The 40 × 80 mm envelope is illustrative; mounts, packaging and strength allowable are unassessed. [Replay and Pareto archive](embodiment-cartesian-shelf-shape-pareto-v1.json).
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_shape_pareto`.
