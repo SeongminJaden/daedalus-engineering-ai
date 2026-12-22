@@ -137,6 +137,18 @@ The [task-phase geometry archive](embodiment-development-task-geometry-v1.json) 
 
 These are signed margins for synthetic outer boxes sampled every 50 ms. Adjacent joints, end tooling beyond the modeled links, cables, workcell fixtures and swept volumes between samples remain outside the model. A positive sampled margin does not certify collision-free motion or physical fit. The local-+X base-envelope sensitivity remains recorded separately; the primary ground and vertical-pedestal screen passed for the selected task states. Reproduce with `python -m projects.manipulator.embodiment_development_task_geometry` and check with `python -m pytest -q tests/test_embodiment_development_task_geometry.py`.
 
+### Forearm stress and deflection during inspection
+
+The [paired beam-response archive](embodiment-development-task-structure-v1.json) uses the same 84 selected task poses and 84 original-posture controls. It reconstructs gravity and distributed rigid-link translational and rotary inertia through the forearm root, then checks the projected elbow moment against each archived actuator torque. The section remains the existing 50 × 70 mm hollow rectangle with a 4 mm wall; length changes with the three designs.
+
+| Forearm change | Length | Peak modeled root normal stress | Peak forearm-end transverse deflection |
+| --- | ---: | ---: | ---: |
+| −20 mm | 145.46 mm | 91.74 kPa | 0.268 µm |
+| 0 mm | 165.46 mm | 101.80 kPa | 0.377 µm |
+| +20 mm | 185.46 mm | 112.49 kPa | 0.515 µm |
+
+Gravity response is available at all 84 states. Motion-dependent response is available at 78 interior states; the 12 run endpoints (selected and original controls) have no dynamic accelerations and remain null. The longer forearm has higher modeled instantaneous stress and free-end bending under these unloaded task histories. No allowable stress, fatigue criterion, vibration response or hardware measurement is specified, so this does not qualify a structure as safe. The beam is uniform and clamped, tool payload is zero, and structural deformation does not feed back into task tracking or clearance. Reproduce with `python -m projects.manipulator.embodiment_development_task_structure` and check with `python -m pytest -q tests/test_embodiment_development_task_structure.py`.
+
 ## Independent Cartesian targets
 
 ```sh

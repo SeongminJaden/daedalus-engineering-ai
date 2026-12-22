@@ -52,6 +52,8 @@ The [selected-entry task archive](embodiment-development-posture-task-v1.json) l
 
 The [task-phase geometry archive](embodiment-development-task-geometry-v1.json) joins the position-only geometry checks by `source_row_id` to each task rollout and dynamics row. It preserves all per-link ground and nonadjacent pair witnesses for selected entries and original controls. Results cover the 28 sample times only; do not infer swept clearance between ticks or hardware fit.
 
+The [forearm structure archive](embodiment-development-task-structure-v1.json) joins reconstructed gravity and interior inertial beam responses to those same motion rows. Elbow projection error is retained as a load consistency check. Keep endpoint dynamic response null, original-posture controls separate, and modeled demand distinct from a structural allowable or physical measurement.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.
