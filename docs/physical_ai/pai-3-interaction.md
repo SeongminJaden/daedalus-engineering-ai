@@ -643,3 +643,17 @@ Refined the long-arm clone's 2× held-out shelf replay from the existing 400/800
 The 800-to-1,600 Hz peak changes are −0.0131 Pa and −0.0952 pm, about one quarter of the preceding 400-to-800 Hz changes. The task still misses both 1 mm deadlines at 1,600 Hz, without clipping or a travel stop. This is a numerical consistency check for one sampled unloaded rigid-arm trajectory. It establishes no continuous-time structural bound, material allowable or hardware behavior. [Full refined states and peak reconstruction](embodiment-cartesian-shelf-peak-refinement-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_peak_refinement`.
+
+### How does forearm wall thickness change the held-out shelf design tradeoff?
+
+Held the long-arm clone's accepted shelf knots, 2× timing, controller gains, command phase and zero payload fixed while changing the forearm wall in both the rigid plant and the beam model. The 4 mm case reuses the matching archived control after exact design and trace hash checks; the 2 and 3 mm cases rerun feedback with their own mass and inertia.
+
+| Wall | Forearm mass | Peak requested torque | Peak root stress | Peak tip deflection | Intermediate / final error |
+|---|---:|---:|---:|---:|---:|
+| 4 mm | 448.7 g | 4.474 N·m | 144.5 kPa | 0.703 µm | 1.460 / 1.004 mm |
+| 3 mm | 342.5 g | 4.165 N·m | 174.9 kPa | 0.867 µm | 1.468 / 1.017 mm |
+| 2 mm | 232.3 g | 3.845 N·m | 236.9 kPa | 1.199 µm | 1.478 / 1.035 mm |
+
+Both plant rates give the same fail verdict: no wall meets either 1 mm deadline pair, and no run clips torque or hits a travel stop. Thinning reduces mass and requested torque while increasing modeled stress, deflection and waypoint error. This is one frozen policy and shelf path at one timing, with unloaded rigid-body feedback and instantaneous beam response. No strength allowable, fatigue assessment or hardware behavior is established. [Full design hashes, traces and structural witnesses](embodiment-cartesian-shelf-wall-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_wall`.

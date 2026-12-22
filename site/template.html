@@ -196,6 +196,9 @@
 <h3>Does the governing peak change at 1,600 Hz?</h3>
 <p>For the long-arm clone at 2× duration, the peak remains just after the 25 ms command update at 400, 800 and 1,600 Hz. From 800 to 1,600 Hz, stress changes by 0.0131 Pa and tip deflection by 0.0952 pm. This checks grid consistency for one trajectory, not a continuous-time bound.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-cartesian-shelf-peak-refinement-v1.json">Inspect refined states and witness reconstruction</a></p>
+<h3>What changes when the forearm wall gets thinner?</h3>
+<p>On the same long-arm clone shelf route, thinning from 4 to 2 mm reduced modeled mass (448.7 to 232.3 g) and requested torque (4.474 to 3.845 N·m), but increased root stress (144.5 to 236.9 kPa), tip deflection (0.703 to 1.199 µm) and waypoint error. No wall met both 1 mm deadlines; there is no strength allowable in this model.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment-cartesian-shelf-wall-v1.json">Inspect matched wall designs and traces</a></p>
 <h3>Does the alternative posture survive feedback tracking?</h3>
 <p>In one exploratory replay, branch 1 → 4 met the tracking, torque, dwell and support criteria with the original support. Peak deformation increased from 0.876 µm under prescribed motion to 0.962 µm under feedback. The original trial also used a different command correction. Hardware performance remains unverified.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/embodiment.md#closed-loop-branch-replay">Read the closed-loop comparison</a></p>
