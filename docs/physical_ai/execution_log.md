@@ -18681,3 +18681,11 @@ Authenticated read-only review found the 17-report list unchanged in size. GRENE
 ### 2026-12-23 KST — Integrated actuator effort on paired arch replay
 
 Integrated squared applied torque over the exact zero-order-hold intervals, including the shortened terminal interval, for the same four 4/2 mm and baseline/adapted arch cases at 400/800/1,600 Hz. Shoulder RMS torque governs all 12 cases. At 1,600 Hz it falls from 2.7553 to 2.3365 N·m for the frozen policy and from 2.7487 to 2.3306 N·m for the adapted policy as wall thickness goes from 4 mm to 2 mm. The adapted case slightly lowers shoulder effort and raises base-yaw RMS, but still passes one fewer post-start deadline. Two focused tests pass, including exact archive reproduction and an independent unequal-duration integration check. This is one simulated movement per case; no repeated-cycle duty, thermal model, drivetrain losses, vendor rating or hardware evidence is included.
+
+### 2026-12-23 KST — Offline APP input integrity control
+
+Checked the embedded manifest for `app-workcell-001.zip` against all archived GLB bytes. All 18 entries across six procedural families matched their SHA-256 digests and declared byte sizes. This confirms candidate source-package integrity only; no AeroPyle desktop job, cloud workload or APP result was produced. Desktop testing remains gated by unverified host approval and an eligible cloud workstation.
+
+### 2026-12-23 KST — Matched 3 mm wall on held-out arch replay
+
+Simulated the missing 3 mm wall design at 800 Hz for the same held-out arch origin and both frozen/adapted policy references. The 2/3/4 mm frozen terminal errors were 1.000570/1.003860/1.006494 mm; shoulder RMS was 2.3365/2.5496/2.7553 N·m, sampled root stress 288.417/212.326/175.134 kPa and tip deflection 1.28086/0.92690/0.75303 µm. The adapted finals were 1.555535/1.561087/1.565514 mm and each passed one of three post-start deadlines; frozen runs passed two. The middle thickness lies between the endpoint trends in this fixed simulation, but no wall meets all timed deadlines. Endpoint rows are reused archived controls. Two focused tests pass, checking exact archive reproduction and rejection of mismatched or missing controls. This single synthetic route and one new plant rate do not establish structural strength, repeated duty or hardware behavior.

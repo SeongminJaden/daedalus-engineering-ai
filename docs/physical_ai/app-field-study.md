@@ -2,7 +2,7 @@
 
 ## Contribution objective
 
-The primary endpoint is a finding that a GRENETA engineer can reproduce from a specific desktop build, input and preset, and that changes a robotics user's choice of asset or compression setting. Keep separate counts of distinct APP workflows completed, findings reproduced, issues acknowledged and fixes retested. The organizer determines eligibility and rank. No APP scoring weights have been verified. As of 11 December 2026, the study has recorded zero desktop optimizer runs. [Tester guide](https://app.notion.com/p/AeroPyle-Beta-Tester-Guide-42adb5e2c21a811a94a1f04bb60f2979) · [Installer and requirements](https://greneta.ai/download)
+The primary endpoint is a finding that a GRENETA engineer can reproduce from a specific desktop build, input and preset, and that changes a robotics user's choice of asset or compression setting. Keep separate counts of distinct APP workflows completed, findings reproduced, issues acknowledged and fixes retested. The organizer determines eligibility and rank. No APP scoring weights have been verified. As of 23 December 2026, the study has recorded zero desktop optimizer runs. [Tester guide](https://app.notion.com/p/AeroPyle-Beta-Tester-Guide-42adb5e2c21a811a94a1f04bb60f2979) · [Installer and requirements](https://greneta.ai/download)
 
 ## Candidate inputs
 
@@ -18,6 +18,8 @@ Each row has a distinct question. The default workcell archive provides three si
 | Colour target | Compare decoded horizontal red and vertical green ramps at corresponding UV coordinates | Axis reversal and colour bias have different signatures from blur |
 
 [18 GLB inputs with embedded source manifest](app-workcell-001.zip) · [Workcell generator](../../scripts/prepare_app_workcell.py)
+
+Offline integrity recheck on 23 December 2026 found all 18 source hashes in the embedded manifest matched their GLB bytes across the six procedural families. These are candidate test inputs and source controls, not outputs from the APP optimizer.
 
 A seventh family independently varies mesh and texture load. A one-metre square surface has a sinusoidal height field of 5 mm amplitude. A three-channel image encodes two ramps and an eight-pixel checker. The crossed design contains 32,768, 294,912 and 1,179,648 triangles at each of 512², 2048² and 4096² pixels. Comparing a single row or column holds the other variable fixed. Pixel content is deliberately regular and compressible. Camera photographs, scanned geometry and production-scale assemblies remain gaps in coverage. Admit those inputs when redistribution rights, units and a downstream task reference are documented.
 
