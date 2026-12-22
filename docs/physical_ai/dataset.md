@@ -70,6 +70,8 @@ The [loaded Pareto archive](embodiment-development-loaded-pareto-v1.json) applie
 
 The [wall-corner archive](embodiment-development-wall-corners-v1.json) perturbs the three nominal Pareto designs at deterministic ±0.1 mm endpoints and recomputes the same loaded objectives from matched states. Preserve the nominal parent digest and each changed-design digest. Eight joint endpoint combinations are discrete sensitivity cases, not a probability distribution or manufacturing certificate.
 
+The [Pareto feedback archive](embodiment-development-pareto-feedback-v1.json) runs the same source reference on the three short wall variants with matched 250 g plant/controller payloads. Preserve the common policy and reference digest separately from each changed design digest. The two integration rates are a numerical sensitivity check; a 28/28 sample pass is not continuous clearance evidence.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

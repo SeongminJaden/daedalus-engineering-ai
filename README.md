@@ -61,6 +61,8 @@ A [loaded design comparison](docs/physical_ai/embodiment.md#loaded-forearm-desig
 
 An [illustrative wall-corner analysis](docs/physical_ai/embodiment.md#wall-corner-sensitivity-of-the-pareto-set) checks those Pareto designs at ±0.1 mm. The three remain nondominated, while the broader frontier expands in four of eight endpoint combinations when the 2 mm short link reaches 2.1 mm.
 
+A [loaded feedback replay](docs/physical_ai/embodiment.md#loaded-feedback-across-the-pareto-wall-options) completes the task on all three short Pareto walls with a matched 250 g rigid plant/controller. The 2 mm variant requests 0.361 N·m less peak torque than the 4 mm variant; tracking differences are below integration-rate sensitivity.
+
 A [closed-loop simulation](docs/physical_ai/pai-4-demonstrations.md#closed-loop-tracking-of-frozen-references) tracks both references on [two forearm lengths](docs/physical_ai/pai-4-demonstrations.md#forearm-length-and-policy-interaction) under a common Cartesian goal. Across [two starting positions](docs/physical_ai/pai-4-demonstrations.md#forearm-length-at-two-origins), shortening the forearm by 20 mm reduced simulated endpoint error by 13.4 to 14.2 µm for both references.
 
 A [gravity calculation](docs/physical_ai/pai-4-demonstrations.md#gravity-at-the-simulated-endpoint) estimates forearm stress and tool displacement at all eight endpoints. A [wall thickness study](docs/physical_ai/pai-4-demonstrations.md#wall-thickness-at-fixed-joint-states) compares six forearm designs at fixed poses, followed by a [dynamic replay with a 3 mm wall](docs/physical_ai/pai-4-demonstrations.md#dynamic-replay-with-a-3-mm-wall).

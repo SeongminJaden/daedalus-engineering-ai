@@ -222,6 +222,18 @@ The [wall-corner archive](embodiment-development-wall-corners-v1.json) perturbs 
 
 The three short arms remain Pareto-optimal in all eight combinations of low/high wall endpoints. In four combinations where the short 2 mm design is evaluated at 2.1 mm, the unchanged 165.46 and 185.46 mm 2 mm candidates also enter the broader frontier: each demands slightly less peak torque, but has higher mass, stress and deflection. Thus the nominal frontier's design membership depends on section dimensions. The study keeps the other six candidate geometries at nominal values and does not establish a continuous tolerance band, loaded tracking or structural qualification. Reproduce with `python -m projects.manipulator.embodiment_development_wall_corners` and check with `python -m pytest -q tests/test_embodiment_development_wall_corners.py`.
 
+### Loaded feedback across the Pareto wall options
+
+The [loaded feedback archive](embodiment-development-pareto-feedback-v1.json) compares all three 145.46 mm Pareto forearms at 2, 3 and 4 mm walls. Each candidate uses the same frozen policy, Cartesian targets, joint references and start state, with its own wall-specific plant and controller model. The simulated plant and computed-torque controller both use the exact 250 g point payload. Commands run at 20 Hz with 200 or 400 Hz midpoint integration.
+
+| Wall | Peak task error at 400 Hz | Terminal error | Peak requested torque | Maximum per-tick error change, 200 vs 400 Hz |
+| ---: | ---: | ---: | ---: | ---: |
+| 2 mm | 4.2072 mm | 1.2939 mm | 3.7867 N·m | 2.129 µm |
+| 3 mm | 4.2075 mm | 1.2952 mm | 3.9703 N·m | 2.094 µm |
+| 4 mm | 4.2078 mm | 1.2963 mm | 4.1473 N·m | 2.065 µm |
+
+All six runs complete and pass the 5 mm threshold at 28/28 samples without torque clipping or sampled joint-limit violations. The 2 mm wall requests 0.361 N·m less peak torque than the 4 mm wall. Peak task-error differences between walls are smaller than the observed integration sensitivity, so this does not establish an accuracy ranking. These are rigid simulations with exact payload knowledge; swept clearance and elastic response along the actual feedback trajectories remain unassessed. Reproduce with `python -m projects.manipulator.embodiment_development_pareto_feedback` and check with `python -m pytest -q tests/test_embodiment_development_pareto_feedback.py`.
+
 ## Independent Cartesian targets
 
 ```sh
