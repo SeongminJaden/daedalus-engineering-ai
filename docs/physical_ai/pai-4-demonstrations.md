@@ -2275,3 +2275,17 @@ We used the 1.3 mm wall properties for the simulated plant during outbound motio
 The thin case met the command criterion at tick 41. At the deadline the position error was 0.367 mm, but speed remained 1.603 mm/s against a 1 mm/s limit. Torque headroom was 6.361 N·m, with no clipping or integral saturation. This comparison changes both actual inertia and the resulting estimate. It cannot isolate the contribution of estimation bias to the timeout.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_table_wall_replay` for [thin and nominal outcomes](embodiment-behavior-clone-detour-table-wall-replay-v1.json). The replay assumes timely adoption and rigid links. It does not measure bending, fatigue or hardware performance.
+
+### Three forearm sections in closed loop
+
+The same nominal table and controller were applied to three simulated wall thicknesses. All carried 275 g and used the same initial torque. We scored command residuals against gravity for each actual section.
+
+| Wall (mm) | Outbound RMS (mm) | Final error (mm) | Final speed (mm/s) | Outcome |
+| --- | ---: | ---: | ---: | --- |
+| 1.3 | 1.709 | 0.367 | 1.603 | Timeout at 72 |
+| 1.4 | 1.125 | 0.388 | 0.098 | Release at 24 |
+| 1.5 | 2.835 | 0.188 | 1.160 | Timeout at 72 |
+
+The final metrics use each run's stopping time. The [paired archive](embodiment-behavior-clone-detour-table-wall-matrix-v1.json) also records common hold ticks through tick 24. Both endpoints missed the sustained speed criterion. Separate fixed-compensation controls are needed to isolate estimation bias from plant variation.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_table_wall_matrix` to reproduce the comparison.

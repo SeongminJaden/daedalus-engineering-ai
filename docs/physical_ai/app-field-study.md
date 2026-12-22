@@ -1061,3 +1061,5 @@ For future APP exports, evaluate the [four WEB-selected offsets](pai-2-compressi
 Repeat the [axial transfer control](pai-2-compression.md#axial-transfer-of-contact-offsets) at identical stations on future APP output. Report ownership exclusions before comparing persistent shifts across offsets.
 
 Use the [paired section test](pai-2-compression.md#opposite-axial-sections) in the same workcell frame for future APP exports. Preserve side and station signs and count missing pairs separately.
+
+For [height correction holdouts](pai-2-compression.md#axial-holdout-for-height-correction), withhold both lateral sides together. Report newly affected APP sites separately from recovered sites.

@@ -3718,3 +3718,5 @@ The [first hold](pai-4-demonstrations.md#first-hold-under-fixed-compensation) se
 [Hidden wall variation](pai-4-demonstrations.md#forearm-wall-variation-and-payload-bias) shifted the inferred load by about 6.1 g in either direction. Evaluate actual and assumed inertial properties separately when comparing controllers.
 
 [Thinner forearm in closed loop](pai-4-demonstrations.md#thinner-forearm-in-closed-loop) changed the release decision while preserving the external dimensions. The rigid model captures mass and inertia effects only.
+
+[Both wall endpoints](pai-4-demonstrations.md#three-forearm-sections-in-closed-loop) missed release under the nominal table and controller. The comparison changes plant inertia and estimated load together.

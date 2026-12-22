@@ -1606,3 +1606,5 @@ The [deadline intervention](embodiment-behavior-clone-detour-table-adoption-v1.j
 The [wall sensitivity triplet](embodiment-behavior-clone-detour-table-wall-v1.json) records the physical property digest separately from the nominal table identity. The load label is constant. Keep the three first observations together when splitting by trajectory.
 
 The [thin replay](embodiment-behavior-clone-detour-table-wall-replay-v1.json) retains separate controller and plant property hashes. Keep the timeout even though position error alone fell within tolerance.
+
+The [three-section comparison](embodiment-behavior-clone-detour-table-wall-matrix-v1.json) retains common hold clocks and separate physical property hashes. Preserve the two timeouts.

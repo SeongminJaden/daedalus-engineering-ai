@@ -16342,3 +16342,16 @@ We paired negative and positive axial positions at equal distances from the midp
 At 1 mm inward, we also fitted a single vertical correction per roller across both lateral sides and all nine stations. The midpoint of the extreme shifts minimizes the maximum absolute residual. Only roller 17 exceeded 0.1 mm after fitting, with a residual of 0.11053 mm. The correction uses the evaluation points themselves. Its performance on unseen stations remains unknown.
 
 Run `python -m scripts.workcell_roller_pairs` for [paired directions and constant-height fits](workcell-roller-pairs-v1.json). The sign association is specific to this frame and export.
+
+### Axial holdout for height correction
+
+At 1 mm inward, we withheld both sides of one axial station and fitted a constant height correction to the remaining 16 measurements on the same roller. Each of the nine stations served as the withheld pair once. All 23 exact-name rollers contributed, giving 414 scored placements.
+
+| Comparison | Outside ±0.1 mm | Largest absolute shift (mm) |
+| --- | ---: | ---: |
+| Original depths | 41 | 0.20448 |
+| Held-out corrected depths | 6 | 0.12411 |
+
+The correction resolved 39 deviations and introduced four on the positive lateral side of roller 17. Two original deviations remained at the −190 mm axial station on rollers 14 and 17. A lower aggregate count can conceal newly affected sites. The displacement was fixed using the earlier midpoint study, so this holdout evaluates the height fit conditional on that choice.
+
+Run `python -m scripts.workcell_roller_holdout` for [paired predictions at all withheld stations](workcell-roller-holdout-v1.json).
