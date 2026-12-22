@@ -18,6 +18,20 @@ def test_source_backed_inapplicability_only_resolves_one_field():
     assert result["status"]=="unresolved" and len(result["unresolved"]["proximal"])==4
 
 
+def test_complete_synthetic_fixture_is_structurally_accepted():
+    doc=contract.draft()
+    for end in doc["endpoints"].values():
+        source="synthetic test fixture only"
+        end["inputs"]={
+            "component":dict(part_and_revision="fixture motor rev A",mating_face_id="output face",source_ref=source),
+            "placement":dict(face_to_joint=[[1.,0.,0.,0.],[0.,1.,0.,0.],[0.,0.,1.,0.],[0.,0.,0.,1.]],source_ref=source),
+            "attachment":dict(profile_drawing_feature="fixture flange",axial_min_m=-.001,axial_max_m=.003,source_ref=source),
+            "pilot_or_bearing_seat":dict(applicable=False,source_ref=source),
+            "fastening_pattern":dict(applicable=True,holes=[dict(center_face_m=[0.,.01,0.],diameter_m=.006,depth_m=.009)],source_ref=source),
+        }
+    assert contract.validate(doc)==dict(status="inputs_recorded",unresolved={"proximal":[],"distal":[]})
+
+
 @pytest.mark.parametrize("edit",["missing","mass","identity","frame","reflection","no_source","depth"])
 def test_invalid_fields_rejected(edit):
     doc=contract.draft()
