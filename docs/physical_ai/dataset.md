@@ -1570,3 +1570,5 @@ The [wrist width grid](embodiment-behavior-clone-detour-rib-width-v1.json) retai
 The [full wrist trace comparison](embodiment-behavior-clone-detour-rib-trace-v1.json) applies 18 section variants to each original trajectory. All variants share the four source histories and do not count as independent episodes.
 
 The [composite archive](embodiment-behavior-clone-detour-composite-v1.json) retains each solid and provisional point mass in forearm coordinates. Tube section hashes identify the parent geometry. Use the assembly record and wall case to distinguish inertial variants.
+
+The [composite model checks](embodiment-behavior-clone-detour-composite-plant-v1.json) pair nine inertial parameter hashes with eight archived states each. The 72 evaluations reuse the original histories.

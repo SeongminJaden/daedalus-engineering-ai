@@ -2005,3 +2005,11 @@ The trimmed tube, two inserts and both ribs decompose into 15 rectangular solids
 All nine wall and tube combinations matched the previous mass budgets within 10⁻¹² kg. Independent volume quadrature reproduced the center and inertia tensor. The tensors are positive definite and satisfy the principal moment triangle inequalities. Their nonzero XY terms matter when expressing inertia in the link frame. Actual hardware allocation, holes, fillets and coupled motion remain unresolved.
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite` for the [component placements and full tensors](embodiment-behavior-clone-detour-composite-v1.json).
+
+### Composite rigid body model
+
+The candidate model subtracts the original forearm contribution and adds the composite mass, off-axis center and full inertia tensor in the forearm frame. The base alignment correction and tool payload remain fixed. We evaluated nine assemblies at eight archived states each.
+
+Independent component quadrature with finite differences of forward kinematics reproduced the forearm gravity torque within 1.07 × 10⁻¹¹ N·m and kinetic energy within 5.36 × 10⁻¹⁷ J. All 72 joint-space mass matrices were positive definite. Recovering acceleration from inverse dynamics gave a maximum discrepancy of 6.00 × 10⁻¹⁴ rad/s². Tests also checked the original-body limit and velocity terms against derivatives of the mass matrix.
+
+Run `python -m projects.manipulator.embodiment_behavior_clone_detour_composite_plant` for the [state checks](embodiment-behavior-clone-detour-composite-plant-v1.json). These numerical checks leave closed-loop performance and physical mass placement open.

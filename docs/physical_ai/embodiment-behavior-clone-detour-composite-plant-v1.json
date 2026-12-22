@@ -1,0 +1,1548 @@
+{
+  "content_sha256": "ac134888b9c8cab32cb7703ffe754b7f4e33ed95c58b50913b80253ef506b5be",
+  "loads_sha256": "a2afbae2d46e47ec57ce00e2a878a544c6498c05d00308d3e3cc77074bffca43",
+  "rows": [
+    {
+      "rigid_properties_sha256": "1b13e854f0b8ce5d4f6092f8db738fe902499e77b7e33918230d2db63dc788b8",
+      "samples": [
+        {
+          "energy_check_error_j": 1.382635702604836e-18,
+          "gravity_check_error_nm": 6.693978704674919e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3299919798999735e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.448537136343745,
+            1.6245934677180178,
+            -0.0009932285207082565,
+            0.4652716338015997,
+            2.1297717364698883e-18
+          ],
+          "plant_kinetic_energy_j": 2.2941484625596104e-07,
+          "round_trip_error_rad_s2": 1.9095836023552692e-14,
+          "substep": 0,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 1.3096505793090771e-17,
+          "gravity_check_error_nm": 7.712996907827119e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3274874056494885e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4485770303937833,
+            1.6244988254000385,
+            -0.0009893415469583292,
+            0.4650756118055015,
+            -4.5760450928522555e-18
+          ],
+          "plant_kinetic_energy_j": 2.1880978892201836e-05,
+          "round_trip_error_rad_s2": 1.0658141036401503e-14,
+          "substep": 3,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 2.1314101809996773e-17,
+          "gravity_check_error_nm": 7.143174940438257e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3690481157948706e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.678489889507431,
+            1.773544675136809,
+            -0.00114568538910636,
+            0.5327684533326034,
+            -1.8066831375396218e-18
+          ],
+          "plant_kinetic_energy_j": 6.63011276696645e-05,
+          "round_trip_error_rad_s2": 2.353672812205332e-14,
+          "substep": 10,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 2.801370890630466e-17,
+          "gravity_check_error_nm": 9.344414131362555e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3619711962992336e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.678481951869052,
+            1.7733302698182836,
+            -0.0011501279074886068,
+            0.5321913883945885,
+            1.0630744490050525e-17
+          ],
+          "plant_kinetic_energy_j": 8.79896005392874e-05,
+          "round_trip_error_rad_s2": 4.3076653355456074e-14,
+          "substep": 8,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 2.2050236306887314e-19,
+          "gravity_check_error_nm": 7.342015884148623e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.317499906046569e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.447784620943425,
+            1.6235838769732902,
+            -0.001069723154163462,
+            0.4641513886947749,
+            4.892546712764734e-18
+          ],
+          "plant_kinetic_energy_j": 7.072223893030705e-08,
+          "round_trip_error_rad_s2": 7.993605777301127e-15,
+          "substep": 0,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.006714539679497e-17,
+          "gravity_check_error_nm": 9.999168160135241e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.315388772580678e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.447797466534162,
+            1.6235037910905965,
+            -0.001063377845367792,
+            0.4639847512329444,
+            -3.727100538822305e-18
+          ],
+          "plant_kinetic_energy_j": 1.7430549534328152e-05,
+          "round_trip_error_rad_s2": 1.3322676295501878e-14,
+          "substep": 3,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 7.360081036929429e-18,
+          "gravity_check_error_nm": 8.512524019010925e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.35674700817586e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6776339074199753,
+            1.7724973718831127,
+            -0.0012287266372962681,
+            0.5315882366034232,
+            3.1946576047048327e-18
+          ],
+          "plant_kinetic_energy_j": 7.249493576078823e-05,
+          "round_trip_error_rad_s2": 7.105427357601002e-15,
+          "substep": 10,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        },
+        {
+          "energy_check_error_j": 5.134692550431887e-17,
+          "gravity_check_error_nm": 8.80534534175581e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.349587658089356e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6776085896130053,
+            1.7722558665853958,
+            -0.0012334804182622477,
+            0.5309934805627305,
+            1.1486276023098263e-17
+          ],
+          "plant_kinetic_energy_j": 9.492423145549643e-05,
+          "round_trip_error_rad_s2": 2.6867397195928788e-14,
+          "substep": 8,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        }
+      ],
+      "section": [
+        60,
+        100,
+        1.6
+      ],
+      "wall_case": "nominal"
+    },
+    {
+      "rigid_properties_sha256": "e0f11e26c236d9fc4cc304a9721b72d3be9c06625f295b6b00a2650eb5ea38e4",
+      "samples": [
+        {
+          "energy_check_error_j": 1.3460941718646934e-18,
+          "gravity_check_error_nm": 7.266076629264262e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3318076380694366e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.468919393660367,
+            1.6305168967636652,
+            -0.0009932285207082565,
+            0.4652716338015997,
+            2.1297717364698883e-18
+          ],
+          "plant_kinetic_energy_j": 2.311852463590315e-07,
+          "round_trip_error_rad_s2": 2.220446049250313e-14,
+          "substep": 0,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 1.4497710046086198e-17,
+          "gravity_check_error_nm": 8.065326184691912e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.329291649714101e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.46896088634986,
+            1.6304227865838696,
+            -0.0009893415469583292,
+            0.4650756118055015,
+            -4.5760450928522555e-18
+          ],
+          "plant_kinetic_energy_j": 2.190945617744005e-05,
+          "round_trip_error_rad_s2": 1.2434497875801753e-14,
+          "substep": 3,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 1.9324633175133235e-17,
+          "gravity_check_error_nm": 7.633726983868883e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.371113015668819e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.698861647881033,
+            1.779462327028552,
+            -0.00114568538910636,
+            0.5327684533326034,
+            -1.8066831375396218e-18
+          ],
+          "plant_kinetic_energy_j": 6.636487214554536e-05,
+          "round_trip_error_rad_s2": 5.551115123125783e-15,
+          "substep": 10,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 3.413161612608566e-17,
+          "gravity_check_error_nm": 1.0268008665548223e-11,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.364005434659787e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6988570442835917,
+            1.7792496891411678,
+            -0.0011501279074886068,
+            0.5321913883945885,
+            1.0630744490050525e-17
+          ],
+          "plant_kinetic_energy_j": 8.807312906863295e-05,
+          "round_trip_error_rad_s2": 3.907985046680551e-14,
+          "substep": 8,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 2.2275973896053035e-19,
+          "gravity_check_error_nm": 7.542855229303314e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3192579069936197e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.468169434815652,
+            1.629507824678131,
+            -0.001069723154163462,
+            0.4641513886947749,
+            4.892546712764734e-18
+          ],
+          "plant_kinetic_energy_j": 7.105630392854282e-08,
+          "round_trip_error_rad_s2": 3.019806626980426e-14,
+          "substep": 0,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.1042133258643873e-17,
+          "gravity_check_error_nm": 1.0576151066032935e-11,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.31713687415658e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.46818347293654,
+            1.6294281946360523,
+            -0.001063377845367792,
+            0.4639847512329444,
+            -3.727100538822305e-18
+          ],
+          "plant_kinetic_energy_j": 1.7449288186053473e-05,
+          "round_trip_error_rad_s2": 9.769962616701378e-15,
+          "substep": 3,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.1331395010131216e-17,
+          "gravity_check_error_nm": 8.451184196900385e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.358758210912451e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.698007711324482,
+            1.7784156176227994,
+            -0.0012287266372962681,
+            0.5315882366034232,
+            3.1946576047048327e-18
+          ],
+          "plant_kinetic_energy_j": 7.255970408209888e-05,
+          "round_trip_error_rad_s2": 9.769962616701378e-15,
+          "substep": 10,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        },
+        {
+          "energy_check_error_j": 5.355683446370534e-17,
+          "gravity_check_error_nm": 9.299394587714005e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.351566853639074e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.697985752657892,
+            1.778175831104896,
+            -0.0012334804182622477,
+            0.5309934805627305,
+            1.1486276023098263e-17
+          ],
+          "plant_kinetic_energy_j": 9.501072861264691e-05,
+          "round_trip_error_rad_s2": 1.4654943925052066e-14,
+          "substep": 8,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        }
+      ],
+      "section": [
+        60,
+        100,
+        1.6
+      ],
+      "wall_case": "thick"
+    },
+    {
+      "rigid_properties_sha256": "41eef798820b0d74668838be96c7b84d28e9524ad779f6c412a0d757af8f8ba7",
+      "samples": [
+        {
+          "energy_check_error_j": 1.312113592301015e-18,
+          "gravity_check_error_nm": 6.847356015526884e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3281506175267006e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.428101567888323,
+            1.618654514299605,
+            -0.0009932285207082565,
+            0.4652716338015997,
+            2.1297717364698883e-18
+          ],
+          "plant_kinetic_energy_j": 2.276397856711658e-07,
+          "round_trip_error_rad_s2": 1.7763568394002505e-14,
+          "substep": 0,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 1.0657792058827234e-17,
+          "gravity_check_error_nm": 7.405076551947332e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.325657666936354e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4281398591274206,
+            1.6185593384591554,
+            -0.0009893415469583292,
+            0.4650756118055015,
+            -4.5760450928522555e-18
+          ],
+          "plant_kinetic_energy_j": 2.1852422156194662e-05,
+          "round_trip_error_rad_s2": 2.6645352591003757e-15,
+          "substep": 3,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 2.15999754296951e-17,
+          "gravity_check_error_nm": 6.436962074474195e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3669541934783383e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6580648473635407,
+            1.7676115139008668,
+            -0.00114568538910636,
+            0.5327684533326034,
+            -1.8066831375396218e-18
+          ],
+          "plant_kinetic_energy_j": 6.62371926083116e-05,
+          "round_trip_error_rad_s2": 4.263256414560601e-14,
+          "substep": 10,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 3.339469746197442e-17,
+          "gravity_check_error_nm": 9.616973883908031e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.359908527512407e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6580535669922676,
+            1.767395336553428,
+            -0.0011501279074886068,
+            0.5321913883945885,
+            1.0630744490050525e-17
+          ],
+          "plant_kinetic_energy_j": 8.790582354146394e-05,
+          "round_trip_error_rad_s2": 1.7319479184152442e-14,
+          "substep": 8,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 2.1545904287413733e-19,
+          "gravity_check_error_nm": 7.271072632875075e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.31571724984716e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.427346489257328,
+            1.6176444035464614,
+            -0.001069723154163462,
+            0.4641513886947749,
+            4.892546712764734e-18
+          ],
+          "plant_kinetic_energy_j": 7.038722217770286e-08,
+          "round_trip_error_rad_s2": 4.6629367034256575e-15,
+          "substep": 0,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.0161430751736214e-17,
+          "gravity_check_error_nm": 9.889811192209663e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.313616193757455e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.427358139206838,
+            1.6175638606373448,
+            -0.001063377845367792,
+            0.4639847512329444,
+            -3.727100538822305e-18
+          ],
+          "plant_kinetic_energy_j": 1.7411757694692473e-05,
+          "round_trip_error_rad_s2": 1.865174681370263e-14,
+          "substep": 3,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 3.47749376495253e-18,
+          "gravity_check_error_nm": 7.958300685118047e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.354707812284703e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6572068144065164,
+            1.7665636152543973,
+            -0.0012287266372962681,
+            0.5315882366034232,
+            3.1946576047048327e-18
+          ],
+          "plant_kinetic_energy_j": 7.242997577737463e-05,
+          "round_trip_error_rad_s2": 1.1102230246251565e-14,
+          "substep": 10,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        },
+        {
+          "energy_check_error_j": 4.13733243086363e-17,
+          "gravity_check_error_nm": 8.459510869585074e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.347581073065413e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6571781287010325,
+            1.766320386705659,
+            -0.0012334804182622477,
+            0.5309934805627305,
+            1.1486276023098263e-17
+          ],
+          "plant_kinetic_energy_j": 9.483747947081643e-05,
+          "round_trip_error_rad_s2": 1.1546319456101628e-14,
+          "substep": 8,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        }
+      ],
+      "section": [
+        60,
+        100,
+        1.6
+      ],
+      "wall_case": "thin"
+    },
+    {
+      "rigid_properties_sha256": "cd36435e042601e714b1798f22915698d9cac8629b3794d768817054d9932aa2",
+      "samples": [
+        {
+          "energy_check_error_j": 1.4180853549364085e-18,
+          "gravity_check_error_nm": 7.454981076904232e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.32964850493861e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.445176195079765,
+            1.6228523516167128,
+            -0.0009932285207082565,
+            0.4652716338015997,
+            2.1297717364698883e-18
+          ],
+          "plant_kinetic_energy_j": 2.290887853419314e-07,
+          "round_trip_error_rad_s2": 2.2648549702353193e-14,
+          "substep": 0,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 1.2571027728437885e-17,
+          "gravity_check_error_nm": 7.850387007124482e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3271461389057886e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4452160588280405,
+            1.622757798477302,
+            -0.0009893415469583292,
+            0.4650756118055015,
+            -4.5760450928522555e-18
+          ],
+          "plant_kinetic_energy_j": 2.187981779912948e-05,
+          "round_trip_error_rad_s2": 2.5757174171303632e-14,
+          "substep": 3,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 2.167938476850019e-17,
+          "gravity_check_error_nm": 6.745548564168757e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3686570126602905e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6751285108045586,
+            1.7718025926137164,
+            -0.00114568538910636,
+            0.5327684533326034,
+            -1.8066831375396218e-18
+          ],
+          "plant_kinetic_energy_j": 6.629177265248556e-05,
+          "round_trip_error_rad_s2": 2.2648549702353193e-14,
+          "substep": 10,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 2.925863558053167e-17,
+          "gravity_check_error_nm": 9.953926571881766e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.361586065217942e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.675120692981552,
+            1.7715884826181452,
+            -0.0011501279074886068,
+            0.5321913883945885,
+            1.0630744490050525e-17
+          ],
+          "plant_kinetic_energy_j": 8.797826328643766e-05,
+          "round_trip_error_rad_s2": 4.973799150320701e-14,
+          "substep": 8,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 2.022398695049274e-19,
+          "gravity_check_error_nm": 7.0390360207284175e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.317167348761278e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4444235382928916,
+            1.6218428477913374,
+            -0.001069723154163462,
+            0.4641513886947749,
+            4.892546712764734e-18
+          ],
+          "plant_kinetic_energy_j": 7.057844633628113e-08,
+          "round_trip_error_rad_s2": 1.865174681370263e-14,
+          "substep": 0,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.0547307198769751e-17,
+          "gravity_check_error_nm": 1.0313860876465242e-11,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.315058129395272e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4444363777653755,
+            1.6217628383218539,
+            -0.001063377845367792,
+            0.4639847512329444,
+            -3.727100538822305e-18
+          ],
+          "plant_kinetic_energy_j": 1.7429454588424248e-05,
+          "round_trip_error_rad_s2": 3.108624468950438e-14,
+          "substep": 3,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 7.796938279475835e-18,
+          "gravity_check_error_nm": 8.10229661141193e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.35636610118541e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.674272465278527,
+            1.7707553885537515,
+            -0.0012287266372962681,
+            0.5315882366034232,
+            3.1946576047048327e-18
+          ],
+          "plant_kinetic_energy_j": 7.248682361065485e-05,
+          "round_trip_error_rad_s2": 3.197442310920451e-14,
+          "substep": 10,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        },
+        {
+          "energy_check_error_j": 4.511509235313217e-17,
+          "gravity_check_error_nm": 8.891665181920416e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.34921296716102e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6742472509889272,
+            1.7705141705432976,
+            -0.0012334804182622477,
+            0.5309934805627305,
+            1.1486276023098263e-17
+          ],
+          "plant_kinetic_energy_j": 9.491415405102524e-05,
+          "round_trip_error_rad_s2": 3.6637359812630166e-15,
+          "substep": 8,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        }
+      ],
+      "section": [
+        70,
+        90,
+        1.6
+      ],
+      "wall_case": "nominal"
+    },
+    {
+      "rigid_properties_sha256": "0133186bd2f9e711b2b1ef362829bf3675b1d14f3d5e4845a9e7a7e1df2d1d41",
+      "samples": [
+        {
+          "energy_check_error_j": 1.383026131853961e-18,
+          "gravity_check_error_nm": 7.370937193940108e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.331471432225066e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.465559100643182,
+            1.6287764289091555,
+            -0.0009932285207082565,
+            0.4652716338015997,
+            2.1297717364698883e-18
+          ],
+          "plant_kinetic_energy_j": 2.3085838994356572e-07,
+          "round_trip_error_rad_s2": 1.2656542480726785e-14,
+          "substep": 0,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 1.3074906452935787e-17,
+          "gravity_check_error_nm": 7.985057060011513e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3289575970821234e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4656005629586017,
+            1.6286824078356177,
+            -0.0009893415469583292,
+            0.4650756118055015,
+            -4.5760450928522555e-18
+          ],
+          "plant_kinetic_energy_j": 2.1908137691449054e-05,
+          "round_trip_error_rad_s2": 1.5987211554602254e-14,
+          "substep": 3,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 2.2064784759500897e-17,
+          "gravity_check_error_nm": 7.424116876819653e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3707301446465364e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.695500918209074,
+            1.777720893536373,
+            -0.00114568538910636,
+            0.5327684533326034,
+            -1.8066831375396218e-18
+          ],
+          "plant_kinetic_energy_j": 6.635478742467322e-05,
+          "round_trip_error_rad_s2": 1.8207657603852567e-14,
+          "substep": 10,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 3.049360961762844e-17,
+          "gravity_check_error_nm": 1.038530372809987e-11,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.363628382388742e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6954964341872953,
+            1.7775085507322343,
+            -0.0011501279074886068,
+            0.5321913883945885,
+            1.0630744490050525e-17
+          ],
+          "plant_kinetic_energy_j": 8.80608727482637e-05,
+          "round_trip_error_rad_s2": 4.263256414560601e-14,
+          "substep": 8,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 2.1168379055844531e-19,
+          "gravity_check_error_nm": 6.9871330943271914e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3189323411757806e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4648090003414347,
+            1.6277674436724943,
+            -0.001069723154163462,
+            0.4641513886947749,
+            4.892546712764734e-18
+          ],
+          "plant_kinetic_energy_j": 7.091031574103524e-08,
+          "round_trip_error_rad_s2": 1.1102230246251565e-14,
+          "substep": 0,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.2471554296694708e-17,
+          "gravity_check_error_nm": 1.064209831369567e-11,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.316813175607491e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4648230322821156,
+            1.6276878899816716,
+            -0.001063377845367792,
+            0.4639847512329444,
+            -3.727100538822305e-18
+          ],
+          "plant_kinetic_energy_j": 1.7448062470102543e-05,
+          "round_trip_error_rad_s2": 1.865174681370263e-14,
+          "substep": 3,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 5.418469763585759e-18,
+          "gravity_check_error_nm": 8.354150704548147e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3583852675300856e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.694646918133424,
+            1.7766742832438285,
+            -0.0012287266372962681,
+            0.5315882366034232,
+            3.1946576047048327e-18
+          ],
+          "plant_kinetic_energy_j": 7.2550908898959e-05,
+          "round_trip_error_rad_s2": 6.217248937900877e-15,
+          "substep": 10,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        },
+        {
+          "energy_check_error_j": 4.638712408167132e-17,
+          "gravity_check_error_nm": 9.40419964123862e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3511999689443596e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.694625062751044,
+            1.7764347837800283,
+            -0.0012334804182622477,
+            0.5309934805627305,
+            1.1486276023098263e-17
+          ],
+          "plant_kinetic_energy_j": 9.499977230270005e-05,
+          "round_trip_error_rad_s2": 1.1546319456101628e-14,
+          "substep": 8,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        }
+      ],
+      "section": [
+        70,
+        90,
+        1.6
+      ],
+      "wall_case": "thick"
+    },
+    {
+      "rigid_properties_sha256": "72c82294a40ea9e800eb5f1b6a6a4492424144f0611841d5a01c22e0e0d66fac",
+      "samples": [
+        {
+          "energy_check_error_j": 1.2558917804270109e-18,
+          "gravity_check_error_nm": 6.754319326063296e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.32779970013163e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.424739978377547,
+            1.6169127499515041,
+            -0.0009932285207082565,
+            0.4652716338015997,
+            2.1297717364698883e-18
+          ],
+          "plant_kinetic_energy_j": 2.2731452499826646e-07,
+          "round_trip_error_rad_s2": 4.085620730620576e-14,
+          "substep": 0,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 1.0804328758702228e-17,
+          "gravity_check_error_nm": 7.256584222403717e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3253090143718784e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4247782393871935,
+            1.6168176633619342,
+            -0.0009893415469583292,
+            0.4650756118055015,
+            -4.5760450928522555e-18
+          ],
+          "plant_kinetic_energy_j": 2.1851419311629307e-05,
+          "round_trip_error_rad_s2": 9.769962616701378e-15,
+          "substep": 3,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 2.0107503376633022e-17,
+          "gravity_check_error_nm": 6.5065730581181924e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.366554663412952e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6547028196297546,
+            1.7658687823468608,
+            -0.00114568538910636,
+            0.5327684533326034,
+            -1.8066831375396218e-18
+          ],
+          "plant_kinetic_energy_j": 6.622857129646645e-05,
+          "round_trip_error_rad_s2": 1.2989609388114332e-14,
+          "substep": 10,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 3.5505503566532134e-17,
+          "gravity_check_error_nm": 9.1800456125668e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.359515127408947e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6546916593135617,
+            1.7656529005620847,
+            -0.0011501279074886068,
+            0.5321913883945885,
+            1.0630744490050525e-17
+          ],
+          "plant_kinetic_energy_j": 8.789541039379536e-05,
+          "round_trip_error_rad_s2": 1.9984014443252818e-14,
+          "substep": 8,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 2.02186929945724e-19,
+          "gravity_check_error_nm": 6.845635169838715e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.315377535801063e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.423984758430478,
+            1.615902726188192,
+            -0.001069723154163462,
+            0.4641513886947749,
+            4.892546712764734e-18
+          ],
+          "plant_kinetic_energy_j": 7.02456375186399e-08,
+          "round_trip_error_rad_s2": 1.709743457922741e-14,
+          "substep": 0,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.0534866402356954e-17,
+          "gravity_check_error_nm": 1.0029088670648889e-11,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3132784419900664e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4239964023236893,
+            1.6158222597542402,
+            -0.001063377845367792,
+            0.4639847512329444,
+            -3.727100538822305e-18
+          ],
+          "plant_kinetic_energy_j": 1.7410794231749295e-05,
+          "round_trip_error_rad_s2": 6.661338147750939e-15,
+          "substep": 3,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 8.133210359535792e-18,
+          "gravity_check_error_nm": 8.153699937452075e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.354318754876696e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.653844723314678,
+            1.7648209829746457,
+            -0.0012287266372962681,
+            0.5315882366034232,
+            3.1946576047048327e-18
+          ],
+          "plant_kinetic_energy_j": 7.24225504023038e-05,
+          "round_trip_error_rad_s2": 2.1316282072803006e-14,
+          "substep": 10,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        },
+        {
+          "energy_check_error_j": 4.505707059624525e-17,
+          "gravity_check_error_nm": 8.67383942448896e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.347198393738506e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6538161413597243,
+            1.7645780419463308,
+            -0.0012334804182622477,
+            0.5309934805627305,
+            1.1486276023098263e-17
+          ],
+          "plant_kinetic_energy_j": 9.482828578482604e-05,
+          "round_trip_error_rad_s2": 5.950795411990839e-14,
+          "substep": 8,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        }
+      ],
+      "section": [
+        70,
+        90,
+        1.6
+      ],
+      "wall_case": "thin"
+    },
+    {
+      "rigid_properties_sha256": "7eee258a70730d5f2272028e794dee5a47b35a8ae62fc0c95de85af9506468e4",
+      "samples": [
+        {
+          "energy_check_error_j": 1.2721376076575523e-18,
+          "gravity_check_error_nm": 6.802669538785722e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.328106200082924e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.426276124601769,
+            1.6181381047040224,
+            -0.0009932285207082565,
+            0.4652716338015997,
+            2.1297717364698883e-18
+          ],
+          "plant_kinetic_energy_j": 2.2748621537715922e-07,
+          "round_trip_error_rad_s2": 3.907985046680551e-14,
+          "substep": 0,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 9.754007904106896e-18,
+          "gravity_check_error_nm": 7.620626352178306e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.325613508712686e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4263142683721837,
+            1.6180428779508529,
+            -0.0009893415469583292,
+            0.4650756118055015,
+            -4.5760450928522555e-18
+          ],
+          "plant_kinetic_energy_j": 2.1850590962448135e-05,
+          "round_trip_error_rad_s2": 9.769962616701378e-15,
+          "substep": 3,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 1.9969860522704198e-17,
+          "gravity_check_error_nm": 6.772971072876999e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.36690386597516e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.656240384266787,
+            1.7670956570067067,
+            -0.00114568538910636,
+            0.5327684533326034,
+            -1.8066831375396218e-18
+          ],
+          "plant_kinetic_energy_j": 6.623512617154683e-05,
+          "round_trip_error_rad_s2": 5.995204332975845e-14,
+          "substep": 10,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 3.4444806558332937e-17,
+          "gravity_check_error_nm": 9.360734409824545e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3598588977389997e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.656228792977858,
+            1.766879310575029,
+            -0.0011501279074886068,
+            0.5321913883945885,
+            1.0630744490050525e-17
+          ],
+          "plant_kinetic_energy_j": 8.790291050006732e-05,
+          "round_trip_error_rad_s2": 4.1744385725905886e-14,
+          "substep": 8,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 2.3246091318455226e-19,
+          "gravity_check_error_nm": 7.487455100374518e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.315674224840494e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.425520811846204,
+            1.6171279443277773,
+            -0.001069723154163462,
+            0.4641513886947749,
+            4.892546712764734e-18
+          ],
+          "plant_kinetic_energy_j": 7.03704568024219e-08,
+          "round_trip_error_rad_s2": 8.881784197001252e-15,
+          "substep": 0,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.0014999930979627e-17,
+          "gravity_check_error_nm": 9.78372938220673e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.313573396234018e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.42553235148606,
+            1.6170473578053814,
+            -0.001063377845367792,
+            0.4639847512329444,
+            -3.727100538822305e-18
+          ],
+          "plant_kinetic_energy_j": 1.7410695384668618e-05,
+          "round_trip_error_rad_s2": 6.217248937900877e-15,
+          "substep": 3,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.5250192940603237e-17,
+          "gravity_check_error_nm": 8.197831302680925e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.354658778156835e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6553821630704384,
+            1.766047701549399,
+            -0.0012287266372962681,
+            0.5315882366034232,
+            3.1946576047048327e-18
+          ],
+          "plant_kinetic_energy_j": 7.242755737913261e-05,
+          "round_trip_error_rad_s2": 3.4638958368304884e-14,
+          "substep": 10,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        },
+        {
+          "energy_check_error_j": 4.928715313483323e-17,
+          "gravity_check_error_nm": 8.562706099723982e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.347532771395773e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.655353164422844,
+            1.7658043085690103,
+            -0.0012334804182622477,
+            0.5309934805627305,
+            1.1486276023098263e-17
+          ],
+          "plant_kinetic_energy_j": 9.483406650984054e-05,
+          "round_trip_error_rad_s2": 1.9095836023552692e-14,
+          "substep": 8,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        }
+      ],
+      "section": [
+        70,
+        100,
+        1.4
+      ],
+      "wall_case": "nominal"
+    },
+    {
+      "rigid_properties_sha256": "bae89f74f75470b65c9f130b61bd3ec1b52e40273212d2145fc4ee68931ba6b2",
+      "samples": [
+        {
+          "energy_check_error_j": 1.3388215999191272e-18,
+          "gravity_check_error_nm": 7.1671557577701606e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.330080627192836e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4480981067893963,
+            1.6244810159377439,
+            -0.0009932285207082565,
+            0.4652716338015997,
+            2.1297717364698883e-18
+          ],
+          "plant_kinetic_energy_j": 2.2938206745822154e-07,
+          "round_trip_error_rad_s2": 1.9539925233402755e-14,
+          "substep": 0,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 9.286022200748895e-18,
+          "gravity_check_error_nm": 7.731537632338359e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.327575471557488e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4481379617932184,
+            1.6243863586623335,
+            -0.0009893415469583292,
+            0.4650756118055015,
+            -4.5760450928522555e-18
+          ],
+          "plant_kinetic_energy_j": 2.1881137720627026e-05,
+          "round_trip_error_rad_s2": 2.842170943040401e-14,
+          "substep": 3,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 1.5219911512738896e-17,
+          "gravity_check_error_nm": 6.747769010218008e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3691491171842035e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6780511289536393,
+            1.7734323857072742,
+            -0.00114568538910636,
+            0.5327684533326034,
+            -1.8066831375396218e-18
+          ],
+          "plant_kinetic_energy_j": 6.630366559630637e-05,
+          "round_trip_error_rad_s2": 3.064215547965432e-14,
+          "substep": 10,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 3.3505235261591104e-17,
+          "gravity_check_error_nm": 1.0081602219713659e-11,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3620706356156955e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.678043106268648,
+            1.7732179307267435,
+            -0.0011501279074886068,
+            0.5321913883945885,
+            1.0630744490050525e-17
+          ],
+          "plant_kinetic_energy_j": 8.799270576220566e-05,
+          "round_trip_error_rad_s2": 1.1102230246251565e-14,
+          "substep": 8,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 2.2371430538741655e-19,
+          "gravity_check_error_nm": 7.607525720487729e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.317585705017171e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.447345530781089,
+            1.623471410614461,
+            -0.001069723154163462,
+            0.4641513886947749,
+            4.892546712764734e-18
+          ],
+          "plant_kinetic_energy_j": 7.072916604089919e-08,
+          "round_trip_error_rad_s2": 1.0658141036401503e-14,
+          "substep": 0,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.0704643568722238e-17,
+          "gravity_check_error_nm": 1.0376144388146713e-11,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.315474070359199e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.44735834691915,
+            1.6233913119185064,
+            -0.001063377845367792,
+            0.4639847512329444,
+            -3.727100538822305e-18
+          ],
+          "plant_kinetic_energy_j": 1.7430807217510595e-05,
+          "round_trip_error_rad_s2": 7.993605777301127e-15,
+          "substep": 3,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 7.080983680809137e-18,
+          "gravity_check_error_nm": 8.33177971060195e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3568453500617505e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6771950973918743,
+            1.7723850657680533,
+            -0.0012287266372962681,
+            0.5315882366034232,
+            3.1946576047048327e-18
+          ],
+          "plant_kinetic_energy_j": 7.249717216936601e-05,
+          "round_trip_error_rad_s2": 1.2878587085651816e-14,
+          "substep": 10,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        },
+        {
+          "energy_check_error_j": 4.735909438864563e-17,
+          "gravity_check_error_nm": 8.854361688293011e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3496843745608664e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.67716969423768,
+            1.7721435121735063,
+            -0.0012334804182622477,
+            0.5309934805627305,
+            1.1486276023098263e-17
+          ],
+          "plant_kinetic_energy_j": 9.49270214161424e-05,
+          "round_trip_error_rad_s2": 2.398081733190338e-14,
+          "substep": 8,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        }
+      ],
+      "section": [
+        70,
+        100,
+        1.4
+      ],
+      "wall_case": "thick"
+    },
+    {
+      "rigid_properties_sha256": "84f005db0568d3584fbfe4b9d32dc0c42308695a9ab7d04a14948c3d02aef207",
+      "samples": [
+        {
+          "energy_check_error_j": 1.2393481681759503e-18,
+          "gravity_check_error_nm": 6.647349337640662e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.326102296148333e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4044008312753413,
+            1.6117796690975352,
+            -0.0009932285207082565,
+            0.4652716338015997,
+            2.1297717364698883e-18
+          ],
+          "plant_kinetic_energy_j": 2.2558569936456347e-07,
+          "round_trip_error_rad_s2": 7.993605777301127e-15,
+          "substep": 0,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 8.596749139920708e-18,
+          "gravity_check_error_nm": 7.306488747360618e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.323622311905806e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.4044372596408627,
+            1.6116838714823203,
+            -0.0009893415469583292,
+            0.4650756118055015,
+            -4.5760450928522555e-18
+          ],
+          "plant_kinetic_energy_j": 2.181996413230958e-05,
+          "round_trip_error_rad_s2": 1.687538997430238e-14,
+          "substep": 3,
+          "trace_sha256": "df0230e71efbbaf4df59083be73af5c0c85160b0ccdc27f9e0bf6b349061a338"
+        },
+        {
+          "energy_check_error_j": 1.331175804081177e-17,
+          "gravity_check_error_nm": 6.068201496844949e-12,
+          "history": "2mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.364625344022205e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.634376355809646,
+            1.76074341896194,
+            -0.00114568538910636,
+            0.5327684533326034,
+            -1.8066831375396218e-18
+          ],
+          "plant_kinetic_energy_j": 6.616639325844408e-05,
+          "round_trip_error_rad_s2": 1.1102230246251565e-14,
+          "substep": 10,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 3.0912679168282504e-17,
+          "gravity_check_error_nm": 9.057421479496952e-12,
+          "history": "2mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.3576145763159414e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6343611872248216,
+            1.7605251764813428,
+            -0.0011501279074886068,
+            0.5321913883945885,
+            1.0630744490050525e-17
+          ],
+          "plant_kinetic_energy_j": 8.781286311488153e-05,
+          "round_trip_error_rad_s2": 5.684341886080802e-14,
+          "substep": 8,
+          "trace_sha256": "8dbdf2dffd21277e7f42873171866d63e1b59c81e188a069274610a8323dce8f"
+        },
+        {
+          "energy_check_error_j": 1.9492345698689587e-19,
+          "gravity_check_error_nm": 6.290690190979831e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.31373448294432e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.403642775097449,
+            1.6107689523191049,
+            -0.001069723154163462,
+            0.4641513886947749,
+            4.892546712764734e-18
+          ],
+          "plant_kinetic_energy_j": 7.00107867391e-08,
+          "round_trip_error_rad_s2": 3.375077994860476e-14,
+          "substep": 0,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 1.068907933831644e-17,
+          "gravity_check_error_nm": 9.376499576774222e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.311644666513582e-05,
+          "payload_g": 225,
+          "plant_gravity_nm": [
+            0.0,
+            3.403653035128024,
+            1.6106878767844606,
+            -0.001063377845367792,
+            0.4639847512329444,
+            -3.727100538822305e-18
+          ],
+          "plant_kinetic_energy_j": 1.7390529846782546e-05,
+          "round_trip_error_rad_s2": 2.042810365310288e-14,
+          "substep": 3,
+          "trace_sha256": "f970ca7920d7ee0256c87909b2f8061fd8fadd14aec74d336f0d05f98d06045c"
+        },
+        {
+          "energy_check_error_j": 5.9171604112817286e-18,
+          "gravity_check_error_nm": 7.700451387648855e-12,
+          "history": "3mm",
+          "metric": "peak_stress_pa",
+          "min_matrix_eigenvalue_kg_m2": 4.3524401298499224e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6335159396400485,
+            1.759694826441716,
+            -0.0012287266372962681,
+            0.5315882366034232,
+            3.1946576047048327e-18
+          ],
+          "plant_kinetic_energy_j": 7.23577482104139e-05,
+          "round_trip_error_rad_s2": 9.658940314238862e-15,
+          "substep": 10,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        },
+        {
+          "energy_check_error_j": 3.864439591081976e-17,
+          "gravity_check_error_nm": 8.284373187450456e-12,
+          "history": "3mm",
+          "metric": "tip_displacement_m",
+          "min_matrix_eigenvalue_kg_m2": 4.345349791934978e-05,
+          "payload_g": 275,
+          "plant_gravity_nm": [
+            0.0,
+            3.6334833367409214,
+            1.7594495896042777,
+            -0.0012334804182622477,
+            0.5309934805627305,
+            1.1486276023098263e-17
+          ],
+          "plant_kinetic_energy_j": 9.474085328234659e-05,
+          "round_trip_error_rad_s2": 2.886579864025407e-14,
+          "substep": 8,
+          "trace_sha256": "734a3e58b05be935531b06edee62356ce46b2683cb78e4e0bfdfb9ecb756e4b3"
+        }
+      ],
+      "section": [
+        70,
+        100,
+        1.4
+      ],
+      "wall_case": "thin"
+    }
+  ],
+  "schema": "daedalus.bc_detour_composite_plant.v1",
+  "scope": "Stock forearm removed and composite mass, off-axis center and full COM tensor inserted once into aligned rigid arm; TCP point payload retained. Eight original archived motion states per assembly, no new trajectory. Independent component point quadrature and finite differences of FK verify replacement-body gravity and kinetic energy, not physical hardware location, strength, contact, numerical trajectory convergence or tracking.",
+  "source_sha256": "15fa38e02c37ce52c6c70d97650b939a96f6c2df1c6eb7b2af3fa2836243870e"
+}

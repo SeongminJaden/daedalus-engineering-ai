@@ -1,0 +1,492 @@
+{
+  "schema": "daedalus.roller_uncertainty.v1",
+  "parent_sha256": "2c410d6f45300d0f06d4e679e204de30684a6555c6b36f1222efdf6605105ccf",
+  "cases": [
+    {
+      "mode": "one_biased",
+      "pin_bound_mm": 0.0,
+      "datum_radius_mm": 0.0,
+      "passed": 52,
+      "flagged": 44,
+      "abstained": 0,
+      "uncertain": []
+    },
+    {
+      "mode": "one_biased",
+      "pin_bound_mm": 0.01,
+      "datum_radius_mm": 0.005,
+      "passed": 52,
+      "flagged": 44,
+      "abstained": 0,
+      "uncertain": []
+    },
+    {
+      "mode": "one_biased",
+      "pin_bound_mm": 0.02,
+      "datum_radius_mm": 0.01,
+      "passed": 52,
+      "flagged": 44,
+      "abstained": 0,
+      "uncertain": []
+    },
+    {
+      "mode": "one_biased",
+      "pin_bound_mm": 0.05,
+      "datum_radius_mm": 0.025,
+      "passed": 51,
+      "flagged": 44,
+      "abstained": 1,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "one_biased",
+      "pin_bound_mm": 0.1,
+      "datum_radius_mm": 0.05,
+      "passed": 51,
+      "flagged": 43,
+      "abstained": 2,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "both_bounded",
+      "pin_bound_mm": 0.0,
+      "datum_radius_mm": 0.0,
+      "passed": 52,
+      "flagged": 44,
+      "abstained": 0,
+      "uncertain": []
+    },
+    {
+      "mode": "both_bounded",
+      "pin_bound_mm": 0.01,
+      "datum_radius_mm": 0.01,
+      "passed": 52,
+      "flagged": 44,
+      "abstained": 0,
+      "uncertain": []
+    },
+    {
+      "mode": "both_bounded",
+      "pin_bound_mm": 0.02,
+      "datum_radius_mm": 0.02,
+      "passed": 51,
+      "flagged": 44,
+      "abstained": 1,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "both_bounded",
+      "pin_bound_mm": 0.05,
+      "datum_radius_mm": 0.05,
+      "passed": 51,
+      "flagged": 43,
+      "abstained": 2,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "both_bounded",
+      "pin_bound_mm": 0.1,
+      "datum_radius_mm": 0.1,
+      "passed": 0,
+      "flagged": 42,
+      "abstained": 54,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": false,
+          "rollers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "degrees": 1.0,
+          "wrong_pivot": false,
+          "rollers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "degrees": 1.0,
+          "wrong_pivot": true,
+          "rollers": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "pin0_only",
+      "pin_bound_mm": 0.0,
+      "datum_radius_mm": 0.0,
+      "passed": 52,
+      "flagged": 44,
+      "abstained": 0,
+      "uncertain": []
+    },
+    {
+      "mode": "pin0_only",
+      "pin_bound_mm": 0.01,
+      "datum_radius_mm": 0.01,
+      "passed": 52,
+      "flagged": 44,
+      "abstained": 0,
+      "uncertain": []
+    },
+    {
+      "mode": "pin0_only",
+      "pin_bound_mm": 0.02,
+      "datum_radius_mm": 0.02,
+      "passed": 51,
+      "flagged": 44,
+      "abstained": 1,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "pin0_only",
+      "pin_bound_mm": 0.05,
+      "datum_radius_mm": 0.05,
+      "passed": 51,
+      "flagged": 43,
+      "abstained": 2,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "pin0_only",
+      "pin_bound_mm": 0.1,
+      "datum_radius_mm": 0.1,
+      "passed": 0,
+      "flagged": 42,
+      "abstained": 54,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": false,
+          "rollers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "degrees": 1.0,
+          "wrong_pivot": false,
+          "rollers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "degrees": 1.0,
+          "wrong_pivot": true,
+          "rollers": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "pin1_only",
+      "pin_bound_mm": 0.0,
+      "datum_radius_mm": 0.0,
+      "passed": 52,
+      "flagged": 44,
+      "abstained": 0,
+      "uncertain": []
+    },
+    {
+      "mode": "pin1_only",
+      "pin_bound_mm": 0.01,
+      "datum_radius_mm": 0.01,
+      "passed": 52,
+      "flagged": 44,
+      "abstained": 0,
+      "uncertain": []
+    },
+    {
+      "mode": "pin1_only",
+      "pin_bound_mm": 0.02,
+      "datum_radius_mm": 0.02,
+      "passed": 51,
+      "flagged": 44,
+      "abstained": 1,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "pin1_only",
+      "pin_bound_mm": 0.05,
+      "datum_radius_mm": 0.05,
+      "passed": 51,
+      "flagged": 43,
+      "abstained": 2,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            2,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "pin1_only",
+      "pin_bound_mm": 0.1,
+      "datum_radius_mm": 0.1,
+      "passed": 0,
+      "flagged": 42,
+      "abstained": 54,
+      "uncertain": [
+        {
+          "degrees": 0.05,
+          "wrong_pivot": false,
+          "rollers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "degrees": 0.05,
+          "wrong_pivot": true,
+          "rollers": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "degrees": 1.0,
+          "wrong_pivot": false,
+          "rollers": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "degrees": 1.0,
+          "wrong_pivot": true,
+          "rollers": [
+            0
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Each pin has one unknown constant error over its nine rays. If one of two pins is exact the mean radius halves. Two bounded errors can align. Abstain if any admissible offset changes the inclusive 0.1 mm depth decision, with a 1e-9 mm roundoff guard. Axis labels checked only on the 96 nominal synthetic comparisons. No roller depth noise."
+}

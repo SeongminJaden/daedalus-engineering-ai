@@ -489,3 +489,5 @@ Shared workcell · [Overhead roller control](pai-2-compression.md#camera-detecti
 Shared workcell · [Fixed pin references](pai-2-compression.md#fixed-pins-as-depth-references) cancel an injected additive camera bias on synthetic inputs. No service issue filed.
 
 Shared workcell · [Missing pin controls](pai-2-compression.md#a-missing-or-biased-pin) quantify the reduced depth margin with a single reference. Offline only.
+
+Shared workcell · [Bounded pin uncertainty](pai-2-compression.md#bounded-pin-uncertainty) quantifies abstentions under coherent depth errors. Offline only.

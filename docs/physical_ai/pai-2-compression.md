@@ -16096,3 +16096,18 @@ For each roller we applied one constant depth error to all nine rays on one pin.
 Across 96 comparisons per configuration, the smallest absolute bias needed to change a decision approached 25.457 µm with both pins and 12.729 µm with one. The limiting case was roller 02 under the injected 0.05° pivot error. With one pin, +0.02 mm produced one false alarm and −0.05 mm produced one miss. Both biases left the paired decisions unchanged. Abstaining whenever a pin is missing prevents these fallback errors at the cost of all 96 decisions in each missing-pin control.
 
 Run `python -m scripts.workcell_roller_pin_fault` for the [fault sweep and limiting cases](workcell-roller-pin-fault-v1.json).
+
+### Bounded pin uncertainty
+
+A decision is stable when every admissible datum bias preserves it. We intersected the nine pass intervals and abstained where the allowed bias could change the outcome. A 10⁻⁹ mm numerical guard treats near-boundary decisions conservatively.
+
+| Per-pin bound | One exact pin plus one uncertain | Both uncertain | One uncertain pin alone |
+| --- | ---: | ---: | ---: |
+| 10 µm | 0 | 0 | 0 |
+| 20 µm | 0 | 1 | 1 |
+| 50 µm | 1 | 2 | 2 |
+| 100 µm | 2 | 54 | 54 |
+
+Entries count abstentions among 96 synthetic comparisons. Averaging halves the bias bound only when one pin is exact. If both errors can align, the same worst-case bound applies as with one pin. Each pin has a constant offset across its patch. Independent per-ray noise and roller measurement errors remain outside this model.
+
+Run `python -m scripts.workcell_roller_uncertainty` for the [uncertain roller indices](workcell-roller-uncertainty-v1.json).

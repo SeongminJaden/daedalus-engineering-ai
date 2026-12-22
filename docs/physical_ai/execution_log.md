@@ -18060,3 +18060,9 @@ The [fixed 2.5 mm model](pai-4-demonstrations.md#one-controller-for-two-unknown-
 [Composite parameters](pai-4-demonstrations.md#composite-forearm-inertia) closed all nine mass budgets. Next integrate the off-axis center and full inertia tensor into a candidate rigid-body model and check gravitational torque and kinetic energy independently before controlled policy replay.
 
 [Pin faults](pai-2-compression.md#a-missing-or-biased-pin) halved the limiting bias magnitude under single-pin fallback. Next bound reliable decisions under finite per-pin uncertainty and count abstentions near the alignment threshold. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.
+
+### 2026-12-22 KST — Composite rigid model and bounded reference uncertainty
+
+[Composite plant](pai-4-demonstrations.md#composite-rigid-body-model) passed 72 state checks. Next perform a paired short closed-loop replay under identical commands, initial conditions and payload on the original and nominal 70 × 100 × 1.4 mm composite plant. Retain controller mismatch, tracking and actuator evidence.
+
+[Pin uncertainty](pai-2-compression.md#bounded-pin-uncertainty) produced two abstentions in 96 comparisons with both references bounded by 50 µm. Next compare the offline detector with the existing WEB 400 export using original roller locations and verified pin ownership. Keep absent pins distinct from measured offsets. All 17 WEB reports remain New without replies on 2.0.16. No service job or cloud launch. WEB pricing and APP eligibility and billing remain pending.

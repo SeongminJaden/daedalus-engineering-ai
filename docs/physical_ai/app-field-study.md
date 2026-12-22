@@ -1025,3 +1025,5 @@ Future APP control only · Record the [roller depth and owner checks](pai-2-comp
 Future APP control only · Verify ownership at both pin patches before applying the [paired depth check](pai-2-compression.md#fixed-pins-as-depth-references). Record any missing reference.
 
 Future APP control only · Keep [one-pin fallback results](pai-2-compression.md#a-missing-or-biased-pin) separate from paired depth checks. Record abstentions when pin patches are absent.
+
+Future APP control only · Apply [bounded pin uncertainty](pai-2-compression.md#bounded-pin-uncertainty) with both pins uncertain unless a separate calibration establishes an exact reference.
