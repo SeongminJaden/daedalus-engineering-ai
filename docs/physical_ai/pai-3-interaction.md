@@ -756,3 +756,18 @@ Held the four arch origins, both 2 mm forearm shapes, teacher/clone references a
 Both shapes pass 4/8 distinct policy/origin paths unloaded, and 8/8 at each loaded level; there is no torque clipping or joint stop. Since the timing grows with payload, the success improvement combines controller-aware retiming with load. The 50 × 70 mm section has lower peak stress at 250 g; the 40 × 80 mm section has slightly lower stress at 500 g and lower peak deflection at both loaded levels. No material allowable, fatigue model, payload uncertainty, contact, or physical measurement is included. [All matched route, timing and structural records](embodiment-cartesian-arch-payload-v1.json).
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_arch_payload`.
+
+### Can a frozen policy retarget independent interior Cartesian knots?
+
+On each of the four held-out arch translations, kept the long-arm geometry, initial joint seed, clone checkpoint and policy protocol fixed. Compared the archived rigid route with a +10 mm Y edit to the first interior knot, a −10 mm Z edit to the second, and both edits together. Endpoints were unchanged. Replayed each knot sequentially through the same frozen policy and IK path.
+
+| Route condition | Routes meeting all four 1 mm knot tolerances | Worst post-start knot error |
+|---|---:|---:|
+| Rigid control | 4/4 | 0.250 mm |
+| First interior knot +10 mm Y | 4/4 | 0.531 mm |
+| Second interior knot −10 mm Z | 4/4 | 0.357 mm |
+| Both interior edits | 4/4 | 0.531 mm |
+
+The four rigid controls reproduce their archived clone rows exactly. In a remote-knot negative control, all four routes reject the unreachable point, retain the previously accepted joint state, and pass the final target; the rejected knot remains an explicit failure. Negative controls are excluded from task success counts. These are static position knots and reused synthetic origins: interpolation, velocity, collision, orientation, dynamic tracking and hardware behavior are unassessed. [All target edits, paired rows and failure witnesses](embodiment-cartesian-arch-waypoints-v1.json).
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_arch_waypoints`.
