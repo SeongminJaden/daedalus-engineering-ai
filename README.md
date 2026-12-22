@@ -139,6 +139,8 @@ Both arms passed all four [frozen task waypoints](docs/physical_ai/pai-4-demonst
 
 At each accepted frozen bench pose, a [local Jacobian calculation](docs/physical_ai/pai-3-interaction.md#local-joint-displacement-toward-the-next-bench-goal) estimates the minimum Euclidean joint displacement per metre toward the next target. Short, nominal and long forearms rank 7.189, 7.248 and 7.323 rad/m on the first chord, then reverse to 6.337, 5.859 and 5.532 rad/m on the second. This is an infinitesimal, orientation-free derivative—not a timed path or evidence that a finite route is feasible.
 
+A [translational manipulability ellipsoid](docs/physical_ai/pai-3-interaction.md#weakest-local-translation-at-the-bench-poses) shows rank three across all accepted poses, while condition number ranges from 4.036 to 14.324. The weakest axis at the long arm’s third teacher goal nearly aligns with the next chord. No operational singularity threshold is defined, and these local derivatives do not prove finite reach.
+
 **Example design decision.** Can a six-axis arm hold 3 kg in both an
 extended and a bent pose? Run the following static screen with illustrative
 joint output limits in N·m, ordered from the base to the tool.

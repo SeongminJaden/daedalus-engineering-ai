@@ -479,3 +479,11 @@ The least Euclidean joint displacement needed per metre of infinitesimal TCP tra
 The calculation uses the position Jacobian at each frozen pose, leaves tool rotation free and imposes no travel time. Fourteen accepted poses have a local solution; ten rejected starts retain null results. Although all three lengths admit infinitesimal motion toward the third goal, only the long arm reached it in the archived IK run. No continuous path, actuation effort or tracking performance follows from this derivative. [Signed joint displacements and source hashes](embodiment-heldout-directional-motion-v1.json)
 
 Reproduce with `python -m projects.manipulator.embodiment_heldout_directional_motion`.
+
+### Weakest local translation at the bench poses
+
+All 14 accepted poses have translational Jacobian rank three. The ten rejected starts retain null results. With unit Euclidean joint-rate norm and free tool rotation, the smallest singular value gives the slowest attainable translation along a principal axis. At the first teacher pose it falls from 0.13766 to 0.13509 m/rad as the arm lengthens; at the second it rises from 0.11285 to 0.12693 m/rad. The clone shows the same ordering. No operational near-singularity threshold was specified.
+
+The least well-conditioned pose is the long arm at the teacher’s third goal (condition number 14.324, compared with 14.274 for the clone). Its weakest base-frame direction is ±(0.99694, 0.06020, 0.04989), with 0.05236 m/rad along that axis. The next-goal direction has absolute cosine 0.99694 with this axis, explaining why the previous chord-specific calculation approaches the worst directional demand there. Local rank does not establish reach of the next goal. [Ellipsoid archive](embodiment-heldout-manipulability-v1.json)
+
+Reproduce with `python -m projects.manipulator.embodiment_heldout_manipulability`.
