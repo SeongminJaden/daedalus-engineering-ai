@@ -1,0 +1,829 @@
+{
+  "candidates": [
+    {
+      "clone_sites_passed": 2,
+      "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "dominated_by": [],
+      "forearm_mass_kg": 0.18223421538461557,
+      "length_m": 0.14546153846153848,
+      "peak_root_normal_stress_pa": 205098.80067034336,
+      "peak_root_normal_stress_pa_witness": {
+        "policy": "teacher",
+        "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+        "sample": 1,
+        "value": 205098.80067034336
+      },
+      "peak_transverse_deflection_m": 6.952023585879758e-07,
+      "peak_transverse_deflection_m_witness": {
+        "policy": "teacher",
+        "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+        "sample": 1,
+        "value": 6.952023585879758e-07
+      },
+      "pose_roster": {
+        "clone": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ],
+        "teacher": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ]
+      },
+      "retarget_case_sha256": "bfe4b202082c343b679b43057231c4a6aba8729651422cc167bab3514024f390",
+      "section_case_sha256": "6f3cde19702363a66881d3d173d46e09c26ffa3e27a8be165f6a3c6d36239382",
+      "source_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "teacher_sites_passed": 2,
+      "wall_mm": 2
+    },
+    {
+      "clone_sites_passed": 2,
+      "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "dominated_by": [],
+      "forearm_mass_kg": 0.26863836923076934,
+      "length_m": 0.14546153846153848,
+      "peak_root_normal_stress_pa": 147546.32373642785,
+      "peak_root_normal_stress_pa_witness": {
+        "policy": "teacher",
+        "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+        "sample": 1,
+        "value": 147546.32373642785
+      },
+      "peak_transverse_deflection_m": 4.93834301489902e-07,
+      "peak_transverse_deflection_m_witness": {
+        "policy": "teacher",
+        "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+        "sample": 1,
+        "value": 4.93834301489902e-07
+      },
+      "pose_roster": {
+        "clone": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ],
+        "teacher": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ]
+      },
+      "retarget_case_sha256": "bfe4b202082c343b679b43057231c4a6aba8729651422cc167bab3514024f390",
+      "section_case_sha256": "ae0a2508d15779145ea75695737885e0e54f5a90154538a5a2d5e503a0f6fc71",
+      "source_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "teacher_sites_passed": 2,
+      "wall_mm": 3
+    },
+    {
+      "clone_sites_passed": 2,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "dominated_by": [],
+      "forearm_mass_kg": 0.35190055384615393,
+      "length_m": 0.14546153846153848,
+      "peak_root_normal_stress_pa": 119182.34139518447,
+      "peak_root_normal_stress_pa_witness": {
+        "policy": "teacher",
+        "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+        "sample": 1,
+        "value": 119182.34139518447
+      },
+      "peak_transverse_deflection_m": 3.943857957136746e-07,
+      "peak_transverse_deflection_m_witness": {
+        "policy": "teacher",
+        "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+        "sample": 1,
+        "value": 3.943857957136746e-07
+      },
+      "pose_roster": {
+        "clone": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "f719ee0eadc3d1fc877a1e07082bff6b76cd64f34e2f06c0cbd9decf4795f282",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "702096ccf6b6abf6c376320d5854fe5550118524d7241b1a7de031d438b04613",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ],
+        "teacher": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "02960a6c28640e8daf74ec37ff79c53f52025e515bcc17f65f0cdbc05300025d",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "e5b4ddf345283e90d7bafbca2ffc7b653aa0e63f4f357931919097b6e37c853e",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ]
+      },
+      "retarget_case_sha256": "bfe4b202082c343b679b43057231c4a6aba8729651422cc167bab3514024f390",
+      "section_case_sha256": "e41e0157fd6eea46c1ca93264c6f20ddd41c7ec69ae344278d653b77500a2011",
+      "source_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "teacher_sites_passed": 2,
+      "wall_mm": 4
+    },
+    {
+      "clone_sites_passed": 2,
+      "design_sha256": "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+      "dominated_by": [
+        "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323"
+      ],
+      "forearm_mass_kg": 0.2072902153846156,
+      "length_m": 0.16546153846153847,
+      "peak_root_normal_stress_pa": 218080.3674074746,
+      "peak_root_normal_stress_pa_witness": {
+        "policy": "teacher",
+        "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+        "sample": 1,
+        "value": 218080.3674074746
+      },
+      "peak_transverse_deflection_m": 9.4166302645897e-07,
+      "peak_transverse_deflection_m_witness": {
+        "policy": "teacher",
+        "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+        "sample": 1,
+        "value": 9.4166302645897e-07
+      },
+      "pose_roster": {
+        "clone": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ],
+        "teacher": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ]
+      },
+      "retarget_case_sha256": "6a9747612458927377dba85a93268fcfe99754303f3fda63dab5613f408a184c",
+      "section_case_sha256": "0b6abaedefa78d8831609b7f9b858cad250e20996d1df1918b517a2f188cbbf8",
+      "source_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "teacher_sites_passed": 2,
+      "wall_mm": 2
+    },
+    {
+      "clone_sites_passed": 2,
+      "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+      "dominated_by": [
+        "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d"
+      ],
+      "forearm_mass_kg": 0.3055743692307693,
+      "length_m": 0.16546153846153847,
+      "peak_root_normal_stress_pa": 157732.6333979262,
+      "peak_root_normal_stress_pa_witness": {
+        "policy": "teacher",
+        "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+        "sample": 1,
+        "value": 157732.6333979262
+      },
+      "peak_transverse_deflection_m": 6.712163304968363e-07,
+      "peak_transverse_deflection_m_witness": {
+        "policy": "teacher",
+        "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+        "sample": 1,
+        "value": 6.712163304968363e-07
+      },
+      "pose_roster": {
+        "clone": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ],
+        "teacher": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ]
+      },
+      "retarget_case_sha256": "6a9747612458927377dba85a93268fcfe99754303f3fda63dab5613f408a184c",
+      "section_case_sha256": "f01a5b8d6af286a1ed05646ad6248232bbc6be780ce02482ea8ce4537006bd31",
+      "source_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "teacher_sites_passed": 2,
+      "wall_mm": 3
+    },
+    {
+      "clone_sites_passed": 2,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "dominated_by": [
+        "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+      ],
+      "forearm_mass_kg": 0.4002845538461539,
+      "length_m": 0.16546153846153847,
+      "peak_root_normal_stress_pa": 128031.12568054529,
+      "peak_root_normal_stress_pa_witness": {
+        "policy": "teacher",
+        "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+        "sample": 1,
+        "value": 128031.12568054529
+      },
+      "peak_transverse_deflection_m": 5.377689895023339e-07,
+      "peak_transverse_deflection_m_witness": {
+        "policy": "teacher",
+        "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+        "sample": 1,
+        "value": 5.377689895023339e-07
+      },
+      "pose_roster": {
+        "clone": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "77b094fdca012c159ef50b66d26f37667fe9c50f364c9d7a80c343bf16eddf8a",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "f7baeb812bbd955334c1f13ae240db86b1cd81e7c58d2396027d44cbac961bc2",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ],
+        "teacher": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "15f7b5532520129b79d74af7c89cf7dc02eb3e89339a244751e21f3932cbc703",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+            "sample": 2,
+            "site_pass": false,
+            "static_assessed": false
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "00cbb0ba9ae861adf0cb3c3593553d3abc1bd2be2f6c45cc90fef2769c1e0838",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ]
+      },
+      "retarget_case_sha256": "6a9747612458927377dba85a93268fcfe99754303f3fda63dab5613f408a184c",
+      "section_case_sha256": "716e9f39d47d3c5141576f69e8bde1f6bdf640cdecf4e88d0f97faec6dd88211",
+      "source_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "teacher_sites_passed": 2,
+      "wall_mm": 4
+    },
+    {
+      "clone_sites_passed": 3,
+      "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+      "dominated_by": [],
+      "forearm_mass_kg": 0.2323462153846156,
+      "length_m": 0.18546153846153846,
+      "peak_root_normal_stress_pa": 266531.05733581545,
+      "peak_root_normal_stress_pa_witness": {
+        "policy": "teacher",
+        "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+        "sample": 2,
+        "value": 266531.05733581545
+      },
+      "peak_transverse_deflection_m": 1.4605642010515867e-06,
+      "peak_transverse_deflection_m_witness": {
+        "policy": "teacher",
+        "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+        "sample": 2,
+        "value": 1.4605642010515867e-06
+      },
+      "pose_roster": {
+        "clone": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+            "sample": 2,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ],
+        "teacher": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+            "sample": 2,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ]
+      },
+      "retarget_case_sha256": "2defc0ba2926e3001c133452884e81ef2ce1e46d65e40bc14d3e0244d321de5b",
+      "section_case_sha256": "b9b31a7d8062619f2462b96dfed30b7f1d1f1c2f356278b84f3671afe90ec499",
+      "source_design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "teacher_sites_passed": 3,
+      "wall_mm": 2
+    },
+    {
+      "clone_sites_passed": 3,
+      "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+      "dominated_by": [],
+      "forearm_mass_kg": 0.34251036923076933,
+      "length_m": 0.18546153846153846,
+      "peak_root_normal_stress_pa": 193827.18696585155,
+      "peak_root_normal_stress_pa_witness": {
+        "policy": "teacher",
+        "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+        "sample": 2,
+        "value": 193827.18696585155
+      },
+      "peak_transverse_deflection_m": 1.0461791917629787e-06,
+      "peak_transverse_deflection_m_witness": {
+        "policy": "teacher",
+        "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+        "sample": 2,
+        "value": 1.0461791917629787e-06
+      },
+      "pose_roster": {
+        "clone": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+            "sample": 2,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ],
+        "teacher": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+            "sample": 2,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ]
+      },
+      "retarget_case_sha256": "2defc0ba2926e3001c133452884e81ef2ce1e46d65e40bc14d3e0244d321de5b",
+      "section_case_sha256": "060703669f07a83bc469481046edbe7a68429056007fe600c95f7031bba623a3",
+      "source_design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "teacher_sites_passed": 3,
+      "wall_mm": 3
+    },
+    {
+      "clone_sites_passed": 3,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "dominated_by": [],
+      "forearm_mass_kg": 0.4486685538461539,
+      "length_m": 0.18546153846153846,
+      "peak_root_normal_stress_pa": 158128.60684141295,
+      "peak_root_normal_stress_pa_witness": {
+        "policy": "teacher",
+        "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+        "sample": 2,
+        "value": 158128.60684141295
+      },
+      "peak_transverse_deflection_m": 8.419672133966464e-07,
+      "peak_transverse_deflection_m_witness": {
+        "policy": "teacher",
+        "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+        "sample": 2,
+        "value": 8.419672133966464e-07
+      },
+      "pose_roster": {
+        "clone": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "45003874a5092942dcd61479566c825ebccf29cc9fbd48a955b4acca4385bd5d",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "226edfa5ccff74a0f51b67f61d42a33e51afef66d6225416b497e11ef220e1c3",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+            "sample": 2,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "5bca7c09d8c06022adb10f464e9e20cbcf4984c6341bd5a41ea9d911a667d6bb",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ],
+        "teacher": [
+          {
+            "ik_status": "reached",
+            "pose_sha256": "f58b557b60199d77bacf75ec1e5b020474c7531b49180a54311910deb5f4f8bb",
+            "sample": 0,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "7e00f78d0e340a86858f10ff54233de98ab97200f6381521e647c389d73f053d",
+            "sample": 1,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "reached",
+            "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+            "sample": 2,
+            "site_pass": true,
+            "static_assessed": true
+          },
+          {
+            "ik_status": "outside_reach_bound",
+            "pose_sha256": "d7a17b9a9659a7bb756765b5bb1ebaee5890c9b62b0406fee9bff2282f39708a",
+            "sample": 3,
+            "site_pass": false,
+            "static_assessed": false
+          }
+        ]
+      },
+      "retarget_case_sha256": "2defc0ba2926e3001c133452884e81ef2ce1e46d65e40bc14d3e0244d321de5b",
+      "section_case_sha256": "a18025764344743895ddba3be47f4b3065de092b3e2a84c25fa52aea48f904e6",
+      "source_design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "teacher_sites_passed": 3,
+      "wall_mm": 4
+    }
+  ],
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "demo_file_sha256": "fc71cce7663fb8fc781c04a8384a1f778f2778bff87858dd56ff9809d719fd9b",
+  "frontier": [
+    "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+    "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+    "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+    "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+    "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+    "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468"
+  ],
+  "maximize": [
+    "teacher_sites_passed",
+    "clone_sites_passed"
+  ],
+  "minimize": [
+    "forearm_mass_kg",
+    "peak_root_normal_stress_pa",
+    "peak_transverse_deflection_m"
+  ],
+  "payload_kg": 0.25,
+  "retarget_sha256": "8f19981260af151fc2bf06a6d1ec8fbc66273a8572be1c09f5bfbff35201178e",
+  "schema": "daedalus.heldout_policy_pareto.v1",
+  "scope": "Exploratory reuse of a single held-out trajectory. Policy-specific reach counts from the original unloaded 4 mm IK are inherited by each wall. Static 250 g structural peaks cover only accepted poses of that length. Full-precision comparisons without scalar weights, material allowables, structural verdicts, loaded tracking or hardware validation.",
+  "split": "held_out",
+  "structure_sha256": "a5c17cbf92c148aeb91dfe54f040a6ffd9fc3b4a11b7edef571a04b6a07eadf6",
+  "teacher_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+  "trajectory_group_id": "4a46fcd7811d5cd1bb3713dcec85921c2a3c6248022c370d756cc03db13c442c"
+}

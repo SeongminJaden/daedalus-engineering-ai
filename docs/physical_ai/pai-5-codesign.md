@@ -276,3 +276,15 @@ The [held-out structural archive](embodiment-heldout-policy-structure-v1.json) a
 | 185.46 mm | 266.5 / 1.461 | 193.8 / 1.046 | 158.1 / 0.842 |
 
 Fourteen accepted source poses give 42 section evaluations. Ten out-of-reach source records retain null responses for all three walls. The long arm's peak occurs at the third waypoint, which the other arms could not reach; their maxima cover different pose sets. The clamped linear beam calculation uses 70 GPa elastic modulus and 2700 kg/m³ link density. It supplies no material allowable or structural qualification. Reproduce with `python -m projects.manipulator.embodiment_heldout_policy_structure`.
+
+### Mass, reach and bending trade-offs on the held-out bench
+
+Six of nine archived designs are nondominated when minimizing forearm mass, peak root stress and peak transverse deflection while independently maximizing teacher and clone waypoint passes. The comparison uses full-precision archive values. The rounded masses below are in grams; each row lists 2, 3 and 4 mm walls in that order.
+
+| Forearm | Masses (g) | Teacher passes | Clone passes | Nondominated walls |
+|---|---|---:|---:|---|
+| 145.46 mm | 182.23, 268.64, 351.90 | 2/4 | 2/4 | 2, 3, 4 mm |
+| 165.46 mm | 207.29, 305.57, 400.28 | 2/4 | 2/4 | None |
+| 185.46 mm | 232.35, 342.51, 448.67 | 3/4 | 3/4 | 2, 3, 4 mm |
+
+At each wall thickness the short arm dominates the nominal arm: both policies reach the same sites, while the short arm has lower mass, stress and deflection. The long arm gains a site for each policy. Increasing wall thickness trades additional mass for lower stress and bending within each length. Reach counts come from unloaded 4 mm IK; the 250 g beam peaks in the preceding table cover each length's own accepted sites. This exploratory reuse of one held-out group supplies neither a unique winner nor a material allowable. The [Pareto archive](embodiment-heldout-policy-pareto-v1.json) lists each competitor, its source hashes, and the poses governing its structural peaks. Reproduce with `python -m projects.manipulator.embodiment_heldout_policy_pareto`.
