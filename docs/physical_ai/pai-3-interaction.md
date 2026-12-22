@@ -665,3 +665,11 @@ Expanded the same held-out shelf protocol to the full 2 × 2 × 3 arm-length, fr
 This is a factorial contrast over one synthetic held-out route per record, not a population estimate. The rigid tracking and one-way clamped-beam model omit contact, deformation feedback, vibration, continuous-time guarantees and hardware. [Archive with all paired hashes and contrasts](embodiment-cartesian-shelf-wall-factorial-v1.json).
 
 Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_wall_factorial`.
+
+### Which terms explain the wall-thinning stress increase?
+
+Reconstructed all 24 archived root-stress peak witnesses from the 2/3/4 mm factorial at their common event: immediately after the right side of the 25 ms torque update. For each of four arm/policy pairs and two plant rates, the calculation substitutes section properties and effective local-frame wrench independently, then averages the two substitution orders to allocate their interaction symmetrically. The effective-load term includes changed mass, inertia and tracked motion. Across pairs at 800 Hz, 4→3 mm changes contribute +33.69–38.61 kPa from the section and −5.69 to −8.22 kPa from effective load, for a net +28.00–30.39 kPa. For 4→2 mm, the section contributes +99.42–113.32 kPa and effective load offsets −14.45 to −20.89 kPa, leaving +84.98–92.43 kPa net. Local forearm z-axis bending contributes 94.31–94.52% of the net 2 mm increase.
+
+These are counterfactual algebraic decompositions at a shared sampled event, not new motion simulations or global peak searches. The model remains unloaded, one-way and without a strength allowable. [All event, section, wrench and substitution records](embodiment-cartesian-shelf-stress-attribution-v1.json).
+
+Reproduce with `python -m projects.manipulator.embodiment_cartesian_shelf_stress_attribution`.
