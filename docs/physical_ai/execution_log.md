@@ -19003,3 +19003,14 @@ Authenticated Jobs still lists #646 as DRAFT without a quote, #619 as the latest
 - The short arm already passed at the lower 144.140625 mm anchor; no short-only lower boundary was evaluated. This is discrete fixed-knot CAD evidence, not monotonicity, global minimum, continuous clearance, material or assembly validation.
 - Regeneration and focused regression: `.venv/bin/python -m projects.manipulator.embodiment_pose_height_transition` and `.venv/bin/python -m pytest tests/test_embodiment_pose_height_transition.py -q` (1 passed).
 - AeroPyle read-only check: Job #646 remains DRAFT with no quote; #619 latest completed; 24 jobs and 17 reports, with #1/#4 New and unanswered. Account display unchanged, no pending run/debit. APP guide still requires host approval, not visible. No WEB/APP action; APP allocation protected.
+
+### 2026-12-23 KST — AeroPyle and cloud-credit eligibility refresh
+
+Authenticated AeroPyle Jobs and Issue Reports remain unchanged: #646 is DRAFT without a quote, #619 is the latest completed job, and 17 reports include #1/#4 as New without replies. The Desktop guide still requires host approval; none is visible. Current official cloud-program pages continue to list the Nebius AI Builder's small promotional credits and describe Google Start eligibility tiers; these are advertised offers, not credits in the account or confirmed GPU access. No application, signup, terms acceptance, billing activation, cloud resource, AeroPyle job or debit was initiated. See the private ledger for exact account reconciliation.
+
+## Conditional stock-clearance tolerance bounds — 2026-12-23 13:19 KST
+
+- Added a hash-linked deterministic lower-bound evaluator over the exact-CAD pose-height archive. Base height varies symmetrically about its centreline; geometry widths, wall thicknesses, poses and joint frames stay fixed. Each body receives an independent caller-supplied outward radial allowance. The evaluator subtracts these movement bounds and a 5e-9 mm output-rounding allowance from each nominal gap.
+- At a caller-selected ±0.010 mm base-height bound and 0.002 mm radial allowance per body, the 150 mm candidate retains 60/60 sufficient bounds with a minimum lower bound of 3.228678 mm. At 144.415283 mm, 59/60 remain sufficient; nominal 1.006485 mm base/forearm gap has a 0.997485 mm lower bound and is unresolved. The shortfall does not indicate interference. With ±0.004 mm and 0.001 mm per body, all 60 selected-height bounds are sufficient.
+- Two focused tests passed. The public Pages output was regenerated and checked using Python 3.12 from `.venv`; the system Python 3.9 cannot run the builder's strict zip call. No changes were made to address that pre-existing interpreter mismatch.
+- All bounds are conditional on archived CAD distances and caller assumptions. No measured stock tolerances, probability model, kernel accuracy certificate or between-knot clearance is established.

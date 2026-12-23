@@ -1,0 +1,2417 @@
+{
+  "schema": "daedalus.pose_clearance_tolerance.v1",
+  "source_sha256": "22aed4a21b01726a7566ac3793eb7bbdb154cd0b0f43c18039c8672724764957",
+  "geometry_source_sha256": "7c917fc475caeb3e60bd1d71aef083d96b9b67cafbbd99b76601dc171f73b9f3",
+  "base_wall_thickness_mm": 5.0,
+  "route_sha256": "979a427403ffa0a11920c385447e695c28834d5754d952e364970ade329122b3",
+  "required_gap_mm": 1.0,
+  "height_tolerance_mm": 0.01,
+  "per_body_radial_mm": 0.002,
+  "rounding_allowance_mm": 5e-09,
+  "trials": [
+    {
+      "height_mm": 150.0,
+      "cases": [
+        {
+          "forearm_change_m": -0.02,
+          "design_sha256": "051e0521cef95f4ab0f89b8f4cd144b8d97390d8336484eb6907868c3eea55e7",
+          "nominal_pass": true,
+          "sufficient_for_all": true,
+          "checks": [
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 4.10881017,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 4.099810164999998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 76.71720564,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 76.70820563499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 160.5121119,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 160.503111895,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 241.04505941,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.03605940499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 105.47284611,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 105.46884610499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 179.82171166,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 179.81771165499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 259.29673492,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 259.2927349149999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 73.09155969,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.08755968499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 150.02309634,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.01909633499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 72.32388973,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.31988972499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 4.51289973,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 4.503899724999998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 77.27468829,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 77.26568828499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 161.18476287,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 161.17576286499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 241.70982686,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.70082685499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 105.48032801,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 105.47632800499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 180.02403468,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 180.02003467499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 259.61289136,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 259.6088913549999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 73.22243713,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.21843712499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 150.32916618,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.32516617499996,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 72.47743124,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.47343123499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 3.69116059,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 3.6821605849999997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 76.17023898,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 76.16123897499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 159.85715489,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 159.84815488499999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 240.39109182,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 240.382091815,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 105.46701626,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 105.46301625499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 179.64616902,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 179.64216901499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 259.03424672,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 259.0302467149999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 72.95974981,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.95574980499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 149.76777329,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 149.76377328499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 72.17576729,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.17176728499997,
+              "status": "sufficient_bound"
+            }
+          ]
+        },
+        {
+          "forearm_change_m": 0.0,
+          "design_sha256": "81c5e4cd9f40182f997685235562f97356af7a14b4592771d22a2c38a8d9ecbd",
+          "nominal_pass": true,
+          "sufficient_for_all": true,
+          "checks": [
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 3.74738621,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 3.738386205,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 76.73323785,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 76.72423784499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 160.51206525,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 160.503065245,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 241.04505941,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.03605940499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 122.94379471,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 122.93979470499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 199.46367577,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 199.459675765,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 278.54244967,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 278.5384496649999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 73.14003294,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.13603293499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 150.11528559,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.111285585,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 72.37821977,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.37421976499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 4.23945755,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 4.230457544999998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 77.28548625,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 77.27648624499999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 161.18474461,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 161.17574460499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 241.70982686,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.70082685499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 123.20273448,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 123.19873447499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 199.60895573,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 199.60495572499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 278.81366128,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 278.80966127499994,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 73.25910867,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.25510866499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 150.39840685,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.39440684499996,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 72.5185823,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.51458229499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 3.23767808,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 3.2286780749999995,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 76.19164454,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 76.18264453499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 159.85709016,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 159.848090155,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 240.39109182,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 240.382091815,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 122.68197927,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 122.67797926499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 199.34011889,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 199.336118885,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 278.32689379,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 278.3228937849999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 73.02060824,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.01660823499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 149.8843896,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 149.88038959499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 72.24399389,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.23999388499998,
+              "status": "sufficient_bound"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "height_mm": 144.415283203125,
+      "cases": [
+        {
+          "forearm_change_m": -0.02,
+          "design_sha256": "0b8c87ed81cafc16a0d0caf401e892ba9b54731b9e0a9a504c4884f36e550dbe",
+          "nominal_pass": true,
+          "sufficient_for_all": true,
+          "checks": [
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 1.87202535,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 1.8630253449999998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 77.89063021,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 77.88163020499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 161.35321537,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 161.34421536499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 241.88762428,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.878624275,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 105.47284611,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 105.46884610499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 179.82171166,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 179.81771165499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 259.29673492,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 259.2927349149999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 73.09155969,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.08755968499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 150.02309634,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.01909633499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 72.32388973,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.31988972499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 2.26603921,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 2.257039205,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 78.41482391,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 78.40582390499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 162.02644112,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 162.01744111499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 242.55239081,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 242.54339080499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 105.48032801,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 105.47632800499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 180.02403468,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 180.02003467499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 259.61289136,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 259.6088913549999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 73.22243713,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.21843712499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 150.32916618,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.32516617499996,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 72.47743124,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.47343123499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 1.46479862,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 1.455798615,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 77.37001403,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 77.36101402499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 160.6982495,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 160.68924949499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 241.23365646,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.22465645499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 105.46701626,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 105.46301625499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 179.64616902,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 179.64216901499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 259.03424672,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 259.0302467149999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 72.95974981,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.95574980499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 149.76777329,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 149.76377328499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 72.17576729,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.17176728499997,
+              "status": "sufficient_bound"
+            }
+          ]
+        },
+        {
+          "forearm_change_m": 0.0,
+          "design_sha256": "ce0e6da30d72a95c7062bb5b457824379e8c4fba9048e58ed24ebbd64abb45ef",
+          "nominal_pass": true,
+          "sufficient_for_all": false,
+          "checks": [
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 1.50679153,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 1.497791525,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 77.9131657,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 77.90416569499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 161.3531578,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 161.34415779499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 241.88762428,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.878624275,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 122.94379471,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 122.93979470499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 199.46367577,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 199.459675765,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 278.54244967,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 278.5384496649999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 73.14003294,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.13603293499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 150.11528559,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.111285585,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 72.37821977,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.37421976499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 1.98974392,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 1.980743915,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 78.43049397,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 78.42149396499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 162.02641795,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 162.01741794499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 242.55239081,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 242.54339080499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 123.20273448,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 123.19873447499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 199.60895573,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 199.60495572499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 278.81366128,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 278.80966127499994,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 73.25910867,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.25510866499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 150.39840685,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.39440684499996,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 72.5185823,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.51458229499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 1.00648495,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 0.9974849449999998,
+              "status": "unresolved_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 77.39960642,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 77.39060641499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 160.69817112,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 160.689171115,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 241.23365646,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.22465645499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 122.68197927,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 122.67797926499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 199.34011889,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 199.336118885,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 278.32689379,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 278.3228937849999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 73.02060824,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.01660823499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 149.8843896,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 149.88038959499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 72.24399389,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.23999388499998,
+              "status": "sufficient_bound"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "height_mm": 144.3695068359375,
+      "cases": [
+        {
+          "forearm_change_m": -0.02,
+          "design_sha256": "e02aa9edc8ee1a7da56382fd910c5b9cce02849bcd614934a0b5dd65fd3753e4",
+          "nominal_pass": true,
+          "sufficient_for_all": true,
+          "checks": [
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 1.85369105,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 1.8446910449999998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 77.90058898,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 77.89158897499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 161.36010966,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 161.351109655,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 241.89453055,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.885530545,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 105.47284611,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 105.46884610499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 179.82171166,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 179.81771165499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 259.29673492,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 259.2927349149999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 73.09155969,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.08755968499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 150.02309634,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.01909633499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91",
+              "nominal_gap_mm": 72.32388973,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.31988972499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 2.24762232,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 2.2386223149999998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 78.42451161,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 78.41551160499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 162.03334012,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 162.02434011499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 242.55929707,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 242.550297065,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 105.48032801,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 105.47632800499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 180.02403468,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 180.02003467499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 259.61289136,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 259.6088913549999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 73.22243713,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.21843712499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 150.32916618,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.32516617499996,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc",
+              "nominal_gap_mm": 72.47743124,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.47343123499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 1.44654976,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 1.4375497549999998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 77.38018775,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 77.37118774499999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 160.70514372,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 160.69614371499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 241.24056272,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.231562715,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 105.46701626,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 105.46301625499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 179.64616902,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 179.64216901499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 259.03424672,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 259.0302467149999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 72.95974981,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.95574980499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 149.76777329,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 149.76377328499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550",
+              "nominal_gap_mm": 72.17576729,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.17176728499997,
+              "status": "sufficient_bound"
+            }
+          ]
+        },
+        {
+          "forearm_change_m": 0.0,
+          "design_sha256": "33e8267199a605044c6f4303b7b6fe59a3d8bcee6607a003d1afc0e6e568c88d",
+          "nominal_pass": false,
+          "sufficient_for_all": false,
+          "checks": [
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 1.488426,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 1.479425995,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 77.92317687,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 77.91417686499999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 161.360052,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 161.35105199499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 241.89453055,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.885530545,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 122.94379471,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 122.93979470499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 199.46367577,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 199.459675765,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 278.54244967,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 278.5384496649999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 73.14003294,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.13603293499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 150.11528559,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.111285585,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+              "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b",
+              "nominal_gap_mm": 72.37821977,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.37421976499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 1.97130364,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 1.9623036349999998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 78.44022095,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 78.43122094499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 162.03331692,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 162.02431691499999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 242.55929707,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 242.550297065,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 123.20273448,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 123.19873447499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 199.60895573,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 199.60495572499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 278.81366128,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 278.80966127499994,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 73.25910867,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.25510866499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 150.39840685,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 150.39440684499996,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+              "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf",
+              "nominal_gap_mm": 72.5185823,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.51458229499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "forearm"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 0.98819648,
+              "nominal_pass": false,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 0.979196475,
+              "status": "nominal_violation"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 77.40984606,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 77.40084605499999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 160.70506523,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 160.69606522499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "base_column",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 241.24056272,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.009000000000000001,
+              "gap_lower_bound_mm": 241.231562715,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_roll_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 122.68197927,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 122.67797926499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 199.34011889,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 199.336118885,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "upper_arm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 278.32689379,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 278.3228937849999,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "wrist_pitch_body"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 73.02060824,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 73.01660823499998,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "forearm",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 149.8843896,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 149.88038959499997,
+              "status": "sufficient_bound"
+            },
+            {
+              "pair": [
+                "wrist_roll_body",
+                "tool_flange"
+              ],
+              "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+              "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+              "nominal_gap_mm": 72.24399389,
+              "nominal_pass": true,
+              "perturbation_allowance_mm": 0.004,
+              "gap_lower_bound_mm": 72.23999388499998,
+              "status": "sufficient_bound"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Conditional on nominal CAD distances. Base outer height varies symmetrically about its centerline with width, thickness, poses and joint frames fixed. Any manufactured stock material lies within a Euclidean radial allowance of that height-adjusted solid. Triangle inequality gives a sufficient lower bound; a shortfall does not establish interference. No distribution, measured tolerances, kernel accuracy certification or between-knot result."
+}
