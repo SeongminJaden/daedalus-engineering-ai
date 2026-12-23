@@ -18946,3 +18946,11 @@ At the selected 144.140625 mm base height, evaluated all ten nonadjacent hollow-
 ### 2026-12-23 KST — AeroPyle preflight and issue refresh
 
 The authenticated Jobs page still shows #646 as DRAFT without a visible quote or credit estimate; #619 remains the latest completed job, with 24 jobs total and no active run. Issue Reports remains at 17 with #1 and #4 New, #5–9 and #17 In progress, and #2–3 and #10–16 Resolved. The official Desktop guide still requires APP host approval, and no approval is visible. No operation, upload, cloud launch or debit occurred; the APP allocation remains protected.
+
+### 2026-12-23 KST — Mass and static gravity effects of the base-height candidate
+
+Compared the 150 mm base with the selected 144.140625 mm section on both frozen forearm designs and the eight route poses. At the declared 2,700 kg/m³ density, each arm saves 0.02373047 kg; the base's modeled local center of mass remains (0.075, 0, 0) m. Centroid inertia decreases by 0.000306106/0.000087407/0.000307688 kg·m² about local X/Y/Z, and the yaw-axis inertia including the parallel-axis term decreases by 0.000220891 kg·m². All six modeled static holding torques are unchanged at all eight poses: the base's modeled yaw axis is vertical and its mass is upstream of the other actuators. Two focused regressions pass, including an independent parallel-axis check. The model excludes physical pedestal and mounts, installed drives, and dynamic tracking; this is not hardware qualification. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_independent_base_gravity`.
+
+### 2026-12-23 KST — AeroPyle preflight and issue refresh
+
+Authenticated Jobs still shows #646 as DRAFT with no visible quote or credit estimate; #619 remains the latest completed job. Issue Reports remains at 17 with #1 and #4 New and no new reply; the Desktop guide still requires APP host approval, with no approval visible. No WEB/APP operation, upload, cloud launch or credit debit occurred. The APP allocation remains protected pending verified eligibility and pricing.
