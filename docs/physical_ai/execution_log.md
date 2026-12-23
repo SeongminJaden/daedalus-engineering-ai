@@ -19554,3 +19554,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - On a hash-linked synthetic nominal arm with a registered +20 mm TCP offset, three full-pose fit orientations give rank 6/6 and condition 22.8747. The recovered offset error is 4.15e−16 m. The separate fourth orientation reproduces the pivot within 6.01e−16 m. Full-pose IK source constraints were met on each synthetic orientation.
 - The observations are generated from the same deterministic kinematic model, not sensor measurements. This is algebraic consistency only; calibration noise, fixture movement, tool orientation, contact, hardware and policy effects are unassessed.
 - Three focused tests passed (0.71 s), including byte-exact archive regeneration, an independent rank-deficient one-axis control, invalid transform/unit rejection and withheld-pose verification. Archive SHA-256: `92d938f6fe9eac7b123a87366f4a6f6cc04f9665655c479b4ea2c6df5fd127da`.
+
+
+## 2026-12-24 — Synthetic TCP readout sensitivity
+
+- Added paired deterministic translation and flange-local rotation perturbations, plus nearest-even 100 µm translation quantization, around the pinned three-pose TCP fit. The fourth pose remains held out and is scored both perturbed and clean.
+- Across 26 finite trials all fits stay rank 6. With combined perturbations, fitting RMS is 3.83–26.02 µm, perturbed held-out residual is 30.59–136.61 µm, and TCP offset error is 68.38–142.26 µm. Quantization alone gives 8.98 µm fitting RMS, 35.77 µm held-out residual and 49.56 µm tip-offset error.
+- The comparison demonstrates that small residuals on the fitting poses do not establish held-out accuracy. These authored finite noise samples are neither hardware measurements nor uncertainty bounds.
+- Six focused TCP solver/readout tests pass (0.83 s), including byte-exact archive regeneration, fit/holdout separation, rotation-frame and rounding controls, and output hashes. Readout archive SHA-256: `6d807591d73cb77716f98e2a362cc8783d5ee932ca99c34f5fb79925e2773873`.
