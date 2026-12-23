@@ -19069,6 +19069,21 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 ## 2026-12-23 KST 14:29 — Held-out one-step policy feedback after TCP correction
 
 - Requeried the pinned frozen position clone at each of four ordered targets across the registered held-out arch roster (short/nominal forearms, two origins each). Each call observes current modeled TCP FK and goal; one damped-Jacobian increment is applied and its joint state is carried into the next target.
-- At a 1 mm endpoint threshold, stale calibration passes 0/16 (34.884–147.905 mm error) and corrected +20 mm TCP calibration passes 0/16 (47.533–148.060 mm). The maximum per-joint increment is 0.1732 rad, below the 0.20 rad cap; no modeled joint limit is reached. The prior 16/16 corrected result was iterative IK on archived absolute setpoints, so it is not evidence that this one-call policy loop works.
+- At a 1 mm endpoint threshold, stale calibration passes 0/16 (34.884–147.905 mm error) and corrected +20 mm TCP calibration passes 0/16 (47.533–148.060 mm). The maximum component is 0.1732 rad and each first joint-vector increment reaches the 0.20 rad norm cap; no modeled joint limit is reached. The prior 16/16 corrected result was iterative IK on archived absolute setpoints, so it is not evidence that this one-call policy loop works.
 - Two focused tests pass (0.63 s), including exact archive regeneration, holdout roster, carried-state continuity and independence from recorded parent actions. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_feedback_tcp`. The evidence is ideal-readback kinematics, not timed control, collision or load feasibility, or hardware.
 - AeroPyle was not accessed this cycle because the last authenticated UI observation disagreed across workspace and issue tabs. Account balance and issue state remain unverified; no credits were spent and the APP allocation remains reserved.
+
+
+## 2026-12-23 KST 14:39 — AeroPyle account refresh and guide review
+
+- Authenticated Workspace and My Page now agree on account `daedalus` and a displayed balance of 231 Monthly credits, 0 Accumulated. Jobs remain 24 total, #646 `workcell-reuse-001` DRAFT without a quote, and #619 latest completed. Issue Reports remains 17: #1/#4 New, #17 In progress, with no changed replies observed. No run or upload was submitted.
+- The Dec 8 WEB guide covers 3DGS Editor open/edit/save. The official Dec 18 notice says web 3DGS Editor Save to Work uses no credits and adds camera-file input for 3DGS-to-mesh. Record this as a candidate for one synthetic test; it has not been exercised. The WEB guide says 3DGS Editor accepts PLY/SPZ, while our current study inputs are GLB, so a suitable authorized synthetic splat fixture is still needed.
+- The Dec 8 Desktop guide still requires APP host approval and lists Ubuntu 24.04 x86-64, 16 GB VRAM minimum and NVIDIA driver 570.26 minimum. Approval and cloud billing remain unverified; no cloud resource was provisioned. APP reserve remains 100 credits; no AeroPyle credit was spent.
+
+
+## 2026-12-23 KST 14:49 — Multi-update diagnosis of held-out TCP feedback
+
+- Reconstructed all 16 failed corrected-TCP waypoints from their exact pre-command joint states. The first frozen-clone absolute setpoints lie 0.112–0.197 mm from the goal; policy displacement direction differs from exact goal displacement by 0.020–0.032° and magnitude by at most 0.141%.
+- A single exact-goal displacement update passes 0/16 and a single clone update also passes 0/16. Each first joint-vector update reaches its 0.20 rad norm cap; no joint limit is hit. Holding the first policy setpoint fixed reaches 16/16 after 3–9 updates (0.142–0.798 mm final error). Fresh clone inference at each update also reaches 16/16 after 3–9 updates (0.003–0.859 mm), with no pass-count improvement. This points to one-step joint-update truncation as the immediate failure for these local states, not substantial TCP/action misalignment. It is not a sequential route, timed/dynamic or hardware result.
+- Two focused diagnostic tests pass (0.86 s) and generated archive matches byte-for-byte. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_action_diagnostic`; archive SHA-256 `dc309d265e58f7a26e0ffd44566a84549cd980df8a7f494ef467c6d8b0305d84`.
+- AeroPyle remains read-only: latest verified balance 231 monthly, #646 DRAFT without a quote, 17 issue reports; no upload, charge or cloud launch. APP entitlement/host approval remains unverified and its 100-credit reserve is intact.

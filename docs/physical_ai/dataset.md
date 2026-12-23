@@ -1769,3 +1769,6 @@ The [worst-case stock sensitivity](embodiment-independent-stock-tolerance-v1.jso
 
 
 The [one-step held-out TCP feedback archive](embodiment-arch-feedback-tcp-v1.json) preserves the same four target sequences and paired short/nominal design roster as the fixed-command archive, with a new query at each target conditioned on the current FK observation and carried joint state. Keep this result linked to its parent rather than counting it as a new task family. Both stale and corrected TCP conditions fail all 16 endpoints at 1 mm; it documents a controller failure and must remain in the dataset. The frozen weights and task split are unchanged.
+
+
+The [multi-update action diagnostic](embodiment-arch-tcp-action-diagnostic-v1.json) derives 16 matched local trials from the feedback archive's pre-command states. It keeps the original held-out family and checkpoint, and compares one exact displacement update, repeated execution of the first policy setpoint, and fresh inference after each joint update. Preserve the one-update failure and its iterative controls together; these are not additional task episodes or a sequential route.

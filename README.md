@@ -1967,3 +1967,6 @@ The +20 mm TCP calibration screen now includes the registered held-out arch fami
 
 
 The held-out TCP test now re-queries the frozen clone at every target and carries the achieved joint state. Both stale and corrected one-step feedback miss all 16 goals (34.9–147.9 mm and 47.5–148.1 mm); the prior corrected fixed-command iterative IK result still passes 16/16. TCP correction alone is therefore insufficient for this policy/control loop. See the [feedback archive](docs/physical_ai/embodiment-arch-feedback-tcp-v1.json) and [protocol](docs/physical_ai/embodiment.md#held-out-one-step-policy-feedback-after-tcp-correction).
+
+
+A matched follow-up localizes the held-out TCP feedback miss: the first frozen-policy setpoint is within 0.112–0.197 mm of each target, but one Jacobian update reaches the 0.20 rad joint-vector norm cap and misses. Repeating the update toward that fixed setpoint reaches 16/16 in 3–9 updates; fresh inference also reaches 16/16, with no pass-count gain. This isolates a one-step actuation limit in the kinematic adapter for these states, not a policy or TCP-direction failure. See the [diagnostic archive](docs/physical_ai/embodiment-arch-tcp-action-diagnostic-v1.json) and [method](docs/physical_ai/embodiment.md#multi-update-diagnosis-of-held-out-tcp-feedback).
