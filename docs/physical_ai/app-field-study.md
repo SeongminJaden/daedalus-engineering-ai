@@ -125,6 +125,14 @@ The current [Google for Startups program](https://cloud.google.com/startup?hl=en
 
 **Next shortlist action:** ask the user to select a provider only after GRENETA confirms cloud-host license eligibility. Before provisioning, verify the precise Azure sponsorship, GPU quota and rate, or the exact Nebius credit claim and supported machine. The current evidence does not justify starting a paid GPU session or applying to any offer.
 
+#### Official cloud-credit recheck, 23 December 2026, 23:19 KST
+
+The current [Microsoft for Startups overview](https://learn.microsoft.com/en-us/startups/microsoft-for-startups/overview), updated 30 October 2026, describes immediate Startup credits after approval and a path to up to USD 150,000 over time for eligible companies. It says the program requires an application and Azure setup; a benefit appears in Azure Portal after approval. This is not an account-specific offer or GPU quota. Keep Microsoft's starter route first for a self-funded company, but do not create billing or apply without authorization.
+
+Google's current [Start tier eligibility](https://cloud.google.com/startup/benefits) says up to USD 2,000 for one year, but requires a working MVP, clear model, company founded within 24 months, no prior non-trial Google Cloud credits and plans to seek venture funding soon. That last requirement is unverified for Ruelle Labs, so retain Google as conditional rather than assume eligibility. Credits cover first-party pay-as-you-go services and exclude third-party Marketplace and subscription products.
+
+The [Nebius AI Builder page](https://dev.nebius.com/builders) now explicitly says its USD 25 AI Cloud credit can cover an H100 for up to a day at Spot prices, with no card required. This could fit a single bounded compute session if posted to an account, but it does not establish support for AeroPyle Desktop's interactive workstation, display driver, license binding or 1 TB workspace. The separate [Nebius startup program](https://nebius.com/startups) still has no public credit application and requires USD 5M raised through an approved venture partner. No program was joined, terms accepted or credits claimed.
+
 ### Checker polarity control
 
 The offline `inspection-grid-4.glb` contains a 32 × 32 checker. The lower-left cell is white after accounting for image row order. At each of three subcell offsets, all 961 internal junctions alternate in both dimensions and have the expected polarity. An inverted checker retains all alternating junctions but loses every polarity match. Vertical stripes preserve horizontal transitions yet have no alternating junctions. Missing samples invalidate only the adjacent junctions.

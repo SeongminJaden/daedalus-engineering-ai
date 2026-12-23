@@ -19467,3 +19467,17 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Distal-gravity-only peak stress / TCP displacement is 106.84 kPa / 1.712 µm, 74.56 kPa / 1.196 µm and 58.56 kPa / 0.941 µm for 2/3/4 mm. With external wrench, forearm self-weight and distal stock gravity signed together, peaks are 172.08 kPa / 2.666 µm, 125.61 kPa / 1.903 µm and 102.79 kPa / 1.527 µm. All occur at the seed among the nine samples. These are static small-deflection model outputs, not strength or actuator verdicts; no dynamic or inter-sample bound is established.
 - Focused tests passed (2 tests, 4.21 s), including byte-exact regeneration, source and mass lineage, torque equilibrium, signed load superposition and zero-gravity controls. Archive SHA-256: `eef1f43450c52c6183a1dacb8670ac01b19e69cc1cbdeee73e47f677b13587a9`.
 - No AeroPyle job or cloud resource was started; no credit operation occurred. The APP allocation remains held.
+
+
+## 2026-12-23 — APP eligibility and WEB challenge status recheck
+
+- Read the organizer's beta guide: meaningful contributions must use authorized data, represent a non-duplicate case, and provide measured before/after evidence or reproducible issue feedback. It warns repeated uploads may not count and says optimizer logs are submitted automatically. The tester guide still makes no APP entitlement statement.
+- GRENETA account review: 19 issue reports remain; #1, #2, #3 and #6 are still New with no reply. Jobs #731 (`complex-workcell-002`) and #646 remain drafts without a quote; #619 is still the latest completed job. Did not open a chargeable run or duplicate a report. No new APP approval email was found.
+- Refreshed official cloud-credit pages. Microsoft for Startups has approval-gated credits with a path up to USD 150,000 over time; Google Start offers up to USD 2,000 only under requirements including a plan to seek venture funding; Nebius AI Builder advertises USD 25 AI Cloud credit and an H100 Spot example, but desktop display, license and workspace compatibility remain unverified. No application, terms acceptance, billing change, promotion claim or resource was initiated.
+
+
+## 2026-12-23 — Nested exact-stock clearance refinement
+
+- Replayed the registered seed-to-direct-IK fallback segment at 9, 17, 33 and 65 evenly spaced configurations. Adjacent stock pairs are excluded; all 1,240 sampled nonadjacent distances were positive. The minimum remained 6.22962923 mm between base column and forearm at the endpoint across all four nested schedules. Every coarser pose hash is present unchanged at the finer levels.
+- Denser sampling did not produce a smaller sampled gap, but the endpoint already witnesses the minimum at every level. This is finite, untimed evidence and does not establish a continuous-clearance bound or include hardware, mounts, fixtures, cables or a controller-executed route.
+- Focused tests passed (2 tests, 23.03 s), including byte-exact regeneration, nested schedules, pair classifications and witness consistency. Archive SHA-256: `97c20c2e1d7a387eca36308715ef04ffc05539a93b31cb618933a4c350b52fa5`.
