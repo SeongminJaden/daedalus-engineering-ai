@@ -1829,3 +1829,8 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## TCP pose-design comparison
 
 [`embodiment-tcp-pivot-pose-design-v1.json`](embodiment-tcp-pivot-pose-design-v1.json) records all 35 triples from seven authored reachable fit orientations and compares one deterministic conditioning-selected triple with the original. The verification pose is excluded from selection and fitting. It preserves individual singular values, ranks, tie sets, candidate IK results, noisy trial outputs and hashes. The conditioning-selected set lowered condition number but raised mean tip-offset error under the finite combined-noise draws. This is a candidate-grid comparison, not a calibration prescription or hardware result.
+
+
+## Fixed-set TCP readout perturbations
+
+[`embodiment-tcp-pivot-fixed-sets-v1.json`](embodiment-tcp-pivot-fixed-sets-v1.json) compares the original and conditioning-selected three-pose sets under translation-only, flange-local rotation-only, 100 µm grid-only and combined readout perturbations. Pose sets remain frozen across cases. Noisy perturbations use eight PCG64 seeds paired by acquisition slot; shared pose IDs in different slots therefore receive different noise. Grid-only and clean controls each use one deterministic pair. Inputs, separate noisy/clean verification scores and outputs are hash-linked. These finite cases do not apportion the combined error or predict sensor performance.

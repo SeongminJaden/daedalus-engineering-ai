@@ -19570,3 +19570,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The selected triple improves the smallest singular value from 0.106981 to 0.184592 and condition number from 22.8747 to 13.2320. In eight finite combined-noise trials, mean true TCP-offset error increases from 109.81 to 166.06 µm and is worse in seven trials. Mean clean-holdout residual rises from 39.46 to 61.63 µm.
 - The held-out transform mutation regression confirms selection and fitting remain independent of verification data. Conditioning improved on this candidate grid, but accuracy did not; do not adopt this selected triple as generally superior or claim hardware calibration benefit.
 - Nine focused TCP solver/readout/pose-design tests pass (1.03 s). Archive SHA-256: `74ce0e3ad8dd19582b5b6ab1e32be62006252324b2e3ad2ef45de1a20f661f01`.
+
+
+## 2026-12-24 — Fixed TCP pose sets under separated readout perturbations
+
+- Held baseline `[0,1,2]` and selected `[1,2,5]` pose triples fixed. Compared translation-only, flange-local rotation-only, 100 µm base-origin grid-only and combined readout perturbations. The holdout remains excluded from every fit; prior baseline and selected combined trials reproduce exactly.
+- Mean true TCP offset error (baseline → selected) is 208.48 → 164.38 µm for translation-only, 99.59 → 44.61 µm for rotation-only, 49.56 → 86.52 µm for grid-only, and 109.81 → 166.06 µm combined. Thus the set ranking changes by perturbation; the combined error cannot be attributed to a component from these finite samples.
+- Noisy PCG64 trials pair by acquisition slot, not candidate identity: a shared pose occupying different slots receives different draws. Grid-only and clean controls have one deterministic pair. This convention and per-trial fit/holdout/output hashes are recorded in the archive.
+- Twelve focused TCP tests pass (1.23 s), including byte-exact archive regeneration, frozen-set controls, slot-pairing checks and holdout mutation. Archive SHA-256: `cb84bb0f110cd578e0dd0243ca6dd35460af656b1d132fa80d0dca02592fecbf`.
