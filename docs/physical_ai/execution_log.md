@@ -18852,3 +18852,12 @@ Preserved the archived first action, shifted only the middle target by 20 mm in 
 ### 2026-12-23 KST — AeroPyle reply and leaderboard refresh
 
 The authenticated account still displays 231 credits, 24 jobs and 17 issue reports; #646 is DRAFT without a visible quote and #619 remains the latest completed job. No charge or cloud operation was made. A Gmail review found 22 December confirmation replies for issues #346, #356, #388, #390 and #396; the refreshed Issue Reports page marks those entries Resolved. Issues #1 and #4 remain New, and #17 remains In progress. The 18 December provisional leaderboard image places `daedalus` first at 67.3 on the combined contribution board; it does not show separate WEB/APP standings and is not a current rank confirmation. The December 8 Desktop guide still requires APP host approval; no approval was found.
+
+
+### 2026-12-23 KST — Bounded frozen-clone correction after a waypoint detour
+
+Requeried the pinned clone at the original final target from each achieved detour state, with a 1 mm stop threshold and a strict four-update cap. All four development cases pass on the first update; their 26.144–26.152 mm initial error falls to 0.738–0.792 mm, exactly matching the archived detour control. The unchanged intermediate request/action/state and policy digest are preserved in the correction archive. An already-reached control stops with zero updates, and a synthetic 10 m target stops after four updates without claiming success. Two focused tests pass for exact first-update reconstruction, state continuity, success threshold and update budget. This does not demonstrate multi-update convergence, dynamic or collision-aware correction, held-out performance or hardware behavior.
+
+### 2026-12-23 KST — AeroPyle preflight and issue refresh
+
+The Jobs page still shows #646 DRAFT and #619 latest completed, with no pending charge. The #646 summary exposes no quote; Continue in Optimizer opens a blank import flow with no file selected. No file was uploaded and no job was confirmed. The WEB guide says to check credits on the Run action; the current draft therefore stays unsubmitted while the quote is unknown. The balance and APP reserve are tracked privately in `.git/daedalus-beta-budget.json`. Issue Reports still lists 17 reports; #1 and #4 are New and #17 is In progress. The Desktop guide still requires unverified APP host approval.
