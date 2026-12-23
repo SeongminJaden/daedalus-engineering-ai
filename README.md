@@ -2069,3 +2069,6 @@ A paired [structural and holding-demand audit](docs/physical_ai/embodiment.md#st
 
 
 A [frozen-policy requery](docs/physical_ai/embodiment.md#frozen-policy-requery-at-statically-corrected-endpoints) evaluates the unchanged adapter at two statically corrected arch endpoints. Both corrected observations are outside the training support hull, so the inherited gate abstains and issues no command. Raw near-goal outputs are extrapolations, not evidence of policy performance.
+
+
+A support-aware [supervisory fallback](docs/physical_ai/embodiment.md#supervisory-fallback-after-frozen-policy-abstention) routes both out-of-domain policy cases to direct IK. Their existing joint states already satisfy the 100 µm rigid tolerance, so the fallback retains them without movement; loaded errors are recomputed separately. This is a static dispatch and retention check, not a learned or closed-loop result.

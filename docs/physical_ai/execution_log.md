@@ -19410,3 +19410,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both inputs exceed the frozen training displacement hull by 4.083702 and 4.083741 mm. The inherited support gate abstains for both, with no gated response or issued command. Raw output is out-of-domain extrapolation, not policy performance or movement. This reuses an already evaluated held-out arch family and is not fresh generalization or adaptation evidence.
 - Focused regression passed (1 test, 1.40 s), checking exactly two raw calls, preserved task goals and lineage, gate abstentions and byte-exact reproduction. Archive SHA-256: `b83b5cf13ae16e5d990ff9004e8dd3d03740832735b86d723ce62763716b1bfe`.
 - AeroPyle read-only refresh: 231 Monthly/0 Accumulated, 25 historical transactions, no new debit. Reports remain 19 with #1/#2/#3/#6 new and no replies. Draft jobs #731 and #646 remain unquoted; #619 is latest complete. No APP approval mail was found; the 100-credit APP allocation remains held.
+
+
+## 2026-12-23 — Supervisory fallback after frozen-policy abstention
+
+- Added a support-aware selector that routes abstained policy cases to the unchanged task goal and direct position IK, retaining the fitted joint state as the seed. For both static arch endpoints, rigid errors are 0.620737 and 0.604047 µm, below the configured 100 µm tolerance. IK uses zero iterations and makes zero joint change. Recomputed loaded errors remain 0.119810 and 0.071065 µm.
+- The frozen policy is neither called nor allowed to issue extrapolated commands. This reuses two synthetic endpoints and shows static supervisor selection/state retention only. The 10 N·m values are illustrative software thresholds; no actuator ratings, motion, timing, collision or hardware results are available.
+- Focused regressions passed (2 tests, 2.70 s), including byte-exact archive reproduction, gate boundary, contradictory evidence rejection and no policy inference. Archive SHA-256: `419931bc8fd5bb9b317cbb5c19a47053f5c044ff9e54cb798bd26854afc1206a`.
+- AeroPyle read-only refresh: 231 Monthly/0 Accumulated and 25 historical transactions, no new debit. Reports remain 19 with #1/#2/#3/#6 new and no replies; #731/#646 remain unquoted drafts and #619 is latest completed. No APP approval mail; APP allocation100/spend0.
