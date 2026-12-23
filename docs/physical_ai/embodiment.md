@@ -4201,3 +4201,8 @@ A single additional paired replay at 130 mm interpolates between the 90 mm refer
 ### Plant-step sensitivity for the intermediate base
 
 The 130 mm replay was evaluated with an 800 Hz and a 1600 Hz midpoint plant while retaining the same 40 Hz controller commands. The waypoint verdicts are identical (3/4 within 1 mm); the second remains over threshold at 1.002916 and 1.002956 mm. The largest torque-command difference is 6.47 µN·m, and peak yaw torque differs by 1.73 µN·m. These two grids show small numerical differences for this route but do not establish convergence order or physical tracking accuracy. See the [refinement archive](embodiment-arch-base-mid-refinement-v1.json).
+
+
+### Readiness check for base compliance modeling
+
+Before calculating how the resized base changes TCP lateral compliance, the registered CAD load path was checked. Across 32 route endpoints per height, the shoulder joint is 105, 85 and 64.21875 mm from the modeled stock at 90, 130 and 171.5625 mm. The current design therefore has no modeled shoulder attachment to that stock; the base restraint is also unspecified. TCP displacement stays null for all 96 cases. The data does not support a compliance or deflection estimate until design-specific joint attachment and restraint geometry are defined. The [readiness archive](embodiment-arch-base-compliance-readiness-v1.json) verifies route endpoint FK and independent OpenCascade point-to-solid distance.

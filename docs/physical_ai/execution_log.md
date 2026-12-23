@@ -19217,3 +19217,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Replayed the same 130 mm design at 1600 Hz midpoint integration against its registered 800 Hz result, retaining all 12 controller command times at 40 Hz. Both runs complete without torque clipping and pass the same three of four 1 mm waypoint deadlines. The second waypoint errors are 1.002916 and 1.002956 mm. Other waypoint error differences are 0, −0.0052 and −0.0955 µm.
 - Largest per-command six-axis torque difference is 6.47 µN·m at shoulder; peak and RMS yaw values differ by 1.73 and 0.50 µN·m. This is a two-grid comparison on one synthetic route; no convergence order or physical tracking accuracy is inferred.
 - Two focused regressions passed, checking controller-clock parity, signed differences and equations. Archive SHA-256: `cc0ed632045de16f1cc10ed75286a1ea45903f3d48e4498fb8d19879aa1d98d8`. Browser inbox check found no newer GRENETA approval email; only the existing Dec 22 resolved inquiry. No service or cloud operation.
+
+
+## 2026-12-23 — Base-compliance model readiness audit
+
+- Checked the existing CAD load path before evaluating TCP displacement under the registered 1 N offset tool-frame load. Across 32 route endpoint occurrences at each of 90, 130 and 171.5625 mm base heights, shoulder-to-stock distances are 105, 85 and 64.21875 mm. The shoulder is outside the modeled stock at each height; no shoulder attachment or base restraint closes the load path.
+- Verified all 96 archived FK points and independently measured shoulder-to-stock distances with OpenCascade. Compliance and TCP displacement remain explicitly null for all cases. A design-specific joint mount and support boundary are needed before a compliant structural estimate is meaningful.
+- Two focused tests passed for byte-exact reproduction and independent point-to-solid checks. Archive SHA-256: `8646a85f6e698caf7e4ffe5505c2d516f066fc6ffb90f1af10e36558f80b946d`. AeroPyle stayed read-only with no new issue reply, completed job, quote or charge; APP approval remains unverified.

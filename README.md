@@ -2013,3 +2013,6 @@ An [intermediate 130 mm base replay](docs/physical_ai/embodiment.md#intermediate
 
 
 A [plant-step sensitivity check](docs/physical_ai/embodiment.md#plant-step-sensitivity-for-the-intermediate-base) at 800 and 1600 Hz preserves the 130 mm replay’s sampled waypoint verdicts; the 1 mm miss remains. This is not proof of convergence or physical accuracy.
+
+
+A [base load-path readiness audit](docs/physical_ai/embodiment.md#readiness-check-for-base-compliance-modeling) found that the current CAD does not connect the shoulder to the base stock and lacks a base restraint definition. It leaves lateral compliance unassessed until those design details exist.
