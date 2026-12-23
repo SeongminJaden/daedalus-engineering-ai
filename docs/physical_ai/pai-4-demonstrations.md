@@ -10,6 +10,10 @@ The [full-pose archive](embodiment-independent-pose-hold-v1.json) adds an explic
 
 The archived position-only IK controls depart from that fixed orientation by 1.614°–2.130° on the shorter forearm and 0.571°–0.690° on nominal. This quantifies an extra constraint the prior point results did not test. The orientation was authored from a recorded start pose; it is not inferred from the clone's position-only action, and this static reachability result says nothing about path continuity, collision, torque, timing or hardware. Reproduce with `python -m projects.manipulator.embodiment_independent_pose_hold` and `python -m pytest -q tests/test_embodiment_independent_pose_hold.py`.
 
+## Ordered fixed-orientation knot retargeting
+
+The [route archive](embodiment-independent-pose-route-v1.json) uses the same three reachable target poses in the same order for both arm designs. Each solve starts from that design's preceding accepted joint solution, retaining the shared orientation and the 10⁻⁷ m/rad tolerances. All six knots pass. The short arm's two inter-knot joint increments have norms 0.015922 and 0.022723 rad; nominal has 0.015617 and 0.021578 rad. A controlled regression forces the middle knot to fail and verifies the route rejects it and does not solve the final knot. The distant outside-reach control remains excluded. This improves sequence and failure-propagation coverage, but finite knots do not certify the interpolated path, collision, timing, actuator loads or physical execution. Reproduce with `python -m projects.manipulator.embodiment_independent_pose_route` and `python -m pytest -q tests/test_embodiment_independent_pose_route.py`.
+
 ## Objective
 
 Import licensed demonstrations, freeze a versioned policy and compare direct replay, adapter-only transfer and fine-tuning under matched conditions. [Study protocol](embodiment.md)

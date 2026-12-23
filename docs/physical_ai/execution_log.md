@@ -18978,3 +18978,11 @@ Added `embodiment_independent_pose_hold.py` and a hash-linked versioned JSON arc
 ### 2026-12-23 KST — AeroPyle WEB quote and APP approval refresh
 
 Jobs still lists #646 (`workcell-reuse-001`) as DRAFT without a quote or credit estimate; #619 is the latest completed optimization. The page shows 24 jobs and no active run. Issue Reports remains at 17; #1 and #4 are New without replies. The Desktop guide still requires host approval for APP, and no approval is visible. No service operation, upload, cloud launch or debit occurred; the APP allocation remains protected. The private budget ledger records the current check.
+
+### 2026-12-23 KST — Sequential full-pose retargeting at ordered task knots
+
+Added a hash-linked knot route over the same three independent point targets and the fixed authored tool orientation. For each arm, only an accepted solution seeds the next solve; both the 20 mm shorter and nominal forearm reach all three in order. Forward kinematics reproduces all six position/orientation targets within 1e-7 m/rad; successive joint-increment norms are 0.015922/0.022723 rad (short) and 0.015617/0.021578 rad (nominal). The distant reach-negative control remains excluded. A controlled test forces the middle solve to miss orientation tolerance and verifies the final knot is not attempted. Four focused tests pass across the sequential-route and parent pose-hold modules. These are pose knots only: no continuous path, collision, timing, actuator or physical result is established. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_independent_pose_route`.
+
+### 2026-12-23 KST — AeroPyle status unchanged
+
+The authenticated Jobs page still lists #646 as DRAFT without a quote, #619 as latest completed, 24 jobs, and no active run. Issue Reports remains at 17; #1 and #4 are New and unanswered. The Desktop guide still requires APP host approval, with no approval visible. No operation, upload, cloud launch or debit occurred; the APP allocation remains protected.
