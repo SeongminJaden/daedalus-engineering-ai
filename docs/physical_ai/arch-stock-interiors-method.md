@@ -1,0 +1,9 @@
+# Quarter-point clearance along joint-linear arch updates
+
+The 171.5625 mm base-column candidate retained positive separation for all ten modeled nonadjacent stock pairs at every sampled interior. The eight carried arch traces contain 86 joint updates. Sampling each at 25%, 50% and 75% produced 258 interior pose occurrences and 246 distinct combinations of design and pose. All **2,460 interior pair measurements** had positive gaps and zero reported common material volume. [Interior measurements and route identities](embodiment-arch-stock-interiors-v1.json)
+
+The smallest interior gap was **1.59410199 mm** between the base column and forearm, three quarters of the way through update three at the first waypoint on a fresh-inference run. The evaluator reconstructed all **840 measurements at the 84 recorded poses** and verified equality to the original archive. Across recorded and added samples, the smallest gap remains **0.04976729 mm** at a recorded pose. [Recorded-pose controls](embodiment-arch-height-all-pairs-v1.json)
+
+Each segment joins consecutive archived joint vectors within one route. The interpolation uses ordinary linear interpolation of the recorded radian coordinates without angle wrapping or a time law. OpenCascade measures distance and common material volume between hollow link blanks at each selected pose. The controller did not record motion between updates, and narrower minima or contact can occur between sampled fractions. The stock screen omits adjacent links, joints, mounts, tools and fixtures.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_arch_stock_interiors`. Run `.venv/bin/python -m pytest -q tests/test_embodiment_arch_stock_interiors.py` to check segment membership, sample coordinates, the complete pair roster and reconstruction of the limiting interior witness.
