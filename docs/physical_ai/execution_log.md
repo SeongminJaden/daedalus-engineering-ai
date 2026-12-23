@@ -19160,3 +19160,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Re-evaluated all ten nonadjacent hollow-stock pairs at all 84 recorded states for the 171.5625 mm base-column candidate. All 840 candidate measurements have positive separation: 62 baseline intersections cleared and 778 original positive gaps remained. The smallest nominal gap is 0.04976729 mm, versus 14.57189213 mm for that same pair and pose at baseline. No tolerance allowance is included.
 - Byte-for-byte archive regeneration passed, as did six focused all-pair, section-cost and height-sensitivity tests. Adjacent bodies, joints, mounts, tools, fixtures and swept motion remain unassessed; no full robot clearance claim is made.
+
+## 2026-12-23 — Isotropic stock-growth sensitivity
+
+- Applied equal-radius Euclidean ball dilation to the base-column and forearm across 84 archived poses and all ten nonadjacent pairs. At 24.8 µm per body, all 840 recorded pair gaps remain positive; at 24.9 µm, one base-column/forearm gap closes. The limiting stored distance is 49.76729 µm, yielding a calculated equal-radius threshold of 24.883645 µm.
+- The archive preserves design and pose lineage and classifies cases within the last stored distance digit as unresolved. An independent OpenCascade sphere-offset control and byte-for-byte regeneration passed (two focused tests). This does not create offset CAD volumes or establish manufacturing tolerance, physical clearance, swept motion, interface fit or hardware performance.
+- Refreshed AeroPyle authenticated state: issue list remains 18 reports with #1/#2/#5 New, #3/#4 Resolved, #6–10 In progress, #11–17 Resolved, and #18 In progress. Job #646 is still DRAFT; #619 is latest completed. APP host approval is not visible in the official download guidance, so no install, cloud operation or chargeable action was taken.

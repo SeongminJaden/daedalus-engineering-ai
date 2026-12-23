@@ -1,0 +1,9 @@
+# How much isotropic stock growth closes the sampled gap?
+
+An illustrative outward allowance of **24.8 µm per named body** leaves all 840 recorded pair measurements positive. At **24.9 µm per body**, one base-column/forearm gap closes. At 25 and 50 µm, two recorded gaps close. The calculation uses the 171.5625 mm base-section candidate and the original 84 distinct design–pose combinations. [Allowance results](embodiment-arch-stock-allowance-v1.json)
+
+Each point of the modeled base-column and forearm stock is expanded by a closed sphere of radius *r*. All other solids remain at their recorded dimensions. This isotropic model grows external surfaces, rounds corners and encroaches into hollow cavities. For solids originally separated by *d*, their neighborhoods first meet when the sum of their expansion radii reaches *d*: the triangle inequality precludes earlier contact, and points on the shortest segment realize equality. A pair with one expanded member therefore loses *r* of separation; a pair with both loses *2r*. The residual surface distance is zero once the gap closes.
+
+The limiting nominal distance is 49.76729 µm, giving a critical equal radius of **24.883645 µm** from the archived value. Results within the last stored distance digit’s rounding interval are marked unresolved. That numerical convention does not bound CAD-kernel or real-part uncertainty. Both original and candidate design IDs and all baseline/candidate pair measurements remain in the receipt. [Source CAD measurements](embodiment-arch-height-all-pairs-v1.json)
+
+This is a fixed-pose geometric sensitivity. A manufacturing tolerance, common material volume after expansion, adjacent-body clearance, swept motion and physical assembly performance remain unassessed. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_stock_allowance`.
