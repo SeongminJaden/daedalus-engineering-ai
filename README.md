@@ -2075,3 +2075,6 @@ A support-aware [supervisory fallback](docs/physical_ai/embodiment.md#supervisor
 
 
 At a second out-of-support arch target, a [supervisory IK fallback](docs/physical_ai/embodiment.md#nonzero-direct-ik-fallback-after-policy-abstention) performs two synthetic IK iterations and reduces rigid and modeled loaded endpoint error to under 0.087 mm. The joint state is within travel and the separate static hold screen remains under illustrative limits. No command is executed and no collision or hardware result is claimed.
+
+
+The [active fallback segment](docs/physical_ai/embodiment.md#sampled-exact-stock-clearance-on-the-active-fallback-segment) has positive nonadjacent stock gaps at all nine sampled poses, with a 6.230 mm minimum. Three adjacent body pairs overlap throughout, and two remain touching or unresolved; the finite samples do not prove continuous path clearance.

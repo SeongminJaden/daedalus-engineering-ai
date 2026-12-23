@@ -19427,3 +19427,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two focused tests passed (2.15 s), verifying byte reproduction, no policy inference and rejection of contradictory provenance. Archive SHA-256: `7918464c6f33c2dc121fe5454d722f1833d04b97bee1c88f2d1d69314623bf54`.
 - Cloud-credit review refreshed from current official Microsoft, Google Cloud and Nebius pages. Microsoft now advertises up to USD 200 immediately and up to USD 150,000 over time subject to eligibility; Nebius AI Builder lists USD 25 without a card, while its separate startup-credit program requires approved VC backing of at least USD 5M; Google Scale is not eligible for non-venture funding. No offers joined, no applications, billing changes or resources started.
 - AeroPyle UI refresh: no new issue replies or APP approval email; 231 Monthly/0 Accumulated and no new debit. #731/#646 remain unquoted drafts; #619 latest complete. APP reserve100/spend0.
+
+
+## 2026-12-23 — Sampled exact-stock clearance on the active fallback segment
+
+- Checked the seed-to-direct-IK joint-linear segment at nine poses, including both endpoints, against all 15 exact hollow stock-body pairs. All 90 nonadjacent comparisons have positive separation. Minimum gap is 6.22962923 mm between base column and forearm at the final endpoint.
+- Three adjacent pairs have positive stock overlap at every sample: base column/upper arm, upper arm/forearm, and wrist roll/wrist pitch. The other two adjacent pairs remain touching or unresolved in 18 records. Endpoint comparisons reproduce the existing source checks. Finite samples do not prove between-pose clearance or executed-path safety.
+- Focused regression passed (2 tests, 3.36 s), including byte-exact regeneration and contact invariants. Archive SHA-256: `2d61c871993524909fb17a18eacedd6a05fd10f1ba7647d998a14c46f14d2cf4`.
+- AeroPyle read-only state unchanged: no new issue replies, APP approval or credit debit. The private ledger records the refreshed account state and held APP allocation.
