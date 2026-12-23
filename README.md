@@ -2179,3 +2179,5 @@ A 125 g TCP midpoint study extends the registered 0/250 g design comparison acro
 
 
 The frozen-policy embodiment transfer now compares the same four issued actions on 3/3.5/4 mm forearm walls and 0/125/250 g payloads. All 36 modeled executions meet the terminal task tolerance; thinning the wall raises the sampled beam peak while changing these four task errors only slightly. Gate abstentions remain unexecuted, and the study adds no policy inference or hardware claim ([method and archive](docs/physical_ai/embodiment.md#frozen-policy-action-transfer-across-wall-designs-and-payloads)).
+
+A two-design 125 g grid refinement evaluates the nominal 3.5 and 4 mm forearms at 129 points per interval. Triple constraint co-exceedance remains similar to the original 65-point grid (34/387 versus 17/195; 17/387 versus 9/195). This is finite-grid synthetic evidence, not a continuous-time or physical result ([method and archive](docs/physical_ai/embodiment.md#grid-refined-co-exceedance-check)).

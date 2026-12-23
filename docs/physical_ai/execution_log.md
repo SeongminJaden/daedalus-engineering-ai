@@ -19817,3 +19817,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - With illustrative 3.25 N·m / 110 kPa / 0.35 µm limits, nominal 3.5 and 4 mm forearms have triple-exceedance counts of 17/195 and 9/195. All three short-arm designs and nominal 3 mm have zero. Counts include a shared endpoint once per interval, so they are sample occurrences, not elapsed duration.
 - Three focused tests pass, including byte-exact regeneration, synchronized clock/trace verification and changed-sample rejection. Archive SHA-256: `56d60e276df8164826f748356d1b4f95ffd2c43c93116cac1b08122ed9fe2727`.
 - AeroPyle UI still shows 231 Monthly/0 Accumulated, jobs #731/#646 as unquoted DRAFTs, and 19 issue reports with no new replies. The 3DGS Editor generic pre-file-selection error persists. APP approval remains unverified; no operation/debit/pending charge occurred.
+
+## 2026-12-24 — Grid-refined 125 g co-exceedance check
+
+- Re-evaluated nominal 3.5 and 4 mm forearms at 129 points per interval under the same 125 g prescribed quintic schedule and illustrative 3.25 N·m / 110 kPa / 0.35 µm thresholds. All 390 original rows are preserved exactly; 384 odd-index samples were independently computed. The 387 within-interval samples yield triple co-exceedance counts 34 (8.786%) and 17 (4.393%), compared with 17/195 (8.718%) and 9/195 (4.615%) on the original grid.
+- The close proportions support only sampled-grid stability for these two traces. They are not continuous-time durations, independent observations, hardware measurements or cross-payload evidence at newly added points.
+- Three focused tests pass, including exact byte regeneration, preservation of original rows and independent recomputation at original indices. Archive SHA-256: `47c7c7046f2d4482317b902ae3e1babc320b62fa0f75d9a92fe21f1d6957b944`.
+- AeroPyle UI remains at 231 Monthly/0 Accumulated. Jobs #731/#646 are unquoted DRAFTs; issue count is 19 with no new replies. APP approval remains unverified; no WEB/APP operation, upload, pending charge or credit debit occurred.
