@@ -1,0 +1,146 @@
+{
+  "cases": [
+    {
+      "design_sha256": "5355780b86aaa6d578c91126248a563715a787e67feb2a0b0a4467ba694230c1",
+      "grids": {
+        "129": {
+          "intervals": [
+            {
+              "absorbed_work_j": 0.03641299215247486,
+              "net_work_j": -0.03641299215247486,
+              "positive_work_j": 0.0
+            },
+            {
+              "absorbed_work_j": 0.0030483025234737896,
+              "net_work_j": -0.0030483025234737896,
+              "positive_work_j": 0.0
+            },
+            {
+              "absorbed_work_j": 0.0,
+              "net_work_j": 0.03395293136809114,
+              "positive_work_j": 0.03395293136809114
+            }
+          ],
+          "totals": {
+            "absorbed_work_j": 0.039461294675948645,
+            "net_work_j": -0.005508363307857507,
+            "positive_work_j": 0.03395293136809114
+          }
+        },
+        "65": {
+          "intervals": [
+            {
+              "absorbed_work_j": 0.036412990131364384,
+              "net_work_j": -0.036412990131364384,
+              "positive_work_j": 0.0
+            },
+            {
+              "absorbed_work_j": 0.0030483023538571833,
+              "net_work_j": -0.0030483023538571833,
+              "positive_work_j": 0.0
+            },
+            {
+              "absorbed_work_j": 0.0,
+              "net_work_j": 0.03395292947621871,
+              "positive_work_j": 0.03395292947621871
+            }
+          ],
+          "totals": {
+            "absorbed_work_j": 0.039461292485221566,
+            "net_work_j": -0.005508363009002857,
+            "positive_work_j": 0.03395292947621871
+          }
+        }
+      },
+      "joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "samples_sha256": "e95564700f356a45f208d6f1a8a9062463608432ddfb00886fc57b0c4875f74d",
+      "triple_exceedance_count": 34,
+      "wall_mm": 3.5
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "grids": {
+        "129": {
+          "intervals": [
+            {
+              "absorbed_work_j": 0.0374995375406947,
+              "net_work_j": -0.0374995375406947,
+              "positive_work_j": 0.0
+            },
+            {
+              "absorbed_work_j": 0.0031386007011042637,
+              "net_work_j": -0.0031386007011042637,
+              "positive_work_j": 0.0
+            },
+            {
+              "absorbed_work_j": 0.0,
+              "net_work_j": 0.0349540969384093,
+              "positive_work_j": 0.0349540969384093
+            }
+          ],
+          "totals": {
+            "absorbed_work_j": 0.04063813824179896,
+            "net_work_j": -0.005684041303389661,
+            "positive_work_j": 0.0349540969384093
+          }
+        },
+        "65": {
+          "intervals": [
+            {
+              "absorbed_work_j": 0.03749953545913609,
+              "net_work_j": -0.03749953545913609,
+              "positive_work_j": 0.0
+            },
+            {
+              "absorbed_work_j": 0.0031386005264575044,
+              "net_work_j": -0.0031386005264575044,
+              "positive_work_j": 0.0
+            },
+            {
+              "absorbed_work_j": 0.0,
+              "net_work_j": 0.034954094990719685,
+              "positive_work_j": 0.034954094990719685
+            }
+          ],
+          "totals": {
+            "absorbed_work_j": 0.0406381359855936,
+            "net_work_j": -0.00568404099487391,
+            "positive_work_j": 0.034954094990719685
+          }
+        }
+      },
+      "joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "samples_sha256": "7b8569c7621038aea0d0429a3f0c73fa5ce455a9685a759cbaf91a917713f49b",
+      "triple_exceedance_count": 17,
+      "wall_mm": 4
+    }
+  ],
+  "clock_sha256": "c31b170048649e265b187051817d863eeaa35de2134ac1bc7ca787851bfb9553",
+  "demo_id": "inspection-stair-development-001",
+  "exceedance_limits": {
+    "peak_stress_pa": 110000.0,
+    "shoulder_torque_nm": 3.25,
+    "tip_displacement_m": 3.5e-07
+  },
+  "four_minus_three_point_five_j": {
+    "absorbed_work_j": 0.0011768435658503149,
+    "net_work_j": -0.00017567799553215406,
+    "positive_work_j": 0.001001165570318159
+  },
+  "initial_seed_rad": [
+    0.0,
+    -0.25,
+    0.5,
+    0.0,
+    -0.25,
+    0.0
+  ],
+  "knots_sha256": "4169fed422e00c7a945adb06247bb62d08c564923d552a6995d684d9f764e967",
+  "payload_kg": 0.125,
+  "schema": "daedalus.pose_shoulder_work.v1",
+  "scope": "Estimate shoulder mechanical work on two nominal-length, 125 g timed pose traces.\n\nThe trapezoidal rule integrates sampled positive and negative joint power separately\nwithin each interval. Absorbed work is reported as a positive magnitude. Regeneration,\nelectrical energy, drive losses and other axes are outside the modeled scope.\n",
+  "sources": {
+    "embodiment-pose-coexceedance-refinement-v1.json": "47c7c7046f2d4482317b902ae3e1babc320b62fa0f75d9a92fe21f1d6957b944"
+  },
+  "split": "development"
+}

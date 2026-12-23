@@ -19824,3 +19824,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The close proportions support only sampled-grid stability for these two traces. They are not continuous-time durations, independent observations, hardware measurements or cross-payload evidence at newly added points.
 - Three focused tests pass, including exact byte regeneration, preservation of original rows and independent recomputation at original indices. Archive SHA-256: `47c7c7046f2d4482317b902ae3e1babc320b62fa0f75d9a92fe21f1d6957b944`.
 - AeroPyle UI remains at 231 Monthly/0 Accumulated. Jobs #731/#646 are unquoted DRAFTs; issue count is 19 with no new replies. APP approval remains unverified; no WEB/APP operation, upload, pending charge or credit debit occurred.
+
+## 2026-12-24 — Paired shoulder mechanical work
+
+- Integrated signed shoulder torque × angular speed per interval for the same nominal 3.5 and 4 mm walls, 125 g payload, prescribed route and 129-point traces as the grid-refinement study. Positive work is 33.953 and 34.954 mJ; absorbed-work magnitude is 39.461 and 40.638 mJ; net work is −5.508 and −5.684 mJ, respectively.
+- The 4 mm case has half the sampled triple exceedances (17 vs 34 of 387) but higher positive and absorbed mechanical work. Coarse 65-point versus 129-point trapezoidal integration differs by less than 3 nJ on each reported total. This is a paired, single-axis model tradeoff, not electrical demand, regeneration or hardware evidence.
+- Three focused tests pass, including byte-exact regeneration, signed irregular-grid integration and modified-source rejection. Archive SHA-256: `42cae03e56ac1e69f54ae619d637732f906dc08176fba50fc9aadf4e6a042818`.
+- AeroPyle remains at 231 Monthly/0 Accumulated; jobs #731/#646 are unquoted DRAFTs, issue reports remain 19 with no new replies, and APP approval is unverified. No beta/cloud job, upload or credit debit occurred.
