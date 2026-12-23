@@ -2152,3 +2152,6 @@ A synchronous actuator-demand follow-up pairs shoulder torque with analytic spee
 
 
 The follow-up demand archive now recomputes all 195 timed samples per forearm/wall/payload condition: 2,340 synchronized shoulder torque–speed samples across 12 cases. Previous peak witnesses reproduce, while full-grid fronts contain 36–39 nondominated points per case. This is sampled rigid-body model evidence, not a continuous operating envelope or hardware feasibility finding ([method and archive](docs/physical_ai/embodiment.md#full-sampled-shoulder-torquespeed-demand-traces)).
+
+
+Adding peak shoulder speed as a fifth design objective preserves all six short/nominal × 3/3.5/4 mm candidates on the discrete frontier at both 0 and 250 g. Without speed, the three short arms dominate the nominal candidates; with speed, the nominal arm’s lower 0.065333 rad/s peak preserves its tradeoff against the 0.067001 rad/s short arm. These are separate sampled task extrema, not a design qualification ([method and archive](docs/physical_ai/embodiment.md#five-objective-design-frontier-with-actuator-speed)).

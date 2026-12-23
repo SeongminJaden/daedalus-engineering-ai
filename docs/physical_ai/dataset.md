@@ -1881,3 +1881,8 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Full sampled actuator-demand trajectories
 
 [`embodiment-demo-pose-drive-full-trace-v1.json`](embodiment-demo-pose-drive-full-trace-v1.json) stores synchronized shoulder torque and analytic speed at 195 samples per short/nominal × 3/3.5/4 mm × 0/250 g case. The 12 cases produce 2,340 samples over 193 distinct times per case because adjacent interval endpoints are represented twice. All prior peak witnesses are joined by exact design, schedule and trace lineage. Sampled nondominated demand points are preserved per case; they do not define a continuous motor envelope or installation feasibility.
+
+
+## Five-objective design tradeoff archive
+
+[`embodiment-demo-pose-drive-frontier-v1.json`](embodiment-demo-pose-drive-frontier-v1.json) combines exact design, trajectory, payload and structural response identities for six registered short/nominal × 3/3.5/4 mm candidates at each of 0/250 g. It preserves forearm mass and separate sampled peak shoulder torque, shoulder speed, root stress and tip deflection. All six designs remain nondominated when minimizing these five quantities. The result is task-specific and does not define a qualified winner.

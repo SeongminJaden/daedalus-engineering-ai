@@ -1,0 +1,441 @@
+{
+  "demo_id": "inspection-stair-development-001",
+  "grid_points_per_interval": 65,
+  "groups": [
+    {
+      "candidates": [
+        {
+          "change_m": -0.02,
+          "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "dominated_by": [],
+          "length_m": 0.14546153846153848,
+          "objective_values": [
+            0.26863836923076934,
+            2.540845197851801,
+            0.0670006363852213,
+            90443.6948220916,
+            2.59155981820763e-07
+          ],
+          "shoulder_samples_sha256": "6496cfc8db7253ee39c709dd7d8c64834204b5bad10e7eac52570a9b2c7d19ae",
+          "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.0670006363852213,
+            "time_s": 0.175,
+            "torque_nm": 2.324782954965179
+          },
+          "stock_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "structural_load_trace_sha256": "6e500875470c2dc3e46073cccef823189f00c6aec02a016e3f4638f838b8a46b",
+          "torque_peak": {
+            "grid_index": 53,
+            "interval": 2,
+            "speed_rad_s": 0.01303301140231439,
+            "time_s": 1.2554687500000001,
+            "torque_nm": 2.540845197851801
+          },
+          "wall_mm": 3
+        },
+        {
+          "change_m": -0.02,
+          "design_sha256": "be40f05d2983e42d7ab6f59c0627bc6b0210a0b2ece64f6fbeadab0178ce5394",
+          "dominated_by": [],
+          "length_m": 0.14546153846153848,
+          "objective_values": [
+            0.3106622076923079,
+            2.6285262240847116,
+            0.0670006363852213,
+            81185.59416709989,
+            2.3064859903992044e-07
+          ],
+          "shoulder_samples_sha256": "ae19c21f3d0159b93542b46e2bfd002b051a9c492b9f1f7f29fad682549e0e90",
+          "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.0670006363852213,
+            "time_s": 0.175,
+            "torque_nm": 2.407104668172864
+          },
+          "stock_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "structural_load_trace_sha256": "de36888a294d816d5e0370829b47024d3d7567b01813860b7af9dbe6cbf4277e",
+          "torque_peak": {
+            "grid_index": 53,
+            "interval": 2,
+            "speed_rad_s": 0.01303301140231439,
+            "time_s": 1.2554687500000001,
+            "torque_nm": 2.6285262240847116
+          },
+          "wall_mm": 3.5
+        },
+        {
+          "change_m": -0.02,
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "dominated_by": [],
+          "length_m": 0.14546153846153848,
+          "objective_values": [
+            0.35190055384615393,
+            2.7145669998429307,
+            0.0670006363852213,
+            74320.67873633553,
+            2.0946910633763792e-07
+          ],
+          "shoulder_samples_sha256": "d4b98a68794825024a34da01b86157d12b11eabfc5511091ca42b088920dcd80",
+          "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.0670006363852213,
+            "time_s": 0.175,
+            "torque_nm": 2.4878877135889343
+          },
+          "stock_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "structural_load_trace_sha256": "46d3fd9fab0934d5ac865ff96f008a71d6dc7d60795caa6f350c5c5783b6e8ee",
+          "torque_peak": {
+            "grid_index": 53,
+            "interval": 2,
+            "speed_rad_s": 0.01303301140231439,
+            "time_s": 1.2554687500000001,
+            "torque_nm": 2.7145669998429307
+          },
+          "wall_mm": 4
+        },
+        {
+          "change_m": 0.0,
+          "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+          "dominated_by": [],
+          "length_m": 0.16546153846153847,
+          "objective_values": [
+            0.3055743692307693,
+            2.5681462389079925,
+            0.06533262533378842,
+            99042.18262542183,
+            3.588542501119578e-07
+          ],
+          "shoulder_samples_sha256": "59adb247693667707fc89a9e58cb6a081a7c1003e98a003dcbac9a0430a7b0db",
+          "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.06533262533378842,
+            "time_s": 0.175,
+            "torque_nm": 2.34518142280235
+          },
+          "stock_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "structural_load_trace_sha256": "9289dff8b56047dfa287c86a8f27205a59b6e63351004224ba53ffa7b0fca055",
+          "torque_peak": {
+            "grid_index": 53,
+            "interval": 2,
+            "speed_rad_s": 0.011832899257411772,
+            "time_s": 1.2554687500000001,
+            "torque_nm": 2.5681462389079925
+          },
+          "wall_mm": 3
+        },
+        {
+          "change_m": 0.0,
+          "design_sha256": "5355780b86aaa6d578c91126248a563715a787e67feb2a0b0a4467ba694230c1",
+          "dominated_by": [],
+          "length_m": 0.16546153846153847,
+          "objective_values": [
+            0.35337620769230793,
+            2.6651802019118462,
+            0.06533262533378842,
+            89210.71037270363,
+            3.20240622911874e-07
+          ],
+          "shoulder_samples_sha256": "ab5204f6cb8131b9299c235f2b3f2095c64b7900274fef443f8374e0e9f9bd95",
+          "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.06533262533378842,
+            "time_s": 0.175,
+            "torque_nm": 2.4358772282683434
+          },
+          "stock_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "structural_load_trace_sha256": "4d15531662066b25906678817425322d7efd5038d0c1b4cfd31fec4cb9e6c7a8",
+          "torque_peak": {
+            "grid_index": 53,
+            "interval": 2,
+            "speed_rad_s": 0.011832899257411772,
+            "time_s": 1.2554687500000001,
+            "torque_nm": 2.6651802019118462
+          },
+          "wall_mm": 3.5
+        },
+        {
+          "change_m": 0.0,
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "dominated_by": [],
+          "length_m": 0.16546153846153847,
+          "objective_values": [
+            0.4002845538461539,
+            2.7603990502688562,
+            0.06533262533378842,
+            81930.81380328233,
+            2.915806438087189e-07
+          ],
+          "shoulder_samples_sha256": "9fa1476758159e7446ee343e6d8df434cd9baa0222c2b23d9b0271e0c5b0e852",
+          "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.06533262533378842,
+            "time_s": 0.175,
+            "torque_nm": 2.52487784871686
+          },
+          "stock_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "structural_load_trace_sha256": "8908f96a1f488e2d9bcdd0518d05acd76046fdcf8b81780e08142dc8ba7f17a7",
+          "torque_peak": {
+            "grid_index": 53,
+            "interval": 2,
+            "speed_rad_s": 0.011832899257411772,
+            "time_s": 1.2554687500000001,
+            "torque_nm": 2.7603990502688562
+          },
+          "wall_mm": 4
+        }
+      ],
+      "nondominated_designs": [
+        "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+        "be40f05d2983e42d7ab6f59c0627bc6b0210a0b2ece64f6fbeadab0178ce5394",
+        "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+        "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+        "5355780b86aaa6d578c91126248a563715a787e67feb2a0b0a4467ba694230c1",
+        "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd"
+      ],
+      "payload_kg": 0.0
+    },
+    {
+      "candidates": [
+        {
+          "change_m": -0.02,
+          "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "dominated_by": [],
+          "length_m": 0.14546153846153848,
+          "objective_values": [
+            0.26863836923076934,
+            3.759293761146679,
+            0.0670006363852213,
+            163565.95282760373,
+            4.975231977746077e-07
+          ],
+          "shoulder_samples_sha256": "1da0ea0bd034ec8f8470b59ff18b638429177084bfc58838a4bad4e06e5707ca",
+          "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.0670006363852213,
+            "time_s": 0.175,
+            "torque_nm": 3.4189055899543797
+          },
+          "stock_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "structural_load_trace_sha256": "c8f1d389b792818d04bcfa479c49e337cfbf81dc0839fb8f6abbe780cce3c9fb",
+          "torque_peak": {
+            "grid_index": 52,
+            "interval": 2,
+            "speed_rad_s": 0.014930585714123045,
+            "time_s": 1.2468750000000002,
+            "torque_nm": 3.759293761146679
+          },
+          "wall_mm": 3
+        },
+        {
+          "change_m": -0.02,
+          "design_sha256": "be40f05d2983e42d7ab6f59c0627bc6b0210a0b2ece64f6fbeadab0178ce5394",
+          "dominated_by": [],
+          "length_m": 0.14546153846153848,
+          "objective_values": [
+            0.3106622076923079,
+            3.8469547107132467,
+            0.0670006363852213,
+            145371.4092791676,
+            4.3987318784484363e-07
+          ],
+          "shoulder_samples_sha256": "eab34455dcdb1e23ffa9256e8129c372e7961790aa80caf3a99bee05a105790d",
+          "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.0670006363852213,
+            "time_s": 0.175,
+            "torque_nm": 3.501227303162065
+          },
+          "stock_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "structural_load_trace_sha256": "29ecd98c38214b9b333c228a45698f4809bb9153cc32ee4107e7cf6239967f71",
+          "torque_peak": {
+            "grid_index": 52,
+            "interval": 2,
+            "speed_rad_s": 0.014930585714123045,
+            "time_s": 1.2468750000000002,
+            "torque_nm": 3.8469547107132467
+          },
+          "wall_mm": 3.5
+        },
+        {
+          "change_m": -0.02,
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "dominated_by": [],
+          "length_m": 0.14546153846153848,
+          "objective_values": [
+            0.35190055384615393,
+            3.93297575938974,
+            0.0670006363852213,
+            131839.16665742948,
+            3.9694769360792244e-07
+          ],
+          "shoulder_samples_sha256": "b96d3ea3cca3dba46b7c93da3bb27bad9f1f705f24391859299de5c9ae4a2631",
+          "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.0670006363852213,
+            "time_s": 0.175,
+            "torque_nm": 3.582010348578135
+          },
+          "stock_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "structural_load_trace_sha256": "8afc4f4136d787b7040001bd1e8545b464591a8049fd037a25d43ab659ed9536",
+          "torque_peak": {
+            "grid_index": 52,
+            "interval": 2,
+            "speed_rad_s": 0.014930585714123045,
+            "time_s": 1.2468750000000002,
+            "torque_nm": 3.93297575938974
+          },
+          "wall_mm": 4
+        },
+        {
+          "change_m": 0.0,
+          "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+          "dominated_by": [],
+          "length_m": 0.16546153846153847,
+          "objective_values": [
+            0.3055743692307693,
+            3.7864852662728783,
+            0.06533262533378842,
+            175168.15843228198,
+            6.759905240252279e-07
+          ],
+          "shoulder_samples_sha256": "7668366963d548f662e67e3d5852825c4ed03a23de056b842dc42f8e738b282c",
+          "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.06533262533378842,
+            "time_s": 0.175,
+            "torque_nm": 3.4395550251204443
+          },
+          "stock_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "structural_load_trace_sha256": "ae8471dd69b21067aa97a59556c384ad2d4c373f78cb160593d06f664de1509f",
+          "torque_peak": {
+            "grid_index": 52,
+            "interval": 2,
+            "speed_rad_s": 0.013555740201224416,
+            "time_s": 1.2468750000000002,
+            "torque_nm": 3.7864852662728783
+          },
+          "wall_mm": 3
+        },
+        {
+          "change_m": 0.0,
+          "design_sha256": "5355780b86aaa6d578c91126248a563715a787e67feb2a0b0a4467ba694230c1",
+          "dominated_by": [],
+          "length_m": 0.16546153846153847,
+          "objective_values": [
+            0.35337620769230793,
+            3.8834956178301003,
+            0.06533262533378842,
+            156034.74500258017,
+            5.986041258804131e-07
+          ],
+          "shoulder_samples_sha256": "f0a15999332a933b43e72c157b04a09e1213013e7c62940b74e615e45990a1f6",
+          "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.06533262533378842,
+            "time_s": 0.175,
+            "torque_nm": 3.5302508305864375
+          },
+          "stock_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "structural_load_trace_sha256": "06c597054b7894366b11d4cb783ddd450173bd4f47014a3e853424a130206149",
+          "torque_peak": {
+            "grid_index": 52,
+            "interval": 2,
+            "speed_rad_s": 0.013555740201224416,
+            "time_s": 1.2468750000000002,
+            "torque_nm": 3.8834956178301003
+          },
+          "wall_mm": 3.5
+        },
+        {
+          "change_m": 0.0,
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "dominated_by": [],
+          "length_m": 0.16546153846153847,
+          "objective_values": [
+            0.4002845538461539,
+            3.9786963031666787,
+            0.06533262533378842,
+            141814.8774676536,
+            5.410122110648932e-07
+          ],
+          "shoulder_samples_sha256": "c235fc6c7dc00eaddcdca5c921319a9990009906a238ccb57bfff111a380cce6",
+          "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+          "speed_peak": {
+            "grid_index": 32,
+            "interval": 0,
+            "speed_rad_s": -0.06533262533378842,
+            "time_s": 0.175,
+            "torque_nm": 3.619251451034954
+          },
+          "stock_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "structural_load_trace_sha256": "5abefffc53dc9d66c7663cf171cc6001ffa89afea9a35213cfe42c2981bc35c3",
+          "torque_peak": {
+            "grid_index": 53,
+            "interval": 2,
+            "speed_rad_s": 0.011832899257411772,
+            "time_s": 1.2554687500000001,
+            "torque_nm": 3.9786963031666787
+          },
+          "wall_mm": 4
+        }
+      ],
+      "nondominated_designs": [
+        "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+        "be40f05d2983e42d7ab6f59c0627bc6b0210a0b2ece64f6fbeadab0178ce5394",
+        "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+        "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+        "5355780b86aaa6d578c91126248a563715a787e67feb2a0b0a4467ba694230c1",
+        "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd"
+      ],
+      "payload_kg": 0.25
+    }
+  ],
+  "knots_sha256": "4169fed422e00c7a945adb06247bb62d08c564923d552a6995d684d9f764e967",
+  "minimize": [
+    "forearm_mass_kg",
+    "peak_abs_shoulder_torque_nm",
+    "peak_abs_shoulder_speed_rad_s",
+    "peak_root_stress_pa",
+    "peak_tip_deflection_m"
+  ],
+  "schema": "daedalus.demo_pose_drive_frontier.v1",
+  "scope": "Five-objective design comparison for six inspection arms at each fixed point load.\n\nAll objectives are minimized without weights. Torque and speed extrema are computed\nindependently on the same 65-point interval grids and can occur at different times.\nThese sampled design tradeoffs on one synthetic development task establish neither\ncontinuous optima nor installed actuator or material qualification.\n",
+  "sources": {
+    "development-shoulder-actuator-audit.md": "d95f4d63f6eadacbee8f351a7ce577b979c36191054e57ee523309adf6aedfa9",
+    "drivetrain/sourced.py": "9420d16af174dc777eaf213803fbd32fcaab99167121e097fae4f91e5f28de1b",
+    "embodiment-demo-development-v1.json": "0cbea2f36b1b6123055970db473605ea24af762bc9423aa1aab9ca5491ec0259",
+    "embodiment-demo-pose-beam-v1.json": "f78f3f5137ebd3ea900805ef81b64f53b126076fd19d56adb138141714ae58d0",
+    "embodiment-demo-pose-drive-full-trace-v1.json": "960127330f1f11179110fd1028c56e556c6d13250a2e2babae8b36753595280e",
+    "embodiment-demo-pose-drive-v1.json": "ff0a7979f773d9048b0e0b5e16a3b57acf94a01bd834193f67ee8635b213b7c4",
+    "embodiment-demo-pose-drive-witness-v1.json": "3ba8fabe48c3685404d976d3fa41a443ab0b27e666c409d08734f1c29cc3a417",
+    "embodiment-demo-pose-dynamics-v1.json": "3eb108af74c7cfe02878938148534e95406dd73703e2592220bd2c9d3cddce84",
+    "embodiment-demo-pose-midwall-v1.json": "c4ab8573fec96a1f19a08a4760a63cf4df67969c6d375151284f488e0dc4f6a0",
+    "embodiment-demo-pose-payload-v1.json": "2973a9623c076ad9084c81c602a95700cc70ad043b50bde79758901af70cec99",
+    "embodiment-demo-pose-schedule-v1.json": "383b8bba5b582a3873c3178e8384198a7fbdd71dbbc3b033ebd517c4b04caff0",
+    "embodiment-demo-pose-wall-v1.json": "8cdbef7372528c4efa72c7e6af557bd55ba7b28ef25a35e8dcd139fe94f0d7b2"
+  },
+  "split": "development"
+}
