@@ -19599,3 +19599,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All samples are below the illustrative 5 mm threshold, and each interval’s largest sample occurs at a knot. Worst sampled errors (independent → carried) are 1.737 → 1.181 mm for the short arm, 3.769 → 2.314 mm nominal, and 1.168 → 1.017 mm long.
 - This is finite-grid rigid FK evidence, not a continuous-error bound, dynamic controller tracking, collision test or hardware measurement.
 - Three focused tracking tests pass (0.97 s), including byte-exact archive reproduction, an independent midpoint calculation and failed/inconsistent-knot controls. Archive SHA-256: `6a66591a1e4016e273d8cff3b2dd10c674769e328302aab88c03e8fb7986dca0`.
+
+## 2026-12-24 — Frozen behavior-clone feedback on inspection-stair development task
+
+- Added a strict request/response adapter bound to the existing frozen 3×3 behavior-clone checkpoint and compared its feedback with the gain-one synthetic teacher at 50 ms updates. Used the existing development-family inspection-stair demonstration, identical initial seed, three forearm designs, 1 rad/s joint increment cap, 5 mm goal tolerance and illustrative 10 N·m static gravity screen. No training or retuning occurred.
+- All six runs pass their final target within 5 mm and all 168 recorded states pass modeled joint limits and the static holding screen. Both teacher and clone miss intermediate 5 mm checks on 14/28 short-arm, 19/28 nominal and 20/28 long-arm samples. The clone’s achieved-state input displacement falls outside its checkpoint training hull on 83/84 ticks.
+- This is a closed-loop kinematic simulation with static gravity checks, not a dynamic actuator plant, held-out evaluation or hardware result. High outside-hull frequency and repeated intermediate misses remain explicit failures despite terminal success.
+- Three focused adapter/rollout tests pass (1.41 s), including byte-exact trace reproduction, parity of all 84 teacher ticks with the existing rollout, independent clone action checks and malformed-input rejection. Archive SHA-256: `54a3d7ddba735cff3b1c0c7b96ec7560f1ba15c19837f43e5cc5992e12ce93f1`.

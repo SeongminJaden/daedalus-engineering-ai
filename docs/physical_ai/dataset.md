@@ -1842,3 +1842,7 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Inter-knot Cartesian tracking samples
 
 [`embodiment-demo-ik-tracking-v1.json`](embodiment-demo-ik-tracking-v1.json) samples each interval of the existing independent and carried-seed IK schedules at 101 uniform joint-interpolation points. Each sample stores the simultaneous linearly interpolated Cartesian reference, forward-kinematics position and error. The Cartesian target convention follows the existing constant-speed straight-line rollout; the grid is finite and does not establish the continuous maximum.
+
+## Frozen behavior-clone rollout traces
+
+[`embodiment-demo-clone-rollout-v1.json`](embodiment-demo-clone-rollout-v1.json) records paired gain-one teacher and frozen-checkpoint behavior-clone feedback on the permitted inspection-stair development demonstration. Rows preserve the source observation, checkpoint adapter request/response, design hash, current and achieved FK state, per-joint velocity-clipped IK command, static holding torque, training-displacement-hull flag and goal result. All run variants share the same development trajectory group; this is one synthetic task family, not a new held-out benchmark.
