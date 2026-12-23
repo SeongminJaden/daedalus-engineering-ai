@@ -1,0 +1,84 @@
+{
+  "schema": "daedalus.independent_stock_tolerance.v1",
+  "parent_stock_sha256": "0301eb0f06b551cecc9c7eb6ce4c589a15f77d50f41db06c2ee1d3468c4a1b15",
+  "design_archive_sha256": "9e07e72c9d30da50ffe624804945d069edfa65b893e8aa557f7d4fcbb0281b91",
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "target_dataset_sha256": "1c6e2b2e25025209924a4a7496ef46d4ce235256746542167783f5e861d41c48",
+  "required_target_ids": [
+    "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+    "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+    "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07"
+  ],
+  "target_scope": "shared_reachable",
+  "section": {
+    "outer_width_m": 0.05,
+    "outer_height_m": 0.07,
+    "wall_thickness_m": 0.004
+  },
+  "nominal_bar_mm": "1000",
+  "bar_tolerance_mm": "5",
+  "minimum_bar_mm": "995",
+  "nominal_kerf_mm": "2",
+  "kerf_range_mm": [
+    "1.8",
+    "2.2"
+  ],
+  "combined_end_trim_max_per_blank_mm": "2",
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "blank_length_mm": "145.46153846153848000",
+      "batch_blank_count": 6,
+      "minimum_usable_bar_mm": "884.76923076923088000",
+      "max_complete_blanks": 6,
+      "batch_stock_margin_mm": "115.23076923076912000",
+      "stock_fits": true,
+      "target_set_reached": true,
+      "target_failures": [
+        {
+          "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+          "goal_m": [
+            0.85,
+            0.18,
+            0.02
+          ],
+          "position_status": "outside_reach_bound",
+          "required": false
+        }
+      ],
+      "qualifies": true,
+      "worst_required_bar_mm": "897.96923076923088000",
+      "worst_stock_margin_mm": "97.03076923076912000",
+      "robust_stock_fits": true,
+      "robust_qualifies": true
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "blank_length_mm": "165.46153846153847000",
+      "batch_blank_count": 6,
+      "minimum_usable_bar_mm": "1004.76923076923082000",
+      "max_complete_blanks": 5,
+      "batch_stock_margin_mm": "-4.76923076923082000",
+      "stock_fits": false,
+      "target_set_reached": true,
+      "target_failures": [
+        {
+          "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+          "goal_m": [
+            0.85,
+            0.18,
+            0.02
+          ],
+          "position_status": "outside_reach_bound",
+          "required": false
+        }
+      ],
+      "qualifies": false,
+      "worst_required_bar_mm": "1017.96923076923082000",
+      "worst_stock_margin_mm": "-22.96923076923082000",
+      "robust_stock_fits": false,
+      "robust_qualifies": false
+    }
+  ],
+  "scope": "Nominal stock_fits and qualifies use archived kerf and zero extra trim. Robust uses the shortest usable bar, largest kerf and maximum combined trim across both ends of each blank. Trim is extra blank length; one charged cutoff per blank. No distribution or measured tolerances."
+}

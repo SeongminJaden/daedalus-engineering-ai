@@ -1732,3 +1732,5 @@ The [two-origin section-corner archive](embodiment-arch-wall-corners-v1.json) re
 The [independent-point design archive](embodiment-independent-point-design-v1.json) adds a paired static design screen over the existing four query records. It preserves the source dataset, checkpoint, exact candidate hashes, target IDs and failed distant query; this is a derived evaluation artifact and adds no dataset samples or training data.
 
 The [batch stock archive](embodiment-independent-point-stock-v1.json) derives cut-stock feasibility from the same design archive. Caller-supplied bar length, kerf, quantity and required-target scope are retained with source digests. It changes no demonstrations, policy weights or query records and keeps the unreachable target visible when all four goals are required.
+
+The [worst-case stock sensitivity](embodiment-independent-stock-tolerance-v1.json) preserves the nominal plan and adds caller-specified bar-length tolerance, kerf interval and per-blank trim bound. It derives no new IK or policy observations, and does not reinterpret the illustrative tolerance inputs as measurements.

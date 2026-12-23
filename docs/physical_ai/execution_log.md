@@ -18886,3 +18886,11 @@ Added a source-checked arithmetic screen for caller-selected bar length, kerf, b
 ### 2026-12-23 KST — AeroPyle account and beta gate refresh
 
 Refreshed authenticated Jobs and Issue Reports. The account displays the same balance, 24 jobs and 17 reports. #646 remains a DRAFT, #619 remains the latest completed job and no active/pending run is visible. Issue #1 and #4 remain New; #5–9 and #17 remain In progress; #2–3 and #10–16 remain Resolved. The official Desktop guide still states that APP participation requires host approval, which remains unverified. No upload, optimization, install, cloud resource or credit use occurred.
+
+### 2026-12-23 KST — Worst-case tolerance sensitivity for the six-blank stock plan
+
+Applied caller-supplied bounds to the exact nominal stock archive: usable bar 1,000 ± 5 mm, kerf 1.8–2.2 mm and up to 2 mm combined end trim per blank. At the 995 mm minimum bar, maximum kerf and maximum trim, six shorter blanks require 897.969 mm and retain 97.031 mm; six nominal blanks require 1,017.969 mm and exceed by 22.969 mm. For the three common IK targets, the short design remains the only robustly qualifying candidate. Requiring the distant fourth goal rejects both designs independently of stock. Eight focused regressions pass across the stock/tolerance/design/IK modules, including zero-range nominal reproduction, boundary equality, invalid bounds and target failures; the example archive regenerates byte-for-byte. These are illustrative bounds, not measurements of a fabrication process or manufacturing approval.
+
+### 2026-12-23 KST — AeroPyle job, issue and feature notice checkpoint
+
+Current authenticated Jobs still shows #646 DRAFT with no result; #619 is the latest completed job in the visible history. The account still displays the same balance, and Issue Reports remains at 17 with #1 and #4 New, #5–9 and #17 In progress, and #2–3 and #10–16 Resolved. The 18 December official notice confirms desktop jobs use a local GPU, while WEB runs without one; it also describes a WEB 3DGS Editor save path that does not consume credits and a camera-file option for 3DGS-to-mesh. These remain organizer statements; no eligible 3DGS capture bundle is available for this test, and no new job or report was opened. Desktop guide still requires APP host approval, which remains unverified. No operation or debit occurred.
