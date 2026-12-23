@@ -2035,4 +2035,6 @@ A [timed direct-IK approach](docs/physical_ai/embodiment.md#timed-direct-ik-appr
 
 A paired [base-height / forearm-length endpoint screen](docs/physical_ai/embodiment.md#base-height-and-forearm-length-stock-screen-at-two-ik-targets) checks 180 exact stock pairs at two IK targets across six seeded designs. The 171.5625 mm base clears all ten nonadjacent pairs on the nominal and 20 mm-shorter arms at both targets; three adjacent pairs still overlap. Three longer-arm candidates lack matching held-out seeds and remain unassessed. No design is called fully collision-feasible.
 
+The pinned frozen clone [abstains on these held-out displacements](docs/physical_ai/embodiment.md#frozen-policy-domain-gate-at-the-independent-probe): both reachable probes lie outside its training-displacement hull, while direct IK solves them from the same seeds within 10 µm. This records a policy-support limit; no clone action or tracking result is inferred.
+
 A separate AeroPyle issue report records that “Continue in Optimizer” on #646 opens a blank import workflow instead of restoring the draft. The report appears as New; no file was uploaded and no optimization was started.
