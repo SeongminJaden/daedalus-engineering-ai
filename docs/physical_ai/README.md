@@ -112,3 +112,6 @@ The [tool-local COM offset study](embodiment.md#payload-center-offset-at-fixed-t
 
 
 The new [support-footprint evaluator](embodiment.md#static-gravity-support-footprint-of-modeled-arm-stock) requires explicit caller-supplied contacts and keeps absent mounting geometry unassessed. Its centered spans cover only three static arm-stock COM projections per design; baseplate, drives and loads remain outside the model.
+
+
+The [TCP pivot-calibration solver](embodiment.md#tcp-pivot-calibration-from-held-point-flange-poses) adds a versioned flange-pose input and rejects degenerate excitation instead of returning an unsupported offset. Synthetic numerical recovery does not establish hardware calibration quality.

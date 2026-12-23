@@ -120,6 +120,8 @@ The [COM-offset archive](embodiment-arch-issued-payload-offset-v1.json) preserve
 
 The [support-footprint archive](embodiment-support-footprint-v1.json) links three reached independent point configurations per arm to a modeled stock-mass center-of-mass projection. One unreachable target per design remains present without fabricated state or support verdict. Its default support polygon is null because the project has no registered contact coordinates; callers may supply explicit base-frame X/Z contacts to evaluate edge margins. The centered zero-margin spans contain only these sampled stock-COM projections and imply no actual support or tip stability.
 
+The [TCP pivot archive](embodiment-tcp-pivot-v1.json) stores source hashes, four synthetic full-pose IK flange transforms, fit/verification roles and the versioned unit convention. The solver uses the first three transforms only and keeps the fourth orientation withheld for pivot consistency. A separate rank-deficient one-axis control returns no offset estimate.
+
 ### Kinematic replay v1
 
 The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and shares its held-out partition. Keep both together even though the extra waypoint changes the trajectory hash. The loader requires declared static evaluation and kinematic rollout permissions. Within a trajectory, `pair_id` matches steps at the same configured interval across speed caps and designs. Group rows by `run_id` and order by `step`. The [terminal subset](embodiment-rollout-v1.jsonl) retains six final states. Use `all_goals_so_far` to check sampled position tracking separately from terminal success.

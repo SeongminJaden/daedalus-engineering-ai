@@ -418,3 +418,8 @@ At fixed 250 g, moving the point center of mass along tool-local X from −50 to
 ### Static support footprint from sampled arm-stock COM
 
 Added a reusable convex support-polygon check for caller-supplied base-frame X/Z vertical contacts. It reports signed COM-to-edge margins and gravitational edge moments; absent contact coordinates remain unassessed. Across three reached poses per design, the centered zero-margin rectangle spanning modeled arm-stock COM projections is 287.435 × 15.729 mm for the short arm and 281.558 × 15.370 mm for nominal. The lighter short design therefore has a 5.877 mm wider sampled X span. This is an envelope of three static stock-only projections, not a baseplate sizing or tipping certification. See the [support-footprint archive](embodiment-support-footprint-v1.json).
+
+
+### TCP pivot calibration input
+
+Added a versioned flange-transform solver for a tool tip held at a fixed point. Three synthetic wrist orientations recover a registered 20 mm local tip offset at full rank; a fourth withheld orientation reproduces the fixed point within numerical precision. Single-axis motion is correctly unobservable. This is a noise-free input-contract test, not physical calibration accuracy or policy transfer. See the [pivot archive](embodiment-tcp-pivot-v1.json).

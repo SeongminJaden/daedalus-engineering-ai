@@ -19546,3 +19546,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Across the three reached independent-point poses for each arm, the minimum origin-centered zero-margin rectangle containing sampled COM projections is 287.434607 × 15.729298 mm for the 20 mm shorter design and 281.557529 × 15.369775 mm for nominal. Modeled link-stock masses are 2.018537 and 2.066921 kg. The shorter design therefore needs 5.877 mm more sampled X span despite lower stock mass. Each arm's outside-reach target remains present with no state or support result.
 - This is a finite set of static projections only. Actual contacts, baseplate and drive masses, anchoring, bearing/contact limits, horizontal load, structural allowables, continuous motion and physical tipping are not assessed.
 - Three focused tests passed (0.54 s), including independently solved vertical reactions and 3D edge moment projection. Archive SHA-256: `1f2368349d172aa75829c60843b8a4ec8c334c2ddf3a0015185b6c1c1b33f929`.
+
+
+## 2026-12-24 — TCP pivot solver and withheld orientation check
+
+- Implemented a reusable versioned input for base-from-flange transforms in metres. The linear system estimates a fixed flange-local TCP point and the common base-frame pivot, with rank, singular values, condition number and residuals. Missing, invalid and rank-deficient observations are explicit; one-axis rotations return no estimate.
+- On a hash-linked synthetic nominal arm with a registered +20 mm TCP offset, three full-pose fit orientations give rank 6/6 and condition 22.8747. The recovered offset error is 4.15e−16 m. The separate fourth orientation reproduces the pivot within 6.01e−16 m. Full-pose IK source constraints were met on each synthetic orientation.
+- The observations are generated from the same deterministic kinematic model, not sensor measurements. This is algebraic consistency only; calibration noise, fixture movement, tool orientation, contact, hardware and policy effects are unassessed.
+- Three focused tests passed (0.71 s), including byte-exact archive regeneration, an independent rank-deficient one-axis control, invalid transform/unit rejection and withheld-pose verification. Archive SHA-256: `92d938f6fe9eac7b123a87366f4a6f6cc04f9665655c479b4ea2c6df5fd127da`.
