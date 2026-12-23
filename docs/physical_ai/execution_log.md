@@ -19459,3 +19459,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Combined peak root stress is 65.601/51.255/44.375 kPa and TCP displacement 0.9547/0.7071/0.5863 µm for 2/3/4 mm. Self-weight-only peaks are 16.679/17.105/17.541 kPa and 0.1203/0.1239/0.1276 µm. Combined stress peaks at the seed for all walls; displacement peaks at the final 2 mm pose and seed for 3/4 mm. The beam self-weight includes only forearm stock, not downstream bodies. Joint compliance, dynamic loads, material allowables and between-pose extrema are unassessed.
 - Focused tests passed (2 tests, 7.53 s), including independent quadrature, signed vector/stress superposition, all 27 zero-gravity control comparisons and byte-exact regeneration. Archive SHA-256: `564023241ed2c1fef7be30eb2c535ad648201e5f31fde431dbd8df590936eec1`.
 - AeroPyle UI refresh at 22:59 KST remained unchanged: no issue replies, APP approval or new transaction. No chargeable operation; APP reserve remains fully held.
+
+
+## 2026-12-23 — Distal stock gravity in the fallback beam model
+
+- Added pose-specific gravity loads from the registered wrist-roll body, wrist-pitch body and tool flange (422.992 g total) to the same nine fallback states and 2/3/4 mm forearm walls. Each center of mass is transformed from its link frame; the root wrench and independent Jacobian joint torques agree at the elbow within 4.45e-16 N·m. The massless TCP offset, unregistered attachments and payload are not included.
+- Distal-gravity-only peak stress / TCP displacement is 106.84 kPa / 1.712 µm, 74.56 kPa / 1.196 µm and 58.56 kPa / 0.941 µm for 2/3/4 mm. With external wrench, forearm self-weight and distal stock gravity signed together, peaks are 172.08 kPa / 2.666 µm, 125.61 kPa / 1.903 µm and 102.79 kPa / 1.527 µm. All occur at the seed among the nine samples. These are static small-deflection model outputs, not strength or actuator verdicts; no dynamic or inter-sample bound is established.
+- Focused tests passed (2 tests, 4.21 s), including byte-exact regeneration, source and mass lineage, torque equilibrium, signed load superposition and zero-gravity controls. Archive SHA-256: `eef1f43450c52c6183a1dacb8670ac01b19e69cc1cbdeee73e47f677b13587a9`.
+- No AeroPyle job or cloud resource was started; no credit operation occurred. The APP allocation remains held.
