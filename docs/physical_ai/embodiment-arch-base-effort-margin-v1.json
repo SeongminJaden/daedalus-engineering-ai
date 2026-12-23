@@ -1,0 +1,2026 @@
+{
+  "schema": "daedalus.arch_base_effort_margin.v1",
+  "sources": {
+    "embodiment-arch-base-dynamic-v1.json": "0a866eeed57c6578e97663fd551a8b89e5ed9316281fe8825e12e6ea5767e042",
+    "embodiment-development-drive-screen-v1.json": "b88d0ba838bb991798b08b2e9c012c54bad1f230a29ff2cb30cb8de432fd59d5",
+    "embodiment-arch-command-feedback-v1.json": "a8300e7d41581207bf000c9c0c3a78991db161c9e7cb60d88a87b393ae6df415"
+  },
+  "calls_sha256": "ea9eef1d6d319e783e8491813f8ac99d2b3bb194a677143b82bcab0fde8d3b92",
+  "source_rows_sha256": "f78093560bac1e70523b56098e17caeda3b1864e8bd8450850abae28aab556ec",
+  "lineage": {
+    "source_task_id": "e32ad00699d04ca0ec9f5827d31dac27e173c0d3033a2977fd62b73ed684b5cb",
+    "source_record_id": "45f2f115c55ab519e41e0bba5116c9ef48a7d252aa8d089f2c55f7c5036f1734",
+    "origin_m": [
+      0.45,
+      0.18,
+      0.03
+    ],
+    "split": "held_out",
+    "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+    "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+    "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+    "weights_sha256": "6a356da9db4785fd13b393342eec9f7b137718fc80bd8761ba54007fcbf6bc3d",
+    "ik_seed_sha256": "3ef40b364c15140bda1b876c345e43ef31a75997f6287135f2a01276bd4d0c55",
+    "protocol": {
+      "clamp_nm": 10,
+      "control_hz": 40,
+      "duration_multiplier": 2,
+      "integrator": "explicit midpoint",
+      "interpolation": "rest-to-rest joint quintics",
+      "kd": 12,
+      "kp": 36,
+      "payload_kg": 0,
+      "plant_hz": 800,
+      "timing_samples_per_segment": 21,
+      "tolerance_m": 0.001
+    }
+  },
+  "catalog_sha256": "44c2ec4a529cfdf6e15c6533332db3fbd52e6f909000e939efac53fd612bfa4e",
+  "output_capacities": {
+    "bldc_50w/planetary_10": {
+      "peak_nm": 4.32,
+      "rms_proxy_nm": 1.4400000000000002
+    },
+    "bldc_50w/planetary_25": {
+      "peak_nm": 10.56,
+      "rms_proxy_nm": 3.52
+    },
+    "bldc_50w/planetary_50": {
+      "peak_nm": 20.4,
+      "rms_proxy_nm": 6.8
+    },
+    "bldc_50w/planetary_100": {
+      "peak_nm": 38.400000000000006,
+      "rms_proxy_nm": 12.8
+    },
+    "bldc_50w/harmonic_50": {
+      "peak_nm": 19.200000000000003,
+      "rms_proxy_nm": 6.4
+    },
+    "bldc_50w/harmonic_100": {
+      "peak_nm": 37.44,
+      "rms_proxy_nm": 12.48
+    },
+    "bldc_50w/harmonic_160": {
+      "peak_nm": 57.599999999999994,
+      "rms_proxy_nm": 19.200000000000003
+    },
+    "bldc_100w/planetary_10": {
+      "peak_nm": 8.55,
+      "rms_proxy_nm": 2.8800000000000003
+    },
+    "bldc_100w/planetary_25": {
+      "peak_nm": 20.9,
+      "rms_proxy_nm": 7.04
+    },
+    "bldc_100w/planetary_50": {
+      "peak_nm": 40.375,
+      "rms_proxy_nm": 13.6
+    },
+    "bldc_100w/planetary_100": {
+      "peak_nm": 70.0,
+      "rms_proxy_nm": 25.6
+    },
+    "bldc_100w/harmonic_50": {
+      "peak_nm": 38.0,
+      "rms_proxy_nm": 12.8
+    },
+    "bldc_100w/harmonic_100": {
+      "peak_nm": 74.10000000000001,
+      "rms_proxy_nm": 24.96
+    },
+    "bldc_100w/harmonic_160": {
+      "peak_nm": 114.0,
+      "rms_proxy_nm": 38.400000000000006
+    },
+    "bldc_200w/planetary_10": {
+      "peak_nm": 16.0,
+      "rms_proxy_nm": 5.760000000000001
+    },
+    "bldc_200w/planetary_25": {
+      "peak_nm": 30.0,
+      "rms_proxy_nm": 14.08
+    },
+    "bldc_200w/planetary_50": {
+      "peak_nm": 50.0,
+      "rms_proxy_nm": 25.0
+    },
+    "bldc_200w/planetary_100": {
+      "peak_nm": 70.0,
+      "rms_proxy_nm": 35.0
+    },
+    "bldc_200w/harmonic_50": {
+      "peak_nm": 76.0,
+      "rms_proxy_nm": 25.6
+    },
+    "bldc_200w/harmonic_100": {
+      "peak_nm": 140.0,
+      "rms_proxy_nm": 49.92
+    },
+    "bldc_200w/harmonic_160": {
+      "peak_nm": 190.0,
+      "rms_proxy_nm": 76.80000000000001
+    },
+    "bldc_400w/planetary_10": {
+      "peak_nm": 16.0,
+      "rms_proxy_nm": 8.0
+    },
+    "bldc_400w/planetary_25": {
+      "peak_nm": 30.0,
+      "rms_proxy_nm": 15.0
+    },
+    "bldc_400w/planetary_50": {
+      "peak_nm": 50.0,
+      "rms_proxy_nm": 25.0
+    },
+    "bldc_400w/planetary_100": {
+      "peak_nm": 70.0,
+      "rms_proxy_nm": 35.0
+    },
+    "bldc_400w/harmonic_50": {
+      "peak_nm": 90.0,
+      "rms_proxy_nm": 40.0
+    },
+    "bldc_400w/harmonic_100": {
+      "peak_nm": 140.0,
+      "rms_proxy_nm": 60.0
+    },
+    "bldc_400w/harmonic_160": {
+      "peak_nm": 190.0,
+      "rms_proxy_nm": 80.0
+    }
+  },
+  "applied_safety_factor": 1.0,
+  "runs": [
+    {
+      "height_mm": 90.0,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "status": "complete",
+      "failure": null,
+      "waypoint_passes": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "clipped_commands": 0,
+      "joints": [
+        {
+          "joint": "j1_base_yaw",
+          "integral_squared_nm2_s": 0.1297249561026876,
+          "rms_nm": 0.6601231206347097,
+          "peak_abs_nm": 1.2833519746484696,
+          "peak_signed_nm": 1.2833519746484696,
+          "peak_hold_s": [
+            0.275,
+            0.29769644212838353
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 3.0366480253515307,
+              "rms_proxy_headroom_nm": 0.7798768793652905,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 9.27664802535153,
+              "rms_proxy_headroom_nm": 2.8598768793652902,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 19.11664802535153,
+              "rms_proxy_headroom_nm": 6.13987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 37.11664802535154,
+              "rms_proxy_headroom_nm": 12.139876879365291,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 17.916648025351535,
+              "rms_proxy_headroom_nm": 5.739876879365291,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 36.15664802535153,
+              "rms_proxy_headroom_nm": 11.81987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 56.316648025351526,
+              "rms_proxy_headroom_nm": 18.539876879365295,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 7.266648025351531,
+              "rms_proxy_headroom_nm": 2.2198768793652905,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 19.61664802535153,
+              "rms_proxy_headroom_nm": 6.37987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 39.09164802535153,
+              "rms_proxy_headroom_nm": 12.93987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 68.71664802535153,
+              "rms_proxy_headroom_nm": 24.939876879365293,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 36.71664802535153,
+              "rms_proxy_headroom_nm": 12.139876879365291,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 72.81664802535154,
+              "rms_proxy_headroom_nm": 24.299876879365293,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 112.71664802535153,
+              "rms_proxy_headroom_nm": 37.7398768793653,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 14.71664802535153,
+              "rms_proxy_headroom_nm": 5.099876879365291,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 28.71664802535153,
+              "rms_proxy_headroom_nm": 13.41987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 48.71664802535153,
+              "rms_proxy_headroom_nm": 24.339876879365292,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 68.71664802535153,
+              "rms_proxy_headroom_nm": 34.33987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 74.71664802535153,
+              "rms_proxy_headroom_nm": 24.939876879365293,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 138.71664802535153,
+              "rms_proxy_headroom_nm": 49.259876879365294,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 188.71664802535153,
+              "rms_proxy_headroom_nm": 76.1398768793653,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 14.71664802535153,
+              "rms_proxy_headroom_nm": 7.33987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 28.71664802535153,
+              "rms_proxy_headroom_nm": 14.33987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 48.71664802535153,
+              "rms_proxy_headroom_nm": 24.339876879365292,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 68.71664802535153,
+              "rms_proxy_headroom_nm": 34.33987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 88.71664802535153,
+              "rms_proxy_headroom_nm": 39.33987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 138.71664802535153,
+              "rms_proxy_headroom_nm": 59.33987687936529,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 188.71664802535153,
+              "rms_proxy_headroom_nm": 79.33987687936529,
+              "within_both_torque_bounds": true
+            }
+          }
+        },
+        {
+          "joint": "j2_shoulder",
+          "integral_squared_nm2_s": 1.9264496258167725,
+          "rms_nm": 2.543852971205042,
+          "peak_abs_nm": 3.8177157007619575,
+          "peak_signed_nm": 3.8177157007619575,
+          "peak_hold_s": [
+            0.025,
+            0.05
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 0.5022842992380427,
+              "rms_proxy_headroom_nm": -1.1038529712050418,
+              "within_both_torque_bounds": false
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 6.742284299238043,
+              "rms_proxy_headroom_nm": 0.9761470287949581,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 16.58228429923804,
+              "rms_proxy_headroom_nm": 4.256147028794958,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 34.58228429923805,
+              "rms_proxy_headroom_nm": 10.25614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 15.382284299238044,
+              "rms_proxy_headroom_nm": 3.8561470287949584,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 33.62228429923804,
+              "rms_proxy_headroom_nm": 9.93614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 53.782284299238036,
+              "rms_proxy_headroom_nm": 16.656147028794962,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 4.732284299238043,
+              "rms_proxy_headroom_nm": 0.3361470287949584,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 17.08228429923804,
+              "rms_proxy_headroom_nm": 4.496147028794958,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 36.55728429923804,
+              "rms_proxy_headroom_nm": 11.056147028794957,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 66.18228429923805,
+              "rms_proxy_headroom_nm": 23.05614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 34.18228429923804,
+              "rms_proxy_headroom_nm": 10.25614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 70.28228429923806,
+              "rms_proxy_headroom_nm": 22.41614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 110.18228429923805,
+              "rms_proxy_headroom_nm": 35.856147028794965,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 12.182284299238042,
+              "rms_proxy_headroom_nm": 3.2161470287949587,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 26.18228429923804,
+              "rms_proxy_headroom_nm": 11.536147028794957,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 46.18228429923804,
+              "rms_proxy_headroom_nm": 22.45614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 66.18228429923805,
+              "rms_proxy_headroom_nm": 32.45614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 72.18228429923805,
+              "rms_proxy_headroom_nm": 23.05614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 136.18228429923803,
+              "rms_proxy_headroom_nm": 47.37614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 186.18228429923803,
+              "rms_proxy_headroom_nm": 74.25614702879497,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 12.182284299238042,
+              "rms_proxy_headroom_nm": 5.456147028794958,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 26.18228429923804,
+              "rms_proxy_headroom_nm": 12.456147028794959,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 46.18228429923804,
+              "rms_proxy_headroom_nm": 22.45614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 66.18228429923805,
+              "rms_proxy_headroom_nm": 32.45614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 86.18228429923805,
+              "rms_proxy_headroom_nm": 37.45614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 136.18228429923803,
+              "rms_proxy_headroom_nm": 57.45614702879496,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 186.18228429923803,
+              "rms_proxy_headroom_nm": 77.45614702879496,
+              "within_both_torque_bounds": true
+            }
+          }
+        },
+        {
+          "joint": "j3_elbow",
+          "integral_squared_nm2_s": 0.596592013131433,
+          "rms_nm": 1.4156369681343988,
+          "peak_abs_nm": 1.987488497218871,
+          "peak_signed_nm": 1.987488497218871,
+          "peak_hold_s": [
+            0.175,
+            0.2
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 2.332511502781129,
+              "rms_proxy_headroom_nm": 0.024363031865601403,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 8.57251150278113,
+              "rms_proxy_headroom_nm": 2.104363031865601,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 18.41251150278113,
+              "rms_proxy_headroom_nm": 5.384363031865601,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 36.412511502781136,
+              "rms_proxy_headroom_nm": 11.384363031865602,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 17.212511502781133,
+              "rms_proxy_headroom_nm": 4.984363031865602,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 35.45251150278113,
+              "rms_proxy_headroom_nm": 11.064363031865602,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 55.612511502781125,
+              "rms_proxy_headroom_nm": 17.784363031865603,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 6.562511502781129,
+              "rms_proxy_headroom_nm": 1.4643630318656016,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 18.91251150278113,
+              "rms_proxy_headroom_nm": 5.6243630318656015,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 38.38751150278113,
+              "rms_proxy_headroom_nm": 12.184363031865601,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 68.01251150278112,
+              "rms_proxy_headroom_nm": 24.1843630318656,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 36.01251150278113,
+              "rms_proxy_headroom_nm": 11.384363031865602,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 72.11251150278113,
+              "rms_proxy_headroom_nm": 23.5443630318656,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 112.01251150278112,
+              "rms_proxy_headroom_nm": 36.984363031865605,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 14.012511502781129,
+              "rms_proxy_headroom_nm": 4.344363031865602,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 28.01251150278113,
+              "rms_proxy_headroom_nm": 12.664363031865602,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 48.01251150278113,
+              "rms_proxy_headroom_nm": 23.5843630318656,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 68.01251150278112,
+              "rms_proxy_headroom_nm": 33.5843630318656,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 74.01251150278112,
+              "rms_proxy_headroom_nm": 24.1843630318656,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 138.01251150278114,
+              "rms_proxy_headroom_nm": 48.5043630318656,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 188.01251150278114,
+              "rms_proxy_headroom_nm": 75.38436303186562,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 14.012511502781129,
+              "rms_proxy_headroom_nm": 6.5843630318656015,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 28.01251150278113,
+              "rms_proxy_headroom_nm": 13.584363031865601,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 48.01251150278113,
+              "rms_proxy_headroom_nm": 23.5843630318656,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 68.01251150278112,
+              "rms_proxy_headroom_nm": 33.5843630318656,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 88.01251150278112,
+              "rms_proxy_headroom_nm": 38.5843630318656,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 138.01251150278114,
+              "rms_proxy_headroom_nm": 58.5843630318656,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 188.01251150278114,
+              "rms_proxy_headroom_nm": 78.5843630318656,
+              "within_both_torque_bounds": true
+            }
+          }
+        },
+        {
+          "joint": "j4_wrist_roll",
+          "integral_squared_nm2_s": 0.0002830071994163202,
+          "rms_nm": 0.030832725729675117,
+          "peak_abs_nm": 0.057971266949089516,
+          "peak_signed_nm": 0.057971266949089516,
+          "peak_hold_s": [
+            0.275,
+            0.29769644212838353
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 4.262028733050911,
+              "rms_proxy_headroom_nm": 1.409167274270325,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 10.502028733050912,
+              "rms_proxy_headroom_nm": 3.489167274270325,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 20.34202873305091,
+              "rms_proxy_headroom_nm": 6.769167274270325,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 38.34202873305092,
+              "rms_proxy_headroom_nm": 12.769167274270325,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 19.142028733050914,
+              "rms_proxy_headroom_nm": 6.369167274270326,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 37.38202873305091,
+              "rms_proxy_headroom_nm": 12.449167274270325,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 57.542028733050905,
+              "rms_proxy_headroom_nm": 19.16916727427033,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 8.492028733050912,
+              "rms_proxy_headroom_nm": 2.849167274270325,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 20.84202873305091,
+              "rms_proxy_headroom_nm": 7.009167274270325,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 40.31702873305091,
+              "rms_proxy_headroom_nm": 13.569167274270324,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 69.9420287330509,
+              "rms_proxy_headroom_nm": 25.569167274270328,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 37.94202873305091,
+              "rms_proxy_headroom_nm": 12.769167274270325,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 74.04202873305091,
+              "rms_proxy_headroom_nm": 24.929167274270327,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 113.9420287330509,
+              "rms_proxy_headroom_nm": 38.36916727427033,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 15.942028733050911,
+              "rms_proxy_headroom_nm": 5.729167274270326,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 29.94202873305091,
+              "rms_proxy_headroom_nm": 14.049167274270324,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 49.94202873305091,
+              "rms_proxy_headroom_nm": 24.969167274270326,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 69.9420287330509,
+              "rms_proxy_headroom_nm": 34.969167274270326,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 75.9420287330509,
+              "rms_proxy_headroom_nm": 25.569167274270328,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 139.9420287330509,
+              "rms_proxy_headroom_nm": 49.88916727427033,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 189.9420287330509,
+              "rms_proxy_headroom_nm": 76.76916727427033,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 15.942028733050911,
+              "rms_proxy_headroom_nm": 7.969167274270325,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 29.94202873305091,
+              "rms_proxy_headroom_nm": 14.969167274270324,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 49.94202873305091,
+              "rms_proxy_headroom_nm": 24.969167274270326,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 69.9420287330509,
+              "rms_proxy_headroom_nm": 34.969167274270326,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 89.9420287330509,
+              "rms_proxy_headroom_nm": 39.969167274270326,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 139.9420287330509,
+              "rms_proxy_headroom_nm": 59.969167274270326,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 189.9420287330509,
+              "rms_proxy_headroom_nm": 79.96916727427032,
+              "within_both_torque_bounds": true
+            }
+          }
+        },
+        {
+          "joint": "j5_wrist_pitch",
+          "integral_squared_nm2_s": 0.013630700404943802,
+          "rms_nm": 0.21397954713202336,
+          "peak_abs_nm": 0.30813451456280117,
+          "peak_signed_nm": 0.30813451456280117,
+          "peak_hold_s": [
+            0.025,
+            0.05
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 4.011865485437199,
+              "rms_proxy_headroom_nm": 1.2260204528679768,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 10.2518654854372,
+              "rms_proxy_headroom_nm": 3.3060204528679766,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 20.091865485437197,
+              "rms_proxy_headroom_nm": 6.586020452867976,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 38.091865485437204,
+              "rms_proxy_headroom_nm": 12.586020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 18.8918654854372,
+              "rms_proxy_headroom_nm": 6.186020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 37.131865485437196,
+              "rms_proxy_headroom_nm": 12.266020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 57.29186548543719,
+              "rms_proxy_headroom_nm": 18.98602045286798,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 8.241865485437199,
+              "rms_proxy_headroom_nm": 2.666020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 20.591865485437197,
+              "rms_proxy_headroom_nm": 6.826020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 40.0668654854372,
+              "rms_proxy_headroom_nm": 13.386020452867976,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 69.6918654854372,
+              "rms_proxy_headroom_nm": 25.386020452867978,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 37.6918654854372,
+              "rms_proxy_headroom_nm": 12.586020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 73.79186548543721,
+              "rms_proxy_headroom_nm": 24.746020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 113.6918654854372,
+              "rms_proxy_headroom_nm": 38.186020452867986,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 15.691865485437198,
+              "rms_proxy_headroom_nm": 5.546020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 29.691865485437198,
+              "rms_proxy_headroom_nm": 13.866020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 49.6918654854372,
+              "rms_proxy_headroom_nm": 24.786020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 69.6918654854372,
+              "rms_proxy_headroom_nm": 34.78602045286798,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 75.6918654854372,
+              "rms_proxy_headroom_nm": 25.386020452867978,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 139.6918654854372,
+              "rms_proxy_headroom_nm": 49.70602045286798,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 189.6918654854372,
+              "rms_proxy_headroom_nm": 76.58602045286798,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 15.691865485437198,
+              "rms_proxy_headroom_nm": 7.786020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 29.691865485437198,
+              "rms_proxy_headroom_nm": 14.786020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 49.6918654854372,
+              "rms_proxy_headroom_nm": 24.786020452867977,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 69.6918654854372,
+              "rms_proxy_headroom_nm": 34.78602045286798,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 89.6918654854372,
+              "rms_proxy_headroom_nm": 39.78602045286798,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 139.6918654854372,
+              "rms_proxy_headroom_nm": 59.78602045286798,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 189.6918654854372,
+              "rms_proxy_headroom_nm": 79.78602045286797,
+              "within_both_torque_bounds": true
+            }
+          }
+        },
+        {
+          "joint": "j6_tool_roll",
+          "integral_squared_nm2_s": 1.0608079974868326e-08,
+          "rms_nm": 0.00018876938915775483,
+          "peak_abs_nm": 0.0003472286349133459,
+          "peak_signed_nm": 0.0003472286349133459,
+          "peak_hold_s": [
+            0.275,
+            0.29769644212838353
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 4.319652771365087,
+              "rms_proxy_headroom_nm": 1.4398112306108424,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 10.559652771365087,
+              "rms_proxy_headroom_nm": 3.5198112306108422,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 20.399652771365083,
+              "rms_proxy_headroom_nm": 6.7998112306108425,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 38.39965277136509,
+              "rms_proxy_headroom_nm": 12.799811230610842,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 19.199652771365088,
+              "rms_proxy_headroom_nm": 6.399811230610843,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 37.43965277136508,
+              "rms_proxy_headroom_nm": 12.479811230610842,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 57.59965277136508,
+              "rms_proxy_headroom_nm": 19.199811230610845,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 8.549652771365087,
+              "rms_proxy_headroom_nm": 2.8798112306108425,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 20.899652771365083,
+              "rms_proxy_headroom_nm": 7.039811230610843,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 40.374652771365085,
+              "rms_proxy_headroom_nm": 13.599811230610841,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 69.99965277136509,
+              "rms_proxy_headroom_nm": 25.599811230610843,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 37.999652771365085,
+              "rms_proxy_headroom_nm": 12.799811230610842,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 74.0996527713651,
+              "rms_proxy_headroom_nm": 24.959811230610843,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 113.99965277136509,
+              "rms_proxy_headroom_nm": 38.39981123061085,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 15.999652771365087,
+              "rms_proxy_headroom_nm": 5.759811230610843,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 29.999652771365085,
+              "rms_proxy_headroom_nm": 14.079811230610842,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 49.999652771365085,
+              "rms_proxy_headroom_nm": 24.99981123061084,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 69.99965277136509,
+              "rms_proxy_headroom_nm": 34.999811230610845,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 75.99965277136509,
+              "rms_proxy_headroom_nm": 25.599811230610843,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 139.99965277136508,
+              "rms_proxy_headroom_nm": 49.91981123061085,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 189.99965277136508,
+              "rms_proxy_headroom_nm": 76.79981123061086,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 15.999652771365087,
+              "rms_proxy_headroom_nm": 7.999811230610843,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 29.999652771365085,
+              "rms_proxy_headroom_nm": 14.999811230610842,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 49.999652771365085,
+              "rms_proxy_headroom_nm": 24.99981123061084,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 69.99965277136509,
+              "rms_proxy_headroom_nm": 34.999811230610845,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 89.99965277136509,
+              "rms_proxy_headroom_nm": 39.999811230610845,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 139.99965277136508,
+              "rms_proxy_headroom_nm": 59.999811230610845,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 189.99965277136508,
+              "rms_proxy_headroom_nm": 79.99981123061085,
+              "within_both_torque_bounds": true
+            }
+          }
+        }
+      ]
+    },
+    {
+      "height_mm": 171.5625,
+      "design_sha256": "260744dbb1063e6e057dfa97482fc73acfaf1cae1c62cd14f1ab470e82d04722",
+      "status": "complete",
+      "failure": null,
+      "waypoint_passes": [
+        true,
+        false,
+        true,
+        true
+      ],
+      "clipped_commands": 0,
+      "joints": [
+        {
+          "joint": "j1_base_yaw",
+          "integral_squared_nm2_s": 0.1408321745734394,
+          "rms_nm": 0.6878030866572684,
+          "peak_abs_nm": 1.3356063762164854,
+          "peak_signed_nm": 1.3356063762164854,
+          "peak_hold_s": [
+            0.275,
+            0.29769644212838353
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 2.984393623783515,
+              "rms_proxy_headroom_nm": 0.7521969133427318,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 9.224393623783515,
+              "rms_proxy_headroom_nm": 2.832196913342732,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 19.064393623783513,
+              "rms_proxy_headroom_nm": 6.112196913342731,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 37.06439362378352,
+              "rms_proxy_headroom_nm": 12.112196913342732,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 17.864393623783517,
+              "rms_proxy_headroom_nm": 5.712196913342732,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 36.104393623783515,
+              "rms_proxy_headroom_nm": 11.792196913342732,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 56.26439362378351,
+              "rms_proxy_headroom_nm": 18.512196913342734,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 7.214393623783515,
+              "rms_proxy_headroom_nm": 2.192196913342732,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 19.564393623783513,
+              "rms_proxy_headroom_nm": 6.352196913342731,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 39.03939362378352,
+              "rms_proxy_headroom_nm": 12.912196913342731,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 68.66439362378351,
+              "rms_proxy_headroom_nm": 24.912196913342733,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 36.66439362378352,
+              "rms_proxy_headroom_nm": 12.112196913342732,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 72.76439362378352,
+              "rms_proxy_headroom_nm": 24.272196913342732,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 112.66439362378351,
+              "rms_proxy_headroom_nm": 37.71219691334274,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 14.664393623783514,
+              "rms_proxy_headroom_nm": 5.072196913342732,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 28.664393623783514,
+              "rms_proxy_headroom_nm": 13.392196913342731,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 48.66439362378352,
+              "rms_proxy_headroom_nm": 24.31219691334273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 68.66439362378351,
+              "rms_proxy_headroom_nm": 34.31219691334273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 74.66439362378351,
+              "rms_proxy_headroom_nm": 24.912196913342733,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 138.66439362378352,
+              "rms_proxy_headroom_nm": 49.23219691334273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 188.66439362378352,
+              "rms_proxy_headroom_nm": 76.11219691334274,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 14.664393623783514,
+              "rms_proxy_headroom_nm": 7.312196913342731,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 28.664393623783514,
+              "rms_proxy_headroom_nm": 14.312196913342731,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 48.66439362378352,
+              "rms_proxy_headroom_nm": 24.31219691334273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 68.66439362378351,
+              "rms_proxy_headroom_nm": 34.31219691334273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 88.66439362378351,
+              "rms_proxy_headroom_nm": 39.31219691334273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 138.66439362378352,
+              "rms_proxy_headroom_nm": 59.31219691334273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 188.66439362378352,
+              "rms_proxy_headroom_nm": 79.31219691334273,
+              "within_both_torque_bounds": true
+            }
+          }
+        },
+        {
+          "joint": "j2_shoulder",
+          "integral_squared_nm2_s": 1.9264484816558358,
+          "rms_nm": 2.543852215779727,
+          "peak_abs_nm": 3.8177153768840144,
+          "peak_signed_nm": 3.8177153768840144,
+          "peak_hold_s": [
+            0.025,
+            0.05
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 0.5022846231159859,
+              "rms_proxy_headroom_nm": -1.103852215779727,
+              "within_both_torque_bounds": false
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 6.742284623115986,
+              "rms_proxy_headroom_nm": 0.9761477842202728,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 16.582284623115985,
+              "rms_proxy_headroom_nm": 4.256147784220273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 34.58228462311599,
+              "rms_proxy_headroom_nm": 10.256147784220273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 15.38228462311599,
+              "rms_proxy_headroom_nm": 3.856147784220273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 33.62228462311598,
+              "rms_proxy_headroom_nm": 9.936147784220273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 53.78228462311598,
+              "rms_proxy_headroom_nm": 16.656147784220277,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 4.732284623115986,
+              "rms_proxy_headroom_nm": 0.33614778422027314,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 17.082284623115985,
+              "rms_proxy_headroom_nm": 4.496147784220273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 36.55728462311598,
+              "rms_proxy_headroom_nm": 11.056147784220272,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 66.18228462311599,
+              "rms_proxy_headroom_nm": 23.056147784220276,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 34.18228462311598,
+              "rms_proxy_headroom_nm": 10.256147784220273,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 70.282284623116,
+              "rms_proxy_headroom_nm": 22.416147784220275,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 110.18228462311599,
+              "rms_proxy_headroom_nm": 35.856147784220276,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 12.182284623115986,
+              "rms_proxy_headroom_nm": 3.2161477842202735,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 26.182284623115986,
+              "rms_proxy_headroom_nm": 11.536147784220272,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 46.18228462311598,
+              "rms_proxy_headroom_nm": 22.456147784220274,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 66.18228462311599,
+              "rms_proxy_headroom_nm": 32.45614778422027,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 72.18228462311599,
+              "rms_proxy_headroom_nm": 23.056147784220276,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 136.18228462311598,
+              "rms_proxy_headroom_nm": 47.37614778422027,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 186.18228462311598,
+              "rms_proxy_headroom_nm": 74.25614778422029,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 12.182284623115986,
+              "rms_proxy_headroom_nm": 5.456147784220272,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 26.182284623115986,
+              "rms_proxy_headroom_nm": 12.456147784220272,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 46.18228462311598,
+              "rms_proxy_headroom_nm": 22.456147784220274,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 66.18228462311599,
+              "rms_proxy_headroom_nm": 32.45614778422027,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 86.18228462311599,
+              "rms_proxy_headroom_nm": 37.45614778422027,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 136.18228462311598,
+              "rms_proxy_headroom_nm": 57.45614778422027,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 186.18228462311598,
+              "rms_proxy_headroom_nm": 77.45614778422028,
+              "within_both_torque_bounds": true
+            }
+          }
+        },
+        {
+          "joint": "j3_elbow",
+          "integral_squared_nm2_s": 0.5965931238703549,
+          "rms_nm": 1.4156382859548802,
+          "peak_abs_nm": 1.98748888843996,
+          "peak_signed_nm": 1.98748888843996,
+          "peak_hold_s": [
+            0.175,
+            0.2
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 2.3325111115600405,
+              "rms_proxy_headroom_nm": 0.024361714045119998,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 8.57251111156004,
+              "rms_proxy_headroom_nm": 2.10436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 18.41251111156004,
+              "rms_proxy_headroom_nm": 5.38436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 36.41251111156004,
+              "rms_proxy_headroom_nm": 11.38436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 17.212511111560044,
+              "rms_proxy_headroom_nm": 4.98436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 35.452511111560035,
+              "rms_proxy_headroom_nm": 11.06436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 55.61251111156003,
+              "rms_proxy_headroom_nm": 17.784361714045122,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 6.562511111560041,
+              "rms_proxy_headroom_nm": 1.4643617140451202,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 18.91251111156004,
+              "rms_proxy_headroom_nm": 5.62436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 38.38751111156004,
+              "rms_proxy_headroom_nm": 12.184361714045119,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 68.01251111156004,
+              "rms_proxy_headroom_nm": 24.18436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 36.01251111156004,
+              "rms_proxy_headroom_nm": 11.38436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 72.11251111156005,
+              "rms_proxy_headroom_nm": 23.54436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 112.01251111156004,
+              "rms_proxy_headroom_nm": 36.98436171404513,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 14.01251111156004,
+              "rms_proxy_headroom_nm": 4.344361714045121,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 28.01251111156004,
+              "rms_proxy_headroom_nm": 12.66436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 48.01251111156004,
+              "rms_proxy_headroom_nm": 23.58436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 68.01251111156004,
+              "rms_proxy_headroom_nm": 33.58436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 74.01251111156004,
+              "rms_proxy_headroom_nm": 24.18436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 138.01251111156003,
+              "rms_proxy_headroom_nm": 48.504361714045125,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 188.01251111156003,
+              "rms_proxy_headroom_nm": 75.38436171404513,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 14.01251111156004,
+              "rms_proxy_headroom_nm": 6.584361714045119,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 28.01251111156004,
+              "rms_proxy_headroom_nm": 13.58436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 48.01251111156004,
+              "rms_proxy_headroom_nm": 23.58436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 68.01251111156004,
+              "rms_proxy_headroom_nm": 33.58436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 88.01251111156004,
+              "rms_proxy_headroom_nm": 38.58436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 138.01251111156003,
+              "rms_proxy_headroom_nm": 58.58436171404512,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 188.01251111156003,
+              "rms_proxy_headroom_nm": 78.58436171404512,
+              "within_both_torque_bounds": true
+            }
+          }
+        },
+        {
+          "joint": "j4_wrist_roll",
+          "integral_squared_nm2_s": 0.0002830276606999489,
+          "rms_nm": 0.03083384030510798,
+          "peak_abs_nm": 0.057971116895932734,
+          "peak_signed_nm": 0.057971116895932734,
+          "peak_hold_s": [
+            0.275,
+            0.29769644212838353
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 4.262028883104067,
+              "rms_proxy_headroom_nm": 1.4091661596948921,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 10.502028883104067,
+              "rms_proxy_headroom_nm": 3.489166159694892,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 20.342028883104067,
+              "rms_proxy_headroom_nm": 6.769166159694892,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 38.34202888310407,
+              "rms_proxy_headroom_nm": 12.769166159694892,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 19.14202888310407,
+              "rms_proxy_headroom_nm": 6.369166159694893,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 37.38202888310406,
+              "rms_proxy_headroom_nm": 12.449166159694892,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 57.54202888310406,
+              "rms_proxy_headroom_nm": 19.169166159694896,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 8.492028883104068,
+              "rms_proxy_headroom_nm": 2.8491661596948923,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 20.842028883104067,
+              "rms_proxy_headroom_nm": 7.009166159694892,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 40.317028883104065,
+              "rms_proxy_headroom_nm": 13.569166159694891,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 69.94202888310407,
+              "rms_proxy_headroom_nm": 25.569166159694895,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 37.942028883104065,
+              "rms_proxy_headroom_nm": 12.769166159694892,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 74.04202888310408,
+              "rms_proxy_headroom_nm": 24.929166159694894,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 113.94202888310407,
+              "rms_proxy_headroom_nm": 38.3691661596949,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 15.942028883104067,
+              "rms_proxy_headroom_nm": 5.729166159694893,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 29.94202888310407,
+              "rms_proxy_headroom_nm": 14.049166159694892,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 49.942028883104065,
+              "rms_proxy_headroom_nm": 24.969166159694893,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 69.94202888310407,
+              "rms_proxy_headroom_nm": 34.96916615969489,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 75.94202888310407,
+              "rms_proxy_headroom_nm": 25.569166159694895,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 139.94202888310406,
+              "rms_proxy_headroom_nm": 49.889166159694895,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 189.94202888310406,
+              "rms_proxy_headroom_nm": 76.7691661596949,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 15.942028883104067,
+              "rms_proxy_headroom_nm": 7.969166159694892,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 29.94202888310407,
+              "rms_proxy_headroom_nm": 14.969166159694892,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 49.942028883104065,
+              "rms_proxy_headroom_nm": 24.969166159694893,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 69.94202888310407,
+              "rms_proxy_headroom_nm": 34.96916615969489,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 89.94202888310407,
+              "rms_proxy_headroom_nm": 39.96916615969489,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 139.94202888310406,
+              "rms_proxy_headroom_nm": 59.96916615969489,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 189.94202888310406,
+              "rms_proxy_headroom_nm": 79.9691661596949,
+              "within_both_torque_bounds": true
+            }
+          }
+        },
+        {
+          "joint": "j5_wrist_pitch",
+          "integral_squared_nm2_s": 0.013630617861372134,
+          "rms_nm": 0.2139788992319779,
+          "peak_abs_nm": 0.30813471121317193,
+          "peak_signed_nm": 0.30813471121317193,
+          "peak_hold_s": [
+            0.025,
+            0.05
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 4.0118652887868285,
+              "rms_proxy_headroom_nm": 1.2260211007680222,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 10.251865288786828,
+              "rms_proxy_headroom_nm": 3.3060211007680222,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 20.091865288786828,
+              "rms_proxy_headroom_nm": 6.586021100768022,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 38.091865288786835,
+              "rms_proxy_headroom_nm": 12.586021100768022,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 18.891865288786832,
+              "rms_proxy_headroom_nm": 6.186021100768023,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 37.13186528878683,
+              "rms_proxy_headroom_nm": 12.266021100768022,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 57.29186528878682,
+              "rms_proxy_headroom_nm": 18.986021100768024,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 8.241865288786828,
+              "rms_proxy_headroom_nm": 2.6660211007680226,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 20.591865288786828,
+              "rms_proxy_headroom_nm": 6.826021100768022,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 40.06686528878683,
+              "rms_proxy_headroom_nm": 13.386021100768021,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 69.69186528878683,
+              "rms_proxy_headroom_nm": 25.386021100768023,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 37.69186528878683,
+              "rms_proxy_headroom_nm": 12.586021100768022,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 73.79186528878684,
+              "rms_proxy_headroom_nm": 24.746021100768022,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 113.69186528878683,
+              "rms_proxy_headroom_nm": 38.18602110076803,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 15.691865288786827,
+              "rms_proxy_headroom_nm": 5.546021100768023,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 29.69186528878683,
+              "rms_proxy_headroom_nm": 13.866021100768021,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 49.69186528878683,
+              "rms_proxy_headroom_nm": 24.78602110076802,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 69.69186528878683,
+              "rms_proxy_headroom_nm": 34.786021100768025,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 75.69186528878683,
+              "rms_proxy_headroom_nm": 25.386021100768023,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 139.69186528878683,
+              "rms_proxy_headroom_nm": 49.70602110076803,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 189.69186528878683,
+              "rms_proxy_headroom_nm": 76.58602110076804,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 15.691865288786827,
+              "rms_proxy_headroom_nm": 7.786021100768022,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 29.69186528878683,
+              "rms_proxy_headroom_nm": 14.786021100768021,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 49.69186528878683,
+              "rms_proxy_headroom_nm": 24.78602110076802,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 69.69186528878683,
+              "rms_proxy_headroom_nm": 34.786021100768025,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 89.69186528878683,
+              "rms_proxy_headroom_nm": 39.786021100768025,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 139.69186528878683,
+              "rms_proxy_headroom_nm": 59.786021100768025,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 189.69186528878683,
+              "rms_proxy_headroom_nm": 79.78602110076802,
+              "within_both_torque_bounds": true
+            }
+          }
+        },
+        {
+          "joint": "j6_tool_roll",
+          "integral_squared_nm2_s": 1.0608606028811206e-08,
+          "rms_nm": 0.0001887740696301222,
+          "peak_abs_nm": 0.00034722284793011035,
+          "peak_signed_nm": 0.00034722284793011035,
+          "peak_hold_s": [
+            0.275,
+            0.29769644212838353
+          ],
+          "pairs": {
+            "bldc_50w/planetary_10": {
+              "peak_headroom_nm": 4.31965277715207,
+              "rms_proxy_headroom_nm": 1.4398112259303701,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_25": {
+              "peak_headroom_nm": 10.55965277715207,
+              "rms_proxy_headroom_nm": 3.5198112259303698,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_50": {
+              "peak_headroom_nm": 20.399652777152067,
+              "rms_proxy_headroom_nm": 6.79981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/planetary_100": {
+              "peak_headroom_nm": 38.39965277715208,
+              "rms_proxy_headroom_nm": 12.799811225930371,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_50": {
+              "peak_headroom_nm": 19.19965277715207,
+              "rms_proxy_headroom_nm": 6.39981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_100": {
+              "peak_headroom_nm": 37.43965277715207,
+              "rms_proxy_headroom_nm": 12.479811225930371,
+              "within_both_torque_bounds": true
+            },
+            "bldc_50w/harmonic_160": {
+              "peak_headroom_nm": 57.599652777152066,
+              "rms_proxy_headroom_nm": 19.19981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_10": {
+              "peak_headroom_nm": 8.54965277715207,
+              "rms_proxy_headroom_nm": 2.87981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_25": {
+              "peak_headroom_nm": 20.899652777152067,
+              "rms_proxy_headroom_nm": 7.03981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_50": {
+              "peak_headroom_nm": 40.37465277715207,
+              "rms_proxy_headroom_nm": 13.59981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/planetary_100": {
+              "peak_headroom_nm": 69.99965277715206,
+              "rms_proxy_headroom_nm": 25.59981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_50": {
+              "peak_headroom_nm": 37.99965277715207,
+              "rms_proxy_headroom_nm": 12.799811225930371,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_100": {
+              "peak_headroom_nm": 74.09965277715207,
+              "rms_proxy_headroom_nm": 24.95981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_100w/harmonic_160": {
+              "peak_headroom_nm": 113.99965277715206,
+              "rms_proxy_headroom_nm": 38.39981122593038,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_10": {
+              "peak_headroom_nm": 15.99965277715207,
+              "rms_proxy_headroom_nm": 5.75981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_25": {
+              "peak_headroom_nm": 29.99965277715207,
+              "rms_proxy_headroom_nm": 14.07981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_50": {
+              "peak_headroom_nm": 49.99965277715207,
+              "rms_proxy_headroom_nm": 24.99981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/planetary_100": {
+              "peak_headroom_nm": 69.99965277715206,
+              "rms_proxy_headroom_nm": 34.99981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_50": {
+              "peak_headroom_nm": 75.99965277715206,
+              "rms_proxy_headroom_nm": 25.59981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_100": {
+              "peak_headroom_nm": 139.99965277715208,
+              "rms_proxy_headroom_nm": 49.919811225930374,
+              "within_both_torque_bounds": true
+            },
+            "bldc_200w/harmonic_160": {
+              "peak_headroom_nm": 189.99965277715208,
+              "rms_proxy_headroom_nm": 76.79981122593038,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_10": {
+              "peak_headroom_nm": 15.99965277715207,
+              "rms_proxy_headroom_nm": 7.99981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_25": {
+              "peak_headroom_nm": 29.99965277715207,
+              "rms_proxy_headroom_nm": 14.99981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_50": {
+              "peak_headroom_nm": 49.99965277715207,
+              "rms_proxy_headroom_nm": 24.99981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/planetary_100": {
+              "peak_headroom_nm": 69.99965277715206,
+              "rms_proxy_headroom_nm": 34.99981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_50": {
+              "peak_headroom_nm": 89.99965277715206,
+              "rms_proxy_headroom_nm": 39.99981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_100": {
+              "peak_headroom_nm": 139.99965277715208,
+              "rms_proxy_headroom_nm": 59.99981122593037,
+              "within_both_torque_bounds": true
+            },
+            "bldc_400w/harmonic_160": {
+              "peak_headroom_nm": 189.99965277715208,
+              "rms_proxy_headroom_nm": 79.99981122593037,
+              "within_both_torque_bounds": true
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "speed_check": null,
+  "continuous_thermal_check": null,
+  "overall_drive_feasibility": null,
+  "scope": "Archived applied torque over a single timed synthetic move; illustrative scalar output margins. Available torque is limited by the motor through the gearbox and by the gearbox itself. RMS is a one-move proxy, with no repeated duty, torque-speed curve, actual joint speed history, installed drive mass/inertia, mounting or vendor qualification."
+}
