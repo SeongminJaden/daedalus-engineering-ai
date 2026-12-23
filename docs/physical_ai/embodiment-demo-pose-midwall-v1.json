@@ -1,0 +1,769 @@
+{
+  "comparisons": [
+    {
+      "candidates": [
+        {
+          "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "dominated_by_mm": [],
+          "mass_kg": 0.26863836923076934,
+          "objective_values": [
+            2.540845197851801,
+            90443.6948220916,
+            2.59155981820763e-07
+          ],
+          "trace_sha256": "6e500875470c2dc3e46073cccef823189f00c6aec02a016e3f4638f838b8a46b",
+          "wall_mm": 3
+        },
+        {
+          "design_sha256": "be40f05d2983e42d7ab6f59c0627bc6b0210a0b2ece64f6fbeadab0178ce5394",
+          "dominated_by_mm": [],
+          "mass_kg": 0.3106622076923079,
+          "objective_values": [
+            2.6285262240847116,
+            81185.59416709989,
+            2.3064859903992044e-07
+          ],
+          "trace_sha256": "de36888a294d816d5e0370829b47024d3d7567b01813860b7af9dbe6cbf4277e",
+          "wall_mm": 3.5
+        },
+        {
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "dominated_by_mm": [],
+          "mass_kg": 0.35190055384615393,
+          "objective_values": [
+            2.7145669998429307,
+            74320.67873633553,
+            2.0946910633763792e-07
+          ],
+          "trace_sha256": "46d3fd9fab0934d5ac865ff96f008a71d6dc7d60795caa6f350c5c5783b6e8ee",
+          "wall_mm": 4
+        }
+      ],
+      "change_m": -0.02,
+      "nondominated_gauges_mm": [
+        3,
+        3.5,
+        4
+      ],
+      "payload_kg": 0.0
+    },
+    {
+      "candidates": [
+        {
+          "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+          "dominated_by_mm": [],
+          "mass_kg": 0.26863836923076934,
+          "objective_values": [
+            3.759293761146679,
+            163565.95282760373,
+            4.975231977746077e-07
+          ],
+          "trace_sha256": "c8f1d389b792818d04bcfa479c49e337cfbf81dc0839fb8f6abbe780cce3c9fb",
+          "wall_mm": 3
+        },
+        {
+          "design_sha256": "be40f05d2983e42d7ab6f59c0627bc6b0210a0b2ece64f6fbeadab0178ce5394",
+          "dominated_by_mm": [],
+          "mass_kg": 0.3106622076923079,
+          "objective_values": [
+            3.8469547107132467,
+            145371.4092791676,
+            4.3987318784484363e-07
+          ],
+          "trace_sha256": "29ecd98c38214b9b333c228a45698f4809bb9153cc32ee4107e7cf6239967f71",
+          "wall_mm": 3.5
+        },
+        {
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "dominated_by_mm": [],
+          "mass_kg": 0.35190055384615393,
+          "objective_values": [
+            3.93297575938974,
+            131839.16665742948,
+            3.9694769360792244e-07
+          ],
+          "trace_sha256": "8afc4f4136d787b7040001bd1e8545b464591a8049fd037a25d43ab659ed9536",
+          "wall_mm": 4
+        }
+      ],
+      "change_m": -0.02,
+      "nondominated_gauges_mm": [
+        3,
+        3.5,
+        4
+      ],
+      "payload_kg": 0.25
+    },
+    {
+      "candidates": [
+        {
+          "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+          "dominated_by_mm": [],
+          "mass_kg": 0.3055743692307693,
+          "objective_values": [
+            2.5681462389079925,
+            99042.18262542183,
+            3.588542501119578e-07
+          ],
+          "trace_sha256": "9289dff8b56047dfa287c86a8f27205a59b6e63351004224ba53ffa7b0fca055",
+          "wall_mm": 3
+        },
+        {
+          "design_sha256": "5355780b86aaa6d578c91126248a563715a787e67feb2a0b0a4467ba694230c1",
+          "dominated_by_mm": [],
+          "mass_kg": 0.35337620769230793,
+          "objective_values": [
+            2.6651802019118462,
+            89210.71037270363,
+            3.20240622911874e-07
+          ],
+          "trace_sha256": "4d15531662066b25906678817425322d7efd5038d0c1b4cfd31fec4cb9e6c7a8",
+          "wall_mm": 3.5
+        },
+        {
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "dominated_by_mm": [],
+          "mass_kg": 0.4002845538461539,
+          "objective_values": [
+            2.7603990502688562,
+            81930.81380328233,
+            2.915806438087189e-07
+          ],
+          "trace_sha256": "8908f96a1f488e2d9bcdd0518d05acd76046fdcf8b81780e08142dc8ba7f17a7",
+          "wall_mm": 4
+        }
+      ],
+      "change_m": 0.0,
+      "nondominated_gauges_mm": [
+        3,
+        3.5,
+        4
+      ],
+      "payload_kg": 0.0
+    },
+    {
+      "candidates": [
+        {
+          "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+          "dominated_by_mm": [],
+          "mass_kg": 0.3055743692307693,
+          "objective_values": [
+            3.7864852662728783,
+            175168.15843228198,
+            6.759905240252279e-07
+          ],
+          "trace_sha256": "ae8471dd69b21067aa97a59556c384ad2d4c373f78cb160593d06f664de1509f",
+          "wall_mm": 3
+        },
+        {
+          "design_sha256": "5355780b86aaa6d578c91126248a563715a787e67feb2a0b0a4467ba694230c1",
+          "dominated_by_mm": [],
+          "mass_kg": 0.35337620769230793,
+          "objective_values": [
+            3.8834956178301003,
+            156034.74500258017,
+            5.986041258804131e-07
+          ],
+          "trace_sha256": "06c597054b7894366b11d4cb783ddd450173bd4f47014a3e853424a130206149",
+          "wall_mm": 3.5
+        },
+        {
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "dominated_by_mm": [],
+          "mass_kg": 0.4002845538461539,
+          "objective_values": [
+            3.9786963031666787,
+            141814.8774676536,
+            5.410122110648932e-07
+          ],
+          "trace_sha256": "5abefffc53dc9d66c7663cf171cc6001ffa89afea9a35213cfe42c2981bc35c3",
+          "wall_mm": 4
+        }
+      ],
+      "change_m": 0.0,
+      "nondominated_gauges_mm": [
+        3,
+        3.5,
+        4
+      ],
+      "payload_kg": 0.25
+    }
+  ],
+  "demo_id": "inspection-stair-development-001",
+  "grid_points_per_interval": 65,
+  "knots_sha256": "4169fed422e00c7a945adb06247bb62d08c564923d552a6995d684d9f764e967",
+  "new_designs": [
+    {
+      "by_mass_kg": {
+        "0.0": {
+          "count": 195,
+          "peaks": {
+            "peak_stress_pa": {
+              "corner_stress_pa": [
+                -59519.919089508876,
+                -81185.59416709989,
+                66340.5746170446,
+                44674.89953945358
+              ],
+              "elbow_projection_error_nm": 2.142730437526552e-14,
+              "fraction": 0.796875,
+              "interval": 0,
+              "peak_stress_pa": 81185.59416709989,
+              "root_force_n": [
+                -5.871205232046873,
+                -4.761084250492393,
+                0.6095490478129237
+              ],
+              "root_moment_nm": [
+                0.000890618379303482,
+                -0.13508761456682922,
+                -0.9586342805525738
+              ],
+              "shoulder_abs_nm": 2.549852472975854,
+              "shoulder_signed_nm": 2.549852472975854,
+              "time_s": 0.27890624999999997,
+              "tip_displacement_m": 2.189428449627393e-07,
+              "tip_local_m": [
+                0.0,
+                -2.1263294835029203e-07,
+                5.2184275756593067e-08
+              ]
+            },
+            "shoulder_abs_nm": {
+              "corner_stress_pa": [
+                -71690.4746812354,
+                -78478.17812062007,
+                66002.85684243852,
+                59215.15340305384
+              ],
+              "elbow_projection_error_nm": 4.440892098500626e-15,
+              "fraction": 0.828125,
+              "interval": 2,
+              "peak_stress_pa": 78478.17812062007,
+              "root_force_n": [
+                -4.933989565520808,
+                -5.446988682263054,
+                0.21611574293660743
+              ],
+              "root_moment_nm": [
+                -0.004840661404916271,
+                -0.042321998402068316,
+                -1.0487607661053624
+              ],
+              "shoulder_abs_nm": 2.6285262240847116,
+              "shoulder_signed_nm": 2.6285262240847116,
+              "time_s": 1.2554687500000001,
+              "tip_displacement_m": 2.3059320753665264e-07,
+              "tip_local_m": [
+                0.0,
+                -2.3005287491299015e-07,
+                1.5776631652854814e-08
+              ]
+            },
+            "tip_displacement_m": {
+              "corner_stress_pa": [
+                -71641.12922312923,
+                -78550.90282876832,
+                66066.45211159457,
+                59156.678505955475
+              ],
+              "elbow_projection_error_nm": 3.552713678800501e-15,
+              "fraction": 0.8125,
+              "interval": 2,
+              "peak_stress_pa": 78550.90282876832,
+              "root_force_n": [
+                -4.937600258642219,
+                -5.446206947958148,
+                0.21977148964885562
+              ],
+              "root_moment_nm": [
+                -0.004841252950957295,
+                -0.04308311789223101,
+                -1.0488693018099469
+              ],
+              "shoulder_abs_nm": 2.628374392937826,
+              "shoulder_signed_nm": 2.628374392937826,
+              "time_s": 1.2468750000000002,
+              "tip_displacement_m": 2.3064859903992044e-07,
+              "tip_local_m": [
+                0.0,
+                -2.3008837613033185e-07,
+                1.6065970521102557e-08
+              ]
+            }
+          },
+          "trace_sha256": "de36888a294d816d5e0370829b47024d3d7567b01813860b7af9dbe6cbf4277e"
+        },
+        "0.25": {
+          "count": 195,
+          "peaks": {
+            "peak_stress_pa": {
+              "corner_stress_pa": [
+                -104576.01552172558,
+                -145371.4092791676,
+                125503.36624896439,
+                84707.97249152238
+              ],
+              "elbow_projection_error_nm": 2.1094237467877974e-14,
+              "fraction": 0.796875,
+              "interval": 0,
+              "peak_stress_pa": 145371.4092791676,
+              "root_force_n": [
+                -7.857811018445371,
+                -6.43915755101899,
+                0.8545861690015975
+              ],
+              "root_moment_nm": [
+                0.0037313282447476934,
+                -0.2543632916247038,
+                -1.7524322058355457
+              ],
+              "shoulder_abs_nm": 3.736828318019336,
+              "shoulder_signed_nm": 3.736828318019336,
+              "time_s": 0.27890624999999997,
+              "tip_displacement_m": 4.274919367904529e-07,
+              "tip_local_m": [
+                0.0,
+                -4.145861349647938e-07,
+                1.0424822643962044e-07
+              ]
+            },
+            "shoulder_abs_nm": {
+              "corner_stress_pa": [
+                -125510.15752254105,
+                -137542.8850844537,
+                120833.52590941836,
+                108800.79834750571
+              ],
+              "elbow_projection_error_nm": 3.552713678800501e-15,
+              "fraction": 0.8125,
+              "interval": 2,
+              "peak_stress_pa": 137542.8850844537,
+              "root_force_n": [
+                -6.608551553726476,
+                -7.319982099296552,
+                0.3108349775061475
+              ],
+              "root_moment_nm": [
+                -0.014115864679779587,
+                -0.07502523956673567,
+                -1.8763115635480059
+              ],
+              "shoulder_abs_nm": 3.8469547107132467,
+              "shoulder_signed_nm": 3.8469547107132467,
+              "time_s": 1.2468750000000002,
+              "tip_displacement_m": 4.3987318784484363e-07,
+              "tip_local_m": [
+                0.0,
+                -4.3888886172173224e-07,
+                2.941068583673815e-08
+              ]
+            },
+            "tip_displacement_m": {
+              "corner_stress_pa": [
+                -125510.15752254105,
+                -137542.8850844537,
+                120833.52590941836,
+                108800.79834750571
+              ],
+              "elbow_projection_error_nm": 3.552713678800501e-15,
+              "fraction": 0.8125,
+              "interval": 2,
+              "peak_stress_pa": 137542.8850844537,
+              "root_force_n": [
+                -6.608551553726476,
+                -7.319982099296552,
+                0.3108349775061475
+              ],
+              "root_moment_nm": [
+                -0.014115864679779587,
+                -0.07502523956673567,
+                -1.8763115635480059
+              ],
+              "shoulder_abs_nm": 3.8469547107132467,
+              "shoulder_signed_nm": 3.8469547107132467,
+              "time_s": 1.2468750000000002,
+              "tip_displacement_m": 4.3987318784484363e-07,
+              "tip_local_m": [
+                0.0,
+                -4.3888886172173224e-07,
+                2.941068583673815e-08
+              ]
+            }
+          },
+          "trace_sha256": "29ecd98c38214b9b333c228a45698f4809bb9153cc32ee4107e7cf6239967f71"
+        }
+      },
+      "change_m": -0.02,
+      "design_sha256": "be40f05d2983e42d7ab6f59c0627bc6b0210a0b2ece64f6fbeadab0178ce5394",
+      "knot_checks": [
+        {
+          "position_error_m": 4.317179935103661e-15,
+          "q_rad": [
+            0.1932114838477948,
+            -0.6011137968945038,
+            1.6014007064200222,
+            -0.22841232729911498,
+            -1.0121818948220747,
+            0.12259357119013814
+          ],
+          "rotation_error_rad": 4.716471068325692e-15,
+          "status": "accepted",
+          "within_limits": true
+        },
+        {
+          "position_error_m": 4.39008304041412e-15,
+          "q_rad": [
+            0.12266865550445719,
+            -0.6136205823530785,
+            1.5364178698688196,
+            -0.15341769245009856,
+            -0.9284738879691734,
+            0.12237019672196879
+          ],
+          "rotation_error_rad": 7.888088091396948e-16,
+          "status": "accepted",
+          "within_limits": true
+        },
+        {
+          "position_error_m": 2.2081641754236538e-14,
+          "q_rad": [
+            0.058375160381618454,
+            -0.6144303822776833,
+            1.454593846493336,
+            -0.07831066873388919,
+            -0.8416887190246255,
+            0.11223027336106062
+          ],
+          "rotation_error_rad": 4.5666977708554986e-15,
+          "status": "accepted",
+          "within_limits": true
+        },
+        {
+          "position_error_m": 1.6356470334149622e-13,
+          "q_rad": [
+            3.5689059378145735e-14,
+            -0.6026361684721075,
+            1.3550169771343246,
+            -1.1611759524893623e-13,
+            -0.7523808086622111,
+            0.09000000000012921
+          ],
+          "rotation_error_rad": 6.258978366743876e-14,
+          "status": "accepted",
+          "within_limits": true
+        }
+      ],
+      "section": {
+        "ei_y_nm2": 21822.84416666667,
+        "ei_z_nm2": 37321.5441666667,
+        "length_m": 0.14546153846153848,
+        "mass_kg": 0.3106622076923079,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.0035
+        }
+      },
+      "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+      "stock_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "wall_mm": 3.5
+    },
+    {
+      "by_mass_kg": {
+        "0.0": {
+          "count": 195,
+          "peaks": {
+            "peak_stress_pa": {
+              "corner_stress_pa": [
+                -65559.82928749993,
+                -89210.71037270363,
+                73532.5035237057,
+                49881.622438501996
+              ],
+              "elbow_projection_error_nm": 2.2870594307278225e-14,
+              "fraction": 0.796875,
+              "interval": 0,
+              "peak_stress_pa": 89210.71037270363,
+              "root_force_n": [
+                -6.200730808778686,
+                -5.03780405279789,
+                0.6305794193315216
+              ],
+              "root_moment_nm": [
+                0.0008421633971955004,
+                -0.14746556923621848,
+                -1.0594164576036968
+              ],
+              "shoulder_abs_nm": 2.580847504766602,
+              "shoulder_signed_nm": 2.580847504766602,
+              "time_s": 0.27890624999999997,
+              "tip_displacement_m": 3.0595880746463646e-07,
+              "tip_local_m": [
+                0.0,
+                -2.9729239569540827e-07,
+                7.230507123893377e-08
+              ]
+            },
+            "shoulder_abs_nm": {
+              "corner_stress_pa": [
+                -78461.62174362146,
+                -85945.49138954941,
+                72558.8572042442,
+                65074.98755831625
+              ],
+              "elbow_projection_error_nm": 1.3322676295501878e-15,
+              "fraction": 0.828125,
+              "interval": 2,
+              "peak_stress_pa": 85945.49138954941,
+              "root_force_n": [
+                -5.294413820288217,
+                -5.691847620139807,
+                0.22353893609924075
+              ],
+              "root_moment_nm": [
+                -0.0049417601394389265,
+                -0.04666266315620921,
+                -1.1502688724742707
+              ],
+              "shoulder_abs_nm": 2.6651802019118462,
+              "shoulder_signed_nm": 2.6651802019118462,
+              "time_s": 1.2554687500000001,
+              "tip_displacement_m": 3.2014958396021327e-07,
+              "tip_local_m": [
+                0.0,
+                -3.193875689705654e-07,
+                2.207570830052694e-08
+              ]
+            },
+            "tip_displacement_m": {
+              "corner_stress_pa": [
+                -78409.74419998506,
+                -86028.18594244972,
+                72632.95405596765,
+                65014.512313502986
+              ],
+              "elbow_projection_error_nm": 6.217248937900877e-15,
+              "fraction": 0.8125,
+              "interval": 2,
+              "peak_stress_pa": 86028.18594244972,
+              "root_force_n": [
+                -5.297814211103667,
+                -5.6913674233879945,
+                0.22733007423097254
+              ],
+              "root_moment_nm": [
+                -0.004944571330294983,
+                -0.04750173341103852,
+                -1.1504381089820508
+              ],
+              "shoulder_abs_nm": 2.6650064383632244,
+              "shoulder_signed_nm": 2.6650064383632244,
+              "time_s": 1.2468750000000002,
+              "tip_displacement_m": 3.20240622911874e-07,
+              "tip_local_m": [
+                0.0,
+                -3.194505745419886e-07,
+                2.2480813770378296e-08
+              ]
+            }
+          },
+          "trace_sha256": "4d15531662066b25906678817425322d7efd5038d0c1b4cfd31fec4cb9e6c7a8"
+        },
+        "0.25": {
+          "count": 195,
+          "peaks": {
+            "peak_stress_pa": {
+              "corner_stress_pa": [
+                -112477.55925318548,
+                -156034.74500258017,
+                135341.8954693606,
+                91784.70971996592
+              ],
+              "elbow_projection_error_nm": 2.2426505097428162e-14,
+              "fraction": 0.796875,
+              "interval": 0,
+              "peak_stress_pa": 156034.74500258017,
+              "root_force_n": [
+                -8.184021990388338,
+                -6.7192642240892955,
+                0.8754773986737197
+              ],
+              "root_moment_nm": [
+                0.0038121582610766633,
+                -0.27158333627074127,
+                -1.8875519846503592
+              ],
+              "shoulder_abs_nm": 3.7676719302187496,
+              "shoulder_signed_nm": 3.7676719302187496,
+              "time_s": 0.27890624999999997,
+              "tip_displacement_m": 5.844549074447119e-07,
+              "tip_local_m": [
+                0.0,
+                -5.670204337401867e-07,
+                1.4168756669975415e-07
+              ]
+            },
+            "shoulder_abs_nm": {
+              "corner_stress_pa": [
+                -134285.96616478972,
+                -147284.72704986462,
+                129604.20970850809,
+                116605.44882343318
+              ],
+              "elbow_projection_error_nm": 6.217248937900877e-15,
+              "fraction": 0.8125,
+              "interval": 2,
+              "peak_stress_pa": 147284.72704986462,
+              "root_force_n": [
+                -6.99264460850651,
+                -7.543319023748944,
+                0.3181129528905032
+              ],
+              "root_moment_nm": [
+                -0.01432751959836972,
+                -0.08104855232992904,
+                -2.009956908980556
+              ],
+              "shoulder_abs_nm": 3.8834956178301003,
+              "shoulder_signed_nm": 3.8834956178301003,
+              "time_s": 1.2468750000000002,
+              "tip_displacement_m": 5.986041258804131e-07,
+              "tip_local_m": [
+                0.0,
+                -5.972404214780387e-07,
+                4.03828982836571e-08
+              ]
+            },
+            "tip_displacement_m": {
+              "corner_stress_pa": [
+                -134285.96616478972,
+                -147284.72704986462,
+                129604.20970850809,
+                116605.44882343318
+              ],
+              "elbow_projection_error_nm": 6.217248937900877e-15,
+              "fraction": 0.8125,
+              "interval": 2,
+              "peak_stress_pa": 147284.72704986462,
+              "root_force_n": [
+                -6.99264460850651,
+                -7.543319023748944,
+                0.3181129528905032
+              ],
+              "root_moment_nm": [
+                -0.01432751959836972,
+                -0.08104855232992904,
+                -2.009956908980556
+              ],
+              "shoulder_abs_nm": 3.8834956178301003,
+              "shoulder_signed_nm": 3.8834956178301003,
+              "time_s": 1.2468750000000002,
+              "tip_displacement_m": 5.986041258804131e-07,
+              "tip_local_m": [
+                0.0,
+                -5.972404214780387e-07,
+                4.03828982836571e-08
+              ]
+            }
+          },
+          "trace_sha256": "06c597054b7894366b11d4cb783ddd450173bd4f47014a3e853424a130206149"
+        }
+      },
+      "change_m": 0.0,
+      "design_sha256": "5355780b86aaa6d578c91126248a563715a787e67feb2a0b0a4467ba694230c1",
+      "knot_checks": [
+        {
+          "position_error_m": 9.19552158230197e-15,
+          "q_rad": [
+            0.19321148384779455,
+            -0.7050923713051748,
+            1.6986498088755158,
+            -0.22937365697620885,
+            -1.0056279377714332,
+            0.12439790006478214
+          ],
+          "rotation_error_rad": 3.3826058300460536e-15,
+          "status": "accepted",
+          "within_limits": true
+        },
+        {
+          "position_error_m": 2.7520391542096207e-15,
+          "q_rad": [
+            0.12266865550445644,
+            -0.7172877947008153,
+            1.638665615424402,
+            -0.15358030475790893,
+            -0.9270711110552369,
+            0.12264138977871705
+          ],
+          "rotation_error_rad": 7.556579690590407e-16,
+          "status": "accepted",
+          "within_limits": true
+        },
+        {
+          "position_error_m": 1.0685473060748439e-14,
+          "q_rad": [
+            0.05837516038161624,
+            -0.7182802558821616,
+            1.5636767064335884,
+            -0.07794772089982835,
+            -0.8469057421196524,
+            0.11168387833624013
+          ],
+          "rotation_error_rad": 1.4916750864367237e-15,
+          "status": "accepted",
+          "within_limits": true
+        },
+        {
+          "position_error_m": 5.2420774411376584e-14,
+          "q_rad": [
+            8.059006104366028e-15,
+            -0.7075720826539106,
+            1.4733372869289512,
+            -2.4100314966626785e-14,
+            -0.7657652042750372,
+            0.09000000000002734
+          ],
+          "rotation_error_rad": 1.3604894776785388e-14,
+          "status": "accepted",
+          "within_limits": true
+        }
+      ],
+      "section": {
+        "ei_y_nm2": 21822.84416666667,
+        "ei_z_nm2": 37321.5441666667,
+        "length_m": 0.16546153846153847,
+        "mass_kg": 0.35337620769230793,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.0035
+        }
+      },
+      "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "stock_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "wall_mm": 3.5
+    }
+  ],
+  "objectives_minimize": [
+    "shoulder_abs_nm",
+    "peak_stress_pa",
+    "tip_displacement_m"
+  ],
+  "schema": "daedalus.demo_pose_midwall.v1",
+  "scope": "Compare three discrete wall gauges at fixed length and payload on the timed inspection task.\n\nMinimize peak absolute shoulder torque, root corner stress and forearm-end displacement\nwithout weights. Only complete sampled routes enter comparisons. These comparisons\ndo not establish a continuous Pareto curve or material or actuator acceptability.\n",
+  "sources": {
+    "embodiment-demo-development-v1.json": "0cbea2f36b1b6123055970db473605ea24af762bc9423aa1aab9ca5491ec0259",
+    "embodiment-demo-pose-beam-v1.json": "f78f3f5137ebd3ea900805ef81b64f53b126076fd19d56adb138141714ae58d0",
+    "embodiment-demo-pose-dynamics-v1.json": "3eb108af74c7cfe02878938148534e95406dd73703e2592220bd2c9d3cddce84",
+    "embodiment-demo-pose-payload-v1.json": "2973a9623c076ad9084c81c602a95700cc70ad043b50bde79758901af70cec99",
+    "embodiment-demo-pose-schedule-v1.json": "383b8bba5b582a3873c3178e8384198a7fbdd71dbbc3b033ebd517c4b04caff0",
+    "embodiment-demo-pose-wall-v1.json": "8cdbef7372528c4efa72c7e6af557bd55ba7b28ef25a35e8dcd139fe94f0d7b2"
+  },
+  "split": "development"
+}

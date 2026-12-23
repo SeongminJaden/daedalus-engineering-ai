@@ -4542,6 +4542,14 @@ The [modulus audit](embodiment-demo-pose-modulus-v1.json) scales the parent beam
 
 At 250 g, short-arm peak forearm-tip displacement changes from 0.441055 µm at 63 GPa to 0.396949 µm at 70 GPa and 0.360863 µm at 77 GPa; nominal changes from 0.601132 to 0.541019 and 0.491835 µm. The associated root stresses remain 131.839 and 141.815 kPa. The same +11.11%/−9.09% displacement shift and unchanged stress apply at 0 and 125 g. This does not establish actual material uncertainty, fatigue life, structural margin or controller behavior. Reproduce with `python -m projects.manipulator.embodiment_demo_pose_modulus`; three focused tests verify exact archive regeneration, all signed witness responses and rejection of nonphysical factors. Archive SHA-256: `e224b649ce5271e42297b1ea74920111b2cea95d943d8f19cbdc3ca4c676544c`.
 
+### Intermediate forearm wall thickness on the timed task
+
+`projects.manipulator.embodiment_demo_pose_midwall` adds a 3.5 mm design between the existing 3 and 4 mm controls. It rebuilds each forearm and beam section together, preserves the source trajectory and 65-point grid, and compares 0/250 g TCP point masses. The archived 3/4 mm parents are verified by hash; eight new length/gauge/load combinations are evaluated. All eight new design-knot combinations pass the original full-pose and joint-limit checks.
+
+At each fixed arm length and payload, 3.5 mm is nondominated among the three sampled gauges: shoulder torque is lower than 4 mm, while root stress and tip deflection are lower than 3 mm. Short forearm mass is 310.662 g; peak torque/stress/deflection are 2.629 N·m/81.186 kPa/0.231 µm unloaded and 3.847 N·m/145.371 kPa/0.440 µm at 250 g. Nominal mass is 353.376 g; corresponding responses are 2.665 N·m/89.211 kPa/0.320 µm and 3.883 N·m/156.035 kPa/0.599 µm. The three discrete gauges define only a sampled Pareto set, not a continuous frontier. No allowable, fatigue, buckling, manufacturing variation or actuator rating is applied; none of the gauges is qualified.
+
+The [versioned archive](embodiment-demo-pose-midwall-v1.json) records the paired design lineage, hashes, 780 new response evaluations and peak witnesses. Three focused tests replay the archive and check dominance and incomplete-route rejection. Reproduce with `python -m projects.manipulator.embodiment_demo_pose_midwall`. Archive SHA-256: `c4ab8573fec96a1f19a08a4760a63cf4df67969c6d375151284f488e0dc4f6a0`.
+
 ### Forearm wall thickness as a paired design variable
 
 `projects.manipulator.embodiment_demo_pose_wall` rebuilds the same short and nominal forearms at 3 mm and 4 mm walls. Geometry, mass, inertia and beam section are changed together; each design re-solves all four full-pose knots to the original position/orientation tolerances and joint limits. The same 65-point joint quintic grid, timestamps, 2700 kg/m³ density and 0/250 g TCP point loads are used. These are matched prescribed motions, not re-optimized policies.
