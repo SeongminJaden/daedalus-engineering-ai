@@ -1,0 +1,223 @@
+{
+  "schema": "daedalus.arch_three_limits.v1",
+  "lineage": {
+    "sources": {
+      "embodiment-cartesian-arch-origins-v1.json": "00307296be9b45286b4e9e7159922f78319ff809d518abaec59798504fb77f2e",
+      "embodiment-arch-origin-wall-v1.json": "5c3e39415b0ea8b416261c7e7e884d460ba171e69aa7045c778246495a318576"
+    },
+    "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+    "teacher_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+    "task_id": "fc3f187891723d2fd407f5eac4ee4b774dcf6cb7299bb749ab1bd59c3d8e2161",
+    "record_id": "2297fa835bcdff8d8ab0e29c29efde06c0ba4eb06beb5276318f3812a1be5c3c",
+    "split": "held_out",
+    "origin_m": [
+      0.45,
+      0.2,
+      0.03
+    ],
+    "frame": "tool",
+    "force_n": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "free_couple_nm": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "offset_from_tcp_m": [
+      0.0,
+      0.0,
+      0.02
+    ]
+  },
+  "report_sha256": {
+    "stress": "8f905d09a9de92b785b3ef296e53b25572deefcbf61ca1819330def5631596c8",
+    "torque": "48942acb746a8869a9548f11441a52f7db1c2a03d89df12a53f2ca826b937ee1",
+    "compliance": "dd635fec1e8264b2a19dfd174bcac7bc64b283397154be8a076af7e0cf7da8d1"
+  },
+  "limits": {
+    "peak_von_mises_pa": 50000.0,
+    "j1_base_yaw": 3.0,
+    "j2_shoulder": 3.0,
+    "j3_elbow": 3.0,
+    "j4_wrist_roll": 3.0,
+    "j5_wrist_pitch": 3.0,
+    "j6_tool_roll": 3.0,
+    "max_tcp_displacement_m": 1.2e-06
+  },
+  "cases": [
+    {
+      "wall_mm": 2,
+      "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+      "references": {
+        "teacher": "6d7102dd12b3bc8acb4ff1178cc204e427e887a0c92d5f1e2128c3b3b3f66b81",
+        "clone": "47d41f7ea36e122181d6db585d9e87c2c659d6e2504f6c9b54622cc3ab6ed5c5"
+      },
+      "status": "failed",
+      "complete": true,
+      "failures": [
+        {
+          "policy": "clone",
+          "knot": 0,
+          "criterion": "max_tcp_displacement_m",
+          "demand": 1.5327315834797144e-06,
+          "limit": 1.2e-06,
+          "q_rad": [
+            -0.06496046090214735,
+            -1.0678813582400544,
+            1.7615421989802713,
+            -0.007503818498422137,
+            -0.38176818712199645,
+            2.482331068094754e-19
+          ]
+        },
+        {
+          "policy": "clone",
+          "knot": 1,
+          "criterion": "max_tcp_displacement_m",
+          "demand": 1.5329940325225286e-06,
+          "limit": 1.2e-06,
+          "q_rad": [
+            -0.08439850825786636,
+            -1.0271464937560417,
+            1.725442657874994,
+            -0.010049423887513632,
+            -0.3802812848010417,
+            2.6809336928681558e-20
+          ]
+        },
+        {
+          "policy": "clone",
+          "knot": 2,
+          "criterion": "max_tcp_displacement_m",
+          "demand": 1.5328459295854925e-06,
+          "limit": 1.2e-06,
+          "q_rad": [
+            -0.09828165828977446,
+            -1.0020016965258531,
+            1.6932545544126794,
+            -0.011818877917648383,
+            -0.3811135348156396,
+            -4.1164421367707724e-19
+          ]
+        },
+        {
+          "policy": "clone",
+          "knot": 3,
+          "criterion": "max_tcp_displacement_m",
+          "demand": 1.5323115343861774e-06,
+          "limit": 1.2e-06,
+          "q_rad": [
+            -0.10765574259521558,
+            -0.9931104893865546,
+            1.6662125429424919,
+            -0.012987025668793097,
+            -0.38411375557503474,
+            -5.572452806381513e-19
+          ]
+        },
+        {
+          "policy": "teacher",
+          "knot": 0,
+          "criterion": "max_tcp_displacement_m",
+          "demand": 1.5327309979277123e-06,
+          "limit": 1.2e-06,
+          "q_rad": [
+            -0.06512943211001929,
+            -1.068706288973461,
+            1.7625812393628193,
+            -0.007525891717391087,
+            -0.3817714467856378,
+            1.3863052153585347e-19
+          ]
+        },
+        {
+          "policy": "teacher",
+          "knot": 1,
+          "criterion": "max_tcp_displacement_m",
+          "demand": 1.5329899927595498e-06,
+          "limit": 1.2e-06,
+          "q_rad": [
+            -0.08444395318012186,
+            -1.0270654664758627,
+            1.7253938632048287,
+            -0.010054819689056806,
+            -0.38030412337046193,
+            -4.935882536478035e-19
+          ]
+        },
+        {
+          "policy": "teacher",
+          "knot": 2,
+          "criterion": "max_tcp_displacement_m",
+          "demand": 1.532840936220231e-06,
+          "limit": 1.2e-06,
+          "q_rad": [
+            -0.0983109456542467,
+            -1.001962368513732,
+            1.6932168954452673,
+            -0.011822223250976586,
+            -0.38114170588387525,
+            -9.644266369320908e-19
+          ]
+        },
+        {
+          "policy": "teacher",
+          "knot": 3,
+          "criterion": "max_tcp_displacement_m",
+          "demand": 1.5323060392884453e-06,
+          "limit": 1.2e-06,
+          "q_rad": [
+            -0.10767800623885877,
+            -0.9931050518241551,
+            1.6661944269635551,
+            -0.01298954669963492,
+            -0.3841445065596172,
+            -8.645422513717728e-19
+          ]
+        }
+      ],
+      "missing_knots": [],
+      "peaks": {
+        "peak_von_mises_pa": 49204.41845352068,
+        "j1_base_yaw": 0.018486557416579917,
+        "j2_shoulder": 2.613257041685958,
+        "j3_elbow": 1.5914034146509024,
+        "j4_wrist_roll": 0.06567742172320509,
+        "j5_wrist_pitch": 0.3570366532723854,
+        "j6_tool_roll": 0.07000000000000002,
+        "max_tcp_displacement_m": 1.5329940325225286e-06
+      }
+    },
+    {
+      "wall_mm": 3,
+      "design_sha256": "0ab3da8895e802b8af503fb2c6a2e885eaee5e21bd4ae2d9634512e5e6906135",
+      "references": {
+        "teacher": "6d7102dd12b3bc8acb4ff1178cc204e427e887a0c92d5f1e2128c3b3b3f66b81",
+        "clone": "47d41f7ea36e122181d6db585d9e87c2c659d6e2504f6c9b54622cc3ab6ed5c5"
+      },
+      "status": "feasible",
+      "complete": true,
+      "failures": [],
+      "missing_knots": [],
+      "peaks": {
+        "peak_von_mises_pa": 34388.973577076395,
+        "j1_base_yaw": 0.018486557416579917,
+        "j2_shoulder": 2.805474354681059,
+        "j3_elbow": 1.6697347913834102,
+        "j4_wrist_roll": 0.06567742172320509,
+        "j5_wrist_pitch": 0.3570366532723854,
+        "j6_tool_roll": 0.07000000000000002,
+        "max_tcp_displacement_m": 1.0809392166202537e-06
+      }
+    }
+  ],
+  "nondominated_feasible_walls_mm": [
+    3
+  ],
+  "scope": "Conjunction over two separate static load cases at matched knots. Stress and holding torque use the specified offset wrench. Displacement uses an arbitrary 1 N force at the TCP with zero couple. Eight peak demands minimized. No combined-load or hardware qualification.",
+  "directional_tcp_force_bound_n": 1.0,
+  "compliance_file_sha256": "1b95632ed5a05f30ac7adc6340780334ad0613f6e79bb5734e55f0551479a975"
+}

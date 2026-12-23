@@ -38,6 +38,17 @@ The [versioned archive](embodiment-arch-tcp-compliance-v1.json) computes the 3 �
 
 Both policy references peak at knot 1, with worst force direction approximately (−0.086, −0.001, 0.996) in the base frame. The 3 mm wall lowers the peak by 29.5%; under the declared illustrative 1.2 µm displacement cap, only that wall remains within the cap over all eight policy/knot pairs. This cap is an input scenario, not an allowable. Two focused tests compare a straight cantilever with the analytical tip solution and check rotation covariance and eigenvector reconstruction. Reproduce with `python -m projects.manipulator.embodiment_arch_tcp_compliance --force-n 1 --displacement-cap-m 1.2e-6` and `python -m pytest -q tests/test_embodiment_arch_tcp_compliance.py`. Joint and distal-part flexibility, transverse shear deformation, stress concentration, between-knot behavior, uncertain material properties and physical measurements remain unassessed.
 
+## Three-limit static design screen
+
+The [versioned decision archive](embodiment-arch-three-limits-v1.json) joins the preceding stress, holding-torque and directional-compliance archives by task, split, checkpoint, policy, design and exact knot configuration. It keeps two load cases distinct: peak stress and joint torque come from the prescribed offset force-plus-couple wrench; TCP displacement comes from the independent 1 N arbitrary-direction force envelope with zero couple. A candidate must have complete evidence and pass every caller-supplied limit across both policies and all four knots.
+
+| Wall | Peak stress | Peak holding torque | Peak TCP displacement | Knots over 1.2 µm | Decision at 50 kPa and ±3 N·m/joint |
+|---:|---:|---:|---:|---:|---|
+| 2 mm | 49.204 kPa | 2.613 N·m | 1.533 µm | 8/8 | Fails displacement |
+| 3 mm | 34.389 kPa | 2.805 N·m | 1.081 µm | 0/8 | Feasible |
+
+At a displacement cap equal to the observed 2 mm peak, both walls become feasible and nondominated: the thin wall needs less peak holding torque, while the thick wall has lower stress and displacement. Omitting the displacement cap leaves both unassessed rather than passing them. Tests verify byte-pinned compliance input, exact saved-report regeneration, lineage mismatch rejection, missing-response behavior and boundary transitions. Reproduce with `python -m projects.manipulator.embodiment_arch_three_limits --stress-pa 50000 --limits-nm 3 3 3 3 3 3 --displacement-m 1.2e-6` and `python -m pytest -q tests/test_embodiment_arch_three_limits.py`. These remain separate static synthetic load cases with caller-supplied limits, not a combined-load qualification or hardware result.
+
 ## Dataset as input and output
 
 The input contains demonstrations and policy metadata. The output links each design to its control condition, engineering evidence, episode and outcome. Use immutable design, task, policy, adapter and run IDs. Preserve failed attempts, their reasons and parent-to-repair links. Store large CAD, simulator and trajectory files by digest. Publish only materials with redistribution rights. Keep third-party beta evidence separate from the public training corpus.
