@@ -19562,3 +19562,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Across 26 finite trials all fits stay rank 6. With combined perturbations, fitting RMS is 3.83–26.02 µm, perturbed held-out residual is 30.59–136.61 µm, and TCP offset error is 68.38–142.26 µm. Quantization alone gives 8.98 µm fitting RMS, 35.77 µm held-out residual and 49.56 µm tip-offset error.
 - The comparison demonstrates that small residuals on the fitting poses do not establish held-out accuracy. These authored finite noise samples are neither hardware measurements nor uncertainty bounds.
 - Six focused TCP solver/readout tests pass (0.83 s), including byte-exact archive regeneration, fit/holdout separation, rotation-frame and rounding controls, and output hashes. Readout archive SHA-256: `6d807591d73cb77716f98e2a362cc8783d5ee932ca99c34f5fb79925e2773873`.
+
+
+## 2026-12-24 — TCP pose-design conditioning control
+
+- Screened all 35 triples from seven predeclared reachable orientations using the smallest singular value; the independent fourth orientation was excluded from both selection and fitting. Eight triples tie within 1e−12; the lexicographic rule selects the +15° local X/Y/Z triple.
+- The selected triple improves the smallest singular value from 0.106981 to 0.184592 and condition number from 22.8747 to 13.2320. In eight finite combined-noise trials, mean true TCP-offset error increases from 109.81 to 166.06 µm and is worse in seven trials. Mean clean-holdout residual rises from 39.46 to 61.63 µm.
+- The held-out transform mutation regression confirms selection and fitting remain independent of verification data. Conditioning improved on this candidate grid, but accuracy did not; do not adopt this selected triple as generally superior or claim hardware calibration benefit.
+- Nine focused TCP solver/readout/pose-design tests pass (1.03 s). Archive SHA-256: `74ce0e3ad8dd19582b5b6ab1e32be62006252324b2e3ad2ef45de1a20f661f01`.
