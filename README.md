@@ -2033,4 +2033,6 @@ The same authored target’s [incremental static wrench response](docs/physical_
 
 A [timed direct-IK approach](docs/physical_ai/embodiment.md#timed-direct-ik-approach-to-the-independent-target) met its sampled 1 mm endpoint deadlines on both forearm designs, but both were already intersecting stock at the checked start and finish. The replay therefore fails endpoint collision feasibility even before any swept-path claim.
 
+A paired [base-height / forearm-length endpoint screen](docs/physical_ai/embodiment.md#base-height-and-forearm-length-stock-screen-at-two-ik-targets) checks 180 exact stock pairs at two IK targets across six seeded designs. The 171.5625 mm base clears all ten nonadjacent pairs on the nominal and 20 mm-shorter arms at both targets; three adjacent pairs still overlap. Three longer-arm candidates lack matching held-out seeds and remain unassessed. No design is called fully collision-feasible.
+
 A separate AeroPyle issue report records that “Continue in Optimizer” on #646 opens a blank import workflow instead of restoring the draft. The report appears as New; no file was uploaded and no optimization was started.
