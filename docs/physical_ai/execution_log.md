@@ -19155,3 +19155,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Computed the 150 mm base-column blank mass and principal-axis section properties at the 90 mm baseline and the first tested route-clear height. The modeled blank grows from 0.681 kg to 1.008 kg (+0.32666 kg, 48.0%). Section second moment rises 4.751× about link Z and 1.718× about link Y; the material and 5 mm wall gauge stay fixed.
 - Reproduced the section archive byte-for-byte and passed four focused tests, including an independent four-strip parallel-axis calculation. These are prismatic stock properties only, not loaded stiffness, strength or drive qualification.
 - Refreshed the authenticated issue list: #1/#2 remain New, #3/#4 Resolved, #5 New, #6–10 In progress, #11–17 Resolved, #18 In progress. #646 remains a DRAFT and #619 is still the latest completed job. No new organizer reply or APP host approval; no service action or chargeable run.
+
+## 2026-12-23 KST 17:29 — all-pair check at enlarged base section
+
+- Re-evaluated all ten nonadjacent hollow-stock pairs at all 84 recorded states for the 171.5625 mm base-column candidate. All 840 candidate measurements have positive separation: 62 baseline intersections cleared and 778 original positive gaps remained. The smallest nominal gap is 0.04976729 mm, versus 14.57189213 mm for that same pair and pose at baseline. No tolerance allowance is included.
+- Byte-for-byte archive regeneration passed, as did six focused all-pair, section-cost and height-sensitivity tests. Adjacent bodies, joints, mounts, tools, fixtures and swept motion remain unassessed; no full robot clearance claim is made.

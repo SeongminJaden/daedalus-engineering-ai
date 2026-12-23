@@ -1,0 +1,9 @@
+# All-pair stock clearance at the enlarged base height
+
+At the 171.5625 mm base-section height, all 840 tested pairs had positive separation and zero reported common material volume. The 62 original base-column/forearm intersections cleared. All 778 original positive-gap measurements remained positive. This covers ten nonadjacent link-blank pairs at each of 84 distinct design–pose combinations on the two arms, two arch origins and two controller modes. [Paired measurements](embodiment-arch-height-all-pairs-v1.json)
+
+The narrowest candidate gap was **0.04976729 mm**, between the base column and forearm at update three of the first waypoint on a fixed-setpoint run. The same pair at that pose originally had a **14.57189213 mm** gap. Increasing the height therefore reduced clearance at some poses even though it resolved every recorded material intersection. No manufacturing tolerance has been applied to this small gap.
+
+The evaluator reuses the 90 mm baseline measurements, reconstructs the enlarged hollow blanks, verifies that all joint frames and the full TCP transform match the original at identical joints, and remeasures every candidate pair with OpenCascade. Every pair excluding the base reproduced its baseline measurement exactly. The base-column/forearm pair also reproduced the prior height study at every pose. Pose IDs resolve to joint states and route occurrences in the [original stock archive](embodiment-arch-route-stock-v1.json). Positive separation requires a distance above 0.000001 mm; positive material overlap requires common volume above 0.000001 mm³.
+
+The sampled screen omits adjacent bodies, joints, mounts, tools, fixtures, deformation and swept motion between states. Run `.venv/bin/python -m projects.manipulator.embodiment_arch_height_all_pairs` to regenerate the report.

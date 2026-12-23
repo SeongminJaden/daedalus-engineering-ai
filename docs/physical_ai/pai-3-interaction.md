@@ -829,3 +829,9 @@ The change is a geometric sensitivity result only. It has not been checked again
 ### Mass and section-rigidity cost of the clearance change
 
 The same material and 5 mm wall gauge give a 150 mm base-column blank mass of 0.681 kg at the 90 mm section height and 1.008 kg at the 171.5625 mm clearance trial: an increase of 0.32666 kg (48.0%). The section's second moment rises 4.751× about link Z and 1.718× about link Y, with Young's modulus held at the registered AlSi10Mg value. These are stock-section calculations, not loaded-arm stiffness or strength predictions. Joint, mount and actuator consequences remain unassessed. See the [section-cost archive](embodiment-arch-base-section-cost-v1.json) and [method](arch-base-section-cost-method.md).
+
+### All-pair check after the base-column increase
+
+Rechecked every nonadjacent pair at every one of the 84 recorded poses for the 171.5625 mm base-column section. All 840 candidate pair measurements have positive separation; the 62 original base-column/forearm intersections clear, and the other 778 pair measurements match the original geometry exactly. The narrowest remaining sampled gap is 0.04976729 mm, down from 14.57189213 mm at the same pose in the 90 mm control. No fabrication tolerance is included, so this is a nominal sampled-geometry result rather than tolerance-qualified clearance.
+
+The check still omits adjacent bodies, joint and mount solids, tools, fixtures, deformation and swept motion between stored states. Reproduce the [paired archive](embodiment-arch-height-all-pairs-v1.json) with `.venv/bin/python -m projects.manipulator.embodiment_arch_height_all_pairs`; see the [method](arch-height-all-pairs-method.md).
