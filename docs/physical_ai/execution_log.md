@@ -19522,3 +19522,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Sampled forearm root normal stress and tip deflection are lower on the shorter arm at both targets: 149.477/162.112 kPa and 0.439573/0.604221 µm at +6 mm Z; 119.778/138.078 kPa and 0.326051/0.479682 µm at +6 mm X. Peak shoulder torque is slightly higher on the short design (2.306647 vs 2.293418 N·m; 3.532006 vs 3.451922 N·m). Maximum elbow equilibrium residual is 1.66e−12 N·m.
 - This is a newly timed rigid simulation and an uncoupled sampled beam calculation, not physical or contact evidence. There is one previously reused origin and two offsets, no material allowable, no external load and zero payload. The illustrative clamp is not an actuator rating.
 - Focused regeneration/no-inference, paired schedule, scoring and load checks passed (2 tests, 19.39 s). Archive SHA-256: `b326bdd90c0b9c0d7bdbe55386dfad811a1c22690d4acda92e6e5596dbe7ed16`.
+
+
+## 2026-12-24 — Fixed-clock payload sensitivity on issued actions
+
+- Extended four already-issued arch actions to a 0/125/250 g synthetic point mass at the TCP origin. The point mass has zero intrinsic inertia; base-frame gravity is −Y. Both matched controller/rigid plant and sampled beam response include mass, gravity and inertial terms. Existing zero-load clocks remain fixed and all four baseline execution records reproduce exactly. No new policy inference or retiming.
+- All 12 design/target/load cases finish within 1 mm with no torque clipping or joint stops. Worst task-goal error by mass is 0.396095/0.401149/0.402932 mm. Peak shoulder torque is 3.532006/4.031314/4.530622 N·m; sampled root normal stress is 162.112/234.064/306.015 kPa; peak tip deflection is 0.604221/0.941319/1.279197 µm.
+- The shorter arm retains lower sampled forearm stress and deflection at both offsets at 250 g, with slightly higher peak shoulder torque. These synthetic masses are not application loads. No contact, gripper inertia, collision, material allowable or hardware test is represented. Sixteen gated abstentions stay null.
+- Focused byte-exact/no-inference, baseline-control, timing, torque and beam regressions passed (2 tests, 30.95 s). Archive SHA-256: `9f3e9fde8b727046e697a45aacd574bf9c73e0cf4ff90aae6310f086e42eac93`.

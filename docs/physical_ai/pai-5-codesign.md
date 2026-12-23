@@ -403,3 +403,8 @@ Applied the unchanged secondary IK objective to the registered gated arch suppor
 ### Timed execution of issued arch-probe actions
 
 Timed all four previously issued frozen-clone actions on matched rigid plants, with one shared duration per target and no new inference. All four reached the task target within 1 mm without command clipping or joint stops. The 20 mm shorter arm reduced sampled forearm beam stress and tip deflection on both targets, but peak shoulder torque was slightly higher. Task-goal and policy-command errors are recorded separately. This is one reused arch origin and two offsets; beam outputs are not allowables and are uncoupled from the rigid controller. See the [paired action archive](embodiment-arch-issued-action-feedback-v1.json).
+
+
+### Fixed-clock payload sensitivity on issued arch actions
+
+The four issued primary actions also pass at fixed zero-load paired durations under 125 g and 250 g synthetic TCP point masses. Across 12 design/target/load cells, worst task-goal error rises from 0.396 to 0.403 mm, peak shoulder torque from 3.532 to 4.531 N·m, sampled forearm stress from 162.1 to 306.0 kPa and tip bending from 0.604 to 1.279 µm. No clipping or travel stop occurs; 16 abstentions remain untouched and there are no new policy calls. This two-target, one-origin result gives neither application capacity nor material/actuator qualification. See the [payload archive](embodiment-arch-issued-payload-v1.json).

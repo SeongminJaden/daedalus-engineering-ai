@@ -103,3 +103,6 @@ The latest local dataset pilot is a synthetic keyed-shaft assembly with a 36-pos
 
 
 The [timed issued-action replay](embodiment.md#timed-primary-action-replay-with-sampled-structural-demand) executes four archived policy commands on paired rigid plants without new inference. All four pass the 1 mm endpoint criterion. Sampled beam demand favors the shorter link while peak shoulder demand slightly favors nominal; this small two-target set does not establish a general design winner or structural qualification.
+
+
+The [fixed-clock payload sensitivity](embodiment.md#fixed-clock-payload-sensitivity-on-issued-actions) carries the four issued actions through 0/125/250 g synthetic TCP point masses. All 12 timed simulations pass the 1 mm endpoint criterion without clipping, while sampled beam demand increases. These cases do not establish a payload rating or material allowable.
