@@ -1,0 +1,533 @@
+{
+  "schema": "daedalus.arch_fallback_static_samples.v1",
+  "sources": {
+    "embodiment-arch-fallback-stock-interiors-v1.json": "2d61c871993524909fb17a18eacedd6a05fd10f1ba7647d998a14c46f14d2cf4",
+    "embodiment-arch-probe-active-fallback-v1.json": "7918464c6f33c2dc121fe5454d722f1833d04b97bee1c88f2d1d69314623bf54",
+    "embodiment-arch-three-limits-v1.json": "8b7efdf16a34e07dd3650468155e5d9b6959d4bab1d3595c5ac268bea80ade01",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0",
+    "embodiment-arch-probe-support-map-v1.json": "201bc28a5b8efdb87a344e53e3cdad814e86c460784ae073d3566aadba5766f6"
+  },
+  "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+  "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+  "task": {
+    "family": "arch",
+    "split": "held_out",
+    "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+    "xyz_m": [
+      [
+        0.45,
+        0.18,
+        0.02
+      ],
+      [
+        0.455,
+        0.186,
+        0.029
+      ],
+      [
+        0.46,
+        0.186,
+        0.036
+      ],
+      [
+        0.465,
+        0.18,
+        0.041
+      ]
+    ]
+  },
+  "policy_contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+  "target_sha256": "a2f6c39d1985e40d00a42fe479a049790a46df7c0bfbfdee4d7d5cc9ac0fe968",
+  "mode": "direct_ik",
+  "target_m": [
+    0.449,
+    0.186,
+    0.026
+  ],
+  "wrench": {
+    "frame": "tool",
+    "force_n": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "free_couple_nm": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "offset_from_tcp_m": [
+      0.0,
+      0.0,
+      0.02
+    ]
+  },
+  "material": "alsi10mg_slm",
+  "density_kg_m3": 2670.0,
+  "E_pa": 70000000000.0,
+  "G_pa": 25735294118.0,
+  "section": {
+    "outer_width_m": 0.05,
+    "outer_height_m": 0.07,
+    "wall_thickness_m": 0.004
+  },
+  "samples": [
+    {
+      "fraction": 0.0,
+      "q_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "peak_von_mises_pa": 26994.887513044978,
+      "forearm_tip_displacement_m": 1.1923013481523652e-07,
+      "tcp_displacement_m": 4.588096359748417e-07,
+      "tcp_displacement_base_m": [
+        2.0978408892669957e-07,
+        -4.065836865217331e-07,
+        3.444740847957192e-08
+      ],
+      "external_nm": [
+        0.018054147823879468,
+        -0.4447557183913983,
+        -0.4114774520394585,
+        0.06565352420959278,
+        -0.18100000000000008,
+        0.07000000000000002
+      ],
+      "static_hold_nm": [
+        -0.018054147823879468,
+        2.6044891422232292,
+        1.6107735940054773,
+        -0.0661038869214717,
+        0.3735829410860485,
+        -0.07000000000000002
+      ],
+      "zero_wrench": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "static_hold_nm": [
+          -0.0,
+          2.159733423831831,
+          1.1992961419660189,
+          -0.0004503627118789263,
+          0.19258294108604845,
+          -2.1061076060646672e-18
+        ]
+      }
+    },
+    {
+      "fraction": 0.125,
+      "q_sha256": "d57465e5afd795177b2ed17a0f804aaf554633b085e81960a0e01cbc2e738f04",
+      "peak_von_mises_pa": 26992.147511205447,
+      "forearm_tip_displacement_m": 1.192337399982201e-07,
+      "tcp_displacement_m": 4.5884188647009334e-07,
+      "tcp_displacement_base_m": [
+        2.1016778588567093e-07,
+        -4.0644021819996704e-07,
+        3.4230506641182215e-08
+      ],
+      "external_nm": [
+        0.018163509058097035,
+        -0.44394065594147003,
+        -0.4115065769893025,
+        0.06566102100940262,
+        -0.18099999999999997,
+        0.07000000000000002
+      ],
+      "static_hold_nm": [
+        -0.018163509058097035,
+        2.596751864841428,
+        1.6102158444905388,
+        -0.06610553979148989,
+        0.3735226662611296,
+        -0.07000000000000002
+      ],
+      "zero_wrench": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "static_hold_nm": [
+          -0.0,
+          2.152811208899958,
+          1.1987092675012363,
+          -0.0004445187820872734,
+          0.19252266626112965,
+          5.265269015161668e-19
+        ]
+      }
+    },
+    {
+      "fraction": 0.25,
+      "q_sha256": "84113df8c9e1753c0a121e8df3551ee2b60461212c45712fee2fdf276f43ac08",
+      "peak_von_mises_pa": 26989.405173214593,
+      "forearm_tip_displacement_m": 1.1923734509266229e-07,
+      "tcp_displacement_m": 4.5887412086921234e-07,
+      "tcp_displacement_base_m": [
+        2.1055116876463246e-07,
+        -4.0629641518143885e-07,
+        3.401304376340966e-08
+      ],
+      "external_nm": [
+        0.01827272881663933,
+        -0.44312492437796536,
+        -0.41153567243555506,
+        0.06566851154518165,
+        -0.18099999999999997,
+        0.06999999999999998
+      ],
+      "static_hold_nm": [
+        -0.01827272881663933,
+        2.5890018520417555,
+        1.6096574338734553,
+        -0.06610720076841564,
+        0.3734622066055142,
+        -0.06999999999999998
+      ],
+      "zero_wrench": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "static_hold_nm": [
+          -0.0,
+          2.14587692766379,
+          1.1981217614379003,
+          -0.0004386892232339987,
+          0.19246220660551425,
+          -5.265269015161668e-19
+        ]
+      }
+    },
+    {
+      "fraction": 0.375,
+      "q_sha256": "2fdd00473b829e2ebaae4f42daa67ac854d8bde63c1a729b3a9641897f1f6a74",
+      "peak_von_mises_pa": 26986.660499516187,
+      "forearm_tip_displacement_m": 1.1924095009942479e-07,
+      "tcp_displacement_m": 4.5890633916975327e-07,
+      "tcp_displacement_base_m": [
+        2.1093423660213908e-07,
+        -4.061522775566456e-07,
+        3.379502026640825e-08
+      ],
+      "external_nm": [
+        0.018381806608844028,
+        -0.4423085403561839,
+        -0.41156473837424223,
+        0.06567599581621526,
+        -0.181,
+        0.06999999999999998
+      ],
+      "static_hold_nm": [
+        -0.018381806608844028,
+        2.5812391968362656,
+        1.6090983624422772,
+        -0.06610886984702825,
+        0.3734015621783294,
+        -0.06999999999999998
+      ],
+      "zero_wrench": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "static_hold_nm": [
+          -0.0,
+          2.1389306564800816,
+          1.197533624068035,
+          -0.0004328740308129869,
+          0.1924015621783294,
+          -1.0530538030323336e-18
+        ]
+      }
+    },
+    {
+      "fraction": 0.5,
+      "q_sha256": "45d37b20e398fb39fbed3d607f10ad122b32c198681f99cebf6893a221357ba8",
+      "peak_von_mises_pa": 26983.91349055437,
+      "forearm_tip_displacement_m": 1.1924455501936765e-07,
+      "tcp_displacement_m": 4.58938541369271e-07,
+      "tcp_displacement_base_m": [
+        2.1131698843732432e-07,
+        -4.0600780541642834e-07,
+        3.357643657193936e-08
+      ],
+      "external_nm": [
+        0.018490741946437458,
+        -0.4414915205436998,
+        -0.4115937748013946,
+        0.0656834738217895,
+        -0.18100000000000002,
+        0.07000000000000002
+      ],
+      "static_hold_nm": [
+        -0.018490741946437458,
+        2.573463992385796,
+        1.6085386304854383,
+        -0.0661105470220741,
+        0.37334073303888216,
+        -0.07000000000000002
+      ],
+      "zero_wrench": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "static_hold_nm": [
+          -0.0,
+          2.1319724718420963,
+          1.1969448556840439,
+          -0.0004270732002845971,
+          0.19234073303888213,
+          -1.0530538030323336e-18
+        ]
+      }
+    },
+    {
+      "fraction": 0.625,
+      "q_sha256": "0d0903a6cb4bc905f794aa5e20fa0bea59178526b45d26776714de7ba3051046",
+      "peak_von_mises_pa": 26981.164146773597,
+      "forearm_tip_displacement_m": 1.192481598533491e-07,
+      "tcp_displacement_m": 4.589707274653164e-07,
+      "tcp_displacement_base_m": [
+        2.1169942330990132e-07,
+        -4.0586299885196827e-07,
+        3.335729310337054e-08
+      ],
+      "external_nm": [
+        0.01859953434354267,
+        -0.44067388162003046,
+        -0.411622781713046,
+        0.0656909455611909,
+        -0.181,
+        0.07000000000000002
+      ],
+      "static_hold_nm": [
+        -0.01859953434354267,
+        2.5656763319987244,
+        1.6079782382917538,
+        -0.06611223228826663,
+        0.3732797192466597,
+        -0.07000000000000002
+      ],
+      "zero_wrench": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "static_hold_nm": [
+          -0.0,
+          2.1250024503786937,
+          1.1963554565787078,
+          -0.00042128672707572557,
+          0.19227971924665974,
+          -1.5795807045485003e-18
+        ]
+      }
+    },
+    {
+      "fraction": 0.75,
+      "q_sha256": "df900941725cfa9a7d329b2865b2744e74652ee75a24d93bfffebea444006398",
+      "peak_von_mises_pa": 26978.412468618764,
+      "forearm_tip_displacement_m": 1.1925176460222595e-07,
+      "tcp_displacement_m": 4.5900289745544257e-07,
+      "tcp_displacement_base_m": [
+        2.1208154026016824e-07,
+        -4.057178579547922e-07,
+        3.313759028567507e-08
+      ],
+      "external_nm": [
+        0.018708183316687606,
+        -0.43985564027631013,
+        -0.41165175910523566,
+        0.06569841103370672,
+        -0.18100000000000005,
+        0.07000000000000003
+      ],
+      "static_hold_nm": [
+        -0.018708183316687606,
+        2.557876309129727,
+        1.6074171861504234,
+        -0.06611392564028648,
+        0.3732185208613292,
+        -0.07000000000000003
+      ],
+      "zero_wrench": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "static_hold_nm": [
+          -0.0,
+          2.1180206688534167,
+          1.1957654270451878,
+          -0.00041551460657976295,
+          0.19221852086132912,
+          1.0530538030323336e-18
+        ]
+      }
+    },
+    {
+      "fraction": 0.875,
+      "q_sha256": "6a461d4576cf9d1f7fdd3d856c4a87c7cbd0633fe7c7cd0a2f5ba0023c1cac38",
+      "peak_von_mises_pa": 26975.658456535013,
+      "forearm_tip_displacement_m": 1.1925536926685287e-07,
+      "tcp_displacement_m": 4.5903505133719657e-07,
+      "tcp_displacement_base_m": [
+        2.1246333832900753e-07,
+        -4.055723828167649e-07,
+        3.291732854543074e-08
+      ],
+      "external_nm": [
+        0.018816688384813138,
+        -0.439036813214957,
+        -0.4116807069740056,
+        0.06570587023862468,
+        -0.18099999999999994,
+        0.06999999999999998
+      ],
+      "static_hold_nm": [
+        -0.018816688384813138,
+        2.5500640173785256,
+        1.606855474351026,
+        -0.06611562707278133,
+        0.37315713794273725,
+        -0.06999999999999998
+      ],
+      "zero_wrench": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "static_hold_nm": [
+          -0.0,
+          2.1110272041635687,
+          1.1951747673770203,
+          -0.000409756834156655,
+          0.1921571379427373,
+          -5.265269015161668e-19
+        ]
+      }
+    },
+    {
+      "fraction": 1.0,
+      "q_sha256": "54c7f267ffcabd1e806ad1c96bbec116c06f7ae3cc36b3e711a315e92e5ac68d",
+      "peak_von_mises_pa": 26972.90211096795,
+      "forearm_tip_displacement_m": 1.1925897384808346e-07,
+      "tcp_displacement_m": 4.5906718910812917e-07,
+      "tcp_displacement_base_m": [
+        2.128448165578931e-07,
+        -4.054265735300982e-07,
+        3.26965083108197e-08
+      ],
+      "external_nm": [
+        0.01892504906928107,
+        -0.43821741714934664,
+        -0.4117096253154032,
+        0.06571332317523325,
+        -0.18100000000000002,
+        0.07
+      ],
+      "static_hold_nm": [
+        -0.01892504906928107,
+        2.5422395504886475,
+        1.6062931031835253,
+        -0.06611733658036609,
+        0.37309557055091136,
+        -0.07
+      ],
+      "zero_wrench": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "static_hold_nm": [
+          -0.0,
+          2.104022133339301,
+          1.1945834778681221,
+          -0.0004040134051328337,
+          0.1920955705509113,
+          1.5795807045485003e-18
+        ]
+      }
+    }
+  ],
+  "sampled_maxima": {
+    "root_von_mises_pa": {
+      "fraction": 0.0,
+      "value": 26994.887513044978
+    },
+    "tcp_displacement_m": {
+      "fraction": 1.0,
+      "value": 4.5906718910812917e-07
+    },
+    "absolute_joint_hold_witnesses": [
+      {
+        "joint": "j1_base_yaw",
+        "fraction": 1.0,
+        "signed_nm": -0.01892504906928107
+      },
+      {
+        "joint": "j2_shoulder",
+        "fraction": 0.0,
+        "signed_nm": 2.6044891422232292
+      },
+      {
+        "joint": "j3_elbow",
+        "fraction": 0.0,
+        "signed_nm": 1.6107735940054773
+      },
+      {
+        "joint": "j4_wrist_roll",
+        "fraction": 1.0,
+        "signed_nm": -0.06611733658036609
+      },
+      {
+        "joint": "j5_wrist_pitch",
+        "fraction": 0.0,
+        "signed_nm": 0.3735829410860485
+      },
+      {
+        "joint": "j6_tool_roll",
+        "fraction": 0.75,
+        "signed_nm": -0.07000000000000003
+      }
+    ]
+  },
+  "scope": "Nine fixed joint states. Beam response is incremental under the external tool-frame wrench on a clamped uniform forearm with rigid distal chain. Static joint holding demand includes self-weight minus external generalized torque. Zero-wrench holding demand includes self-weight. No allowable, actuator rating, inter-sample extremum, path feasibility or dynamic response assessed."
+}

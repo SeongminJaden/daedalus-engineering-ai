@@ -2078,3 +2078,6 @@ At a second out-of-support arch target, a [supervisory IK fallback](docs/physica
 
 
 The [active fallback segment](docs/physical_ai/embodiment.md#sampled-exact-stock-clearance-on-the-active-fallback-segment) has positive nonadjacent stock gaps at all nine sampled poses, with a 6.230 mm minimum. Three adjacent body pairs overlap throughout, and two remain touching or unresolved; the finite samples do not prove continuous path clearance.
+
+
+A [nine-pose static load screen](docs/physical_ai/embodiment.md#static-structural-demand-across-the-sampled-fallback-segment) records thin-link stress, TCP displacement and six-axis holding demand along the fallback segment. Peak incremental root stress is 26.995 kPa and displacement is 0.4591 µm in this beam model. No allowables or rated actuator limits were supplied.

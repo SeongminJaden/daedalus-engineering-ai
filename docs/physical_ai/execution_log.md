@@ -19435,3 +19435,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three adjacent pairs have positive stock overlap at every sample: base column/upper arm, upper arm/forearm, and wrist roll/wrist pitch. The other two adjacent pairs remain touching or unresolved in 18 records. Endpoint comparisons reproduce the existing source checks. Finite samples do not prove between-pose clearance or executed-path safety.
 - Focused regression passed (2 tests, 3.36 s), including byte-exact regeneration and contact invariants. Archive SHA-256: `2d61c871993524909fb17a18eacedd6a05fd10f1ba7647d998a14c46f14d2cf4`.
 - AeroPyle read-only state unchanged: no new issue replies, APP approval or credit debit. The private ledger records the refreshed account state and held APP allocation.
+
+
+## 2026-12-23 — Static structural and holding demand across the fallback segment
+
+- Replayed the registered 1 N tool-frame −Y force at +20 mm tool-Z and 0.05 N·m tool-X couple at each of the nine hash-checked joint states. The 4 mm AlSi10Mg forearm beam model's peak incremental root von Mises estimate is 26.9949 kPa at the seed; maximum TCP displacement is 0.459067 µm at the retargeted endpoint.
+- Peak absolute static holding demand by joints J1–J6 is 0.018925, 2.604489, 1.610774, 0.066117, 0.373583 and 0.070000 N·m. Holding torque includes material-density self-weight plus the external wrench; beam stress and displacement are incremental external-load responses. Zero-wrench beam controls are zero while gravity holding remains. No material allowable or rated actuator limit is available. Nine samples do not bound between-sample extrema or validate a path.
+- Focused regressions passed (2 tests, 2.02 s), including byte-exact regeneration, nine distinct pose hashes, static torque identity and zero-wrench controls. Archive SHA-256: `f4987bb66ebe975d159bcfc1e1ea142c103f862a1bc559c0f38a6ab5c868e67e`.
+- AeroPyle read-only status is unchanged: no new replies or APP approval; no new credit use or job. The 100-credit APP reserve remains held.
