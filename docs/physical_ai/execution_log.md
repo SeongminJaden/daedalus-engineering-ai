@@ -19125,3 +19125,15 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The receipt pins the demo, checkpoint, training lineage, held-out split, and original failed IK/goal verdict. It does not upgrade the static call into policy generalization or physical evidence.
 - Focused lineage and wrench regressions passed (10 tests). Documentation and generated Pages output were rebuilt and checked; public service-account fields were removed from current documentation artifacts.
 - AeroPyle remains read-only: the 3DGS Editor report is unanswered, APP host approval is not visible, and no chargeable action was taken.
+
+## 2026-12-23 KST 16:49 — AeroPyle issue and job refresh
+
+- Authenticated read-only issue review shows 18 reports. #1 (3DGS Editor route error) and #2 (optimizer billing preflight wording) remain New; #3 and #4 are now Resolved; #5 is New; #6–10 are In progress; #11–17 are Resolved; #18 remains In progress. No new reply was visible on #1 or #2.
+- Jobs still lists #646 `workcell-reuse-001` as DRAFT and #619 as the latest completed job. The draft was not opened or continued; no quote, upload, job or debit was initiated.
+- APP approval remains unverified. No cloud service or APP operation was started.
+
+## 2026-12-23 KST 16:49 — carried-state policy route budget
+
+- Added a sequential corrected-TCP route that starts each waypoint from the joints achieved at the prior waypoint, over both registered arch origins and both forearm designs. Holding each waypoint's first frozen-policy setpoint and re-querying the policy both reached 16/16 waypoints within 1 mm. Fixed setpoints needed 16 policy calls; fresh inference needed 43. Both used 43 joint updates.
+- A forced one-update timeout stops route scoring and leaves later targets unassessed. The first target reproduces its archived control exactly. Four focused route and step-budget tests passed; the deterministic archive hash is `18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0`.
+- This remains discrete kinematics on one synthetic family. Timing, inter-waypoint clearance and actuator demands were not evaluated. No physical or hardware claim follows.
