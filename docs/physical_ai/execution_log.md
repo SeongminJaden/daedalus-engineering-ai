@@ -19014,3 +19014,14 @@ Authenticated AeroPyle Jobs and Issue Reports remain unchanged: #646 is DRAFT wi
 - At a caller-selected ±0.010 mm base-height bound and 0.002 mm radial allowance per body, the 150 mm candidate retains 60/60 sufficient bounds with a minimum lower bound of 3.228678 mm. At 144.415283 mm, 59/60 remain sufficient; nominal 1.006485 mm base/forearm gap has a 0.997485 mm lower bound and is unresolved. The shortfall does not indicate interference. With ±0.004 mm and 0.001 mm per body, all 60 selected-height bounds are sufficient.
 - Two focused tests passed. The public Pages output was regenerated and checked using Python 3.12 from `.venv`; the system Python 3.9 cannot run the builder's strict zip call. No changes were made to address that pre-existing interpreter mismatch.
 - All bounds are conditional on archived CAD distances and caller assumptions. No measured stock tolerances, probability model, kernel accuracy certificate or between-knot clearance is established.
+
+### 2026-12-23 KST — AeroPyle quote and APP eligibility recheck
+
+Jobs still lists #646 as DRAFT without a visible quote; #619 is the latest completed job. Issue Reports remains at 17, with #1 and #4 New and unanswered. The Desktop guide still requires host approval and none is visible. No WEB/APP operation, upload, cloud launch, pending charge or debit occurred. The APP reserve remains protected; see the private ledger for the latest check time.
+
+## Exact CAD clearance witness under bounded perturbations — 2026-12-23 13:29 KST
+
+- Replayed the previously unresolved nominal-arm third-knot base/forearm pair at −0.010, 0 and +0.010 mm base-height changes. OpenCascade closest-point vectors then translated both complete solids 0.002 mm toward one another at each height; the shift remained inside each caller-declared radial allowance.
+- The unshifted gaps were 1.00248977, 1.00648495 and 1.01048013 mm. Shifted gaps were 0.99848977, 1.00248495 and 1.00648013 mm. All six measurements had zero common volume; every gap remained above the conservative 0.997484945 mm lower bound. The low-height shifted geometry is separated but misses the illustrative 1 mm threshold by 0.00151023 mm.
+- The archive stores the pose/design digests and the actual signed translations. Focused regression passed: `.venv/bin/python -m pytest tests/test_embodiment_pose_clearance_witness.py -q` (1 passed).
+- Scope is one pair at one fixed pose and three height values. The rigid translations do not model uniform stock dilation or real manufacturing error; no other pair, new IK state or between-knot clearance is established.
