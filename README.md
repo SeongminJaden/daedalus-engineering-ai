@@ -1973,3 +1973,8 @@ A matched follow-up localizes the held-out TCP feedback miss: the first frozen-p
 
 
 Varying the local joint-vector update cap on those 16 held-out states gives 12/16 waypoint passes at 0.10 rad and 16/16 at 0.20 and 0.30 rad within 12 updates. Both fixed-setpoint and fresh-inference modes have identical pass and update counts; the larger cap reduces total updates but is not a hardware-safe command limit. See the [step-budget archive](docs/physical_ai/embodiment-arch-tcp-step-budget-v1.json) and [protocol](docs/physical_ai/embodiment.md#joint-vector-cap-sensitivity-in-held-out-tcp-feedback).
+
+
+A structural path audit joins fixed-setpoint and fresh-inference TCP corrections to the existing pure-couple model. Across 109 sampled states per condition, inference re-query changes peak modeled stress by at most 0.016 kPa; peak TCP displacement is unchanged. This is static beam evidence, not dynamic or material qualification. See the [path-load archive](docs/physical_ai/embodiment-arch-tcp-path-load-v1.json) and [protocol](docs/physical_ai/embodiment.md#structural-response-along-held-out-tcp-correction-paths).
+
+A deterministic synthetic 378-splat PLY fixture is ready for WEB 3DGS Editor verification, with expected region counts and extents. The authenticated editor route failed before file selection and was reported; the fixture remains local. See the [test protocol](docs/physical_ai/web-3dgs-editor.md).

@@ -4155,6 +4155,19 @@ The [step-budget archive](embodiment-arch-tcp-step-budget-v1.json) replays the s
 
 A larger mathematical update cap reduces iteration count on these states, but it does not predict a safe or feasible robot command. Cases restart from archived states and omit velocity, acceleration, jerk, torque, collision, timing and actuator limits. Do not interpret the cap as a motor rating or select it for hardware from this screen. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_step_budget`; two focused tests verify exact 0.20 rad traces, paired feedback modes and retained timeouts.
 
+
+## Structural response along held-out TCP correction paths
+
+The [path-load archive](embodiment-arch-tcp-path-load-v1.json) evaluates the same 0.20 rad fixed-setpoint and fresh-inference traces at 109 sampled configurations per forearm/wall condition: 16 entry states plus 93 joint updates. It applies the existing 1 N·m base-frame free couple to 2, 3 and 4 mm hollow forearms. All 16 waypoint goals pass within 1 mm in both modes. Fresh inference raises the peak linear forearm stress by only 0.016, 0.011 and 0.009 kPa, respectively; the peak TCP displacement is identical between modes because it occurs at a shared entry pose.
+
+| Wall | Peak stress, fixed setpoint | Peak stress, fresh inference | Peak TCP displacement, both modes |
+|---:|---:|---:|---:|
+| 2 mm | 112.399 kPa | 112.415 kPa | 2.466 µm |
+| 3 mm | 78.592 kPa | 78.603 kPa | 1.723 µm |
+| 4 mm | 61.834 kPa | 61.843 kPa | 1.355 µm |
+
+All three stress maxima occur on the nominal arm at target four after update four. These are static clamped-beam estimates on frozen joint states, not dynamic tracking, compliance feedback, material qualification or hardware measurements. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_path_load`; two focused tests cover source-state identity and an independent bending check.
+
 ## Held-out fixed-command TCP calibration transfer
 
 The same +20 mm local-X tool-control-point correction was tested on the registered synthetic `arch` held-out family. The evaluator replays the original frozen-clone Cartesian displacement actions as identical absolute setpoints for stale and corrected kinematic models, with iterative IK and carried joint state. All 16 stale-calibration endpoints miss the actual extended TCP target by 19.988–20.158 mm. Updating the control-point geometry in FK and IK brings all 16 within the existing 1 mm threshold (0.0147–0.1707 mm setpoint error). Training and held-out identities, source checkpoint, family split, seeds and complete pair roster are checked before evaluation; one regression injects family overlap and an omitted case to verify rejection. This supports fixed-command transfer on one previously evaluated held-out family and two registered origins, not new episodes, closed-loop adaptation, time integration, dynamics or physical tracking. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_fixed_tcp`; see the [held-out archive](embodiment-arch-fixed-tcp-v1.json).

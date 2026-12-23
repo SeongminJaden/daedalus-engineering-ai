@@ -1,0 +1,47 @@
+{
+  "schema": "ruelle.synthetic_3dgs_fixture.v1",
+  "name": "inspection-cell-v1",
+  "provenance": "procedurally authored deterministic synthetic fixture; no external assets",
+  "format": "binary_little_endian PLY, degree-3 SH fields, isotropic 3 mm Gaussian scales",
+  "splat_count": 378,
+  "groups": {
+    "plate": 240,
+    "rail": 40,
+    "guard": 98
+  },
+  "bounds_m": {
+    "x": [
+      -0.19,
+      0.19
+    ],
+    "y": [
+      -0.13,
+      0.13
+    ],
+    "z": [
+      0.0,
+      0.157
+    ]
+  },
+  "distinct_rgb": [
+    [
+      0.08,
+      0.78,
+      0.86
+    ],
+    [
+      0.48,
+      0.52,
+      0.56
+    ],
+    [
+      0.92,
+      0.62,
+      0.08
+    ]
+  ],
+  "file_bytes": 95272,
+  "sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
+  "intended_test": "single WEB 3DGS Editor open/edit/save workflow; select and delete the cyan U-guard once, then inspect splat count, extent, remaining rail and plate",
+  "scope": "synthetic input and predeclared geometric checks only; no AeroPyle result until actually tested"
+}

@@ -1,9 +1,10 @@
 # WEB issue evidence index
 
-The [execution log](execution_log.md) records 17 manual submissions through 21 December 2026. At the latest authenticated refresh, reports #1 and #4 are New; #5–9 and #17 are In progress; and #2–3 and #10–16 are Resolved. On 22 December GRENETA confirmed fixes and reruns for #346, #356, #388, #390 and #396. This table groups observations by reported mechanism. Automatic attachments, local controls and additional measurements do not count as submissions.
+The [execution log](execution_log.md) records 18 manual submissions through 23 December 2026. The newest entry reports that the 3DGS Editor route shows a generic error before file selection; it is New. The previous preflight and encoder-slot reports remain New; the hub-clearance report is In progress. Earlier reports retain their listed resolutions and follow-up criteria. On 22 December GRENETA confirmed fixes and reruns for #346, #356, #388, #390 and #396. This table groups observations by reported mechanism. Automatic attachments, local controls and additional measurements do not count as submissions.
 
 | Job | Reported observation | Follow-up criterion |
 |---|---|---|
+| [3DGS Editor](web-3dgs-editor.md) | Authenticated WEB editor route shows “Something went wrong.” before a file is selected; one retry reproduces it | Open the editor to its import screen before selecting an input |
 | [Preflight](pai-2-compression.md#shared-workcell-preflight) | Live preflight still omits the credit amount while stating that charges begin when the job starts | Verify a visible quote or an explicit quote-only action before starting |
 | [339](execution_log.md#job-339-manual-beta-feedback--2026-12-09) | Hub keyway loses positive-Z clearance | Replay the original aligned insertion |
 | [346](helical-sleeve-web-346.json) | Sleeve clearance reverses on the shared stations | Check axial coverage before comparing shared radial gaps |

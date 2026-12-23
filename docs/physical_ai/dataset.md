@@ -1775,3 +1775,8 @@ The [multi-update action diagnostic](embodiment-arch-tcp-action-diagnostic-v1.js
 
 
 The [joint-vector step-budget archive](embodiment-arch-tcp-step-budget-v1.json) varies only the local DLS norm cap (0.10/0.20/0.30 rad) and retains all 16 held-out waypoint states, policy/checkpoint lineage, every update and every timeout. It is a paired controller-parameter study on an existing evaluation family, not added task data, sequential route execution or actuator validation.
+
+
+The [TCP path-load archive](embodiment-arch-tcp-path-load-v1.json) joins each 0.20 rad held-out correction trace to the existing 1 N·m free-couple model. Keep each trace and design/wall pairing intact: 109 static poses per controller and wall condition. This is derived structural evaluation, not additional task data or dynamic rollout evidence.
+
+The [WEB 3DGS editor fixture](web-3dgs-editor.md) is a single deterministic, locally generated 378-splat PLY with an explicit plate/rail/guard partition and expected extents. It has not been uploaded; the editor currently fails before file selection. Preserve the failure report and fixture manifest as separate product-observation and synthetic-data records.

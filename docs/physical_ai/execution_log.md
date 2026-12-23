@@ -19100,3 +19100,17 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 - Swept 0.10, 0.20 and 0.30 rad DLS joint-vector norm caps across the same 16 corrected-TCP held-out local waypoint states with a 12-update budget. Fixed first-setpoint and re-queried policy modes reproduce identical pass counts and total updates at every cap.
 - Results are 12/16 passes and 158 updates per mode at 0.10 rad (worst final errors 50.321/50.324 mm); 16/16 and 93 updates at 0.20 rad (0.798/0.859 mm); 16/16 and 70 updates at 0.30 rad (0.893/0.955 mm). The smaller cap causes four timeouts; the larger cap reduces iteration count but leaves a slightly larger worst in-tolerance error. These local kinematic settings are not hardware command limits.
 - Two focused tests pass (1.15 s); evaluator output exactly matches the archive. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_step_budget`; archive SHA-256 `10299f6f2f60c0a80b1beb159082ea5995258cf191a2fc3b0eea5471b3083344`.
+
+
+## 2026-12-23 KST 15:59 — WEB 3DGS editor preflight and synthetic fixture
+
+- Created a deterministic 378-splat binary PLY fixture (`inspection-cell-v1.ply`; 95,272 bytes, SHA-256 `47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199`) with 240 plate, 40 rail and 98 U-guard splats. Local binary layout, field finiteness, scales and unit quaternions pass two focused tests. Expected after an isolated guard deletion: 280 splats and Z extent 0–6 mm, with X/Y extents unchanged.
+- In the authenticated AeroPyle WEB UI, EDIT → 3DGS Editor changed to `/workspace-3d?tab=splat-editor` and showed only “Something went wrong.”; one retry showed the same error. This occurred before file selection, so the synthetic PLY was not uploaded and no Editor save or credit charge occurred.
+- Submitted one reproducible Issue Report under 3DGS Editor with steps, expected/actual state and account balance unchanged. The report list now shows 18 entries; the new entry is New. The displayed balance is 231 Monthly, 0 Accumulated. Existing job #646 remains DRAFT without a quote; no optimization job was submitted.
+- The organizer states WEB 3DGS Editor saves use no credits, but that path could not be exercised. Do not count this as a 3DGS editing result. The local test protocol and manifest are in `web-3dgs-editor.md` and `artifacts/beta/web-3dgs-editor/`.
+
+## 2026-12-23 KST 15:59 — Static forearm load audit on held-out TCP correction paths
+
+- Reused the 16 local corrected-TCP waypoint states and 0.20 rad correction paths for fixed first-setpoint and fresh-inference modes. Each wall/mode sample comprises the same 16 entry states and 93 updates (109 configurations); all 16 waypoint goals pass in both modes.
+- Under the existing 1 N·m base-frame free couple, peak 2/3/4 mm wall stress is 112.399/78.592/61.834 kPa (fixed setpoint) versus 112.415/78.603/61.843 kPa (fresh inference). Peak TCP displacement is identical by mode: 2.466/1.723/1.355 µm, at a shared entry pose. Max stress occurs on the nominal arm at target four after update four.
+- Two focused tests pass (1.30 s); regenerated archive matches byte-for-byte. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_path_load`; archive SHA-256 `2b3994cf46bf25acf1470758eda33aad927f1a2ee960c4c35c57b242898dfc24`. Static linear beam model only; no dynamic, compliance-feedback, strength or hardware claim.

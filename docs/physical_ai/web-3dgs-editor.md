@@ -1,0 +1,30 @@
+# Synthetic WEB 3DGS Editor test
+
+## Question
+
+Can the web 3DGS Editor load, make a local region edit, and save a new edited asset while retaining the untouched robot-cell reference geometry? This tests the editor path only. It does not assess splat optimization, camera-file conversion, visual fidelity to a capture, collision fidelity or robot execution.
+
+## Input
+
+[`inspection-cell-v1.ply`](../../artifacts/beta/web-3dgs-editor/inspection-cell-v1.ply) is a deterministic synthetic 3D Gaussian Splatting PLY with 378 splats and degree-3 SH fields. It contains a 240-splat gray base plate, 40 yellow rail splats and a 98-splat cyan U-guard. Its bytes and expected structure are listed in the [manifest](../../artifacts/beta/web-3dgs-editor/inspection-cell-v1.json). No real capture, external model or personal data is used.
+
+The guard can be removed as a deliberate editor operation. Before the edit, bounds are X [−0.19, 0.19] m, Y [−0.13, 0.13] m, Z [0, 0.157] m. After deleting only the cyan guard, expected count is 280, with the same X/Y bounds and Z [0, 0.006] m. These are predeclared geometric checks, not service results.
+
+## Protocol
+
+1. Verify the source hash against the manifest and confirm the account balance before opening the editor.
+2. Open this one PLY in the WEB 3DGS Editor. Confirm the displayed splat count and estimated size.
+3. Select the cyan U-guard using color selection if available; otherwise use a lasso. Confirm the selected region and count before deleting.
+4. Save to Work once. The 18 December notice states that WEB 3DGS Editor Save to Work uses no credits. Confirm the UI does not show a credit quote or debit before saving.
+5. Verify the resulting Edited asset count and extents if the editor exposes an export or report. Record what was directly visible. If the result cannot be downloaded or measured, report only the visible editor state and do not claim numeric post-edit preservation.
+
+## Current status
+
+The deterministic source fixture is locally generated and validated. On 23 December, opening EDIT → 3DGS Editor from the authenticated WEB workspace produced a page containing only “Something went wrong.” and “Try again”. One retry showed the same error. This happened before selecting or uploading the fixture. A report was submitted through the authenticated Issue Reports form under 3DGS Editor; the list now contains 18 reports and the new entry is New. No upload, editor save or credit debit occurred. The organizer's credit-free save statement is not yet independently verified.
+
+Reproduce the fixture and tests with:
+
+```sh
+.venv/bin/python scripts/prepare_web_3dgs_fixture.py
+.venv/bin/python -m pytest -q tests/test_web_3dgs_fixture.py
+```
