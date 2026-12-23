@@ -2066,3 +2066,6 @@ A [paired Pareto audit](docs/physical_ai/embodiment.md#paired-worstmean-objectiv
 The [command-fidelity audit](docs/physical_ai/embodiment.md#loaded-task-goal-accuracy-versus-frozen-policy-command) separates the loaded TCP's error to the shared task goal from its error to the frozen clone's own command. In four static cases, goal error falls below 0.177 µm, while command error remains 9.46–19.23 µm. This is a distinction between engineering goal correction and policy-command agreement, not evidence of policy improvement.
 
 A paired [structural and holding-demand audit](docs/physical_ai/embodiment.md#structural-and-holding-demand-linkage-for-corrected-states) evaluates those same corrections against forearm stress, TCP displacement and six-axis static torque. The corrected joint states change the current stress and hold estimates only slightly; no material or actuator allowable is available to declare either design feasible.
+
+
+A [frozen-policy requery](docs/physical_ai/embodiment.md#frozen-policy-requery-at-statically-corrected-endpoints) evaluates the unchanged adapter at two statically corrected arch endpoints. Both corrected observations are outside the training support hull, so the inherited gate abstains and issues no command. Raw near-goal outputs are extrapolations, not evidence of policy performance.

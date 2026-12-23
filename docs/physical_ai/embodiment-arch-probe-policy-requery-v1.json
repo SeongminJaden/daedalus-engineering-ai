@@ -1,0 +1,278 @@
+{
+  "schema": "daedalus.arch_probe_policy_requery.v1",
+  "sources": {
+    "embodiment-arch-probe-command-fidelity-v1.json": "8e5d311fdc765d433fbb7310835c3175116c6494ca15f07ca2b52913009e43ad",
+    "embodiment-arch-probe-support-map-v1.json": "201bc28a5b8efdb87a344e53e3cdad814e86c460784ae073d3566aadba5766f6",
+    "embodiment-behavior-clone-train-v1.json": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093",
+    "embodiment-behavior-clone-checkpoint-v1.json": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e"
+  },
+  "task": {
+    "family": "arch",
+    "split": "held_out",
+    "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+    "xyz_m": [
+      [
+        0.45,
+        0.18,
+        0.02
+      ],
+      [
+        0.455,
+        0.186,
+        0.029
+      ],
+      [
+        0.46,
+        0.186,
+        0.036
+      ],
+      [
+        0.465,
+        0.18,
+        0.041
+      ]
+    ]
+  },
+  "contract": {
+    "protocol": {
+      "schema": "daedalus.frozen_clone_adapter.v1",
+      "observation": {
+        "version": "cartesian_observation.v1",
+        "fields": [
+          "tool_xyz",
+          "goal_xyz"
+        ],
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "frame": "arm_base",
+        "unit": "m"
+      },
+      "action": {
+        "version": "cartesian_action.v1",
+        "field": "tool_delta_xyz",
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "frame": "arm_base",
+        "unit": "m"
+      },
+      "observation_shape": [
+        2,
+        3
+      ],
+      "weights_shape": [
+        3,
+        3
+      ],
+      "action_shape": [
+        3
+      ],
+      "dtype": "float64",
+      "mapping": "(goal_xyz - tool_xyz) @ weights",
+      "normalization": "identity",
+      "state": "stateless"
+    },
+    "protocol_sha256": "21bd7fdfe96644bbc72c4d83e28ef312b4ebcb7465fd53c884f33b18d694d3c4",
+    "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+    "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+    "weights": [
+      [
+        0.998769445014,
+        -0.00035084041,
+        6.6655408e-05
+      ],
+      [
+        -0.00035084041,
+        0.998393014747,
+        0.00014752916
+      ],
+      [
+        6.6655408e-05,
+        0.00014752916,
+        0.99785323168
+      ]
+    ],
+    "weights_sha256": "6a356da9db4785fd13b393342eec9f7b137718fc80bd8761ba54007fcbf6bc3d"
+  },
+  "base_height_mm": 171.5625,
+  "wall_mm": 3,
+  "wrench": {
+    "frame": "tool",
+    "force_n": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "free_couple_nm": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "offset_from_tcp_m": [
+      0.0,
+      0.0,
+      0.02
+    ]
+  },
+  "hull_tolerance_m": 1e-12,
+  "rows": [
+    {
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "design_sha256": "0466abf8ffc7d1c32d6620a587573f1c54442df2ad1fa729e4c5daa1f3cdf639",
+      "q_sha256": "ee2f5249698ffbfdf38e644190e3fb752839f6a85c48843f64d95e7a1d9ff539",
+      "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19",
+      "prior_request": {
+        "schema": "daedalus.clone_request.v1",
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "tool_xyz": [
+          0.45479052060722003,
+          0.18610769485210427,
+          0.029068939903898437
+        ],
+        "goal_xyz": [
+          0.455,
+          0.186,
+          0.038
+        ],
+        "request_sha256": "853b5d6dc70ee26869eb76833ab540a1a1d5b2ce3b9be3d876f536a9b449da92"
+      },
+      "prior_response": {
+        "schema": "daedalus.clone_response.v1",
+        "request_sha256": "853b5d6dc70ee26869eb76833ab540a1a1d5b2ce3b9be3d876f536a9b449da92",
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "tool_delta_xyz_m": [
+          0.00020985470402938325,
+          -0.00010627769010727407,
+          0.00891188525402656
+        ],
+        "command_target_xyz_m": [
+          0.4550003753112494,
+          0.186001417161997,
+          0.037980825157924995
+        ]
+      },
+      "prior_response_sha256": "8c22d2f56eef9f6560c692f17cec09c8e0d07a01911ba045b5770211824d4e09",
+      "requery": {
+        "schema": "daedalus.clone_request.v1",
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "tool_xyz": [
+          0.45499988462253027,
+          0.18599996942598093,
+          0.03799998962746806
+        ],
+        "goal_xyz": [
+          0.455,
+          0.186,
+          0.038
+        ],
+        "request_sha256": "27fc8df4fd00815238ee4d773ec2077f27c76d00f98dd7e69c4bf66187383015"
+      },
+      "raw_response": {
+        "schema": "daedalus.clone_response.v1",
+        "request_sha256": "27fc8df4fd00815238ee4d773ec2077f27c76d00f98dd7e69c4bf66187383015",
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "tool_delta_xyz_m": [
+          1.1522545620817876e-07,
+          3.048593824084504e-08,
+          1.0362465606239169e-08
+        ],
+        "command_target_xyz_m": [
+          0.4549999998479865,
+          0.18599999991191918,
+          0.03799999998993367
+        ]
+      },
+      "response_sha256": "d90e7ca1eec751639b200e5618ebf90248614eab18806ac04604eac36d295f16",
+      "hull_facet_violation_m": 0.004083701509020532,
+      "domain_decision": "abstain",
+      "gated_response": null,
+      "observation_goal_error_m": 1.1980951792492708e-07,
+      "action_norm_m": 1.1963978803996614e-07,
+      "raw_command_goal_error_m": 1.7597633369184147e-10,
+      "raw_command_shift_m": 1.9230802193506287e-05
+    },
+    {
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "design_sha256": "0466abf8ffc7d1c32d6620a587573f1c54442df2ad1fa729e4c5daa1f3cdf639",
+      "q_sha256": "1f6d912bb824ec7ce76f6ca9073bf513e63275ee11183f4fcd250c32ffe14c52",
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "prior_request": {
+        "schema": "daedalus.clone_request.v1",
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "tool_xyz": [
+          0.45479052060722003,
+          0.18610769485210427,
+          0.029068939903898437
+        ],
+        "goal_xyz": [
+          0.461,
+          0.186,
+          0.032
+        ],
+        "request_sha256": "fb7e91a9bcc23c29ee5fce748d5dad39ebbf7aeb0efc72f9d73f20eef2cd0b53"
+      },
+      "prior_response": {
+        "schema": "daedalus.clone_response.v1",
+        "request_sha256": "fb7e91a9bcc23c29ee5fce748d5dad39ebbf7aeb0efc72f9d73f20eef2cd0b53",
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "tool_delta_xyz_m": [
+          0.006202071441665389,
+          -0.00010926790752727408,
+          0.0029251657963945622
+        ],
+        "command_target_xyz_m": [
+          0.46099259204888543,
+          0.185998426944577,
+          0.031994105700293
+        ]
+      },
+      "prior_response_sha256": "462f10abb60b8a5c48482b1ffaed7430c033909fcdb8a29b118ddb31b3574271",
+      "requery": {
+        "schema": "daedalus.clone_request.v1",
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "tool_xyz": [
+          0.46099993081733426,
+          0.18599998400826676,
+          0.031999997137337324
+        ],
+        "goal_xyz": [
+          0.461,
+          0.186,
+          0.032
+        ],
+        "request_sha256": "0764620f66910d829bb96a1b43f6529896178185c13d148cede36417da37e7e0"
+      },
+      "raw_response": {
+        "schema": "daedalus.clone_response.v1",
+        "request_sha256": "0764620f66910d829bb96a1b43f6529896178185c13d148cede36417da37e7e0",
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "tool_delta_xyz_m": [
+          6.90921129542365e-08,
+          1.594218501508855e-08,
+          2.8634878485914265e-09
+        ],
+        "command_target_xyz_m": [
+          0.46099999990944723,
+          0.18599999995045177,
+          0.032000000000825174
+        ]
+      },
+      "response_sha256": "bbecfe58bacfdf607d78663d74ce98e97cbea656a0ab4241b68f0068efb56061",
+      "hull_facet_violation_m": 0.0040837409148629725,
+      "domain_decision": "abstain",
+      "gated_response": null,
+      "observation_goal_error_m": 7.106455946371402e-08,
+      "action_norm_m": 7.09652936173403e-08,
+      "raw_command_goal_error_m": 1.0322555398581524e-10,
+      "raw_command_shift_m": 9.596537101934366e-06
+    }
+  ],
+  "scope": "One diagnostic evaluation of the stateless frozen mapping per nominal-arm nominal-load optimized endpoint. Observation is rigid FK plus static beam displacement, goal unchanged. Raw out-of-domain outputs are extrapolations; the inherited gate abstains. No command execution, further IK, policy update, sensor measurement or timed interaction."
+}
