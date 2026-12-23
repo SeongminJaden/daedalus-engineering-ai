@@ -39,6 +39,8 @@ Daedalus now also provides a reusable [independent Cartesian target retargeter](
 
 A finite [IK seed sensitivity study](docs/physical_ai/embodiment.md#seed-sensitivity-of-independent-cartesian-ik) varies one joint at a time by ±0.05 rad across the same targets. All 39 reachable cases stay within the 1 mm screen, while every repeated outside-reach control remains refused. This measures solver-initialization sensitivity for one synthetic arm, not learned-policy or population robustness.
 
+Those accepted postures now carry a [matched gravity-only load screen](docs/physical_ai/embodiment.md#gravity-holding-demand-across-ik-seeds). The shoulder remains the peak joint, with up to 0.034692 N·m variation among seeds for a fixed target. No payload or actuator rating is included.
+
 A [paired six-dimensional pose action](docs/physical_ai/embodiment.md#single-step-six-dimensional-pose-action) applies the same authored base-frame translation and rotation to short and long forearm designs. One damped geometric-Jacobian step leaves 0.532/0.472 mm translation residual and 3.353/3.390 mrad angular residual. This is a single synthetic kinematic step, not a learned policy rollout or task-success result.
 
 A [sampled concurrent shaft-power screen](docs/physical_ai/embodiment.md#concurrent-shaft-power-on-the-held-out-arch-reference) compares 2/3 mm forearms on matched frozen teacher/clone arch trajectories. The 2 mm case has about 8.4% lower positive peak shaft power in both references, with net work closing to endpoint potential change within 1.34 nJ. These remain sampled mechanical demands, not electrical or hardware evidence.

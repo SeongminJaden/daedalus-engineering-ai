@@ -1904,3 +1904,7 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## IK seed sensitivity records
 
 [`embodiment-seed-sensitivity-v1.json`](embodiment-seed-sensitivity-v1.json) links four target identities to one baseline and twelve single-joint seed perturbations of ±0.05 rad. It preserves status and residual for all 52 rows, including repeated outside-reach refusals. The deterministic roster is a solver sensitivity design, not a probability sample or learned-policy robustness dataset.
+
+## Gravity loads linked to IK seed records
+
+[`embodiment-seed-gravity-v1.json`](embodiment-seed-gravity-v1.json) links each source seed/target row to a matched design hash and signed six-joint holding torque. It preserves 39 accepted static postures and marks all 13 outside-reach records unassessed. The archive uses zero payload and registered uniform-density gravity only; it is not a measured actuator dataset.

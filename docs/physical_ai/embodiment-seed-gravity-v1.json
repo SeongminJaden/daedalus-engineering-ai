@@ -1,0 +1,2097 @@
+{
+  "density_kg_m3": 2700.0,
+  "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+  "gravity_base_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "joint_names": [
+    "j1_base_yaw",
+    "j2_shoulder",
+    "j3_elbow",
+    "j4_wrist_roll",
+    "j5_wrist_pitch",
+    "j6_tool_roll"
+  ],
+  "original_target_set_sha256": "df9ce1fcaf6bff4797bc5a90c8d8e042da0bce3a42d8e815f57a83e6a6b0ffe6",
+  "payload_kg": 0.0,
+  "rows": [
+    {
+      "assessment": "assessed",
+      "changed_joint": null,
+      "holding": {
+        "peak_abs_nm": 2.386004655558022,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.386004655558022,
+        "q_rad": [
+          -0.05295340752976336,
+          -0.9341481598141688,
+          1.689915243094403,
+          -0.010282707833386322,
+          -0.640440081962993,
+          1.7107507696627495e-19
+        ],
+        "q_sha256": "0357d8eca999bec77801b2704e2e013603c1a4293594d5356832ae24e4d1cb35",
+        "signed_nm": [
+          -0.0,
+          2.386004655558022,
+          1.1444006605811234,
+          -0.000914544805397891,
+          0.20316290599849884,
+          -5.324429341174721e-19
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5",
+      "sign": 0,
+      "source_row_sha256": "31df7649384ba7d1b5427ccc4dc34a0ad7474971d76c835fad134bf2449d62eb",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": null,
+      "holding": {
+        "peak_abs_nm": 2.3840921033093374,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3840921033093374,
+        "q_rad": [
+          -0.049836425703636035,
+          -0.936518078304623,
+          1.690024853460539,
+          -0.009661717306767693,
+          -0.6410920109509322,
+          -1.3971651907497577e-18
+        ],
+        "q_sha256": "1e0323c732d53c7c39349103b7b70e8dc6413fe7c99597f6f84e83dde1489b61",
+        "signed_nm": [
+          -0.0,
+          2.3840921033093374,
+          1.146471455742439,
+          -0.000861897081136397,
+          0.20323131474712297,
+          1.0648858682349442e-18
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5",
+      "sign": 0,
+      "source_row_sha256": "a20423198cc8a83b2256d576e1ef05ec055b2ae6ff07267e6e625952d07a4211",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": null,
+      "holding": {
+        "peak_abs_nm": 2.3793777913735434,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3793777913735434,
+        "q_rad": [
+          -0.053061799371387094,
+          -0.9360309532406212,
+          1.6956038579688735,
+          -0.0103183704803373,
+          -0.6408934068955315,
+          -7.089584016432655e-19
+        ],
+        "q_sha256": "102155ee34727f1b836ad5c81c3ddf82423c8e4cae09d9aae5562fff0776e460",
+        "signed_nm": [
+          -0.0,
+          2.3793777913735434,
+          1.1409378181012069,
+          -0.0009149744613851088,
+          0.20308284342933808,
+          -0.0
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5",
+      "sign": 0,
+      "source_row_sha256": "63d07bf65e3ee598ae7aed94622c35604ed7f6873095edb63646393cf3ac906e",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": null,
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5",
+      "sign": 0,
+      "source_row_sha256": "b861e384e1bebaf991b9dab239b105d82371e2d8f1db99f3bb0673ed18021b36",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "holding": {
+        "peak_abs_nm": 2.3789105170614473,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3789105170614473,
+        "q_rad": [
+          -0.05483903945324356,
+          -0.9377406792267845,
+          1.694691182131152,
+          -0.0009387310872610009,
+          -0.6413214635201746,
+          2.4599682020993297e-19
+        ],
+        "q_sha256": "eec790b1561083a5179ae66ac5d1a2f481e61e61894390d1ef27b1cbc143f367",
+        "signed_nm": [
+          -0.0,
+          2.3789105170614473,
+          1.143347530507577,
+          -8.349769980727875e-05,
+          0.20316204520407066,
+          1.0648858682349442e-18
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e",
+      "sign": -1,
+      "source_row_sha256": "d9710320bbf16040b9544455822d21694350c04d32a922c8f321d83245d8341d",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "holding": {
+        "peak_abs_nm": 2.385810864102732,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.385810864102732,
+        "q_rad": [
+          -0.05265775363420812,
+          -0.935692748918303,
+          1.6888330197961148,
+          -0.0005148483908375931,
+          -0.6408390486643099,
+          -8.526157509571262e-20
+        ],
+        "q_sha256": "d1403283f583bea0a9273e702ff77693f50117e77fa62265143d3c359c0b18b9",
+        "signed_nm": [
+          -0.0,
+          2.385810864102732,
+          1.1468022169414338,
+          -4.592923359747592e-05,
+          0.20323948224238678,
+          -2.1297717364698883e-18
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e",
+      "sign": -1,
+      "source_row_sha256": "baf6856b309ca94383ba287fd0f4065b90cc68b9f555de89b8cb7fafff3ca62b",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "holding": {
+        "peak_abs_nm": 2.371492434509367,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.371492434509367,
+        "q_rad": [
+          -0.05494581316437865,
+          -0.9400235669121352,
+          1.7008956819893708,
+          -0.0009608336870374063,
+          -0.6418696321787825,
+          -1.579945336515717e-19
+        ],
+        "q_sha256": "8276e83099d4a839516b675b76141558b4c66654dc64f9b6e4e41407a545fc6d",
+        "signed_nm": [
+          -0.0,
+          2.371492434509367,
+          1.1397765336088534,
+          -8.5208906099299e-05,
+          0.2030812849585627,
+          2.1297717364698883e-18
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e",
+      "sign": -1,
+      "source_row_sha256": "0a70023a418e35336e69d0a80503a556fc3665c4237e44c618964f488e635920",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j1_base_yaw",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e",
+      "sign": -1,
+      "source_row_sha256": "8ff0321f4386b4ce765cf5cd21654eba24ae88a64582760cb819b8f11b88f4c4",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "holding": {
+        "peak_abs_nm": 2.386037397766673,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.386037397766673,
+        "q_rad": [
+          -0.0509765605285613,
+          -0.9341050073995116,
+          1.689906777908191,
+          -0.019627758716638757,
+          -0.6405922765075919,
+          -2.168574880823998e-18
+        ],
+        "q_sha256": "0fead15388b8d1b36176608521e24ad5b0e8985706462d7835804be60accac83",
+        "signed_nm": [
+          -0.0,
+          2.386037397766673,
+          1.1443609369983996,
+          -0.0017459124086467708,
+          0.2031489944127489,
+          -0.0
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256",
+      "sign": 1,
+      "source_row_sha256": "1676bba704279d12d076f04fd6b151adf5c89ff4bddc67e2acddb568be58ab26",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "holding": {
+        "peak_abs_nm": 2.3922134966178548,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3922134966178548,
+        "q_rad": [
+          -0.04876490587241143,
+          -0.932428547087927,
+          1.684519375569575,
+          -0.019173307797362003,
+          -0.6401775347563126,
+          -1.418045870569771e-18
+        ],
+        "q_sha256": "8cec36f4b1efca4bcac539c25001e8c9d40a16bafc0f030e3a1de9fc70b9c411",
+        "signed_nm": [
+          -0.0,
+          2.3922134966178548,
+          1.1477235494319964,
+          -0.0017104944226979538,
+          0.20322635768102926,
+          2.1297717364698883e-18
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256",
+      "sign": 1,
+      "source_row_sha256": "9686b52d8826f881739eb1cc2959da165dcbddc5c62c1995f2d20afd3ddee745",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "holding": {
+        "peak_abs_nm": 2.3794102553215772,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3794102553215772,
+        "q_rad": [
+          -0.051078110750306605,
+          -0.9359852840487182,
+          1.695598052062988,
+          -0.019672458634007465,
+          -0.6410565902358603,
+          -7.185542591033843e-19
+        ],
+        "q_sha256": "0ed4539b1d3ad228e7d3cfeec6e249ee5bc5616cea47407475f733d59d651fae",
+        "signed_nm": [
+          -0.0,
+          2.3794102553215772,
+          1.1408934832811757,
+          -0.0017446758127090739,
+          0.20306915761546204,
+          -1.5973288023524164e-18
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256",
+      "sign": 1,
+      "source_row_sha256": "72ce4842acb2f275a9991d2be6db91851d9ee960443a50d66ffaf76994b5d9e7",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j1_base_yaw",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256",
+      "sign": 1,
+      "source_row_sha256": "a5f9285294382267b87d4223de656913c2a3740b8e1761c13b261941d3139d61",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "holding": {
+        "peak_abs_nm": 2.3826651297296557,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3826651297296557,
+        "q_rad": [
+          -0.053005509791227715,
+          -0.9388373077872175,
+          1.6892004111902916,
+          -0.010246731175167587,
+          -0.6255948294907688,
+          1.7024103611994282e-19
+        ],
+        "q_sha256": "37635b46cf043d1076b817667ccd6ee15d92ed37b30960833e66073955abd9f3",
+        "signed_nm": [
+          -0.0,
+          2.3826651297296557,
+          1.1489493615800486,
+          -0.0008976263460634406,
+          0.20293159416072098,
+          -5.324429341174721e-19
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520",
+      "sign": -1,
+      "source_row_sha256": "7b4b523433599ddc95ef84e348d3c7e12617a5b4f7bdc6c118a2ed1c3caaea98",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "holding": {
+        "peak_abs_nm": 2.3888309210983456,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3888309210983456,
+        "q_rad": [
+          -0.05078490626515256,
+          -0.9371551337073112,
+          1.6838263360202599,
+          -0.009803390353572685,
+          -0.6252022791702158,
+          -5.666845427678254e-21
+        ],
+        "q_sha256": "a988da42f65bc61127ce6764dc163b461d892429fa990e0dcc18720caaff0fa6",
+        "signed_nm": [
+          -0.0,
+          2.3888309210983456,
+          1.1522822194659899,
+          -0.0008612720550505787,
+          0.20301498323604486,
+          1.0648858682349442e-18
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520",
+      "sign": -1,
+      "source_row_sha256": "10388c236ad992d64596750a7027cff56a44e06eab6a27d18abad354a58a130d",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "holding": {
+        "peak_abs_nm": 2.3760483732571775,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3760483732571775,
+        "q_rad": [
+          -0.05311435299506162,
+          -0.9407223370617095,
+          1.6948780855128613,
+          -0.01028239759961702,
+          -0.6260417596504013,
+          1.4470490504558018e-18
+        ],
+        "q_sha256": "ecbed1f8bd01bf8d3fdb849214433d762558be6833cadd54a3c70d08c9d2c81e",
+        "signed_nm": [
+          -0.0,
+          2.3760483732571775,
+          1.1455113126505232,
+          -0.0008981145405065253,
+          0.20284528230261015,
+          -5.324429341174721e-19
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520",
+      "sign": -1,
+      "source_row_sha256": "a91fde471d3cb542bbf07623223018188b06115459bd70b9abebdfa75454857e",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j2_shoulder",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520",
+      "sign": -1,
+      "source_row_sha256": "fc6d03eaf6f7c2e115c0e5a06b6a30ae06fc572896cca4e6eed82ee18673ed12",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "holding": {
+        "peak_abs_nm": 2.389540368628345,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.389540368628345,
+        "q_rad": [
+          -0.05289675824340501,
+          -0.9292524298243616,
+          1.6905146562065057,
+          -0.01034001044488078,
+          -0.6555966745604618,
+          -7.616026319165931e-19
+        ],
+        "q_sha256": "136d17ac406624941889b8d1e9dbb3afbcb03d5b4f095879e5b171d39d2ecb1c",
+        "signed_nm": [
+          -0.0,
+          2.389540368628345,
+          1.1397297620702376,
+          -0.0009333655521380274,
+          0.20338084071219714,
+          -2.6622146705873603e-18
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec",
+      "sign": 1,
+      "source_row_sha256": "7e379bc874487ac65eb72859599b9bad55a16162a2cdd992c527d95e4a00cd72",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "holding": {
+        "peak_abs_nm": 2.389527044005228,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.389527044005228,
+        "q_rad": [
+          -0.049719447079263984,
+          -0.9301846289657937,
+          1.689759234760428,
+          -0.009698230768421506,
+          -0.6558776339942465,
+          -1.1438759576316215e-18
+        ],
+        "q_sha256": "c7a655586491e973e83c952e2d4b9d7befa954fc75e865e306db4f378923fdab",
+        "signed_nm": [
+          -0.0,
+          2.389527044005228,
+          1.1412767608229,
+          -0.0008771624664050712,
+          0.2034236585633687,
+          5.324429341174721e-19
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec",
+      "sign": 1,
+      "source_row_sha256": "73d194f2283786da6cb836e75b39f63e98aed38da9d9f8f0eba8c58f664a9520",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "holding": {
+        "peak_abs_nm": 2.3829024453387646,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3829024453387646,
+        "q_rad": [
+          -0.053004946229586056,
+          -0.9311320215203404,
+          1.6962165394414626,
+          -0.010374877835629128,
+          -0.6560609675000493,
+          -8.808632297095447e-19
+        ],
+        "q_sha256": "c0e94bf61181f655e9a612c41b3fb6872a84b4e95ea29354ef36c8fea2214f08",
+        "signed_nm": [
+          -0.0,
+          2.3829024453387646,
+          1.1362390277838401,
+          -0.0009336583371298418,
+          0.2033072404726175,
+          -0.0
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec",
+      "sign": 1,
+      "source_row_sha256": "f2867286609ba5863fd106f84c865582c3cb1b1db675106a91d1fead44047796",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j2_shoulder",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec",
+      "sign": 1,
+      "source_row_sha256": "1cce0967b58eb508e4eb8481226a7bb99e15c07a40023911f7ad09a026cc6bfd",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "holding": {
+        "peak_abs_nm": 2.386967924607008,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.386967924607008,
+        "q_rad": [
+          -0.05295312423186503,
+          -0.9327551113478678,
+          1.6901433375960802,
+          -0.010251059693419176,
+          -0.6448290662233395,
+          4.785178496620879e-19
+        ],
+        "q_sha256": "aede6de0390b4dc5c1934b8443694501049018c7385b95f6f29294b068f0a4c2",
+        "signed_nm": [
+          -0.0,
+          2.386967924607008,
+          1.1430257533866683,
+          -0.0009156885633133915,
+          0.20322733865082368,
+          -0.0
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada",
+      "sign": -1,
+      "source_row_sha256": "b8d9038fe6f342ed85347eeddc5b3acf8e33d7e6f7c82a5dc770eb5db1ea46f2",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "holding": {
+        "peak_abs_nm": 2.3931315555468835,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3931315555468835,
+        "q_rad": [
+          -0.05073397145387767,
+          -0.9311049117372978,
+          1.6847460059886814,
+          -0.00981113902879781,
+          -0.6443316812332879,
+          3.5235924359429765e-19
+        ],
+        "q_sha256": "793b3890c82357a1bed154b3ca94cea9e13e522a120a2803f74c393f4724b752",
+        "signed_nm": [
+          -0.0,
+          2.3931315555468835,
+          1.1464227140309173,
+          -0.000878910437960397,
+          0.20330142325249162,
+          1.0648858682349442e-18
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada",
+      "sign": -1,
+      "source_row_sha256": "4f21e28966af7fdc62cbcb63e0207d566b68bf06ad2872538802356c768a016a",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "holding": {
+        "peak_abs_nm": 2.380355323762209,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.380355323762209,
+        "q_rad": [
+          -0.053062531942418785,
+          -0.9346064337138164,
+          1.6958445515172578,
+          -0.01028338594725332,
+          -0.6453840577032798,
+          1.3481073125556533e-19
+        ],
+        "q_sha256": "5ad9c8a445f91d45d132b32b26ef5211f9968fea9ea2a7455474bf67ff31b959",
+        "signed_nm": [
+          -0.0,
+          2.380355323762209,
+          1.139521050150861,
+          -0.0009159008329935306,
+          0.2031505282814844,
+          -2.1297717364698883e-18
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada",
+      "sign": -1,
+      "source_row_sha256": "fe5a0ec9f4e77323ed60147a139d43d425700c8b3bd51bf7bd3d83af522c709c",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j3_elbow",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada",
+      "sign": -1,
+      "source_row_sha256": "42f492807a936e4e27178cc3c9df50d86a899089cf1e067b12101cb7fcb6d539",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "holding": {
+        "peak_abs_nm": 2.3825308937246237,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3825308937246237,
+        "q_rad": [
+          -0.05246533841360138,
+          -0.9363083040020388,
+          1.691844781748635,
+          -0.01020147949827395,
+          -0.6381918315790124,
+          1.1040073506539954e-18
+        ],
+        "q_sha256": "aceed196fab8a24ed53d6159901dd37d7aa01697dd028d6bb2b97c1f6346abb2",
+        "signed_nm": [
+          -0.0,
+          2.3825308937246237,
+          1.1445573777987106,
+          -0.0009047776183862867,
+          0.20311509409939144,
+          2.1297717364698883e-18
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a",
+      "sign": 1,
+      "source_row_sha256": "7b9a2437ae532bd4422b38e38a4b52e1655cb3b46ba3f9388b3c71e10ae2b6b9",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "holding": {
+        "peak_abs_nm": 2.3891735349406558,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3891735349406558,
+        "q_rad": [
+          -0.05032242477944378,
+          -0.9343921310103334,
+          1.686153067671335,
+          -0.009765632139645966,
+          -0.6378052719766424,
+          9.221820116154371e-19
+        ],
+        "q_sha256": "b25217aab78292d675017249e781b89819e17b34be591f68e8f057e0add60f68",
+        "signed_nm": [
+          -0.0,
+          2.3891735349406558,
+          1.1479792839455785,
+          -0.0008687443734123571,
+          0.20319557577911934,
+          -0.0
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a",
+      "sign": 1,
+      "source_row_sha256": "a2d2c6b2bd0bf6e80897009a33b1466904ac0f183350c2b6b4e84b63473a35ab",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "holding": {
+        "peak_abs_nm": 2.375476416745916,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.375476416745916,
+        "q_rad": [
+          -0.052513101264984555,
+          -0.9384092076974277,
+          1.6978106547723533,
+          -0.010229955714457103,
+          -0.6386244205370598,
+          7.61865067713001e-19
+        ],
+        "q_sha256": "91aeb4593395899673daed26ecb89a76935a6977dffcc0187070d64d930bfde6",
+        "signed_nm": [
+          -0.0,
+          2.375476416745916,
+          1.1410393577876776,
+          -0.0009045201940789467,
+          0.20303169873774232,
+          1.0648858682349442e-18
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a",
+      "sign": 1,
+      "source_row_sha256": "a1c645354512f8d2b4e97dc30bdf39a61612950c08ca183b8d7937c06e3e1622",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j3_elbow",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a",
+      "sign": 1,
+      "source_row_sha256": "f03871c6d4d6f6f57e54cddf842896d337854dd43a452cb141ece032b70db129",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "holding": {
+        "peak_abs_nm": 2.378132448814479,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.378132448814479,
+        "q_rad": [
+          -0.04115204250244599,
+          -0.9380611491021439,
+          1.6951186544663976,
+          -0.06197139282839062,
+          -0.6421981505937828,
+          8.247710108283333e-20
+        ],
+        "q_sha256": "b522b1626b75eeee443cb8cb383a2731fc621a789571abbf995b93e09458270f",
+        "signed_nm": [
+          -0.0,
+          2.378132448814479,
+          1.1431091248857714,
+          -0.0055145770806256005,
+          0.2029516761853899,
+          -0.0
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf",
+      "sign": -1,
+      "source_row_sha256": "a184185c2968e8071d2779a72c5fa1b7864b7129c516853bf68d002440ff1ad3",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "holding": {
+        "peak_abs_nm": 2.38518801860379,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.38518801860379,
+        "q_rad": [
+          -0.039074947434992235,
+          -0.9359453770913773,
+          1.689150254985482,
+          -0.061476069871780455,
+          -0.6416580393600754,
+          1.421051118151275e-19
+        ],
+        "q_sha256": "aefd2f73d82485e0dd28848259c9507035d4ede2aa5bb27262a7e72d47706bbc",
+        "signed_nm": [
+          -0.0,
+          2.38518801860379,
+          1.1466041398673554,
+          -0.0054864640059541815,
+          0.20303093696476035,
+          -5.324429341174721e-19
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf",
+      "sign": -1,
+      "source_row_sha256": "abea75f4889401cff339c93b17957faf9dbba5a6f060361da70a7a14581b600b",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "holding": {
+        "peak_abs_nm": 2.379850726333379,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.379850726333379,
+        "q_rad": [
+          -0.042034952175768726,
+          -0.9357528701890725,
+          1.6951649056373683,
+          -0.06215177443365643,
+          -0.6415742352495194,
+          -3.7566729020079792e-19
+        ],
+        "q_sha256": "15d0ec652f4735ad1a2f1305ac5f6984474ca8cfafe3c199e73a9bc016026fae",
+        "signed_nm": [
+          -0.0,
+          2.379850726333379,
+          1.1409431597684714,
+          -0.005513684344790295,
+          0.20288003253601017,
+          1.5973288023524164e-18
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf",
+      "sign": -1,
+      "source_row_sha256": "b150c19969166feedf752c55961d0e9df2c871441b4c785c33edabb3f99744ce",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j4_wrist_roll",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf",
+      "sign": -1,
+      "source_row_sha256": "4f6ba43ae22182231bd86a2b8f4d2c3ff38bc6d8f31662c7cfd5eef2e96f6389",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "holding": {
+        "peak_abs_nm": 2.38597928432643,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.38597928432643,
+        "q_rad": [
+          -0.06392686057590753,
+          -0.934343736476008,
+          1.6896857311479687,
+          0.04151357008933155,
+          -0.6397513419355784,
+          3.301116930881715e-19
+        ],
+        "q_sha256": "712f4e2ca8c9df837f7fefc52b9edad58928b35f9ad50d93cf6bbb021b0a5493",
+        "signed_nm": [
+          -0.0,
+          2.38597928432643,
+          1.1447037499555088,
+          0.003689289413441631,
+          0.2030600831998505,
+          7.986644011762082e-19
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e",
+      "sign": 1,
+      "source_row_sha256": "b624f804cddbf0ef246afda6082f45e7346ec7c5826d1088a366dee62325dbc4",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "holding": {
+        "peak_abs_nm": 2.3921648546559062,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3921648546559062,
+        "q_rad": [
+          -0.06166687113518026,
+          -0.9326542758795838,
+          1.684297058135616,
+          0.04189554974054179,
+          -0.6393786563972765,
+          1.66823856442912e-19
+        ],
+        "q_sha256": "3646c3a322eda3f5adb9ee48e40bcc7ff171bf8e6cef517d283bef901c9e58b1",
+        "signed_nm": [
+          -0.0,
+          2.3921648546559062,
+          1.1480535287642684,
+          0.003734288048312046,
+          0.2031351320658391,
+          2.3959932035286243e-18
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e",
+      "sign": 1,
+      "source_row_sha256": "8c233a34b4a4a489d07ec54138c4700233e7dd9a3a96af201cf7a910fb227afa",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "holding": {
+        "peak_abs_nm": 2.379353408188098,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.379353408188098,
+        "q_rad": [
+          -0.06408024960445657,
+          -0.9362263101149537,
+          1.695374019282871,
+          0.04154377299260511,
+          -0.6402057160130546,
+          3.0532167302055754e-19
+        ],
+        "q_sha256": "7303ff372ffd525a1c8317a333da1b27ecc6e8822606194746a0ce5230567a33",
+        "signed_nm": [
+          -0.0,
+          2.379353408188098,
+          1.1412419824141282,
+          0.0036809607007838928,
+          0.2029801430634499,
+          7.986644011762082e-19
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e",
+      "sign": 1,
+      "source_row_sha256": "902bf4fd8182a70f82c69ee64c303b7158ceec2fe8a903c4b5670379f07d7528",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j4_wrist_roll",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e",
+      "sign": 1,
+      "source_row_sha256": "cdb242bf74d55013fd8a623cb185f36dd52442da70caa89488626bc755a2e75e",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "holding": {
+        "peak_abs_nm": 2.400437233595452,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.400437233595452,
+        "q_rad": [
+          -0.052624621913663815,
+          -0.9145930822732095,
+          1.6914390935435484,
+          -0.010989638164469578,
+          -0.6990203329855466,
+          6.586879273460568e-20
+        ],
+        "q_sha256": "07ab5f80272c57920351b6b0f6971d9dfad9cde3ce3646ff19aafd7b10746f09",
+        "signed_nm": [
+          -0.0,
+          2.400437233595452,
+          1.12623338026919,
+          -0.0010313870897885095,
+          0.20390202614520456,
+          -1.5973288023524164e-18
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "sign": -1,
+      "source_row_sha256": "4dba64f16e6feed1ac6d0a7697c8f36a652a0ca8649a44e2fc0383afb4bf1330",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "holding": {
+        "peak_abs_nm": 2.406610209418358,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.406610209418358,
+        "q_rad": [
+          -0.05042222131514311,
+          -0.9129915804002925,
+          1.6859983522072517,
+          -0.010513537128197257,
+          -0.6983838332989715,
+          -6.900970307512601e-20
+        ],
+        "q_sha256": "eae7baf3bfc459e2a5c17141cb5ffb67b3ffa09199b8a07f38c6fe1ebb354a52",
+        "signed_nm": [
+          -0.0,
+          2.406610209418358,
+          1.129757944096418,
+          -0.000989672819168652,
+          0.20395245342213547,
+          1.5973288023524164e-18
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "sign": -1,
+      "source_row_sha256": "f062186e6952f0e2355fbd9f2ce59ca73ed6222acea7ec078d19c8bbb7ca163a",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "holding": {
+        "peak_abs_nm": 2.3938204491160686,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3938204491160686,
+        "q_rad": [
+          -0.05273021287712847,
+          -0.9163903396139916,
+          1.6971857526141798,
+          -0.011028549648329208,
+          -0.6997271039232951,
+          1.2213459633820627e-18
+        ],
+        "q_sha256": "6f3c2183e6170f17b73e6186849038978634ab222af19275c3480f7f2bed9203",
+        "signed_nm": [
+          -0.0,
+          2.3938204491160686,
+          1.1225926209944643,
+          -0.0010318788954817577,
+          0.20384937427939914,
+          -0.0
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "sign": -1,
+      "source_row_sha256": "2e68bda75a971a77d0534cdcd52c90fe568aa0c9c4c20167586a4f12b66f5727",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j5_wrist_pitch",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "sign": -1,
+      "source_row_sha256": "1a52b65805cb632b5a8e6b46a90948f81cfaf18d2df5bef3abd9243b502e72ff",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "holding": {
+        "peak_abs_nm": 2.365745528107338,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.365745528107338,
+        "q_rad": [
+          -0.05225536376207933,
+          -0.9560005778522265,
+          1.6914931231832269,
+          -0.009351086550124288,
+          -0.5815776768683827,
+          -2.3004705190147744e-19
+        ],
+        "q_sha256": "2733ce74a1846dee676f4f636f8ac742382b556c792a6f1f27280e654462e226",
+        "signed_nm": [
+          -0.0,
+          2.365745528107338,
+          1.16113237255559,
+          -0.0007790460104104565,
+          0.20210447901799086,
+          2.6622146705873603e-18
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "sign": 1,
+      "source_row_sha256": "d372f7070ece5d6b67e387b91bafe97f66a939aaf3fbce4cff33163eacef768b",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "holding": {
+        "peak_abs_nm": 2.3727426591870375,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3727426591870375,
+        "q_rad": [
+          -0.050134285286128066,
+          -0.953847541417356,
+          1.6856236373519333,
+          -0.008960187778444862,
+          -0.5813449571955982,
+          -4.455754235739691e-20
+        ],
+        "q_sha256": "ff6ba502dab89612246982ec46a72797a3ac62cf011dc48a6731584f6a5ecb17",
+        "signed_nm": [
+          -0.0,
+          2.3727426591870375,
+          1.1644591012721814,
+          -0.0007487208295263316,
+          0.20221292293356355,
+          -3.1946576047048327e-18
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "sign": 1,
+      "source_row_sha256": "c8ae475ddb6845819203f8f190cf6c6383cb69ba067ea4a1d63399b13a0fe340",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "holding": {
+        "peak_abs_nm": 2.366863393012612,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.366863393012612,
+        "q_rad": [
+          -0.05338715630135629,
+          -0.9542361008074073,
+          1.691812601706331,
+          -0.00957051774276896,
+          -0.5811343590673236,
+          -1.1548161195050295e-19
+        ],
+        "q_sha256": "bf691bf0be1e56a50dbdd2ace429ff008cb8b503391c8fef14760564cb302b81",
+        "signed_nm": [
+          -0.0,
+          2.366863393012612,
+          1.1592418204472534,
+          -0.0007952844802854494,
+          0.20202433533842967,
+          -2.1297717364698883e-18
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "sign": 1,
+      "source_row_sha256": "73b1cbeb0cefdcd914426da2213e7b33e3a0eaae7b3000c6d136cf097828f379",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j5_wrist_pitch",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "sign": 1,
+      "source_row_sha256": "dc38d94cae0aaeb70dcdc0257ab229eeaf71ec97863bdbfb87912c1d08f4f4e1",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "holding": {
+        "peak_abs_nm": 2.386004655558022,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.386004655558022,
+        "q_rad": [
+          -0.05295340752976336,
+          -0.9341481598141688,
+          1.689915243094403,
+          -0.010282707833386322,
+          -0.640440081962993,
+          -0.05
+        ],
+        "q_sha256": "8b76522c6e609056b9caf1eeb777868708cf02432053db8ce1033c92900a40ba",
+        "signed_nm": [
+          -0.0,
+          2.386004655558022,
+          1.1444006605811234,
+          -0.000914544805397891,
+          0.20316290599849884,
+          -5.324429341174721e-19
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932",
+      "sign": -1,
+      "source_row_sha256": "e06e33f212bc0708fae1cc81ce00c26813edffafd71817fb91511d955dffb4bf",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "holding": {
+        "peak_abs_nm": 2.3840921033093374,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3840921033093374,
+        "q_rad": [
+          -0.049836425703636035,
+          -0.936518078304623,
+          1.690024853460539,
+          -0.009661717306767693,
+          -0.6410920109509322,
+          -0.05
+        ],
+        "q_sha256": "48a8e60b108df6fc912dc63c17da5d3d5dc0e7eef071b171fe26c90538d5f8de",
+        "signed_nm": [
+          -0.0,
+          2.3840921033093374,
+          1.146471455742439,
+          -0.000861897081136397,
+          0.20323131474712297,
+          1.0648858682349442e-18
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932",
+      "sign": -1,
+      "source_row_sha256": "14f025ee3ec73c601ddca1a67866e2c5b50b93eef531f46621abbd0b8bd062e1",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "holding": {
+        "peak_abs_nm": 2.3793777913735434,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3793777913735434,
+        "q_rad": [
+          -0.053061799371387094,
+          -0.9360309532406212,
+          1.6956038579688735,
+          -0.0103183704803373,
+          -0.6408934068955315,
+          -0.05
+        ],
+        "q_sha256": "beeb017d130939dc1d1eec3921a7eead9f1890030d789c3d76fd813bd8b248f3",
+        "signed_nm": [
+          -0.0,
+          2.3793777913735434,
+          1.1409378181012069,
+          -0.0009149744613851088,
+          0.20308284342933808,
+          -0.0
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932",
+      "sign": -1,
+      "source_row_sha256": "9d74e82f30bd9889029565c0899108da4d86c3ac815794f73766c0f250c55e8e",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j6_tool_roll",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932",
+      "sign": -1,
+      "source_row_sha256": "f92d3b91491b0990ef36a829b50a44977bf331e85d17691d041a8361e3039cf7",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "holding": {
+        "peak_abs_nm": 2.386004655558022,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.386004655558022,
+        "q_rad": [
+          -0.05295340752976336,
+          -0.9341481598141688,
+          1.689915243094403,
+          -0.010282707833386322,
+          -0.640440081962993,
+          0.05
+        ],
+        "q_sha256": "d2febedda3483bb0218a0fd5b3e16f0654b8ddec7402288fa59f7915c31f7bc6",
+        "signed_nm": [
+          -0.0,
+          2.386004655558022,
+          1.1444006605811234,
+          -0.000914544805397891,
+          0.20316290599849884,
+          -5.324429341174721e-19
+        ]
+      },
+      "ordinal": 0,
+      "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05",
+      "sign": 1,
+      "source_row_sha256": "c1bc877c66c362ad9ec5803fe917d645b1f8ba73fdbc674d3c7a17c980173640",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "holding": {
+        "peak_abs_nm": 2.3840921033093374,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3840921033093374,
+        "q_rad": [
+          -0.049836425703636035,
+          -0.936518078304623,
+          1.690024853460539,
+          -0.009661717306767693,
+          -0.6410920109509322,
+          0.05
+        ],
+        "q_sha256": "f537d02f0460d00e1cf108db9c8b780021044ae7a7e622f7c2da70171551a9a5",
+        "signed_nm": [
+          -0.0,
+          2.3840921033093374,
+          1.146471455742439,
+          -0.000861897081136397,
+          0.20323131474712297,
+          1.0648858682349442e-18
+        ]
+      },
+      "ordinal": 1,
+      "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05",
+      "sign": 1,
+      "source_row_sha256": "cad235b38f4fe1c2bcdf3264ff764f3bbc930be2346d5cec237acd74a6cce80b",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "holding": {
+        "peak_abs_nm": 2.3793777913735434,
+        "peak_joint": "j2_shoulder",
+        "peak_signed_nm": 2.3793777913735434,
+        "q_rad": [
+          -0.053061799371387094,
+          -0.9360309532406212,
+          1.6956038579688735,
+          -0.0103183704803373,
+          -0.6408934068955315,
+          0.05
+        ],
+        "q_sha256": "598e0653277326444c9fa4a6cfe8d9465f05bc49dc756a7f5d63ee0f0f3d80fc",
+        "signed_nm": [
+          -0.0,
+          2.3793777913735434,
+          1.1409378181012069,
+          -0.0009149744613851088,
+          0.20308284342933808,
+          -0.0
+        ]
+      },
+      "ordinal": 2,
+      "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05",
+      "sign": 1,
+      "source_row_sha256": "55923f70233c473dafa5f5f75d4077494f3438f6548e93aef20151a2f9b51d20",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j6_tool_roll",
+      "holding": null,
+      "ordinal": 3,
+      "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05",
+      "sign": 1,
+      "source_row_sha256": "6e104bbea50790f789537126f7feb0cde4d0789f7f70c9011c2001ebcff984a8",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    }
+  ],
+  "schema": "daedalus.seed_gravity.v1",
+  "scope": "Gravity-only holding demand at archived converged, position-only IK postures.\n\nMinima and maxima compare the thirteen deterministic seeds independently per target.\nPeak joint means the largest absolute component of signed holding torque. The outside\nreach control retains its refusal and has no holding-demand estimate. No external\nwrench, payload, motion, actuator rating or physical feasibility is evaluated.\n",
+  "seed_step_rad": 0.05,
+  "seeds": [
+    {
+      "changed_joint": null,
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5",
+      "sign": 0
+    },
+    {
+      "changed_joint": "j1_base_yaw",
+      "delta_rad": [
+        -0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        -0.05,
+        -0.8,
+        1.4,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j1_base_yaw",
+      "delta_rad": [
+        0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.05,
+        -0.8,
+        1.4,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256",
+      "sign": 1
+    },
+    {
+      "changed_joint": "j2_shoulder",
+      "delta_rad": [
+        0.0,
+        -0.050000000000000044,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8500000000000001,
+        1.4,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j2_shoulder",
+      "delta_rad": [
+        0.0,
+        0.050000000000000044,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.75,
+        1.4,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec",
+      "sign": 1
+    },
+    {
+      "changed_joint": "j3_elbow",
+      "delta_rad": [
+        0.0,
+        0.0,
+        -0.050000000000000044,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.3499999999999999,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j3_elbow",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.050000000000000044,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.45,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a",
+      "sign": 1
+    },
+    {
+      "changed_joint": "j4_wrist_roll",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        -0.05,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        -0.05,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j4_wrist_roll",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.05,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.05,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e",
+      "sign": 1
+    },
+    {
+      "changed_joint": "j5_wrist_pitch",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.050000000000000044,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.0,
+        -0.65,
+        0.0
+      ],
+      "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j5_wrist_pitch",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.050000000000000044,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.0,
+        -0.5499999999999999,
+        0.0
+      ],
+      "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "sign": 1
+    },
+    {
+      "changed_joint": "j6_tool_roll",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.05
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.0,
+        -0.6,
+        -0.05
+      ],
+      "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j6_tool_roll",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.05
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.0,
+        -0.6,
+        0.05
+      ],
+      "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05",
+      "sign": 1
+    }
+  ],
+  "sources": {
+    "embodiment-independent-cartesian-targets-v1.json": "b29ca241e8d700801d8c9eff7ae2822b5872d12bf73c4d3a0ff085acbb881e3e",
+    "embodiment-seed-sensitivity-v1.json": "2b76bf77827b1d241ec0d4bfa7121c5f9b33527daa26c28ed95e6552c4b8e8bc"
+  },
+  "summaries": [
+    {
+      "assessed": 13,
+      "joint_signed_ranges_nm": [
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          2.365745528107338,
+          2.400437233595452
+        ],
+        [
+          1.12623338026919,
+          1.16113237255559
+        ],
+        [
+          -0.0055145770806256005,
+          0.003689289413441631
+        ],
+        [
+          0.20210447901799086,
+          0.20390202614520456
+        ],
+        [
+          -2.6622146705873603e-18,
+          2.6622146705873603e-18
+        ]
+      ],
+      "max_seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "min_seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "peak_range_nm": [
+        2.365745528107338,
+        2.400437233595452
+      ],
+      "spread_nm": 0.03469170548811418,
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ],
+      "unassessed": 0
+    },
+    {
+      "assessed": 13,
+      "joint_signed_ranges_nm": [
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          2.3727426591870375,
+          2.406610209418358
+        ],
+        [
+          1.129757944096418,
+          1.1644591012721814
+        ],
+        [
+          -0.0054864640059541815,
+          0.003734288048312046
+        ],
+        [
+          0.20221292293356355,
+          0.20395245342213547
+        ],
+        [
+          -3.1946576047048327e-18,
+          2.3959932035286243e-18
+        ]
+      ],
+      "max_seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "min_seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "peak_range_nm": [
+        2.3727426591870375,
+        2.406610209418358
+      ],
+      "spread_nm": 0.033867550231320376,
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ],
+      "unassessed": 0
+    },
+    {
+      "assessed": 13,
+      "joint_signed_ranges_nm": [
+        [
+          -0.0,
+          -0.0
+        ],
+        [
+          2.366863393012612,
+          2.3938204491160686
+        ],
+        [
+          1.1225926209944643,
+          1.1592418204472534
+        ],
+        [
+          -0.005513684344790295,
+          0.0036809607007838928
+        ],
+        [
+          0.20202433533842967,
+          0.20384937427939914
+        ],
+        [
+          -2.1297717364698883e-18,
+          2.1297717364698883e-18
+        ]
+      ],
+      "max_seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "min_seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "peak_range_nm": [
+        2.366863393012612,
+        2.3938204491160686
+      ],
+      "spread_nm": 0.026957056103456445,
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ],
+      "unassessed": 0
+    },
+    {
+      "assessed": 0,
+      "joint_signed_ranges_nm": null,
+      "peak_range_nm": null,
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ],
+      "unassessed": 13
+    }
+  ]
+}

@@ -2495,3 +2495,7 @@ The [independent target retargeter](embodiment-independent-cartesian-targets-v1.
 ## Seed sensitivity of static IK references
 
 To characterize the new independent-target interface, the [finite sensitivity archive](embodiment-seed-sensitivity-v1.json) applies paired ±0.05 rad changes to one of six joints while holding the four targets and design fixed. The 39 reachable rows pass the 1 mm position screen, and the outside-reach target is refused for every seed. This isolates numerical IK dependence on its initial joint state. It does not characterize policy initialization, observation uncertainty, a distribution of users or safe motion.
+
+## Gravity demand at accepted target postures
+
+The seed-dependent IK results also change the posture at which robot mass is held. Across each target's 13 seed cases, the shoulder peak varies by 0.026957–0.034692 N·m; it is the largest absolute joint component in all 39 accepted postures. The [paired archive](embodiment-seed-gravity-v1.json) retains six signed joint torques and leaves the outside-reach cases unassessed. This is a zero-payload static gravity model, not an actuator feasibility claim or trajectory load result.
