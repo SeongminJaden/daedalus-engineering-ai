@@ -1,0 +1,79 @@
+{
+  "schema": "daedalus.arch_base_section_cost.v1",
+  "sources": {
+    "embodiment-arch-route-stock-height-v1.json": "fb86b3abd277fb7d023f28722fe413ef4e6e5c9b438acd6911de94c1ae90391c",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0"
+  },
+  "material_file_sha256": "fc6b4db8ba280e8788b0304445064ca3526f4a14ed8268ca19ad8ed469709b3f",
+  "cases": [
+    {
+      "height_mm": 90.0,
+      "mapped_designs": {
+        "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+        "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb"
+      },
+      "section_m": {
+        "outer_width_m": 0.09,
+        "outer_height_m": 0.09,
+        "wall_thickness_m": 0.005
+      },
+      "length_m": 0.15,
+      "material_id": "alsi10mg_slm",
+      "density_kg_m3": 2670.0,
+      "youngs_modulus_pa": 70000000000.0,
+      "properties": {
+        "area_m2": 0.0016999999999999993,
+        "mass_per_m_kg_m": 4.538999999999998,
+        "blank_mass_kg": 0.6808499999999996,
+        "i_about_link_z_m4": 2.054166666666665e-06,
+        "i_about_link_y_m4": 2.054166666666665e-06,
+        "ei_about_link_z_nm2": 143791.66666666654,
+        "ei_about_link_y_nm2": 143791.66666666654
+      }
+    },
+    {
+      "height_mm": 171.5625,
+      "mapped_designs": {
+        "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+        "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb": "b478c9946b39b479fcffad29e9d2fa3fa203c02f75ce6d3249e1176c19c9d107"
+      },
+      "section_m": {
+        "outer_width_m": 0.09,
+        "outer_height_m": 0.1715625,
+        "wall_thickness_m": 0.005
+      },
+      "length_m": 0.15,
+      "material_id": "alsi10mg_slm",
+      "density_kg_m3": 2670.0,
+      "youngs_modulus_pa": 70000000000.0,
+      "properties": {
+        "area_m2": 0.0025156249999999988,
+        "mass_per_m_kg_m": 6.7167187499999965,
+        "blank_mass_kg": 1.0075078124999994,
+        "i_about_link_z_m4": 9.758378016153975e-06,
+        "i_about_link_y_m4": 3.529088541666666e-06,
+        "ei_about_link_z_nm2": 683086.4611307782,
+        "ei_about_link_y_nm2": 247036.1979166666
+      }
+    }
+  ],
+  "change": {
+    "area_m2": 0.0008156249999999995,
+    "mass_per_m_kg_m": 2.1777187499999986,
+    "blank_mass_kg": 0.3266578124999998,
+    "i_about_link_z_m4": 7.70421134948731e-06,
+    "i_about_link_y_m4": 1.4749218750000007e-06,
+    "ei_about_link_z_nm2": 539294.7944641117,
+    "ei_about_link_y_nm2": 103244.53125000006
+  },
+  "ratio": {
+    "area_m2": 1.4797794117647058,
+    "mass_per_m_kg_m": 1.4797794117647058,
+    "blank_mass_kg": 1.4797794117647058,
+    "i_about_link_z_m4": 4.750528851677395,
+    "i_about_link_y_m4": 1.7180147058823538,
+    "ei_about_link_z_nm2": 4.750528851677395,
+    "ei_about_link_y_nm2": 1.718014705882354
+  },
+  "scope": "Prismatic hollow stock using the genome material entry. Link X is longitudinal; Y is section height and Z is width. EI is linear section bending rigidity; no end interfaces, applied loads, strength, actuator sizing or assembly qualification."
+}

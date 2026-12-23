@@ -19149,3 +19149,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Changed only modeled base-column cross-section height against all 84 archived poses. The 90 mm baseline exactly reproduces the original stock pair metrics. At 165 mm, all 32 waypoint endpoints clear but eight other poses still intersect. At 171.09375 mm, two poses remain intersecting; 171.5625 mm is the first tested height that clears all 84, with a 0.04976729 mm minimum sampled gap. The transition is bracketed by 0.46875 mm.
 - The complete generator reproduced the checked-in archive byte-for-byte. Six focused height, stock and route regressions passed, including limiting-gap reconstruction. Other link pairs at the enlarged size, swept motion, structural, manufacturing and actuator feasibility remain unassessed. This is a geometric sensitivity study, not a selected build design.
+
+## 2026-12-23 KST 17:19 — mass and bending-rigidity cost of clearance
+
+- Computed the 150 mm base-column blank mass and principal-axis section properties at the 90 mm baseline and the first tested route-clear height. The modeled blank grows from 0.681 kg to 1.008 kg (+0.32666 kg, 48.0%). Section second moment rises 4.751× about link Z and 1.718× about link Y; the material and 5 mm wall gauge stay fixed.
+- Reproduced the section archive byte-for-byte and passed four focused tests, including an independent four-strip parallel-axis calculation. These are prismatic stock properties only, not loaded stiffness, strength or drive qualification.
+- Refreshed the authenticated issue list: #1/#2 remain New, #3/#4 Resolved, #5 New, #6–10 In progress, #11–17 Resolved, #18 In progress. #646 remains a DRAFT and #619 is still the latest completed job. No new organizer reply or APP host approval; no service action or chargeable run.
