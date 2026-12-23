@@ -836,6 +836,12 @@ Rechecked every nonadjacent pair at every one of the 84 recorded poses for the 1
 
 The check still omits adjacent bodies, joint and mount solids, tools, fixtures, deformation and swept motion between stored states. Reproduce the [paired archive](embodiment-arch-height-all-pairs-v1.json) with `.venv/bin/python -m projects.manipulator.embodiment_arch_height_all_pairs`; see the [method](arch-height-all-pairs-method.md).
 
+### Thin-link static response at recorded and interpolated poses
+
+Evaluated the registered tool-frame load at the 84 recorded states and 246 joint-linear quarter-point poses for both arm lengths. The 2 mm wall peaks at 49.442 kPa modeled root von Mises stress and 0.85330 µm TCP displacement on recorded poses; its interior maxima are 49.428 kPa and 0.85145 µm. The 4 mm wall peaks at 27.175 kPa and 0.46908 µm on recorded poses; its interior maxima are 27.168 kPa and 0.46807 µm.
+
+Both variants use the same 1 N tool-frame force along negative Y, offset 20 mm along tool Z from the extended TCP, and 0.05 N·m free couple about tool X. Section substitutions preserved every FK transform. All 660 zero-load controls return zero. These are linear static clamped-beam and thin-wall torsion estimates; no dynamic feedback, self-weight, material allowable, manufacturing uncertainty or physical measurement is included. See the [paired archive](embodiment-arch-interior-wrench-v1.json) and [method](arch-interior-wrench-method.md).
+
 ### Isotropic stock-growth sensitivity at the narrowest pair
 
 Applied equal-radius Euclidean ball dilation to the base-column and forearm solids at each fixed archived pose. At 24.8 µm per body, all 840 nonadjacent-pair measurements remain separated; at 24.9 µm, one base-column/forearm gap closes. The limiting archived distance is 49.76729 µm, corresponding to a calculated equal-radius threshold of 24.883645 µm per body. This is a sampled geometric envelope screen, not a manufacturing tolerance or a CAD offset-volume computation. It leaves kernel precision, process variation, adjacent bodies, interfaces, swept motion and physical assembly unverified. See the [allowance archive](embodiment-arch-stock-allowance-v1.json) and [method](arch-stock-allowance-method.md).
