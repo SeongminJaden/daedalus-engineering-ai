@@ -4550,6 +4550,14 @@ At each fixed arm length and payload, 3.5 mm is nondominated among the three sam
 
 The [versioned archive](embodiment-demo-pose-midwall-v1.json) records the paired design lineage, hashes, 780 new response evaluations and peak witnesses. Three focused tests replay the archive and check dominance and incomplete-route rejection. Reproduce with `python -m projects.manipulator.embodiment_demo_pose_midwall`. Archive SHA-256: `c4ab8573fec96a1f19a08a4760a63cf4df67969c6d375151284f488e0dc4f6a0`.
 
+### Assumed forearm wall manufacturing variation
+
+The [tolerance sensitivity archive](embodiment-demo-pose-wall-tolerance-v1.json) brackets the 3.5 mm nominal wall with assumed 3.4 and 3.6 mm scenarios (±0.10 mm). For each thickness it rebuilds the CAD-derived arm, mass/inertia and beam section, then replays the same timed task at 0 and 250 g on the short and nominal arms. The distribution is authored for sensitivity analysis; no manufactured part or measured process capability is represented.
+
+All route knots pass. At each arm length and payload the three scenarios remain nondominated across sampled shoulder torque, root stress and tip deflection: 3.4 mm has lower torque but higher stress/deflection than 3.6 mm. Short-arm mass is 302.320/310.662/318.973 g for 3.4/3.5/3.6 mm. At 0/250 g, peak torque is 2.611/3.830, 2.629/3.847 and 2.646/3.864 N·m; stress is 82.812/148.572, 81.186/145.371 and 79.653/142.354 kPa; deflection is 0.236/0.450, 0.231/0.440 and 0.226/0.430 µm. Nominal-arm mass is 343.887/353.376/362.829 g. Corresponding torque is 2.646/3.864, 2.665/3.883 and 2.684/3.903 N·m; stress 90.937/159.399, 89.211/156.035 and 87.585/152.863 kPa; deflection 0.327/0.612, 0.320/0.599 and 0.314/0.586 µm. This finite-grid prescribed-motion study does not establish actual tolerances, structural allowables, fatigue, buckling or actuator feasibility.
+
+The archive pins its 3.5 mm parent and records design and schedule hashes, 195 samples per scenario/load, accepted knots and peak witnesses. Three focused tests verify exact regeneration, design/section consistency and endpoint witness replay. Reproduce with `python -m projects.manipulator.embodiment_demo_pose_wall_tolerance`; archive SHA-256: `8376b550610990726adfc877b66fc6e0aae9581cb24d8c6ea1ee64abf35ddc52`.
+
 ### Forearm wall thickness as a paired design variable
 
 `projects.manipulator.embodiment_demo_pose_wall` rebuilds the same short and nominal forearms at 3 mm and 4 mm walls. Geometry, mass, inertia and beam section are changed together; each design re-solves all four full-pose knots to the original position/orientation tolerances and joint limits. The same 65-point joint quintic grid, timestamps, 2700 kg/m³ density and 0/250 g TCP point loads are used. These are matched prescribed motions, not re-optimized policies.
