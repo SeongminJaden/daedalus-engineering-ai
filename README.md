@@ -51,6 +51,8 @@ The [tolerance-aware follow-up](docs/physical_ai/embodiment.md#structural-scenar
 
 A [three-constraint design screen](docs/physical_ai/embodiment.md#sampled-dynamic-and-structural-design-screen) adds sampled dynamic shoulder torque to root stress and tip deflection on the same six designs and three payloads. Under example caps of 3.9 N·m, 150 kPa and 0.5 µm, only the short 3.5 mm design passes all 18 rows. These independent sampled maxima are not actuator or material ratings.
 
+A [time-aligned co-exceedance check](docs/physical_ai/embodiment.md#time-aligned-constraint-co-exceedance) uses synchronized 125 g traces to count samples where multiple limits fail together. At example limits of 3.25 N·m, 110 kPa and 0.35 µm, the nominal 3.5 and 4 mm designs have 17 and 9 triple-exceeding samples; all short designs and nominal 3 mm have zero. The other payloads remain unassessed for synchronous co-exceedance.
+
 A [paired six-dimensional pose action](docs/physical_ai/embodiment.md#single-step-six-dimensional-pose-action) applies the same authored base-frame translation and rotation to short and long forearm designs. One damped geometric-Jacobian step leaves 0.532/0.472 mm translation residual and 3.353/3.390 mrad angular residual. This is a single synthetic kinematic step, not a learned policy rollout or task-success result.
 
 A [sampled concurrent shaft-power screen](docs/physical_ai/embodiment.md#concurrent-shaft-power-on-the-held-out-arch-reference) compares 2/3 mm forearms on matched frozen teacher/clone arch trajectories. The 2 mm case has about 8.4% lower positive peak shaft power in both references, with net work closing to endpoint potential change within 1.34 nJ. These remain sampled mechanical demands, not electrical or hardware evidence.

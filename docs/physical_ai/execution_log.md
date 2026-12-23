@@ -19809,3 +19809,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Under illustrative limits of 3.9 N·m, 150 kPa and 0.5 µm, only the short 3.5 mm design passes all three loads. The short 4 mm design exceeds the torque limit despite lower structural response; all nominal designs exceed deflection. These limits are caller inputs, not motor/material ratings.
 - Three focused regressions pass, including byte-identical regeneration and schedule mismatch rejection. Archive SHA-256: `2a64a72d421f93218c39d5572be6820e7360bb47536ff38b63d853fd1078d0a4`.
 - AeroPyle has no new jobs or issue replies: 231 Monthly/0 Accumulated; jobs #731/#646 still unquoted DRAFTs; issue count 19. The 3DGS Editor still errors before file selection, matching existing report #2. APP approval is unverified. No AeroPyle/cloud operation or credit debit occurred.
+
+
+## 2026-12-24 — Time-aligned 125 g constraint co-exceedance
+
+- Verified all 1,170 rows across six 125 g design traces against their SHA-256 digests and exact three-interval × 65-index clocks. The archive provides synchronized dynamic shoulder torque, root stress and tip displacement; the 0 and 250 g cases retain only peak beam witnesses and remain unassessed.
+- With illustrative 3.25 N·m / 110 kPa / 0.35 µm limits, nominal 3.5 and 4 mm forearms have triple-exceedance counts of 17/195 and 9/195. All three short-arm designs and nominal 3 mm have zero. Counts include a shared endpoint once per interval, so they are sample occurrences, not elapsed duration.
+- Three focused tests pass, including byte-exact regeneration, synchronized clock/trace verification and changed-sample rejection. Archive SHA-256: `56d60e276df8164826f748356d1b4f95ffd2c43c93116cac1b08122ed9fe2727`.
+- AeroPyle UI still shows 231 Monthly/0 Accumulated, jobs #731/#646 as unquoted DRAFTs, and 19 issue reports with no new replies. The 3DGS Editor generic pre-file-selection error persists. APP approval remains unverified; no operation/debit/pending charge occurred.

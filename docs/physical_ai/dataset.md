@@ -1920,3 +1920,5 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 [`embodiment-pose-tolerance-filter-v1.json`](embodiment-pose-tolerance-filter-v1.json) cross-links the structural screen with archived 3.4/3.5/3.6 mm wall cases. It retains missing endpoint/load combinations as unassessed and makes no continuous-interval qualification claim; the 150 kPa/0.5 µm caps remain illustrative.
 
 [`embodiment-pose-dynamic-filter-v1.json`](embodiment-pose-dynamic-filter-v1.json) joins sampled dynamic shoulder torque, root stress and tip deflection for six designs across three payloads. It pins task, schedule, geometry and trace hashes. Each value is a separate sampled peak; scenario limits do not establish rated performance.
+
+[`embodiment-pose-coexceedance-v1.json`](embodiment-pose-coexceedance-v1.json) synchronizes the 125 g torque, stress and tip-displacement rows by interval and grid index and counts combinations of caller-limit exceedances. It preserves 0/250 g as unassessed because their beam archives do not retain complete synchronized histories.

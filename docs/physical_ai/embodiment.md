@@ -4704,3 +4704,18 @@ The [three-constraint archive](embodiment-pose-dynamic-filter-v1.json) combines 
 | Nominal, 4 mm | 3.979 N·m | 141.815 kPa | 0.541 µm | Excluded: torque and deflection |
 
 The 18 rows are paired source records; no new simulation was run. Reproduce with `python -m projects.manipulator.embodiment_pose_dynamic_filter --dynamic-torque-limit-nm 3.9 --stress-limit-pa 150000 --deflection-limit-m 5e-7` and `python -m pytest -q tests/test_embodiment_pose_dynamic_filter.py`. Limits are illustrative caller inputs, not ratings. This is a discrete synthetic development-schedule screen, not continuous-time, material or actuator qualification.
+
+### Time-aligned constraint co-exceedance
+
+The [co-exceedance archive](embodiment-pose-coexceedance-v1.json) joins the 125 g per-sample shoulder torque, beam root stress and tip displacement by exact design identity, trace digest, interval and grid index. It counts archived samples where each selected combination of caller limits is exceeded together. Shared knots at interval boundaries are counted once in each interval; counts are sample occurrences, not elapsed time or independent observations.
+
+| Design | Samples exceeding all three limits (of 195) | Torque + stress | Stress + deflection |
+|---|---:|---:|---:|
+| Short, 3 mm | 0 | 0 | 72 |
+| Short, 3.5 mm | 0 | 0 | 0 |
+| Short, 4 mm | 0 | 0 | 0 |
+| Nominal, 3 mm | 0 | 0 | 133 |
+| Nominal, 3.5 mm | 17 | 17 | 68 |
+| Nominal, 4 mm | 9 | 9 | 9 |
+
+The caller thresholds here are 3.25 N·m dynamic shoulder torque, 110 kPa root stress and 0.35 µm tip displacement. Nominal 3.5 mm has 17 samples exceeding all three limits and 68 exceeding stress plus deflection. Nominal 4 mm has 9 triple-exceeding samples; 62 samples exceed torque plus deflection, while only 9 also exceed stress. Only the 125 g archive contains all three synchronized arrays. The 0 and 250 g cases remain unassessed because they retain peak beam witnesses rather than full time histories. Reproduce with `python -m projects.manipulator.embodiment_pose_coexceedance --torque-limit-nm 3.25 --stress-limit-pa 110000 --deflection-limit-m 3.5e-7` and `python -m pytest -q tests/test_embodiment_pose_coexceedance.py`. This analysis describes one synthetic schedule and these exact 195 samples; it does not infer continuous-time violation duration or hardware behavior.
