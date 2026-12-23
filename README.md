@@ -2123,3 +2123,5 @@ A versioned training-hull gate now abstains before frozen-clone inference on 83/
 
 
 A one-axis tool-position readout sensitivity study shows the runtime gate can flip the sole in-hull development request to abstention with a +0.25 mm X offset. That result motivates explicit observation-quality and boundary testing; it is not a sensor tolerance or trajectory robustness claim ([method and archive](docs/physical_ai/embodiment.md#frozen-clone-gate-sensitivity-to-tool-position-readout-error)).
+
+Daedalus also retargets the timestamped inspection demo as a paired six-dimensional pose sequence. A carried-seed full-pose solve reaches the four authored position/orientation knots on nominal and 20 mm shorter arms; the six rest-to-rest quintic intervals pass illustrative joint-rate and acceleration caps. These are endpoint IK and joint-polynomial screens, not Cartesian inter-knot, torque or collision evidence ([method and archive](docs/physical_ai/embodiment.md#timed-full-pose-retargeting-of-the-inspection-demo)).

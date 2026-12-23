@@ -1856,3 +1856,7 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Frozen-clone gate readout-margin traces
 
 [`embodiment-demo-clone-gate-margin-v1.json`](embodiment-demo-clone-gate-margin-v1.json) retains the source gate requests and independent base-frame tool-X observation perturbations at −1.00, −0.25, 0, +0.25 and +1.00 mm. Each row stores the new request digest, signed facet statistic, gate decision and clone-response digest only when inference was issued. The separate boundary construction exercises inside, boundary and outside decisions. This archive does not model a sensor, propagate a motion or define a safe tolerance.
+
+## Timed full-pose development demonstration
+
+[`embodiment-demo-pose-schedule-v1.json`](embodiment-demo-pose-schedule-v1.json) preserves the authorized inspection-stair development demonstration's position/time knots and adds a separately identified authored base-X orientation overlay. Two design records retain each full-pose target hash, carried-seed solution, position/orientation residual, joint limits and exact rest-to-rest quintic peak joint speed/acceleration. The first solved pose is assumed as the initial state; approach motion and Cartesian motion between knots are not represented.

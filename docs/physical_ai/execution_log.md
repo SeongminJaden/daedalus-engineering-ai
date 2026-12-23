@@ -19622,3 +19622,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Issued-request counts are 7/7/1/0/0. At the sole nominal in-hull request (1.10 s), signed facet distance changes from −39.442 µm to +108.117 µm at +0.25 mm. Boundary controls at ±1 µm give opposite ±0.501268 µm statistics and instrumented tests confirm no inference on abstention.
 - This is one-axis static gate sensitivity, not measured sensor error, a Euclidean hull distance, a safe tolerance or trajectory robustness.
 - Three focused tests passed (0.71 s), including byte-exact regeneration, zero-offset parity and inference-call count. Archive SHA-256: `6eb840ecb8519b0093c8116ed974f1766290ddaada5023c032db50e283a897da`.
+
+## 2026-12-24 — Timed full-pose retargeting on the inspection demo
+
+- Reused the authorized inspection-stair development demo's four positions/timestamps and added a separately authored base-X rotation-vector overlay (0/0.03/0.06/0.09 rad). Carried-seed full-pose IK reaches every knot on nominal and 20 mm shorter forearms within 10⁻⁷ m and rad, with joint limits intact.
+- Rest-to-rest quintic interpolation over the original knot intervals gives short/nominal peak joint speed 0.448436/0.420840 rad/s and peak acceleration 3.945211/3.702433 rad/s². All six design-interval pairs pass illustrative 1 rad/s and 8 rad/s² caps.
+- The first solved pose is treated as task entry. No approach, Cartesian inter-knot error, collision, dynamic torque, rated actuator or physical evidence is claimed.
+- Three focused tests passed (0.68 s), including independent FK target checks, polynomial-extrema controls, unreachable-knot propagation and byte-exact archive regeneration. Archive SHA-256: `383b8bba5b582a3873c3178e8384198a7fbdd71dbbc3b033ebd517c4b04caff0`.
