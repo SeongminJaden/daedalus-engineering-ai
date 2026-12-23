@@ -166,6 +166,8 @@ The [closed-loop drive archive](embodiment-development-drive-feedback-v1.json) p
 
 The [drive-body archive](embodiment-development-drive-body-v1.json) pairs generic drive masses with the same three designs and task. Masses are represented as point masses at the parent link's joint origin, with the first mass fixed to ground and zero shaft inertia. Preserve the zero-mass exact-reproduction controls and retain all 18 treatment runs by design/task group. These assumed placements are simulation conditions, not measured motor mount properties or independent episodes.
 
+The [timed-pose shoulder drive archive](embodiment-demo-pose-drive-v1.json) links twelve short/nominal, 3/3.5/4 mm and 0/250 g design conditions to two sourced 48 V integrated output actuator references. It preserves separate shoulder torque and analytic speed witnesses, source-catalog hashes, and null installed-envelope/thermal-feasibility fields. Keep output-side catalog ratios separate from installed actuator limits; they are not physical measurements, common torque-speed samples, or controller-success labels.
+
 ### Sampled dynamics v1
 
 The [summary records](embodiment-dynamics-v1.jsonl) retain each source run ID, peak state and counts of assessed and unassessed states. Link full estimates by `source_row_id` to the motion record. Endpoint dynamic results are null. Preserve static holding, interior dynamic torque and terminal position decisions separately. Different update periods produce different trajectories.

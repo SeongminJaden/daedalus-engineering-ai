@@ -4558,6 +4558,14 @@ All route knots pass. At each arm length and payload the three scenarios remain 
 
 The archive pins its 3.5 mm parent and records design and schedule hashes, 195 samples per scenario/load, accepted knots and peak witnesses. Three focused tests verify exact regeneration, design/section consistency and endpoint witness replay. Reproduce with `python -m projects.manipulator.embodiment_demo_pose_wall_tolerance`; archive SHA-256: `8376b550610990726adfc877b66fc6e0aae9581cb24d8c6ea1ee64abf35ddc52`.
 
+### Separate shoulder torque and speed reference checks
+
+`projects.manipulator.embodiment_demo_pose_drive` joins the twelve matched short/nominal, 3/3.5/4 mm and 0/250 g timed-pose cases to two 48 V integrated actuator references in the sourced drivetrain catalog. The comparison uses their published output-side rated torque, published peak torque, and rated speed directly, without adding a speculative gear stage. Peak shoulder torque and analytic quintic peak speed are compared separately; their maxima do not identify one common torque–speed point.
+
+The largest sampled shoulder torque is 3.978696 N·m (nominal 4 mm, 250 g); the largest analytic shoulder speed is 0.067001 rad/s (short arm, all wall/payload cases). Relative to the separate rated values, the AK10-9 V2.0 KV60 (18 N·m, 228 rpm) sees at most 22.104% rated torque and 0.281% rated speed. The AK80-64 KV80 (48 N·m, 48 rpm) sees at most 8.289% rated torque and 1.333% rated speed. The torque and speed ratios are not a combined envelope test.
+
+These comparisons are catalog references only, not actuator feasibility. The 48 N·m and 120 N·m peak value for the AK80-64 lacks a stated duration/duty in the source; installed alignment, transmission, inverter limits, power supply, thermal duty, mount fit and physical response remain unassessed. No catalog threshold or rated speed is substituted for a full torque–speed curve. Reproduce with `python -m projects.manipulator.embodiment_demo_pose_drive`. Three tests check archive regeneration, analytic speed witnesses and output-side reference ratios. The [archive](embodiment-demo-pose-drive-v1.json) preserves the actuator-source and task hashes. SHA-256: `ff0a7979f773d9048b0e0b5e16a3b57acf94a01bd834193f67ee8635b213b7c4`.
+
 ### Forearm wall thickness as a paired design variable
 
 `projects.manipulator.embodiment_demo_pose_wall` rebuilds the same short and nominal forearms at 3 mm and 4 mm walls. Geometry, mass, inertia and beam section are changed together; each design re-solves all four full-pose knots to the original position/orientation tolerances and joint limits. The same 65-point joint quintic grid, timestamps, 2700 kg/m³ density and 0/250 g TCP point loads are used. These are matched prescribed motions, not re-optimized policies.
