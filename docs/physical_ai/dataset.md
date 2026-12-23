@@ -1860,3 +1860,7 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Timed full-pose development demonstration
 
 [`embodiment-demo-pose-schedule-v1.json`](embodiment-demo-pose-schedule-v1.json) preserves the authorized inspection-stair development demonstration's position/time knots and adds a separately identified authored base-X orientation overlay. Two design records retain each full-pose target hash, carried-seed solution, position/orientation residual, joint limits and exact rest-to-rest quintic peak joint speed/acceleration. The first solved pose is assumed as the initial state; approach motion and Cartesian motion between knots are not represented.
+
+## Inter-knot full-pose tracking samples
+
+[`embodiment-demo-pose-tracking-v1.json`](embodiment-demo-pose-tracking-v1.json) evaluates each archived joint quintic at nested 17/65/257-point grids and compares forward kinematics with the synchronous linear-position and shortest-arc SO(3) reference at the same elapsed fraction. It preserves separate interior peak position/orientation error, time, interval and grid-to-grid increase. The finite-grid refinement does not bound continuous tracking error or represent dynamic plant tracking.

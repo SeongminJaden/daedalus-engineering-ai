@@ -1,0 +1,435 @@
+{
+  "cases": [
+    {
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "intervals": [
+        {
+          "grids": [
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.0875,
+                  "value": 0.004897790447218453
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.0875,
+                  "value": 0.004006994337540411
+                }
+              },
+              "points": 17
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.265625,
+                  "increase_from_previous": 2.7114120517675658e-05,
+                  "time_s": 0.09296874999999999,
+                  "value": 0.004924904567736129
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": 0.0,
+                  "time_s": 0.0875,
+                  "value": 0.004006994337540411
+                }
+              },
+              "points": 65
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.26953125,
+                  "increase_from_previous": 8.704257191387982e-07,
+                  "time_s": 0.0943359375,
+                  "value": 0.004925774993455268
+                },
+                "position_m": {
+                  "fraction": 0.24609375,
+                  "increase_from_previous": 2.2037320421735077e-06,
+                  "time_s": 0.08613281249999999,
+                  "value": 0.004009198069582585
+                }
+              },
+              "points": 257
+            }
+          ],
+          "knot_indices": [
+            0,
+            1
+          ],
+          "sample_errors_sha256": "852fabc237b07a9ebdee355381010f9a41dbc487424a423983cdabc41e844f11",
+          "status": [
+            "accepted",
+            "accepted"
+          ],
+          "targets_sha256": [
+            "b0787dcb785e999d66296968a61f272cb568bb658f379d9de33d9e4423714d65",
+            "43c753b05ae345a163bd4331cac67ca197fe9107268e9d24d44437b60cb01404"
+          ]
+        },
+        {
+          "grids": [
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.4625,
+                  "value": 0.004893496883864751
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.4625,
+                  "value": 0.004007018106715764
+                }
+              },
+              "points": 17
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.265625,
+                  "increase_from_previous": 2.7226905212784057e-05,
+                  "time_s": 0.46953125,
+                  "value": 0.004920723789077535
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": 0.0,
+                  "time_s": 0.4625,
+                  "value": 0.004007018106715764
+                }
+              },
+              "points": 65
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.26953125,
+                  "increase_from_previous": 9.356421464832079e-07,
+                  "time_s": 0.4712890625,
+                  "value": 0.004921659431224018
+                },
+                "position_m": {
+                  "fraction": 0.24609375,
+                  "increase_from_previous": 2.189328990716277e-06,
+                  "time_s": 0.4607421875,
+                  "value": 0.00400920743570648
+                }
+              },
+              "points": 257
+            }
+          ],
+          "knot_indices": [
+            1,
+            2
+          ],
+          "sample_errors_sha256": "fc1f666c9fbab308d5fbd9d6dd3cb5958e0b8f9ea51d983bad27118b4a1f2b1e",
+          "status": [
+            "accepted",
+            "accepted"
+          ],
+          "targets_sha256": [
+            "43c753b05ae345a163bd4331cac67ca197fe9107268e9d24d44437b60cb01404",
+            "23d71d7097ded658e669efa23c7f57fb42d815d61b529c3a6c2c9368b22c8516"
+          ]
+        },
+        {
+          "grids": [
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.9375,
+                  "value": 0.004894018095213491
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.9375,
+                  "value": 0.0040055114161518645
+                }
+              },
+              "points": 17
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.265625,
+                  "increase_from_previous": 2.849932688361867e-05,
+                  "time_s": 0.9460937500000001,
+                  "value": 0.004922517422097109
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": 0.0,
+                  "time_s": 0.9375,
+                  "value": 0.0040055114161518645
+                }
+              },
+              "points": 65
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.26953125,
+                  "increase_from_previous": 1.3195158723791622e-06,
+                  "time_s": 0.9482421875,
+                  "value": 0.0049238369379694885
+                },
+                "position_m": {
+                  "fraction": 0.24609375,
+                  "increase_from_previous": 2.2214301754249627e-06,
+                  "time_s": 0.9353515625000001,
+                  "value": 0.0040077328463272895
+                }
+              },
+              "points": 257
+            }
+          ],
+          "knot_indices": [
+            2,
+            3
+          ],
+          "sample_errors_sha256": "a6f4cc9580c1e69ff556aca9f089e8d14a9d3b9eaea09325eed8b90546be5045",
+          "status": [
+            "accepted",
+            "accepted"
+          ],
+          "targets_sha256": [
+            "23d71d7097ded658e669efa23c7f57fb42d815d61b529c3a6c2c9368b22c8516",
+            "aec9d7c5182f48fe13f7f20852edf72c61abb4f1743885ddb23dea5d66913f0e"
+          ]
+        }
+      ],
+      "joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8"
+    },
+    {
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "intervals": [
+        {
+          "grids": [
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.0875,
+                  "value": 0.004866929181759376
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.0875,
+                  "value": 0.004004845210947548
+                }
+              },
+              "points": 17
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.265625,
+                  "increase_from_previous": 2.2659602569636075e-05,
+                  "time_s": 0.09296874999999999,
+                  "value": 0.004889588784329012
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": 0.0,
+                  "time_s": 0.0875,
+                  "value": 0.004004845210947548
+                }
+              },
+              "points": 65
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.265625,
+                  "increase_from_previous": 0.0,
+                  "time_s": 0.09296874999999999,
+                  "value": 0.004889588784329012
+                },
+                "position_m": {
+                  "fraction": 0.24609375,
+                  "increase_from_previous": 2.282479466800616e-06,
+                  "time_s": 0.08613281249999999,
+                  "value": 0.004007127690414349
+                }
+              },
+              "points": 257
+            }
+          ],
+          "knot_indices": [
+            0,
+            1
+          ],
+          "sample_errors_sha256": "32c679e0a29e82cbb0692b391c8eb7871dc625a1b3960990259e33107ce9f30b",
+          "status": [
+            "accepted",
+            "accepted"
+          ],
+          "targets_sha256": [
+            "b0787dcb785e999d66296968a61f272cb568bb658f379d9de33d9e4423714d65",
+            "43c753b05ae345a163bd4331cac67ca197fe9107268e9d24d44437b60cb01404"
+          ]
+        },
+        {
+          "grids": [
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.4625,
+                  "value": 0.004855629431037585
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.4625,
+                  "value": 0.004004048609869065
+                }
+              },
+              "points": 17
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.265625,
+                  "increase_from_previous": 2.16367185445843e-05,
+                  "time_s": 0.46953125,
+                  "value": 0.0048772661495821695
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": 0.0,
+                  "time_s": 0.4625,
+                  "value": 0.004004048609869065
+                }
+              },
+              "points": 65
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.265625,
+                  "increase_from_previous": 0.0,
+                  "time_s": 0.46953125,
+                  "value": 0.0048772661495821695
+                },
+                "position_m": {
+                  "fraction": 0.2421875,
+                  "increase_from_previous": 2.314976918927486e-06,
+                  "time_s": 0.458984375,
+                  "value": 0.004006363586787992
+                }
+              },
+              "points": 257
+            }
+          ],
+          "knot_indices": [
+            1,
+            2
+          ],
+          "sample_errors_sha256": "f888c8a254c8e250b1311ca4ad876b486207b93f5e5f6b06f79c60146700fee5",
+          "status": [
+            "accepted",
+            "accepted"
+          ],
+          "targets_sha256": [
+            "43c753b05ae345a163bd4331cac67ca197fe9107268e9d24d44437b60cb01404",
+            "23d71d7097ded658e669efa23c7f57fb42d815d61b529c3a6c2c9368b22c8516"
+          ]
+        },
+        {
+          "grids": [
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.9375,
+                  "value": 0.004846637322960769
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": null,
+                  "time_s": 0.9375,
+                  "value": 0.004001560759979038
+                }
+              },
+              "points": 17
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.265625,
+                  "increase_from_previous": 2.1231321156715832e-05,
+                  "time_s": 0.9460937500000001,
+                  "value": 0.004867868644117485
+                },
+                "position_m": {
+                  "fraction": 0.25,
+                  "increase_from_previous": 0.0,
+                  "time_s": 0.9375,
+                  "value": 0.004001560759979038
+                }
+              },
+              "points": 65
+            },
+            {
+              "peaks": {
+                "orientation_rad": {
+                  "fraction": 0.265625,
+                  "increase_from_previous": 0.0,
+                  "time_s": 0.9460937500000001,
+                  "value": 0.004867868644117485
+                },
+                "position_m": {
+                  "fraction": 0.2421875,
+                  "increase_from_previous": 2.4620984899678677e-06,
+                  "time_s": 0.933203125,
+                  "value": 0.004004022858469006
+                }
+              },
+              "points": 257
+            }
+          ],
+          "knot_indices": [
+            2,
+            3
+          ],
+          "sample_errors_sha256": "bae042326e8f8b91107a251f310ca238cf5949fab319ef39d884abaf09bd62ce",
+          "status": [
+            "accepted",
+            "accepted"
+          ],
+          "targets_sha256": [
+            "23d71d7097ded658e669efa23c7f57fb42d815d61b529c3a6c2c9368b22c8516",
+            "aec9d7c5182f48fe13f7f20852edf72c61abb4f1743885ddb23dea5d66913f0e"
+          ]
+        }
+      ],
+      "joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2"
+    }
+  ],
+  "demo_id": "inspection-stair-development-001",
+  "knots_sha256": "4169fed422e00c7a945adb06247bb62d08c564923d552a6995d684d9f764e967",
+  "schema": "daedalus.demo_pose_tracking.v1",
+  "scope": "Compare archived joint quintics with synchronous Cartesian and SO(3) references.\n\nThe reference position and shortest-arc rotation advance linearly in elapsed time.\nThe joints follow the parent rest-to-rest quintic. These task-space errors therefore\ninclude timing mismatch. Nested-grid increments describe finite sampling only.\n",
+  "sources": {
+    "embodiment-demo-development-v1.json": "0cbea2f36b1b6123055970db473605ea24af762bc9423aa1aab9ca5491ec0259",
+    "embodiment-demo-pose-schedule-v1.json": "383b8bba5b582a3873c3178e8384198a7fbdd71dbbc3b033ebd517c4b04caff0"
+  },
+  "split": "development"
+}

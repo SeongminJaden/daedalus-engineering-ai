@@ -19629,3 +19629,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Rest-to-rest quintic interpolation over the original knot intervals gives short/nominal peak joint speed 0.448436/0.420840 rad/s and peak acceleration 3.945211/3.702433 rad/s². All six design-interval pairs pass illustrative 1 rad/s and 8 rad/s² caps.
 - The first solved pose is treated as task entry. No approach, Cartesian inter-knot error, collision, dynamic torque, rated actuator or physical evidence is claimed.
 - Three focused tests passed (0.68 s), including independent FK target checks, polynomial-extrema controls, unreachable-knot propagation and byte-exact archive regeneration. Archive SHA-256: `383b8bba5b582a3873c3178e8384198a7fbdd71dbbc3b033ebd517c4b04caff0`.
+
+## 2026-12-24 — Inter-knot tracking of the full-pose schedule
+
+- Evaluated the archived joint quintics against synchronous linear Cartesian and shortest-arc SO(3) references on nested 17/65/257-point grids across all six design intervals. Separate position/orientation peaks, witnesses, times and refinement increments are archived.
+- All maxima occur inside intervals. At 257 points, peak short-arm error is 4.009207 mm and 4.925775 mrad; nominal is 4.007128 mm and 4.889589 mrad. The maximum 65-to-257 grid increase is 2.463 µm and 1.320 µrad.
+- These are finite-grid kinematic results with a timing mismatch in the declared references; they are not a continuous bound or dynamic/hardware tracking result.
+- Three focused tests passed (0.86 s), including exact regeneration, independent FK at peak witnesses and failure propagation. Archive SHA-256: `9fced9db71ae2002b2df083fce778db3309a4818cda1c800b393f172cb3f1579`.
