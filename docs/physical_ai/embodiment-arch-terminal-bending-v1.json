@@ -1,0 +1,259 @@
+{
+  "cases": [
+    {
+      "a_rad_s2": [
+        8.178687651700846,
+        -47.97940735749788,
+        60.486926920103635,
+        1.966155739371254,
+        7.0867225846798325,
+        -0.6301141647832588
+      ],
+      "applied_nm": [
+        0.7746719384859543,
+        1.591165388536497,
+        2.25474878918247,
+        0.04526244527915373,
+        0.5400653696430989,
+        0.00022026591698919232
+      ],
+      "beam_end_world_m": [
+        0.22655991778029272,
+        0.07759519703665194,
+        0.015623272835083739
+      ],
+      "commands_sha256": "ede1dea01201749bbda169f4919dfbffc341d24e8a657d42daabf8f1fef10272",
+      "deadline_s": 0.04864623920997542,
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "elbow_projection_error_nm": 4.884981308350689e-15,
+      "error_change_m": 1.1576023464601477e-06,
+      "estimated_goal_error_m": 0.0003912546857160044,
+      "estimated_goal_pass": true,
+      "estimated_tcp_m": [
+        0.4613242498702084,
+        0.18600055317594633,
+        0.0322189564905659
+      ],
+      "forearm_change_m": -0.02,
+      "goal_m": [
+        0.461,
+        0.186,
+        0.032
+      ],
+      "held_command_start_s": 0.025,
+      "q_rad": [
+        -0.06884968426416824,
+        -0.9647080346029756,
+        1.599414675892763,
+        -0.007748053076801258,
+        -0.29287270874772836,
+        -6.594086309574186e-06
+      ],
+      "response_sha256": "02423cfccb4c893a7031b4fcd8a6ae182c572a9a2904152ff85bac401a3fcd74",
+      "rigid_goal_error_m": 0.00039009708336954423,
+      "rigid_parity_error_m": 0.0,
+      "rigid_tcp_m": [
+        0.4613234309661353,
+        0.18600223751025302,
+        0.03221808974791604
+      ],
+      "rotation_contribution_world_m": [
+        5.611482739822392e-07,
+        -1.3151158277050383e-06,
+        6.526540545847301e-07
+      ],
+      "seed_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+      "side": "left",
+      "slope_local_rad": [
+        0.0,
+        -2.413400058938929e-06,
+        -5.58547814937808e-06
+      ],
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "tcp_lever_world_m": [
+        0.2347635131858426,
+        0.10840704047360109,
+        0.0165948169128323
+      ],
+      "translation_local_m": [
+        0.0,
+        -4.5851656228566544e-07,
+        1.9584898762175027e-07
+      ],
+      "translation_world_m": [
+        2.577557991493852e-07,
+        -3.6921847898046907e-07,
+        2.1408859527527302e-07
+      ],
+      "trial_sha256": "d12c37bd1258f06d5af9df6b9923688e9582eb5993af642c2c4dff1f29db5b34",
+      "v_rad_s": [
+        -0.02767161245022058,
+        0.10374646475807581,
+        -0.11310339011543567,
+        0.008536152967451784,
+        -0.033106059534475235,
+        -0.007511119696655725
+      ]
+    },
+    {
+      "a_rad_s2": [
+        8.052295367626181,
+        -47.02098637975735,
+        58.95623586991714,
+        3.2065726337270326,
+        2.410858390054543,
+        -1.6285708396093306
+      ],
+      "applied_nm": [
+        0.7690100257932013,
+        1.6659544781001787,
+        2.564505744633497,
+        0.0545871347860823,
+        0.5359579443815832,
+        0.0002082955204608848
+      ],
+      "beam_end_world_m": [
+        0.22537788255767344,
+        0.08308787865840465,
+        0.015461581910880033
+      ],
+      "commands_sha256": "7ecacfb6ab3eea9e31656906ed9b73503999f3deda3ef8522552b05cf69f20c6",
+      "deadline_s": 0.04864623920997542,
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "elbow_projection_error_nm": 5.773159728050814e-15,
+      "error_change_m": 1.3763842092221986e-06,
+      "estimated_goal_error_m": 0.0004025253017035249,
+      "estimated_goal_pass": true,
+      "estimated_tcp_m": [
+        0.46133585927390186,
+        0.18601291117236535,
+        0.03222149146320749
+      ],
+      "forearm_change_m": 0.0,
+      "goal_m": [
+        0.461,
+        0.186,
+        0.032
+      ],
+      "held_command_start_s": 0.025,
+      "q_rad": [
+        -0.06849560422890856,
+        -1.0564675616885104,
+        1.7142078836504584,
+        -0.009027789997312343,
+        -0.3564450881614449,
+        8.096233369367046e-05
+      ],
+      "response_sha256": "462f10abb60b8a5c48482b1ffaed7430c033909fcdb8a29b118ddb31b3574271",
+      "rigid_goal_error_m": 0.0004011489174943027,
+      "rigid_parity_error_m": 0.0,
+      "rigid_tcp_m": [
+        0.46133481487783395,
+        0.18601507234246376,
+        0.032220436557949345
+      ],
+      "rotation_contribution_world_m": [
+        6.617147933059745e-07,
+        -1.6409533726526297e-06,
+        7.615396865090798e-07
+      ],
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "side": "left",
+      "slope_local_rad": [
+        0.0,
+        -2.856454824515773e-06,
+        -6.932797414067864e-06
+      ],
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "tcp_lever_world_m": [
+        0.23595693232016052,
+        0.1029271936840591,
+        0.01675885464706931
+      ],
+      "translation_local_m": [
+        0.0,
+        -6.573575003281385e-07,
+        2.6648616298558054e-07
+      ],
+      "translation_world_m": [
+        3.8268127460581236e-07,
+        -5.202167257418698e-07,
+        2.9336557164213236e-07
+      ],
+      "trial_sha256": "ae57c69c7e0e6542d3509e805b5c34093cac9e717e519323664f2c8b2cd25622",
+      "v_rad_s": [
+        -0.02845304138773351,
+        0.10247625463246376,
+        -0.11673767660194317,
+        0.016466785819857402,
+        -0.009754168068492556,
+        -0.01558443468788985
+      ]
+    }
+  ],
+  "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+  "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+  "payload_kg": 0.125,
+  "protocol": {
+    "clamp_nm": 10,
+    "control_hz": 40,
+    "density_kg_m3": 2700,
+    "goal_tolerance_m": 0.001,
+    "gravity_base_m_s2": [
+      0.0,
+      -9.80665,
+      0.0
+    ],
+    "kd": 12,
+    "kp": 36,
+    "payloads_kg": [
+      0.0,
+      0.125,
+      0.25
+    ],
+    "plant_hz": 800,
+    "retiming_samples": 21,
+    "schedule": "Twice slower sampled minimum per paired target",
+    "tcp_local_com_m": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "schema": "daedalus.arch_terminal_bending.v1",
+  "scope": "Terminal TCP bending estimate for one archived issued arch action on two arm lengths.\n\nReplay saved torques in the rigid 800 Hz midpoint plant. At the deadline, under\nthe last held input (left limit), apply the clamped forearm's equivalent-static\ntransverse displacement and small-angle rotation to its rigid downstream chain.\nNo flex feedback, vibration, new inference or continuous-time performance claim.\n",
+  "sources": {
+    "embodiment-arch-issued-action-feedback-v1.json": "b326bdd90c0b9c0d7bdbe55386dfad811a1c22690d4acda92e6e5596dbe7ed16",
+    "embodiment-arch-issued-wall-v1.json": "97b4efe3f618a758dcc7e918feee83c9360ac335f6c2496527916e07957dae70",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0"
+  },
+  "target_name": "x+6_z+0",
+  "task": {
+    "family": "arch",
+    "split": "held_out",
+    "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+    "xyz_m": [
+      [
+        0.45,
+        0.18,
+        0.02
+      ],
+      [
+        0.455,
+        0.186,
+        0.029
+      ],
+      [
+        0.46,
+        0.186,
+        0.036
+      ],
+      [
+        0.465,
+        0.18,
+        0.041
+      ]
+    ]
+  },
+  "wall_mm": 4
+}
