@@ -127,6 +127,17 @@ The [correction archive](embodiment-clone-detour-correction-v1.json) uses achiev
 
 An already-reached target produces zero updates; an artificial 10 m target exhausts all four updates and remains outside tolerance. That unreachable control tests loop termination only. The four observed detours do not demonstrate multi-update convergence, collision-free paths, dynamic tracking or held-out transfer. Reproduce with `python -m projects.manipulator.embodiment_clone_detour_correction` and `python -m pytest -q tests/test_embodiment_clone_detour_correction.py`.
 
+### Independent Cartesian point queries
+
+The [point-query archive](embodiment-independent-point-transfer-v1.json) adds four independently authored arm-base targets, evaluated from the same archived matched start on the nominal and 20 mm shorter forearms. The checkpoint and training content are pinned. Three targets are distinct from every training site and lie inside the convex hull of the training displacement features; all six frozen-clone action pairs pass the 1 mm screen. A fourth target at (850, 180, 20) mm lies outside that hull, so the clone abstains; direct iterative IK also classifies it outside both reach bounds.
+
+| Forearm | Frozen clone error on three in-hull targets | Direct iterative IK error |
+|---|---:|---:|
+| 20 mm shorter | 0.069–0.087 mm | 0.058–0.070 mm |
+| Nominal | 0.067–0.080 mm | 0.056–0.067 mm |
+
+These are six point-query comparisons, not six episodes. Each target restarts from the shared training origin, so the common start is not novel. The distant rejection is one designed control, not statistical evidence of safe abstention. There is no path, timing, collision or physical validation. Reproduce with `python -m projects.manipulator.embodiment_independent_point_transfer` and `python -m pytest -q tests/test_embodiment_independent_point_transfer.py`.
+
 ### Separating prediction and inverse kinematics errors
 
 The [development traces](embodiment-behavior-clone-residuals-v1.json) record the desired goal, the commanded position after each policy action and the position achieved by inverse kinematics. For each move, the command minus the goal and the achieved position minus the command sum to the signed endpoint error. The table reports RMS Euclidean norms. The norms themselves need not add.

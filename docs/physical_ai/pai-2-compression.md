@@ -14039,6 +14039,8 @@ On 21 December 2026 the WEB Optimizer accepted [workcell-reuse-001.glb](workcell
 
 The run used the configuration screen only. Selecting Modeled Asset, Real-time Render, automatic quality and GLB led to a ready preflight with zero advisories. The English WEB guide asks testers to check the amount in step 05. The observed footer described charging at job start and the button read “Run Optimization” without an amount. The manual report asks for the amount or a clear indication that the next step only displays a quote. A later dialog was not inspected. No optimization or billing fault was observed.
 
+On 23 December, reopening saved draft #646 again reached Preflight & review with the same source (259.42 KB), Optimize Asset operation and GLB output. Estimated output size, reduction, runtime and credit amount were blank. The footer states “Credits are charged when the job starts”; the button remains “Run Optimization.” The existing preflight report remains unanswered. No credit-bearing action was taken.
+
 Use the existing upload for any future run. Compare decoded output with the [shared reference](workcell-reuse-001.json) and original source using the same target axes and camera rays.
 
 ### Shared mesh binding audit

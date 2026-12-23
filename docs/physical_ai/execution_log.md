@@ -18861,3 +18861,12 @@ Requeried the pinned clone at the original final target from each achieved detou
 ### 2026-12-23 KST — AeroPyle preflight and issue refresh
 
 The Jobs page still shows #646 DRAFT and #619 latest completed, with no pending charge. The #646 summary exposes no quote; Continue in Optimizer opens a blank import flow with no file selected. No file was uploaded and no job was confirmed. The WEB guide says to check credits on the Run action; the current draft therefore stays unsubmitted while the quote is unknown. The balance and APP reserve are tracked privately in `.git/daedalus-beta-budget.json`. Issue Reports still lists 17 reports; #1 and #4 are New and #17 is In progress. The Desktop guide still requires unverified APP host approval.
+
+
+### 2026-12-23 KST — Independent Cartesian point queries
+
+Evaluated four newly authored base-frame XYZ goals independently from one archived matched start on nominal and 20 mm shorter forearms, with no trajectory replay or fitting. Training content, checkpoint, action contract, designs, starts and each goal are hash-linked; the three near targets differ from all training sites and sit inside the displacement-feature convex hull. All six clone updates pass within 1 mm (0.0666–0.0870 mm); paired direct iterative IK reaches those same six targets (0.0563–0.0703 mm). The far (850, 180, 20) mm query lies outside the learned displacement hull; the clone returns no action and direct IK reports outside both reach bounds. Two focused tests pass for point order invariance and rejection of a training site or duplicate. The shared start is a training origin, and the evaluation remains one synthetic static target set rather than held-out episodes, a path, collision check or physical result.
+
+### 2026-12-23 KST — AeroPyle preflight and report-status refresh
+
+The authenticated preflight for saved draft #646 shows no estimated output size, reduction, runtime or credit amount. Its footer says credits are charged when the job starts; the visible control is “Run Optimization.” The existing preflight issue #1 is unanswered. No run, upload or debit was made. Live Issue Reports still lists 17 reports: #1 and #4 New; #5–9 and #17 In progress; #2–3 and #10–16 Resolved. The December 22 confirmation emails for #346, #356, #388, #390 and #396 remain consistent with their resolved statuses. APP approval is still required by the Desktop guide and remains unverified; no APP run was attempted.
