@@ -19347,3 +19347,24 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Applied the previous Jacobian counterstep once to each of its 72 fixed joint states, recomputing FK and the static tool-wrench beam response at the updated rigid pose. The corrected virtual loaded TCP lies 0.191–0.860 pm from its original rigid FK position; all joint states remain within limits.
 - Total loaded target error improves in 0/36 clone states and 9/36 direct-IK states. The clone error rises by 0.184–0.666 µm; across direct IK it changes by −0.678 to +0.737 µm. The original elastic deflection can offset intrinsic tracking error, so cancellation is not a general accuracy objective. This remains a one-step fixed-state beam estimate without trajectory, dynamic, collision or hardware evidence.
 - Focused regression passed (1 test, 4.93 s) with byte-exact archive regeneration, all 72 load recomputations and zero/near-zero controls. Archive SHA-256: `ea53eafabcf9d278e3e7ee61578e5ca116e1373c79800b63ac6cc54edeb6bf0d`. WEB report state and account balance are unchanged; no chargeable operation. APP approval remains unverified with its 100-credit allocation held.
+
+
+
+## 2026-12-23 — Bounded local minimization of loaded target error
+
+- Minimized the recomputed static loaded TCP objective `||FK(q) + d(q) - goal||` for all 72 matched states. A damped rigid Jacobian proposes updates; a backtracking line search accepts only strict decreases. Three steps per case, each capped at 0.25 mrad, remain within joint limits.
+- All 72 final errors are lower than both the original loaded error and the prior unconditional counterstep. Clone error falls from 92.162–124.997 µm to 0.0708–0.1767 µm; direct IK from 0.380–93.614 µm to <0.000001–0.1096 µm. Nine cases reach the 1 pm numerical stop; 63 exhaust the step budget. Zero/near-zero-load at-target controls are no-ops. This is a static local optimizer with no policy adaptation, actuator/stress limit, dynamics, collision or hardware evidence.
+- Two focused tests passed (5.86 s), including byte-exact reproduction, strict descent, joint limits, no-op controls, forced no-descent and invalid initial joints. Archive SHA-256: `8dd9fb0856496f2b364b48ea6327cfd5f517738d798306a44b03724bca64ae2b`. AeroPyle remains read-only; WEB editor retest failed before file selection; no upload, job or debit. APP approval unverified and its 100-credit reserve intact.
+
+
+
+## 2026-12-23 — Bounded local minimization of loaded target error
+
+- Minimized the recomputed static loaded TCP objective `||FK(q) + d(q) - goal||` for all 72 matched states. A damped rigid Jacobian proposes updates; backtracking accepts only strict decreases. Three steps per case, each capped at 0.25 mrad, remain within joint limits.
+- All 72 final errors are lower than both the original loaded error and the prior unconditional counterstep. Clone error falls from 92.162–124.997 µm to 0.0708–0.1767 µm; direct IK from 0.380–93.614 µm to <0.000001–0.1096 µm. Nine cases reach the 1 pm numerical stop; 63 exhaust the step budget. Zero/near-zero-load at-target controls are no-ops. This is a static local optimizer with no policy adaptation, actuator/stress limit, dynamics, collision or hardware evidence.
+- Two focused tests passed (5.86 s), including byte-exact reproduction, strict descent, joint limits, no-op controls, forced no-descent and invalid initial joints. Archive SHA-256: `8dd9fb0856496f2b364b48ea6327cfd5f517738d798306a44b03724bca64ae2b`. AeroPyle remains read-only; WEB editor retest failed before file selection; no upload, job or debit. APP approval unverified and its 100-credit reserve intact.
+
+## 2026-12-23 — AeroPyle WEB 3DGS Editor post-update retest
+
+- After the official 2026-12-18 notice stated that 3DGS Editor saves use no WEB credits, reopened the signed-in 3DGS Editor once with no file selected. The entry still shows “Something went wrong” before file selection; one “Try again” retry reproduces the same state. The pre-existing issue report #2 remains the single report for this failure; no duplicate was submitted.
+- No file upload, editor save, job or credit debit. The account still displays 231 Monthly and 0 Accumulated; its history has 25 transactions. The latest visible historical Optimizer usage is −3 credits, which is not a quote for the separate complex-workcell-002 draft. Its preflight remains unquoted and unstarted. APP approval remains unverified and its 100-credit reserve intact.
