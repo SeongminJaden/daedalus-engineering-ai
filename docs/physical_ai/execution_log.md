@@ -19087,3 +19087,16 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 - A single exact-goal displacement update passes 0/16 and a single clone update also passes 0/16. Each first joint-vector update reaches its 0.20 rad norm cap; no joint limit is hit. Holding the first policy setpoint fixed reaches 16/16 after 3–9 updates (0.142–0.798 mm final error). Fresh clone inference at each update also reaches 16/16 after 3–9 updates (0.003–0.859 mm), with no pass-count improvement. This points to one-step joint-update truncation as the immediate failure for these local states, not substantial TCP/action misalignment. It is not a sequential route, timed/dynamic or hardware result.
 - Two focused diagnostic tests pass (0.86 s) and generated archive matches byte-for-byte. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_action_diagnostic`; archive SHA-256 `dc309d265e58f7a26e0ffd44566a84549cd980df8a7f494ef467c6d8b0305d84`.
 - AeroPyle remains read-only: latest verified balance 231 monthly, #646 DRAFT without a quote, 17 issue reports; no upload, charge or cloud launch. APP entitlement/host approval remains unverified and its 100-credit reserve is intact.
+
+
+## 2026-12-23 KST 14:59 — APP entitlement and host requirement review
+
+- Luma event page shows a confirmed attendee registration, but the visible page does not show the selected APP/WEB track. The official Download page and Desktop guide explicitly require APP host approval; no approval signal is visible. The APP requirement remains unverified, not denied.
+- Current Luma and official Download page specify APP minimum Ubuntu 24.04 x86-64, 12 CPU cores/24 threads, 64 GB RAM, NVIDIA GPU with 16 GB VRAM, driver 570.26+, 1 TB workspace and internet; recommended 16 cores/32 threads, 128 GB RAM, 32 GB VRAM and R580 LTS. The Desktop Notion page edited Dec 8 lists GPU minimum/recommended but omits the CPU/RAM rows, so cloud screening should use the stricter live published page.
+- No cloud provider was selected or provisioned, no terms were accepted and no AeroPyle credits were spent. Keep the 100-credit APP reserve and the <code>#646</code> draft hold. Luma defines ranking over combined valid APP/WEB contributions; do not infer a separate APP rank.
+
+## 2026-12-23 KST 14:59 — Held-out TCP joint-vector step-budget sweep
+
+- Swept 0.10, 0.20 and 0.30 rad DLS joint-vector norm caps across the same 16 corrected-TCP held-out local waypoint states with a 12-update budget. Fixed first-setpoint and re-queried policy modes reproduce identical pass counts and total updates at every cap.
+- Results are 12/16 passes and 158 updates per mode at 0.10 rad (worst final errors 50.321/50.324 mm); 16/16 and 93 updates at 0.20 rad (0.798/0.859 mm); 16/16 and 70 updates at 0.30 rad (0.893/0.955 mm). The smaller cap causes four timeouts; the larger cap reduces iteration count but leaves a slightly larger worst in-tolerance error. These local kinematic settings are not hardware command limits.
+- Two focused tests pass (1.15 s); evaluator output exactly matches the archive. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_step_budget`; archive SHA-256 `10299f6f2f60c0a80b1beb159082ea5995258cf191a2fc3b0eea5471b3083344`.

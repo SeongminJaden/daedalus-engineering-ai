@@ -1772,3 +1772,6 @@ The [one-step held-out TCP feedback archive](embodiment-arch-feedback-tcp-v1.jso
 
 
 The [multi-update action diagnostic](embodiment-arch-tcp-action-diagnostic-v1.json) derives 16 matched local trials from the feedback archive's pre-command states. It keeps the original held-out family and checkpoint, and compares one exact displacement update, repeated execution of the first policy setpoint, and fresh inference after each joint update. Preserve the one-update failure and its iterative controls together; these are not additional task episodes or a sequential route.
+
+
+The [joint-vector step-budget archive](embodiment-arch-tcp-step-budget-v1.json) varies only the local DLS norm cap (0.10/0.20/0.30 rad) and retains all 16 held-out waypoint states, policy/checkpoint lineage, every update and every timeout. It is a paired controller-parameter study on an existing evaluation family, not added task data, sequential route execution or actuator validation.

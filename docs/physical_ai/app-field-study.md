@@ -8,6 +8,13 @@ The primary endpoint is a finding that a GRENETA engineer can reproduce from a s
 
 The [18 December AeroPyle v0.4.1-canary10 and WEB notice](https://greneta.ai/notice/8000000001) says Desktop keeps 3D data local and uses the local GPU, while WEB does not require a local GPU; both use the same engine. It also describes camera-file inputs for 3DGS-to-mesh, automatic view selection when camera data is absent, and a 3DGS Editor save path that does not use WEB credits. These are organizer statements, not independently verified behavior. No eligible APP host approval is recorded, and this repository currently has no source 3DGS capture bundle with camera files, so no APP test or 3DGS editor test is claimed. If source capture and redistribution rights are established, prioritize a camera-present versus camera-absent comparison and preserve the original camera bundle. The no-credit editor path may be evaluated separately in WEB after confirming the exact workflow and asset; it does not authorize an optimizer job or cloud GPU use.
 
+
+## APP application and host requirements reviewed 23 December 2026
+
+The [Luma event](https://luma.com/h5lf5252) shows the account as a confirmed attendee, but its visible page does not show whether APP was selected or whether GRENETA granted Desktop host approval. The latest official download page explicitly says APP host approval is required. Treat APP eligibility as unresolved until GRENETA confirms the Desktop entitlement; an attendee RSVP alone does not establish it.
+
+The Luma event and current official download page list APP minimums of Ubuntu 24.04 LTS, x86-64, 12 CPU cores / 24 threads, 64 GB RAM, NVIDIA GPU with 16 GB VRAM and driver 570.26 or later, plus 1 TB workspace and internet. Recommended is 16 cores / 32 threads, 128 GB RAM, 32 GB VRAM and R580 LTS. The older Desktop guide table emphasizes GPU memory and does not list the CPU/RAM floor; use the stricter current public requirement when screening a cloud VM. Cloud GPU remains a separate cost from AeroPyle credits. Do not provision until the Desktop entitlement, actual provider quote/credit and the user's provider selection are verified and explicitly authorized.
+
 ## Candidate inputs
 
 Each row has a distinct question. The default workcell archive provides three sizes per row (4, 8 and 16). Sizes are controls within a family. The manifest records source measurements in metres or pixels. All geometry and images in this package are procedural and use no external assets.

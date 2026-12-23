@@ -1970,3 +1970,6 @@ The held-out TCP test now re-queries the frozen clone at every target and carrie
 
 
 A matched follow-up localizes the held-out TCP feedback miss: the first frozen-policy setpoint is within 0.112–0.197 mm of each target, but one Jacobian update reaches the 0.20 rad joint-vector norm cap and misses. Repeating the update toward that fixed setpoint reaches 16/16 in 3–9 updates; fresh inference also reaches 16/16, with no pass-count gain. This isolates a one-step actuation limit in the kinematic adapter for these states, not a policy or TCP-direction failure. See the [diagnostic archive](docs/physical_ai/embodiment-arch-tcp-action-diagnostic-v1.json) and [method](docs/physical_ai/embodiment.md#multi-update-diagnosis-of-held-out-tcp-feedback).
+
+
+Varying the local joint-vector update cap on those 16 held-out states gives 12/16 waypoint passes at 0.10 rad and 16/16 at 0.20 and 0.30 rad within 12 updates. Both fixed-setpoint and fresh-inference modes have identical pass and update counts; the larger cap reduces total updates but is not a hardware-safe command limit. See the [step-budget archive](docs/physical_ai/embodiment-arch-tcp-step-budget-v1.json) and [protocol](docs/physical_ai/embodiment.md#joint-vector-cap-sensitivity-in-held-out-tcp-feedback).

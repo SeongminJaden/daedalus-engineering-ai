@@ -4142,6 +4142,19 @@ The [feedback archive](embodiment-arch-feedback-tcp-v1.json) reruns the pinned f
 
 The [action diagnostic](embodiment-arch-tcp-action-diagnostic-v1.json) isolates the one-step miss from the preceding feedback archive by restarting each of its 16 failed corrected-TCP waypoints at the exact pre-command joint state. The frozen clone's first absolute setpoint is already 0.112–0.197 mm from the goal; its displacement differs from the exact goal vector by at most 0.032° and 0.141% in magnitude. Yet one bounded Jacobian update reaches only 0/16 goals because every initial joint-vector update reaches the 0.20 rad norm cap. Holding that first setpoint fixed and applying subsequent Jacobian updates reaches 16/16 in 3–9 updates (0.142–0.798 mm final error). Re-querying the frozen clone at each update also reaches 16/16 in 3–9 updates (0.003–0.859 mm). For these local waypoint trials, iterative IK was not the only reason the fixed-command baseline succeeded, and repeated policy inference did not improve the pass count over a fixed setpoint. This is not sequential-route execution, timing, contact, dynamics or hardware evidence. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_action_diagnostic`; two focused tests verify archive regeneration, exact first-update reproduction and fixed-command versus fresh-inference semantics.
 
+
+## Joint-vector cap sensitivity in held-out TCP feedback
+
+The [step-budget archive](embodiment-arch-tcp-step-budget-v1.json) replays the same 16 local corrected-TCP waypoint states at joint-vector norm caps of 0.10, 0.20 and 0.30 rad, with a 12-update limit. Holding the first frozen-policy setpoint fixed and re-querying the clone at each update produce identical pass counts and total update counts at all three caps.
+
+| Joint-vector cap | Goals within 1 mm | Total updates per mode | Worst final error |
+|---:|---:|---:|---:|
+| 0.10 rad | 12/16 | 158 | 50.321 mm fixed setpoint; 50.324 mm re-queried |
+| 0.20 rad | 16/16 | 93 | 0.798 mm fixed setpoint; 0.859 mm re-queried |
+| 0.30 rad | 16/16 | 70 | 0.893 mm fixed setpoint; 0.955 mm re-queried |
+
+A larger mathematical update cap reduces iteration count on these states, but it does not predict a safe or feasible robot command. Cases restart from archived states and omit velocity, acceleration, jerk, torque, collision, timing and actuator limits. Do not interpret the cap as a motor rating or select it for hardware from this screen. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_step_budget`; two focused tests verify exact 0.20 rad traces, paired feedback modes and retained timeouts.
+
 ## Held-out fixed-command TCP calibration transfer
 
 The same +20 mm local-X tool-control-point correction was tested on the registered synthetic `arch` held-out family. The evaluator replays the original frozen-clone Cartesian displacement actions as identical absolute setpoints for stale and corrected kinematic models, with iterative IK and carried joint state. All 16 stale-calibration endpoints miss the actual extended TCP target by 19.988–20.158 mm. Updating the control-point geometry in FK and IK brings all 16 within the existing 1 mm threshold (0.0147–0.1707 mm setpoint error). Training and held-out identities, source checkpoint, family split, seeds and complete pair roster are checked before evaluation; one regression injects family overlap and an omitted case to verify rejection. This supports fixed-command transfer on one previously evaluated held-out family and two registered origins, not new episodes, closed-loop adaptation, time integration, dynamics or physical tracking. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_fixed_tcp`; see the [held-out archive](embodiment-arch-fixed-tcp-v1.json).
