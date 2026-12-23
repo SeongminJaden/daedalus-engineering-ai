@@ -1851,3 +1851,8 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Frozen-clone training-hull gate traces
 
 [`embodiment-demo-clone-gate-v1.json`](embodiment-demo-clone-gate-v1.json) stores each versioned domain decision, signed facet distance, request digest and either the unchanged clone response or an explicit null abstention. It links the training archive, frozen checkpoint contract, source demonstration and paired teacher/ungated controls. The deterministic IK fallback after abstention is separately labeled and is not policy output. The archive is development-family synthetic evidence only; the finite training hull is not a safety certificate. Reproduce it with `python -m projects.manipulator.embodiment_demo_clone_gate`.
+
+
+## Frozen-clone gate readout-margin traces
+
+[`embodiment-demo-clone-gate-margin-v1.json`](embodiment-demo-clone-gate-margin-v1.json) retains the source gate requests and independent base-frame tool-X observation perturbations at −1.00, −0.25, 0, +0.25 and +1.00 mm. Each row stores the new request digest, signed facet statistic, gate decision and clone-response digest only when inference was issued. The separate boundary construction exercises inside, boundary and outside decisions. This archive does not model a sensor, propagate a motion or define a safe tolerance.

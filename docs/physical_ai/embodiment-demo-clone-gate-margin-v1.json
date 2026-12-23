@@ -1,0 +1,5138 @@
+{
+  "cases": [
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.08921056060383924,
+          "request_sha256": "59e09d7b7b00d299a1e70d39137d24b90a93f56fdf83f4dc22071e52d6a458e9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.08939465800776941,
+          "request_sha256": "ae6116a9a8784925f1716b2b0e7e91eda6ebd3f5b1c3e74b058cc4b6b79fa799",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.08945602380907947,
+          "request_sha256": "60ebe6b14f9b4e0a45ab4c3c6db02cd26bbf6f8e52738d9bcfc9a826b2a00967",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.08951738961038952,
+          "request_sha256": "bb7da1487f27ec7ddcc9004f7e8b87c6f145cda11f8c824d0442b072b5167360",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0897014870143197,
+          "request_sha256": "84639c275809cf81901f1f69abd1b8bb2da446d3b09ad00e26f20bee06348297",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.437,
+          0.231,
+          -0.054
+        ],
+        "request_sha256": "60ebe6b14f9b4e0a45ab4c3c6db02cd26bbf6f8e52738d9bcfc9a826b2a00967",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5669743046967601,
+          0.15814529958161044,
+          0.0
+        ]
+      },
+      "tick": 0,
+      "time_s": 0.0,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.08723476317840796,
+          "request_sha256": "066572961227dcfb131c3b8410c86e38a4e44aa11952ddc414669164ee6ed420",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.08741886058233815,
+          "request_sha256": "9b0de3f31ac1beccd10dd817936ec24aaac119e684b0ac20fee0662cbe3297a4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.08748022638364819,
+          "request_sha256": "42e7ff2b1787c4cf0b89bdb66f7f828124332e630565bf4023d640d83ae33b41",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.08754159218495824,
+          "request_sha256": "6df3d6a836b399c94e082d70bde8956a16f91837e7d523fc231d899f52476bb6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.08772568958888842,
+          "request_sha256": "cb30bc4a785c18e80365afad7078f4e2328cc71c65a67b3c7710bb2eb414658c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4392857142857143,
+          0.2292857142857143,
+          -0.05142857142857143
+        ],
+        "request_sha256": "42e7ff2b1787c4cf0b89bdb66f7f828124332e630565bf4023d640d83ae33b41",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5669743046967601,
+          0.15814529958161044,
+          0.0
+        ]
+      },
+      "tick": 1,
+      "time_s": 0.05,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.09656199173174006,
+          "request_sha256": "f0fd61fcd61cca483d5e96019484d2fa8121e0c8ad5e904949a4b2c47511dd14",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.09674608913567025,
+          "request_sha256": "477ddd6d993f49d334c9e6a4a932890b0a3f60bfba7d0e7792cea63a0ec42b32",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0968074549369803,
+          "request_sha256": "b9efd9d6aef4074e801b32d3d85be4a48d8bb27ceabe13bab1499707e23c3abb",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.09686882073829035,
+          "request_sha256": "a0fc77038dc93189cab8b3d47ad34ae37187b3be9b5b5286ae85813e80495464",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.09705291814222053,
+          "request_sha256": "3476940e9bda0079a4c5b6b8e7b0429cb7f219972b1c09eda512a6ae9cdc79db",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.44157142857142856,
+          0.2275714285714286,
+          -0.048857142857142856
+        ],
+        "request_sha256": "b9efd9d6aef4074e801b32d3d85be4a48d8bb27ceabe13bab1499707e23c3abb",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5636247214220579,
+          0.14834370437947714,
+          -0.028649139691619786
+        ]
+      },
+      "tick": 2,
+      "time_s": 0.1,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.09863429869735259,
+          "request_sha256": "8aa0796708780b218134f39b69f38c283c09cf9ee63abfe2f4fb3e7489543637",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.09881839610128276,
+          "request_sha256": "a6970de83c6fcf83c31a288efa1c817fa96beaea9d98cc28b43d2759c15cc80e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.09887976190259282,
+          "request_sha256": "daf1c8ec5f182e39442a21c482005c0d362d58e30b394c867f0973db38fc672f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.09894112770390287,
+          "request_sha256": "8556f9a1b34f78ba1312b65ec3b05c9583eabddf007dad3ebb0d879aabcbf3d2",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.09912522510783305,
+          "request_sha256": "314a70d1bd9fb0b869f4156f9875fa7ba7b3fcfb667c9d84890e50686477dbfd",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.44385714285714284,
+          0.22585714285714287,
+          -0.046285714285714284
+        ],
+        "request_sha256": "daf1c8ec5f182e39442a21c482005c0d362d58e30b394c867f0973db38fc672f",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5583035279940454,
+          0.1454938525522226,
+          -0.05662101834101176
+        ]
+      },
+      "tick": 3,
+      "time_s": 0.15,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.09667217484476352,
+          "request_sha256": "cbe811cdd922fd567631342269f2247eb5e48bf22fadd3173c1e523c906e6762",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.09685627224869371,
+          "request_sha256": "9f8247488300f107832a02dd5667e6fdad07a3681f01c085d6cd86a51b07e043",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.09691763805000377,
+          "request_sha256": "da05c614d1b29e064320e9fb02bce3dfb1abf478a9b91aaf31d3933c57335db9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0969790038513138,
+          "request_sha256": "c154d814840ccfd2cd90b6307563d053a5578d3e4000be249e5ba763747af1f4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.097163101255244,
+          "request_sha256": "8fa5fdb0008af3a987e16f97d23227d405595ce5dc8c79000d4e82f0eae3205e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4461428571428572,
+          0.22414285714285714,
+          -0.04371428571428571
+        ],
+        "request_sha256": "da05c614d1b29e064320e9fb02bce3dfb1abf478a9b91aaf31d3933c57335db9",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.554115398130152,
+          0.14454739084459,
+          -0.05800052576815712
+        ]
+      },
+      "tick": 4,
+      "time_s": 0.2,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.09401815006092268,
+          "request_sha256": "fb187caa1ab438208c297522b2570b7c471051cdb58deb558da84d6c4704ac34",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.09420224746485287,
+          "request_sha256": "bbc4a409c4f981a1ad4362012c3d66fbfe02b296a9fb32a60f427bdcc3611382",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.09426361326616292,
+          "request_sha256": "0a36cf221b104f42357aa04602037c7f1f1d5af7faca11b4bd4725950b7854a5",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.09432497906747297,
+          "request_sha256": "51cedf4ffe2fc53d0eed643e0805aafb7df70dcc8ec3c1d98047a078d58a9e43",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.09450907647140315,
+          "request_sha256": "277c35911902b069f151c587c970b1dc8f4f8140413a996d63130319c2acdc8f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.44842857142857145,
+          0.22242857142857142,
+          -0.04114285714285714
+        ],
+        "request_sha256": "0a36cf221b104f42357aa04602037c7f1f1d5af7faca11b4bd4725950b7854a5",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5495833616941272,
+          0.1437535419692528,
+          -0.05443705353345474
+        ]
+      },
+      "tick": 5,
+      "time_s": 0.25,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.0909870622989247,
+          "request_sha256": "30b7ea5bb5b8a1322f16a93fb9cc1916b763bc196f703ff55fdde90eb6e93045",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.09117115970285489,
+          "request_sha256": "9755726ef129dad6a272212742bdb6aeb0156566982d66afa9fa99a824222ef8",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.09123252550416494,
+          "request_sha256": "0e8a4b8dee498d8112c73063abdaa13a9c2fca6f78e9135f79a385e92d596d4b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.091293891305475,
+          "request_sha256": "e5656666b8275d23963c6dd943beffb8ad6e269f4e1fd9cc32c32c17e9e939c4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.09147798870940517,
+          "request_sha256": "60f7fa2937114a828964386123c633688c847b86d67707f3f4f3c2c7a186d901",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.45071428571428573,
+          0.22071428571428572,
+          -0.03857142857142857
+        ],
+        "request_sha256": "0e8a4b8dee498d8112c73063abdaa13a9c2fca6f78e9135f79a385e92d596d4b",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5442207019058898,
+          0.14311479583681888,
+          -0.05062104211432925
+        ]
+      },
+      "tick": 6,
+      "time_s": 0.3,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.08760095485497466,
+          "request_sha256": "288fd9b9c2e15e9d38c562c5b3dc60273dc706b1240d6751bdee9763ff5d18a0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.08778505225890483,
+          "request_sha256": "088f40574b8a2a73f85255b8d9d4cda79da8db5abc30726d560b99209c2ae90f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.08784641806021488,
+          "request_sha256": "f159794dbb6e53256ac5c8c329781e13d7ab8d12a56790b2e72625889c0f755b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.08790778386152494,
+          "request_sha256": "0f098f184c08563efe260a74c70313cde60fbffcdb8ed8fb99db4750f300e347",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.08809188126545511,
+          "request_sha256": "6037cfe242a533f8beb02a50fdd587cf01e60954c9c40b87f68b2b364fb66a5b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.453,
+          0.219,
+          -0.036
+        ],
+        "request_sha256": "f159794dbb6e53256ac5c8c329781e13d7ab8d12a56790b2e72625889c0f755b",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5380124234249086,
+          0.14263290371238688,
+          -0.04684692713275118
+        ]
+      },
+      "tick": 7,
+      "time_s": 0.35,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.08428741798174634,
+          "request_sha256": "8f38085b829c7b2f36585f4694fa160b3b7872ecdcdf33ac694d914c4f0d7a2c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.08447151538567653,
+          "request_sha256": "8c3bf484dec7a44be7fda58b652c3a96217fdb9f6fb93952d2c9e7884beebaac",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.08453288118698658,
+          "request_sha256": "78ca9ddb290a03f0b7c25acc789ad68b375d5c0a228bb04c2f4cab62de22e442",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.08459424698829662,
+          "request_sha256": "1529501fada7bf800df9ed773d120835d3b3a8bb4ad8d3d81ec3c53ec34f55fe",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.08477834439222681,
+          "request_sha256": "f893a4acbc235bb85ecc4c9f036fc29c25a51747ed83002789c03ef9db3c8175",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4547777777777778,
+          0.21766666666666667,
+          -0.033999999999999996
+        ],
+        "request_sha256": "78ca9ddb290a03f0b7c25acc789ad68b375d5c0a228bb04c2f4cab62de22e442",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5309924046366712,
+          0.14230915659386048,
+          -0.042915517584213726
+        ]
+      },
+      "tick": 8,
+      "time_s": 0.4,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.08068554635033709,
+          "request_sha256": "b9111f0891e99491d3d27ae68f116f828d3c4a782af20116ee0df4ca2ea44f20",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.08086964375426726,
+          "request_sha256": "742a525d5423648af008ea08cee97b18aea5e0d9fa8787d6a7118244b427e8a8",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.08093100955557732,
+          "request_sha256": "2e98fcc353b63ef6534a4b602df61491c1820b82d197249419a82871da824b63",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.08099237535688737,
+          "request_sha256": "9eb0bbdaa6cb295604a0f0e16e19e518d365aa0420739159c5bd75d7018b2006",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.08117647276081756,
+          "request_sha256": "cced2d1c1f8fd4cf431e78e61b4abdb75e5a9f6b4e162cb424ee15f7369aa0d6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.45655555555555555,
+          0.21633333333333332,
+          -0.032
+        ],
+        "request_sha256": "2e98fcc353b63ef6534a4b602df61491c1820b82d197249419a82871da824b63",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5231008431108749,
+          0.1421444116868641,
+          -0.03983283309133927
+        ]
+      },
+      "tick": 9,
+      "time_s": 0.45,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.07672908372076113,
+          "request_sha256": "71a1cb373e4a3207724e150c6aadc50072a1ba98ab3bfbbc669a410e1e190094",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.07691318112469132,
+          "request_sha256": "a8eb9d5dcf84ecb83fc7b8d123ef44056ec5cd04c253a84268fed3a8d1e1a6d8",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.07697454692600136,
+          "request_sha256": "e4f4784db5628ef7c68d003174e6cb8123367ef5d54ca31d53359e166e9dcb00",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.07703591272731142,
+          "request_sha256": "fbcf014dfa11f53ce32cef70a05f24c9a473a69cb0355f6197f6751af05d2f29",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0772200101312416,
+          "request_sha256": "4d636829922e296f0d515f7186d894cdffc740a5a8e89126d403adbcef4dc959",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4583333333333333,
+          0.215,
+          -0.03
+        ],
+        "request_sha256": "e4f4784db5628ef7c68d003174e6cb8123367ef5d54ca31d53359e166e9dcb00",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5144409720456978,
+          0.1421390666619668,
+          -0.03661921872765724
+        ]
+      },
+      "tick": 10,
+      "time_s": 0.5,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.07244856877906558,
+          "request_sha256": "efc4213c51d097a9218749d334f85f3a894ca45cc2f96ee3a76937c938d5f912",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.07263266618299576,
+          "request_sha256": "346fefec460373b1dc34a95698a497aa0a38604e8768d3b05a08a37ef93a2807",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.07269403198430581,
+          "request_sha256": "8853256c7fb617c5a088c2a3b1eceeac19077375d2cf46a153cebcedb90eab50",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.07275539778561586,
+          "request_sha256": "00740eb8941065d891205fe551075374964d9f7759a18b5d9891489aeb7f5a05",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.07293949518954605,
+          "request_sha256": "7618beb51304ab9637e8e93b3163fd28b83cc1edaa21bad2bbc6dc4cf10a29ea",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4601111111111111,
+          0.21366666666666667,
+          -0.027999999999999997
+        ],
+        "request_sha256": "8853256c7fb617c5a088c2a3b1eceeac19077375d2cf46a153cebcedb90eab50",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5050112512841728,
+          0.14229314765660114,
+          -0.033607002323314365
+        ]
+      },
+      "tick": 11,
+      "time_s": 0.55,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.06720940208018464,
+          "request_sha256": "ab4e0f826f34ceb9a813571a038ad65fd66257560e061de35000d3111e5293ef",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.06739349948411483,
+          "request_sha256": "7677bcbba32a2c316aeb77af53741c3bbf3444ba397f443e60079e72e31469c8",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.06745486528542487,
+          "request_sha256": "650231e2c3747799e37174a417c7f337f0afa687376de0c4036a44093df7c326",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.06751623108673492,
+          "request_sha256": "2f79419002b620ef9be2b242192489ac90a09bc78e9ba571077f41d3c1cfeab1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.06770032849066511,
+          "request_sha256": "27a9a545ce3c219cd8e0413ab08ab6e7ad20eb50dc917382b86beba13ddec3d6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4618888888888889,
+          0.21233333333333332,
+          -0.025999999999999995
+        ],
+        "request_sha256": "650231e2c3747799e37174a417c7f337f0afa687376de0c4036a44093df7c326",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4948690159660356,
+          0.14324589608313293,
+          -0.030454065500038513
+        ]
+      },
+      "tick": 12,
+      "time_s": 0.6,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.03331707652775732,
+          "request_sha256": "bd6eee16102632e40f61ccbb54ee757596c5a89e1c3ec66195afb2890a820eac",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0335011739316875,
+          "request_sha256": "b125d2afa15ad3fa7963a53d0a731cf13d55fd2eb69150e234259e42799b4fc9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.03356253973299755,
+          "request_sha256": "5f9080db3076b7223205181ae74278144f3081bf17b2aade2b1375095a62f789",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0336239055343076,
+          "request_sha256": "1478350a918bf0edd824e91ac81eb8c9d3c385ccf5f7e2fd5c88e7dfa2988e2f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.03380800293823779,
+          "request_sha256": "fb5b9f177f030371c2f3af05f4ad0c56e0632fc8034fbdb30b99908bd651f589",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.46366666666666667,
+          0.211,
+          -0.024
+        ],
+        "request_sha256": "5f9080db3076b7223205181ae74278144f3081bf17b2aade2b1375095a62f789",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.48347420500034105,
+          0.1735802325741162,
+          -0.027358174843872658
+        ]
+      },
+      "tick": 13,
+      "time_s": 0.65,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.008099091137793623,
+          "request_sha256": "561d1603925dec8c931a09af4aac8ee8fa9fe3fbaeaa79f521e8cf2010472cf6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.008283188541723805,
+          "request_sha256": "7b1711f14a792e3ef63ea6ad305599f9ee37a0bdbe75cbbf411306dfd96e71bd",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.008344554343033859,
+          "request_sha256": "efe5aad711129150334b8c0b4e0d08701e6f00f520a79eb52c105cb752c02665",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.008405920144343909,
+          "request_sha256": "0a86a2f0691b11fd4b9df2cefca7f6ef88d5c12acf4ff41edeabf5b8c37d3921",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.008590017548274095,
+          "request_sha256": "df445fb7a70a8275e745f46d22c767c9da8ee8e49959d85d4a3e76f8eb984e8f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.46544444444444444,
+          0.20966666666666667,
+          -0.022
+        ],
+        "request_sha256": "efe5aad711129150334b8c0b4e0d08701e6f00f520a79eb52c105cb752c02665",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4703908158282424,
+          0.19451499345407233,
+          -0.024465758607706056
+        ]
+      },
+      "tick": 14,
+      "time_s": 0.7,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.0016384037911782454,
+          "request_sha256": "e085ef6c6c3935112372856e72e8e3ec995c9a48eea35485e7242183b86a59b1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.002081080430794285,
+          "request_sha256": "c21efbbf13996ef241515e035d9eef14e24827cf319e083bb70bc93c4f67451b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0022286393106662763,
+          "request_sha256": "02bd7b58f32c110bf17726ba1350852ca85e5da54d41e263325d94312ed80b19",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0023761981905382674,
+          "request_sha256": "1d78ec6ae3cc29c2d64d3c67f2f0445bccb2f393739ba1412e4a95d5dae18cfa",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.002818874830154307,
+          "request_sha256": "aed59d1c53ebd5018b1d611793adcbe0b72656b972f063ab75201df04ad11ea3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4672222222222222,
+          0.20833333333333331,
+          -0.02
+        ],
+        "request_sha256": "02bd7b58f32c110bf17726ba1350852ca85e5da54d41e263325d94312ed80b19",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4651702506170872,
+          0.20953265969840373,
+          -0.02200890655082901
+        ]
+      },
+      "tick": 15,
+      "time_s": 0.75,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 1.906694251679452e-05,
+          "request_sha256": "9a975d03d60c1bac7acd4138a1d1bbcab3f22c1d727e92e0f8b44d1accd7ddf4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0004617435821328338,
+          "request_sha256": "aa115972f979eb57d904053be8f02026bf5ca552001ee160f762caa3241db784",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.000609302462004825,
+          "request_sha256": "8b87dbccc83867a57a32280eee0a7d5dfbc92ec2b6b960cd21c32a64fd43f941",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0007568613418768161,
+          "request_sha256": "f1197359ba7da6a5dd9d864277629e4e081c9d11b9aef1798a7c2b72f80a1d0e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0011995379814928554,
+          "request_sha256": "733dd21db63cd74031d4cdcae4e980820680741d9a005284aa856a52660603f0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.469,
+          0.207,
+          -0.018
+        ],
+        "request_sha256": "8b87dbccc83867a57a32280eee0a7d5dfbc92ec2b6b960cd21c32a64fd43f941",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4651702506170872,
+          0.20953265969840373,
+          -0.02200890655082901
+        ]
+      },
+      "tick": 16,
+      "time_s": 0.8,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.002153970733338897,
+          "request_sha256": "dc312fe909f78be24a963eca98daf9861fef021bf735dd9717e00e344199d060",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.002596647372954936,
+          "request_sha256": "51f25b2011eb6840e98b7991cb856df76c4daae15c29e5949c8cd01178abecf3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0027442062528269277,
+          "request_sha256": "33ac80c94c6c74e90a1f9e03a30e54e9a435ce8ee288de0c7a6240c0f4bf6b68",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.002891765132698919,
+          "request_sha256": "c613bbd9fff25451b7f370819b0c17940b19dc57b832f4f2c8bc1fda465f77c4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.003334441772314958,
+          "request_sha256": "8b82640e3bc11114e86989c83abb44ac84cfc854bbe7743c19527a9f2c8914d5",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4704545454545454,
+          0.2059090909090909,
+          -0.01636363636363636
+        ],
+        "request_sha256": "33ac80c94c6c74e90a1f9e03a30e54e9a435ce8ee288de0c7a6240c0f4bf6b68",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4689535097175411,
+          0.206984952614626,
+          -0.017967300445836255
+        ]
+      },
+      "tick": 17,
+      "time_s": 0.85,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.0008290587662522341,
+          "request_sha256": "9b5b11306f835a8537fb5d88012ba8de0b1a54f39f7ac089f00b6e833b4e361b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0012717354058682734,
+          "request_sha256": "c454ee4678532f39b2feaf0f4cf7e217ff8024541b893507bb864386009f6eed",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0014192942857402645,
+          "request_sha256": "7beb604171d6576ca7bd3cdead8dbb1a458eefbce844ea55171fa30e1546491b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0015668531656122557,
+          "request_sha256": "bdf499110a63ac182b119a0225706cefeaddf6d1603dc710273c821f6611a667",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.002009529805228295,
+          "request_sha256": "f911f94aafe83a690759f311e3acb5eeb2aa9ac8163d86fd31853eda91b7e579",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4719090909090909,
+          0.20481818181818182,
+          -0.014727272727272726
+        ],
+        "request_sha256": "7beb604171d6576ca7bd3cdead8dbb1a458eefbce844ea55171fa30e1546491b",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4689535097175411,
+          0.206984952614626,
+          -0.017967300445836255
+        ]
+      },
+      "tick": 18,
+      "time_s": 0.9,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": -0.0004958532008343961,
+          "request_sha256": "fe88be1cf2cdb33efdb90c5f62a5659f3ec63c6cfd80215db5d617e2f81fb62e",
+          "response_sha256": "899f7b4477e5dfb8f1d5b6847320d33b765ef9329263b9a1fd9ca9b6d41d2d3c",
+          "status": "issued",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": -5.3176561218356774e-05,
+          "request_sha256": "83ce552f1de3eecbd5dce81e3e9447891a79324f16a90df6a454ef293de7a9fe",
+          "response_sha256": "5c3aa05c191f13e0c5b793936eeed9403dbdea16321246bc58b223cac5ef7126",
+          "status": "issued",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 9.438231865363435e-05,
+          "request_sha256": "c972d23409b25dd33a9eca9f5865d58f59a6cdc4debbb359bf416d655f026a5b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.00024194119852562548,
+          "request_sha256": "7cba450f925bf97cd763867a5edb3ffa7b8980b98ab9269ba9bf6b641ca77f7d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0006846178381416648,
+          "request_sha256": "73fd8edbdfb2bb58fe6ca66c397923080f235aa7cad148c482dbd8752182f39a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4733636363636363,
+          0.20372727272727273,
+          -0.01309090909090909
+        ],
+        "request_sha256": "c972d23409b25dd33a9eca9f5865d58f59a6cdc4debbb359bf416d655f026a5b",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4689535097175411,
+          0.206984952614626,
+          -0.017967300445836255
+        ]
+      },
+      "tick": 19,
+      "time_s": 0.95,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.0021454887422117123,
+          "request_sha256": "3775f232406d2890b40b349fcebf75279b80fb9a94604a5b240da6333005ceb1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0025881653818277516,
+          "request_sha256": "5bab17abebb02995fdd1023f4f4617e918321d90e866e49ccb62282a078fc33a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0027357242616997427,
+          "request_sha256": "ccb2b8de28271db46988cac49088af6c1aeff76b8dfb636103f13811180ba069",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.002883283141571734,
+          "request_sha256": "d3a8b63371bc90124df3506b3a0cf68a2e0071ffeee91389956f155bed47d932",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.003325959781187773,
+          "request_sha256": "ec8e37ec423870700ad1a6790b6b6267d5d6948a8df28168cb1544742c6f8b9d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4748181818181818,
+          0.20263636363636364,
+          -0.011454545454545453
+        ],
+        "request_sha256": "ccb2b8de28271db46988cac49088af6c1aeff76b8dfb636103f13811180ba069",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4732960477264184,
+          0.20370503505713053,
+          -0.013045989663994017
+        ]
+      },
+      "tick": 20,
+      "time_s": 1.0,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.0008205767751250821,
+          "request_sha256": "aa8acd326d758605727a6fbab2dbd27fbead57917b507c7b221d81fea1b5ebe1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0012632534147411214,
+          "request_sha256": "193a612ee9a2a59c398cbf823684b859f54c7ab9ee3e03c872ae38e61b0880dc",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0014108122946131126,
+          "request_sha256": "d27d0da76bcc31acadc25a5942da6cb1c2e0690aef5ac21ee6acc9fc93f5f6a6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0015583711744851037,
+          "request_sha256": "8df18734fcbaf4bac886bd7daa24e25c3e3519f3c091305b4a00ebe9f3d65ce0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.002001047814101143,
+          "request_sha256": "b5f4598539056b8f2baa8401df439f4e21c447baf95a6a878f40be82cfcf15e6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.47627272727272724,
+          0.20154545454545456,
+          -0.009818181818181818
+        ],
+        "request_sha256": "d27d0da76bcc31acadc25a5942da6cb1c2e0690aef5ac21ee6acc9fc93f5f6a6",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4732960477264184,
+          0.20370503505713053,
+          -0.013045989663994017
+        ]
+      },
+      "tick": 21,
+      "time_s": 1.05,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": -0.0005043351919615672,
+          "request_sha256": "5311ba15794d804b1c40a36e35e9621da8792e942de7881cf44099c38cb44c5b",
+          "response_sha256": "28ffabc9c1c4ab0667a5eb18d5698c32567f25817e7549e01065e674d90b9374",
+          "status": "issued",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": -6.165855234552785e-05,
+          "request_sha256": "276a6d71f087c7bcaaa7bdb6a78d61cb5318e6ad866d3f8cfd32a55e13640c02",
+          "response_sha256": "e1ce420fa4c22226cacd4b8167fb59a8d0994e15ae9123e171d92659b897422f",
+          "status": "issued",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 8.590032752646328e-05,
+          "request_sha256": "f7d2bf2cb99464a8a879f165b623ededbf6c0bb880748c4994426421a108deff",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.00023345920739845528,
+          "request_sha256": "a199bd684a6640858d67f314e4a631f2b1121749515f01ef23535fbca1b1673a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0006761358470144946,
+          "request_sha256": "17d9d18956f0b4bc6b4947b5dd119a53fcc5ddf3fe457ced92ef59a2d2d7ce4f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4777272727272727,
+          0.20045454545454544,
+          -0.008181818181818182
+        ],
+        "request_sha256": "f7d2bf2cb99464a8a879f165b623ededbf6c0bb880748c4994426421a108deff",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4732960477264184,
+          0.20370503505713053,
+          -0.013045989663994017
+        ]
+      },
+      "tick": 22,
+      "time_s": 1.1,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.0021437794396209848,
+          "request_sha256": "a7730acec09e0335c1b9c41f8632a198374214385f8a6942044468cf5337f3d4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.002586456079237024,
+          "request_sha256": "c1cd9b878e1a0a3d3fbd6dce994d7be0c61e2ae76160d8c0d2f56c5b4860ef26",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.002734014959109015,
+          "request_sha256": "ed824d3b8a2a147011fb18f2b26db63b180f7290eec24569a0111b15bbfa84a2",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0028815738389810068,
+          "request_sha256": "ca452298efe69b471758bb02cd76bad71d3348deaa1df4ad81cbb8f1fca863aa",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.003324250478597046,
+          "request_sha256": "11d60d27f716e76bca0d6fcb705cc4ae6e957ded60715139ae9196b4cba7bec1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.47918181818181815,
+          0.19936363636363635,
+          -0.006545454545454545
+        ],
+        "request_sha256": "ed824d3b8a2a147011fb18f2b26db63b180f7290eec24569a0111b15bbfa84a2",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47765706440082045,
+          0.20043282038101895,
+          -0.008137577973507384
+        ]
+      },
+      "tick": 23,
+      "time_s": 1.15,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.0008188674725343207,
+          "request_sha256": "36878c6d11aa9ffb67b6c569c928d50ff236959ddba105a5aa99ce412d74b9a5",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.00126154411215036,
+          "request_sha256": "d0b3691219c00ae4ecf08d113785bb519bc0773b72fb38958b912706a4078dfc",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0014091029920223512,
+          "request_sha256": "99cc42a0c5f26744dd2f1621e4d8002f8604315677cab0c81a2e7b6de26bafc7",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0015566618718943423,
+          "request_sha256": "71a05ecfe27e52c57573cc4ca75a92f64fd7d5f2973a43e61ac19e5c368b02a3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0019993385115103816,
+          "request_sha256": "8eee18a750dd22922a411a02ca7d3e9c61b17bab78138ca452cbaf3b8a3ec12e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.48063636363636364,
+          0.19827272727272727,
+          -0.004909090909090908
+        ],
+        "request_sha256": "99cc42a0c5f26744dd2f1621e4d8002f8604315677cab0c81a2e7b6de26bafc7",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47765706440082045,
+          0.20043282038101895,
+          -0.008137577973507384
+        ]
+      },
+      "tick": 24,
+      "time_s": 1.2,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": -0.0005060444945523112,
+          "request_sha256": "3791f67ab718582ccd010690b34bd5335cc7ef57fe1ad91f514ed483ef0fc47b",
+          "response_sha256": "f9b5569c09cd7e037e91fcd5c6006a2529ba67d97d607e0b50a76625c8f0993f",
+          "status": "issued",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": -6.336785493627102e-05,
+          "request_sha256": "a738f961714e4549cb3a7ab7d2680e53f25feed13b32dcbdcb9a9a74fdb40931",
+          "response_sha256": "07cc93212dc3d5c3484ec96cdde84ddfbe0ded06023ef73bf05dc52ff19b08c4",
+          "status": "issued",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 8.419102493571924e-05,
+          "request_sha256": "752fede8a2a416a22e0129158ee026d10a4045b4bb4fbdb9c7837f1c363255ac",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.00023174990480771124,
+          "request_sha256": "dbf32652c2566e0ff1c17a3af2785a81e39290c7e5b44e1e58e74b9e5e8b29a7",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0006744265444237505,
+          "request_sha256": "e5606c2847933c2052bbf1801e87efa90876b51898cbf46774023f65c6a334d3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.48209090909090907,
+          0.19718181818181818,
+          -0.003272727272727271
+        ],
+        "request_sha256": "752fede8a2a416a22e0129158ee026d10a4045b4bb4fbdb9c7837f1c363255ac",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47765706440082045,
+          0.20043282038101895,
+          -0.008137577973507384
+        ]
+      },
+      "tick": 25,
+      "time_s": 1.25,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.0021419550752025994,
+          "request_sha256": "0658dd4dcb788e3a9c159062db82311aa61bb9015793094782ffd4c3fec8b674",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.002584631714818639,
+          "request_sha256": "99a398e72fc9594988dbe61402062ae9e4608d388fad4347c5b22d63aace99cd",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0027321905946906303,
+          "request_sha256": "4ea7399facc3b736f611a7ac9afd3f5e320eca283e5f8f4e71e5cc040518c588",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.002879749474562622,
+          "request_sha256": "7a12fa810fac25384f36b4f7aa0016f6064bce52ea4157c1d432618268fd0872",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.003322426114178661,
+          "request_sha256": "2b4848c37073d8791d654cf205006c013afd873a726d72d7ca957d47ee377f79",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.48354545454545456,
+          0.1960909090909091,
+          -0.0016363636363636372
+        ],
+        "request_sha256": "4ea7399facc3b736f611a7ac9afd3f5e320eca283e5f8f4e71e5cc040518c588",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.482017946384496,
+          0.19716071035496113,
+          -0.0032293085816764194
+        ]
+      },
+      "tick": 26,
+      "time_s": 1.3,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "probes": [
+        {
+          "facet_distance_m": 0.0008170431081159684,
+          "request_sha256": "056c0366117dbdfc3c14624f700189ec7f2b412725e726fdfe95887b756c94fd",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0012597197477320077,
+          "request_sha256": "9f6356f9ae6166f145855c5961c895c825da02efacd788220c567cbbc0ee4369",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0014072786276039988,
+          "request_sha256": "55e494ad3e2e3c5164d14166146d6369db23e3e46039ec1ba4df24fc02727d38",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0015548375074759904,
+          "request_sha256": "5a7fc47208b7a98167a7d13699e53897fe0b8f5e218bb8b7dab09bdbeee4d8d7",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0019975141470920297,
+          "request_sha256": "7f10127326c404e05a612633e2ac3a210dcaf6c7974bfd56a187729c1a55406c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.485,
+          0.195,
+          0.0
+        ],
+        "request_sha256": "55e494ad3e2e3c5164d14166146d6369db23e3e46039ec1ba4df24fc02727d38",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.482017946384496,
+          0.19716071035496113,
+          -0.0032293085816764194
+        ]
+      },
+      "tick": 27,
+      "time_s": 1.35,
+      "trace_sha256": "3c1120eb4362cca8c9dd96ed7fe4f3d5173f32c092557097f61f577ce1dbff23"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.09075002856493741,
+          "request_sha256": "660230b3ea30de48899e57d3a6db4ad0697b805fb1d6bdfe09ba6305c292cf62",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.09119270520455346,
+          "request_sha256": "893b0164a2557be954eb4667b76bb8eebf054caa58aab56ffb2c2942dd3ee252",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.09134026408442544,
+          "request_sha256": "a70b03d249c37d3c9ceb51ba2669522e4aaa546b2a8f97024b117ac459c14dfa",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.09148782296429743,
+          "request_sha256": "b8de6bb606a0fd80d483762e3078cf5c457d81dc1d25bef00cc9488ae7252c32",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.09193049960391347,
+          "request_sha256": "63de1b7789769a622fc6b0c46ed8a294dc3990dd70ef252219341e5787a0de40",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.437,
+          0.231,
+          -0.054
+        ],
+        "request_sha256": "a70b03d249c37d3c9ceb51ba2669522e4aaa546b2a8f97024b117ac459c14dfa",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.586352553130973,
+          0.1630933787667009,
+          0.0
+        ]
+      },
+      "tick": 0,
+      "time_s": 0.0,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.08866802404522983,
+          "request_sha256": "1e538b3fa24802b32c70514b6d6e50f31d5861914ebc858f285ee35548a7e772",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.08911070068484589,
+          "request_sha256": "6ae486c8de2116418f4889138603731e86eafbc6e36011cd42265baea55b4029",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.08925825956471786,
+          "request_sha256": "9bcdac562d91d1421170ec39acd4ac3c61fb9a859cd30ce974867ce82bde0ed4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.08940581844458986,
+          "request_sha256": "461654bdefb9b00dfdc23ef8ff941cee136162b056d826e38ba634e08f5b41b5",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.08984849508420589,
+          "request_sha256": "0a4245f503f58f60ffb76c39420865ff98b286e06800b75e838917493b86f72a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4392857142857143,
+          0.2292857142857143,
+          -0.05142857142857143
+        ],
+        "request_sha256": "9bcdac562d91d1421170ec39acd4ac3c61fb9a859cd30ce974867ce82bde0ed4",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.586352553130973,
+          0.1630933787667009,
+          0.0
+        ]
+      },
+      "tick": 1,
+      "time_s": 0.05,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.10385362465620603,
+          "request_sha256": "23c3294ccd261602c6ef52ffc564b8987852bb629bdb9ae41115231b2877fa70",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.1040377220601362,
+          "request_sha256": "f4d7ef98dbcd4dd4fdf7fe1feae00f855e29f95428b8d31c0d5c3613d855651e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.10409908786144625,
+          "request_sha256": "884edcd7334b4d00b7797a11ddf711ed7970c1c5c1edc2785f8aa69b64ac6ec7",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.10416045366275631,
+          "request_sha256": "cea568bbcf319a20ff9e0ceccfceb67262acb5ec0a3b1462b22b7e979bf53a4d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.1043445510666865,
+          "request_sha256": "80c5e1fa72047ade398c86e7102821f7cc3fad3201221356460850dd2d37c046",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.44157142857142856,
+          0.2275714285714286,
+          -0.048857142857142856
+        ],
+        "request_sha256": "884edcd7334b4d00b7797a11ddf711ed7970c1c5c1edc2785f8aa69b64ac6ec7",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5827726099431203,
+          0.1457616380716121,
+          -0.02972352222543925
+        ]
+      },
+      "tick": 2,
+      "time_s": 0.1,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.11971379864616272,
+          "request_sha256": "3d827959845ba934dce96eea91ccf2e65bd2130d068a4eeff7afade787f14478",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.1198978960500929,
+          "request_sha256": "c4b560b3868b8d17f0d08dfaf614cd882363ce7b4debbc19dff1c0b2ea4fd79b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.11995926185140296,
+          "request_sha256": "7db6934be482dc07cc8f17063274a1e1f666ce08255b7a738086ecff1a88a047",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.12002062765271301,
+          "request_sha256": "bb988838c84b5e39973170bb431d607c9bd08e8422c30ed13b0f5d4b26658e5c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.12020472505664317,
+          "request_sha256": "683618296a7a51806ce417b89b789b53b8430d2940a09f22fc91b8480409b0e2",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.44385714285714284,
+          0.22585714285714287,
+          -0.046285714285714284
+        ],
+        "request_sha256": "7db6934be482dc07cc8f17063274a1e1f666ce08255b7a738086ecff1a88a047",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5768229339827462,
+          0.12859949240678042,
+          -0.05911158099518741
+        ]
+      },
+      "tick": 3,
+      "time_s": 0.15,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.13292242413735,
+          "request_sha256": "80b32268d023c1fedcf6babc08d16e976f13c2f6d1d1ca7295b40eb808caba6e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.1331065215412802,
+          "request_sha256": "4f0962ebb8bbe43dfa4cd2248d98719842d39709a4a98beb402b3de606a28efc",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.13316788734259025,
+          "request_sha256": "1213d949d77397337ad0c571c0f19f541cb0566c74d2dc452cce668413c31259",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.1332292531439003,
+          "request_sha256": "fbda809ebe22b1201e83be360836ceb3ab6da71b3830126d5dbe0ac5ade6897a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.13341335054783046,
+          "request_sha256": "0a089287909e4ce915c645a60b165c8363a659c7ac58f35abf0e602c3361d26f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4461428571428572,
+          0.22414285714285714,
+          -0.04371428571428571
+        ],
+        "request_sha256": "1213d949d77397337ad0c571c0f19f541cb0566c74d2dc452cce668413c31259",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5723443519575331,
+          0.11164372034097356,
+          -0.05828149189915552
+        ]
+      },
+      "tick": 4,
+      "time_s": 0.2,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.14541407212756394,
+          "request_sha256": "52b68ac9492e732af43764f06bb2dd57da1f736e02e3557ab51dbe617be99c2d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.14559816953149413,
+          "request_sha256": "afe9cdebaa47c072fc7b74e92f833a7bbf87e450adb8b3e33ef996d43dff1158",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.14565953533280418,
+          "request_sha256": "56059439dd9f15f9d37e3f359ead1bd9c3923f95aacb835c70c521a9772aea10",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.14572090113411423,
+          "request_sha256": "8877bd83dc6d02142edbcf2c95b86107852395d5358c897944aa2ee2d2dbd381",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.14590499853804442,
+          "request_sha256": "1f8c9a5404971d354e8c0be5ae86b7fa0ae0046c0520094330dce488e2e6b585",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.44842857142857145,
+          0.22242857142857142,
+          -0.04114285714285714
+        ],
+        "request_sha256": "56059439dd9f15f9d37e3f359ead1bd9c3923f95aacb835c70c521a9772aea10",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5673906028153964,
+          0.09494329299116111,
+          -0.05364981812219414
+        ]
+      },
+      "tick": 5,
+      "time_s": 0.25,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.15739162421279035,
+          "request_sha256": "efebb6de4d65bc5b6a0b3bfd3a7310fdebf7436a27843129cfc2d6fe5e0c1781",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.15757572161672054,
+          "request_sha256": "f92e52417475010fd8389c40e2c33f40426b1cffd357e0f4677fcce5401c8c5c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.15763708741803056,
+          "request_sha256": "ca7a200b9876f7c8ae30d5dcc6cbeea52d42666e97bcfac844a801ec32e5f882",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.15769845321934062,
+          "request_sha256": "bcdd2d5ad01dac06b03219e12d89b3e5bc7797b5db85ac93f3b94851394a630c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.1578825506232708,
+          "request_sha256": "1d6b878843de09934510c0047598efe33f1ea30bcefafa58a74123eff2d52998",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.45071428571428573,
+          0.22071428571428572,
+          -0.03857142857142857
+        ],
+        "request_sha256": "ca7a200b9876f7c8ae30d5dcc6cbeea52d42666e97bcfac844a801ec32e5f882",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5615839002141978,
+          0.07854712337199177,
+          -0.048898480282637595
+        ]
+      },
+      "tick": 6,
+      "time_s": 0.3,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.16881948868025662,
+          "request_sha256": "d24d414b34890c176e4e74dc183100e864d201cf33d31ed52c8c6e14c988768d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.16900358608418678,
+          "request_sha256": "9f1f143a1d1ebfade95d14f48256190a31c1e9bc121810e91b4fe44d50ac05a8",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.16906495188549683,
+          "request_sha256": "8c44843c861e441b837385b752823c99ee7faf89bacc27860a4b223799f82155",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.1691263176868069,
+          "request_sha256": "7000dc4afca5d638003ba18b6be746b96d3157fd358a246b6fc025b1a18ce8bd",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.16931041509073708,
+          "request_sha256": "93a31088a59fb35b8d02c83fefcdec213ba30e4bcea1b61d5d3c697a873b29ec",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.453,
+          0.219,
+          -0.036
+        ],
+        "request_sha256": "8c44843c861e441b837385b752823c99ee7faf89bacc27860a4b223799f82155",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5549255474165277,
+          0.06250685632187172,
+          -0.044177002958919576
+        ]
+      },
+      "tick": 7,
+      "time_s": 0.35,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.1800830815579554,
+          "request_sha256": "713a5cb855d467808bdfc36ba817f662495ba4b84bf80588e23d11672a9d405d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.1802671789618856,
+          "request_sha256": "2d357e787c4ee7e0535ab015b0ea886655359994916b2079a64b9146721812ce",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.18032854476319565,
+          "request_sha256": "bb72f2e7f61d086140a95e6442129f681ed208a78a90d75c011bc2993ff4079b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.1803899105645057,
+          "request_sha256": "452fbf4d08b4c884add7015488e8cfba9614ca2d08e2fb354fff4917e4854f98",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.1805740079684359,
+          "request_sha256": "c6e88eda41902fbc7ef01cea87c4d50c1c78eb3d8d532d9a4d81d3b24534aa06",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4547777777777778,
+          0.21766666666666667,
+          -0.033999999999999996
+        ],
+        "request_sha256": "bb72f2e7f61d086140a95e6442129f681ed208a78a90d75c011bc2993ff4079b",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5474324627011201,
+          0.04688386830733908,
+          -0.03950064567060091
+        ]
+      },
+      "tick": 8,
+      "time_s": 0.4,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.19074298191562877,
+          "request_sha256": "c85f47090a602061987e7002f8338a838afb74488a038d09b07d0d9be4901c57",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.19092707931955896,
+          "request_sha256": "50d941d65ff9deb1bf43e8343b08b133f56ebef0cd4a50058d0c44dda5c374c7",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.19098844512086902,
+          "request_sha256": "d247b33d8949f005a30533cf2027476077c8c22170af8e75a05b8cfd7506ba1a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.19104981092217907,
+          "request_sha256": "4734bda2aa6e468867aef286a4fe18b39a981290077735fdb650b6f9c3f79544",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.19123390832610926,
+          "request_sha256": "8cbf641f71ba71df556beaa40dd0ac55b1157c47f9df27bd235a5696e1d1359a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.45655555555555555,
+          0.21633333333333332,
+          -0.032
+        ],
+        "request_sha256": "d247b33d8949f005a30533cf2027476077c8c22170af8e75a05b8cfd7506ba1a",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5390754016812566,
+          0.031745071381886536,
+          -0.03563614838214456
+        ]
+      },
+      "tick": 9,
+      "time_s": 0.45,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.20069371758456483,
+          "request_sha256": "bf21a4d6bc9cbf67179e407c6315c535a957d6275c3802aaaa2ef10c56a24e2d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.20087781498849502,
+          "request_sha256": "eb3908e782b6e0ee954a67bdd5abbcf833aef576d02c4a33806cfd4a82c7a6d6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.20093918078980508,
+          "request_sha256": "4d3ed3b719b31cb4b4fe1d420c3e61f49c59b7c5028dea21e4b08e0d6bd5fab5",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.20100054659111513,
+          "request_sha256": "5139f9ef61a773462f2b8257bbaaadae7a28aaa1424745cb9bc9d4aa11e34ca4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.20118464399504532,
+          "request_sha256": "c81a0089b0cef33f2fa11c69eff0a3ceca0d67e873be7a9c98f3b9575f099927",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4583333333333333,
+          0.215,
+          -0.03
+        ],
+        "request_sha256": "4d3ed3b719b31cb4b4fe1d420c3e61f49c59b7c5028dea21e4b08e0d6bd5fab5",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5299259334492554,
+          0.017164534307912968,
+          -0.03202964140718248
+        ]
+      },
+      "tick": 10,
+      "time_s": 0.5,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.18999647440119247,
+          "request_sha256": "18b949588b962d2c32353b65cbc307325405108ebb92190a50a7346fac77909f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.19018057180512266,
+          "request_sha256": "24dd7395bf2c517e665234539ae4df5e37d9d4ab62ddb91d24f788d314a86b65",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.1902419376064327,
+          "request_sha256": "8d5b38ac61c5333361868db40989e5cd5b5625b753e2367efdb89d089681b943",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.19030330340774276,
+          "request_sha256": "5b78ab9a908ef3da1d6dad23c0e01a87d38e39a4d1cfe1728bc490156e35dabf",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.19048740081167295,
+          "request_sha256": "34eae9823aee983ce6373a27bd2002bd3f5a11268f13e24c9aad9d48e35ef98b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4601111111111111,
+          0.21366666666666667,
+          -0.027999999999999997
+        ],
+        "request_sha256": "8d5b38ac61c5333361868db40989e5cd5b5625b753e2367efdb89d089681b943",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5257299029705409,
+          0.02528885388017031,
+          -0.028902185627886188
+        ]
+      },
+      "tick": 11,
+      "time_s": 0.55,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.17270421665144137,
+          "request_sha256": "bcfbe8144756070918bacda5dc4ba73079c3632d66e936a865c316a0573d5660",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.17288831405537156,
+          "request_sha256": "5c82509a03dda9f76aa3f9623419ef19356856bb97880e9af6057d646268d46a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.1729496798566816,
+          "request_sha256": "94a66c8131c102e619c9b5a7c3e9fad880a8555f3cf60a516a36fdc1a5544999",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.17301104565799166,
+          "request_sha256": "01ec7535730fbbd7044408183252e41f86281c2cd51301be5fa05c39b517274b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.17319514306192185,
+          "request_sha256": "5bacb7991916554361472335e469b0a74fd82ba63c973974a817826907425928",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4618888888888889,
+          0.21233333333333332,
+          -0.025999999999999995
+        ],
+        "request_sha256": "94a66c8131c102e619c9b5a7c3e9fad880a8555f3cf60a516a36fdc1a5544999",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5225470150783578,
+          0.0404832183130108,
+          -0.025542248971583047
+        ]
+      },
+      "tick": 12,
+      "time_s": 0.6,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.1422838836082588,
+          "request_sha256": "06f711b6a434167ef1d1380e06f6ad54916028249c5455fee16914f166f8c644",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.14246798101218897,
+          "request_sha256": "133b2f8db0ad22fe714292a91fa4688da78d11819a6edc3566c8a5e7a4ad283c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.14252934681349902,
+          "request_sha256": "45c25679ccdb7ffdcf6e23552f861b706e3f9e0069d6a773d6ca888aa374070a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.14259071261480907,
+          "request_sha256": "d78d86bc6b78eb2644c4ba7f0d2b41a99e83ef108c1f876422c82c60b49fe20e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.14277481001873926,
+          "request_sha256": "ed926efbf0357793a2bfa4a533c5a27397d8764d90fe7b83e9779611c36f9abb",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.46366666666666667,
+          0.211,
+          -0.024
+        ],
+        "request_sha256": "45c25679ccdb7ffdcf6e23552f861b706e3f9e0069d6a773d6ca888aa374070a",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5208681032556794,
+          0.06971854299418018,
+          -0.02273241212956581
+        ]
+      },
+      "tick": 13,
+      "time_s": 0.65,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.12223637319601915,
+          "request_sha256": "617b88f3c33273f8e94988480b6f0fcbcf918f835471b480412b22a1bf6d8b6a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.12242047059994934,
+          "request_sha256": "986e0ea4541bb613dd45783e2909bbcc1ff57377ed0a1af1b9f677244635d838",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.1224818364012594,
+          "request_sha256": "0ffaf57327373c5a3373777455a800785573eabd0be4c9784d55e6d263e46dde",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.12254320220256945,
+          "request_sha256": "bfb99d2ed413cbf3949942a59d4b70cf1a3e627a916ca445fe6cb945cda8c87e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.12272729960649964,
+          "request_sha256": "507bbf55d5c095c169859941c9bced7cb6b4f35a441f94c91123da79238729c6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.46544444444444444,
+          0.20966666666666667,
+          -0.022
+        ],
+        "request_sha256": "0ffaf57327373c5a3373777455a800785573eabd0be4c9784d55e6d263e46dde",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.515878994280894,
+          0.0873310451822433,
+          -0.019602620942195725
+        ]
+      },
+      "tick": 14,
+      "time_s": 0.7,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.09246467571682329,
+          "request_sha256": "be0801218a0b8c3e9b99bae64d88173997ea745bc13faec2b20141775ae4bc1a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.09264877312075347,
+          "request_sha256": "45166b41cd086e0bcf6c10b561850f8614c164f6214f5ca459c1d98bfd602e9d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.09271013892206352,
+          "request_sha256": "eaef4c41ec49913af3880e183bcf617b2398cc3b18ca10707555933ec6fb1754",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.09277150472337357,
+          "request_sha256": "b27b90f0ac9cfb74390bc520bb8127fa9d4a533908b2c1b4cdfcc328cf0d7ef9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.09295560212730376,
+          "request_sha256": "3fb08a2e9e3d1595d53a016bb14911b004b3869c73313d9e64f63951398c4281",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4672222222222222,
+          0.20833333333333331,
+          -0.02
+        ],
+        "request_sha256": "eaef4c41ec49913af3880e183bcf617b2398cc3b18ca10707555933ec6fb1754",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5106541469246062,
+          0.11507332121414451,
+          -0.017634326966444725
+        ]
+      },
+      "tick": 15,
+      "time_s": 0.75,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.07275529144242626,
+          "request_sha256": "5e0ce3955bb1946722d9400bd93122af7f28c151dba7ad381fb035b7388437f4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.07293938884635644,
+          "request_sha256": "5b5b5bca86bf3d93ac2a896bda30c4883685659afb5aecf88a957a6ed3d81fe9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.07300075464766649,
+          "request_sha256": "5adf33e4970a075ec0ef7a389a365150ab759cb1118e568739dbf6aa00c9dab0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.07306212044897654,
+          "request_sha256": "abbef6f58665b7c0c7f1947540ea332ca4d5d0151e49a40f3031657f84e4821f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.07324621785290672,
+          "request_sha256": "6283c3b4c03e3c4f8b2d64304e874c51fc8bfefd0a69fff9fc83105d10c74820",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.469,
+          0.207,
+          -0.018
+        ],
+        "request_sha256": "5adf33e4970a075ec0ef7a389a365150ab759cb1118e568739dbf6aa00c9dab0",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5032461277075402,
+          0.13182874803903413,
+          -0.015630842440570884
+        ]
+      },
+      "tick": 16,
+      "time_s": 0.8,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.04615988391404627,
+          "request_sha256": "946ab8d44f93d81f6ae38673a4be1d17b7ae37b404cb50fddde9ee6db840cb0f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.04634398131797645,
+          "request_sha256": "017b5d689f27327c58f519fe7b1f32119c8ffa8cd83e88069d9d3d168b766842",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.046405347119286504,
+          "request_sha256": "61f34cc55e049543eb87b33b597ec9df67bffa70dfcf2058dc0ca40f9a8884f1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.04646671292059656,
+          "request_sha256": "ecb20f63fe0566d1896fa6f71e87749be01b04404ea40e25ba7dadfc1798b6f3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.04665081032452674,
+          "request_sha256": "78c738e6953c8bf9f8842eafdff9e4f2fe4bfcc0ec3747a577f0b9920181e38e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4704545454545454,
+          0.2059090909090909,
+          -0.01636363636363636
+        ],
+        "request_sha256": "61f34cc55e049543eb87b33b597ec9df67bffa70dfcf2058dc0ca40f9a8884f1",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.49492185509561326,
+          0.15590132663149475,
+          -0.014915935700541914
+        ]
+      },
+      "tick": 17,
+      "time_s": 0.85,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.029109764247684806,
+          "request_sha256": "b2a54a9cb2bbe49fdf5abd73575c45e2397fb3048e22aa7abb04940ef2770354",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.02929386165161499,
+          "request_sha256": "81d0aabbc46a9c1f9e3605471a0758af46e9df4e260414535ec6293d703026a0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.029355227452925042,
+          "request_sha256": "36a0f1a5d8b2a2e855f6b92d60d8d2454525b4b0c295f0b1167c26873cec4c9d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.02941659325423509,
+          "request_sha256": "a96a6da31fbd6a8376167059055ac0fc13faaff7da5e89c39efa14d25e48d374",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.029600690658165278,
+          "request_sha256": "08d4b4e8166ee333642d9c188ba1c16a222d4fc9e25dfd6cd024673e677e8913",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4719090909090909,
+          0.20481818181818182,
+          -0.014727272727272726
+        ],
+        "request_sha256": "36a0f1a5d8b2a2e855f6b92d60d8d2454525b4b0c295f0b1167c26873cec4c9d",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4856337670478946,
+          0.16986195116866518,
+          -0.01446522743194555
+        ]
+      },
+      "tick": 18,
+      "time_s": 0.9,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.004552091909962457,
+          "request_sha256": "178d4445d6b9bbc91431f7b331f825e30d0fbfb20727bfb4d2f12953f821f4a2",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.004736189313892641,
+          "request_sha256": "daa9107ae09cacf3fabc0c8b415e0019887d0a97b40dc6d304593f08514f4096",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.004797555115202693,
+          "request_sha256": "19317475baa6c27a1d63f7ce275a3740b522a2e47d4de256fd8e41b048c89b5f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.004858920916512745,
+          "request_sha256": "aaf6398d1be529901548799ca72e448419b7fd252745971f3f76053faca65528",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.005043018320442927,
+          "request_sha256": "5ef873cf8d02f9de283a6156c2ff4aaa8b78cfa1a5da8cab9810e30bdd7fbf88",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4733636363636363,
+          0.20372727272727273,
+          -0.01309090909090909
+        ],
+        "request_sha256": "19317475baa6c27a1d63f7ce275a3740b522a2e47d4de256fd8e41b048c89b5f",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.476271443621412,
+          0.19162384800430982,
+          -0.014425947861656019
+        ]
+      },
+      "tick": 19,
+      "time_s": 0.95,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.0020201464737072,
+          "request_sha256": "eed75681a4d290553ed75d1816ddbad7368895c2e17229830d523a8e5f331d3a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.00246282311332324,
+          "request_sha256": "8269e4dd2abf692695e40fc0e70108b1e2531123394229e7f6c63197a7a90cc3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.002610381993195231,
+          "request_sha256": "85452a0013d37c20921e136d39e5036d93b46aaa0a6105bf6751746625ed79b0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.002757940873067222,
+          "request_sha256": "b4e63a6aa412aa55cdc331cf706c5ca19d18e146b4ccb5c2e2e627cc3a21ed20",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0032006175126832615,
+          "request_sha256": "4e179fd452ff75ef6399ff80c4c5d7b59db0db82fa9a2c606f9205c84dc174bd",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4748181818181818,
+          0.20263636363636364,
+          -0.011454545454545453
+        ],
+        "request_sha256": "85452a0013d37c20921e136d39e5036d93b46aaa0a6105bf6751746625ed79b0",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47319267547650057,
+          0.20366722292075334,
+          -0.013117993470390457
+        ]
+      },
+      "tick": 20,
+      "time_s": 1.0,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.0006952345066205705,
+          "request_sha256": "2e58c21b8c00d3c2b3a7e0300980c415a2db9ee1338fab65034dc14ebc9ce16d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0011379111462366098,
+          "request_sha256": "2bd21269aa97e1917cbb1b93c4e0e499393a4505d2845d158a440ae27bbf4435",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0012854700261086009,
+          "request_sha256": "fce248f76660dae78c6f02262a13b4ef66f3f427331a4ee5eaf23f651f90154a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.001433028905980592,
+          "request_sha256": "1cfc2300472ba151b8e98d78c7b5fd625174bdb3b969d47453d27f4cd7ab74c8",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0018757055455966313,
+          "request_sha256": "d8050d7654a1aa91887c354e548b8f3ed4404349fbc9f0c569dbed2217e793ae",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.47627272727272724,
+          0.20154545454545456,
+          -0.009818181818181818
+        ],
+        "request_sha256": "fce248f76660dae78c6f02262a13b4ef66f3f427331a4ee5eaf23f651f90154a",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47319267547650057,
+          0.20366722292075334,
+          -0.013117993470390457
+        ]
+      },
+      "tick": 21,
+      "time_s": 1.05,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "issued",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": -0.0006296774604660788,
+          "request_sha256": "966db02e0e0b5c9088e929675086bfcba6b7efa3cecc87c1268d7990cc0e6372",
+          "response_sha256": "e0b56c45cb71e37db19abc968ef9906e5c6ab99aee1a46e928cf41530b76ebe9",
+          "status": "issued",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": -0.00018700082085003952,
+          "request_sha256": "98a687c76f1c959c4f870eb3b2dc2d5fc311dd9b468ee05a2d6f4c8401ae2a10",
+          "response_sha256": "d3be8cb6475f07fa5afecb30cb52159683dfbe6d86ced7a5b3eaccae098fa07f",
+          "status": "issued",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": -3.944194097804839e-05,
+          "request_sha256": "5b699223e48969b8abc69714dffe0f22aad4cc61dd4465c335aa15aceb592d20",
+          "response_sha256": "0f72bbc0186309ddbb34d107b26b5cda07cbe112ad3d12e42c6ce42f30b725aa",
+          "status": "issued",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.00010811693889394361,
+          "request_sha256": "f4ac7dc2a1b912148e2d315bcffdea31f0a33be58aee728fa30b541f3687bde6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0005507935785099825,
+          "request_sha256": "25ea43078e78797cb8ca20350cf34e6b9d207d5cdec105e6a13eb769aa171da2",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4777272727272727,
+          0.20045454545454544,
+          -0.008181818181818182
+        ],
+        "request_sha256": "5b699223e48969b8abc69714dffe0f22aad4cc61dd4465c335aa15aceb592d20",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47319267547650057,
+          0.20366722292075334,
+          -0.013117993470390457
+        ]
+      },
+      "tick": 22,
+      "time_s": 1.1,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.0021178785527361877,
+          "request_sha256": "e8c55d6240599b9f922ce8e5e69d42364d8b0d41e3342004f8293c15798fdf51",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.002560555192352227,
+          "request_sha256": "43d77b20be87b297d877064af5310a58d639cb0fce3a3ad0b8b04189a162118b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0027081140722242185,
+          "request_sha256": "80ba14bd656c6c164348639c4aae49abd16907c486db433fe387fefc67020aa3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0028556729520962097,
+          "request_sha256": "9b45f11f4e94fb683bde2a6fb2aefaebc60e0c231f3f3a2d97888fddf1114579",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0032983495917122494,
+          "request_sha256": "cb10164853046f8ba347aff1620cace7fc5511a7cdd68654db69bb892e0c55c3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.47918181818181815,
+          0.19936363636363635,
+          -0.006545454545454545
+        ],
+        "request_sha256": "80ba14bd656c6c164348639c4aae49abd16907c486db433fe387fefc67020aa3",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47765708636798876,
+          0.20041673043578112,
+          -0.008165883568109003
+        ]
+      },
+      "tick": 23,
+      "time_s": 1.15,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.0007929665856495237,
+          "request_sha256": "4acea5b58ced2e6af7177d542cf07de90d685adfe5a4642b853473351817b0da",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.001235643225265563,
+          "request_sha256": "6c790f7cc6ec72c2ef4e70173a8b71fd643d053ca247c0af9f191dc6773e1c6f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0013832021051375545,
+          "request_sha256": "036fcf72470fbd6221495c30104a34d6385d7356e5813682fe97bca1c4d2859d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.001530760985009546,
+          "request_sha256": "ea99f868ac9f819ab90ca956343d38217a1bf24bf61366249dd4126ef40dcb2b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0019734376246255854,
+          "request_sha256": "20511bd5bd49449ad4025e29d789d41a4e9e9ff9f655992fe936ed7f07c7b108",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.48063636363636364,
+          0.19827272727272727,
+          -0.004909090909090908
+        ],
+        "request_sha256": "036fcf72470fbd6221495c30104a34d6385d7356e5813682fe97bca1c4d2859d",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47765708636798876,
+          0.20041673043578112,
+          -0.008165883568109003
+        ]
+      },
+      "tick": 24,
+      "time_s": 1.2,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": -0.0005319453814371074,
+          "request_sha256": "5cfea930518bb18bbd68d32ba74d7eebfd4bb6c24cb3f4f1fa8ee99cdce5d118",
+          "response_sha256": "d2f3e426fc741a3188e38cdea154ce1d2cbcbb4ab0694dbc3a32b6cf524f86d7",
+          "status": "issued",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": -8.92687418210681e-05,
+          "request_sha256": "1c6e0cb7cfaffb92018b742c9f7ac29c0a0c4e06a6ce9c42d9b4c39155ffa667",
+          "response_sha256": "676e71d169e7facd652a9fc7eecb70652c3361ba4933e702fddf6553a13078ba",
+          "status": "issued",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 5.829013805092303e-05,
+          "request_sha256": "d7add1a929d2146ae7472150039873abbcdeef4138acc5bd3dfbb3693238af17",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.00020584901792291416,
+          "request_sha256": "7296858726553d72ab3aa63af81f7306e7ffb0f283b5ce79c48a1339209edd14",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0006485256575389535,
+          "request_sha256": "471b23224ddeb3897487e4ae67ae997af629021d57d4e368b93ebca740af9bed",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.48209090909090907,
+          0.19718181818181818,
+          -0.003272727272727271
+        ],
+        "request_sha256": "d7add1a929d2146ae7472150039873abbcdeef4138acc5bd3dfbb3693238af17",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47765708636798876,
+          0.20041673043578112,
+          -0.008165883568109003
+        ]
+      },
+      "tick": 25,
+      "time_s": 1.25,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.002123935264923363,
+          "request_sha256": "f7a3f213191ac8d2728689582f3f95703a02a85ec53689eb247866a7589d5ef1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.002566611904539403,
+          "request_sha256": "994b860ecf39db5dc9d8a6d0e821ad3945b24bc0fc084268489180c42bda2b57",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.002714170784411394,
+          "request_sha256": "61860ce4dcc16b757e0bbe47e3f32310551bc34eebfa71a7cf5a0a600309fa69",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.002861729664283385,
+          "request_sha256": "b2fa9855435567c857639d28cb07c5014d64a6ec744462b63a89263eb829fab9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0033044063038994245,
+          "request_sha256": "ca25febb600109ab40a4148cb991e9b5b039c454fec8e2c8d0ce1a2d6c726eb5",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.48354545454545456,
+          0.1960909090909091,
+          -0.0016363636363636372
+        ],
+        "request_sha256": "61860ce4dcc16b757e0bbe47e3f32310551bc34eebfa71a7cf5a0a600309fa69",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.48202460061744185,
+          0.197140505720604,
+          -0.003247912237197448
+        ]
+      },
+      "tick": 26,
+      "time_s": 1.3,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "probes": [
+        {
+          "facet_distance_m": 0.0007990232978367317,
+          "request_sha256": "44b68b5e7c25cc024c05fc6474499bb2c7942f3cd8ea8f659674fffc1cd9dba0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0012416999374527714,
+          "request_sha256": "9bca922b83422f469b56cd3b1383bb34178d543738138e729c835f5f3dbde136",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0013892588173247625,
+          "request_sha256": "8dbb0603b8d8d52d3386cea2b81fc378b67c25e5edbf35fac943811b451c076f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0015368176971967537,
+          "request_sha256": "62aaf4aeb30d363e3618969160e06d4192fa5502c4edca4d5d27cb0bb6fdd102",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.001979494336812793,
+          "request_sha256": "fc008f35685ab24da723cc4725012ae00a26870a34dd58e697e9ddedbfbe1fe4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.485,
+          0.195,
+          0.0
+        ],
+        "request_sha256": "8dbb0603b8d8d52d3386cea2b81fc378b67c25e5edbf35fac943811b451c076f",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.48202460061744185,
+          0.197140505720604,
+          -0.003247912237197448
+        ]
+      },
+      "tick": 27,
+      "time_s": 1.35,
+      "trace_sha256": "e8343f316c2839c36eb0cd45ff2471cd8ce5946a621459486c84e5a7db6f3c80"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.10471362468613675,
+          "request_sha256": "b796b1b8a2a2b6e9219049aef0a28f13d1aba3fa22aeb9c81fd4615819feb2a7",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.10515630132575278,
+          "request_sha256": "3b433a043330372c2c37d66c633de503d0176dc1b5626f2ef13d452f831a8116",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.10530386020562478,
+          "request_sha256": "298e0f0e86419e46d3557abe565984f7e2f3849ecbd94ab08471a8ab8bd47834",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.10545141908549678,
+          "request_sha256": "ddffc5aa9730d2e6b288df7f2a77274f560d393b1d55f07e9c3371c648979d0a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.10589409572511281,
+          "request_sha256": "9761cbf5f1ec0afff76f76c68c478908fe4fc11aa5195f560345e931084fb80f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.437,
+          0.231,
+          -0.054
+        ],
+        "request_sha256": "298e0f0e86419e46d3557abe565984f7e2f3849ecbd94ab08471a8ab8bd47834",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.6057308015651859,
+          0.16804145795179137,
+          0.0
+        ]
+      },
+      "tick": 0,
+      "time_s": 0.0,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.10263162016642915,
+          "request_sha256": "ea2177b7c77c2a82b54344fe1c01bc87bcf488786cc32faefe584b6525d9cb23",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.10307429680604521,
+          "request_sha256": "eda4e6d2db28db009f770b51c821833f628171bd8eebd23ac46369aa976ceffa",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.10322185568591721,
+          "request_sha256": "dea3b4e214d4ab94463690c19124b6f3a1a5a2cf7b45c3d0bd22c2084b54f545",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.10336941456578919,
+          "request_sha256": "97ba312029b112ea8081940604e88306c30121798e9636ef720da56795d0afb9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.10381209120540524,
+          "request_sha256": "1445caf4487e62248881e2747198dee4396526b586634ae891707d81d11624fd",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4392857142857143,
+          0.2292857142857143,
+          -0.05142857142857143
+        ],
+        "request_sha256": "dea3b4e214d4ab94463690c19124b6f3a1a5a2cf7b45c3d0bd22c2084b54f545",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.6057308015651859,
+          0.16804145795179137,
+          0.0
+        ]
+      },
+      "tick": 1,
+      "time_s": 0.05,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.10392402963474139,
+          "request_sha256": "9950f73976752d21f31efa4d41240d7c22c040a14b56249740be63cd736941bb",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.10410812703867156,
+          "request_sha256": "2cb0ca26592318d88f0521e3aaeef990fd5db9ca6f8a80e743b9ca08280750e0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.10416949283998161,
+          "request_sha256": "03d371b48bc13f6b0ab74f069f5345df869ef04714d5ac85df391c5636ab3f52",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.10423085864129165,
+          "request_sha256": "cea90747cc4428fc9bec409846e316da619afbc5bc3b1cc14260f7fb90665731",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.10441495604522184,
+          "request_sha256": "ccadb89b741373772fc191adc1351faff720dd15447f28efbeb2528c00a5c9fa",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.44157142857142856,
+          0.2275714285714286,
+          -0.048857142857142856
+        ],
+        "request_sha256": "03d371b48bc13f6b0ab74f069f5345df869ef04714d5ac85df391c5636ab3f52",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.6021234988548977,
+          0.15071042839027926,
+          -0.030751180612660897
+        ]
+      },
+      "tick": 2,
+      "time_s": 0.1,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.1198583169089241,
+          "request_sha256": "eef6cfc9aa2b8c32916851199fe8da80d1e030113afe6d8e5461306ebe005b5e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.12004241431285426,
+          "request_sha256": "fc15911d67541041e7baaf82c176f04c1951b7dc896a86fa992c9d2e2261a95d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.12010378011416431,
+          "request_sha256": "22d63f6e8cb86edca2f2dd7d4008851de76cd87be098d17866ccb78987bb6848",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.12016514591547436,
+          "request_sha256": "64abc8f27a5254f3b1af8013905f981b3647e03f93f4b04c5535888e7262e8b4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.12034924331940455,
+          "request_sha256": "06a0a056d35a286a973e05bcb1811c9d4c504e7e0d882bf47f714d77f10db9ef",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.44385714285714284,
+          0.22585714285714287,
+          -0.046285714285714284
+        ],
+        "request_sha256": "22d63f6e8cb86edca2f2dd7d4008851de76cd87be098d17866ccb78987bb6848",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5960901112296566,
+          0.13355064723457508,
+          -0.06118044217220907
+        ]
+      },
+      "tick": 3,
+      "time_s": 0.15,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.1330094906620585,
+          "request_sha256": "4b21e38a7cd570e7153c338af00305fb8ef97e4b9b1bd30241d63614657bff8b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.1331935880659887,
+          "request_sha256": "4b639bce959b2f491eb123c9b5dcd9a26b9ae6225d7292e985966b36877afa6b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.13325495386729874,
+          "request_sha256": "ffac8e2c1954bfe2869a2fb00bdce9e531a3edac77f892ed6e46f0b3900cf2b4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.1333163196686088,
+          "request_sha256": "0c6c27f50aa27fb8d888f0c6e2fea5a256932bd348dcf79498c06580ea4e4595",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.13350041707253896,
+          "request_sha256": "ff4ac346d427f1a6f9dc525b7d720d58941be7af9f5cd5864f6b9992891d7a0d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4461428571428572,
+          0.22414285714285714,
+          -0.04371428571428571
+        ],
+        "request_sha256": "ffac8e2c1954bfe2869a2fb00bdce9e531a3edac77f892ed6e46f0b3900cf2b4",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5916911508211159,
+          0.11659841364882087,
+          -0.059560060608314314
+        ]
+      },
+      "tick": 4,
+      "time_s": 0.2,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.1454625066257213,
+          "request_sha256": "7274c56dcf6088cf91f3d30a703d743bf57cd5f5422d88537ee8c6371484906a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.1456466040296515,
+          "request_sha256": "4cfecef27f47d3eb60d19f9d2f21c40f5b454981e9df506d4662ce507d500fcf",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.14570796983096154,
+          "request_sha256": "3874a8c67cea0a3c1a50ce8ba0ff11b99568540ae7ff6460af7ca9481c1c98da",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.14576933563227157,
+          "request_sha256": "0278767315df17e1909bc14821c8465bca5c05a58a87b479bdd7470c275f6792",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.14595343303620179,
+          "request_sha256": "21df0c941057ae8b7685d708cf0467669d20efd8f758c8c0f9b2d207335a4a61",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.44842857142857145,
+          0.22242857142857142,
+          -0.04114285714285714
+        ],
+        "request_sha256": "3874a8c67cea0a3c1a50ce8ba0ff11b99568540ae7ff6460af7ca9481c1c98da",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5867726470662492,
+          0.0999050624951601,
+          -0.05449388035498171
+        ]
+      },
+      "tick": 5,
+      "time_s": 0.25,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.1573921724340958,
+          "request_sha256": "4f541355b2b9da9e3ffb1c4d8e50620e1b8f9c63617c0ce9186ee603a41cd0cb",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.15757626983802603,
+          "request_sha256": "ec2fbf807549c4dd50f957a90a584e265568bb9bf4f68df9092a35482f31fe52",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.15763763563933605,
+          "request_sha256": "053177a9b5af64b44998c53f04406fcda3f13355be0efb84ba26d495d91d0139",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.1576990014406461,
+          "request_sha256": "f757d7e9fe927d849b4733a92e7e1ee49a651c584a36f7b6a06c5b8524fbdbd6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.1578830988445763,
+          "request_sha256": "7e4cbbf73a36979f3c8e12f1f6edb56ef88b42757c820948fa0b6d1064361ea0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.45071428571428573,
+          0.22071428571428572,
+          -0.03857142857142857
+        ],
+        "request_sha256": "053177a9b5af64b44998c53f04406fcda3f13355be0efb84ba26d495d91d0139",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5809950719997873,
+          0.08352354860298986,
+          -0.04930332242796605
+        ]
+      },
+      "tick": 6,
+      "time_s": 0.3,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.16874866904433838,
+          "request_sha256": "65aad895667591393d3c54016edd6cd5c9c824cb7ecee6440f3472aed82ebc8c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.16893276644826855,
+          "request_sha256": "4255ffe0a85107bcf5a66541c3f5b0def7fdcdd0cca9dfb5df407801020f0b05",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.1689941322495786,
+          "request_sha256": "02ff35930048d378c820b16480aa3fc1e3e45d9df1c62210bf48f42d0a8cf351",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.16905549805088865,
+          "request_sha256": "1bdfbe9533881cb73399f97e45fdfb987d5f49daf99d5ee0bb55491e6ae6ac45",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.16923959545481884,
+          "request_sha256": "decb065e6ad1efc7ebd7f8c28e91a34ca56f34be194daa1484b222810478a2a2",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.453,
+          0.219,
+          -0.036
+        ],
+        "request_sha256": "02ff35930048d378c820b16480aa3fc1e3e45d9df1c62210bf48f42d0a8cf351",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5743641659207793,
+          0.067514937391329,
+          -0.04407103856331634
+        ]
+      },
+      "tick": 7,
+      "time_s": 0.35,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.17990573907632673,
+          "request_sha256": "0a29e37237e2d770eba6af26619f0756d71b5d80f6e29624baa486850753fdc7",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.18008983648025692,
+          "request_sha256": "091bc793824ab4905fbf374924238f6132960231c0b7e203ba9151a3888c71f3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.18015120228156697,
+          "request_sha256": "1c1796132ca260bc28b154f63b3415756d0c8d5dd2619006007f4d81d1e39a27",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.18021256808287703,
+          "request_sha256": "7a5aad8dfd71cf885e101387cc493d361fb78828688089bd868e9036e266a0d0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.18039666548680722,
+          "request_sha256": "7eda087ba87963d13ab3fae52b12eab9d4d98b6c399806a2cbc00cf8016827b9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4547777777777778,
+          0.21766666666666667,
+          -0.033999999999999996
+        ],
+        "request_sha256": "1c1796132ca260bc28b154f63b3415756d0c8d5dd2619006007f4d81d1e39a27",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5668972787067059,
+          0.05194939163763833,
+          -0.03877683193397514
+        ]
+      },
+      "tick": 8,
+      "time_s": 0.4,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.1904064628631535,
+          "request_sha256": "d3ff5cb2c595e6bb881e47be5a3df9d19e7312887164219bb299dfa8be80aa2b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.19059056026708368,
+          "request_sha256": "1434de5651c8086ee8e29d32fef0aa4e7b0381623c2394da2758bee4f67e3508",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.19065192606839373,
+          "request_sha256": "3a9a5a87d55cda5da32ebeac7bbab0b554ecf23d68146f10ff9e8253d13ccc0e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.1907132918697038,
+          "request_sha256": "a13ab13da2663ca9206a751084552e854278cc3b008e4398553f6f29a7fcce1b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.19089738927363395,
+          "request_sha256": "7b5505b3764c3ab631771d3f7d3ee7d99df53851739d7e5e891a948c73c24a14",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.45655555555555555,
+          0.21633333333333332,
+          -0.032
+        ],
+        "request_sha256": "3a9a5a87d55cda5da32ebeac7bbab0b554ecf23d68146f10ff9e8253d13ccc0e",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5585595100658731,
+          0.03691918494349444,
+          -0.034277248625666404
+        ]
+      },
+      "tick": 9,
+      "time_s": 0.45,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.20007040872909854,
+          "request_sha256": "d9d1aabda4d007129b491dce6cd340f693267666f6455a240577a81bd50bf948",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.2002545061330287,
+          "request_sha256": "fa6ff950c6f6aa822d88050655e67d4881cc46abf43571c2f63cbe38d063fe0d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.20031587193433875,
+          "request_sha256": "aed962bfd07de1e2af7fbd6f37a0d4a1e9f890c96e9e3e189cb720eb1ebc02d9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.2003772377356488,
+          "request_sha256": "2a34cdb25f620b0475f99d6ad386bb7ee712df18c0461a55ba2696c5c19168d1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.200561335139579,
+          "request_sha256": "5811e6ed1a70266c719d0413e948ec992100e2ce5e644535fb83d37e5c0b9db8",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4583333333333333,
+          0.215,
+          -0.03
+        ],
+        "request_sha256": "aed962bfd07de1e2af7fbd6f37a0d4a1e9f890c96e9e3e189cb720eb1ebc02d9",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5494327396700682,
+          0.022554730666374367,
+          -0.029770079183001036
+        ]
+      },
+      "tick": 10,
+      "time_s": 0.5,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.20881494672777323,
+          "request_sha256": "c7e439d396b8ffe5dee199a0076dc47db82bf55bf1b63b8468fce2acdd80525f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.20899904413170342,
+          "request_sha256": "6d6e2eb28ee8b363de20dc9421d8b148716d55d287393ae81f6343501351db9f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.20906040993301347,
+          "request_sha256": "8370828f39565ac739ef028d73562f41ccc6b7e75862f13fc1824a7228ec46c1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.20912177573432353,
+          "request_sha256": "99719039fcc3c9e183a1d42c6009b20fdb93be83b0cc39b45bf7c3ff346cc529",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.2093058731382537,
+          "request_sha256": "ce6fa20462c35023ca85c67ac8139a2ed63789b15fe3aa3380cd30daaeb0bd03",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4601111111111111,
+          0.21366666666666667,
+          -0.027999999999999997
+        ],
+        "request_sha256": "8370828f39565ac739ef028d73562f41ccc6b7e75862f13fc1824a7228ec46c1",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5395212324223324,
+          0.008990157491768222,
+          -0.02574666517213576
+        ]
+      },
+      "tick": 11,
+      "time_s": 0.55,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.19728929725111294,
+          "request_sha256": "edc98e557f2d316b82580ea2425955b063cd68709108e4a2fa2a83efe130f5fb",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.1974733946550431,
+          "request_sha256": "287fc2e1acf740360038cf2b598f71f73321d33db4e681057116be69d16f10bf",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.19753476045635315,
+          "request_sha256": "4d3df124f04b22bd7b09636a915e2f4ed69590c6c4e90f2236843f724d2813e1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.1975961262576632,
+          "request_sha256": "25c11410ecc6a1fd5f2f7f7ac633ecd51d6a46f18598863b1984ec0fa4bb465c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.1977802236615934,
+          "request_sha256": "8e2e05749830cd6044adf666bc0e96d5082ffc57f32d6f22a232d582857da293",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4618888888888889,
+          0.21233333333333332,
+          -0.025999999999999995
+        ],
+        "request_sha256": "4d3df124f04b22bd7b09636a915e2f4ed69590c6c4e90f2236843f724d2813e1",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5346099812603756,
+          0.017756388730959652,
+          -0.02225994696868742
+        ]
+      },
+      "tick": 12,
+      "time_s": 0.6,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.17946195149196548,
+          "request_sha256": "f6d27296a0f7f128a2f6f192f8e2b47c808a9c6bb1fa2ce0c1f0231b2ba95229",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.17964604889589567,
+          "request_sha256": "bef5d6af01718fce8911f4cf19d938f5dc88c5e6d84745fbe330f774deec0db6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.17970741469720572,
+          "request_sha256": "0fa2a731f79481ccfb63f8773bf3df36cbcc87ede6b4628164f2f8da17918699",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.17976878049851575,
+          "request_sha256": "35b802f0dc2c63b66eecf774366aa5ddb847497269292c931b6d43520c500086",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.17995287790244593,
+          "request_sha256": "6899e7c4c6bc3827836a6cd830a4e58d9977c1cd95a233ea65094d849788d31b",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.46366666666666667,
+          0.211,
+          -0.024
+        ],
+        "request_sha256": "0fa2a731f79481ccfb63f8773bf3df36cbcc87ede6b4628164f2f8da17918699",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5306065820902397,
+          0.033163895056554225,
+          -0.017525062655786607
+        ]
+      },
+      "tick": 13,
+      "time_s": 0.65,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.14721212433691075,
+          "request_sha256": "4e23456a827843da0f3c1f0e97be9e3e7878f3314a899a77ffb9bfcd2246aaaf",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.1473962217408409,
+          "request_sha256": "7571cdd5dd0ba010560d77da5b1d393b27b85ce01735839fb16dde61489b3b77",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.14745758754215096,
+          "request_sha256": "5ee9b6754b514966c3be479a61f12f78578779c690e4dfadb1b6927d81482ab0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.14751895334346102,
+          "request_sha256": "d3f35b75caad62bcac37cf24b33ae01582185edb9fdf0a9622278f9a3a7f6123",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.1477030507473912,
+          "request_sha256": "879bba45082c057700a3ccf780a6dbf14321ab2cb9d39e9a3999d588931ee002",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.46544444444444444,
+          0.20966666666666667,
+          -0.022
+        ],
+        "request_sha256": "5ee9b6754b514966c3be479a61f12f78578779c690e4dfadb1b6927d81482ab0",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5283864004466778,
+          0.06414263923207794,
+          -0.014560946857238397
+        ]
+      },
+      "tick": 14,
+      "time_s": 0.7,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.12498786481371163,
+          "request_sha256": "af8b03e40c9c1702825f33ec371fac98c2aa239cc183e2bb6c0604e01ffded93",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.12517196221764182,
+          "request_sha256": "2df6f47c841dd6df58f76c438db85308e23486979e2fcc136b3051cc09866ecf",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.12523332801895187,
+          "request_sha256": "df0b07b3652e06aeb0a51a6d37f89b798949242a282533701d4c1bf6a5c57bb2",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.12529469382026193,
+          "request_sha256": "9b1b9c15d62c486405627bec79de9bc39dce68306eb9fb522bfbe6be79a16ee2",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.12547879122419212,
+          "request_sha256": "5fb441e2c99c1bb24ffeefe777276a290e450e2646043545d4bbc1e496ab8444",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4672222222222222,
+          0.20833333333333331,
+          -0.02
+        ],
+        "request_sha256": "df0b07b3652e06aeb0a51a6d37f89b798949242a282533701d4c1bf6a5c57bb2",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5226046230650058,
+          0.08377653997559159,
+          -0.011090884377613772
+        ]
+      },
+      "tick": 15,
+      "time_s": 0.75,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.0935823809073243,
+          "request_sha256": "2508869423a932358b75b9edf24e1a62b798faf725186980ccc322702e1ab4d0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0937664783112545,
+          "request_sha256": "df5d8c16bb130366c18468addcd1f9d8960c4408af085d054ad808a530fe425e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.09382784411256455,
+          "request_sha256": "69f672426d19ce8647473c1b999a912930ef8d7639668384d77517c61e74e733",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0938892099138746,
+          "request_sha256": "3d69d91107c07fee7a23aeb267db01ca0540341b63b948782f195ccabb312f10",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.09407330731780478,
+          "request_sha256": "a524981edc43f5a37d96a3388dc74fd3d9cb97dff749dfc70f5335052a17428e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.469,
+          0.207,
+          -0.018
+        ],
+        "request_sha256": "69f672426d19ce8647473c1b999a912930ef8d7639668384d77517c61e74e733",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.516318910129781,
+          0.11308508281753982,
+          -0.010604180149768036
+        ]
+      },
+      "tick": 16,
+      "time_s": 0.8,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.07213253441620823,
+          "request_sha256": "370ae9fd5d7a27302eeb6ed00d0d7a39bad850494b5ffc52a378e280d3c9f792",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.07231663182013842,
+          "request_sha256": "c954f0d062ceb690a84a36bee84fb904eb99bbb62f08d118b465683b587a2f3d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.07237799762144848,
+          "request_sha256": "44e9af8074242b9fabbc334484590417f884e19da5e8fab4afaffc2597ef8eda",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.07243936342275853,
+          "request_sha256": "b242760255f04787b82e51412c982846e68fd0ad1fc9e15b923696d71a541b2c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0726234608266887,
+          "request_sha256": "18e0ef7cb9860086feab29fda5b626095c6abac59e8e5db4a81e6891891314f4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4704545454545454,
+          0.2059090909090909,
+          -0.01636363636363636
+        ],
+        "request_sha256": "44e9af8074242b9fabbc334484590417f884e19da5e8fab4afaffc2597ef8eda",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5076162020142709,
+          0.13171633923559387,
+          -0.00976026993463422
+        ]
+      },
+      "tick": 17,
+      "time_s": 0.85,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.04452247084036865,
+          "request_sha256": "ea33cb844addd7926b469512613c69ed3c785e7c83867bdac29bd94282dd782a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.04470656824429883,
+          "request_sha256": "16de2f660c09286f93687190d60a6ead86c4723b516f9f5b205a363d28efa2a1",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.04476793404560889,
+          "request_sha256": "405101c9f01724ce209d6fed70fb04143c3aa79ffc7b375cbd54876cfd4ff5e8",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.04482929984691894,
+          "request_sha256": "a326fb59546df88a24d0c1ee5e7c84298c3dbffed9988a4e4009054a28991001",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.04501339725084912,
+          "request_sha256": "119fef4a6027a727f93783fd7c63cb25fd0827b7ad3d74f8eebdc86e397b6095",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4719090909090909,
+          0.20481818181818182,
+          -0.014727272727272726
+        ],
+        "request_sha256": "405101c9f01724ce209d6fed70fb04143c3aa79ffc7b375cbd54876cfd4ff5e8",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.49779492935542907,
+          0.1566624322155536,
+          -0.011147012085647348
+        ]
+      },
+      "tick": 18,
+      "time_s": 0.9,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.026157748773126557,
+          "request_sha256": "49b6f1c99d8f424265858a8049530ee0f4d9d26e84eb13a3d51e6aade36d35e3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.026341846177056746,
+          "request_sha256": "048e9abab3c7dee502ae6d5b515642930120426a2f10e2b983d004117a24ede0",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.026403211978366793,
+          "request_sha256": "d86cf83b3163190343ccf9fc03db217b63d34f4ea73a593d3bfd9c36fa111060",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.026464577779676847,
+          "request_sha256": "167aadf6b435cd332a148968ccd62273729283fcd3220051113f0dd185b8d9a6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.02664867518360703,
+          "request_sha256": "4c93ac6983bcebc17d0ddd1c72fbadf7725c897c3164c584e202668411f21d58",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4733636363636363,
+          0.20372727272727273,
+          -0.01309090909090909
+        ],
+        "request_sha256": "d86cf83b3163190343ccf9fc03db217b63d34f4ea73a593d3bfd9c36fa111060",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.487049708670103,
+          0.17171503236364105,
+          -0.011735368038372496
+        ]
+      },
+      "tick": 19,
+      "time_s": 0.95,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.0012164134419818569,
+          "request_sha256": "5427e7562777cd54c7bc54a4a9b982a5ee921530b621e2da6a59b3e39fff4816",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.001400510845912039,
+          "request_sha256": "77144357f1b676d0d89694d602c8c746d9bba2ef2ac1912bda3dd7c984ac4e7a",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.001461876647222091,
+          "request_sha256": "b3298b36a57619f6e0246397d2a1b302c54240f7badce5afce78e74a6a6d64d2",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.001523242448532143,
+          "request_sha256": "51d33b0865bfdc1fc638fbb79b10e069174a21448968c1b6cff0e76e5b8f26af",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0017073398524623268,
+          "request_sha256": "052242bb239f8fb9be272fb031b303098417938125091cf7eb81d725128ccde9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4748181818181818,
+          0.20263636363636364,
+          -0.011454545454545453
+        ],
+        "request_sha256": "b3298b36a57619f6e0246397d2a1b302c54240f7badce5afce78e74a6a6d64d2",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4766952898362954,
+          0.19371796488468232,
+          -0.012688939553777388
+        ]
+      },
+      "tick": 20,
+      "time_s": 1.0,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.0020887962738126275,
+          "request_sha256": "939c592b029bff1990b63b5395bb8467489dff4373a141fb576079949c84c589",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.002531472913428667,
+          "request_sha256": "aa6d9a2880008b986dc5c2909b489b779ecac2c594b4603e7a19d4261b03da0d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.002679031793300658,
+          "request_sha256": "7c49c88b06986705f7a9891b90b4f0ab6ec1dd8d4ec25f185eea05a063f9fa94",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.002826590673172649,
+          "request_sha256": "ce55d1195812e3de4f6a03fbda5742a5e3694a1b47ed9907bc799aeb5f6700d7",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0032692673127886884,
+          "request_sha256": "00c83e940286f94b78f166ef2c452c11fb90732b61f866c68ea2f35377bc92b3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.47627272727272724,
+          0.20154545454545456,
+          -0.009818181818181818
+        ],
+        "request_sha256": "7c49c88b06986705f7a9891b90b4f0ab6ec1dd8d4ec25f185eea05a063f9fa94",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47472652985709984,
+          0.20260966548186643,
+          -0.01147393197799964
+        ]
+      },
+      "tick": 21,
+      "time_s": 1.05,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.0007638843067259782,
+          "request_sha256": "2227df679f4d9a7bdb3a6aeaf52ee894e3cee511d3ededd99a362ab284226791",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.001206560946342018,
+          "request_sha256": "7ecf978f9dfb254b49b1b9ed315283203a4696cc40bf6131aa47551f1b8adbf9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0013541198262140095,
+          "request_sha256": "486b4c0c3d69b6a52659e9853ebf6ce8c7ae529d658c5528552b303f831e2fb9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0015016787060860006,
+          "request_sha256": "1e5b05328d5a76b9ed9f37b301c8bcca181ca62e2487f64cf9eaf8bb551dbfbd",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.00194435534570204,
+          "request_sha256": "d8920717c05bf40fe80a5b641f9fd0a121e47adb28bef49c8b13a9c48728cf98",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.4777272727272727,
+          0.20045454545454544,
+          -0.008181818181818182
+        ],
+        "request_sha256": "486b4c0c3d69b6a52659e9853ebf6ce8c7ae529d658c5528552b303f831e2fb9",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47472652985709984,
+          0.20260966548186643,
+          -0.01147393197799964
+        ]
+      },
+      "tick": 22,
+      "time_s": 1.1,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": -0.0005610276603606528,
+          "request_sha256": "65aacd234cee5e4797422c20db9b5bd3fa2da4ebf64350f43fe5cafc37a25841",
+          "response_sha256": "742849dc050bdfbcfd03ac83e453219252f5e1722976e9e58b15610860dc2858",
+          "status": "issued",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": -0.00011835102074461354,
+          "request_sha256": "e6dd8d8a3692a7b23098017aa4948e7042c71849426fda65207b03c2fe0af44e",
+          "response_sha256": "7912e5774374b34da945e8f12ace6495cf11812d159bece2585c46c4cca38712",
+          "status": "issued",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 2.920785912737759e-05,
+          "request_sha256": "c7c6e98bf0119c31cb3c4063227e8535333ed8e7a8691e50b2bc1639821556a9",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.00017676673899936872,
+          "request_sha256": "1b0a4643de280754250d244a108028dbf94e7c5e199bc55a2a8c63d6bb8a0453",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.000619443378615408,
+          "request_sha256": "6b1de22f0bc01e0b458ae6cdba07c4868bc980dad292adb3df6efaad985c81ef",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.47918181818181815,
+          0.19936363636363635,
+          -0.006545454545454545
+        ],
+        "request_sha256": "c7c6e98bf0119c31cb3c4063227e8535333ed8e7a8691e50b2bc1639821556a9",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47472652985709984,
+          0.20260966548186643,
+          -0.01147393197799964
+        ]
+      },
+      "tick": 23,
+      "time_s": 1.15,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.0021279019172491874,
+          "request_sha256": "f1f0f6aa53c58da28539508655b479afd5c7388be32d1a7dbd34d81648a743d4",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0025705785568652267,
+          "request_sha256": "b5ee5417fb203902cfdae0b06c6311c26640cebd11c747a4b20c1822b6abc7b6",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.002718137436737218,
+          "request_sha256": "be83b493477cca0e0599a550cb13381cd3a620009ef8720c8c661554cc261486",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0028656963166092094,
+          "request_sha256": "1d90407fe00eada3ce725f83a22bdedcc9a727d0852b5bc6b96f09f313c4a255",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0033083729562252487,
+          "request_sha256": "1a3a90c18cf37e79965fe48f856b536cbe8eb30c19f49a86f510a97ee17fab0e",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.48063636363636364,
+          0.19827272727272727,
+          -0.004909090909090908
+        ],
+        "request_sha256": "be83b493477cca0e0599a550cb13381cd3a620009ef8720c8c661554cc261486",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47912070722476874,
+          0.19932330321170294,
+          -0.0065200014768095685
+        ]
+      },
+      "tick": 24,
+      "time_s": 1.2,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.0008029899501625559,
+          "request_sha256": "7f185351646e0cf5da056e515d5caa609a255d7e4c2cd22e57bbf823a462b030",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.0012456665897785952,
+          "request_sha256": "340ddc78d67ece8fba31dd5faa9f6ba667cbe1ab2936cad0d6cb52d8748cc662",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.0013932254696505868,
+          "request_sha256": "2bac6afb062017c8a2338dcadc857204dcb71b435bf5c3aa9deb0c7b04b888a3",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0015407843495225783,
+          "request_sha256": "f06509a65b6dd8423593ebe6417a4a3fd9f2db85e13e82996315ebcd6f47e14c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0019834609891386176,
+          "request_sha256": "d4f9935f2457dd8e8124cbcc777b278f9e5a3de91fb11186771aa34c65d61028",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.48209090909090907,
+          0.19718181818181818,
+          -0.003272727272727271
+        ],
+        "request_sha256": "2bac6afb062017c8a2338dcadc857204dcb71b435bf5c3aa9deb0c7b04b888a3",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47912070722476874,
+          0.19932330321170294,
+          -0.0065200014768095685
+        ]
+      },
+      "tick": 25,
+      "time_s": 1.25,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": -0.0005219220169241055,
+          "request_sha256": "248abb3550b801f4111802adf1a4096b332011d1a81cf2416ab3b367b8751032",
+          "response_sha256": "0addffd3770c93c0a70024d71bc1ede0cf91d8de5dfb806e98e7ef9f9a687e74",
+          "status": "issued",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": -7.924537730806622e-05,
+          "request_sha256": "8950a9f5174ae33924850c179240035a2220bdaff657a650c3d8f386f8348ddf",
+          "response_sha256": "47c9edc1355dcf80a8069f56f4eca25acfb42246b4a9bf78c0643e51cf28418c",
+          "status": "issued",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 6.83135025639249e-05,
+          "request_sha256": "a7f0dc4b03f82bb4cd636e1bba159f94480a1fcbc8bccd2e7762a8c4818eadef",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.00021587238243591603,
+          "request_sha256": "b70bb09ce20d18c47903c2023d2f0c939293bd81afa76e2a6ee6ea52508fbbee",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.0006585490220519553,
+          "request_sha256": "ef9fd957440b52a3a5ca0d25ff8211a97a1982d9a15be026e30419ffd1ade94c",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.48354545454545456,
+          0.1960909090909091,
+          -0.0016363636363636372
+        ],
+        "request_sha256": "a7f0dc4b03f82bb4cd636e1bba159f94480a1fcbc8bccd2e7762a8c4818eadef",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.47912070722476874,
+          0.19932330321170294,
+          -0.0065200014768095685
+        ]
+      },
+      "tick": 26,
+      "time_s": 1.3,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    },
+    {
+      "baseline_status": "abstained_outside_hull",
+      "change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "probes": [
+        {
+          "facet_distance_m": 0.0021267596943395726,
+          "request_sha256": "158de70ba62899b34b4551fbba00b04d166bd455b6182266946752de71791a34",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.001
+        },
+        {
+          "facet_distance_m": 0.002569436333955612,
+          "request_sha256": "bca30df859f85c65783c30c0663f804c85ec74e9278d0b3607f00230e38a8ad8",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": -0.00025
+        },
+        {
+          "facet_distance_m": 0.002716995213827603,
+          "request_sha256": "da6ba05c1b0b662be5768175c8640e7ba6d708aef7a0140ccfb53e6d328ab47f",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.0
+        },
+        {
+          "facet_distance_m": 0.0028645540936995946,
+          "request_sha256": "ae4732fa1e635881436ec98fdb8b49383ae2c304e7687f2f155638651731651d",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.00025
+        },
+        {
+          "facet_distance_m": 0.003307230733315634,
+          "request_sha256": "3a45ab119303b3e308c65dce12346fddc3f4d3c9a95cad5eedcc38d5a67c1e94",
+          "response_sha256": null,
+          "status": "abstained_outside_hull",
+          "tool_offset_m": 0.001
+        }
+      ],
+      "source_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.485,
+          0.195,
+          0.0
+        ],
+        "request_sha256": "da6ba05c1b0b662be5768175c8640e7ba6d708aef7a0140ccfb53e6d328ab47f",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4834838971489168,
+          0.19605089481042776,
+          -0.0016125760771831324
+        ]
+      },
+      "tick": 27,
+      "time_s": 1.35,
+      "trace_sha256": "054ca7fbcd9ae478c56b1cdd37a5b016c0b50fefb45ae4614414281524f31493"
+    }
+  ],
+  "cases_sha256": "389dec1be0cc5a4f67687f99f00bdba675f1b9d383e6de0ebdeb6277ae872c0b",
+  "controls": {
+    "boundary_request": {
+      "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+      "goal_xyz": [
+        0.007770691994572598,
+        0.001999999999999999,
+        0.005090909090909091
+      ],
+      "request_sha256": "5646647b700efa2be313f021ebd3240368015830083715127a599efc7adb62a9",
+      "schema": "daedalus.clone_request.v1",
+      "tool_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "construction": "Unique training-point centroid projected onto first hull face along base +X.",
+    "probes": [
+      {
+        "facet_distance_m": 5.012683148321317e-07,
+        "request_sha256": "75b266dca74e04f688a26889a6894468a5a436b599690bcd3d30a14836c9895a",
+        "response_sha256": null,
+        "status": "abstained_outside_hull",
+        "tool_offset_m": -1e-06
+      },
+      {
+        "facet_distance_m": -1.734723475976807e-18,
+        "request_sha256": "5646647b700efa2be313f021ebd3240368015830083715127a599efc7adb62a9",
+        "response_sha256": "83739f03523e67864de157a67dc90a8898a76dff41b18fb3d2fd12cbaa81b8cb",
+        "status": "issued",
+        "tool_offset_m": 0.0
+      },
+      {
+        "facet_distance_m": -5.012683148338665e-07,
+        "request_sha256": "0fa887aa91567b7b0f7f00918d3bbdb262f5b9d7e326c94156114913c07d6cbc",
+        "response_sha256": "ccde7c50196a17a68fca90607a2f7db002bc450db9fc19025e47d816992a52ab",
+        "status": "issued",
+        "tool_offset_m": 1e-06
+      }
+    ]
+  },
+  "demo_id": "inspection-stair-development-001",
+  "direction_arm_base": [
+    1.0,
+    0.0,
+    0.0
+  ],
+  "gate": "daedalus.training_displacement_gate.v1",
+  "schema": "daedalus.demo_clone_gate_margin.v1",
+  "scope": "Static sensitivity of recorded synthetic development requests to base-frame tool-X error.\n\nEach request is perturbed independently. The goal, physical pose, training displacements\nand frozen checkpoint stay fixed. A positive tool-X error subtracts the same distance\nfrom the X component of the displacement presented to the gate. Maximum signed facet\ndistance is the gate statistic; outside corners it can differ from Euclidean distance\nto the hull. No fallback trajectory is propagated or sensor accuracy inferred.\n",
+  "sources": {
+    "embodiment-behavior-clone-checkpoint-v1.json": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+    "embodiment-behavior-clone-train-v1.json": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093",
+    "embodiment-demo-clone-gate-v1.json": "8b14489b903f25b3e5ca241e858c87e54db754cc0dd5c2fba7ac2a189bac400e",
+    "embodiment-demo-clone-rollout-v1.json": "54a3d7ddba735cff3b1c0c7b96ec7560f1ba15c19837f43e5cc5992e12ce93f1",
+    "embodiment-demo-development-v1.json": "0cbea2f36b1b6123055970db473605ea24af762bc9423aa1aab9ca5491ec0259",
+    "embodiment-policy-v1.json": "7ac513461dff3a517b90a5e7df5cb0e864dd3f0120da57359f74da84b19dbf23"
+  },
+  "split": "development",
+  "summary": [
+    {
+      "gained": 6,
+      "issued": 7,
+      "lost": 0,
+      "tool_offset_m": -0.001
+    },
+    {
+      "gained": 6,
+      "issued": 7,
+      "lost": 0,
+      "tool_offset_m": -0.00025
+    },
+    {
+      "gained": 0,
+      "issued": 1,
+      "lost": 0,
+      "tool_offset_m": 0.0
+    },
+    {
+      "gained": 0,
+      "issued": 0,
+      "lost": 1,
+      "tool_offset_m": 0.00025
+    },
+    {
+      "gained": 0,
+      "issued": 0,
+      "lost": 1,
+      "tool_offset_m": 0.001
+    }
+  ],
+  "tolerance_m": 1e-12,
+  "trajectory_group_id": "3c65def96e11fedacc95426c79cb84d37160f6fe2f7d51c5d951306e00de3c83"
+}

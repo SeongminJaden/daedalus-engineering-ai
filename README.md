@@ -2120,3 +2120,6 @@ The frozen behavior clone and its gain-one teacher now run as matched 50 ms feed
 
 
 A versioned training-hull gate now abstains before frozen-clone inference on 83/84 requests in the timestamped development demo, routing those requests to explicit deterministic IK fallback. The gated controller prevents clone extrapolation but leaves the same intermediate misses as its teacher and ungated controls. This is one synthetic family, not a safety or generalization claim ([method and trace](docs/physical_ai/embodiment.md#training-hull-abstention-for-the-frozen-clone)).
+
+
+A one-axis tool-position readout sensitivity study shows the runtime gate can flip the sole in-hull development request to abstention with a +0.25 mm X offset. That result motivates explicit observation-quality and boundary testing; it is not a sensor tolerance or trajectory robustness claim ([method and archive](docs/physical_ai/embodiment.md#frozen-clone-gate-sensitivity-to-tool-position-readout-error)).

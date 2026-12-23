@@ -19614,3 +19614,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - On the same inspection-stair development task, the gate abstains on 83/84 requests; only the nominal arm at 1.10 s invokes the clone. Gated terminal errors are 4.898/4.897/2.450 mm for short/nominal/long arms. The intermediate failed-tick sets are unchanged from teacher and ungated controls (14/28, 19/28, 20/28). All gated states pass joint limits and the illustrative static gravity screen.
 - This prevents out-of-hull clone commands in the recorded run but does not improve intermediate tracking. It is one synthetic development family, not a safety certificate, held-out result, dynamic actuator or hardware evidence.
 - Three focused tests passed (0.97 s), including exact byte regeneration, hull-boundary parity and a guard proving abstention occurs before inference. Archive SHA-256: `8b14489b903f25b3e5ca241e858c87e54db754cc0dd5c2fba7ac2a189bac400e`.
+
+
+## 2026-12-24 — Frozen-clone gate margin under tool-X observation shifts
+
+- Independently perturbed all 84 recorded development requests by −1.00, −0.25, 0, +0.25 and +1.00 mm in observed base-frame tool X. Goal, design, checkpoint and source trajectory remain fixed; the new offsets are not propagated into a new controller rollout.
+- Issued-request counts are 7/7/1/0/0. At the sole nominal in-hull request (1.10 s), signed facet distance changes from −39.442 µm to +108.117 µm at +0.25 mm. Boundary controls at ±1 µm give opposite ±0.501268 µm statistics and instrumented tests confirm no inference on abstention.
+- This is one-axis static gate sensitivity, not measured sensor error, a Euclidean hull distance, a safe tolerance or trajectory robustness.
+- Three focused tests passed (0.71 s), including byte-exact regeneration, zero-offset parity and inference-call count. Archive SHA-256: `6eb840ecb8519b0093c8116ed974f1766290ddaada5023c032db50e283a897da`.
