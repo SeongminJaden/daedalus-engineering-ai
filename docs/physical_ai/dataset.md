@@ -1866,3 +1866,8 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Inter-knot full-pose tracking samples
 
 [`embodiment-demo-pose-tracking-v1.json`](embodiment-demo-pose-tracking-v1.json) evaluates each archived joint quintic at nested 17/65/257-point grids and compares forward kinematics with the synchronous linear-position and shortest-arc SO(3) reference at the same elapsed fraction. It preserves separate interior peak position/orientation error, time, interval and grid-to-grid increase. The finite-grid refinement does not bound continuous tracking error or represent dynamic plant tracking.
+
+
+## Global timed-pose design frontier
+
+[`embodiment-demo-pose-frontier-v1.json`](embodiment-demo-pose-frontier-v1.json) joins ten hash-pinned short/nominal forearm designs across 3/3.4/3.5/3.6/4 mm walls and 0/250 g TCP point masses. Each payload has five nondominated short-arm gauges; every nominal design is dominated by its same-gauge short design across mass, sampled shoulder torque, root stress and tip deflection. The 3.4/3.6 mm cases are assumed sensitivities. This finite four-objective frontier is not a continuous optimum or qualification. Rebuild with `python -m projects.manipulator.embodiment_demo_pose_frontier`.
