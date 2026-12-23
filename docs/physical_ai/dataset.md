@@ -1896,3 +1896,7 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Frozen-policy wall-design transfer
 
 [`embodiment-arch-issued-wall-v1.json`](embodiment-arch-issued-wall-v1.json) transfers four exact saved primary actions across three matched wall designs (3/3.5/4 mm) and 0/125/250 g point loads. It retains 36 synthetic closed-loop outcomes, structural peak witnesses and all 16 source policy-gate abstentions. The 4 mm records are unchanged controls. No policy inference is added, and the sampled task and beam outputs are not hardware or strength qualification.
+
+## Independent Cartesian target records
+
+[`embodiment-independent-cartesian-targets-v1.json`](embodiment-independent-cartesian-targets-v1.json) is a small synthetic static-IK example. Each target is solved from the same fixed joint seed and keeps its design and target digests, tolerance, solver result and failure status. Reordering rows is not a motion sequence. The archive is useful as a deterministic design-to-task input record for paired embodiment studies; it contains no learned policy outputs, path rollout, collision evidence, or physical measurements.
