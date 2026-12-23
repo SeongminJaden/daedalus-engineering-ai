@@ -19881,3 +19881,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Some adjacent pairs still report material overlap, touch or unresolved zero-distance status. The result is endpoint-only; no connecting route, time, controller behavior, physical assembly or policy adaptation was tested.
 - Three focused tests passed, including byte-identical regeneration with policy inference forbidden. Archive SHA-256: `ce98967cb2135aa40d7fd32b49d3d5265728d044bd517b5b66176618db0b70ca`.
 - AeroPyle remains at 231 Monthly/0 Accumulated; 19 issue reports have no new replies. Optimizer waits for input and has no quote. APP host approval is still absent from the matching-email search; no WEB/APP/cloud operation or debit occurred, and the APP reserve remains 100.
+
+## 2026-12-24 — Nested stock checks along alternate IK segments
+
+- Interpolated the original saved seed to each elbow-reflected alternative for seven abstained targets on both arms. All 14 paths fail the nonadjacent stock screen because the base-column/forearm overlap is already present at each starting seed and persists at sampled poses. At 65 points/path, 205/910 pose occurrences contain this overlap; all other 8,895 nonadjacent pair observations are positive gaps.
+- The first sampled pose with all ten nonadjacent pairs clear occurs at index 13/64 on each short-arm path, at 16/64 on five nominal paths and 17/64 on two. Nested 9/17/33/65 grids record 30/58/107/205 overlapping pose occurrences. Adjacent pairs are separately classified: 1,958 positive material overlaps, 1,820 touch/unresolved and 772 positive gaps. Both endpoints reproduce their parent pair lists. Grid samples do not locate the exact transition or bound continuous clearance.
+- Three focused tests passed, including endpoint parity, all pair statuses and an independently evaluated midpoint. Archive SHA-256: `37cc92dd6107a2698bb4a8e3ebe4d687852a14d4d738272044e697b90a4f18a7`.
+- AeroPyle remains at 231 Monthly/0 Accumulated, 19 reports without new replies, and no optimizer quote. APP approval remains unverified. No service or cloud operation/debit; APP reserve100 intact.
