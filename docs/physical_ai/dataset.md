@@ -1891,3 +1891,8 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Intermediate point-load experiment
 
 [`embodiment-demo-pose-midload-v1.json`](embodiment-demo-pose-midload-v1.json) adds 125 g at the TCP origin to six registered short/nominal forearm designs with 3/3.5/4 mm walls. It stores 1,170 synchronized shoulder torque/speed and beam stress/deflection samples, exact 0/250 g endpoint links, per-design hashes and five-objective frontier membership. It is one prescribed synthetic task and does not establish payload capacity.
+
+
+## Frozen-policy wall-design transfer
+
+[`embodiment-arch-issued-wall-v1.json`](embodiment-arch-issued-wall-v1.json) transfers four exact saved primary actions across three matched wall designs (3/3.5/4 mm) and 0/125/250 g point loads. It retains 36 synthetic closed-loop outcomes, structural peak witnesses and all 16 source policy-gate abstentions. The 4 mm records are unchanged controls. No policy inference is added, and the sampled task and beam outputs are not hardware or strength qualification.

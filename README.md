@@ -2158,3 +2158,6 @@ Adding peak shoulder speed as a fifth design objective preserves all six short/n
 
 
 A 125 g TCP midpoint study extends the registered 0/250 g design comparison across six forearm variants. All 1,170 torque samples agree with same-state endpoint-load interpolation to numerical precision; stress and tip deflection are recomputed from the distributed beam. All six designs remain nondominated at 125 g across five sampled objectives ([method, results and archive](docs/physical_ai/embodiment.md#midpoint-tcp-load-and-structural-response)).
+
+
+The frozen-policy embodiment transfer now compares the same four issued actions on 3/3.5/4 mm forearm walls and 0/125/250 g payloads. All 36 modeled executions meet the terminal task tolerance; thinning the wall raises the sampled beam peak while changing these four task errors only slightly. Gate abstentions remain unexecuted, and the study adds no policy inference or hardware claim ([method and archive](docs/physical_ai/embodiment.md#frozen-policy-action-transfer-across-wall-designs-and-payloads)).

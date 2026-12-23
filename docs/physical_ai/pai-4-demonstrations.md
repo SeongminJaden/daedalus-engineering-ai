@@ -2482,3 +2482,8 @@ For each of the same 12 held-out design/target pairs, the worse of the frozen-cl
 ### Gauge choice and gravity holding demand
 
 At the 12 matched support-map design/target pairs, increasing the forearm wall gauge reduces incremental static wrench stress and deflection but raises forearm mass and gravity-compensation torque. Across the 2.5, 3 and 4 mm candidates, peak shoulder holding demand is 2.458, 2.528 and 2.669 N·m; peak elbow demand is 1.525, 1.556 and 1.616 N·m. The external wrench contribution is unchanged at fixed joint state, and independent moment balance reproduces the mass-induced torque delta within 4.72×10⁻¹⁶ N·m. These values have no motor rating applied and are static only. See the [paired gauge/torque archive](embodiment-arch-probe-gauge-torque-v1.json).
+
+
+### Frozen policy action transfer across forearm walls
+
+Four previously issued primary policy commands were kept fixed while the matched forearm model and plant changed across 3, 3.5 and 4 mm walls. The same targets, seeds, pair durations and 0/125/250 g TCP point loads were used. All 36 run cells pass the 1 mm terminal task tolerance without clamp or joint travel failure. All 16 source gate abstentions remain unexecuted. The archived 4 mm controls are unchanged. See the [wall transfer and structural response record](embodiment.md#frozen-policy-action-transfer-across-wall-designs-and-payloads) and [versioned archive](embodiment-arch-issued-wall-v1.json). This is matched-model simulation of four existing actions, not new policy inference, learned adaptation, hardware tracking or structural qualification.
