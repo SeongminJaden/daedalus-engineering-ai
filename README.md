@@ -2072,3 +2072,6 @@ A [frozen-policy requery](docs/physical_ai/embodiment.md#frozen-policy-requery-a
 
 
 A support-aware [supervisory fallback](docs/physical_ai/embodiment.md#supervisory-fallback-after-frozen-policy-abstention) routes both out-of-domain policy cases to direct IK. Their existing joint states already satisfy the 100 µm rigid tolerance, so the fallback retains them without movement; loaded errors are recomputed separately. This is a static dispatch and retention check, not a learned or closed-loop result.
+
+
+At a second out-of-support arch target, a [supervisory IK fallback](docs/physical_ai/embodiment.md#nonzero-direct-ik-fallback-after-policy-abstention) performs two synthetic IK iterations and reduces rigid and modeled loaded endpoint error to under 0.087 mm. The joint state is within travel and the separate static hold screen remains under illustrative limits. No command is executed and no collision or hardware result is claimed.

@@ -1,0 +1,197 @@
+{
+  "schema": "daedalus.arch_probe_active_fallback.v1",
+  "sources": {
+    "embodiment-arch-probe-policy-fallback-v1.json": "419931bc8fd5bb9b317cbb5c19a47053f5c044ff9e54cb798bd26854afc1206a",
+    "embodiment-arch-probe-support-map-v1.json": "201bc28a5b8efdb87a344e53e3cdad814e86c460784ae073d3566aadba5766f6",
+    "embodiment-arch-probe-stock-grid-v1.json": "840cf013abd2102549b8549cbf7344f395509b33e195e694e441e3bfedf524c2",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0"
+  },
+  "task": {
+    "family": "arch",
+    "split": "held_out",
+    "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+    "xyz_m": [
+      [
+        0.45,
+        0.18,
+        0.02
+      ],
+      [
+        0.455,
+        0.186,
+        0.029
+      ],
+      [
+        0.46,
+        0.186,
+        0.036
+      ],
+      [
+        0.465,
+        0.18,
+        0.041
+      ]
+    ]
+  },
+  "policy_contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+  "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+  "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+  "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+  "site": "x-6_z-6",
+  "target_m": [
+    0.449,
+    0.186,
+    0.026
+  ],
+  "target_sha256": "a2f6c39d1985e40d00a42fe479a049790a46df7c0bfbfdee4d7d5cc9ac0fe968",
+  "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+  "mode": "direct_ik",
+  "hull_violation_m": 0.009475640104105065,
+  "policy_command": null,
+  "ik": {
+    "retarget_q_rad": [
+      -0.0568940985511983,
+      -1.1148086507510975,
+      1.7848252752446032,
+      -0.007396302485473315,
+      -0.3517774091404556,
+      9.44994200433785e-19
+    ],
+    "retarget_error_m": 8.685584718970684e-05,
+    "position_tolerance_m": 0.0001,
+    "within_joint_limits": true,
+    "iterations_used": 2,
+    "iterations_per_seed": 70,
+    "outer_reach_excess_m": -0.168809352933818,
+    "position_status": "reached",
+    "static_holding_torque_nm": [
+      -0.0,
+      2.1276628314667088,
+      1.2080057641363031,
+      -0.00040855288159500036,
+      0.19425394774811258,
+      1.5973288023524164e-18
+    ],
+    "output_limits_nm": [
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0,
+      10.0
+    ],
+    "output_headroom_nm": [
+      10.0,
+      7.872337168533291,
+      8.791994235863697,
+      9.999591447118405,
+      9.805746052251887,
+      10.0
+    ],
+    "torque_passes": true,
+    "success": true
+  },
+  "before": {
+    "q_rad": [
+      -0.06270679071396251,
+      -1.0871133994242017,
+      1.7517929746983485,
+      -0.008155362308561565,
+      -0.35424835435196317,
+      7.156181107203477e-19
+    ],
+    "q_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+    "within_joint_limits": true,
+    "rigid_xyz_m": [
+      0.45479052060722003,
+      0.18610769485210427,
+      0.029068939903898437
+    ],
+    "loaded_xyz_m": [
+      0.45479073039130896,
+      0.18610728826841774,
+      0.02906897435130692
+    ],
+    "rigid_error_m": 0.006554396937747179,
+    "loaded_error_m": 0.0065545917345284695,
+    "static_hold_nm": [
+      -0.018054147823879468,
+      2.6044891422232292,
+      1.6107735940054773,
+      -0.0661038869214717,
+      0.3735829410860485,
+      -0.07000000000000002
+    ],
+    "illustrative_headroom_nm": [
+      9.981945852176121,
+      7.39551085777677,
+      8.389226405994522,
+      9.933896113078529,
+      9.626417058913951,
+      9.93
+    ],
+    "within_illustrative_caps": true
+  },
+  "after": {
+    "q_rad": [
+      -0.0568940985511983,
+      -1.1148086507510975,
+      1.7848252752446032,
+      -0.007396302485473315,
+      -0.3517774091404556,
+      9.44994200433785e-19
+    ],
+    "q_sha256": "54c7f267ffcabd1e806ad1c96bbec116c06f7ae3cc36b3e711a315e92e5ac68d",
+    "within_joint_limits": true,
+    "rigid_xyz_m": [
+      0.44894846811751177,
+      0.1860620922318671,
+      0.026032139664279867
+    ],
+    "loaded_xyz_m": [
+      0.4489486809623283,
+      0.18606168680529356,
+      0.026032172360788176
+    ],
+    "rigid_error_m": 8.685584718970684e-05,
+    "loaded_error_m": 8.64521045062457e-05,
+    "static_hold_nm": [
+      -0.01892504906928107,
+      2.5422395504886475,
+      1.6062931031835253,
+      -0.06611733658036609,
+      0.37309557055091136,
+      -0.07
+    ],
+    "illustrative_headroom_nm": [
+      9.981074950930719,
+      7.457760449511353,
+      8.393706896816475,
+      9.933882663419634,
+      9.62690442944909,
+      9.93
+    ],
+    "within_illustrative_caps": true
+  },
+  "joint_change_norm_rad": 0.04357325966312804,
+  "wrench": {
+    "frame": "tool",
+    "force_n": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "free_couple_nm": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "offset_from_tcp_m": [
+      0.0,
+      0.0,
+      0.02
+    ]
+  },
+  "static_hold_density_kg_m3": 2670.0,
+  "scope": "First grid point in registered X/Z order on the nominal 4 mm arm and 171.5625 mm base. Gate uses archived rigid observation; IK uses its original 2700 kg/m\u00b3 gravity-only screen. Separately score incremental static beam displacement and wrench-loaded holding torque at material density against the same illustrative caps. Endpoint calculations only; no policy call, executed path, collision clearance or motor qualification."
+}
