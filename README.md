@@ -2146,3 +2146,6 @@ Rebuilding both arm lengths at 3 mm instead of 4 mm forearm wall cuts forearm ma
 
 
 A hash-linked global design audit joins ten short/nominal forearm variants across five wall gauges and two TCP payloads. All five short-arm gauges remain nondominated on mass, sampled shoulder torque, stress and tip deflection; each nominal variant is dominated by its same-gauge short counterpart. This is a discrete synthetic development-task frontier, not a continuous optimum or qualified design ([method, limits and archive](docs/physical_ai/embodiment.md#global-discrete-length-and-wall-frontier)).
+
+
+A synchronous actuator-demand follow-up pairs shoulder torque with analytic speed at 31 retained peak witnesses across 12 design/load cases. It explicitly leaves the complete sample-level torque-speed frontier unassessed because the source archives do not retain the full torque series. Separate catalog rating ratios are not actuator feasibility ([method and archive](docs/physical_ai/embodiment.md#synchronous-torque-and-speed-at-retained-witnesses)).

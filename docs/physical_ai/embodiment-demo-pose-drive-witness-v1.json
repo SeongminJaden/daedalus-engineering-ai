@@ -1,0 +1,1245 @@
+{
+  "cases": [
+    {
+      "change_m": -0.02,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.0028061795976343866,
+          "separate_route_peak_torque_fraction": 0.1411580665473223,
+          "witness_coordinates": [
+            [
+              0.13692517083925704,
+              0.0011763663859868524
+            ],
+            [
+              0.1411507468539588,
+              0.0006253359262262945
+            ],
+            [
+              0.1411580665473223,
+              0.0005458600494872025
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.1411580665473223,
+            0.0011763663859868524
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.013329353088763336,
+          "separate_route_peak_torque_fraction": 0.05293427495524586,
+          "witness_coordinates": [
+            [
+              0.05134693906472138,
+              0.005587740333437549
+            ],
+            [
+              0.052931530070234545,
+              0.0029703456495748987
+            ],
+            [
+              0.05293427495524586,
+              0.002592835235064212
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.05293427495524586,
+            0.005587740333437549
+          ]
+        }
+      },
+      "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "full_trace_frontier": null,
+      "payload_kg": 0.0,
+      "retained_points": [
+        {
+          "abs_nm": 2.4646530751066265,
+          "abs_rad_s": 0.028087046370711657,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 2.4646530751066265,
+          "signed_rad_s": -0.028087046370711657,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 2.540713443371258,
+          "abs_rad_s": 0.014930585714123047,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "tip_displacement_m"
+          ],
+          "signed_nm": 2.540713443371258,
+          "signed_rad_s": 0.014930585714123047,
+          "time_s": 1.2468750000000002
+        },
+        {
+          "abs_nm": 2.540845197851801,
+          "abs_rad_s": 0.013033011402314389,
+          "fraction": 0.828125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm"
+          ],
+          "signed_nm": 2.540845197851801,
+          "signed_rad_s": 0.013033011402314389,
+          "time_s": 1.2554687500000001
+        }
+      ],
+      "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+      "trace_sha256": "6e500875470c2dc3e46073cccef823189f00c6aec02a016e3f4638f838b8a46b",
+      "wall_mm": 3,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": -0.02,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.0028061795976343866,
+          "separate_route_peak_torque_fraction": 0.14602923467137285,
+          "witness_coordinates": [
+            [
+              0.14165847072088078,
+              0.0011763663859868524
+            ],
+            [
+              0.146020799607657,
+              0.0006253359262262945
+            ],
+            [
+              0.14602923467137285,
+              0.0005458600494872025
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.14602923467137285,
+            0.0011763663859868524
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.013329353088763336,
+          "separate_route_peak_torque_fraction": 0.05476096300176483,
+          "witness_coordinates": [
+            [
+              0.05312192652033029,
+              0.005587740333437549
+            ],
+            [
+              0.054757799852871374,
+              0.0029703456495748987
+            ],
+            [
+              0.05476096300176483,
+              0.002592835235064212
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.05476096300176483,
+            0.005587740333437549
+          ]
+        }
+      },
+      "design_sha256": "be40f05d2983e42d7ab6f59c0627bc6b0210a0b2ece64f6fbeadab0178ce5394",
+      "full_trace_frontier": null,
+      "payload_kg": 0.0,
+      "retained_points": [
+        {
+          "abs_nm": 2.549852472975854,
+          "abs_rad_s": 0.028087046370711657,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 2.549852472975854,
+          "signed_rad_s": -0.028087046370711657,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 2.628374392937826,
+          "abs_rad_s": 0.014930585714123047,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "tip_displacement_m"
+          ],
+          "signed_nm": 2.628374392937826,
+          "signed_rad_s": 0.014930585714123047,
+          "time_s": 1.2468750000000002
+        },
+        {
+          "abs_nm": 2.6285262240847116,
+          "abs_rad_s": 0.013033011402314389,
+          "fraction": 0.828125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm"
+          ],
+          "signed_nm": 2.6285262240847116,
+          "signed_rad_s": 0.013033011402314389,
+          "time_s": 1.2554687500000001
+        }
+      ],
+      "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+      "trace_sha256": "de36888a294d816d5e0370829b47024d3d7567b01813860b7af9dbe6cbf4277e",
+      "wall_mm": 3.5,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": -0.02,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.0028061795976343866,
+          "separate_route_peak_torque_fraction": 0.1508092777690517,
+          "witness_coordinates": [
+            [
+              0.14630312948694557,
+              0.0011763663859868524
+            ],
+            [
+              0.15079974675635105,
+              0.0006253359262262945
+            ],
+            [
+              0.1508092777690517,
+              0.0005458600494872025
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.1508092777690517,
+            0.0011763663859868524
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.013329353088763336,
+          "separate_route_peak_torque_fraction": 0.05655347916339439,
+          "witness_coordinates": [
+            [
+              0.054863673557604596,
+              0.005587740333437549
+            ],
+            [
+              0.056549905033631644,
+              0.0029703456495748987
+            ],
+            [
+              0.05655347916339439,
+              0.002592835235064212
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.05655347916339439,
+            0.005587740333437549
+          ]
+        }
+      },
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "full_trace_frontier": null,
+      "payload_kg": 0.0,
+      "retained_points": [
+        {
+          "abs_nm": 2.6334563307650205,
+          "abs_rad_s": 0.028087046370711657,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 2.6334563307650205,
+          "signed_rad_s": -0.028087046370711657,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 2.714395441614319,
+          "abs_rad_s": 0.014930585714123047,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "tip_displacement_m"
+          ],
+          "signed_nm": 2.714395441614319,
+          "signed_rad_s": 0.014930585714123047,
+          "time_s": 1.2468750000000002
+        },
+        {
+          "abs_nm": 2.7145669998429307,
+          "abs_rad_s": 0.013033011402314389,
+          "fraction": 0.828125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm"
+          ],
+          "signed_nm": 2.7145669998429307,
+          "signed_rad_s": 0.013033011402314389,
+          "time_s": 1.2554687500000001
+        }
+      ],
+      "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+      "trace_sha256": "46d3fd9fab0934d5ac865ff96f008a71d6dc7d60795caa6f350c5c5783b6e8ee",
+      "wall_mm": 4,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": -0.02,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1
+          ],
+          "separate_route_peak_speed_fraction": 0.0028061795976343866,
+          "separate_route_peak_torque_fraction": 0.20884965339703773,
+          "witness_coordinates": [
+            [
+              0.20286827334167268,
+              0.0011763663859868524
+            ],
+            [
+              0.20884965339703773,
+              0.0006253359262262945
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.20884965339703773,
+            0.0011763663859868524
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1
+          ],
+          "separate_route_peak_speed_fraction": 0.013329353088763336,
+          "separate_route_peak_torque_fraction": 0.07831862002388915,
+          "witness_coordinates": [
+            [
+              0.07607560250312725,
+              0.005587740333437549
+            ],
+            [
+              0.07831862002388915,
+              0.0029703456495748987
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.07831862002388915,
+            0.005587740333437549
+          ]
+        }
+      },
+      "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "full_trace_frontier": null,
+      "payload_kg": 0.25,
+      "retained_points": [
+        {
+          "abs_nm": 3.651628920150108,
+          "abs_rad_s": 0.028087046370711657,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 3.651628920150108,
+          "signed_rad_s": -0.028087046370711657,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 3.759293761146679,
+          "abs_rad_s": 0.014930585714123047,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm",
+            "tip_displacement_m"
+          ],
+          "signed_nm": 3.759293761146679,
+          "signed_rad_s": 0.014930585714123047,
+          "time_s": 1.2468750000000002
+        }
+      ],
+      "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+      "trace_sha256": "c8f1d389b792818d04bcfa479c49e337cfbf81dc0839fb8f6abbe780cce3c9fb",
+      "wall_mm": 3,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": -0.02,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1
+          ],
+          "separate_route_peak_speed_fraction": 0.0028061795976343866,
+          "separate_route_peak_torque_fraction": 0.21371970615073593,
+          "witness_coordinates": [
+            [
+              0.20760157322329642,
+              0.0011763663859868524
+            ],
+            [
+              0.21371970615073593,
+              0.0006253359262262945
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.21371970615073593,
+            0.0011763663859868524
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1
+          ],
+          "separate_route_peak_speed_fraction": 0.013329353088763336,
+          "separate_route_peak_torque_fraction": 0.08014488980652597,
+          "witness_coordinates": [
+            [
+              0.07785058995873616,
+              0.005587740333437549
+            ],
+            [
+              0.08014488980652597,
+              0.0029703456495748987
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.08014488980652597,
+            0.005587740333437549
+          ]
+        }
+      },
+      "design_sha256": "be40f05d2983e42d7ab6f59c0627bc6b0210a0b2ece64f6fbeadab0178ce5394",
+      "full_trace_frontier": null,
+      "payload_kg": 0.25,
+      "retained_points": [
+        {
+          "abs_nm": 3.736828318019336,
+          "abs_rad_s": 0.028087046370711657,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 3.736828318019336,
+          "signed_rad_s": -0.028087046370711657,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 3.8469547107132467,
+          "abs_rad_s": 0.014930585714123047,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm",
+            "tip_displacement_m"
+          ],
+          "signed_nm": 3.8469547107132467,
+          "signed_rad_s": 0.014930585714123047,
+          "time_s": 1.2468750000000002
+        }
+      ],
+      "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+      "trace_sha256": "29ecd98c38214b9b333c228a45698f4809bb9153cc32ee4107e7cf6239967f71",
+      "wall_mm": 3.5,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": -0.02,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1
+          ],
+          "separate_route_peak_speed_fraction": 0.0028061795976343866,
+          "separate_route_peak_torque_fraction": 0.21849865329943,
+          "witness_coordinates": [
+            [
+              0.21224623198936124,
+              0.0011763663859868524
+            ],
+            [
+              0.21849865329943,
+              0.0006253359262262945
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.21849865329943,
+            0.0011763663859868524
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1
+          ],
+          "separate_route_peak_speed_fraction": 0.013329353088763336,
+          "separate_route_peak_torque_fraction": 0.08193699498728625,
+          "witness_coordinates": [
+            [
+              0.07959233699601047,
+              0.005587740333437549
+            ],
+            [
+              0.08193699498728625,
+              0.0029703456495748987
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.08193699498728625,
+            0.005587740333437549
+          ]
+        }
+      },
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "full_trace_frontier": null,
+      "payload_kg": 0.25,
+      "retained_points": [
+        {
+          "abs_nm": 3.8204321758085023,
+          "abs_rad_s": 0.028087046370711657,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 3.8204321758085023,
+          "signed_rad_s": -0.028087046370711657,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 3.93297575938974,
+          "abs_rad_s": 0.014930585714123047,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm",
+            "tip_displacement_m"
+          ],
+          "signed_nm": 3.93297575938974,
+          "signed_rad_s": 0.014930585714123047,
+          "time_s": 1.2468750000000002
+        }
+      ],
+      "source_joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+      "trace_sha256": "8afc4f4136d787b7040001bd1e8545b464591a8049fd037a25d43ab659ed9536",
+      "wall_mm": 4,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": 0.0,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.002736318491327162,
+          "separate_route_peak_torque_fraction": 0.14267479105044403,
+          "witness_coordinates": [
+            [
+              0.13816320660315723,
+              0.0011470802144185918
+            ],
+            [
+              0.14266644926700012,
+              0.0005677534369195763
+            ],
+            [
+              0.14267479105044403,
+              0.0004955958968225002
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.14267479105044403,
+            0.0011470802144185918
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.01299751283380402,
+          "separate_route_peak_torque_fraction": 0.05350304664391651,
+          "witness_coordinates": [
+            [
+              0.05181120247618396,
+              0.005448631018488311
+            ],
+            [
+              0.05349991847512505,
+              0.002696828825367987
+            ],
+            [
+              0.05350304664391651,
+              0.002354080509906876
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.05350304664391651,
+            0.005448631018488311
+          ]
+        }
+      },
+      "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+      "full_trace_frontier": null,
+      "payload_kg": 0.0,
+      "retained_points": [
+        {
+          "abs_nm": 2.4869377188568302,
+          "abs_rad_s": 0.02738780668768696,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 2.4869377188568302,
+          "signed_rad_s": -0.02738780668768696,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 2.5679960868060023,
+          "abs_rad_s": 0.013555740201224416,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "tip_displacement_m"
+          ],
+          "signed_nm": 2.5679960868060023,
+          "signed_rad_s": 0.013555740201224416,
+          "time_s": 1.2468750000000002
+        },
+        {
+          "abs_nm": 2.5681462389079925,
+          "abs_rad_s": 0.01183289925741177,
+          "fraction": 0.828125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm"
+          ],
+          "signed_nm": 2.5681462389079925,
+          "signed_rad_s": 0.01183289925741177,
+          "time_s": 1.2554687500000001
+        }
+      ],
+      "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "trace_sha256": "9289dff8b56047dfa287c86a8f27205a59b6e63351004224ba53ffa7b0fca055",
+      "wall_mm": 3,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": 0.0,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.002736318491327162,
+          "separate_route_peak_torque_fraction": 0.14806556677288035,
+          "witness_coordinates": [
+            [
+              0.1433804169314779,
+              0.0011470802144185918
+            ],
+            [
+              0.14805591324240136,
+              0.0005677534369195763
+            ],
+            [
+              0.14806556677288035,
+              0.0004955958968225002
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.14806556677288035,
+            0.0011470802144185918
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.01299751283380402,
+          "separate_route_peak_torque_fraction": 0.05552458753983013,
+          "witness_coordinates": [
+            [
+              0.053767656349304215,
+              0.005448631018488311
+            ],
+            [
+              0.05552096746590051,
+              0.002696828825367987
+            ],
+            [
+              0.05552458753983013,
+              0.002354080509906876
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.05552458753983013,
+            0.005448631018488311
+          ]
+        }
+      },
+      "design_sha256": "5355780b86aaa6d578c91126248a563715a787e67feb2a0b0a4467ba694230c1",
+      "full_trace_frontier": null,
+      "payload_kg": 0.0,
+      "retained_points": [
+        {
+          "abs_nm": 2.580847504766602,
+          "abs_rad_s": 0.02738780668768696,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 2.580847504766602,
+          "signed_rad_s": -0.02738780668768696,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 2.6650064383632244,
+          "abs_rad_s": 0.013555740201224416,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "tip_displacement_m"
+          ],
+          "signed_nm": 2.6650064383632244,
+          "signed_rad_s": 0.013555740201224416,
+          "time_s": 1.2468750000000002
+        },
+        {
+          "abs_nm": 2.6651802019118462,
+          "abs_rad_s": 0.01183289925741177,
+          "fraction": 0.828125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm"
+          ],
+          "signed_nm": 2.6651802019118462,
+          "signed_rad_s": 0.01183289925741177,
+          "time_s": 1.2554687500000001
+        }
+      ],
+      "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "trace_sha256": "4d15531662066b25906678817425322d7efd5038d0c1b4cfd31fec4cb9e6c7a8",
+      "wall_mm": 3.5,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": 0.0,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.002736318491327162,
+          "separate_route_peak_torque_fraction": 0.15335550279271423,
+          "witness_coordinates": [
+            [
+              0.14849993111634002,
+              0.0011470802144185918
+            ],
+            [
+              0.15334456056490461,
+              0.0005677534369195763
+            ],
+            [
+              0.15335550279271423,
+              0.0004955958968225002
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.15335550279271423,
+            0.0011470802144185918
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.01299751283380402,
+          "separate_route_peak_torque_fraction": 0.05750831354726784,
+          "witness_coordinates": [
+            [
+              0.05568747416862751,
+              0.005448631018488311
+            ],
+            [
+              0.057504210211839234,
+              0.002696828825367987
+            ],
+            [
+              0.05750831354726784,
+              0.002354080509906876
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.05750831354726784,
+            0.005448631018488311
+          ]
+        }
+      },
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "full_trace_frontier": null,
+      "payload_kg": 0.0,
+      "retained_points": [
+        {
+          "abs_nm": 2.6729987600941203,
+          "abs_rad_s": 0.02738780668768696,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 2.6729987600941203,
+          "signed_rad_s": -0.02738780668768696,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 2.760202090168283,
+          "abs_rad_s": 0.013555740201224416,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "tip_displacement_m"
+          ],
+          "signed_nm": 2.760202090168283,
+          "signed_rad_s": 0.013555740201224416,
+          "time_s": 1.2468750000000002
+        },
+        {
+          "abs_nm": 2.7603990502688562,
+          "abs_rad_s": 0.01183289925741177,
+          "fraction": 0.828125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm"
+          ],
+          "signed_nm": 2.7603990502688562,
+          "signed_rad_s": 0.01183289925741177,
+          "time_s": 1.2554687500000001
+        }
+      ],
+      "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "trace_sha256": "8908f96a1f488e2d9bcdd0518d05acd76046fdcf8b81780e08142dc8ba7f17a7",
+      "wall_mm": 4,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": 0.0,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1
+          ],
+          "separate_route_peak_speed_fraction": 0.002736318491327162,
+          "separate_route_peak_torque_fraction": 0.21036029257071545,
+          "witness_coordinates": [
+            [
+              0.20409789690605432,
+              0.0011470802144185918
+            ],
+            [
+              0.21036029257071545,
+              0.0005677534369195763
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.21036029257071545,
+            0.0011470802144185918
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1
+          ],
+          "separate_route_peak_speed_fraction": 0.01299751283380402,
+          "separate_route_peak_torque_fraction": 0.0788851097140183,
+          "witness_coordinates": [
+            [
+              0.07653671133977037,
+              0.005448631018488311
+            ],
+            [
+              0.0788851097140183,
+              0.002696828825367987
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.0788851097140183,
+            0.005448631018488311
+          ]
+        }
+      },
+      "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+      "full_trace_frontier": null,
+      "payload_kg": 0.25,
+      "retained_points": [
+        {
+          "abs_nm": 3.6737621443089776,
+          "abs_rad_s": 0.02738780668768696,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 3.6737621443089776,
+          "signed_rad_s": -0.02738780668768696,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 3.7864852662728783,
+          "abs_rad_s": 0.013555740201224416,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm",
+            "tip_displacement_m"
+          ],
+          "signed_nm": 3.7864852662728783,
+          "signed_rad_s": 0.013555740201224416,
+          "time_s": 1.2468750000000002
+        }
+      ],
+      "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "trace_sha256": "ae8471dd69b21067aa97a59556c384ad2d4c373f78cb160593d06f664de1509f",
+      "wall_mm": 3,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": 0.0,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1
+          ],
+          "separate_route_peak_speed_fraction": 0.002736318491327162,
+          "separate_route_peak_torque_fraction": 0.2157497565461167,
+          "witness_coordinates": [
+            [
+              0.20931510723437496,
+              0.0011470802144185918
+            ],
+            [
+              0.2157497565461167,
+              0.0005677534369195763
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.2157497565461167,
+            0.0011470802144185918
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1
+          ],
+          "separate_route_peak_speed_fraction": 0.01299751283380402,
+          "separate_route_peak_torque_fraction": 0.08090615870479376,
+          "witness_coordinates": [
+            [
+              0.07849316521289061,
+              0.005448631018488311
+            ],
+            [
+              0.08090615870479376,
+              0.002696828825367987
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.08090615870479376,
+            0.005448631018488311
+          ]
+        }
+      },
+      "design_sha256": "5355780b86aaa6d578c91126248a563715a787e67feb2a0b0a4467ba694230c1",
+      "full_trace_frontier": null,
+      "payload_kg": 0.25,
+      "retained_points": [
+        {
+          "abs_nm": 3.7676719302187496,
+          "abs_rad_s": 0.02738780668768696,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 3.7676719302187496,
+          "signed_rad_s": -0.02738780668768696,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 3.8834956178301003,
+          "abs_rad_s": 0.013555740201224416,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm",
+            "tip_displacement_m"
+          ],
+          "signed_nm": 3.8834956178301003,
+          "signed_rad_s": 0.013555740201224416,
+          "time_s": 1.2468750000000002
+        }
+      ],
+      "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "trace_sha256": "06c597054b7894366b11d4cb783ddd450173bd4f47014a3e853424a130206149",
+      "wall_mm": 3.5,
+      "whole_route_sample_count": 195
+    },
+    {
+      "change_m": 0.0,
+      "comparisons": {
+        "cubemars_ak10_9_v2_kv60": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.002736318491327162,
+          "separate_route_peak_torque_fraction": 0.22103868350925993,
+          "witness_coordinates": [
+            [
+              0.21443462141923708,
+              0.0011470802144185918
+            ],
+            [
+              0.22103840386861995,
+              0.0005677534369195763
+            ],
+            [
+              0.22103868350925993,
+              0.0004955958968225002
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.22103868350925993,
+            0.0011470802144185918
+          ]
+        },
+        "cubemars_ak80_64_kv80": {
+          "maximal_witness_indices": [
+            0,
+            1,
+            2
+          ],
+          "separate_route_peak_speed_fraction": 0.01299751283380402,
+          "separate_route_peak_torque_fraction": 0.08288950631597247,
+          "witness_coordinates": [
+            [
+              0.0804129830322139,
+              0.005448631018488311
+            ],
+            [
+              0.08288940145073248,
+              0.002696828825367987
+            ],
+            [
+              0.08288950631597247,
+              0.002354080509906876
+            ]
+          ],
+          "witness_maxima_by_coordinate": [
+            0.08288950631597247,
+            0.005448631018488311
+          ]
+        }
+      },
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "full_trace_frontier": null,
+      "payload_kg": 0.25,
+      "retained_points": [
+        {
+          "abs_nm": 3.8598231855462677,
+          "abs_rad_s": 0.02738780668768696,
+          "fraction": 0.796875,
+          "interval": 0,
+          "peak_labels": [
+            "peak_stress_pa"
+          ],
+          "signed_nm": 3.8598231855462677,
+          "signed_rad_s": -0.02738780668768696,
+          "time_s": 0.27890624999999997
+        },
+        {
+          "abs_nm": 3.978691269635159,
+          "abs_rad_s": 0.013555740201224416,
+          "fraction": 0.8125,
+          "interval": 2,
+          "peak_labels": [
+            "tip_displacement_m"
+          ],
+          "signed_nm": 3.978691269635159,
+          "signed_rad_s": 0.013555740201224416,
+          "time_s": 1.2468750000000002
+        },
+        {
+          "abs_nm": 3.9786963031666787,
+          "abs_rad_s": 0.01183289925741177,
+          "fraction": 0.828125,
+          "interval": 2,
+          "peak_labels": [
+            "shoulder_abs_nm"
+          ],
+          "signed_nm": 3.9786963031666787,
+          "signed_rad_s": 0.01183289925741177,
+          "time_s": 1.2554687500000001
+        }
+      ],
+      "source_joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "trace_sha256": "5abefffc53dc9d66c7663cf171cc6001ffa89afea9a35213cfe42c2981bc35c3",
+      "wall_mm": 4,
+      "whole_route_sample_count": 195
+    }
+  ],
+  "coordinate_order": [
+    "abs_shoulder_torque_over_rated",
+    "abs_shoulder_speed_over_rated"
+  ],
+  "demo_id": "inspection-stair-development-001",
+  "knots_sha256": "4169fed422e00c7a945adb06247bb62d08c564923d552a6995d684d9f764e967",
+  "parts": {
+    "cubemars_ak10_9_v2_kv60": {
+      "bus_voltage_v": 48.0,
+      "documents": [
+        {
+          "kind": "manufacturer_page",
+          "publisher": "CubeMars (T-Motor)",
+          "read_on": "2026-09-04",
+          "title": "AK10-9 V2.0 KV60 actuator product page, goods 1141",
+          "url": "https://www.cubemars.com/goods-1141-AK10-9+V20+KV60.html"
+        }
+      ],
+      "nominal_speed_rad_s": 23.876104167282428,
+      "nominal_torque_nm": 18.0,
+      "part_number": "AK10-9 V2.0 KV60",
+      "peak_condition": "printed without a duration or duty",
+      "peak_torque_nm": 48.0,
+      "sources": [
+        {
+          "document": "AK10-9 V2.0 KV60 actuator product page, goods 1141",
+          "field": "nominal_torque_nm",
+          "printed_as": "Rated Torque 18 Nm"
+        },
+        {
+          "document": "AK10-9 V2.0 KV60 actuator product page, goods 1141",
+          "field": "peak_torque_nm",
+          "printed_as": "Peak Torque 48 Nm"
+        },
+        {
+          "document": "AK10-9 V2.0 KV60 actuator product page, goods 1141",
+          "field": "nominal_speed_rad_s",
+          "printed_as": "Rated Speed 109/228 rpm"
+        }
+      ]
+    },
+    "cubemars_ak80_64_kv80": {
+      "bus_voltage_v": 48.0,
+      "documents": [
+        {
+          "kind": "manufacturer_page",
+          "publisher": "CubeMars (T-Motor)",
+          "read_on": "2026-09-04",
+          "title": "AK80-64 KV80 actuator product page, goods 1143",
+          "url": "https://www.cubemars.com/goods-1143-AK80-64.html"
+        },
+        {
+          "kind": "manufacturer_3d_model",
+          "publisher": "CubeMars (T-Motor)",
+          "read_on": "2026-09-04",
+          "title": "AK80-64 robotic actuator 3D drawing, distributed STEP model",
+          "url": "https://www.cubemars.com/data/cms/202602/ak80-64-robotic-actuator-3d-drawing.zip"
+        }
+      ],
+      "nominal_speed_rad_s": 5.026548245743669,
+      "nominal_torque_nm": 48.0,
+      "part_number": "AK80-64 KV80",
+      "peak_condition": "printed without a duration or duty",
+      "peak_torque_nm": 120.0,
+      "sources": [
+        {
+          "document": "AK80-64 KV80 actuator product page, goods 1143",
+          "field": "nominal_torque_nm",
+          "printed_as": "Rated Torque 48 Nm"
+        },
+        {
+          "document": "AK80-64 KV80 actuator product page, goods 1143",
+          "field": "peak_torque_nm",
+          "printed_as": "Peak Torque 120 Nm"
+        },
+        {
+          "document": "AK80-64 KV80 actuator product page, goods 1143",
+          "field": "nominal_speed_rad_s",
+          "printed_as": "Rated Speed 23/48 rpm"
+        }
+      ]
+    }
+  },
+  "schema": "daedalus.demo_pose_drive_witness.v1",
+  "scope": "Synchronous shoulder demand at retained stress, deflection and torque peak witnesses.\n\nThe archived 65-point interval traces contain 195 evaluations per case, but only\nthree peak records survive serialization. Reconstruct signed shoulder speed at those\nexact phases from the archived rest-to-rest quintics. Maximal points maximize observed\nabsolute torque and speed and describe only the retained witness subset. Independent\nwhole-route scalar maxima do not constitute an observed pair, motor curve or rating.\n",
+  "sources": {
+    "development-shoulder-actuator-audit.md": "d95f4d63f6eadacbee8f351a7ce577b979c36191054e57ee523309adf6aedfa9",
+    "drivetrain/sourced.py": "9420d16af174dc777eaf213803fbd32fcaab99167121e097fae4f91e5f28de1b",
+    "embodiment-demo-development-v1.json": "0cbea2f36b1b6123055970db473605ea24af762bc9423aa1aab9ca5491ec0259",
+    "embodiment-demo-pose-beam-v1.json": "f78f3f5137ebd3ea900805ef81b64f53b126076fd19d56adb138141714ae58d0",
+    "embodiment-demo-pose-drive-v1.json": "ff0a7979f773d9048b0e0b5e16a3b57acf94a01bd834193f67ee8635b213b7c4",
+    "embodiment-demo-pose-dynamics-v1.json": "3eb108af74c7cfe02878938148534e95406dd73703e2592220bd2c9d3cddce84",
+    "embodiment-demo-pose-midwall-v1.json": "c4ab8573fec96a1f19a08a4760a63cf4df67969c6d375151284f488e0dc4f6a0",
+    "embodiment-demo-pose-payload-v1.json": "2973a9623c076ad9084c81c602a95700cc70ad043b50bde79758901af70cec99",
+    "embodiment-demo-pose-schedule-v1.json": "383b8bba5b582a3873c3178e8384198a7fbdd71dbbc3b033ebd517c4b04caff0",
+    "embodiment-demo-pose-wall-v1.json": "8cdbef7372528c4efa72c7e6af557bd55ba7b28ef25a35e8dcd139fe94f0d7b2"
+  },
+  "split": "development"
+}
