@@ -41,6 +41,8 @@ A [TCP compliance screen](docs/physical_ai/embodiment.md#directional-tcp-complia
 
 The [three-limit design screen](docs/physical_ai/embodiment.md#three-limit-static-design-screen) joins the stress and holding-torque results from one offset wrench with the separate directional TCP-force response. At illustrative 50 kPa, six ±3 N·m limits and 1.2 µm, only the 3 mm wall qualifies across both frozen references and four sampled knots. Missing a displacement limit leaves feasibility unassessed.
 
+A bounded-force sensitivity check finds the 3 mm wall stays below the same 1.2 µm cap through a 1.110146 N TCP force bound; at 1.12 N all eight policy/knot samples exceed it. Stress and torque still use the separate, fixed offset-wrench case.
+
 An actuator source audit now distinguishes the legacy AK45-36 KV80 drawing from the newer V3.0 drawing. Their shared torque ratings do not establish mount interchangeability; the [revision comparison](docs/physical_ai/ak45-36-revision-audit.md) records differing length and bolt patterns before any interface proxy is made.
 
 The reused `bench-transfer-001` poses now also have a [six-joint static holding-torque screen](docs/physical_ai/pai-5-codesign.md#loaded-holding-torque-at-the-held-out-beam-poses), including signed gravity and payload contributions for accepted and unreachable teacher/clone targets. All 42 accepted records pass the illustrative 10 N·m screen; this is static evidence and does not establish loaded tracking. The [ordered-goal torque thresholds](docs/physical_ai/pai-5-codesign.md#minimum-holding-torque-for-successive-goals) give the minimum common rating for each reachable static prefix under each policy.
