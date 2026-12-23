@@ -1981,3 +1981,6 @@ A deterministic synthetic 378-splat PLY fixture is ready for WEB 3DGS Editor ver
 
 
 The registered offset tool wrench was also replayed over all 654 joint-state samples from the held-out TCP correction traces. For both controller modes, maximum sampled peak stress decreases from 49.416 kPa at 2 mm wall to 34.537 kPa at 3 mm and 27.161 kPa at 4 mm; peak TCP displacement decreases from 0.853 to 0.596 to 0.469 µm. This ordering is consistent across the 32 paired comparisons, under a static beam model only. See the [wrench-path archive](docs/physical_ai/embodiment-arch-tcp-path-wrench-v1.json) and [scope and method](docs/physical_ai/embodiment.md#offset-tool-wrench-on-held-out-tcp-correction-paths).
+
+
+A saved frozen-clone request and response now pass a source-lineage guard that checks the demonstration knot, checkpoint, training families and held-out split. It preserves the registered failed IK/goal result at arch knot 2, and rejects a valid response relabeled for another knot. This is provenance validation for offline static evaluation, not evidence of new task success. See the [validator](projects/manipulator/embodiment_arch_call_lineage.py) and [dataset protocol](docs/physical_ai/dataset.md#saved-frozen-policy-call-lineage-guard).

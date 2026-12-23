@@ -19122,3 +19122,15 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 - Across both modes, maximum sampled peak stress was 49.4156/34.5364/27.1607 kPa and peak TCP displacement was 0.8533/0.5964/0.4691 µm for 2/3/4 mm. The same wall ordering held in all 32 paired comparisons. Incremental static beam calculation only; no material allowable, dynamic, physical or hardware conclusion.
 - Three focused tests passed in 2.10 s, including equivalent-force/couple mapping at TCP, direct root moment balance and every archived state. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_path_wrench`; archive SHA-256 `53a187c3c3525a9dac07012584651f1574e5d73661034f43d5502a642522a117`.
 - AeroPyle read-only refresh: 231 Monthly, 0 Accumulated; 18 reports. The new 3DGS Editor generic-error report is still New with no reply. No editor retry, upload, job or credit debit. The APP 100-credit allocation remains protected; host approval remains unverified.
+
+
+## 2026-12-23 KST 16:29 — AeroPyle report and APP approval check
+
+Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error report is still New without a reply; the displayed balance remains 231 Monthly and 0 Accumulated. Gmail shows no newer GRENETA or APP approval message. NVIDIA Inception's Dec 20 receipt still says review is underway; no credits or benefit are verified. No upload, optimization, cloud launch or debit occurred; the 100-credit APP allocation is intact.
+
+
+## 2026-12-23 KST 16:29 — Saved frozen-call source lineage
+
+- Added an offline guard that recomputes one saved adapter call from its exact synthetic arch-demo knot and frozen checkpoint, verifies the training archive and family split, and returns a hash-linked receipt. The source permits offline static evaluation only.
+- The registered call maps to held-out family `arch`, knot 2. Its checkpoint training families are `dogleg` and `terrace`. The underlying knot remains an IK failure and goal miss; the validator preserves both. Altered split/family/checkpoint, missing demo identity, and a valid response attributed to a different knot are rejected.
+- Reproduced receipt hashes and six focused tests passed (0.78 s). Run `.venv/bin/python -m projects.manipulator.embodiment_arch_call_lineage`; receipt schema `daedalus.arch_call_lineage.v1`. This is provenance checking, not new task-success evidence.
