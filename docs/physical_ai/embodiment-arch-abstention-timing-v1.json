@@ -1,0 +1,616 @@
+{
+  "acceleration_cap_rad_s2": 8.0,
+  "cases": [
+    {
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "forearm_change_m": -0.02,
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "rows": [
+        {
+          "acceleration_duration_s": 0.15538057907975997,
+          "destination_q_sha256": "88fab725f4df68ce1e62bab114ea029f12131d62ce5001fad4c3080db0016b12",
+          "duration_s": 0.15538057907975997,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.449,
+            0.186,
+            0.026
+          ],
+          "governing_joint_index_zero_based": 2,
+          "joint_travel_rad": [
+            0.00583928003395616,
+            0.02803941990805392,
+            0.033453694429274705,
+            0.0006249088531641543,
+            0.00553646208439762,
+            9.730879250854537e-20
+          ],
+          "name": "x-6_z-6",
+          "rigid_ik_residual_m": 9.172100072046443e-05,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.06272567705489007,
+          "status": "kinematic_candidate",
+          "target_sha256": "a2f6c39d1985e40d00a42fe479a049790a46df7c0bfbfdee4d7d5cc9ac0fe968"
+        },
+        {
+          "acceleration_duration_s": 0.15033871834658818,
+          "destination_q_sha256": "773a3e33e32d4f94df9273ce0934065ed3d9448cde389ad129af45a6d4bc07d1",
+          "duration_s": 0.15033871834658818,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.449,
+            0.186,
+            0.032
+          ],
+          "governing_joint_index_zero_based": 2,
+          "joint_travel_rad": [
+            0.007135938352856155,
+            0.026251989374004192,
+            0.0313178760835342,
+            0.000832216431017661,
+            0.005148501164868591,
+            2.926945329450351e-19
+          ],
+          "name": "x-6_z+0",
+          "rigid_ik_residual_m": 8.769958509175996e-05,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.05872101765662663,
+          "status": "kinematic_candidate",
+          "target_sha256": "014ab0724e8fa9f15e39ed3e48b06bb12b25bf3b715df6a186e66a195dafe9f0"
+        },
+        {
+          "acceleration_duration_s": 0.14330505770556728,
+          "destination_q_sha256": "634c8ade14ccd43bd104192fba86c6de984cf5bc8cac3d25b3a770611dabcb7c",
+          "duration_s": 0.14330505770556726,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.449,
+            0.186,
+            0.038
+          ],
+          "governing_joint_index_zero_based": 2,
+          "joint_travel_rad": [
+            0.0203415958261077,
+            0.02394783499631392,
+            0.028455986821062318,
+            0.002314248983860869,
+            0.004621201612298564,
+            6.960517927454227e-19
+          ],
+          "name": "x-6_z+6",
+          "rigid_ik_residual_m": 5.7738277629739e-08,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.053354975289491846,
+          "status": "kinematic_candidate",
+          "target_sha256": "73862f511bc638789f4f919836f87480d9341cea6192ef128ce32a5bd7f56114"
+        },
+        {
+          "acceleration_duration_s": 0.06937871930419406,
+          "destination_q_sha256": "2568166cad33a6ee301fb869b0511504a52de7376361651a442ca0c54eb798c8",
+          "duration_s": 0.06937871930419406,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.455,
+            0.186,
+            0.026
+          ],
+          "governing_joint_index_zero_based": 0,
+          "joint_travel_rad": [
+            0.0066696519588308745,
+            0.00015276314416701187,
+            8.498009098723003e-05,
+            0.0007501166019929836,
+            2.9403158778584793e-05,
+            2.0228413140443011e-19
+          ],
+          "name": "x+0_z-6",
+          "rigid_ik_residual_m": 1.0414363792442201e-05,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.01250559742280789,
+          "status": "kinematic_candidate",
+          "target_sha256": "bbd835e16baa8f0135aef7042fcc09294b36a00cfc5d4058b131d21532ffb75a"
+        },
+        {
+          "acceleration_duration_s": 0.06745851016169258,
+          "destination_q_sha256": "a48760d4668ba4847820a68906ddbe1e6ac939e7948c6395da60216a3f38ef95",
+          "duration_s": 0.06745851016169258,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.455,
+            0.186,
+            0.032
+          ],
+          "governing_joint_index_zero_based": 0,
+          "joint_travel_rad": [
+            0.006305566427981427,
+            0.0016346673898827158,
+            0.0022207984367277334,
+            0.0007070086821888318,
+            0.0004173640783076693,
+            1.8771919404915034e-19
+          ],
+          "name": "x+0_z+0",
+          "rigid_ik_residual_m": 9.925989351348515e-06,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.011822937052465175,
+          "status": "kinematic_candidate",
+          "target_sha256": "5fe94f3c1a3be6af7c9db9516c24ab344e8561da8813dc7a9f0828455c9375cd"
+        },
+        {
+          "duration_s": null,
+          "gate": "evaluated",
+          "goal_m": [
+            0.455,
+            0.186,
+            0.038
+          ],
+          "name": "x+0_z+6",
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": "4ce0616bbd4681556fee42089a46ab7441210547274cd044658532b4a63ae20c",
+          "status": "issued_no_fallback",
+          "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19"
+        },
+        {
+          "acceleration_duration_s": 0.15577478149938018,
+          "destination_q_sha256": "da11b36cd5c9e4844b87c5ae66e06c84b59a4fa1cb7550c6e0a8d5081fb41df8",
+          "duration_s": 0.15577478149938018,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.461,
+            0.186,
+            0.026
+          ],
+          "governing_joint_index_zero_based": 2,
+          "joint_travel_rad": [
+            0.007500023883705603,
+            0.027733893619719896,
+            0.033623654611249165,
+            0.000875324350821812,
+            0.005595268401954789,
+            3.072594703003149e-19
+          ],
+          "name": "x+6_z-6",
+          "rigid_ik_residual_m": 9.943435543991682e-05,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.06304435239609218,
+          "status": "kinematic_candidate",
+          "target_sha256": "cf2c7692339f101c3536890a7c8a15c2c46b1bdec9f9dc713f6d58c72376e266"
+        },
+        {
+          "duration_s": null,
+          "gate": "evaluated",
+          "goal_m": [
+            0.461,
+            0.186,
+            0.032
+          ],
+          "name": "x+6_z+0",
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": "02423cfccb4c893a7031b4fcd8a6ae182c572a9a2904152ff85bac401a3fcd74",
+          "status": "issued_no_fallback",
+          "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7"
+        },
+        {
+          "acceleration_duration_s": 0.16714719666390035,
+          "destination_q_sha256": "f0bcd4d3193fbea7fc03fd8ee1fe92d0d7dc8cc8becf3de958ebd6d9d432e14d",
+          "duration_s": 0.16714719666390035,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.461,
+            0.186,
+            0.038
+          ],
+          "governing_joint_index_zero_based": 2,
+          "joint_travel_rad": [
+            0.018176382322684037,
+            0.031833839961006416,
+            0.03871228520158465,
+            0.002006886371233073,
+            0.006521237632343246,
+            4.7443667403314465e-19
+          ],
+          "name": "x+6_z+6",
+          "rigid_ik_residual_m": 7.70955987614557e-08,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.07258553475297122,
+          "status": "kinematic_candidate",
+          "target_sha256": "714ce605c2d0fafc910aac9c84d0250f9ed4c266d3be31ca3cd90924fc4b6620"
+        },
+        {
+          "duration_s": null,
+          "gate": "abstained",
+          "goal_m": [
+            0.85,
+            0.18,
+            0.02
+          ],
+          "name": "unreachable_control",
+          "role": "negative_control",
+          "source_position_status": "outside_reach_bound",
+          "source_response_sha256": null,
+          "status": "ik_unavailable",
+          "target_sha256": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6"
+        }
+      ],
+      "seed_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de"
+    },
+    {
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "forearm_change_m": 0.0,
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "rows": [
+        {
+          "acceleration_duration_s": 0.15439886500689046,
+          "destination_q_sha256": "54c7f267ffcabd1e806ad1c96bbec116c06f7ae3cc36b3e711a315e92e5ac68d",
+          "duration_s": 0.15439886500689046,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.449,
+            0.186,
+            0.026
+          ],
+          "governing_joint_index_zero_based": 2,
+          "joint_travel_rad": [
+            0.005812692162764213,
+            0.027695251326895765,
+            0.03303230054625472,
+            0.0007590598230882498,
+            0.0024709452115075914,
+            2.2937608971343725e-19
+          ],
+          "name": "x-6_z-6",
+          "rigid_ik_residual_m": 8.685584718970684e-05,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.061935563524227605,
+          "status": "kinematic_candidate",
+          "target_sha256": "a2f6c39d1985e40d00a42fe479a049790a46df7c0bfbfdee4d7d5cc9ac0fe968"
+        },
+        {
+          "acceleration_duration_s": 0.14939539447934286,
+          "destination_q_sha256": "8dc25877cf40b672bb62d13742f682970d706d5291967cbdecba342ebac17998",
+          "duration_s": 0.14939539447934286,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.449,
+            0.186,
+            0.032
+          ],
+          "governing_joint_index_zero_based": 2,
+          "joint_travel_rad": [
+            0.0070824131958660275,
+            0.025931400376858038,
+            0.030926091258903332,
+            0.0010148332484591297,
+            0.0022749522411887324,
+            1.6590757120860674e-19
+          ],
+          "name": "x-6_z+0",
+          "rigid_ik_residual_m": 8.308005359533559e-05,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.05798642111044375,
+          "status": "kinematic_candidate",
+          "target_sha256": "014ab0724e8fa9f15e39ed3e48b06bb12b25bf3b715df6a186e66a195dafe9f0"
+        },
+        {
+          "acceleration_duration_s": 0.14253379952439446,
+          "destination_q_sha256": "04931321081eaf9174cf6d355621b6422a3f374447b5c298599647c4a3d9f860",
+          "duration_s": 0.14253379952439446,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.449,
+            0.186,
+            0.038
+          ],
+          "governing_joint_index_zero_based": 2,
+          "joint_travel_rad": [
+            0.020203782218010585,
+            0.02370338758847601,
+            0.028150514640446378,
+            0.0028189709385189384,
+            0.0020071457117885605,
+            5.578594789220213e-19
+          ],
+          "name": "x-6_z+6",
+          "rigid_ik_residual_m": 4.8786613431397696e-08,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.05278221495083696,
+          "status": "kinematic_candidate",
+          "target_sha256": "73862f511bc638789f4f919836f87480d9341cea6192ef128ce32a5bd7f56114"
+        },
+        {
+          "acceleration_duration_s": 0.06914177522395058,
+          "destination_q_sha256": "7666ed68b9f10bcf3213cea0d9eda2d852ed5b5d50a338e9caca288d545e0f21",
+          "duration_s": 0.06914177522395058,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.455,
+            0.186,
+            0.026
+          ],
+          "governing_joint_index_zero_based": 0,
+          "joint_travel_rad": [
+            0.006624173000323537,
+            0.0002102315638650154,
+            1.9915592965213946e-05,
+            0.0009126179839666236,
+            2.455602399548118e-05,
+            2.0069417873517435e-19
+          ],
+          "name": "x+0_z-6",
+          "rigid_ik_residual_m": 1.0406293034380927e-05,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.012420324375606633,
+          "status": "kinematic_candidate",
+          "target_sha256": "bbd835e16baa8f0135aef7042fcc09294b36a00cfc5d4058b131d21532ffb75a"
+        },
+        {
+          "acceleration_duration_s": 0.06727299314303536,
+          "destination_q_sha256": "c89222b250794503ad49775d4f60da015a113b2713595118fd5bcaa6c183077d",
+          "duration_s": 0.06727299314303536,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.455,
+            0.186,
+            0.032
+          ],
+          "governing_joint_index_zero_based": 0,
+          "joint_travel_rad": [
+            0.006270932358306697,
+            0.001553619386172933,
+            0.0021261248803168264,
+            0.0008612750875807568,
+            0.00022054899431434016,
+            1.9458948218686963e-19
+          ],
+          "name": "x+0_z+0",
+          "rigid_ik_residual_m": 9.853321635960096e-06,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.011757998171825056,
+          "status": "kinematic_candidate",
+          "target_sha256": "5fe94f3c1a3be6af7c9db9516c24ab344e8561da8813dc7a9f0828455c9375cd"
+        },
+        {
+          "duration_s": null,
+          "gate": "evaluated",
+          "goal_m": [
+            0.455,
+            0.186,
+            0.038
+          ],
+          "name": "x+0_z+6",
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": "8c22d2f56eef9f6560c692f17cec09c8e0d07a01911ba045b5770211824d4e09",
+          "status": "issued_no_fallback",
+          "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19"
+        },
+        {
+          "acceleration_duration_s": 0.1544919259955516,
+          "destination_q_sha256": "e6d86f340a5c840021cebb2a311c84cdefd7aa2778bbc8785e110cdafdeeeee4",
+          "duration_s": 0.1544919259955516,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.461,
+            0.186,
+            0.026
+          ],
+          "governing_joint_index_zero_based": 2,
+          "joint_travel_rad": [
+            0.007435653837882868,
+            0.027274788199165956,
+            0.03307213173218537,
+            0.0010661761448449974,
+            0.0025200572594984982,
+            1.7201226775691127e-19
+          ],
+          "name": "x+6_z-6",
+          "rigid_ik_residual_m": 9.31359698691595e-05,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.06201024699784757,
+          "status": "kinematic_candidate",
+          "target_sha256": "cf2c7692339f101c3536890a7c8a15c2c46b1bdec9f9dc713f6d58c72376e266"
+        },
+        {
+          "duration_s": null,
+          "gate": "evaluated",
+          "goal_m": [
+            0.461,
+            0.186,
+            0.032
+          ],
+          "name": "x+6_z+0",
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": "462f10abb60b8a5c48482b1ffaed7430c033909fcdb8a29b118ddb31b3574271",
+          "status": "issued_no_fallback",
+          "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7"
+        },
+        {
+          "acceleration_duration_s": 0.16559437794982365,
+          "destination_q_sha256": "e4dcb4bae5517590c85d818ce1f3505206270b7eb2e892490c6c41a09f951796",
+          "duration_s": 0.16559437794982365,
+          "endpoint_nonadjacent_clear": false,
+          "gate": "abstained",
+          "goal_m": [
+            0.461,
+            0.186,
+            0.038
+          ],
+          "governing_joint_index_zero_based": 2,
+          "joint_travel_rad": [
+            0.018086421535146738,
+            0.03123520119915213,
+            0.03799634221642001,
+            0.002443744750468435,
+            0.0029909913767027785,
+            6.126429503548485e-19
+          ],
+          "name": "x+6_z+6",
+          "rigid_ik_residual_m": 6.241668504850929e-08,
+          "role": "local_probe",
+          "source_position_status": "reached",
+          "source_response_sha256": null,
+          "speed_duration_s": 0.07124314165578752,
+          "status": "kinematic_candidate",
+          "target_sha256": "714ce605c2d0fafc910aac9c84d0250f9ed4c266d3be31ca3cd90924fc4b6620"
+        },
+        {
+          "duration_s": null,
+          "gate": "abstained",
+          "goal_m": [
+            0.85,
+            0.18,
+            0.02
+          ],
+          "name": "unreachable_control",
+          "role": "negative_control",
+          "source_position_status": "outside_reach_bound",
+          "source_response_sha256": null,
+          "status": "ik_unavailable",
+          "target_sha256": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6"
+        }
+      ],
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598"
+    }
+  ],
+  "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+  "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+  "paired": [
+    {
+      "common_minimum_s": 0.15538057907975997,
+      "name": "x-6_z-6",
+      "nominal_minus_short_s": -0.0009817140728695106,
+      "target_sha256": "a2f6c39d1985e40d00a42fe479a049790a46df7c0bfbfdee4d7d5cc9ac0fe968"
+    },
+    {
+      "common_minimum_s": 0.15033871834658818,
+      "name": "x-6_z+0",
+      "nominal_minus_short_s": -0.000943323867245327,
+      "target_sha256": "014ab0724e8fa9f15e39ed3e48b06bb12b25bf3b715df6a186e66a195dafe9f0"
+    },
+    {
+      "common_minimum_s": 0.14330505770556726,
+      "name": "x-6_z+6",
+      "nominal_minus_short_s": -0.0007712581811727959,
+      "target_sha256": "73862f511bc638789f4f919836f87480d9341cea6192ef128ce32a5bd7f56114"
+    },
+    {
+      "common_minimum_s": 0.06937871930419406,
+      "name": "x+0_z-6",
+      "nominal_minus_short_s": -0.00023694408024348135,
+      "target_sha256": "bbd835e16baa8f0135aef7042fcc09294b36a00cfc5d4058b131d21532ffb75a"
+    },
+    {
+      "common_minimum_s": 0.06745851016169258,
+      "name": "x+0_z+0",
+      "nominal_minus_short_s": -0.00018551701865721082,
+      "target_sha256": "5fe94f3c1a3be6af7c9db9516c24ab344e8561da8813dc7a9f0828455c9375cd"
+    },
+    {
+      "common_minimum_s": null,
+      "name": "x+0_z+6",
+      "nominal_minus_short_s": null,
+      "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19"
+    },
+    {
+      "common_minimum_s": 0.15577478149938018,
+      "name": "x+6_z-6",
+      "nominal_minus_short_s": -0.0012828555038285894,
+      "target_sha256": "cf2c7692339f101c3536890a7c8a15c2c46b1bdec9f9dc713f6d58c72376e266"
+    },
+    {
+      "common_minimum_s": null,
+      "name": "x+6_z+0",
+      "nominal_minus_short_s": null,
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7"
+    },
+    {
+      "common_minimum_s": 0.16714719666390035,
+      "name": "x+6_z+6",
+      "nominal_minus_short_s": -0.001552818714076698,
+      "target_sha256": "714ce605c2d0fafc910aac9c84d0250f9ed4c266d3be31ca3cd90924fc4b6620"
+    },
+    {
+      "common_minimum_s": null,
+      "name": "unreachable_control",
+      "nominal_minus_short_s": null,
+      "target_sha256": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6"
+    }
+  ],
+  "schema": "daedalus.arch_abstention_timing.v1",
+  "scope": "Kinematic timing of independent fallback candidates on the archived arch probe.\n\nEach refused local target starts at the arm-specific seed at rest. A hypothetical\nscalar quintic ends at rest at the saved direct-position IK solution. The analytic\nduration applies only to that joint path under illustrative uniform 1 rad/s and\n8 rad/s\u00b2 caps. Stock flags describe endpoints only. No policy action is issued,\nand no torque, collision-free approach, hardware execution or task time is inferred.\n",
+  "sources": {
+    "embodiment-arch-issued-wall-v1.json": "97b4efe3f618a758dcc7e918feee83c9360ac335f6c2496527916e07957dae70",
+    "embodiment-arch-probe-stock-grid-v1.json": "840cf013abd2102549b8549cbf7344f395509b33e195e694e441e3bfedf524c2",
+    "embodiment-arch-probe-support-map-v1.json": "201bc28a5b8efdb87a344e53e3cdad814e86c460784ae073d3566aadba5766f6"
+  },
+  "speed_cap_rad_s": 1.0,
+  "task": {
+    "family": "arch",
+    "split": "held_out",
+    "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+    "xyz_m": [
+      [
+        0.45,
+        0.18,
+        0.02
+      ],
+      [
+        0.455,
+        0.186,
+        0.029
+      ],
+      [
+        0.46,
+        0.186,
+        0.036
+      ],
+      [
+        0.465,
+        0.18,
+        0.041
+      ]
+    ]
+  }
+}
