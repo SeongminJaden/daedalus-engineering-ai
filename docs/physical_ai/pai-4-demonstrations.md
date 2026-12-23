@@ -101,6 +101,19 @@ The [12-step archive](embodiment-clone-increment-transfer-v1.json) feeds the pin
 
 All 12 target steps meet 1 mm in this small development fixture. The policy outputs position displacements only; no orientation command is inferred. This does not establish held-out transfer, timing, velocity or acceleration compliance, collision avoidance, dynamic loads, actuator/structural feasibility or hardware behavior. Reproduce with `python -m projects.manipulator.embodiment_clone_increment_transfer` and check `python -m pytest -q tests/test_embodiment_clone_increment_transfer.py`.
 
+### Retargeting a waypoint after execution
+
+The [detour archive](embodiment-clone-waypoint-detour-v1.json) keeps the executed first step, moves only the middle target 20 mm in base-frame Z, and leaves the final target unchanged. Each new action is requested from the preceding achieved pose and joint state. An independent iterative position IK check reaches all eight edited and final targets, but this policy adapter uses a single bounded Jacobian update per waypoint.
+
+| Development origin | Forearm | Edited target error | Rejoin error at unchanged final target |
+|---|---|---:|---:|
+| (450, 180, 20) mm | 20 mm shorter | 0.396 mm | 0.792 mm |
+| (450, 180, 20) mm | Nominal | 0.385 mm | 0.786 mm |
+| (475, 200, 40) mm | 20 mm shorter | 0.430 mm | 0.745 mm |
+| (475, 200, 40) mm | Nominal | 0.408 mm | 0.738 mm |
+
+All eight single-step endpoints meet the 1 mm screen. The four final errors increase from 0.151–0.174 mm on the original route to 0.738–0.792 mm after the edit. This is one authored detour in one synthetic development family; it does not demonstrate collision-free planning, dynamic execution, held-out generalization or hardware behavior. Reproduce with `python -m projects.manipulator.embodiment_clone_waypoint_detour` and `python -m pytest -q tests/test_embodiment_clone_waypoint_detour.py`.
+
 ### Separating prediction and inverse kinematics errors
 
 The [development traces](embodiment-behavior-clone-residuals-v1.json) record the desired goal, the commanded position after each policy action and the position achieved by inverse kinematics. For each move, the command minus the goal and the achieved position minus the command sum to the signed endpoint error. The table reports RMS Euclidean norms. The norms themselves need not add.
