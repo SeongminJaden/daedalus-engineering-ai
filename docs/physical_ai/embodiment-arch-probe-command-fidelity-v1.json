@@ -1,0 +1,464 @@
+{
+  "schema": "daedalus.arch_probe_command_fidelity.v1",
+  "sources": {
+    "embodiment-arch-probe-minimax-v1.json": "286c90cc993d2f11800b2ec844a494230912e45d406324bad4861e299b0e15e7",
+    "embodiment-arch-probe-loaded-optimizer-v1.json": "8dd9fb0856496f2b364b48ea6327cfd5f517738d798306a44b03724bca64ae2b",
+    "embodiment-arch-probe-support-map-v1.json": "201bc28a5b8efdb87a344e53e3cdad814e86c460784ae073d3566aadba5766f6",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0"
+  },
+  "task": {
+    "family": "arch",
+    "split": "held_out",
+    "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+    "xyz_m": [
+      [
+        0.45,
+        0.18,
+        0.02
+      ],
+      [
+        0.455,
+        0.186,
+        0.029
+      ],
+      [
+        0.46,
+        0.186,
+        0.036
+      ],
+      [
+        0.465,
+        0.18,
+        0.041
+      ]
+    ]
+  },
+  "policy_contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+  "base_height_mm": 171.5625,
+  "wall_mm": 3,
+  "wrench": {
+    "frame": "tool",
+    "force_n": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "free_couple_nm": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "offset_from_tcp_m": [
+      0.0,
+      0.0,
+      0.02
+    ]
+  },
+  "rows": [
+    {
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "seed_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+      "goal_m": [
+        0.455,
+        0.186,
+        0.038
+      ],
+      "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19",
+      "forearm_change_m": -0.02,
+      "design_sha256": "140ae16b812531b86cfa21c2c800095a9717db1abd7d53a10fd34da2a4ce8c49",
+      "response_sha256": "4ce0616bbd4681556fee42089a46ab7441210547274cd044658532b4a63ae20c",
+      "request_sha256": "7af50e5f64ca947929b06e2ec36e65350e5902599d91c11e946e5ea3d473fc4c",
+      "command_target_m": [
+        0.4550003604532231,
+        0.18600140816912591,
+        0.03798082869087753
+      ],
+      "command_minus_goal_m": [
+        3.604532231027413e-07,
+        1.4081691259160145e-06,
+        -1.917130912246906e-05
+      ],
+      "states": {
+        "original": {
+          "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+          "rigid_tcp_m": [
+            0.45490823502814665,
+            0.1860012205560414,
+            0.037985553680953354
+          ],
+          "displacement_base_m": [
+            2.2593326738667872e-07,
+            -4.327813712350506e-07,
+            3.806037723510061e-08
+          ],
+          "loaded_minus_command_m": [
+            -9.18994918090858e-05,
+            -6.203944557474785e-07,
+            4.763050453059598e-06
+          ],
+          "loaded_minus_goal_m": [
+            -9.153903858598306e-05,
+            7.87774670168536e-07,
+            -1.4408258669409461e-05
+          ],
+          "goal_error_m": 9.266938055291872e-05,
+          "command_error_m": 9.202493213074021e-05
+        },
+        "nominal_opt": {
+          "q_sha256": "7074d1335c3d0d645359e76742e6e05719691617b2b6465f649f7a6a6d8b993e",
+          "rigid_tcp_m": [
+            0.45499964309503516,
+            0.18600039882025984,
+            0.037999950257071424
+          ],
+          "displacement_base_m": [
+            2.2586970308136064e-07,
+            -4.32804818751585e-07,
+            3.806280261697153e-08
+          ],
+          "loaded_minus_command_m": [
+            -4.914884848813416e-07,
+            -1.4421536848227653e-06,
+            1.915962899651124e-05
+          ],
+          "loaded_minus_goal_m": [
+            -1.3103526177860028e-07,
+            -3.3984558906750736e-08,
+            -1.168012595782037e-08
+          ],
+          "goal_error_m": 1.35873527281304e-07,
+          "command_error_m": 1.9220113201159173e-05
+        },
+        "minimax": {
+          "q_sha256": "485b0953004881ba744b91ba4325fd6604ff0bf355643e6b83922d16baabc60c",
+          "rigid_tcp_m": [
+            0.45499965594206726,
+            0.18600036697356698,
+            0.03799993730218655
+          ],
+          "displacement_base_m": [
+            2.258696511658626e-07,
+            -4.3280482526774446e-07,
+            3.806279885541529e-08
+          ],
+          "loaded_minus_command_m": [
+            -4.786415046920384e-07,
+            -1.4740003842050801e-06,
+            1.91466741078765e-05
+          ],
+          "loaded_minus_goal_m": [
+            -1.1818828158929701e-07,
+            -6.583125828906557e-08,
+            -2.4635014592560804e-08
+          ],
+          "goal_error_m": 1.3751039385053158e-07,
+          "command_error_m": 1.9209292132087504e-05
+        }
+      }
+    },
+    {
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "seed_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+      "goal_m": [
+        0.461,
+        0.186,
+        0.032
+      ],
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "forearm_change_m": -0.02,
+      "design_sha256": "140ae16b812531b86cfa21c2c800095a9717db1abd7d53a10fd34da2a4ce8c49",
+      "response_sha256": "02423cfccb4c893a7031b4fcd8a6ae182c572a9a2904152ff85bac401a3fcd74",
+      "request_sha256": "b1dbd8b18d2455bc8650aaa756c95e21508c911a12fa31bffa8ebe19c6ed8912",
+      "command_target_m": [
+        0.4609925771908591,
+        0.18599841795170594,
+        0.031994109233245534
+      ],
+      "command_minus_goal_m": [
+        -7.4228091409001e-06,
+        -1.5820482940631653e-06,
+        -5.890766754466925e-06
+      ],
+      "states": {
+        "original": {
+          "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+          "rigid_tcp_m": [
+            0.46088763842577496,
+            0.18605118879499286,
+            0.03202125588634282
+          ],
+          "displacement_base_m": [
+            2.227793842744643e-07,
+            -4.341388030790836e-07,
+            3.360616143243398e-08
+          ],
+          "loaded_minus_command_m": [
+            -0.00010471598569988709,
+            5.233670448384097e-05,
+            2.7180259258715747e-05
+          ],
+          "loaded_minus_goal_m": [
+            -0.00011213879484078719,
+            5.07546561897778e-05,
+            2.1289492504248822e-05
+          ],
+          "goal_error_m": 0.00012491752048601979,
+          "command_error_m": 0.00012018042598817355
+        },
+        "nominal_opt": {
+          "q_sha256": "43ddcc43877b428d924eb4beba14b83eac102be4096dce471ced06fd50a964c5",
+          "rigid_tcp_m": [
+            0.46099960544108104,
+            0.1860003948130023,
+            0.031999958006384034
+          ],
+          "displacement_base_m": [
+            2.226584709394044e-07,
+            -4.3418980204633595e-07,
+            3.358221333260676e-08
+          ],
+          "loaded_minus_command_m": [
+            7.250908692858179e-06,
+            1.5426714943081015e-06,
+            5.882355351833014e-06
+          ],
+          "loaded_minus_goal_m": [
+            -1.7190044804192038e-07,
+            -3.937679975506381e-08,
+            -8.411402633911203e-09
+          ],
+          "goal_error_m": 1.7655324434921365e-07,
+          "command_error_m": 9.463488611329102e-06
+        },
+        "minimax": {
+          "q_sha256": "3c281f3902cd136d49869376b4728086270f55c846c0c8e7aaa5966c613fbcf5",
+          "rigid_tcp_m": [
+            0.460999621399028,
+            0.1860003521165296,
+            0.03199994796632668
+          ],
+          "displacement_base_m": [
+            2.2265841236123985e-07,
+            -4.341898083308647e-07,
+            3.358203951395589e-08
+          ],
+          "loaded_minus_command_m": [
+            7.266866581243866e-06,
+            1.499975015332844e-06,
+            5.87231512065942e-06
+          ],
+          "loaded_minus_goal_m": [
+            -1.5594255965623337e-07,
+            -8.20732787303212e-08,
+            -1.845163380750514e-08
+          ],
+          "goal_error_m": 1.771851229190791e-07,
+          "command_error_m": 9.46262964680257e-06
+        }
+      }
+    },
+    {
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "goal_m": [
+        0.455,
+        0.186,
+        0.038
+      ],
+      "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19",
+      "forearm_change_m": 0.0,
+      "design_sha256": "0466abf8ffc7d1c32d6620a587573f1c54442df2ad1fa729e4c5daa1f3cdf639",
+      "response_sha256": "8c22d2f56eef9f6560c692f17cec09c8e0d07a01911ba045b5770211824d4e09",
+      "request_sha256": "853b5d6dc70ee26869eb76833ab540a1a1d5b2ce3b9be3d876f536a9b449da92",
+      "command_target_m": [
+        0.4550003753112494,
+        0.186001417161997,
+        0.037980825157924995
+      ],
+      "command_minus_goal_m": [
+        3.7531124941203586e-07,
+        1.4171619970027027e-06,
+        -1.917484207500375e-05
+      ],
+      "states": {
+        "original": {
+          "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+          "rigid_tcp_m": [
+            0.45490864709518575,
+            0.1860013786715219,
+            0.037985190543576575
+          ],
+          "displacement_base_m": [
+            2.6501835965600013e-07,
+            -5.172502627194561e-07,
+            5.1124308628692716e-08
+          ],
+          "loaded_minus_command_m": [
+            -9.146319770402409e-05,
+            -5.557407378321852e-07,
+            4.416509960208038e-06
+          ],
+          "loaded_minus_goal_m": [
+            -9.108788645461206e-05,
+            8.614212591705175e-07,
+            -1.4758332114795712e-05
+          ],
+          "goal_error_m": 9.227975656754119e-05,
+          "command_error_m": 9.157145265988578e-05
+        },
+        "nominal_opt": {
+          "q_sha256": "ee2f5249698ffbfdf38e644190e3fb752839f6a85c48843f64d95e7a1d9ff539",
+          "rigid_tcp_m": [
+            0.4549996196636315,
+            0.1860004867000657,
+            0.03799993850054485
+          ],
+          "displacement_base_m": [
+            2.6495889876664675e-07,
+            -5.172740847550352e-07,
+            5.11269232060463e-08
+          ],
+          "loaded_minus_command_m": [
+            -4.906887191560367e-07,
+            -1.447736016063892e-06,
+            1.91644695430633e-05
+          ],
+          "loaded_minus_goal_m": [
+            -1.1537746974400081e-07,
+            -3.0574019061189404e-08,
+            -1.0372531940450162e-08
+          ],
+          "goal_error_m": 1.1980951792298245e-07,
+          "command_error_m": 1.9225337652647778e-05
+        },
+        "minimax": {
+          "q_sha256": "b876078e0a3eabf1950e86dfed70ed37ec24e36b483894ce3000a3ccffc88b6e",
+          "rigid_tcp_m": [
+            0.4549996278633247,
+            0.18600045979269456,
+            0.037999943401986966
+          ],
+          "displacement_base_m": [
+            2.649588398607551e-07,
+            -5.17274086129175e-07,
+            5.1126987750456604e-08
+          ],
+          "loaded_minus_command_m": [
+            -4.82489084859724e-07,
+            -1.4746433885747848e-06,
+            1.9169371049721004e-05
+          ],
+          "loaded_minus_goal_m": [
+            -1.0717783544768811e-07,
+            -5.7481391572082055e-08,
+            -5.471025282747838e-09
+          ],
+          "goal_error_m": 1.2174206711716044e-07,
+          "command_error_m": 1.9232060609366794e-05
+        }
+      }
+    },
+    {
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "goal_m": [
+        0.461,
+        0.186,
+        0.032
+      ],
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "forearm_change_m": 0.0,
+      "design_sha256": "0466abf8ffc7d1c32d6620a587573f1c54442df2ad1fa729e4c5daa1f3cdf639",
+      "response_sha256": "462f10abb60b8a5c48482b1ffaed7430c033909fcdb8a29b118ddb31b3574271",
+      "request_sha256": "fb7e91a9bcc23c29ee5fce748d5dad39ebbf7aeb0efc72f9d73f20eef2cd0b53",
+      "command_target_m": [
+        0.46099259204888543,
+        0.185998426944577,
+        0.031994105700293
+      ],
+      "command_minus_goal_m": [
+        -7.407951114590805e-06,
+        -1.5730554230042326e-06,
+        -5.894299707001616e-06
+      ],
+      "states": {
+        "original": {
+          "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+          "rigid_tcp_m": [
+            0.4609025757883177,
+            0.18605521268510605,
+            0.03202186606502331
+          ],
+          "displacement_base_m": [
+            2.623451793194062e-07,
+            -5.18635129853996e-07,
+            4.5512346538396795e-08
+          ],
+          "loaded_minus_command_m": [
+            -8.975391538838522e-05,
+            5.626710539920439e-05,
+            2.7805877076848526e-05
+          ],
+          "loaded_minus_goal_m": [
+            -9.716186650297602e-05,
+            5.4694049976200155e-05,
+            2.191157736984691e-05
+          ],
+          "goal_error_m": 0.00011363091405060508,
+          "command_error_m": 0.00010952131882680832
+        },
+        "nominal_opt": {
+          "q_sha256": "1f6d912bb824ec7ce76f6ca9073bf513e63275ee11183f4fcd250c32ffe14c52",
+          "rigid_tcp_m": [
+            0.4609996685922505,
+            0.18600050269658558,
+            0.03199995165497237
+          ],
+          "displacement_base_m": [
+            2.622250837693737e-07,
+            -5.18688318810832e-07,
+            4.548236495512381e-08
+          ],
+          "loaded_minus_command_m": [
+            7.338768448839283e-06,
+            1.5570636897737318e-06,
+            5.891437044322783e-06
+          ],
+          "loaded_minus_goal_m": [
+            -6.91826657515219e-08,
+            -1.5991733230500865e-08,
+            -2.862662678832065e-09
+          ],
+          "goal_error_m": 7.106455944994723e-08,
+          "command_error_m": 9.53892028098094e-06
+        },
+        "minimax": {
+          "q_sha256": "b2c95c3588f44fcce2cb1d832db859093494ba2dbc51ce1b0060c162d3040663",
+          "rigid_tcp_m": [
+            0.46099967444572165,
+            0.186000486603716,
+            0.03199993909612012
+          ],
+          "displacement_base_m": [
+            2.622250372198181e-07,
+            -5.186883210781998e-07,
+            4.5482594273782165e-08
+          ],
+          "loaded_minus_command_m": [
+            7.344621873441956e-06,
+            1.5409708179138872e-06,
+            5.87887842139162e-06
+          ],
+          "loaded_minus_goal_m": [
+            -6.332924114884902e-08,
+            -3.208460509034531e-08,
+            -1.5421285609995824e-08
+          ],
+          "goal_error_m": 7.264868008544648e-08,
+          "command_error_m": 9.533062100868129e-06
+        }
+      }
+    }
+  ],
+  "scope": "The archived clone command is arm-specific because each policy observation uses its arm's FK. The goal is shared. Archived 4 mm rigid kinematic policy endpoint is conditioned on the 3 mm section for static loading; previous task-error postprocessing did not optimize command fidelity. One load magnitude, fixed endpoints, no training, inference or motion."
+}
