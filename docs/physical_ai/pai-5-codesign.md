@@ -423,3 +423,7 @@ Added a reusable convex support-polygon check for caller-supplied base-frame X/Z
 ### TCP pivot calibration input
 
 Added a versioned flange-transform solver for a tool tip held at a fixed point. Three synthetic wrist orientations recover a registered 20 mm local tip offset at full rank; a fourth withheld orientation reproduces the fixed point within numerical precision. Single-axis motion is correctly unobservable. This is a noise-free input-contract test, not physical calibration accuracy or policy transfer. See the [pivot archive](embodiment-tcp-pivot-v1.json).
+
+### Timestamped demonstration retargeting across forearm variants
+
+The existing synthetic inspection-stair demonstration has four ordered targets on a 1.35 s clock. Independent and carried-seed position IK reach all targets on the −20 mm, nominal and +20 mm forearms within the 5 mm position tolerance and joint limits. Each arm's carried-seed solution lowers peak joint-linear interval rate (0.1862 vs 0.1987 rad/s short; 0.2092 vs 0.2174 nominal; 0.1854 vs 0.1956 long). All 18 intervals pass the illustrative 1 rad/s screen, while a 0.1 rad/s short-arm control fails. Entry at time zero is assumed. This is a kinematic endpoint-rate result; acceleration, Cartesian path tracking, collision, actuator response and hardware are unassessed. See [embodiment-demo-ik-schedule-v1.json](embodiment-demo-ik-schedule-v1.json).

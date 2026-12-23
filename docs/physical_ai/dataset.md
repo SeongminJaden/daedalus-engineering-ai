@@ -1834,3 +1834,7 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Fixed-set TCP readout perturbations
 
 [`embodiment-tcp-pivot-fixed-sets-v1.json`](embodiment-tcp-pivot-fixed-sets-v1.json) compares the original and conditioning-selected three-pose sets under translation-only, flange-local rotation-only, 100 µm grid-only and combined readout perturbations. Pose sets remain frozen across cases. Noisy perturbations use eight PCG64 seeds paired by acquisition slot; shared pose IDs in different slots therefore receive different noise. Grid-only and clean controls each use one deterministic pair. Inputs, separate noisy/clean verification scores and outputs are hash-linked. These finite cases do not apportion the combined error or predict sensor performance. Mean fit RMS and noisy/clean holdout residuals are preserved beside true offset error; in the combined case the selected set has larger fit RMS and offset error but a slightly smaller noisy-holdout residual. Do not collapse those metrics into one aggregate score.
+
+## Timestamped demonstration retargeting
+
+[`embodiment-demo-ik-schedule-v1.json`](embodiment-demo-ik-schedule-v1.json) pairs the same four timestamped development targets with independent-seed and carried-seed inverse kinematics on three forearm lengths. Rows retain source demonstration IDs, target/time, design hashes, accepted joint state, residual, limits and interval rates. The 1 rad/s speed cap is illustrative. This archive does not model acceleration, continuous Cartesian tracking, collisions or motor response.

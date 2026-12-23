@@ -2111,3 +2111,5 @@ A paired [2/3/4 mm wall study](docs/physical_ai/embodiment.md#paired-wall-gauge-
 
 
 A [distributed forearm self-weight screen](docs/physical_ai/embodiment.md#forearm-self-weight-in-the-fallback-segment-beam-model) combines gravity bending with the same external tool wrench at nine poses. Combined peak stress falls from 65.60 kPa at 2 mm wall to 44.37 kPa at 4 mm, and peak TCP displacement from 0.955 to 0.586 µm. This covers only the forearm’s beam response; distal-link weight, joint compliance and material allowables remain open.
+
+A timestamped synthetic inspection demonstration is retargeted across three forearm designs with independent and carried-seed IK. All 18 joint-linear intervals pass the illustrative 1 rad/s speed screen; sequential seeding reduces each design's peak interval rate. This is endpoint kinematics, not closed-loop motion or hardware evidence ([details and archive](docs/physical_ai/embodiment.md#timed-sequential-ik-on-a-synthetic-demonstration)).

@@ -19585,3 +19585,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Reported fitting RMS alongside true synthetic offset error and both perturbed and clean held-out residuals for each fixed-set readout case. In combined perturbations, the selected set has higher mean fit RMS (26.25 vs 15.00 µm) and offset error (166.06 vs 109.81 µm), but a slightly lower perturbed holdout residual (76.87 vs 81.02 µm).
 - Translation-only and rotation-only mean offset errors favor the selected set in this finite sample; grid-only and combined cases favor baseline. These metrics answer different questions and no aggregate score or hardware claim is assigned.
 - Public documentation and Pages now surface this distinction. Twelve focused tests passed; generated Pages matched the source manifest. The preceding fixed-set archive remains unchanged at SHA-256 `cb84bb0f110cd578e0dd0243ca6dd35460af656b1d132fa80d0dca02592fecbf`.
+
+## 2026-12-24 — Timestamped demonstration retargeting across forearm variants
+
+- Compared independent position IK with carried-seed sequential IK at the four authored inspection-stair demonstration timestamps (0, 0.35, 0.8 and 1.35 s). Both reach all four targets within 5 mm and joint limits for −20 mm, nominal and +20 mm forearms.
+- All 18 joint-linear intervals pass the illustrative 1 rad/s joint-rate cap. Carried seeding lowers peak interval rate from 0.198663 to 0.186202 rad/s (short), 0.217357 to 0.209203 (nominal), and 0.195616 to 0.185358 (long). The short-arm first carried interval fails a 0.1 rad/s negative control.
+- Entry at the first target at time zero is assumed. This is endpoint IK and joint-linear interval-rate evidence only; acceleration, between-knot Cartesian tracking, collision and actuator behavior are not assessed.
+- Four focused new/existing development-demo tests pass (0.57 s), including byte-exact archive regeneration, reference identity and expected negative control. Archive SHA-256: `d83261e539fd341c6bf960e3aae119db7e7006960a03bec256bb7ed5b00fbeb5`.
