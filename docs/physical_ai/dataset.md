@@ -116,6 +116,8 @@ The [payload sensitivity archive](embodiment-arch-issued-payload-v1.json) carrie
 
 Each nonzero-load result is a fresh plant replay from the same registered initial seed with the archived control inputs and matched design-specific controller. The original zero-load command history is retained as baseline provenance; loaded states are regenerated, not copied from the zero-load plant. The load is a point mass under gravity at the TCP with no intrinsic inertia or separate applied couple.
 
+The [COM-offset archive](embodiment-arch-issued-payload-offset-v1.json) preserves the same roster and 250 g point mass while translating its tool-local X coordinate in five positions from −50 through +50 mm. Task TCP, joint command knots and zero-load paired duration do not change. The controller, rigid plant and effective beam wrench share the same COM vector. Both zero-load and 250 g origin controls reproduce their source records; the other 16 probes remain abstentions.
+
 ### Kinematic replay v1
 
 The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and shares its held-out partition. Keep both together even though the extra waypoint changes the trajectory hash. The loader requires declared static evaluation and kinematic rollout permissions. Within a trajectory, `pair_id` matches steps at the same configured interval across speed caps and designs. Group rows by `run_id` and order by `step`. The [terminal subset](embodiment-rollout-v1.jsonl) retains six final states. Use `all_goals_so_far` to check sampled position tracking separately from terminal success.

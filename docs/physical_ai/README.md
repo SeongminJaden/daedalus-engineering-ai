@@ -106,3 +106,6 @@ The [timed issued-action replay](embodiment.md#timed-primary-action-replay-with-
 
 
 The [fixed-clock payload sensitivity](embodiment.md#fixed-clock-payload-sensitivity-on-issued-actions) carries the four issued actions through 0/125/250 g synthetic TCP point masses. All 12 timed simulations pass the 1 mm endpoint criterion without clipping, while sampled beam demand increases. These cases do not establish a payload rating or material allowable.
+
+
+The [tool-local COM offset study](embodiment.md#payload-center-offset-at-fixed-task-tcp) separates payload placement from the task TCP. Its five configured offsets all pass sampled timing and torque checks, while structural demand changes with the lever arm. The offsets are authored sensitivity inputs, not measured fixture tolerances or physical reach clearances.

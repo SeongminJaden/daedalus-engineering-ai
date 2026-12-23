@@ -4430,3 +4430,17 @@ Extended the four issued-action replays with a 0/125/250 g point mass at the TCP
 All 12 design/target/mass cells meet the 1 mm task tolerance, with no clipping or travel-limit failure. Across the four actions, worst goal error is 0.396095/0.401149/0.402932 mm at 0/125/250 g. Peak shoulder torque rises from 3.532006 to 4.031314 to 4.530622 N·m. Peak sampled forearm root normal stress rises from 162.112 to 234.064 to 306.015 kPa, and tip deflection from 0.604221 to 0.941319 to 1.279197 µm. The zero-load case reproduces the prior archive byte-for-byte; nonzero cases replay the fixed input commands through the loaded controller/plant and recalculate the sampled states and beam demand. At 250 g, the 20 mm shorter arm is lower in modeled forearm stress and deflection at both target offsets but has slightly higher peak shoulder torque than nominal. No scenario clips the illustrative 10 N·m clamp.
 
 This is a narrow synthetic sensitivity using a point mass at one previously studied arch origin and two offsets, not an assigned application payload, a rated capacity or a material allowable. It omits contact forces, gripper inertia, fixture/cable collision, flexible-body feedback and hardware tests. Reproduce with `python -m projects.manipulator.embodiment_arch_issued_payload`; the [archive](embodiment-arch-issued-payload-v1.json) and [focused regressions](../../tests/test_embodiment_arch_issued_payload.py) retain source hashes, exact zero-load controls, the 16 abstentions and byte-exact regeneration checks.
+
+### Payload center offset at fixed task TCP
+
+Hold payload mass at 250 g and translate its point center of mass along tool-local X from −50 to +50 mm in 25 mm increments. The task-space target, archived joint action, paired zero-load duration and starting pose remain fixed. Each design-specific controller, rigid plant and distributed beam wrench use the same tool-local COM. The payload has no intrinsic rotational inertia; the task TCP does not move. The five origin/offset states across two actions and two forearm designs produce 20 loaded replays. All meet the 1 mm endpoint criterion without torque clipping or joint stops. The source zero-load records and 250 g origin cases reproduce their parent byte-for-byte; no new policy inference occurs. Sixteen roster abstentions remain untouched.
+
+| Tool-local X COM | Worst goal error | Peak shoulder torque | Peak forearm root stress | Peak tip bending |
+|---:|---:|---:|---:|---:|
+| −50 mm | 0.399 mm | 4.564 N·m | 280.6 kPa | 1.136 µm |
+| −25 mm | 0.401 mm | 4.551 N·m | 293.0 kPa | 1.206 µm |
+| 0 mm | 0.403 mm | 4.531 N·m | 306.0 kPa | 1.279 µm |
+| +25 mm | 0.405 mm | 4.504 N·m | 319.5 kPa | 1.357 µm |
+| +50 mm | 0.406 mm | 4.471 N·m | 333.6 kPa | 1.439 µm |
+
+Each metric is the maximum across the four issued design/target actions at that COM position. At this small two-target set, positive-X movement raises modeled root stress and bending while lowering peak shoulder demand. This does not establish a general trend, an application payload, physical attachment geometry or clearance, a structural allowable or a rated actuator margin. Reproduce with `python -m projects.manipulator.embodiment_arch_issued_payload_offset`; the [archive](embodiment-arch-issued-payload-offset-v1.json) and [focused tests](../../tests/test_embodiment_arch_issued_payload_offset.py) verify the COM frame, torque/wrench consistency, exact controls, byte regeneration and abstention retention.

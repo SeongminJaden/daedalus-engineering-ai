@@ -19530,3 +19530,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 12 design/target/load cases finish within 1 mm with no torque clipping or joint stops. Worst task-goal error by mass is 0.396095/0.401149/0.402932 mm. Peak shoulder torque is 3.532006/4.031314/4.530622 N·m; sampled root normal stress is 162.112/234.064/306.015 kPa; peak tip deflection is 0.604221/0.941319/1.279197 µm.
 - The shorter arm retains lower sampled forearm stress and deflection at both offsets at 250 g, with slightly higher peak shoulder torque. These synthetic masses are not application loads. No contact, gripper inertia, collision, material allowable or hardware test is represented. Sixteen gated abstentions stay null.
 - Focused byte-exact/no-inference, baseline-control, timing, torque and beam regressions passed (2 tests, 30.95 s). Archive SHA-256: `9f3e9fde8b727046e697a45aacd574bf9c73e0cf4ff90aae6310f086e42eac93`.
+
+
+## 2026-12-24 — Payload center offset with a fixed task TCP
+
+- Held the synthetic payload at 250 g and moved its tool-local X point COM through −50, −25, 0, +25 and +50 mm. The task TCP, archived command knots and per-target paired zero-load durations stay fixed. The same COM vector enters controller, rigid-plant and effective distributed beam-load calculations; no intrinsic payload inertia was added. All four original 0 g and 250 g origin controls reproduce their source records exactly. No policy inference or retiming.
+- All 20 loaded design/target/offset cases meet 1 mm endpoint tolerance without torque clipping or travel stops. Across the four actions, worst goal error increases from 0.398652 to 0.406001 mm; peak root normal stress from 280.551 to 333.613 kPa; peak tip bending from 1.136265 to 1.438750 µm. Peak shoulder torque changes in the other direction, 4.564164 to 4.471487 N·m.
+- These five tool-frame offsets are synthetic inputs at one reused task origin and two targets, not measured gripper placement or tolerance. No attached geometry, collision, material allowable or physical result is evaluated. All 16 gated abstentions remain null.
+- Focused exact-regeneration and frame/control tests passed (2 tests, 89.51 s). Maximum elbow-to-wrench residual: 2.44e−12 N·m. Archive SHA-256: `f2e929872ba8e9821d97574f10a6c5e09467ed362054feafd6855f425c679dd2`.

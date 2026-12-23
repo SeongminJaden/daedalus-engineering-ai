@@ -408,3 +408,8 @@ Timed all four previously issued frozen-clone actions on matched rigid plants, w
 ### Fixed-clock payload sensitivity on issued arch actions
 
 The four issued primary actions also pass at fixed zero-load paired durations under 125 g and 250 g synthetic TCP point masses. Across 12 design/target/load cells, worst task-goal error rises from 0.396 to 0.403 mm, peak shoulder torque from 3.532 to 4.531 N·m, sampled forearm stress from 162.1 to 306.0 kPa and tip bending from 0.604 to 1.279 µm. No clipping or travel stop occurs; 16 abstentions remain untouched and there are no new policy calls. This two-target, one-origin result gives neither application capacity nor material/actuator qualification. See the [payload archive](embodiment-arch-issued-payload-v1.json).
+
+
+### Payload center-of-mass offset under fixed commands
+
+At fixed 250 g, moving the point center of mass along tool-local X from −50 to +50 mm keeps all 20 loaded design/target replays within 1 mm, with no clipping. Across the four actions, worst sampled forearm stress rises from 280.6 to 333.6 kPa and tip bending from 1.136 to 1.439 µm; peak shoulder torque falls from 4.564 to 4.471 N·m. The task TCP, commands and zero-load paired schedule are unchanged. This narrow model sensitivity has no attached mesh, clearance check, material allowable or hardware evidence. See the [COM offset archive](embodiment-arch-issued-payload-offset-v1.json).

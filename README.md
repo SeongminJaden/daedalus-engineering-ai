@@ -70,6 +70,8 @@ A timed replay then ran the same four archived primary actions on paired rigid-p
 
 A synthetic TCP point-mass sweep at 0, 125 and 250 g keeps those paired zero-load durations fixed. All 12 design–target–load cases remain within 1 mm without clipping; the largest modeled stress is 306 kPa and bending is 1.279 µm. This is not a payload rating or material qualification. See the [payload sensitivity archive](docs/physical_ai/embodiment.md#fixed-clock-payload-sensitivity-on-issued-actions).
 
+With mass fixed at 250 g, moving its tool-local X coordinate from −50 to +50 mm keeps all 20 offset replays within 1 mm, without clipping. Across the four actions, the worst sampled root stress rises from 280.6 to 333.6 kPa and tip bending from 1.136 to 1.439 µm, while peak shoulder torque falls from 4.564 to 4.471 N·m. These are model outputs at one prior origin and two target offsets, not a payload rating or attachment clearance result. See the [COM offset study](docs/physical_ai/embodiment.md#payload-center-offset-at-fixed-task-tcp).
+
 The load response is monotonic across these three configured masses: worst goal error remains 0.403 mm, while peak shoulder torque, beam stress and bending rise to 4.531 N·m, 306.0 kPa and 1.279 µm. The values are model outputs for one task origin and two targets, not an application rating.
 
 A sequential [frozen-clone transfer replay](docs/physical_ai/pai-4-demonstrations.md#sequential-learned-action-transfer-across-arm-designs) now carries the achieved forward-kinematics position into each next policy call. Across three waypoints, two starts and two forearm lengths, all 12 steps finish within 1 mm; this remains one synthetic development family without timing, dynamics or held-out transfer.
