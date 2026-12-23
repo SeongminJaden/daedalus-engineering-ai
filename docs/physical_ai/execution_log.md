@@ -19874,3 +19874,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 14 endpoint configurations fail the archived nonadjacent-stock clearance check. These are analytic bounds for hypothetical joint paths, not timed fallback simulations or executable route candidates. The two issued targets and unreachable control remain distinct and unscored for fallback.
 - Three focused tests passed, including byte-identical archive regeneration, analytic extremum checks and changed-seed rejection. Archive SHA-256: `54d3dd1ed17000c7b7d71bb97aafab259109feab7e2b076e4c66c9f2b9f7bf11`.
 - AeroPyle remains at 231 Monthly/0 Accumulated; issue count 19 and no new replies. Optimizer is waiting for input with no quote; no job/upload/debit/pending charge. APP approval remains unverified and 100 credits remain reserved.
+
+## 2026-12-24 — Alternate IK postures for frozen-policy abstentions
+
+- Tested three deterministic seed perturbations per target for each of seven local policy abstentions on the registered short and nominal 90 mm-base arms. All 42 alternatives reach their target within the 0.1 mm IK tolerance. Reflecting the elbow seed yields a qualifying nonadjacent endpoint-stock posture in all 14 arm/target cases; the minimum of 140 nonadjacent pair gaps is 55.687 mm. Both wrist-pitch shifts reach all goals but fail the nonadjacent stock screen in all 28 cases. Original endpoints, issued targets, unreachable control, and every pair status are retained.
+- Some adjacent pairs still report material overlap, touch or unresolved zero-distance status. The result is endpoint-only; no connecting route, time, controller behavior, physical assembly or policy adaptation was tested.
+- Three focused tests passed, including byte-identical regeneration with policy inference forbidden. Archive SHA-256: `ce98967cb2135aa40d7fd32b49d3d5265728d044bd517b5b66176618db0b70ca`.
+- AeroPyle remains at 231 Monthly/0 Accumulated; 19 issue reports have no new replies. Optimizer waits for input and has no quote. APP host approval is still absent from the matching-email search; no WEB/APP/cloud operation or debit occurred, and the APP reserve remains 100.
