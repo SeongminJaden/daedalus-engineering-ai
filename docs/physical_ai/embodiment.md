@@ -4196,3 +4196,8 @@ The [paired screen](embodiment-arch-base-effort-margin-v1.json) joins each run鈥
 ### Intermediate base height on the timed route
 
 A single additional paired replay at 130 mm interpolates between the 90 mm reference and 171.5625 mm candidate. Peak yaw torque rises across the three tested heights (1.28335, 1.30898, 1.33561 N路m); one-move RMS likewise rises (0.66012, 0.67370, 0.68780 N路m). All three pass the same three of four 1 mm waypoint deadlines without clipping. The second waypoint remains just over threshold and worsens from 1.00276 to 1.00292 to 1.00307 mm. This supports a monotone torque increase at these sampled heights only. See the [intermediate replay archive](embodiment-arch-base-dynamic-mid-v1.json).
+
+
+### Plant-step sensitivity for the intermediate base
+
+The 130 mm replay was evaluated with an 800 Hz and a 1600 Hz midpoint plant while retaining the same 40 Hz controller commands. The waypoint verdicts are identical (3/4 within 1 mm); the second remains over threshold at 1.002916 and 1.002956 mm. The largest torque-command difference is 6.47 碌N路m, and peak yaw torque differs by 1.73 碌N路m. These two grids show small numerical differences for this route but do not establish convergence order or physical tracking accuracy. See the [refinement archive](embodiment-arch-base-mid-refinement-v1.json).

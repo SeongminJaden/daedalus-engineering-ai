@@ -19210,3 +19210,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Replayed the same frozen clone route at 130 mm base height, paired with the pinned 90 mm and 171.5625 mm archives. Peak yaw torque is 1.28335, 1.30898 and 1.33561 N·m respectively; one-move RMS is 0.66012, 0.67370 and 0.68780 N·m. At each tested height, three of four 1 mm waypoint deadlines pass without clipping. The second waypoint miss grows slightly (1.00276, 1.00292, 1.00307 mm). This shows ordered change at these three sampled heights only, not a continuous sensitivity law.
 - Timed protocol and policy calls match the two control archives; only the intermediate height required a new replay. Two focused tests passed for exact archive reproduction and timing parity. Archive SHA-256: `1e9ca6ca61ed796b9cbe1c4c140618b5f81cd1727a97c8ff6ad93cd2e720e6fa`. Tester guide reconfirmed that contributions accumulate over the full period and duplicate submissions may not count; no repeated WEB job or chargeable operation. APP host approval remains unverified.
+
+
+## 2026-12-23 — Plant-step sensitivity of the 130 mm replay
+
+- Replayed the same 130 mm design at 1600 Hz midpoint integration against its registered 800 Hz result, retaining all 12 controller command times at 40 Hz. Both runs complete without torque clipping and pass the same three of four 1 mm waypoint deadlines. The second waypoint errors are 1.002916 and 1.002956 mm. Other waypoint error differences are 0, −0.0052 and −0.0955 µm.
+- Largest per-command six-axis torque difference is 6.47 µN·m at shoulder; peak and RMS yaw values differ by 1.73 and 0.50 µN·m. This is a two-grid comparison on one synthetic route; no convergence order or physical tracking accuracy is inferred.
+- Two focused regressions passed, checking controller-clock parity, signed differences and equations. Archive SHA-256: `cc0ed632045de16f1cc10ed75286a1ea45903f3d48e4498fb8d19879aa1d98d8`. Browser inbox check found no newer GRENETA approval email; only the existing Dec 22 resolved inquiry. No service or cloud operation.

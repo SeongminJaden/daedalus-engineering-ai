@@ -2010,3 +2010,6 @@ A follow-up [drive-margin screen](docs/physical_ai/embodiment.md#illustrative-dr
 
 
 An [intermediate 130 mm base replay](docs/physical_ai/embodiment.md#intermediate-base-height-on-the-timed-route) shows increasing yaw effort at three sampled heights, while each retains the same three-of-four waypoint result.
+
+
+A [plant-step sensitivity check](docs/physical_ai/embodiment.md#plant-step-sensitivity-for-the-intermediate-base) at 800 and 1600 Hz preserves the 130 mm replay’s sampled waypoint verdicts; the 1 mm miss remains. This is not proof of convergence or physical accuracy.
