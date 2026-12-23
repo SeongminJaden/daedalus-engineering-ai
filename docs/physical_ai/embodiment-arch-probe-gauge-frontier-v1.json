@@ -1,0 +1,3767 @@
+{
+  "schema": "daedalus.arch_probe_gauge_frontier.v1",
+  "sources": {
+    "embodiment-arch-probe-support-wrench-v1.json": "0a29d3fbf8aa182059334f9d41ed07275ed71a917d3ac07b3a3605665274e1c5",
+    "embodiment-arch-probe-support-map-v1.json": "201bc28a5b8efdb87a344e53e3cdad814e86c460784ae073d3566aadba5766f6",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0"
+  },
+  "task": {
+    "family": "arch",
+    "split": "held_out",
+    "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+    "xyz_m": [
+      [
+        0.45,
+        0.18,
+        0.02
+      ],
+      [
+        0.455,
+        0.186,
+        0.029
+      ],
+      [
+        0.46,
+        0.186,
+        0.036
+      ],
+      [
+        0.465,
+        0.18,
+        0.041
+      ]
+    ]
+  },
+  "policy_contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+  "wrench": {
+    "frame": "tool",
+    "force_n": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "free_couple_nm": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "offset_from_tcp_m": [
+      0.0,
+      0.0,
+      0.02
+    ]
+  },
+  "zero_wrench": {
+    "frame": "tool",
+    "force_n": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "free_couple_nm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "offset_from_tcp_m": [
+      0.0,
+      0.0,
+      0.02
+    ]
+  },
+  "illustrative_caps": {
+    "stress_pa": 40000.0,
+    "tcp_m": 6.5e-07
+  },
+  "common_eligible_tested_gauges_mm": [
+    3,
+    4
+  ],
+  "rows": [
+    {
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "seed_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "height_mm": 90.0,
+      "forearm_change_m": -0.02,
+      "goal_m": [
+        0.455,
+        0.186,
+        0.038
+      ],
+      "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19",
+      "response_sha256": "4ce0616bbd4681556fee42089a46ab7441210547274cd044658532b4a63ae20c",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "1f04f0a774485cd4b5b51b6e4abbcb3c90cfa10fd096e62fd9ea57019e594018",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 61252.6365226197,
+                "forearm_tip_displacement_m": 2.1247995134293544e-07,
+                "tcp_displacement_m": 9.123188564940669e-07,
+                "tcp_displacement_base_m": [
+                  4.2093248591832005e-07,
+                  -8.063557562836447e-07,
+                  7.022771903954128e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 61253.00708293855,
+                "forearm_tip_displacement_m": 2.1247998430673668e-07,
+                "tcp_displacement_m": 9.123183588005005e-07,
+                "tcp_displacement_base_m": [
+                  4.2092146782640157e-07,
+                  -8.06358365057932e-07,
+                  7.025733291554176e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 61253.00708293855,
+            "tcp_displacement_m": 9.123188564940669e-07
+          },
+          "forearm_mass_kg": 0.1363221900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "94689a7df38e7a654c1a9c35c646b34736bc79102fff24e27ecef8b9cfc18c7b",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 47029.75070503136,
+                "forearm_tip_displacement_m": 1.6317139083581086e-07,
+                "tcp_displacement_m": 7.005731408613256e-07,
+                "tcp_displacement_base_m": [
+                  3.232338882110638e-07,
+                  -6.191886546836072e-07,
+                  5.41108964938204e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 47030.03662620533,
+                "forearm_tip_displacement_m": 1.631714178795595e-07,
+                "tcp_displacement_m": 7.005727626198258e-07,
+                "tcp_displacement_base_m": [
+                  3.232254162188688e-07,
+                  -6.191906588657257e-07,
+                  5.413366797421186e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 47030.03662620533,
+            "tcp_displacement_m": 7.005731408613256e-07
+          },
+          "forearm_mass_kg": 0.18020939076923095,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "0af6b77b4295fd1224c90b5dd5b6eeaff8ab559ac48eaaacf33850997c66c167",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 38519.17743845384,
+                "forearm_tip_displacement_m": 1.3366621874728004e-07,
+                "tcp_displacement_m": 5.738673564109839e-07,
+                "tcp_displacement_base_m": [
+                  2.6477273177930474e-07,
+                  -5.071900955980964e-07,
+                  4.4467405899708084e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 38519.41277728428,
+                "forearm_tip_displacement_m": 1.3366624233575892e-07,
+                "tcp_displacement_m": 5.738670498095879e-07,
+                "tcp_displacement_base_m": [
+                  2.6476578324841143e-07,
+                  -5.071917380818955e-07,
+                  4.448608433523037e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 38519.41277728428,
+            "tcp_displacement_m": 5.738673564109839e-07
+          },
+          "forearm_mass_kg": 0.22331982692307692,
+          "eligible": true
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "b0e69fa42125d258791f913a66ca03c26ede22117504358fca9e0775cf57291b",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 32865.200424116796,
+                "forearm_tip_displacement_m": 1.140642195832899e-07,
+                "tcp_displacement_m": 4.896878076033641e-07,
+                "tcp_displacement_base_m": [
+                  2.2593326738667872e-07,
+                  -4.327813712350506e-07,
+                  3.806037723510061e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 32865.40221331615,
+                "forearm_tip_displacement_m": 1.1406424095185434e-07,
+                "tcp_displacement_m": 4.896875487334953e-07,
+                "tcp_displacement_base_m": [
+                  2.259273309581858e-07,
+                  -4.327827734910461e-07,
+                  3.8076337535634395e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 32865.40221331615,
+            "tcp_displacement_m": 4.896878076033641e-07
+          },
+          "forearm_mass_kg": 0.2656534984615386,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 25843.458762919232,
+                "forearm_tip_displacement_m": 8.971940130504034e-08,
+                "tcp_displacement_m": 3.8513679401676854e-07,
+                "tcp_displacement_base_m": [
+                  1.7769579346214525e-07,
+                  -3.403653098804453e-07,
+                  3.010001530501073e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 25843.619014717653,
+                "forearm_tip_displacement_m": 8.97194200956622e-08,
+                "tcp_displacement_m": 3.851365947367461e-07,
+                "tcp_displacement_base_m": [
+                  1.7769111410289575e-07,
+                  -3.4036641395886293e-07,
+                  3.0112602396209824e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 25843.619014717653,
+            "tcp_displacement_m": 3.8513679401676854e-07
+          },
+          "forearm_mass_kg": 0.34799054769230775,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 2.5
+    },
+    {
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "seed_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "height_mm": 90.0,
+      "forearm_change_m": -0.02,
+      "goal_m": [
+        0.461,
+        0.186,
+        0.032
+      ],
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "response_sha256": "02423cfccb4c893a7031b4fcd8a6ae182c572a9a2904152ff85bac401a3fcd74",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "1f04f0a774485cd4b5b51b6e4abbcb3c90cfa10fd096e62fd9ea57019e594018",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 61175.379970739625,
+                "forearm_tip_displacement_m": 2.1232038993405353e-07,
+                "tcp_displacement_m": 9.112612615977428e-07,
+                "tcp_displacement_base_m": [
+                  4.1504458489871794e-07,
+                  -8.088862581277838e-07,
+                  6.195240791924893e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 61175.35322638842,
+                "forearm_tip_displacement_m": 2.1231751882165556e-07,
+                "tcp_displacement_m": 9.112394971031559e-07,
+                "tcp_displacement_base_m": [
+                  4.1481769447987773e-07,
+                  -8.089815303677531e-07,
+                  6.190787470959854e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 61175.379970739625,
+            "tcp_displacement_m": 9.112612615977428e-07
+          },
+          "forearm_mass_kg": 0.1363221900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "94689a7df38e7a654c1a9c35c646b34736bc79102fff24e27ecef8b9cfc18c7b",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 46970.1279978608,
+                "forearm_tip_displacement_m": 1.6304870689540413e-07,
+                "tcp_displacement_m": 6.997600487276339e-07,
+                "tcp_displacement_base_m": [
+                  3.1871574133508517e-07,
+                  -6.211314582729003e-07,
+                  4.775053470180108e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 46970.10718062946,
+                "forearm_tip_displacement_m": 1.6304650583273296e-07,
+                "tcp_displacement_m": 6.997433326269508e-07,
+                "tcp_displacement_base_m": [
+                  3.185415306614553e-07,
+                  -6.212046158561328e-07,
+                  4.7716349805523016e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 46970.1279978608,
+            "tcp_displacement_m": 6.997600487276339e-07
+          },
+          "forearm_mass_kg": 0.18020939076923095,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "0af6b77b4295fd1224c90b5dd5b6eeaff8ab559ac48eaaacf33850997c66c167",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 38470.095207810315,
+                "forearm_tip_displacement_m": 1.3356559410180015e-07,
+                "tcp_displacement_m": 5.732005272187631e-07,
+                "tcp_displacement_base_m": [
+                  2.610742609862421e-07,
+                  -5.087812044310988e-07,
+                  3.9252524402845066e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 38470.077973231164,
+                "forearm_tip_displacement_m": 1.335637941764843e-07,
+                "tcp_displacement_m": 5.731868317918454e-07,
+                "tcp_displacement_base_m": [
+                  2.609315735159914e-07,
+                  -5.088411288032411e-07,
+                  3.922452957379357e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 38470.095207810315,
+            "tcp_displacement_m": 5.732005272187631e-07
+          },
+          "forearm_mass_kg": 0.22331982692307692,
+          "eligible": true
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "b0e69fa42125d258791f913a66ca03c26ede22117504358fca9e0775cf57291b",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 32823.11117099332,
+                "forearm_tip_displacement_m": 1.1397824380533275e-07,
+                "tcp_displacement_m": 4.891181130185955e-07,
+                "tcp_displacement_base_m": [
+                  2.227793842744643e-07,
+                  -4.341388030790836e-07,
+                  3.360616143243398e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 32823.09634812674,
+                "forearm_tip_displacement_m": 1.139767105473233e-07,
+                "tcp_displacement_m": 4.891064242370405e-07,
+                "tcp_displacement_base_m": [
+                  2.2265764014801662e-07,
+                  -4.3418993561558763e-07,
+                  3.3582276929833566e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 32823.11117099332,
+            "tcp_displacement_m": 4.891181130185955e-07
+          },
+          "forearm_mass_kg": 0.2656534984615386,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 25810.031787039523,
+                "forearm_tip_displacement_m": 8.96516036139049e-08,
+                "tcp_displacement_m": 3.8468765114858365e-07,
+                "tcp_displacement_base_m": [
+                  1.7521830021613827e-07,
+                  -3.414324618650392e-07,
+                  2.6589663411938847e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 25810.020034811794,
+                "forearm_tip_displacement_m": 8.96504019439746e-08,
+                "tcp_displacement_m": 3.84678454105455e-07,
+                "tcp_displacement_base_m": [
+                  1.75122568221398e-07,
+                  -3.41472674743389e-07,
+                  2.6570877970065413e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 25810.031787039523,
+            "tcp_displacement_m": 3.8468765114858365e-07
+          },
+          "forearm_mass_kg": 0.34799054769230775,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 2.5
+    },
+    {
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "seed_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+      "design_sha256": "51dfcb9e3a3107ac3c9393a8a35cf49a7ccddfb75deba84582f00c66d1b27e85",
+      "height_mm": 130.0,
+      "forearm_change_m": -0.02,
+      "goal_m": [
+        0.455,
+        0.186,
+        0.038
+      ],
+      "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19",
+      "response_sha256": "4ce0616bbd4681556fee42089a46ab7441210547274cd044658532b4a63ae20c",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "5c3532cfc4cdcab1d8280421ba90fc20e9de86811d22787ac1f5a793d44d6293",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 61252.6365226197,
+                "forearm_tip_displacement_m": 2.1247995134293544e-07,
+                "tcp_displacement_m": 9.123188564940669e-07,
+                "tcp_displacement_base_m": [
+                  4.2093248591832005e-07,
+                  -8.063557562836447e-07,
+                  7.022771903954128e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 61253.00708293855,
+                "forearm_tip_displacement_m": 2.1247998430673668e-07,
+                "tcp_displacement_m": 9.123183588005005e-07,
+                "tcp_displacement_base_m": [
+                  4.2092146782640157e-07,
+                  -8.06358365057932e-07,
+                  7.025733291554176e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 61253.00708293855,
+            "tcp_displacement_m": 9.123188564940669e-07
+          },
+          "forearm_mass_kg": 0.1363221900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "ceaef3088ccaea56b848cd72ba160e7f883e2544dd3c5146b8e5f91d2f9e5906",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 47029.75070503136,
+                "forearm_tip_displacement_m": 1.6317139083581086e-07,
+                "tcp_displacement_m": 7.005731408613256e-07,
+                "tcp_displacement_base_m": [
+                  3.232338882110638e-07,
+                  -6.191886546836072e-07,
+                  5.41108964938204e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 47030.03662620533,
+                "forearm_tip_displacement_m": 1.631714178795595e-07,
+                "tcp_displacement_m": 7.005727626198258e-07,
+                "tcp_displacement_base_m": [
+                  3.232254162188688e-07,
+                  -6.191906588657257e-07,
+                  5.413366797421186e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 47030.03662620533,
+            "tcp_displacement_m": 7.005731408613256e-07
+          },
+          "forearm_mass_kg": 0.18020939076923095,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "45d257dcf7624986951bd47c9081717be0fd91ca798ed1b7010ea50945723c73",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 38519.17743845384,
+                "forearm_tip_displacement_m": 1.3366621874728004e-07,
+                "tcp_displacement_m": 5.738673564109839e-07,
+                "tcp_displacement_base_m": [
+                  2.6477273177930474e-07,
+                  -5.071900955980964e-07,
+                  4.4467405899708084e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 38519.41277728428,
+                "forearm_tip_displacement_m": 1.3366624233575892e-07,
+                "tcp_displacement_m": 5.738670498095879e-07,
+                "tcp_displacement_base_m": [
+                  2.6476578324841143e-07,
+                  -5.071917380818955e-07,
+                  4.448608433523037e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 38519.41277728428,
+            "tcp_displacement_m": 5.738673564109839e-07
+          },
+          "forearm_mass_kg": 0.22331982692307692,
+          "eligible": true
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "bfa22c80077512c6dd6c35b0439b616b202bbe308c3151ec2e5a056abccf6159",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 32865.200424116796,
+                "forearm_tip_displacement_m": 1.140642195832899e-07,
+                "tcp_displacement_m": 4.896878076033641e-07,
+                "tcp_displacement_base_m": [
+                  2.2593326738667872e-07,
+                  -4.327813712350506e-07,
+                  3.806037723510061e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 32865.40221331615,
+                "forearm_tip_displacement_m": 1.1406424095185434e-07,
+                "tcp_displacement_m": 4.896875487334953e-07,
+                "tcp_displacement_base_m": [
+                  2.259273309581858e-07,
+                  -4.327827734910461e-07,
+                  3.8076337535634395e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 32865.40221331615,
+            "tcp_displacement_m": 4.896878076033641e-07
+          },
+          "forearm_mass_kg": 0.2656534984615386,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "51dfcb9e3a3107ac3c9393a8a35cf49a7ccddfb75deba84582f00c66d1b27e85",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 25843.458762919232,
+                "forearm_tip_displacement_m": 8.971940130504034e-08,
+                "tcp_displacement_m": 3.8513679401676854e-07,
+                "tcp_displacement_base_m": [
+                  1.7769579346214525e-07,
+                  -3.403653098804453e-07,
+                  3.010001530501073e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 25843.619014717653,
+                "forearm_tip_displacement_m": 8.97194200956622e-08,
+                "tcp_displacement_m": 3.851365947367461e-07,
+                "tcp_displacement_base_m": [
+                  1.7769111410289575e-07,
+                  -3.4036641395886293e-07,
+                  3.0112602396209824e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 25843.619014717653,
+            "tcp_displacement_m": 3.8513679401676854e-07
+          },
+          "forearm_mass_kg": 0.34799054769230775,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 2.5
+    },
+    {
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "seed_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+      "design_sha256": "51dfcb9e3a3107ac3c9393a8a35cf49a7ccddfb75deba84582f00c66d1b27e85",
+      "height_mm": 130.0,
+      "forearm_change_m": -0.02,
+      "goal_m": [
+        0.461,
+        0.186,
+        0.032
+      ],
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "response_sha256": "02423cfccb4c893a7031b4fcd8a6ae182c572a9a2904152ff85bac401a3fcd74",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "5c3532cfc4cdcab1d8280421ba90fc20e9de86811d22787ac1f5a793d44d6293",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 61175.379970739625,
+                "forearm_tip_displacement_m": 2.1232038993405353e-07,
+                "tcp_displacement_m": 9.112612615977428e-07,
+                "tcp_displacement_base_m": [
+                  4.1504458489871794e-07,
+                  -8.088862581277838e-07,
+                  6.195240791924893e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 61175.35322638842,
+                "forearm_tip_displacement_m": 2.1231751882165556e-07,
+                "tcp_displacement_m": 9.112394971031559e-07,
+                "tcp_displacement_base_m": [
+                  4.1481769447987773e-07,
+                  -8.089815303677531e-07,
+                  6.190787470959854e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 61175.379970739625,
+            "tcp_displacement_m": 9.112612615977428e-07
+          },
+          "forearm_mass_kg": 0.1363221900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "ceaef3088ccaea56b848cd72ba160e7f883e2544dd3c5146b8e5f91d2f9e5906",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 46970.1279978608,
+                "forearm_tip_displacement_m": 1.6304870689540413e-07,
+                "tcp_displacement_m": 6.997600487276339e-07,
+                "tcp_displacement_base_m": [
+                  3.1871574133508517e-07,
+                  -6.211314582729003e-07,
+                  4.775053470180108e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 46970.10718062946,
+                "forearm_tip_displacement_m": 1.6304650583273296e-07,
+                "tcp_displacement_m": 6.997433326269508e-07,
+                "tcp_displacement_base_m": [
+                  3.185415306614553e-07,
+                  -6.212046158561328e-07,
+                  4.7716349805523016e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 46970.1279978608,
+            "tcp_displacement_m": 6.997600487276339e-07
+          },
+          "forearm_mass_kg": 0.18020939076923095,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "45d257dcf7624986951bd47c9081717be0fd91ca798ed1b7010ea50945723c73",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 38470.095207810315,
+                "forearm_tip_displacement_m": 1.3356559410180015e-07,
+                "tcp_displacement_m": 5.732005272187631e-07,
+                "tcp_displacement_base_m": [
+                  2.610742609862421e-07,
+                  -5.087812044310988e-07,
+                  3.9252524402845066e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 38470.077973231164,
+                "forearm_tip_displacement_m": 1.335637941764843e-07,
+                "tcp_displacement_m": 5.731868317918454e-07,
+                "tcp_displacement_base_m": [
+                  2.609315735159914e-07,
+                  -5.088411288032411e-07,
+                  3.922452957379357e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 38470.095207810315,
+            "tcp_displacement_m": 5.732005272187631e-07
+          },
+          "forearm_mass_kg": 0.22331982692307692,
+          "eligible": true
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "bfa22c80077512c6dd6c35b0439b616b202bbe308c3151ec2e5a056abccf6159",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 32823.11117099332,
+                "forearm_tip_displacement_m": 1.1397824380533275e-07,
+                "tcp_displacement_m": 4.891181130185955e-07,
+                "tcp_displacement_base_m": [
+                  2.227793842744643e-07,
+                  -4.341388030790836e-07,
+                  3.360616143243398e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 32823.09634812674,
+                "forearm_tip_displacement_m": 1.139767105473233e-07,
+                "tcp_displacement_m": 4.891064242370405e-07,
+                "tcp_displacement_base_m": [
+                  2.2265764014801662e-07,
+                  -4.3418993561558763e-07,
+                  3.3582276929833566e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 32823.11117099332,
+            "tcp_displacement_m": 4.891181130185955e-07
+          },
+          "forearm_mass_kg": 0.2656534984615386,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "51dfcb9e3a3107ac3c9393a8a35cf49a7ccddfb75deba84582f00c66d1b27e85",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 25810.031787039523,
+                "forearm_tip_displacement_m": 8.96516036139049e-08,
+                "tcp_displacement_m": 3.8468765114858365e-07,
+                "tcp_displacement_base_m": [
+                  1.7521830021613827e-07,
+                  -3.414324618650392e-07,
+                  2.6589663411938847e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 25810.020034811794,
+                "forearm_tip_displacement_m": 8.96504019439746e-08,
+                "tcp_displacement_m": 3.84678454105455e-07,
+                "tcp_displacement_base_m": [
+                  1.75122568221398e-07,
+                  -3.41472674743389e-07,
+                  2.6570877970065413e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 25810.031787039523,
+            "tcp_displacement_m": 3.8468765114858365e-07
+          },
+          "forearm_mass_kg": 0.34799054769230775,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 2.5
+    },
+    {
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "seed_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+      "design_sha256": "b478c9946b39b479fcffad29e9d2fa3fa203c02f75ce6d3249e1176c19c9d107",
+      "height_mm": 171.5625,
+      "forearm_change_m": -0.02,
+      "goal_m": [
+        0.455,
+        0.186,
+        0.038
+      ],
+      "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19",
+      "response_sha256": "4ce0616bbd4681556fee42089a46ab7441210547274cd044658532b4a63ae20c",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "9d4bc926ad780887afe50cc93f7a408d40f05d4d508296cc2e820aa41d21f2be",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 61252.6365226197,
+                "forearm_tip_displacement_m": 2.1247995134293544e-07,
+                "tcp_displacement_m": 9.123188564940669e-07,
+                "tcp_displacement_base_m": [
+                  4.2093248591832005e-07,
+                  -8.063557562836447e-07,
+                  7.022771903954128e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 61253.00708293855,
+                "forearm_tip_displacement_m": 2.1247998430673668e-07,
+                "tcp_displacement_m": 9.123183588005005e-07,
+                "tcp_displacement_base_m": [
+                  4.2092146782640157e-07,
+                  -8.06358365057932e-07,
+                  7.025733291554176e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 61253.00708293855,
+            "tcp_displacement_m": 9.123188564940669e-07
+          },
+          "forearm_mass_kg": 0.1363221900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "5510b759f45ec95ec136d90e33d12b25fe34ff610288f75ed8d7c2d6bc551c36",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 47029.75070503136,
+                "forearm_tip_displacement_m": 1.6317139083581086e-07,
+                "tcp_displacement_m": 7.005731408613256e-07,
+                "tcp_displacement_base_m": [
+                  3.232338882110638e-07,
+                  -6.191886546836072e-07,
+                  5.41108964938204e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 47030.03662620533,
+                "forearm_tip_displacement_m": 1.631714178795595e-07,
+                "tcp_displacement_m": 7.005727626198258e-07,
+                "tcp_displacement_base_m": [
+                  3.232254162188688e-07,
+                  -6.191906588657257e-07,
+                  5.413366797421186e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 47030.03662620533,
+            "tcp_displacement_m": 7.005731408613256e-07
+          },
+          "forearm_mass_kg": 0.18020939076923095,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "4df1acbf04b37da564abee8ced06f735201805ae791e0fe028440a4c081bad68",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 38519.17743845384,
+                "forearm_tip_displacement_m": 1.3366621874728004e-07,
+                "tcp_displacement_m": 5.738673564109839e-07,
+                "tcp_displacement_base_m": [
+                  2.6477273177930474e-07,
+                  -5.071900955980964e-07,
+                  4.4467405899708084e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 38519.41277728428,
+                "forearm_tip_displacement_m": 1.3366624233575892e-07,
+                "tcp_displacement_m": 5.738670498095879e-07,
+                "tcp_displacement_base_m": [
+                  2.6476578324841143e-07,
+                  -5.071917380818955e-07,
+                  4.448608433523037e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 38519.41277728428,
+            "tcp_displacement_m": 5.738673564109839e-07
+          },
+          "forearm_mass_kg": 0.22331982692307692,
+          "eligible": true
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "140ae16b812531b86cfa21c2c800095a9717db1abd7d53a10fd34da2a4ce8c49",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 32865.200424116796,
+                "forearm_tip_displacement_m": 1.140642195832899e-07,
+                "tcp_displacement_m": 4.896878076033641e-07,
+                "tcp_displacement_base_m": [
+                  2.2593326738667872e-07,
+                  -4.327813712350506e-07,
+                  3.806037723510061e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 32865.40221331615,
+                "forearm_tip_displacement_m": 1.1406424095185434e-07,
+                "tcp_displacement_m": 4.896875487334953e-07,
+                "tcp_displacement_base_m": [
+                  2.259273309581858e-07,
+                  -4.327827734910461e-07,
+                  3.8076337535634395e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 32865.40221331615,
+            "tcp_displacement_m": 4.896878076033641e-07
+          },
+          "forearm_mass_kg": 0.2656534984615386,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "b478c9946b39b479fcffad29e9d2fa3fa203c02f75ce6d3249e1176c19c9d107",
+          "states": {
+            "clone": {
+              "q_sha256": "c72ee1c3fcca9520ee8c4093e64ee0d07e01ad15f5612f335907b264cf02b077",
+              "load": {
+                "peak_von_mises_pa": 25843.458762919232,
+                "forearm_tip_displacement_m": 8.971940130504034e-08,
+                "tcp_displacement_m": 3.8513679401676854e-07,
+                "tcp_displacement_base_m": [
+                  1.7769579346214525e-07,
+                  -3.403653098804453e-07,
+                  3.010001530501073e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "41b9c34ef443c3c3e1031e7c78ad70e399f0c49b018dfa9ba63eab7259d759f4",
+              "load": {
+                "peak_von_mises_pa": 25843.619014717653,
+                "forearm_tip_displacement_m": 8.97194200956622e-08,
+                "tcp_displacement_m": 3.851365947367461e-07,
+                "tcp_displacement_base_m": [
+                  1.7769111410289575e-07,
+                  -3.4036641395886293e-07,
+                  3.0112602396209824e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 25843.619014717653,
+            "tcp_displacement_m": 3.8513679401676854e-07
+          },
+          "forearm_mass_kg": 0.34799054769230775,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 2.5
+    },
+    {
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "seed_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+      "design_sha256": "b478c9946b39b479fcffad29e9d2fa3fa203c02f75ce6d3249e1176c19c9d107",
+      "height_mm": 171.5625,
+      "forearm_change_m": -0.02,
+      "goal_m": [
+        0.461,
+        0.186,
+        0.032
+      ],
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "response_sha256": "02423cfccb4c893a7031b4fcd8a6ae182c572a9a2904152ff85bac401a3fcd74",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "9d4bc926ad780887afe50cc93f7a408d40f05d4d508296cc2e820aa41d21f2be",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 61175.379970739625,
+                "forearm_tip_displacement_m": 2.1232038993405353e-07,
+                "tcp_displacement_m": 9.112612615977428e-07,
+                "tcp_displacement_base_m": [
+                  4.1504458489871794e-07,
+                  -8.088862581277838e-07,
+                  6.195240791924893e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 61175.35322638842,
+                "forearm_tip_displacement_m": 2.1231751882165556e-07,
+                "tcp_displacement_m": 9.112394971031559e-07,
+                "tcp_displacement_base_m": [
+                  4.1481769447987773e-07,
+                  -8.089815303677531e-07,
+                  6.190787470959854e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 61175.379970739625,
+            "tcp_displacement_m": 9.112612615977428e-07
+          },
+          "forearm_mass_kg": 0.1363221900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "5510b759f45ec95ec136d90e33d12b25fe34ff610288f75ed8d7c2d6bc551c36",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 46970.1279978608,
+                "forearm_tip_displacement_m": 1.6304870689540413e-07,
+                "tcp_displacement_m": 6.997600487276339e-07,
+                "tcp_displacement_base_m": [
+                  3.1871574133508517e-07,
+                  -6.211314582729003e-07,
+                  4.775053470180108e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 46970.10718062946,
+                "forearm_tip_displacement_m": 1.6304650583273296e-07,
+                "tcp_displacement_m": 6.997433326269508e-07,
+                "tcp_displacement_base_m": [
+                  3.185415306614553e-07,
+                  -6.212046158561328e-07,
+                  4.7716349805523016e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 46970.1279978608,
+            "tcp_displacement_m": 6.997600487276339e-07
+          },
+          "forearm_mass_kg": 0.18020939076923095,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "4df1acbf04b37da564abee8ced06f735201805ae791e0fe028440a4c081bad68",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 38470.095207810315,
+                "forearm_tip_displacement_m": 1.3356559410180015e-07,
+                "tcp_displacement_m": 5.732005272187631e-07,
+                "tcp_displacement_base_m": [
+                  2.610742609862421e-07,
+                  -5.087812044310988e-07,
+                  3.9252524402845066e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 38470.077973231164,
+                "forearm_tip_displacement_m": 1.335637941764843e-07,
+                "tcp_displacement_m": 5.731868317918454e-07,
+                "tcp_displacement_base_m": [
+                  2.609315735159914e-07,
+                  -5.088411288032411e-07,
+                  3.922452957379357e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 38470.095207810315,
+            "tcp_displacement_m": 5.732005272187631e-07
+          },
+          "forearm_mass_kg": 0.22331982692307692,
+          "eligible": true
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "140ae16b812531b86cfa21c2c800095a9717db1abd7d53a10fd34da2a4ce8c49",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 32823.11117099332,
+                "forearm_tip_displacement_m": 1.1397824380533275e-07,
+                "tcp_displacement_m": 4.891181130185955e-07,
+                "tcp_displacement_base_m": [
+                  2.227793842744643e-07,
+                  -4.341388030790836e-07,
+                  3.360616143243398e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 32823.09634812674,
+                "forearm_tip_displacement_m": 1.139767105473233e-07,
+                "tcp_displacement_m": 4.891064242370405e-07,
+                "tcp_displacement_base_m": [
+                  2.2265764014801662e-07,
+                  -4.3418993561558763e-07,
+                  3.3582276929833566e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 32823.11117099332,
+            "tcp_displacement_m": 4.891181130185955e-07
+          },
+          "forearm_mass_kg": 0.2656534984615386,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "b478c9946b39b479fcffad29e9d2fa3fa203c02f75ce6d3249e1176c19c9d107",
+          "states": {
+            "clone": {
+              "q_sha256": "b9542439b315d0e90bb1c8fc7baf3b4505d59faeb7958b6955e52fa2a8ee994a",
+              "load": {
+                "peak_von_mises_pa": 25810.031787039523,
+                "forearm_tip_displacement_m": 8.96516036139049e-08,
+                "tcp_displacement_m": 3.8468765114858365e-07,
+                "tcp_displacement_base_m": [
+                  1.7521830021613827e-07,
+                  -3.414324618650392e-07,
+                  2.6589663411938847e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "eddbb4697ac53b314ab1067a70e96b86680bab262906d53e3197a5200c49be30",
+              "load": {
+                "peak_von_mises_pa": 25810.020034811794,
+                "forearm_tip_displacement_m": 8.96504019439746e-08,
+                "tcp_displacement_m": 3.84678454105455e-07,
+                "tcp_displacement_base_m": [
+                  1.75122568221398e-07,
+                  -3.41472674743389e-07,
+                  2.6570877970065413e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 25810.031787039523,
+            "tcp_displacement_m": 3.8468765114858365e-07
+          },
+          "forearm_mass_kg": 0.34799054769230775,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 2.5
+    },
+    {
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "height_mm": 90.0,
+      "forearm_change_m": 0.0,
+      "goal_m": [
+        0.455,
+        0.186,
+        0.038
+      ],
+      "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19",
+      "response_sha256": "8c22d2f56eef9f6560c692f17cec09c8e0d07a01911ba045b5770211824d4e09",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "545d4f2fcd76af8fa19ba59494dc97a18ed68808b6a2d6528fb8c68bd9912306",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 64140.85402530831,
+                "forearm_tip_displacement_m": 2.8243095761099663e-07,
+                "tcp_displacement_m": 1.0869600525385339e-06,
+                "tcp_displacement_base_m": [
+                  4.93755214951631e-07,
+                  -9.637453265335527e-07,
+                  9.42490801407479e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 64141.29462203246,
+                "forearm_tip_displacement_m": 2.8243114046298437e-07,
+                "tcp_displacement_m": 1.0869601002742022e-06,
+                "tcp_displacement_base_m": [
+                  4.937431371804047e-07,
+                  -9.63747969955183e-07,
+                  9.428586576268619e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 64141.29462203246,
+            "tcp_displacement_m": 1.0869601002742022e-06
+          },
+          "forearm_mass_kg": 0.1550655900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "21796d92efafbefe4155f5c00a5b068ef0104be29ef5adee4888cd1e74a0bde1",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 49249.33932304348,
+                "forearm_tip_displacement_m": 2.1689412356906758e-07,
+                "tcp_displacement_m": 8.346848140764707e-07,
+                "tcp_displacement_base_m": [
+                  3.791533319248265e-07,
+                  -7.400437496362815e-07,
+                  7.264116164026662e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 49249.67932493456,
+                "forearm_tip_displacement_m": 2.1689426700156828e-07,
+                "tcp_displacement_m": 8.346848575932208e-07,
+                "tcp_displacement_base_m": [
+                  3.7914404109566886e-07,
+                  -7.400457812463562e-07,
+                  7.266945201755355e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 49249.67932493456,
+            "tcp_displacement_m": 8.346848575932208e-07
+          },
+          "forearm_mass_kg": 0.20498699076923096,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "0a97ea7d9157646458564bbfab3853b8ac89b8e7a4ad27a15328862fbdc6a69a",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 40338.762799633296,
+                "forearm_tip_displacement_m": 1.776785423816724e-07,
+                "tcp_displacement_m": 6.837268091754706e-07,
+                "tcp_displacement_base_m": [
+                  3.1057756738126396e-07,
+                  -6.061833788444921e-07,
+                  5.97129419596935e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 40339.04268429347,
+                "forearm_tip_displacement_m": 1.7767866237794748e-07,
+                "tcp_displacement_m": 6.83726850456801e-07,
+                "tcp_displacement_base_m": [
+                  3.105699440481958e-07,
+                  -6.061850444947996e-07,
+                  5.973615086624761e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 40339.04268429347,
+            "tcp_displacement_m": 6.83726850456801e-07
+          },
+          "forearm_mass_kg": 0.25402482692307693,
+          "eligible": false
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "bd8fca84ffe5b84674a74af7c0834bf6efb9d09515302bd1fa78024fd6d55a1e",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 34419.11776413604,
+                "forearm_tip_displacement_m": 1.5162556059429425e-07,
+                "tcp_displacement_m": 5.834348808314989e-07,
+                "tcp_displacement_base_m": [
+                  2.6501835965600013e-07,
+                  -5.172502627194561e-07,
+                  5.1124308628692716e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 34419.35777550013,
+                "forearm_tip_displacement_m": 1.5162566515199322e-07,
+                "tcp_displacement_m": 5.834349208722691e-07,
+                "tcp_displacement_base_m": [
+                  2.6501184406051143e-07,
+                  -5.172516853632948e-07,
+                  5.1144143259117186e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 34419.35777550013,
+            "tcp_displacement_m": 5.834349208722691e-07
+          },
+          "forearm_mass_kg": 0.3021790984615385,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 27067.609581823257,
+                "forearm_tip_displacement_m": 1.1926939435691203e-07,
+                "tcp_displacement_m": 4.5887241549389115e-07,
+                "tcp_displacement_base_m": [
+                  2.08435281808662e-07,
+                  -4.06794802478216e-07,
+                  4.0455106911873704e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 27067.800227737273,
+                "forearm_tip_displacement_m": 1.1926948005191124e-07,
+                "tcp_displacement_m": 4.5887245455127396e-07,
+                "tcp_displacement_base_m": [
+                  2.0843014197344383e-07,
+                  -4.067959236237517e-07,
+                  4.04707546994094e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 27067.800227737273,
+            "tcp_displacement_m": 4.5887245455127396e-07
+          },
+          "forearm_mass_kg": 0.39583694769230776,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 3
+    },
+    {
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "height_mm": 90.0,
+      "forearm_change_m": 0.0,
+      "goal_m": [
+        0.461,
+        0.186,
+        0.032
+      ],
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "response_sha256": "462f10abb60b8a5c48482b1ffaed7430c033909fcdb8a29b118ddb31b3574271",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "545d4f2fcd76af8fa19ba59494dc97a18ed68808b6a2d6528fb8c68bd9912306",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 64019.8315668848,
+                "forearm_tip_displacement_m": 2.8226213457654663e-07,
+                "tcp_displacement_m": 1.08614049546161e-06,
+                "tcp_displacement_base_m": [
+                  4.887580311266163e-07,
+                  -9.663273193562562e-07,
+                  8.383480635498209e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 64019.94769919649,
+                "forearm_tip_displacement_m": 2.8226166221128706e-07,
+                "tcp_displacement_m": 1.086136986204023e-06,
+                "tcp_displacement_base_m": [
+                  4.887319295513101e-07,
+                  -9.66335744890766e-07,
+                  8.384439148696558e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 64019.94769919649,
+            "tcp_displacement_m": 1.08614049546161e-06
+          },
+          "forearm_mass_kg": 0.1550655900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "21796d92efafbefe4155f5c00a5b068ef0104be29ef5adee4888cd1e74a0bde1",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 49155.978307128236,
+                "forearm_tip_displacement_m": 2.1676386930537462e-07,
+                "tcp_displacement_m": 8.340536874114564e-07,
+                "tcp_displacement_base_m": [
+                  3.7532046210800547e-07,
+                  -7.420260087395677e-07,
+                  6.463363336303839e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 49156.068055851494,
+                "forearm_tip_displacement_m": 2.1676350824310437e-07,
+                "tcp_displacement_m": 8.340509946434721e-07,
+                "tcp_displacement_base_m": [
+                  3.753004150196494e-07,
+                  -7.420324789747042e-07,
+                  6.464101096439516e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 49156.068055851494,
+            "tcp_displacement_m": 8.340536874114564e-07
+          },
+          "forearm_mass_kg": 0.20498699076923096,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "0a97ea7d9157646458564bbfab3853b8ac89b8e7a4ad27a15328862fbdc6a69a",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 40261.93533735452,
+                "forearm_tip_displacement_m": 1.7757133634779898e-07,
+                "tcp_displacement_m": 6.832083584311367e-07,
+                "tcp_displacement_base_m": [
+                  3.07441455013115e-07,
+                  -6.078067282612348e-07,
+                  5.31450265778536e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 40262.00932999978,
+                "forearm_tip_displacement_m": 1.7757104197209465e-07,
+                "tcp_displacement_m": 6.832061543089245e-07,
+                "tcp_displacement_base_m": [
+                  3.074250308454827e-07,
+                  -6.07812028506068e-07,
+                  5.315108370092505e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 40262.00932999978,
+            "tcp_displacement_m": 6.832083584311367e-07
+          },
+          "forearm_mass_kg": 0.25402482692307693,
+          "eligible": false
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "bd8fca84ffe5b84674a74af7c0834bf6efb9d09515302bd1fa78024fd6d55a1e",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 34353.2585817647,
+                "forearm_tip_displacement_m": 1.5153364039077153e-07,
+                "tcp_displacement_m": 5.829912218191916e-07,
+                "tcp_displacement_base_m": [
+                  2.623451793194062e-07,
+                  -5.18635129853996e-07,
+                  4.5512346538396795e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 34353.32213378957,
+                "forearm_tip_displacement_m": 1.515333903928089e-07,
+                "tcp_displacement_m": 5.829893423947173e-07,
+                "tcp_displacement_base_m": [
+                  2.623311621257722e-07,
+                  -5.18639652823787e-07,
+                  4.551752676045232e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 34353.32213378957,
+            "tcp_displacement_m": 5.829912218191916e-07
+          },
+          "forearm_mass_kg": 0.3021790984615385,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 27015.335095559076,
+                "forearm_tip_displacement_m": 1.1919639585337713e-07,
+                "tcp_displacement_m": 4.585214936382387e-07,
+                "tcp_displacement_base_m": [
+                  2.0633707880492148e-07,
+                  -4.078833914312588e-07,
+                  3.6029280218004874e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 27015.385744552463,
+                "forearm_tip_displacement_m": 1.1919620114582213e-07,
+                "tcp_displacement_m": 4.5852001760666936e-07,
+                "tcp_displacement_base_m": [
+                  2.063260511593195e-07,
+                  -4.078869491062315e-07,
+                  3.603337214073577e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 27015.385744552463,
+            "tcp_displacement_m": 4.585214936382387e-07
+          },
+          "forearm_mass_kg": 0.39583694769230776,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 3
+    },
+    {
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "design_sha256": "da7c855a9533f3b5333536811165524a90eff08b20cecbcb3655397013dad296",
+      "height_mm": 130.0,
+      "forearm_change_m": 0.0,
+      "goal_m": [
+        0.455,
+        0.186,
+        0.038
+      ],
+      "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19",
+      "response_sha256": "8c22d2f56eef9f6560c692f17cec09c8e0d07a01911ba045b5770211824d4e09",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "62fcebab5d080828eb6fd73300ec05935f549329a5b6b452c0c0ed6b968a2701",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 64140.85402530831,
+                "forearm_tip_displacement_m": 2.8243095761099663e-07,
+                "tcp_displacement_m": 1.0869600525385339e-06,
+                "tcp_displacement_base_m": [
+                  4.93755214951631e-07,
+                  -9.637453265335527e-07,
+                  9.42490801407479e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 64141.29462203246,
+                "forearm_tip_displacement_m": 2.8243114046298437e-07,
+                "tcp_displacement_m": 1.0869601002742022e-06,
+                "tcp_displacement_base_m": [
+                  4.937431371804047e-07,
+                  -9.63747969955183e-07,
+                  9.428586576268619e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 64141.29462203246,
+            "tcp_displacement_m": 1.0869601002742022e-06
+          },
+          "forearm_mass_kg": 0.1550655900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "22984697628be16c3a569e4737ebcaf4f776910a52cece7c581c7eb11b783208",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 49249.33932304348,
+                "forearm_tip_displacement_m": 2.1689412356906758e-07,
+                "tcp_displacement_m": 8.346848140764707e-07,
+                "tcp_displacement_base_m": [
+                  3.791533319248265e-07,
+                  -7.400437496362815e-07,
+                  7.264116164026662e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 49249.67932493456,
+                "forearm_tip_displacement_m": 2.1689426700156828e-07,
+                "tcp_displacement_m": 8.346848575932208e-07,
+                "tcp_displacement_base_m": [
+                  3.7914404109566886e-07,
+                  -7.400457812463562e-07,
+                  7.266945201755355e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 49249.67932493456,
+            "tcp_displacement_m": 8.346848575932208e-07
+          },
+          "forearm_mass_kg": 0.20498699076923096,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "543840c9ef801c729c40350abc75250daba0364d04d2383d3c4717c3994755dc",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 40338.762799633296,
+                "forearm_tip_displacement_m": 1.776785423816724e-07,
+                "tcp_displacement_m": 6.837268091754706e-07,
+                "tcp_displacement_base_m": [
+                  3.1057756738126396e-07,
+                  -6.061833788444921e-07,
+                  5.97129419596935e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 40339.04268429347,
+                "forearm_tip_displacement_m": 1.7767866237794748e-07,
+                "tcp_displacement_m": 6.83726850456801e-07,
+                "tcp_displacement_base_m": [
+                  3.105699440481958e-07,
+                  -6.061850444947996e-07,
+                  5.973615086624761e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 40339.04268429347,
+            "tcp_displacement_m": 6.83726850456801e-07
+          },
+          "forearm_mass_kg": 0.25402482692307693,
+          "eligible": false
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "27bdca825f7b3ea51ea5dc80bea7665743de627e3d7865c41b5afec3c2042cad",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 34419.11776413604,
+                "forearm_tip_displacement_m": 1.5162556059429425e-07,
+                "tcp_displacement_m": 5.834348808314989e-07,
+                "tcp_displacement_base_m": [
+                  2.6501835965600013e-07,
+                  -5.172502627194561e-07,
+                  5.1124308628692716e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 34419.35777550013,
+                "forearm_tip_displacement_m": 1.5162566515199322e-07,
+                "tcp_displacement_m": 5.834349208722691e-07,
+                "tcp_displacement_base_m": [
+                  2.6501184406051143e-07,
+                  -5.172516853632948e-07,
+                  5.1144143259117186e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 34419.35777550013,
+            "tcp_displacement_m": 5.834349208722691e-07
+          },
+          "forearm_mass_kg": 0.3021790984615385,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "da7c855a9533f3b5333536811165524a90eff08b20cecbcb3655397013dad296",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 27067.609581823257,
+                "forearm_tip_displacement_m": 1.1926939435691203e-07,
+                "tcp_displacement_m": 4.5887241549389115e-07,
+                "tcp_displacement_base_m": [
+                  2.08435281808662e-07,
+                  -4.06794802478216e-07,
+                  4.0455106911873704e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 27067.800227737273,
+                "forearm_tip_displacement_m": 1.1926948005191124e-07,
+                "tcp_displacement_m": 4.5887245455127396e-07,
+                "tcp_displacement_base_m": [
+                  2.0843014197344383e-07,
+                  -4.067959236237517e-07,
+                  4.04707546994094e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 27067.800227737273,
+            "tcp_displacement_m": 4.5887245455127396e-07
+          },
+          "forearm_mass_kg": 0.39583694769230776,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 3
+    },
+    {
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "design_sha256": "da7c855a9533f3b5333536811165524a90eff08b20cecbcb3655397013dad296",
+      "height_mm": 130.0,
+      "forearm_change_m": 0.0,
+      "goal_m": [
+        0.461,
+        0.186,
+        0.032
+      ],
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "response_sha256": "462f10abb60b8a5c48482b1ffaed7430c033909fcdb8a29b118ddb31b3574271",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "62fcebab5d080828eb6fd73300ec05935f549329a5b6b452c0c0ed6b968a2701",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 64019.8315668848,
+                "forearm_tip_displacement_m": 2.8226213457654663e-07,
+                "tcp_displacement_m": 1.08614049546161e-06,
+                "tcp_displacement_base_m": [
+                  4.887580311266163e-07,
+                  -9.663273193562562e-07,
+                  8.383480635498209e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 64019.94769919649,
+                "forearm_tip_displacement_m": 2.8226166221128706e-07,
+                "tcp_displacement_m": 1.086136986204023e-06,
+                "tcp_displacement_base_m": [
+                  4.887319295513101e-07,
+                  -9.66335744890766e-07,
+                  8.384439148696558e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 64019.94769919649,
+            "tcp_displacement_m": 1.08614049546161e-06
+          },
+          "forearm_mass_kg": 0.1550655900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "22984697628be16c3a569e4737ebcaf4f776910a52cece7c581c7eb11b783208",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 49155.978307128236,
+                "forearm_tip_displacement_m": 2.1676386930537462e-07,
+                "tcp_displacement_m": 8.340536874114564e-07,
+                "tcp_displacement_base_m": [
+                  3.7532046210800547e-07,
+                  -7.420260087395677e-07,
+                  6.463363336303839e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 49156.068055851494,
+                "forearm_tip_displacement_m": 2.1676350824310437e-07,
+                "tcp_displacement_m": 8.340509946434721e-07,
+                "tcp_displacement_base_m": [
+                  3.753004150196494e-07,
+                  -7.420324789747042e-07,
+                  6.464101096439516e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 49156.068055851494,
+            "tcp_displacement_m": 8.340536874114564e-07
+          },
+          "forearm_mass_kg": 0.20498699076923096,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "543840c9ef801c729c40350abc75250daba0364d04d2383d3c4717c3994755dc",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 40261.93533735452,
+                "forearm_tip_displacement_m": 1.7757133634779898e-07,
+                "tcp_displacement_m": 6.832083584311367e-07,
+                "tcp_displacement_base_m": [
+                  3.07441455013115e-07,
+                  -6.078067282612348e-07,
+                  5.31450265778536e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 40262.00932999978,
+                "forearm_tip_displacement_m": 1.7757104197209465e-07,
+                "tcp_displacement_m": 6.832061543089245e-07,
+                "tcp_displacement_base_m": [
+                  3.074250308454827e-07,
+                  -6.07812028506068e-07,
+                  5.315108370092505e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 40262.00932999978,
+            "tcp_displacement_m": 6.832083584311367e-07
+          },
+          "forearm_mass_kg": 0.25402482692307693,
+          "eligible": false
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "27bdca825f7b3ea51ea5dc80bea7665743de627e3d7865c41b5afec3c2042cad",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 34353.2585817647,
+                "forearm_tip_displacement_m": 1.5153364039077153e-07,
+                "tcp_displacement_m": 5.829912218191916e-07,
+                "tcp_displacement_base_m": [
+                  2.623451793194062e-07,
+                  -5.18635129853996e-07,
+                  4.5512346538396795e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 34353.32213378957,
+                "forearm_tip_displacement_m": 1.515333903928089e-07,
+                "tcp_displacement_m": 5.829893423947173e-07,
+                "tcp_displacement_base_m": [
+                  2.623311621257722e-07,
+                  -5.18639652823787e-07,
+                  4.551752676045232e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 34353.32213378957,
+            "tcp_displacement_m": 5.829912218191916e-07
+          },
+          "forearm_mass_kg": 0.3021790984615385,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "da7c855a9533f3b5333536811165524a90eff08b20cecbcb3655397013dad296",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 27015.335095559076,
+                "forearm_tip_displacement_m": 1.1919639585337713e-07,
+                "tcp_displacement_m": 4.585214936382387e-07,
+                "tcp_displacement_base_m": [
+                  2.0633707880492148e-07,
+                  -4.078833914312588e-07,
+                  3.6029280218004874e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 27015.385744552463,
+                "forearm_tip_displacement_m": 1.1919620114582213e-07,
+                "tcp_displacement_m": 4.5852001760666936e-07,
+                "tcp_displacement_base_m": [
+                  2.063260511593195e-07,
+                  -4.078869491062315e-07,
+                  3.603337214073577e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 27015.385744552463,
+            "tcp_displacement_m": 4.585214936382387e-07
+          },
+          "forearm_mass_kg": 0.39583694769230776,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 3
+    },
+    {
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "height_mm": 171.5625,
+      "forearm_change_m": 0.0,
+      "goal_m": [
+        0.455,
+        0.186,
+        0.038
+      ],
+      "target_sha256": "1606c0a2f7967fb7b831b12a3823ff81fb25aa3013a12594d3e3a88812ffce19",
+      "response_sha256": "8c22d2f56eef9f6560c692f17cec09c8e0d07a01911ba045b5770211824d4e09",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "70fab0419a8de45ca00982dbd3ffeb013eaacdb2f0ef76dcdbbeef2653e7ffa3",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 64140.85402530831,
+                "forearm_tip_displacement_m": 2.8243095761099663e-07,
+                "tcp_displacement_m": 1.0869600525385339e-06,
+                "tcp_displacement_base_m": [
+                  4.93755214951631e-07,
+                  -9.637453265335527e-07,
+                  9.42490801407479e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 64141.29462203246,
+                "forearm_tip_displacement_m": 2.8243114046298437e-07,
+                "tcp_displacement_m": 1.0869601002742022e-06,
+                "tcp_displacement_base_m": [
+                  4.937431371804047e-07,
+                  -9.63747969955183e-07,
+                  9.428586576268619e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 64141.29462203246,
+            "tcp_displacement_m": 1.0869601002742022e-06
+          },
+          "forearm_mass_kg": 0.1550655900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "cdcd824f1fe9756dbc9b8c782f862a88262f4f15daf8e4b1cbacfa44957dc0eb",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 49249.33932304348,
+                "forearm_tip_displacement_m": 2.1689412356906758e-07,
+                "tcp_displacement_m": 8.346848140764707e-07,
+                "tcp_displacement_base_m": [
+                  3.791533319248265e-07,
+                  -7.400437496362815e-07,
+                  7.264116164026662e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 49249.67932493456,
+                "forearm_tip_displacement_m": 2.1689426700156828e-07,
+                "tcp_displacement_m": 8.346848575932208e-07,
+                "tcp_displacement_base_m": [
+                  3.7914404109566886e-07,
+                  -7.400457812463562e-07,
+                  7.266945201755355e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 49249.67932493456,
+            "tcp_displacement_m": 8.346848575932208e-07
+          },
+          "forearm_mass_kg": 0.20498699076923096,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "2e62128354eb3c850807b2e47f5396d99642b8deec9786036a8a31f1ca9fbbe0",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 40338.762799633296,
+                "forearm_tip_displacement_m": 1.776785423816724e-07,
+                "tcp_displacement_m": 6.837268091754706e-07,
+                "tcp_displacement_base_m": [
+                  3.1057756738126396e-07,
+                  -6.061833788444921e-07,
+                  5.97129419596935e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 40339.04268429347,
+                "forearm_tip_displacement_m": 1.7767866237794748e-07,
+                "tcp_displacement_m": 6.83726850456801e-07,
+                "tcp_displacement_base_m": [
+                  3.105699440481958e-07,
+                  -6.061850444947996e-07,
+                  5.973615086624761e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 40339.04268429347,
+            "tcp_displacement_m": 6.83726850456801e-07
+          },
+          "forearm_mass_kg": 0.25402482692307693,
+          "eligible": false
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "0466abf8ffc7d1c32d6620a587573f1c54442df2ad1fa729e4c5daa1f3cdf639",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 34419.11776413604,
+                "forearm_tip_displacement_m": 1.5162556059429425e-07,
+                "tcp_displacement_m": 5.834348808314989e-07,
+                "tcp_displacement_base_m": [
+                  2.6501835965600013e-07,
+                  -5.172502627194561e-07,
+                  5.1124308628692716e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 34419.35777550013,
+                "forearm_tip_displacement_m": 1.5162566515199322e-07,
+                "tcp_displacement_m": 5.834349208722691e-07,
+                "tcp_displacement_base_m": [
+                  2.6501184406051143e-07,
+                  -5.172516853632948e-07,
+                  5.1144143259117186e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 34419.35777550013,
+            "tcp_displacement_m": 5.834349208722691e-07
+          },
+          "forearm_mass_kg": 0.3021790984615385,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+          "states": {
+            "clone": {
+              "q_sha256": "98d99523a76dede0d4b70d180bbe0c70a36b4d1e0d8f15d91d41c27653cc6970",
+              "load": {
+                "peak_von_mises_pa": 27067.609581823257,
+                "forearm_tip_displacement_m": 1.1926939435691203e-07,
+                "tcp_displacement_m": 4.5887241549389115e-07,
+                "tcp_displacement_base_m": [
+                  2.08435281808662e-07,
+                  -4.06794802478216e-07,
+                  4.0455106911873704e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "4056b8b4fe4ab86e5d9995123ebdfea0fd5b42e84431bd648aa1b49068a54b55",
+              "load": {
+                "peak_von_mises_pa": 27067.800227737273,
+                "forearm_tip_displacement_m": 1.1926948005191124e-07,
+                "tcp_displacement_m": 4.5887245455127396e-07,
+                "tcp_displacement_base_m": [
+                  2.0843014197344383e-07,
+                  -4.067959236237517e-07,
+                  4.04707546994094e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 27067.800227737273,
+            "tcp_displacement_m": 4.5887245455127396e-07
+          },
+          "forearm_mass_kg": 0.39583694769230776,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 3
+    },
+    {
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "height_mm": 171.5625,
+      "forearm_change_m": 0.0,
+      "goal_m": [
+        0.461,
+        0.186,
+        0.032
+      ],
+      "target_sha256": "08af5692de8e2a061cbf1b2fc607d68249fe964dbca9d479bf68897b10e6b8e7",
+      "response_sha256": "462f10abb60b8a5c48482b1ffaed7430c033909fcdb8a29b118ddb31b3574271",
+      "candidates": [
+        {
+          "wall_mm": 1.5,
+          "design_sha256": "70fab0419a8de45ca00982dbd3ffeb013eaacdb2f0ef76dcdbbeef2653e7ffa3",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 64019.8315668848,
+                "forearm_tip_displacement_m": 2.8226213457654663e-07,
+                "tcp_displacement_m": 1.08614049546161e-06,
+                "tcp_displacement_base_m": [
+                  4.887580311266163e-07,
+                  -9.663273193562562e-07,
+                  8.383480635498209e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 64019.94769919649,
+                "forearm_tip_displacement_m": 2.8226166221128706e-07,
+                "tcp_displacement_m": 1.086136986204023e-06,
+                "tcp_displacement_base_m": [
+                  4.887319295513101e-07,
+                  -9.66335744890766e-07,
+                  8.384439148696558e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 64019.94769919649,
+            "tcp_displacement_m": 1.08614049546161e-06
+          },
+          "forearm_mass_kg": 0.1550655900000001,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2,
+          "design_sha256": "cdcd824f1fe9756dbc9b8c782f862a88262f4f15daf8e4b1cbacfa44957dc0eb",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 49155.978307128236,
+                "forearm_tip_displacement_m": 2.1676386930537462e-07,
+                "tcp_displacement_m": 8.340536874114564e-07,
+                "tcp_displacement_base_m": [
+                  3.7532046210800547e-07,
+                  -7.420260087395677e-07,
+                  6.463363336303839e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 49156.068055851494,
+                "forearm_tip_displacement_m": 2.1676350824310437e-07,
+                "tcp_displacement_m": 8.340509946434721e-07,
+                "tcp_displacement_base_m": [
+                  3.753004150196494e-07,
+                  -7.420324789747042e-07,
+                  6.464101096439516e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 49156.068055851494,
+            "tcp_displacement_m": 8.340536874114564e-07
+          },
+          "forearm_mass_kg": 0.20498699076923096,
+          "eligible": false
+        },
+        {
+          "wall_mm": 2.5,
+          "design_sha256": "2e62128354eb3c850807b2e47f5396d99642b8deec9786036a8a31f1ca9fbbe0",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 40261.93533735452,
+                "forearm_tip_displacement_m": 1.7757133634779898e-07,
+                "tcp_displacement_m": 6.832083584311367e-07,
+                "tcp_displacement_base_m": [
+                  3.07441455013115e-07,
+                  -6.078067282612348e-07,
+                  5.31450265778536e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 40262.00932999978,
+                "forearm_tip_displacement_m": 1.7757104197209465e-07,
+                "tcp_displacement_m": 6.832061543089245e-07,
+                "tcp_displacement_base_m": [
+                  3.074250308454827e-07,
+                  -6.07812028506068e-07,
+                  5.315108370092505e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 40262.00932999978,
+            "tcp_displacement_m": 6.832083584311367e-07
+          },
+          "forearm_mass_kg": 0.25402482692307693,
+          "eligible": false
+        },
+        {
+          "wall_mm": 3,
+          "design_sha256": "0466abf8ffc7d1c32d6620a587573f1c54442df2ad1fa729e4c5daa1f3cdf639",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 34353.2585817647,
+                "forearm_tip_displacement_m": 1.5153364039077153e-07,
+                "tcp_displacement_m": 5.829912218191916e-07,
+                "tcp_displacement_base_m": [
+                  2.623451793194062e-07,
+                  -5.18635129853996e-07,
+                  4.5512346538396795e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 34353.32213378957,
+                "forearm_tip_displacement_m": 1.515333903928089e-07,
+                "tcp_displacement_m": 5.829893423947173e-07,
+                "tcp_displacement_base_m": [
+                  2.623311621257722e-07,
+                  -5.18639652823787e-07,
+                  4.551752676045232e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 34353.32213378957,
+            "tcp_displacement_m": 5.829912218191916e-07
+          },
+          "forearm_mass_kg": 0.3021790984615385,
+          "eligible": true
+        },
+        {
+          "wall_mm": 4,
+          "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+          "states": {
+            "clone": {
+              "q_sha256": "f001879b6138d948cd0dd1644a667778231903dc0d70cbca5d79f85894241faf",
+              "load": {
+                "peak_von_mises_pa": 27015.335095559076,
+                "forearm_tip_displacement_m": 1.1919639585337713e-07,
+                "tcp_displacement_m": 4.585214936382387e-07,
+                "tcp_displacement_base_m": [
+                  2.0633707880492148e-07,
+                  -4.078833914312588e-07,
+                  3.6029280218004874e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            },
+            "direct_ik": {
+              "q_sha256": "c0f2216a3958df1545bc8613f2a613f239fec1f78c003dea780365c54ebc4b47",
+              "load": {
+                "peak_von_mises_pa": 27015.385744552463,
+                "forearm_tip_displacement_m": 1.1919620114582213e-07,
+                "tcp_displacement_m": 4.5852001760666936e-07,
+                "tcp_displacement_base_m": [
+                  2.063260511593195e-07,
+                  -4.078869491062315e-07,
+                  3.603337214073577e-08
+                ]
+              },
+              "zero": {
+                "peak_von_mises_pa": 0.0,
+                "forearm_tip_displacement_m": 0.0,
+                "tcp_displacement_m": 0.0,
+                "tcp_displacement_base_m": [
+                  0.0,
+                  0.0,
+                  0.0
+                ]
+              }
+            }
+          },
+          "worst": {
+            "peak_von_mises_pa": 27015.385744552463,
+            "tcp_displacement_m": 4.585214936382387e-07
+          },
+          "forearm_mass_kg": 0.39583694769230776,
+          "eligible": true
+        }
+      ],
+      "least_tested_eligible_wall_mm": 3
+    }
+  ],
+  "scope": "Static incremental response at fixed joint states, under a registered tool-frame load. Clamped uniform forearm with rigid distal chain, linear axial and bending response and closed-cell torsion. Base-height repeats share local kinematics. No gravity preload, inertia, wall-specific control replay, allowable or hardware evidence. Caps are caller-supplied scenario inputs. Frontier is discrete over two observed methods."
+}
