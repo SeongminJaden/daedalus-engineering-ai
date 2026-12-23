@@ -90,6 +90,17 @@ Both controllers passed all four pairs on the diagonal sweep. Matching starts re
 
 Run `python -m projects.manipulator.embodiment_behavior_clone_starts`. The checkpoint stayed fixed. This replay uses development paths only.
 
+### Sequential learned-action transfer across arm designs
+
+The [12-step archive](embodiment-clone-increment-transfer-v1.json) feeds the pinned frozen clone's actual three-dimensional arm-base displacement into the existing damped Jacobian adapter. It starts from the matching archived IK initialization on the nominal and 20 mm shorter forearm, evaluates the two translated placements of the same `diagonal_sweep` path, then carries the achieved forward-kinematics position and joint state into the next call. Each output's checkpoint digest and full request/response, bounded joint increment and achieved pose are retained. The first learned action matches the archived matched-start inference exactly.
+
+| Development origin | Short arm worst error | Nominal arm worst error | Passing steps |
+|---|---:|---:|---:|
+| (450, 180, 20) mm | 0.160 mm | 0.151 mm | 6/6 |
+| (475, 200, 40) mm | 0.174 mm | 0.159 mm | 6/6 |
+
+All 12 target steps meet 1 mm in this small development fixture. The policy outputs position displacements only; no orientation command is inferred. This does not establish held-out transfer, timing, velocity or acceleration compliance, collision avoidance, dynamic loads, actuator/structural feasibility or hardware behavior. Reproduce with `python -m projects.manipulator.embodiment_clone_increment_transfer` and check `python -m pytest -q tests/test_embodiment_clone_increment_transfer.py`.
+
 ### Separating prediction and inverse kinematics errors
 
 The [development traces](embodiment-behavior-clone-residuals-v1.json) record the desired goal, the commanded position after each policy action and the position achieved by inverse kinematics. For each move, the command minus the goal and the achieved position minus the command sum to the signed endpoint error. The table reports RMS Euclidean norms. The norms themselves need not add.
