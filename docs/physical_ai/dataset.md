@@ -1766,3 +1766,6 @@ The [independent-point design archive](embodiment-independent-point-design-v1.js
 The [batch stock archive](embodiment-independent-point-stock-v1.json) derives cut-stock feasibility from the same design archive. Caller-supplied bar length, kerf, quantity and required-target scope are retained with source digests. It changes no demonstrations, policy weights or query records and keeps the unreachable target visible when all four goals are required.
 
 The [worst-case stock sensitivity](embodiment-independent-stock-tolerance-v1.json) preserves the nominal plan and adds caller-specified bar-length tolerance, kerf interval and per-blank trim bound. It derives no new IK or policy observations, and does not reinterpret the illustrative tolerance inputs as measurements.
+
+
+The [one-step held-out TCP feedback archive](embodiment-arch-feedback-tcp-v1.json) preserves the same four target sequences and paired short/nominal design roster as the fixed-command archive, with a new query at each target conditioned on the current FK observation and carried joint state. Keep this result linked to its parent rather than counting it as a new task family. Both stale and corrected TCP conditions fail all 16 endpoints at 1 mm; it documents a controller failure and must remain in the dataset. The frozen weights and task split are unchanged.

@@ -19064,3 +19064,11 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 - Stale calibration misses all 16 actual TCP goals by 19.98769–20.15773 mm. Corrected FK/IK passes all 16 with 0.01473–0.17067 mm endpoint errors. Task, checkpoint, split and complete paired design roster are pinned; injected family overlap and a missing held-out case are rejected.
 - Focused tests passed (2, 0.69 s) and regenerated JSON matches the checked-in archive. This is fixed-command simulation within one previously evaluated family, not policy adaptation, continuous motion or physical tracking.
 - No AeroPyle operation was attempted. The account-state discrepancy logged at 14:09 remains unresolved; credit state is unverified and the APP reserve remains untouched.
+
+
+## 2026-12-23 KST 14:29 — Held-out one-step policy feedback after TCP correction
+
+- Requeried the pinned frozen position clone at each of four ordered targets across the registered held-out arch roster (short/nominal forearms, two origins each). Each call observes current modeled TCP FK and goal; one damped-Jacobian increment is applied and its joint state is carried into the next target.
+- At a 1 mm endpoint threshold, stale calibration passes 0/16 (34.884–147.905 mm error) and corrected +20 mm TCP calibration passes 0/16 (47.533–148.060 mm). The maximum per-joint increment is 0.1732 rad, below the 0.20 rad cap; no modeled joint limit is reached. The prior 16/16 corrected result was iterative IK on archived absolute setpoints, so it is not evidence that this one-call policy loop works.
+- Two focused tests pass (0.63 s), including exact archive regeneration, holdout roster, carried-state continuity and independence from recorded parent actions. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_feedback_tcp`. The evidence is ideal-readback kinematics, not timed control, collision or load feasibility, or hardware.
+- AeroPyle was not accessed this cycle because the last authenticated UI observation disagreed across workspace and issue tabs. Account balance and issue state remain unverified; no credits were spent and the APP allocation remains reserved.
