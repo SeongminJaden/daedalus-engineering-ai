@@ -18902,3 +18902,11 @@ Carried the achieved joint state across three ordered Cartesian target knots for
 ### 2026-12-23 KST — AeroPyle and cloud-promotion checkpoint
 
 The authenticated WEB draft #646 still has no visible quote, so no run or credit debit was made. No new issue response or status change was visible. The Desktop guide still requires APP host approval, which remains unverified. Gmail inbox preview shows a 20 December NVIDIA Inception application receipt stating review is underway and follow-up is expected within ten business days; this is not evidence of acceptance or GPU credit. No duplicate application or cloud action was taken. APP allocation remains protected; WEB did not spend from it.
+
+### 2026-12-23 KST — AeroPyle guide, issue and draft checkpoint
+
+The live Jobs page still lists #646 as DRAFT and #619 as the latest completed job. The draft exposes no quote, and no operation was started. Issue Reports remains at 17: #1 and #4 are New; #5–9 and #17 are In progress; #2–3 and #10–16 are Resolved. Both English guides remain dated 8 December. The Desktop guide still requires host approval, which is not verified. No WEB upload, credit use, APP launch or cloud provisioning occurred.
+
+### 2026-12-23 KST — Continuous clearance bounds on the sequential route
+
+Applied the existing guarded SAT and chord-motion lower bound to each nonadjacent modeled link-box pair on all three joint-linear route segments for nominal and 20 mm shorter arms. Each arm has 27 of 30 pair-segments with positive certified separation. The base-column/forearm proxy boxes overlap at both endpoints of all three segments in both designs; neither route passes this proxy screen. Worst signed conservative lower bounds are −60.450 mm (short) and −75.230 mm (nominal), not physical penetration depths. Two focused regressions pass for deterministic archive reproduction, interior FK samples, endpoint failures and discontinuity rejection. The screen excludes adjacent pairs, actual pedestal/ground, fixtures, TCP attachments, cables, dynamics and tracking. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_independent_route_clearance`.
