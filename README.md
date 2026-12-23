@@ -2022,3 +2022,5 @@ A [shoulder-bridge geometry concept](docs/physical_ai/embodiment.md#shoulder-bri
 
 
 The broader [all-stock collision screen](docs/physical_ai/embodiment.md#full-stock-collision-screen-rejects-the-bridge-concept) rejects that bridge concept: it intersects the upper arm at every tested 90/130 mm endpoint and most 171.5625 mm endpoints. A follow-up [offset L-support sweep](docs/physical_ai/embodiment.md#offset-l-support-sweep) found that all eight offset/section candidates still intersect the upper arm; the two partial-clearance cases only match the straight bridge at 6/32 sampled endpoints.
+
+A mirrored [shoulder-stanchion sweep](docs/physical_ai/embodiment.md#paired-shoulder-stanchion-sweep) also intersected the upper arm at all sampled endpoints across six geometries and three base heights. Current bridge families are rejected pending a defined joint mount or stock redesign.
