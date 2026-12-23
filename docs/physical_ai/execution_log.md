@@ -19793,3 +19793,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - With illustrative 150 kPa stress and 0.5 µm deflection caps, only short 3.5 and 4 mm pass all three sampled loads. Short 3 mm exceeds stress; nominal 3 and 3.5 mm exceed both, and nominal 4 mm exceeds deflection at 250 g. Removing both limits marks every design unassessed.
 - Three focused regressions pass, including exact archive regeneration and source parity. Archive SHA-256: `00bbabf5b58ae416d11f797edd2db9c8b07d56375f60523baaf42c86782f220c`.
 - These are illustrative decision thresholds on six fixed synthetic design/load cases, not allowables or a continuous design/payload guarantee. AeroPyle remains at 231 Monthly/0 Accumulated; jobs #731/#646 are DRAFT without quotes, issue reports remain 19 with no new replies, and APP installation approval is unverified. No service credits were spent.
+
+
+## 2026-12-24 — Structural scenario under assumed wall tolerance
+
+- Joined the six source-pinned structural design cases with existing timed-pose tolerance records at nominal 3.5 mm and assumed 3.4/3.6 mm endpoints. Exact responses cover 26 of 54 design/gauge/payload combinations; all missing combinations remain unassessed.
+- At illustrative 150 kPa and 0.5 µm caps, four designs have an observed violation. The short 3.5 and 4 mm cases have no observed violation but remain unassessed over their intervals. No design is confirmed across continuous tolerance. At 3.4 mm and 250 g, short 3.5 mm reaches 148.572 kPa; a 147 kPa scenario cap changes its nominal pass to an observed exclusion.
+- Three focused regressions pass, including byte-identical archive regeneration and source lineage checks. Archive SHA-256: `5bab4a142982191ea1e04beef8936071e322dcdbcd82451733138ac030ee9d4b`.
+- AeroPyle's 3DGS Editor route still renders a generic error before file selection after one retry; this matches the existing Dec 23 issue report, so no duplicate was submitted. Jobs #731/#646 remain unquoted DRAFTs; the WEB balance and issue list are unchanged. APP approval remains unverified. No upload, job, debit or pending charge occurred.

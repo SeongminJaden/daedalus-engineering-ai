@@ -4674,3 +4674,18 @@ The [structural filter archive](embodiment-pose-structural-filter-v1.json) appli
 | Nominal, 4 mm | 141.815 kPa | 0.541 µm | Excluded: deflection |
 
 The caps are illustrative inputs, not material allowables or procurement criteria. Each row joins a hash-pinned 125 g trace to existing 0 and 250 g controls and checks source-pose identity before comparison. Reproduce with `python -m projects.manipulator.embodiment_pose_structural_filter --stress-limit-pa 150000 --deflection-limit-m 5e-7` and `python -m pytest -q tests/test_embodiment_pose_structural_filter.py`. This compares six fixed synthetic designs at three payload points, not a continuous design or payload guarantee.
+
+### Structural scenario under wall tolerance
+
+The [tolerance filter archive](embodiment-pose-tolerance-filter-v1.json) joins the six design screens to an existing timed-pose study at nominal 3.5 mm and assumed 3.4/3.6 mm endpoint walls. At the same illustrative 150 kPa and 0.5 µm limits, four designs have at least one observed violation. The short 3.5 and 4 mm designs have no observed violation but remain unassessed across their tolerance interval: the endpoint archive omits some wall/load pairs, including 125 g endpoints, and does not cover ±0.10 mm around 3 or 4 mm. No design is confirmed to pass the full interval.
+
+| Design | Nominal scenario | Tolerance evidence | Interval verdict |
+|---|---|---|---|
+| Short, 3 mm | Excluded | 3 mm / 250 g exceeds stress | Excluded |
+| Short, 3.5 mm | Passes scenario | 3.4/3.6 mm sampled at 0 and 250 g; 125 g endpoints missing | Unassessed |
+| Short, 4 mm | Passes scenario | ±0.10 mm endpoints not archived | Unassessed |
+| Nominal, 3 mm | Excluded | 3 mm / 125 and 250 g exceed both limits | Excluded |
+| Nominal, 3.5 mm | Excluded | 3.5 mm / 250 g exceeds both limits | Excluded |
+| Nominal, 4 mm | Excluded | 4 mm / 250 g exceeds deflection | Excluded |
+
+The exact archive supplies 26 of 54 design/gauge/load combinations. For the short 3.5 mm design, the 3.4 mm, 250 g observed peak is 148.572 kPa; lowering the illustrative stress cap to 147 kPa changes the nominal pass to an observed exclusion. Reproduce with `python -m projects.manipulator.embodiment_pose_tolerance_filter --stress-limit-pa 150000 --deflection-limit-m 5e-7` and `python -m pytest -q tests/test_embodiment_pose_tolerance_filter.py`. This is sampled sensitivity data; it does not bound intermediate thicknesses or certify manufacturing.
