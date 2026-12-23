@@ -19592,3 +19592,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 18 joint-linear intervals pass the illustrative 1 rad/s joint-rate cap. Carried seeding lowers peak interval rate from 0.198663 to 0.186202 rad/s (short), 0.217357 to 0.209203 (nominal), and 0.195616 to 0.185358 (long). The short-arm first carried interval fails a 0.1 rad/s negative control.
 - Entry at the first target at time zero is assumed. This is endpoint IK and joint-linear interval-rate evidence only; acceleration, between-knot Cartesian tracking, collision and actuator behavior are not assessed.
 - Four focused new/existing development-demo tests pass (0.57 s), including byte-exact archive regeneration, reference identity and expected negative control. Archive SHA-256: `d83261e539fd341c6bf960e3aae119db7e7006960a03bec256bb7ed5b00fbeb5`.
+
+## 2026-12-24 — Sampled Cartesian tracking between demonstration IK knots
+
+- Sampled each of the 18 joint-linear intervals at 101 uniform times. The Cartesian reference follows the existing rollout convention: constant-speed linear interpolation between the same two timestamped demonstration targets. All six schedules use the pinned demo and design identities from the preceding IK-rate archive.
+- All samples are below the illustrative 5 mm threshold, and each interval’s largest sample occurs at a knot. Worst sampled errors (independent → carried) are 1.737 → 1.181 mm for the short arm, 3.769 → 2.314 mm nominal, and 1.168 → 1.017 mm long.
+- This is finite-grid rigid FK evidence, not a continuous-error bound, dynamic controller tracking, collision test or hardware measurement.
+- Three focused tracking tests pass (0.97 s), including byte-exact archive reproduction, an independent midpoint calculation and failed/inconsistent-knot controls. Archive SHA-256: `6a66591a1e4016e273d8cff3b2dd10c674769e328302aab88c03e8fb7986dca0`.

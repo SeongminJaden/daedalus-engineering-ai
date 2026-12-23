@@ -1838,3 +1838,7 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Timestamped demonstration retargeting
 
 [`embodiment-demo-ik-schedule-v1.json`](embodiment-demo-ik-schedule-v1.json) pairs the same four timestamped development targets with independent-seed and carried-seed inverse kinematics on three forearm lengths. Rows retain source demonstration IDs, target/time, design hashes, accepted joint state, residual, limits and interval rates. The 1 rad/s speed cap is illustrative. This archive does not model acceleration, continuous Cartesian tracking, collisions or motor response.
+
+## Inter-knot Cartesian tracking samples
+
+[`embodiment-demo-ik-tracking-v1.json`](embodiment-demo-ik-tracking-v1.json) samples each interval of the existing independent and carried-seed IK schedules at 101 uniform joint-interpolation points. Each sample stores the simultaneous linearly interpolated Cartesian reference, forward-kinematics position and error. The Cartesian target convention follows the existing constant-speed straight-line rollout; the grid is finite and does not establish the continuous maximum.
