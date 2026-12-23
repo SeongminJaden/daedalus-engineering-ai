@@ -18994,3 +18994,12 @@ Measured ten nonadjacent link-stock pairs at each of the three ordered full-pose
 ### 2026-12-23 KST — AeroPyle eligibility and quote gate refresh
 
 Authenticated Jobs still lists #646 as DRAFT without a quote, #619 as the latest completed optimization, 24 jobs and no active run. Issue Reports remains at 17, with #1/#4 New and unanswered. The Desktop guide still requires APP host approval and none is visible. No operation, upload, cloud launch or debit occurred; the APP allocation remains protected.
+
+
+## Shared base-height clearance transition — 2026-12-23 13:09 KST
+
+- Added `projects/manipulator/embodiment_pose_height_transition.py` and a hash-linked archive with the two exact-CAD anchors and seven midpoint trials. Each trial retains 60 nonadjacent pair/pose measurements across three frozen knots and two forearm designs.
+- At 144.3695068359375 mm, 59/60 checks meet the illustrative 1 mm gap; the nominal-arm minimum is 0.98819648 mm. At 144.415283203125 mm, 60/60 pass; minima are 1.46479862 mm short and 1.00648495 mm nominal. The observed transition bracket is 0.04577637 mm. The passing base stock estimate is 22.6181 g below the 150 mm reference.
+- The short arm already passed at the lower 144.140625 mm anchor; no short-only lower boundary was evaluated. This is discrete fixed-knot CAD evidence, not monotonicity, global minimum, continuous clearance, material or assembly validation.
+- Regeneration and focused regression: `.venv/bin/python -m projects.manipulator.embodiment_pose_height_transition` and `.venv/bin/python -m pytest tests/test_embodiment_pose_height_transition.py -q` (1 passed).
+- AeroPyle read-only check: Job #646 remains DRAFT with no quote; #619 latest completed; 24 jobs and 17 reports, with #1/#4 New and unanswered. Account display unchanged, no pending run/debit. APP guide still requires host approval, not visible. No WEB/APP action; APP allocation protected.
