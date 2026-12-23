@@ -19578,3 +19578,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Mean true TCP offset error (baseline → selected) is 208.48 → 164.38 µm for translation-only, 99.59 → 44.61 µm for rotation-only, 49.56 → 86.52 µm for grid-only, and 109.81 → 166.06 µm combined. Thus the set ranking changes by perturbation; the combined error cannot be attributed to a component from these finite samples.
 - Noisy PCG64 trials pair by acquisition slot, not candidate identity: a shared pose occupying different slots receives different draws. Grid-only and clean controls have one deterministic pair. This convention and per-trial fit/holdout/output hashes are recorded in the archive.
 - Twelve focused TCP tests pass (1.23 s), including byte-exact archive regeneration, frozen-set controls, slot-pairing checks and holdout mutation. Archive SHA-256: `cb84bb0f110cd578e0dd0243ca6dd35460af656b1d132fa80d0dca02592fecbf`.
+
+
+## 2026-12-24 — Fit and holdout metrics kept separate
+
+- Reported fitting RMS alongside true synthetic offset error and both perturbed and clean held-out residuals for each fixed-set readout case. In combined perturbations, the selected set has higher mean fit RMS (26.25 vs 15.00 µm) and offset error (166.06 vs 109.81 µm), but a slightly lower perturbed holdout residual (76.87 vs 81.02 µm).
+- Translation-only and rotation-only mean offset errors favor the selected set in this finite sample; grid-only and combined cases favor baseline. These metrics answer different questions and no aggregate score or hardware claim is assigned.
+- Public documentation and Pages now surface this distinction. Twelve focused tests passed; generated Pages matched the source manifest. The preceding fixed-set archive remains unchanged at SHA-256 `cb84bb0f110cd578e0dd0243ca6dd35460af656b1d132fa80d0dca02592fecbf`.
