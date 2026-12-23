@@ -2007,3 +2007,6 @@ These results are also available as a normalized [paired design–pose subset](d
 
 
 A follow-up [drive-margin screen](docs/physical_ai/embodiment.md#illustrative-drive-margins-on-the-base-comparison) applies the synthetic motor/gearbox catalog to the timed base-height comparison. The resize does not change any of 168 scalar joint/pair bound verdicts, while the base-yaw headroom narrows slightly. This is not a drive selection or thermal qualification.
+
+
+An [intermediate 130 mm base replay](docs/physical_ai/embodiment.md#intermediate-base-height-on-the-timed-route) shows increasing yaw effort at three sampled heights, while each retains the same three-of-four waypoint result.

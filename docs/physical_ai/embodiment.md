@@ -4191,3 +4191,8 @@ A separate timed synthetic arch route allows one controlled dynamics comparison 
 ### Illustrative drive margins on the base comparison
 
 The [paired screen](embodiment-arch-base-effort-margin-v1.json) joins each run’s archived applied torque with the existing 28-pair synthetic motor/gearbox catalog. Across both base designs, 27 of 28 shoulder pairings meet both scalar peak and one-move RMS proxy bounds; the same single pairing misses the RMS proxy by 1.104 N·m despite positive peak headroom. Every pairing meets both bounds at the other five joints, so all 168 joint/pair verdicts are unchanged by the base resize. For `bldc_50w/planetary_10`, yaw peak headroom drops from 3.037 to 2.984 N·m, and RMS proxy headroom from 0.780 to 0.752 N·m. This is a catalog sensitivity screen, not a drive selection: joint speeds, repeated thermal duty, mounting compatibility and vendor qualification remain unknown. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_effort_margin`.
+
+
+### Intermediate base height on the timed route
+
+A single additional paired replay at 130 mm interpolates between the 90 mm reference and 171.5625 mm candidate. Peak yaw torque rises across the three tested heights (1.28335, 1.30898, 1.33561 N·m); one-move RMS likewise rises (0.66012, 0.67370, 0.68780 N·m). All three pass the same three of four 1 mm waypoint deadlines without clipping. The second waypoint remains just over threshold and worsens from 1.00276 to 1.00292 to 1.00307 mm. This supports a monotone torque increase at these sampled heights only. See the [intermediate replay archive](embodiment-arch-base-dynamic-mid-v1.json).
