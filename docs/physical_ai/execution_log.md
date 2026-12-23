@@ -19046,3 +19046,14 @@ Jobs still lists #646 as DRAFT without a visible quote; #619 is the latest compl
 - Across both forearm lengths, the 4-to-2 mm change reduces modeled forearm stock mass by 48.2%, while peak linear angular response and peak incremental von Mises stress rise by about 82%. All six candidates are nondominated on mass, response and stress. Cross-length stress differences are only a few pascals and do not support a robust stress ranking.
 - Two focused regressions passed, including independent section-stress equations, gauge monotonicity and unchanged pose/load pairing. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_route_couple_wall` and `.venv/bin/python -m pytest -q tests/test_embodiment_route_couple_wall.py`.
 - AeroPyle Jobs refresh: #646 remains DRAFT without a quote/estimate; #619 latest completed, 24 total and no active job. Issue Reports remains 17 with #1/#4 New and unanswered. Inbox has no newer Greneta update than the Dec 18 leaderboard. No WEB/APP operation or debit; APP host approval remains unverified and reserve protected.
+
+### 2026-12-23 KST 14:09 — AeroPyle account-state consistency gate
+
+Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest completed, and 24 jobs. After refresh, the Issue Reports tab showed no tester identity and zero reports instead of its prior 17, while the workspace tab still showed the previous account balance. Treat account and live-credit state as unverified until a consistent authenticated refresh. No WEB/APP action, upload, cloud launch or debit occurred; the APP allocation remains reserved. See the private budget ledger for details.
+
+## 2026-12-23 KST 14:09 — Frozen-policy TCP calibration transfer
+
+- Added a 20 mm tool-local TCP extension to both paired forearm designs and replayed the same frozen clone, targets, joint starts, gain and step limit under stale versus corrected kinematics. The corrected condition changes both FK tool-position observation and the incremental Jacobian; policy weights remain pinned.
+- Stale calibration reproduces the parent requests/actions/joint commands exactly but misses all 12 actual TCP goals (19.860–19.896 mm). Corrected calibration passes 12/12 at 0.143–0.617 mm actual error. Cases cover two translations of one synthetic development family; the extension changes the control point only and adds no solid or mass.
+- Two focused regressions passed (0.38 s), including exact zero-extension recovery and same-start/pair identity. Regenerated output matches the archive. No physical sensing or dynamics are inferred.
+- AeroPyle account-state cross-tab discrepancy remains: workspace still shows #646 DRAFT without quote, while refreshed Issue Reports showed no identity and zero reports instead of the prior 17. Mark live balance/account state unverified; no service action or debit. APP host approval remains unverified and reserve remains protected.
