@@ -1,0 +1,438 @@
+{
+  "schema": "daedalus.arch_fallback_controller_transfer.v1",
+  "sources": {
+    "embodiment-arch-fallback-wall-feedback-v1.json": "c089890f6509bbb577911b33173de58f6dbde5bad8c51ce98a6f89c0e3a284a7",
+    "embodiment-arch-fallback-wall-samples-v1.json": "1ee271b4a43e566d0b1c3613ad9efc033f38872d98be7bdfff421a197f29c12b",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0"
+  },
+  "task": {
+    "family": "arch",
+    "split": "held_out",
+    "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+    "xyz_m": [
+      [
+        0.45,
+        0.18,
+        0.02
+      ],
+      [
+        0.455,
+        0.186,
+        0.029
+      ],
+      [
+        0.46,
+        0.186,
+        0.036
+      ],
+      [
+        0.465,
+        0.18,
+        0.041
+      ]
+    ]
+  },
+  "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+  "target_sha256": "a2f6c39d1985e40d00a42fe479a049790a46df7c0bfbfdee4d7d5cc9ac0fe968",
+  "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+  "policy_contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+  "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+  "mode": "direct_ik",
+  "policy_command": null,
+  "reference_sha256": "d699021751da202f9b7d78df6f96e1acf68b6bc63d1adb7155a605a96e203725",
+  "duration_s": 0.04609536139893847,
+  "protocol": {
+    "gains": [
+      36,
+      12
+    ],
+    "control_hz": 40,
+    "plant_hz": 800,
+    "integration": "explicit midpoint",
+    "feedforward": "hold-end position targeted",
+    "initial_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "torque_cap_nm": 10,
+    "target_tolerance_m": 0.001,
+    "payload_kg": 0,
+    "dynamics_density_kg_m3": 2700,
+    "timing": "Twice the slower 21-sample inverse-dynamics minimum, subject to both upper bounds."
+  },
+  "cases": [
+    {
+      "plant_wall_mm": 2,
+      "controller_wall_mm": 2,
+      "plant_sha256": "cdcd824f1fe9756dbc9b8c782f862a88262f4f15daf8e4b1cbacfa44957dc0eb",
+      "controller_sha256": "cdcd824f1fe9756dbc9b8c782f862a88262f4f15daf8e4b1cbacfa44957dc0eb",
+      "feedback": {
+        "sites": [
+          {
+            "site": 0,
+            "time_s": 0.0,
+            "error_m": 0.0,
+            "passes": true
+          },
+          {
+            "site": 1,
+            "time_s": 0.04609536139893847,
+            "error_m": 0.0007278091313340541,
+            "passes": true
+          }
+        ],
+        "failure": null,
+        "passes_all": true,
+        "commands": [
+          {
+            "time_s": 0.0,
+            "requested_nm": [
+              0.668763198639042,
+              0.8404426452607563,
+              1.6591944496379234,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "applied_nm": [
+              0.668763198639042,
+              0.8404426452607563,
+              1.6591944496379234,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "clipped": false
+          },
+          {
+            "time_s": 0.025,
+            "requested_nm": [
+              -0.7317105311274993,
+              3.0104890085006564,
+              0.5007135796502417,
+              -0.035213162783731586,
+              0.14897463559642218,
+              -0.000268727746077166
+            ],
+            "applied_nm": [
+              -0.7317105311274993,
+              3.0104890085006564,
+              0.5007135796502417,
+              -0.035213162783731586,
+              0.14897463559642218,
+              -0.000268727746077166
+            ],
+            "clipped": false
+          }
+        ],
+        "clipped_commands": 0,
+        "peak_absolute_requested_nm": [
+          0.7317105311274993,
+          3.0104890085006564,
+          1.6591944496379234,
+          0.035213162783731586,
+          0.24017285534058894,
+          0.000268727746077166
+        ],
+        "peak_absolute_applied_nm": [
+          0.7317105311274993,
+          3.0104890085006564,
+          1.6591944496379234,
+          0.035213162783731586,
+          0.24017285534058894,
+          0.000268727746077166
+        ]
+      },
+      "terminal_error_delta_vs_matched_m": 0.0,
+      "peak_applied_delta_vs_matched_nm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "plant_wall_mm": 2,
+      "controller_wall_mm": 4,
+      "plant_sha256": "cdcd824f1fe9756dbc9b8c782f862a88262f4f15daf8e4b1cbacfa44957dc0eb",
+      "controller_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "feedback": {
+        "sites": [
+          {
+            "site": 0,
+            "time_s": 0.0,
+            "error_m": 0.0,
+            "passes": true
+          },
+          {
+            "site": 1,
+            "time_s": 0.04609536139893847,
+            "error_m": 0.0019525041925297693,
+            "passes": false
+          }
+        ],
+        "failure": null,
+        "passes_all": false,
+        "commands": [
+          {
+            "time_s": 0.0,
+            "requested_nm": [
+              0.7227937584595803,
+              0.8061210619854804,
+              1.8295119417741184,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "applied_nm": [
+              0.7227937584595803,
+              0.8061210619854804,
+              1.8295119417741184,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "clipped": false
+          },
+          {
+            "time_s": 0.025,
+            "requested_nm": [
+              -0.8189077101220166,
+              3.6643215489361403,
+              0.519080275651975,
+              -0.03646486402303199,
+              0.1512706060675973,
+              -0.0002695027666021029
+            ],
+            "applied_nm": [
+              -0.8189077101220166,
+              3.6643215489361403,
+              0.519080275651975,
+              -0.03646486402303199,
+              0.1512706060675973,
+              -0.0002695027666021029
+            ],
+            "clipped": false
+          }
+        ],
+        "clipped_commands": 0,
+        "peak_absolute_requested_nm": [
+          0.8189077101220166,
+          3.6643215489361403,
+          1.8295119417741184,
+          0.03646486402303199,
+          0.24017285534058894,
+          0.0002695027666021029
+        ],
+        "peak_absolute_applied_nm": [
+          0.8189077101220166,
+          3.6643215489361403,
+          1.8295119417741184,
+          0.03646486402303199,
+          0.24017285534058894,
+          0.0002695027666021029
+        ]
+      },
+      "terminal_error_delta_vs_matched_m": 0.0012246950611957152,
+      "peak_applied_delta_vs_matched_nm": [
+        0.08719717899451729,
+        0.6538325404354839,
+        0.17031749213619496,
+        0.0012517012393004068,
+        0.0,
+        7.750205249368986e-07
+      ]
+    },
+    {
+      "plant_wall_mm": 4,
+      "controller_wall_mm": 2,
+      "plant_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "controller_sha256": "cdcd824f1fe9756dbc9b8c782f862a88262f4f15daf8e4b1cbacfa44957dc0eb",
+      "feedback": {
+        "sites": [
+          {
+            "site": 0,
+            "time_s": 0.0,
+            "error_m": 0.0,
+            "passes": true
+          },
+          {
+            "site": 1,
+            "time_s": 0.04609536139893847,
+            "error_m": 0.0016532033556714866,
+            "passes": false
+          }
+        ],
+        "failure": null,
+        "passes_all": false,
+        "commands": [
+          {
+            "time_s": 0.0,
+            "requested_nm": [
+              0.668763198639042,
+              0.8404426452607563,
+              1.6591944496379234,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "applied_nm": [
+              0.668763198639042,
+              0.8404426452607563,
+              1.6591944496379234,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "clipped": false
+          },
+          {
+            "time_s": 0.025,
+            "requested_nm": [
+              -0.7146961300861019,
+              3.0047882444538163,
+              0.5473339634015492,
+              -0.03447955227407963,
+              0.14698292778113414,
+              -0.00026294102772710386
+            ],
+            "applied_nm": [
+              -0.7146961300861019,
+              3.0047882444538163,
+              0.5473339634015492,
+              -0.03447955227407963,
+              0.14698292778113414,
+              -0.00026294102772710386
+            ],
+            "clipped": false
+          }
+        ],
+        "clipped_commands": 0,
+        "peak_absolute_requested_nm": [
+          0.7146961300861019,
+          3.0047882444538163,
+          1.6591944496379234,
+          0.03447955227407963,
+          0.24017285534058894,
+          0.00026294102772710386
+        ],
+        "peak_absolute_applied_nm": [
+          0.7146961300861019,
+          3.0047882444538163,
+          1.6591944496379234,
+          0.03447955227407963,
+          0.24017285534058894,
+          0.00026294102772710386
+        ]
+      },
+      "terminal_error_delta_vs_matched_m": 0.000924032334370804,
+      "peak_applied_delta_vs_matched_nm": [
+        -0.07723510891226959,
+        -0.6461760742264624,
+        -0.17031749213619496,
+        -0.0007316830384035966,
+        0.0,
+        -5.7266265741913e-06
+      ]
+    },
+    {
+      "plant_wall_mm": 4,
+      "controller_wall_mm": 4,
+      "plant_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "controller_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "feedback": {
+        "sites": [
+          {
+            "site": 0,
+            "time_s": 0.0,
+            "error_m": 0.0,
+            "passes": true
+          },
+          {
+            "site": 1,
+            "time_s": 0.04609536139893847,
+            "error_m": 0.0007291710213006826,
+            "passes": true
+          }
+        ],
+        "failure": null,
+        "passes_all": true,
+        "commands": [
+          {
+            "time_s": 0.0,
+            "requested_nm": [
+              0.7227937584595803,
+              0.8061210619854804,
+              1.8295119417741184,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "applied_nm": [
+              0.7227937584595803,
+              0.8061210619854804,
+              1.8295119417741184,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "clipped": false
+          },
+          {
+            "time_s": 0.025,
+            "requested_nm": [
+              -0.7919312389983715,
+              3.6509643186802787,
+              0.5760017243225194,
+              -0.03521123531248323,
+              0.14897200227392376,
+              -0.00026866765430129516
+            ],
+            "applied_nm": [
+              -0.7919312389983715,
+              3.6509643186802787,
+              0.5760017243225194,
+              -0.03521123531248323,
+              0.14897200227392376,
+              -0.00026866765430129516
+            ],
+            "clipped": false
+          }
+        ],
+        "clipped_commands": 0,
+        "peak_absolute_requested_nm": [
+          0.7919312389983715,
+          3.6509643186802787,
+          1.8295119417741184,
+          0.03521123531248323,
+          0.24017285534058894,
+          0.00026866765430129516
+        ],
+        "peak_absolute_applied_nm": [
+          0.7919312389983715,
+          3.6509643186802787,
+          1.8295119417741184,
+          0.03521123531248323,
+          0.24017285534058894,
+          0.00026866765430129516
+        ]
+      },
+      "terminal_error_delta_vs_matched_m": 0.0,
+      "peak_applied_delta_vs_matched_nm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "scope": "Only the inverse-dynamics model wall changes within each plant pair. Each update uses the simulated plant's current joint state and velocity. No refit, policy query, new timing, payload, external wrench, collision or hardware evaluation. One synthetic fallback."
+}

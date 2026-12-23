@@ -19489,3 +19489,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both designs pass the 1 mm terminal target tolerance after two updates, at 0.727809/0.729171 mm for 2/4 mm. There are no clipped commands or travel-limit failures. Peak shoulder torque is 3.010489/3.650964 N·m and peak elbow torque is 1.659194/1.829512 N·m. The thinner design reduces peak shoulder demand by 0.640475 N·m in this simulated path.
 - No new policy inference occurred. This is a newly authored timing simulation on the fallback, not a physical trial, collision-safe path or flexible-structure result. It uses 2700 kg/m³ dynamics density, no payload and no external wrench; previous beam archives use a different material density and are not coupled to this plant.
 - Focused tests passed (2 tests, 6.52 s), including exact archive replay, paired command timing, limit checks and an incompatible-duration control. Archive SHA-256: `c089890f6509bbb577911b33173de58f6dbde5bad8c51ce98a6f89c0e3a284a7`.
+
+
+## 2026-12-23 — Crossed controller and plant wall models
+
+- Held the 46.095 ms fallback reference, command period, gains and plant step fixed while crossing the 2 and 4 mm forearm models independently in the rigid computed-torque controller and plant. Both matched design controls reproduce the archived command histories and deadline records exactly.
+- Matched 2/2 and 4/4 terminal errors are 0.727809 and 0.729171 mm (both pass 1 mm). The 2 mm plant controlled with a 4 mm model ends at 1.952504 mm; the 4 mm plant with a 2 mm model ends at 1.653203 mm (both miss). The mismatches add 1.224695 and 0.924032 mm versus each plant's matched result. No case clips torque or hits a travel limit.
+- This is a single synthetic inverse-dynamics model-transfer comparison, not a learned policy query, adaptation, or generalization result. It excludes payload, external wrench, collision, flexible body and hardware effects.
+- Focused tests passed (2 tests, 7.28 s), including exact regeneration, matched-control replay, command pairing and changed-target rejection. Archive SHA-256: `d38583b233183cee33f8bcc5740ca86b5cbca652ea62c8e87aa1a7c007ff6172`.

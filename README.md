@@ -2085,6 +2085,8 @@ A nested 9/17/33/65-pose exact-stock refinement keeps the same 6.229629 mm base-
 
 The active fallback has also been replayed on paired 2/4 mm forearms using one shared 46.095 ms rigid-plant simulation. Both reach within 0.73 mm with no torque clipping; the 2 mm design lowers peak shoulder torque by 0.640 N·m. This is a two-update simulation after policy abstention, not learned policy motion or a physical result. See the [timed fallback evidence](docs/physical_ai/embodiment.md#timed-direct-ik-fallback-across-forearm-wall-gauges).
 
+Crossing the controller's forearm model and plant independently gives a different result: both matched models pass within 1 mm, while both cross-wall combinations miss (1.653 and 1.953 mm) without clipping. The result is one simulated controller-model transfer case after policy abstention, not learned-policy transfer. See the [2 × 2 comparison](docs/physical_ai/embodiment.md#forearm-model-transfer-in-the-timed-fallback-controller).
+
 
 A [nine-pose static load screen](docs/physical_ai/embodiment.md#static-structural-demand-across-the-sampled-fallback-segment) records thin-link stress, TCP displacement and six-axis holding demand along the fallback segment. Peak incremental root stress is 26.995 kPa and displacement is 0.4591 µm in this beam model. No allowables or rated actuator limits were supplied.
 
