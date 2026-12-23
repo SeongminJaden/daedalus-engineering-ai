@@ -2016,3 +2016,6 @@ A [plant-step sensitivity check](docs/physical_ai/embodiment.md#plant-step-sensi
 
 
 A [base load-path readiness audit](docs/physical_ai/embodiment.md#readiness-check-for-base-compliance-modeling) found that the current CAD does not connect the shoulder to the base stock and lacks a base restraint definition. It leaves lateral compliance unassessed until those design details exist.
+
+
+A [shoulder-bridge geometry concept](docs/physical_ai/embodiment.md#shoulder-bridge-concept-for-the-archived-base) closes the current CAD gap at three tested base heights with no sampled forearm overlap. Its mount and strength are unassessed.

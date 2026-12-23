@@ -1,0 +1,1121 @@
+{
+  "schema": "daedalus.arch_shoulder_bridge.v1",
+  "sources": {
+    "embodiment-arch-base-compliance-readiness-v1.json": "8646a85f6e698caf7e4ffe5505c2d516f066fc6ffb90f1af10e36558f80b946d",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0"
+  },
+  "concept": {
+    "depth_x_mm": 10.0,
+    "width_z_mm": 10.0,
+    "direction": "base_column local +Y",
+    "foot": "Centered at X=Z=0 on top wall. Half footprint overhangs proximal edge.",
+    "tip": "Top-face center coincides with shoulder joint center."
+  },
+  "cases": [
+    {
+      "height_mm": 90.0,
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "mode": "fixed_first_setpoint",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 105.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 10500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "87d51bec2b13426d2fc78f14b6767e3228421bd50d8fc6da94bf19ff512babef",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 70.31341383,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "f72f75a6784919ff19c8d7327d61d6fbc8528c10b51672ae6c7c6c9c94dc8eb6",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 73.908133,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "4f3a7922e17018d2445a320ffe7238c494c0723023f10dbafb492ff86ba18400",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 76.58220668,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "b962febc074d1c0f5637615e2345818e4dd8452b43c59141c9fc9edf7b45dcfd",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 77.94191221,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 130.0,
+      "design_sha256": "da7c855a9533f3b5333536811165524a90eff08b20cecbcb3655397013dad296",
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "mode": "fixed_first_setpoint",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 85.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 8500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "87d51bec2b13426d2fc78f14b6767e3228421bd50d8fc6da94bf19ff512babef",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 83.69200736,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "f72f75a6784919ff19c8d7327d61d6fbc8528c10b51672ae6c7c6c9c94dc8eb6",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 86.00140919,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "4f3a7922e17018d2445a320ffe7238c494c0723023f10dbafb492ff86ba18400",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 87.75197892,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "b962febc074d1c0f5637615e2345818e4dd8452b43c59141c9fc9edf7b45dcfd",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 88.63789563,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 171.5625,
+      "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "mode": "fixed_first_setpoint",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 64.21875,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 6421.875
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "87d51bec2b13426d2fc78f14b6767e3228421bd50d8fc6da94bf19ff512babef",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 99.82101051,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "f72f75a6784919ff19c8d7327d61d6fbc8528c10b51672ae6c7c6c9c94dc8eb6",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 101.25758361,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "4f3a7922e17018d2445a320ffe7238c494c0723023f10dbafb492ff86ba18400",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 102.25053909,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "b962febc074d1c0f5637615e2345818e4dd8452b43c59141c9fc9edf7b45dcfd",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 102.73994245,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 90.0,
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "mode": "fresh_inference",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 105.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 10500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "86d7b9d41a98f18a0fbb1508d2e7d89ab5ea2d341b90d5a8bde278a0e0fcbb75",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 70.22780516,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 73.90851714,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "e74a929b5a64180654a381506fb62e8c5d90b027af4846cad9ea255efd18efb5",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 76.58253358,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "afe603708e2663f617cfec02a5eb19e106e34ffdff582e13ce47ab802008d53e",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 77.94224228,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 130.0,
+      "design_sha256": "da7c855a9533f3b5333536811165524a90eff08b20cecbcb3655397013dad296",
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "mode": "fresh_inference",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 85.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 8500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "86d7b9d41a98f18a0fbb1508d2e7d89ab5ea2d341b90d5a8bde278a0e0fcbb75",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 83.63901887,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 86.00171877,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "e74a929b5a64180654a381506fb62e8c5d90b027af4846cad9ea255efd18efb5",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 87.7522165,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "afe603708e2663f617cfec02a5eb19e106e34ffdff582e13ce47ab802008d53e",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 88.63813466,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 171.5625,
+      "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "mode": "fresh_inference",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 64.21875,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 6421.875
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "86d7b9d41a98f18a0fbb1508d2e7d89ab5ea2d341b90d5a8bde278a0e0fcbb75",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 99.7827785,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 101.25782841,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "e74a929b5a64180654a381506fb62e8c5d90b027af4846cad9ea255efd18efb5",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 102.25070044,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "afe603708e2663f617cfec02a5eb19e106e34ffdff582e13ce47ab802008d53e",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 102.74010277,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 90.0,
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "mode": "fixed_first_setpoint",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 105.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 10500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "f3bed8e9701a7daf4ed4af84b50a215adc73d6de07a591f7e8c3cbcb38026749",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 79.86998513,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "996172cd308e9123269a42fa6d5510ef65f084341bc38c7cb1199b2e10be7e63",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 84.15671559,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "45803b7684ed121d337b59eb9b92bac03d54a44d110720ed7a973ab213ff390d",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 87.31147455,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "9a103cffbcee1b7034580a0beba593ab0f531d6e96441cfabb4e156575e03d52",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 88.96640594,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 130.0,
+      "design_sha256": "51dfcb9e3a3107ac3c9393a8a35cf49a7ccddfb75deba84582f00c66d1b27e85",
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "mode": "fixed_first_setpoint",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 85.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 8500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "f3bed8e9701a7daf4ed4af84b50a215adc73d6de07a591f7e8c3cbcb38026749",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 89.94654514,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "996172cd308e9123269a42fa6d5510ef65f084341bc38c7cb1199b2e10be7e63",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 92.95793324,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "45803b7684ed121d337b59eb9b92bac03d54a44d110720ed7a973ab213ff390d",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 95.21945413,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "9a103cffbcee1b7034580a0beba593ab0f531d6e96441cfabb4e156575e03d52",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 96.42194723,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 171.5625,
+      "design_sha256": "b478c9946b39b479fcffad29e9d2fa3fa203c02f75ce6d3249e1176c19c9d107",
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "mode": "fixed_first_setpoint",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 64.21875,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 6421.875
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "f3bed8e9701a7daf4ed4af84b50a215adc73d6de07a591f7e8c3cbcb38026749",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 103.51751172,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "996172cd308e9123269a42fa6d5510ef65f084341bc38c7cb1199b2e10be7e63",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 105.39629434,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "45803b7684ed121d337b59eb9b92bac03d54a44d110720ed7a973ab213ff390d",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 106.83662974,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "9a103cffbcee1b7034580a0beba593ab0f531d6e96441cfabb4e156575e03d52",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 107.61430582,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 90.0,
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "mode": "fresh_inference",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 105.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 10500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "b55e703b43e16f89aa05f171d568e1c87c8a5e895ac7d6cb6db4fb9a3295b80a",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 79.78362919,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 84.15656259,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "c634ba275e67ad7845bb3f29b5e2ea2757c2267a05056be40ed50f143a7eb551",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 87.31157287,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "f0bd39a7b8b3f86d049cd95bc7a402befa2890d3bacf9161e1151f27043a93ce",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 88.96651656,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 130.0,
+      "design_sha256": "51dfcb9e3a3107ac3c9393a8a35cf49a7ccddfb75deba84582f00c66d1b27e85",
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "mode": "fresh_inference",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 85.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 8500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "b55e703b43e16f89aa05f171d568e1c87c8a5e895ac7d6cb6db4fb9a3295b80a",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 89.88708508,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 92.95783823,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "c634ba275e67ad7845bb3f29b5e2ea2757c2267a05056be40ed50f143a7eb551",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 95.21952749,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "f0bd39a7b8b3f86d049cd95bc7a402befa2890d3bacf9161e1151f27043a93ce",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 96.42202876,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 171.5625,
+      "design_sha256": "b478c9946b39b479fcffad29e9d2fa3fa203c02f75ce6d3249e1176c19c9d107",
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "mode": "fresh_inference",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "geometry": {
+        "span_mm": 64.21875,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 6421.875
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "b55e703b43e16f89aa05f171d568e1c87c8a5e895ac7d6cb6db4fb9a3295b80a",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 103.48138624,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "74b22e68989eca112e3e8e2da331baeb5ddd3451b48bc3348a712701113232de",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 105.39625042,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "c634ba275e67ad7845bb3f29b5e2ea2757c2267a05056be40ed50f143a7eb551",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 106.83667956,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "f0bd39a7b8b3f86d049cd95bc7a402befa2890d3bacf9161e1151f27043a93ce",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 107.61435975,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 90.0,
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "pair_id": "73e40e0180931ac060803736faf1eb43bf4754fd903c19cad4f3b0c7f7b1fdd5",
+      "mode": "fixed_first_setpoint",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 105.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 10500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "0be8c2ed5d1f817f0ac4bf70591c393804e9f4efa7acdfcefe3154b3a55b7b5a",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 87.92920722,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "4920beca956c6190a3bc4b0565b0a578fea692234c16398fe1a1a72f0aface64",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 93.05418189,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "8027193e2061ea1c09a484d002ac81c0480354c0dbe9c1a9e03694841c1680c4",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 96.57183079,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "f2e7a67332dc498666274fb059ad5f8370586383096488bd63fe032f98d7cfe3",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 98.4170853,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 130.0,
+      "design_sha256": "da7c855a9533f3b5333536811165524a90eff08b20cecbcb3655397013dad296",
+      "pair_id": "73e40e0180931ac060803736faf1eb43bf4754fd903c19cad4f3b0c7f7b1fdd5",
+      "mode": "fixed_first_setpoint",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 85.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 8500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "0be8c2ed5d1f817f0ac4bf70591c393804e9f4efa7acdfcefe3154b3a55b7b5a",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 95.68200094,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "4920beca956c6190a3bc4b0565b0a578fea692234c16398fe1a1a72f0aface64",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 99.44762644,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "8027193e2061ea1c09a484d002ac81c0480354c0dbe9c1a9e03694841c1680c4",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 102.08768592,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "f2e7a67332dc498666274fb059ad5f8370586383096488bd63fe032f98d7cfe3",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 103.49708514,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 171.5625,
+      "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "pair_id": "73e40e0180931ac060803736faf1eb43bf4754fd903c19cad4f3b0c7f7b1fdd5",
+      "mode": "fixed_first_setpoint",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 64.21875,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 6421.875
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "0be8c2ed5d1f817f0ac4bf70591c393804e9f4efa7acdfcefe3154b3a55b7b5a",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 107.15239586,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "4920beca956c6190a3bc4b0565b0a578fea692234c16398fe1a1a72f0aface64",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.61816251,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "8027193e2061ea1c09a484d002ac81c0480354c0dbe9c1a9e03694841c1680c4",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 111.39103139,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "f2e7a67332dc498666274fb059ad5f8370586383096488bd63fe032f98d7cfe3",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 112.36068387,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 90.0,
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "pair_id": "73e40e0180931ac060803736faf1eb43bf4754fd903c19cad4f3b0c7f7b1fdd5",
+      "mode": "fresh_inference",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 105.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 10500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "f5bbfdc0e8193de1e4ce3804fb799371b57c7468716eef75f2ef35b36a49659d",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 87.85791073,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "174ed02f66a6f9c7fb8533e9fbc4c0b637e60ce32e5ffef88aaa11a327c33da3",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 93.05440232,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "8227672cf2a8cd63826e7ed94a615202d757b81a8b0d37990564486bd904da60",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 96.57217739,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "b243014469f9c5c52859cbae8c3bb7770644601adb38dd4c41f8c1a15351bdfb",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 98.41744741,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 130.0,
+      "design_sha256": "da7c855a9533f3b5333536811165524a90eff08b20cecbcb3655397013dad296",
+      "pair_id": "73e40e0180931ac060803736faf1eb43bf4754fd903c19cad4f3b0c7f7b1fdd5",
+      "mode": "fresh_inference",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 85.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 8500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "f5bbfdc0e8193de1e4ce3804fb799371b57c7468716eef75f2ef35b36a49659d",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 95.63046814,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "174ed02f66a6f9c7fb8533e9fbc4c0b637e60ce32e5ffef88aaa11a327c33da3",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 99.44779353,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "8227672cf2a8cd63826e7ed94a615202d757b81a8b0d37990564486bd904da60",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 102.08794608,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "b243014469f9c5c52859cbae8c3bb7770644601adb38dd4c41f8c1a15351bdfb",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 103.49735684,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 171.5625,
+      "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "pair_id": "73e40e0180931ac060803736faf1eb43bf4754fd903c19cad4f3b0c7f7b1fdd5",
+      "mode": "fresh_inference",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 64.21875,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 6421.875
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "f5bbfdc0e8193de1e4ce3804fb799371b57c7468716eef75f2ef35b36a49659d",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 107.11935243,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "174ed02f66a6f9c7fb8533e9fbc4c0b637e60ce32e5ffef88aaa11a327c33da3",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.61827717,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "8227672cf2a8cd63826e7ed94a615202d757b81a8b0d37990564486bd904da60",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 111.39120535,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "b243014469f9c5c52859cbae8c3bb7770644601adb38dd4c41f8c1a15351bdfb",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 112.36086461,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 90.0,
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "pair_id": "7ead792fe6c35280c66394661334c4982145c56e3d25e0a74f1f36ec631dcc24",
+      "mode": "fixed_first_setpoint",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 105.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 10500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "db9a54840e7dda8bcd2eb42d772e15ae2d58eebb3824d6a061c56dcb00b4fe0a",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 100.45132996,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "4abdf7226973dad7878f64244792a0f09ad8dc06172510a56399210e77812a24",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 105.7601773,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "b8b2f7b99d03fe333eff70956d94ef725aade9c251f4cb8322789c01dffcd897",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.63779249,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "31da0affd8b7f34999baaadf438e8188c28b9f644368fe817f2c2150a251225f",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 111.76222406,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 130.0,
+      "design_sha256": "51dfcb9e3a3107ac3c9393a8a35cf49a7ccddfb75deba84582f00c66d1b27e85",
+      "pair_id": "7ead792fe6c35280c66394661334c4982145c56e3d25e0a74f1f36ec631dcc24",
+      "mode": "fixed_first_setpoint",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 85.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 8500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "db9a54840e7dda8bcd2eb42d772e15ae2d58eebb3824d6a061c56dcb00b4fe0a",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 105.05856113,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "4abdf7226973dad7878f64244792a0f09ad8dc06172510a56399210e77812a24",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.1815099,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "b8b2f7b99d03fe333eff70956d94ef725aade9c251f4cb8322789c01dffcd897",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 112.25091141,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "31da0affd8b7f34999baaadf438e8188c28b9f644368fe817f2c2150a251225f",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 113.97031895,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 171.5625,
+      "design_sha256": "b478c9946b39b479fcffad29e9d2fa3fa203c02f75ce6d3249e1176c19c9d107",
+      "pair_id": "7ead792fe6c35280c66394661334c4982145c56e3d25e0a74f1f36ec631dcc24",
+      "mode": "fixed_first_setpoint",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 64.21875,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 6421.875
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "db9a54840e7dda8bcd2eb42d772e15ae2d58eebb3824d6a061c56dcb00b4fe0a",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 113.43986867,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "4abdf7226973dad7878f64244792a0f09ad8dc06172510a56399210e77812a24",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 116.32798678,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "b8b2f7b99d03fe333eff70956d94ef725aade9c251f4cb8322789c01dffcd897",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 118.53363789,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "31da0affd8b7f34999baaadf438e8188c28b9f644368fe817f2c2150a251225f",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 119.81080126,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 90.0,
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "pair_id": "7ead792fe6c35280c66394661334c4982145c56e3d25e0a74f1f36ec631dcc24",
+      "mode": "fresh_inference",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 105.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 10500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "1813a4578e4d9c7b46723f8ca842bda2fc11022a4bf94a87eee269b29d3f6414",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 100.38140637,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "4b076575def6995d03f13e8a0fb31897ab97028204d2563cb2b9307ffcc46dd3",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 105.7601954,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "f614bfa85a2ed81de94c2047c9535323a21880433505e86dbc19d92f6feb4969",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.63798828,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "a902acadfc51157ef7bda36bcbc28d76b01d7461d50e9524613982cf55dc870f",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 111.76244529,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 130.0,
+      "design_sha256": "51dfcb9e3a3107ac3c9393a8a35cf49a7ccddfb75deba84582f00c66d1b27e85",
+      "pair_id": "7ead792fe6c35280c66394661334c4982145c56e3d25e0a74f1f36ec631dcc24",
+      "mode": "fresh_inference",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 85.0,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 8500.0
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "1813a4578e4d9c7b46723f8ca842bda2fc11022a4bf94a87eee269b29d3f6414",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 105.00459388,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "4b076575def6995d03f13e8a0fb31897ab97028204d2563cb2b9307ffcc46dd3",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.18150713,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "f614bfa85a2ed81de94c2047c9535323a21880433505e86dbc19d92f6feb4969",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 112.25105516,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "a902acadfc51157ef7bda36bcbc28d76b01d7461d50e9524613982cf55dc870f",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 113.97048238,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 171.5625,
+      "design_sha256": "b478c9946b39b479fcffad29e9d2fa3fa203c02f75ce6d3249e1176c19c9d107",
+      "pair_id": "7ead792fe6c35280c66394661334c4982145c56e3d25e0a74f1f36ec631dcc24",
+      "mode": "fresh_inference",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "geometry": {
+        "span_mm": 64.21875,
+        "centered_foot_contact_area_mm2": 50.0,
+        "volume_mm3": 6421.875
+      },
+      "sites": [
+        {
+          "site": 0,
+          "q_sha256": "1813a4578e4d9c7b46723f8ca842bda2fc11022a4bf94a87eee269b29d3f6414",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 113.40229013,
+          "status": "positive_gap"
+        },
+        {
+          "site": 1,
+          "q_sha256": "4b076575def6995d03f13e8a0fb31897ab97028204d2563cb2b9307ffcc46dd3",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 116.32796439,
+          "status": "positive_gap"
+        },
+        {
+          "site": 2,
+          "q_sha256": "f614bfa85a2ed81de94c2047c9535323a21880433505e86dbc19d92f6feb4969",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 118.53372731,
+          "status": "positive_gap"
+        },
+        {
+          "site": 3,
+          "q_sha256": "a902acadfc51157ef7bda36bcbc28d76b01d7461d50e9524613982cf55dc870f",
+          "source_status": "reached",
+          "common_volume_mm3": 0.0,
+          "distance_mm": 119.81090382,
+          "status": "positive_gap"
+        }
+      ]
+    }
+  ],
+  "scope": "Illustrative rectangular solid. Span is the shortest point-to-stock distance. Cross section is caller-assumed. Mating parts, pilot, fasteners, retention, strength, base restraint, other geometry and between-endpoint motion are unassessed."
+}

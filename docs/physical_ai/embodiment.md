@@ -4206,3 +4206,8 @@ The 130 mm replay was evaluated with an 800 Hz and a 1600 Hz midpoint plant whil
 ### Readiness check for base compliance modeling
 
 Before calculating how the resized base changes TCP lateral compliance, the registered CAD load path was checked. Across 32 route endpoints per height, the shoulder joint is 105, 85 and 64.21875 mm from the modeled stock at 90, 130 and 171.5625 mm. The current design therefore has no modeled shoulder attachment to that stock; the base restraint is also unspecified. TCP displacement stays null for all 96 cases. The data does not support a compliance or deflection estimate until design-specific joint attachment and restraint geometry are defined. The [readiness archive](embodiment-arch-base-compliance-readiness-v1.json) verifies route endpoint FK and independent OpenCascade point-to-solid distance.
+
+
+### Shoulder bridge concept for the archived base
+
+A parameterized **10 × 10 mm** rectangular bridge spans the current shoulder-to-stock gap while keeping the shoulder center fixed. Its foot is centered on the stock top face and contacts 50 mm² in the CAD model; its tip meets the shoulder center. The required span is 105, 85 and 64.21875 mm at base heights 90, 130 and 171.5625 mm. Across 32 recorded route endpoints per height, OpenCascade reports no common volume with the forearm and minimum separations of 70.228, 83.639 and 99.783 mm. This is a geometry concept only: the foot partly overhangs the proximal stock edge, and mounting, strength, restraint, other-body clearance and swept motion are not qualified. See the [bridge archive](embodiment-arch-shoulder-bridge-v1.json).

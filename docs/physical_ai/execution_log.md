@@ -19224,3 +19224,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Checked the existing CAD load path before evaluating TCP displacement under the registered 1 N offset tool-frame load. Across 32 route endpoint occurrences at each of 90, 130 and 171.5625 mm base heights, shoulder-to-stock distances are 105, 85 and 64.21875 mm. The shoulder is outside the modeled stock at each height; no shoulder attachment or base restraint closes the load path.
 - Verified all 96 archived FK points and independently measured shoulder-to-stock distances with OpenCascade. Compliance and TCP displacement remain explicitly null for all cases. A design-specific joint mount and support boundary are needed before a compliant structural estimate is meaningful.
 - Two focused tests passed for byte-exact reproduction and independent point-to-solid checks. Archive SHA-256: `8646a85f6e698caf7e4ffe5505c2d516f066fc6ffb90f1af10e36558f80b946d`. AeroPyle stayed read-only with no new issue reply, completed job, quote or charge; APP approval remains unverified.
+
+
+## 2026-12-23 — Parametric shoulder-bridge geometry concept
+
+- Added a synthetic 10 × 10 mm rectangular adapter bridge from the base-stock top face to the unchanged shoulder center. The required spans are 105, 85 and 64.21875 mm for 90, 130 and 171.5625 mm base heights. Foot contact with modeled stock is 50 mm²; half the foot projects past the proximal stock edge.
+- OpenCascade found zero common volume with the forearm across 32 recorded endpoint occurrences per height; minimum separations were 70.22780516, 83.63901887 and 99.78277850 mm respectively. This screens only forearm endpoint geometry. No claims about mounting, strength, base restraint, other bodies or swept motion.
+- Two focused tests passed, including independent CAD contact/center checks and byte-exact archive regeneration. Archive SHA-256: `6e91a45c08870e8feb2c011d605c8771c610336c9e5dcfbf778abad2a8740ff1`. No beta/cloud operation.
