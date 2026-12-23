@@ -2026,3 +2026,5 @@ The broader [all-stock collision screen](docs/physical_ai/embodiment.md#full-sto
 A mirrored [shoulder-stanchion sweep](docs/physical_ai/embodiment.md#paired-shoulder-stanchion-sweep) also intersected the upper arm at all sampled endpoints across six geometries and three base heights. Current bridge families are rejected pending a defined joint mount or stock redesign.
 
 A [shoulder-mount readiness audit](docs/physical_ai/embodiment.md#shoulder-mount-interface-readiness) shows the current design lacks a registered shoulder mating face, retention pattern, moving-clearance envelope and support boundary. Those interface inputs must be supplied before the failed bridge concepts can become a structural design.
+
+A [new independent Cartesian point](docs/physical_ai/embodiment.md#direct-ik-on-an-independent-interior-point) is reachable by direct IK on the nominal and 20 mm-shorter forearms within 0.1 mm from a matched reset seed, while an archived far target stays outside both reach bounds. This reuses the held-out `arch` family and does not test policy generalization.
