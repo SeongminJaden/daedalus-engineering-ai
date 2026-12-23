@@ -2499,3 +2499,7 @@ To characterize the new independent-target interface, the [finite sensitivity ar
 ## Gravity demand at accepted target postures
 
 The seed-dependent IK results also change the posture at which robot mass is held. Across each target's 13 seed cases, the shoulder peak varies by 0.026957–0.034692 N·m; it is the largest absolute joint component in all 39 accepted postures. The [paired archive](embodiment-seed-gravity-v1.json) retains six signed joint torques and leaves the outside-reach cases unassessed. This is a zero-payload static gravity model, not an actuator feasibility claim or trajectory load result.
+
+## Static payload effects at seed-derived target postures
+
+The [paired load sweep](embodiment-seed-payload-v1.json) holds each of the 39 accepted IK postures fixed and adds 0, 125 or 250 g at the TCP. The highest peak increases to 3.521212 N·m at 250 g. For the second target, the two shoulder-seed perturbations swap their intermediate demand ordering with load, while the extrema keep their seed identities. This is a static point-mass comparison and provides no task success under load or payload capacity claim.

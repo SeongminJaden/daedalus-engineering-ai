@@ -4635,3 +4635,15 @@ The [seed sensitivity archive](embodiment-seed-sensitivity-v1.json) evaluates th
 ### Gravity holding demand across IK seeds
 
 The [load archive](embodiment-seed-gravity-v1.json) recomputes static six-joint gravity holding torque for each accepted configuration in the finite seed study. All 39 reached postures have the shoulder as their largest absolute torque component. Within-target peak shoulder demand varies from 2.365746–2.400437 N·m, 2.372743–2.406610 N·m and 2.366863–2.393820 N·m across the three sites, respectively. The largest seed-dependent spread is 0.034692 N·m. All 13 outside-reach records remain unassessed. This uses the registered 2700 kg/m³ density and zero payload; no external wrench, motion, motor rating, or structural response is included. The torque vector was checked against an independent finite-difference gravitational potential gradient.
+
+### Payload demand across seed-derived postures
+
+The [payload archive](embodiment-seed-payload-v1.json) adds 125 g and 250 g point masses at the TCP to the same 39 reached configurations. The largest absolute holding-torque component remains the shoulder for all 117 posture/load combinations. Per-target peak ranges are:
+
+| Target (mm) | 0 g (N·m) | 125 g (N·m) | 250 g (N·m) |
+|---|---:|---:|---:|
+| (453, 182, 25) | 2.365746–2.400437 | 2.920824–2.956579 | 3.475902–3.512721 |
+| (454, 181, 24) | 2.372743–2.406610 | 2.929091–2.963911 | 3.485440–3.521212 |
+| (452, 183, 25) | 2.366863–2.393820 | 2.921783–2.948738 | 3.476703–3.503656 |
+
+At the second target, the ±shoulder seed perturbations exchange their relative order by 125 g; the minimum- and maximum-demand seeds remain the same. All 13 outside-reach records remain unassessed at every load. The force is a static point mass at the tool origin with registered gravity. No payload capacity, actuator rating, tool geometry or motion is represented. An independent FK-difference Jacobian check verifies the load increments at all reached states.

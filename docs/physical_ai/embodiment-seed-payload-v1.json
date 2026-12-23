@@ -1,0 +1,4974 @@
+{
+  "density_kg_m3": 2700.0,
+  "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+  "gravity_base_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "joint_names": [
+    "j1_base_yaw",
+    "j2_shoulder",
+    "j3_elbow",
+    "j4_wrist_roll",
+    "j5_wrist_pitch",
+    "j6_tool_roll"
+  ],
+  "original_target_set_sha256": "df9ce1fcaf6bff4797bc5a90c8d8e042da0bce3a42d8e815f57a83e6a6b0ffe6",
+  "rows": [
+    {
+      "assessment": "assessed",
+      "changed_joint": null,
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.386004655558022,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.386004655558022,
+            "signed_nm": [
+              -0.0,
+              2.386004655558022,
+              1.1444006605811234,
+              -0.000914544805397891,
+              0.20316290599849884,
+              -5.324429341174721e-19
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5561431186612844,
+              0.41546419864369644,
+              -0.00088248858407894,
+              0.1960417293868667,
+              -1.0632391234804973e-18
+            ],
+            "peak_abs_nm": 2.9421477742193063,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9421477742193063,
+            "signed_nm": [
+              -0.0,
+              2.9421477742193063,
+              1.5598648592248199,
+              -0.001797033389476831,
+              0.39920463538536555,
+              -1.5956820575979693e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1122862373225688,
+              0.8309283972873931,
+              -0.00176497716815788,
+              0.3920834587737334,
+              -2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.4982908928805907,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4982908928805907,
+            "signed_nm": [
+              -0.0,
+              3.4982908928805907,
+              1.9753290578685165,
+              -0.002679521973555771,
+              0.5952463647722323,
+              -2.6589211810784663e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "0357d8eca999bec77801b2704e2e013603c1a4293594d5356832ae24e4d1cb35",
+      "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5",
+      "sign": 0,
+      "source_row_sha256": "31df7649384ba7d1b5427ccc4dc34a0ad7474971d76c835fad134bf2449d62eb",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": null,
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3840921033093374,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3840921033093374,
+            "signed_nm": [
+              -0.0,
+              2.3840921033093374,
+              1.146471455742439,
+              -0.000861897081136397,
+              0.20323131474712297,
+              1.0648858682349442e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5562244455188825,
+              0.4159968554051612,
+              -0.000831686244637198,
+              0.1961077403021938,
+              2.1264782469609947e-18
+            ],
+            "peak_abs_nm": 2.94031654882822,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.94031654882822,
+            "signed_nm": [
+              -0.0,
+              2.94031654882822,
+              1.5624683111476,
+              -0.001693583325773595,
+              0.39933905504931677,
+              3.1913641151959386e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1124488910377646,
+              0.8319937108103224,
+              -0.001663372489274396,
+              0.3922154806043876,
+              4.2529564939219886e-18
+            ],
+            "peak_abs_nm": 3.496540994347102,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.496540994347102,
+            "signed_nm": [
+              -0.0,
+              3.496540994347102,
+              1.9784651665527613,
+              -0.002525269570410793,
+              0.5954467953515106,
+              5.3178423621569325e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "1e0323c732d53c7c39349103b7b70e8dc6413fe7c99597f6f84e83dde1489b61",
+      "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5",
+      "sign": 0,
+      "source_row_sha256": "a20423198cc8a83b2256d576e1ef05ec055b2ae6ff07267e6e625952d07a4211",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": null,
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3793777913735434,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3793777913735434,
+            "signed_nm": [
+              -0.0,
+              2.3793777913735434,
+              1.1409378181012069,
+              -0.0009149744613851088,
+              0.20308284342933808,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5549187488968146,
+              0.4145983257575474,
+              -0.0008829031799539202,
+              0.19596447313558257,
+              0.0
+            ],
+            "peak_abs_nm": 2.934296540270358,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.934296540270358,
+            "signed_nm": [
+              -0.0,
+              2.934296540270358,
+              1.5555361438587543,
+              -0.001797877641339029,
+              0.39904731656492065,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1098374977936283,
+              0.8291966515150946,
+              -0.0017658063599078405,
+              0.3919289462711651,
+              0.0
+            ],
+            "peak_abs_nm": 3.4892152891671717,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4892152891671717,
+            "signed_nm": [
+              -0.0,
+              3.4892152891671717,
+              1.9701344696163015,
+              -0.0026807808212929492,
+              0.5950117897005032,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "102155ee34727f1b836ad5c81c3ddf82423c8e4cae09d9aae5562fff0776e460",
+      "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5",
+      "sign": 0,
+      "source_row_sha256": "63d07bf65e3ee598ae7aed94622c35604ed7f6873095edb63646393cf3ac906e",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": null,
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5",
+      "sign": 0,
+      "source_row_sha256": "b861e384e1bebaf991b9dab239b105d82371e2d8f1db99f3bb0673ed18021b36",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3789105170614473,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3789105170614473,
+            "signed_nm": [
+              -0.0,
+              2.3789105170614473,
+              1.143347530507577,
+              -8.349769980727875e-05,
+              0.20316204520407066,
+              1.0648858682349442e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5552111486107032,
+              0.4152167000866085,
+              -8.0570975245681e-05,
+              0.19604089876462527,
+              -2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 2.9341216656721505,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9341216656721505,
+            "signed_nm": [
+              -0.0,
+              2.9341216656721505,
+              1.5585642305941856,
+              -0.00016406867505295975,
+              0.39920294396869593,
+              -1.0615923787260501e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1104222972214064,
+              0.8304334001732163,
+              -0.00016114195049136203,
+              0.39208179752925054,
+              -4.2529564939219886e-18
+            ],
+            "peak_abs_nm": 3.4893328142828537,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4893328142828537,
+            "signed_nm": [
+              -0.0,
+              3.4893328142828537,
+              1.9737809306807934,
+              -0.0002446396502986408,
+              0.5952438427333212,
+              -3.1880706256870446e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "eec790b1561083a5179ae66ac5d1a2f481e61e61894390d1ef27b1cbc143f367",
+      "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e",
+      "sign": -1,
+      "source_row_sha256": "d9710320bbf16040b9544455822d21694350c04d32a922c8f321d83245d8341d",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.385810864102732,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.385810864102732,
+            "signed_nm": [
+              -0.0,
+              2.385810864102732,
+              1.1468022169414338,
+              -4.592923359747592e-05,
+              0.20323948224238678,
+              -2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5564635747504303,
+              0.4160787184836403,
+              -4.431934235046329e-05,
+              0.19611562151401438,
+              0.0
+            ],
+            "peak_abs_nm": 2.942274438853162,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.942274438853162,
+            "signed_nm": [
+              -0.0,
+              2.942274438853162,
+              1.5628809354250741,
+              -9.024857594793921e-05,
+              0.39935510375640115,
+              -2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.112927149500861,
+              0.8321574369672806,
+              -8.863868470092656e-05,
+              0.3922312430280288,
+              0.0
+            ],
+            "peak_abs_nm": 3.498738013603593,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.498738013603593,
+            "signed_nm": [
+              -0.0,
+              3.498738013603593,
+              1.9789596539087144,
+              -0.00013456791829840248,
+              0.5954707252704156,
+              -2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "d1403283f583bea0a9273e702ff77693f50117e77fa62265143d3c359c0b18b9",
+      "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e",
+      "sign": -1,
+      "source_row_sha256": "baf6856b309ca94383ba287fd0f4065b90cc68b9f555de89b8cb7fafff3ca62b",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.371492434509367,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.371492434509367,
+            "signed_nm": [
+              -0.0,
+              2.371492434509367,
+              1.1397765336088534,
+              -8.5208906099299e-05,
+              0.2030812849585627,
+              2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5538836854559421,
+              0.4143251278093887,
+              -8.222220108918012e-05,
+              0.1959629692916377,
+              0.0
+            ],
+            "peak_abs_nm": 2.925376119965309,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.925376119965309,
+            "signed_nm": [
+              -0.0,
+              2.925376119965309,
+              1.5541016614182421,
+              -0.00016743110718847912,
+              0.3990442542502004,
+              2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1077673709118843,
+              0.8286502556187774,
+              -0.00016444440217836022,
+              0.3919259385832754,
+              0.0
+            ],
+            "peak_abs_nm": 3.4792598054212514,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4792598054212514,
+            "signed_nm": [
+              -0.0,
+              3.4792598054212514,
+              1.9684267892276308,
+              -0.0002496533082776592,
+              0.5950072235418381,
+              2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "8276e83099d4a839516b675b76141558b4c66654dc64f9b6e4e41407a545fc6d",
+      "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e",
+      "sign": -1,
+      "source_row_sha256": "0a70023a418e35336e69d0a80503a556fc3665c4237e44c618964f488e635920",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j1_base_yaw",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e",
+      "sign": -1,
+      "source_row_sha256": "8ff0321f4386b4ce765cf5cd21654eba24ae88a64582760cb819b8f11b88f4c4",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.386037397766673,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.386037397766673,
+            "signed_nm": [
+              -0.0,
+              2.386037397766673,
+              1.1443609369983996,
+              -0.0017459124086467708,
+              0.2031489944127489,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5561355163044794,
+              0.4154483856099689,
+              -0.0016847154566278523,
+              0.19602830542388724,
+              0.0
+            ],
+            "peak_abs_nm": 2.9421729140711523,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9421729140711523,
+            "signed_nm": [
+              -0.0,
+              2.9421729140711523,
+              1.5598093226083685,
+              -0.003430627865274623,
+              0.39917729983663613,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1122710326089589,
+              0.8308967712199373,
+              -0.003369430913255705,
+              0.39205661084777443,
+              0.0
+            ],
+            "peak_abs_nm": 3.4983084303756318,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4983084303756318,
+            "signed_nm": [
+              -0.0,
+              3.4983084303756318,
+              1.975257708218337,
+              -0.005115343321902476,
+              0.5952056052605234,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "0fead15388b8d1b36176608521e24ad5b0e8985706462d7835804be60accac83",
+      "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256",
+      "sign": 1,
+      "source_row_sha256": "1676bba704279d12d076f04fd6b151adf5c89ff4bddc67e2acddb568be58ab26",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3922134966178548,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3922134966178548,
+            "signed_nm": [
+              -0.0,
+              2.3922134966178548,
+              1.1477235494319964,
+              -0.0017104944226979538,
+              0.20322635768102926,
+              2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5572946868139894,
+              0.4162887763536991,
+              -0.0016505389263076122,
+              0.19610295698899527,
+              0.0
+            ],
+            "peak_abs_nm": 2.949508183431844,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.949508183431844,
+            "signed_nm": [
+              -0.0,
+              2.949508183431844,
+              1.5640123257856955,
+              -0.003361033349005566,
+              0.3993293146700245,
+              2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1145893736279797,
+              0.8325775527073982,
+              -0.0033010778526152253,
+              0.39220591397799054,
+              0.0
+            ],
+            "peak_abs_nm": 3.5068028702458345,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.5068028702458345,
+            "signed_nm": [
+              -0.0,
+              3.5068028702458345,
+              1.9803011021393946,
+              -0.005011572275313179,
+              0.5954322716590198,
+              2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "8cec36f4b1efca4bcac539c25001e8c9d40a16bafc0f030e3a1de9fc70b9c411",
+      "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256",
+      "sign": 1,
+      "source_row_sha256": "9686b52d8826f881739eb1cc2959da165dcbddc5c62c1995f2d20afd3ddee745",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j1_base_yaw",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3794102553215772,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3794102553215772,
+            "signed_nm": [
+              -0.0,
+              2.3794102553215772,
+              1.1408934832811757,
+              -0.0017446758127090739,
+              0.20306915761546204,
+              -1.5973288023524164e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5549106524439074,
+              0.4145815276833553,
+              -0.00168352220530578,
+              0.1959512670308208,
+              1.0632391234804971e-18
+            ],
+            "peak_abs_nm": 2.9343209077654846,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9343209077654846,
+            "signed_nm": [
+              -0.0,
+              2.9343209077654846,
+              1.555475010964531,
+              -0.003428198018014854,
+              0.39902042464628285,
+              -5.340896788719192e-19
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1098213048878147,
+              0.8291630553667109,
+              -0.003367044410611561,
+              0.39190253406164155,
+              2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.489231560209392,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.489231560209392,
+            "signed_nm": [
+              -0.0,
+              3.489231560209392,
+              1.9700565386478865,
+              -0.005111720223320635,
+              0.5949716916771036,
+              5.291494446085779e-19
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "0ed4539b1d3ad228e7d3cfeec6e249ee5bc5616cea47407475f733d59d651fae",
+      "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256",
+      "sign": 1,
+      "source_row_sha256": "72ce4842acb2f275a9991d2be6db91851d9ee960443a50d66ffaf76994b5d9e7",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j1_base_yaw",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256",
+      "sign": 1,
+      "source_row_sha256": "a5f9285294382267b87d4223de656913c2a3740b8e1761c13b261941d3139d61",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3826651297296557,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3826651297296557,
+            "signed_nm": [
+              -0.0,
+              2.3826651297296557,
+              1.1489493615800486,
+              -0.0008976263460634406,
+              0.20293159416072098,
+              -5.324429341174721e-19
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5561406077304318,
+              0.4163554567691665,
+              -0.0008661631431221577,
+              0.1958185253896471,
+              3.1897173704414916e-18
+            ],
+            "peak_abs_nm": 2.9388057374600876,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9388057374600876,
+            "signed_nm": [
+              -0.0,
+              2.9388057374600876,
+              1.565304818349215,
+              -0.0017637894891855983,
+              0.3987501195503681,
+              2.6572744363240196e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1122812154608637,
+              0.8327109135383333,
+              -0.0017323262862443155,
+              0.39163705077929417,
+              6.379434740882983e-18
+            ],
+            "peak_abs_nm": 3.4949463451905194,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4949463451905194,
+            "signed_nm": [
+              -0.0,
+              3.4949463451905194,
+              1.9816602751183818,
+              -0.002629952632307756,
+              0.5945686449400152,
+              5.846991806765511e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "37635b46cf043d1076b817667ccd6ee15d92ed37b30960833e66073955abd9f3",
+      "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520",
+      "sign": -1,
+      "source_row_sha256": "7b4b523433599ddc95ef84e348d3c7e12617a5b4f7bdc6c118a2ed1c3caaea98",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3888309210983456,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3888309210983456,
+            "signed_nm": [
+              -0.0,
+              2.3888309210983456,
+              1.1522822194659899,
+              -0.0008612720550505787,
+              0.20301498323604486,
+              1.0648858682349442e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5572994724059637,
+              0.41719333824518556,
+              -0.0008310831266901847,
+              0.19589899154786686,
+              -2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 2.9461303935043093,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9461303935043093,
+            "signed_nm": [
+              -0.0,
+              2.9461303935043093,
+              1.5694755577111754,
+              -0.0016923551817407635,
+              0.3989139747839117,
+              -1.0615923787260501e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1145989448119265,
+              0.8343866764903711,
+              -0.0016621662533803693,
+              0.39179798309573366,
+              -4.2529564939219886e-18
+            ],
+            "peak_abs_nm": 3.503429865910272,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.503429865910272,
+            "signed_nm": [
+              -0.0,
+              3.503429865910272,
+              1.986668895956361,
+              -0.002523438308430948,
+              0.5948129663317785,
+              -3.1880706256870446e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "a988da42f65bc61127ce6764dc163b461d892429fa990e0dcc18720caaff0fa6",
+      "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520",
+      "sign": -1,
+      "source_row_sha256": "10388c236ad992d64596750a7027cff56a44e06eab6a27d18abad354a58a130d",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3760483732571775,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3760483732571775,
+            "signed_nm": [
+              -0.0,
+              2.3760483732571775,
+              1.1455113126505232,
+              -0.0008981145405065253,
+              0.20284528230261015,
+              -5.324429341174721e-19
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5549157820229462,
+              0.4154907919068489,
+              -0.0008666342255888542,
+              0.19573523889673397,
+              3.1897173704414916e-18
+            ],
+            "peak_abs_nm": 2.9309641552801238,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9309641552801238,
+            "signed_nm": [
+              -0.0,
+              2.9309641552801238,
+              1.561002104557372,
+              -0.0017647487660953794,
+              0.3985805211993441,
+              2.6572744363240196e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1098315640458924,
+              0.8309815838136976,
+              -0.0017332684511777085,
+              0.3914704777934679,
+              6.379434740882983e-18
+            ],
+            "peak_abs_nm": 3.48587993730307,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.48587993730307,
+            "signed_nm": [
+              -0.0,
+              3.48587993730307,
+              1.9764928964642208,
+              -0.0026313829916842337,
+              0.594315760096078,
+              5.846991806765511e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "ecbed1f8bd01bf8d3fdb849214433d762558be6833cadd54a3c70d08c9d2c81e",
+      "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520",
+      "sign": -1,
+      "source_row_sha256": "a91fde471d3cb542bbf07623223018188b06115459bd70b9abebdfa75454857e",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j2_shoulder",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520",
+      "sign": -1,
+      "source_row_sha256": "fc6d03eaf6f7c2e115c0e5a06b6a30ae06fc572896cca4e6eed82ee18673ed12",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.389540368628345,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.389540368628345,
+            "signed_nm": [
+              -0.0,
+              2.389540368628345,
+              1.1397297620702376,
+              -0.0009333655521380274,
+              0.20338084071219714,
+              -2.6622146705873603e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5561434266481164,
+              0.41453466325138466,
+              -0.0009006496343019312,
+              0.19625202514906248,
+              3.1897173704414916e-18
+            ],
+            "peak_abs_nm": 2.9456837952764614,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9456837952764614,
+            "signed_nm": [
+              -0.0,
+              2.9456837952764614,
+              1.5542644253216222,
+              -0.0018340151864399586,
+              0.3996328658612596,
+              5.275026998541313e-19
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.112286853296233,
+              0.8290693265027689,
+              -0.001801299268603862,
+              0.3925040502981249,
+              6.379434740882983e-18
+            ],
+            "peak_abs_nm": 3.501827221924578,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.501827221924578,
+            "signed_nm": [
+              -0.0,
+              3.501827221924578,
+              1.9687990885730065,
+              -0.0027346648207418893,
+              0.595884891010322,
+              3.717220070295623e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "136d17ac406624941889b8d1e9dbb3afbcb03d5b4f095879e5b171d39d2ecb1c",
+      "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec",
+      "sign": 1,
+      "source_row_sha256": "7e379bc874487ac65eb72859599b9bad55a16162a2cdd992c527d95e4a00cd72",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.389527044005228,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.389527044005228,
+            "signed_nm": [
+              -0.0,
+              2.389527044005228,
+              1.1412767608229,
+              -0.0008771624664050712,
+              0.2034236585633687,
+              5.324429341174721e-19
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5563584689741115,
+              0.41492649673484205,
+              -0.0008464165543515651,
+              0.19629334216779204,
+              1.0632391234804973e-18
+            ],
+            "peak_abs_nm": 2.9458855129793395,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9458855129793395,
+            "signed_nm": [
+              -0.0,
+              2.9458855129793395,
+              1.556203257557742,
+              -0.0017235790207566363,
+              0.39971700073116073,
+              1.5956820575979693e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.112716937948222,
+              0.8298529934696839,
+              -0.0016928331087031302,
+              0.392586684335584,
+              2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.50224398195345,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.50224398195345,
+            "signed_nm": [
+              -0.0,
+              3.50224398195345,
+              1.9711297542925839,
+              -0.0025699955751082013,
+              0.5960103428989527,
+              2.6589211810784663e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "c7a655586491e973e83c952e2d4b9d7befa954fc75e865e306db4f378923fdab",
+      "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec",
+      "sign": 1,
+      "source_row_sha256": "73d194f2283786da6cb836e75b39f63e98aed38da9d9f8f0eba8c58f664a9520",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j2_shoulder",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3829024453387646,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3829024453387646,
+            "signed_nm": [
+              -0.0,
+              2.3829024453387646,
+              1.1362390277838401,
+              -0.0009336583371298418,
+              0.2033072404726175,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5549191893240693,
+              0.4136670155902653,
+              -0.0009009321567233011,
+              0.196181004712632,
+              0.0
+            ],
+            "peak_abs_nm": 2.937821634662834,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.937821634662834,
+            "signed_nm": [
+              -0.0,
+              2.937821634662834,
+              1.5499060433741054,
+              -0.001834590493853143,
+              0.3994882451852495,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1098383786481385,
+              0.8273340311805304,
+              -0.0018018643134466023,
+              0.392362009425264,
+              0.0
+            ],
+            "peak_abs_nm": 3.492740823986903,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.492740823986903,
+            "signed_nm": [
+              -0.0,
+              3.492740823986903,
+              1.9635730589643705,
+              -0.002735522650576444,
+              0.5956692498978815,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "c0e94bf61181f655e9a612c41b3fb6872a84b4e95ea29354ef36c8fea2214f08",
+      "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec",
+      "sign": 1,
+      "source_row_sha256": "f2867286609ba5863fd106f84c865582c3cb1b1db675106a91d1fead44047796",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j2_shoulder",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec",
+      "sign": 1,
+      "source_row_sha256": "1cce0967b58eb508e4eb8481226a7bb99e15c07a40023911f7ad09a026cc6bfd",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.386967924607008,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.386967924607008,
+            "signed_nm": [
+              -0.0,
+              2.386967924607008,
+              1.1430257533866683,
+              -0.0009156885633133915,
+              0.20322733865082368,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5561346244442391,
+              0.4151907792894347,
+              -0.000883592251496239,
+              0.19610390357426896,
+              0.0
+            ],
+            "peak_abs_nm": 2.9431025490512472,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9431025490512472,
+            "signed_nm": [
+              -0.0,
+              2.9431025490512472,
+              1.558216532676103,
+              -0.0017992808148096305,
+              0.39933124222509264,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1122692488884787,
+              0.8303815585788694,
+              -0.0017671845029924777,
+              0.392207807148538,
+              0.0
+            ],
+            "peak_abs_nm": 3.499237173495487,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.499237173495487,
+            "signed_nm": [
+              -0.0,
+              3.499237173495487,
+              1.9734073119655378,
+              -0.0026828730663058693,
+              0.5954351457993616,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "aede6de0390b4dc5c1934b8443694501049018c7385b95f6f29294b068f0a4c2",
+      "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada",
+      "sign": -1,
+      "source_row_sha256": "b8d9038fe6f342ed85347eeddc5b3acf8e33d7e6f7c82a5dc770eb5db1ea46f2",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3931315555468835,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3931315555468835,
+            "signed_nm": [
+              -0.0,
+              2.3931315555468835,
+              1.1464227140309173,
+              -0.000878910437960397,
+              0.20330142325249162,
+              1.0648858682349442e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5572941348585845,
+              0.4160368144002142,
+              -0.000848103256778565,
+              0.19617539139514134,
+              2.1264782469609947e-18
+            ],
+            "peak_abs_nm": 2.950425690405468,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.950425690405468,
+            "signed_nm": [
+              -0.0,
+              2.950425690405468,
+              1.5624595284311316,
+              -0.001727013694738962,
+              0.39947681464763296,
+              3.1913641151959386e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1145882697171685,
+              0.8320736288004285,
+              -0.0016962065135571302,
+              0.39235078279028274,
+              4.2529564939219886e-18
+            ],
+            "peak_abs_nm": 3.507719825264052,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.507719825264052,
+            "signed_nm": [
+              -0.0,
+              3.507719825264052,
+              1.9784963428313458,
+              -0.0025751169515175272,
+              0.5956522060427744,
+              5.3178423621569325e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "793b3890c82357a1bed154b3ca94cea9e13e522a120a2803f74c393f4724b752",
+      "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada",
+      "sign": -1,
+      "source_row_sha256": "4f21e28966af7fdc62cbcb63e0207d566b68bf06ad2872538802356c768a016a",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.380355323762209,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.380355323762209,
+            "signed_nm": [
+              -0.0,
+              2.380355323762209,
+              1.139521050150861,
+              -0.0009159008329935306,
+              0.2031505282814844,
+              -2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5549092330978214,
+              0.4143175257268248,
+              -0.0008837970807931358,
+              0.196029785528132,
+              0.0
+            ],
+            "peak_abs_nm": 2.93526455686003,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.93526455686003,
+            "signed_nm": [
+              -0.0,
+              2.93526455686003,
+              1.5538385758776858,
+              -0.0017996979137866664,
+              0.3991803138096164,
+              -2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1098184661956427,
+              0.8286350514536496,
+              -0.0017675941615862714,
+              0.3920595710562641,
+              0.0
+            ],
+            "peak_abs_nm": 3.4901737899578515,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4901737899578515,
+            "signed_nm": [
+              -0.0,
+              3.4901737899578515,
+              1.9681561016045106,
+              -0.002683494994579802,
+              0.5952100993377485,
+              -2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "5ad9c8a445f91d45d132b32b26ef5211f9968fea9ea2a7455474bf67ff31b959",
+      "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada",
+      "sign": -1,
+      "source_row_sha256": "fe5a0ec9f4e77323ed60147a139d43d425700c8b3bd51bf7bd3d83af522c709c",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j3_elbow",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada",
+      "sign": -1,
+      "source_row_sha256": "42f492807a936e4e27178cc3c9df50d86a899089cf1e067b12101cb7fcb6d539",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3825308937246237,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3825308937246237,
+            "signed_nm": [
+              -0.0,
+              2.3825308937246237,
+              1.1445573777987106,
+              -0.0009047776183862867,
+              0.20311509409939144,
+              2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5557333113512786,
+              0.41546573977820667,
+              -0.0008730637522003583,
+              0.19599559336936784,
+              1.0632391234804973e-18
+            ],
+            "peak_abs_nm": 2.9382642050759022,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9382642050759022,
+            "signed_nm": [
+              -0.0,
+              2.9382642050759022,
+              1.5600231175769173,
+              -0.001777841370586645,
+              0.3991106874687593,
+              3.1930108599503857e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1114666227025567,
+              0.8309314795564131,
+              -0.0017461275044007164,
+              0.3919911867387357,
+              2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.4939975164271804,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4939975164271804,
+            "signed_nm": [
+              -0.0,
+              3.4939975164271804,
+              1.9754888573551237,
+              -0.002650905122787003,
+              0.5951062808381271,
+              4.256249983430883e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "aceed196fab8a24ed53d6159901dd37d7aa01697dd028d6bb2b97c1f6346abb2",
+      "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a",
+      "sign": 1,
+      "source_row_sha256": "7b9a2437ae532bd4422b38e38a4b52e1655cb3b46ba3f9388b3c71e10ae2b6b9",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3891735349406558,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3891735349406558,
+            "signed_nm": [
+              -0.0,
+              2.3891735349406558,
+              1.1479792839455785,
+              -0.0008687443734123571,
+              0.20319557577911934,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5569547612536754,
+              0.4163222669411264,
+              -0.0008382935286431017,
+              0.19607325404074022,
+              0.0
+            ],
+            "peak_abs_nm": 2.946128296194331,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.946128296194331,
+            "signed_nm": [
+              -0.0,
+              2.946128296194331,
+              1.5643015508867049,
+              -0.0017070379020554588,
+              0.39926882981985956,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1139095225073503,
+              0.8326445338822528,
+              -0.0016765870572862036,
+              0.3921465080814805,
+              0.0
+            ],
+            "peak_abs_nm": 3.503083057448006,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.503083057448006,
+            "signed_nm": [
+              -0.0,
+              3.503083057448006,
+              1.9806238178278313,
+              -0.0025453314306985607,
+              0.5953420838605998,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "b25217aab78292d675017249e781b89819e17b34be591f68e8f057e0add60f68",
+      "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a",
+      "sign": 1,
+      "source_row_sha256": "a2d2c6b2bd0bf6e80897009a33b1466904ac0f183350c2b6b4e84b63473a35ab",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j3_elbow",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.375476416745916,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.375476416745916,
+            "signed_nm": [
+              -0.0,
+              2.375476416745916,
+              1.1410393577876776,
+              -0.0009045201940789467,
+              0.20303169873774232,
+              1.0648858682349442e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5544514395182132,
+              0.41458456329479754,
+              -0.0008728153510163511,
+              0.19591512114516826,
+              2.1264782469609947e-18
+            ],
+            "peak_abs_nm": 2.929927856264129,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.929927856264129,
+            "signed_nm": [
+              -0.0,
+              2.929927856264129,
+              1.5556239210824752,
+              -0.0017773355450952978,
+              0.3989468198829106,
+              3.1913641151959386e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1089028790364268,
+              0.8291691265895953,
+              -0.0017456307020327021,
+              0.3918302422903365,
+              4.2529564939219886e-18
+            ],
+            "peak_abs_nm": 3.4843792957823427,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4843792957823427,
+            "signed_nm": [
+              -0.0,
+              3.4843792957823427,
+              1.970208484377273,
+              -0.002650150896111649,
+              0.5948619410280788,
+              5.3178423621569325e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "91aeb4593395899673daed26ecb89a76935a6977dffcc0187070d64d930bfde6",
+      "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a",
+      "sign": 1,
+      "source_row_sha256": "a1c645354512f8d2b4e97dc30bdf39a61612950c08ca183b8d7937c06e3e1622",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j3_elbow",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a",
+      "sign": 1,
+      "source_row_sha256": "f03871c6d4d6f6f57e54cddf842896d337854dd43a452cb141ece032b70db129",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.378132448814479,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.378132448814479,
+            "signed_nm": [
+              -0.0,
+              2.378132448814479,
+              1.1431091248857714,
+              -0.0055145770806256005,
+              0.2029516761853899,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5549895068960051,
+              0.41505620440203694,
+              -0.005321282556034169,
+              0.19583790350804087,
+              -1.0632391234804971e-18
+            ],
+            "peak_abs_nm": 2.933121955710484,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.933121955710484,
+            "signed_nm": [
+              -0.0,
+              2.933121955710484,
+              1.5581653292878084,
+              -0.01083585963665977,
+              0.39878957969343076,
+              -1.0632391234804971e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1099790137920111,
+              0.8301124088040734,
+              -0.01064256511206834,
+              0.39167580701608173,
+              -2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.48811146260649,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.48811146260649,
+            "signed_nm": [
+              -0.0,
+              3.48811146260649,
+              1.9732215336898449,
+              -0.01615714219269394,
+              0.5946274832014716,
+              -2.1264782469609943e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "b522b1626b75eeee443cb8cb383a2731fc621a789571abbf995b93e09458270f",
+      "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf",
+      "sign": -1,
+      "source_row_sha256": "a184185c2968e8071d2779a72c5fa1b7864b7129c516853bf68d002440ff1ad3",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.38518801860379,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.38518801860379,
+            "signed_nm": [
+              -0.0,
+              2.38518801860379,
+              1.1466041398673554,
+              -0.0054864640059541815,
+              0.20303093696476035,
+              -5.324429341174721e-19
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5562661376083784,
+              0.4159294093787953,
+              -0.005294154888461782,
+              0.195914386073517,
+              -1.0632391234804973e-18
+            ],
+            "peak_abs_nm": 2.9414541562121683,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9414541562121683,
+            "signed_nm": [
+              -0.0,
+              2.9414541562121683,
+              1.5625335492461507,
+              -0.010780618894415964,
+              0.39894532303827734,
+              -1.5956820575979693e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.112532275216756,
+              0.8318588187575906,
+              -0.01058830977692356,
+              0.39182877214703393,
+              -2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.497720293820546,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.497720293820546,
+            "signed_nm": [
+              -0.0,
+              3.497720293820546,
+              1.978462958624946,
+              -0.016074773782877742,
+              0.5948597091117943,
+              -2.6589211810784663e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "aefd2f73d82485e0dd28848259c9507035d4ede2aa5bb27262a7e72d47706bbc",
+      "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf",
+      "sign": -1,
+      "source_row_sha256": "abea75f4889401cff339c93b17957faf9dbba5a6f060361da70a7a14581b600b",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.379850726333379,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.379850726333379,
+            "signed_nm": [
+              -0.0,
+              2.379850726333379,
+              1.1409431597684714,
+              -0.005513684344790295,
+              0.20288003253601017,
+              1.5973288023524164e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5548720406888576,
+              0.4144986372759505,
+              -0.00532042111198178,
+              0.19576877108027335,
+              -2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 2.9347227670222367,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9347227670222367,
+            "signed_nm": [
+              -0.0,
+              2.9347227670222367,
+              1.5554417970444219,
+              -0.010834105456772075,
+              0.3986488036162835,
+              -5.291494446085779e-19
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1097440813777153,
+              0.828997274551901,
+              -0.01064084222396356,
+              0.3915375421605467,
+              -4.2529564939219886e-18
+            ],
+            "peak_abs_nm": 3.4895948077110943,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4895948077110943,
+            "signed_nm": [
+              -0.0,
+              3.4895948077110943,
+              1.9699404343203724,
+              -0.016154526568753855,
+              0.5944175746965569,
+              -2.6556276915695722e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "15d0ec652f4735ad1a2f1305ac5f6984474ca8cfafe3c199e73a9bc016026fae",
+      "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf",
+      "sign": -1,
+      "source_row_sha256": "b150c19969166feedf752c55961d0e9df2c871441b4c785c33edabb3f99744ce",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j4_wrist_roll",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf",
+      "sign": -1,
+      "source_row_sha256": "4f6ba43ae22182231bd86a2b8f4d2c3ff38bc6d8f31662c7cfd5eef2e96f6389",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.38597928432643,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.38597928432643,
+            "signed_nm": [
+              -0.0,
+              2.38597928432643,
+              1.1447037499555088,
+              0.003689289413441631,
+              0.2030600831998505,
+              7.986644011762082e-19
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5561224775947866,
+              0.41548077353615454,
+              0.003559974067436799,
+              0.1959425106876246,
+              -1.0632391234804971e-18
+            ],
+            "peak_abs_nm": 2.9421017619212164,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9421017619212164,
+            "signed_nm": [
+              -0.0,
+              2.9421017619212164,
+              1.5601845234916634,
+              0.00724926348087843,
+              0.3990025938874751,
+              -2.6457472230428897e-19
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1122449551895723,
+              0.8309615470723091,
+              0.0071199481348735985,
+              0.3918850213752493,
+              -2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.498224239516002,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.498224239516002,
+            "signed_nm": [
+              -0.0,
+              3.498224239516002,
+              1.975665297027818,
+              0.01080923754831523,
+              0.5949451045750997,
+              -1.3278138457847861e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "712f4e2ca8c9df837f7fefc52b9edad58928b35f9ad50d93cf6bbb021b0a5493",
+      "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e",
+      "sign": 1,
+      "source_row_sha256": "b624f804cddbf0ef246afda6082f45e7346ec7c5826d1088a366dee62325dbc4",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3921648546559062,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3921648546559062,
+            "signed_nm": [
+              -0.0,
+              2.3921648546559062,
+              1.1480535287642684,
+              0.003734288048312046,
+              0.2031351320658391,
+              2.3959932035286243e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5572805501460021,
+              0.41631753906021585,
+              0.003603395429996506,
+              0.19601492897384976,
+              5.316195617402485e-19
+            ],
+            "peak_abs_nm": 2.9494454048019083,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9494454048019083,
+            "signed_nm": [
+              -0.0,
+              2.9494454048019083,
+              1.5643710678244842,
+              0.007337683478308552,
+              0.39915006103968886,
+              2.927612765268873e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1145611002920042,
+              0.8326350781204319,
+              0.007206790859993012,
+              0.3920298579476995,
+              1.0632391234804973e-18
+            ],
+            "peak_abs_nm": 3.5067259549479104,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.5067259549479104,
+            "signed_nm": [
+              -0.0,
+              3.5067259549479104,
+              1.9806886068847003,
+              0.010941078908305058,
+              0.5951649900135386,
+              3.4592323270091217e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "3646c3a322eda3f5adb9ee48e40bcc7ff171bf8e6cef517d283bef901c9e58b1",
+      "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e",
+      "sign": 1,
+      "source_row_sha256": "8c233a34b4a4a489d07ec54138c4700233e7dd9a3a96af201cf7a910fb227afa",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j4_wrist_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.379353408188098,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.379353408188098,
+            "signed_nm": [
+              -0.0,
+              2.379353408188098,
+              1.1412419824141282,
+              0.0036809607007838928,
+              0.2029801430634499,
+              7.986644011762082e-19
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5548979529582074,
+              0.4146147556231674,
+              0.0035519372891432166,
+              0.19586537257764147,
+              -1.0632391234804971e-18
+            ],
+            "peak_abs_nm": 2.9342513611463055,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9342513611463055,
+            "signed_nm": [
+              -0.0,
+              2.9342513611463055,
+              1.5558567380372956,
+              0.007232897989927109,
+              0.3988455156410914,
+              -2.6457472230428897e-19
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1097959059164144,
+              0.8292295112463346,
+              0.007103874578286434,
+              0.39173074515528294,
+              -2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.4891493141045125,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4891493141045125,
+            "signed_nm": [
+              -0.0,
+              3.4891493141045125,
+              1.9704714936604628,
+              0.010784835279070327,
+              0.5947108882187329,
+              -1.3278138457847861e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "7303ff372ffd525a1c8317a333da1b27ecc6e8822606194746a0ce5230567a33",
+      "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e",
+      "sign": 1,
+      "source_row_sha256": "902bf4fd8182a70f82c69ee64c303b7158ceec2fe8a903c4b5670379f07d7528",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j4_wrist_roll",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e",
+      "sign": 1,
+      "source_row_sha256": "cdb242bf74d55013fd8a623cb185f36dd52442da70caa89488626bc755a2e75e",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.400437233595452,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.400437233595452,
+            "signed_nm": [
+              -0.0,
+              2.400437233595452,
+              1.12623338026919,
+              -0.0010313870897885095,
+              0.20390202614520456,
+              -1.5973288023524164e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5561420588160413,
+              0.41176943864617543,
+              -0.0009952353642299302,
+              0.19675494222004966,
+              -3.1897173704414912e-18
+            ],
+            "peak_abs_nm": 2.9565792924114933,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9565792924114933,
+            "signed_nm": [
+              -0.0,
+              2.9565792924114933,
+              1.5380028189153654,
+              -0.0020266224540184397,
+              0.4006569683652542,
+              -4.7870461727939076e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1122841176320826,
+              0.8235388772923509,
+              -0.0019904707284598604,
+              0.39350988444009927,
+              -6.379434740882983e-18
+            ],
+            "peak_abs_nm": 3.5127213512275346,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.5127213512275346,
+            "signed_nm": [
+              -0.0,
+              3.5127213512275346,
+              1.9497722575615408,
+              -0.00302185781824837,
+              0.5974119105853039,
+              -7.976763543235399e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "07ab5f80272c57920351b6b0f6971d9dfad9cde3ce3646ff19aafd7b10746f09",
+      "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "sign": -1,
+      "source_row_sha256": "4dba64f16e6feed1ac6d0a7697c8f36a652a0ca8649a44e2fc0383afb4bf1330",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.406610209418358,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.406610209418358,
+            "signed_nm": [
+              -0.0,
+              2.406610209418358,
+              1.129757944096418,
+              -0.000989672819168652,
+              0.20395245342213547,
+              1.5973288023524164e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5573006486965664,
+              0.4126279523825993,
+              -0.0009549832438330624,
+              0.19680360194230162,
+              3.1897173704414912e-18
+            ],
+            "peak_abs_nm": 2.9639108581149243,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9639108581149243,
+            "signed_nm": [
+              -0.0,
+              2.9639108581149243,
+              1.5423858964790174,
+              -0.0019446560630017144,
+              0.4007560553644371,
+              4.7870461727939076e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1146012973931327,
+              0.8252559047651986,
+              -0.0019099664876661246,
+              0.3936072038846033,
+              6.379434740882983e-18
+            ],
+            "peak_abs_nm": 3.5212115068114906,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.5212115068114906,
+            "signed_nm": [
+              -0.0,
+              3.5212115068114906,
+              1.9550138488616167,
+              -0.0028996393068347766,
+              0.5975596573067388,
+              7.976763543235399e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "eae7baf3bfc459e2a5c17141cb5ffb67b3ffa09199b8a07f38c6fe1ebb354a52",
+      "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "sign": -1,
+      "source_row_sha256": "f062186e6952f0e2355fbd9f2ce59ca73ed6222acea7ec078d19c8bbb7ca163a",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3938204491160686,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3938204491160686,
+            "signed_nm": [
+              -0.0,
+              2.3938204491160686,
+              1.1225926209944643,
+              -0.0010318788954817577,
+              0.20384937427939914,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5549175616230677,
+              0.41088213754264014,
+              -0.000995709931366846,
+              0.19670413588423152,
+              -3.1897173704414916e-18
+            ],
+            "peak_abs_nm": 2.9487380107391363,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9487380107391363,
+            "signed_nm": [
+              -0.0,
+              2.9487380107391363,
+              1.5334747585371045,
+              -0.0020275888268486038,
+              0.40055351016363067,
+              -3.1897173704414916e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1098351232461363,
+              0.8217642750852805,
+              -0.0019914198627336913,
+              0.393408271768463,
+              -6.379434740882983e-18
+            ],
+            "peak_abs_nm": 3.503655572362205,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.503655572362205,
+            "signed_nm": [
+              -0.0,
+              3.503655572362205,
+              1.9443568960797448,
+              -0.003023298758215449,
+              0.5972576460478621,
+              -6.379434740882983e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "6f3c2183e6170f17b73e6186849038978634ab222af19275c3480f7f2bed9203",
+      "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "sign": -1,
+      "source_row_sha256": "2e68bda75a971a77d0534cdcd52c90fe568aa0c9c4c20167586a4f12b66f5727",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j5_wrist_pitch",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "sign": -1,
+      "source_row_sha256": "1a52b65805cb632b5a8e6b46a90948f81cfaf18d2df5bef3abd9243b502e72ff",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.365745528107338,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.365745528107338,
+            "signed_nm": [
+              -0.0,
+              2.365745528107338,
+              1.16113237255559,
+              -0.0007790460104104565,
+              0.20210447901799086,
+              2.6622146705873603e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5550780751393298,
+              0.4185903717753019,
+              -0.0007517392331153856,
+              0.1950204019222456,
+              1.0632391234804973e-18
+            ],
+            "peak_abs_nm": 2.9208236032466677,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9208236032466677,
+            "signed_nm": [
+              -0.0,
+              2.9208236032466677,
+              1.5797227443308919,
+              -0.001530785243525842,
+              0.39712488094023646,
+              3.725453794067858e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1101561502786588,
+              0.837180743550604,
+              -0.001503478466230771,
+              0.39004080384449114,
+              2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.4759016783859966,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4759016783859966,
+            "signed_nm": [
+              -0.0,
+              3.4759016783859966,
+              1.998313116106194,
+              -0.0022825244766412275,
+              0.592145282862482,
+              4.7886929175483546e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "2733ce74a1846dee676f4f636f8ac742382b556c792a6f1f27280e654462e226",
+      "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "sign": 1,
+      "source_row_sha256": "d372f7070ece5d6b67e387b91bafe97f66a939aaf3fbce4cff33163eacef768b",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3727426591870375,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3727426591870375,
+            "signed_nm": [
+              -0.0,
+              2.3727426591870375,
+              1.1644591012721814,
+              -0.0007487208295263316,
+              0.20221292293356355,
+              -3.1946576047048327e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5563487240385978,
+              0.4194451487519921,
+              -0.000722476997101999,
+              0.1951250447094998,
+              1.063239123480497e-18
+            ],
+            "peak_abs_nm": 2.9290913832256353,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9290913832256353,
+            "signed_nm": [
+              -0.0,
+              2.9290913832256353,
+              1.5839042500241736,
+              -0.0014711978266283305,
+              0.39733796764306334,
+              -2.1314184812243358e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1126974480771965,
+              0.838890297503984,
+              -0.0014449539942039981,
+              0.39025008941899963,
+              2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.485440107264234,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.485440107264234,
+            "signed_nm": [
+              -0.0,
+              3.485440107264234,
+              2.0033493987761655,
+              -0.0021936748237303297,
+              0.5924630123525632,
+              -1.0681793577438384e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "ff6ba502dab89612246982ec46a72797a3ac62cf011dc48a6731584f6a5ecb17",
+      "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "sign": 1,
+      "source_row_sha256": "c8ae475ddb6845819203f8f190cf6c6383cb69ba067ea4a1d63399b13a0fe340",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j5_wrist_pitch",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.366863393012612,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.366863393012612,
+            "signed_nm": [
+              -0.0,
+              2.366863393012612,
+              1.1592418204472534,
+              -0.0007952844802854494,
+              0.20202433533842967,
+              -2.1297717364698883e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5549196320147836,
+              0.41809106243403216,
+              -0.0007674085193034558,
+              0.19494306740360712,
+              -4.252956493921989e-18
+            ],
+            "peak_abs_nm": 2.9217830250273957,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9217830250273957,
+            "signed_nm": [
+              -0.0,
+              2.9217830250273957,
+              1.5773328828812856,
+              -0.0015626929995889052,
+              0.3969674027420368,
+              -6.382728230391877e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1098392640295671,
+              0.8361821248680639,
+              -0.0015348170386069119,
+              0.38988613480721424,
+              -8.505912987843977e-18
+            ],
+            "peak_abs_nm": 3.4767026570421793,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4767026570421793,
+            "signed_nm": [
+              -0.0,
+              3.4767026570421793,
+              1.9954239453153173,
+              -0.002330101518892361,
+              0.5919104701456439,
+              -1.0635684724313865e-17
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "bf691bf0be1e56a50dbdd2ace429ff008cb8b503391c8fef14760564cb302b81",
+      "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "sign": 1,
+      "source_row_sha256": "73b1cbeb0cefdcd914426da2213e7b33e3a0eaae7b3000c6d136cf097828f379",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j5_wrist_pitch",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "sign": 1,
+      "source_row_sha256": "dc38d94cae0aaeb70dcdc0257ab229eeaf71ec97863bdbfb87912c1d08f4f4e1",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.386004655558022,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.386004655558022,
+            "signed_nm": [
+              -0.0,
+              2.386004655558022,
+              1.1444006605811234,
+              -0.000914544805397891,
+              0.20316290599849884,
+              -5.324429341174721e-19
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5561431186612844,
+              0.41546419864369644,
+              -0.00088248858407894,
+              0.1960417293868667,
+              -1.0632391234804973e-18
+            ],
+            "peak_abs_nm": 2.9421477742193063,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9421477742193063,
+            "signed_nm": [
+              -0.0,
+              2.9421477742193063,
+              1.5598648592248199,
+              -0.001797033389476831,
+              0.39920463538536555,
+              -1.5956820575979693e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1122862373225688,
+              0.8309283972873931,
+              -0.00176497716815788,
+              0.3920834587737334,
+              -2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.4982908928805907,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4982908928805907,
+            "signed_nm": [
+              -0.0,
+              3.4982908928805907,
+              1.9753290578685165,
+              -0.002679521973555771,
+              0.5952463647722323,
+              -2.6589211810784663e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "8b76522c6e609056b9caf1eeb777868708cf02432053db8ce1033c92900a40ba",
+      "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932",
+      "sign": -1,
+      "source_row_sha256": "e06e33f212bc0708fae1cc81ce00c26813edffafd71817fb91511d955dffb4bf",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3840921033093374,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3840921033093374,
+            "signed_nm": [
+              -0.0,
+              2.3840921033093374,
+              1.146471455742439,
+              -0.000861897081136397,
+              0.20323131474712297,
+              1.0648858682349442e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5562244455188825,
+              0.4159968554051612,
+              -0.000831686244637198,
+              0.1961077403021938,
+              2.1264782469609947e-18
+            ],
+            "peak_abs_nm": 2.94031654882822,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.94031654882822,
+            "signed_nm": [
+              -0.0,
+              2.94031654882822,
+              1.5624683111476,
+              -0.001693583325773595,
+              0.39933905504931677,
+              3.1913641151959386e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1124488910377646,
+              0.8319937108103224,
+              -0.001663372489274396,
+              0.3922154806043876,
+              4.2529564939219886e-18
+            ],
+            "peak_abs_nm": 3.496540994347102,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.496540994347102,
+            "signed_nm": [
+              -0.0,
+              3.496540994347102,
+              1.9784651665527613,
+              -0.002525269570410793,
+              0.5954467953515106,
+              5.3178423621569325e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "48a8e60b108df6fc912dc63c17da5d3d5dc0e7eef071b171fe26c90538d5f8de",
+      "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932",
+      "sign": -1,
+      "source_row_sha256": "14f025ee3ec73c601ddca1a67866e2c5b50b93eef531f46621abbd0b8bd062e1",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3793777913735434,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3793777913735434,
+            "signed_nm": [
+              -0.0,
+              2.3793777913735434,
+              1.1409378181012069,
+              -0.0009149744613851088,
+              0.20308284342933808,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5549187488968146,
+              0.4145983257575474,
+              -0.0008829031799539202,
+              0.19596447313558257,
+              0.0
+            ],
+            "peak_abs_nm": 2.934296540270358,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.934296540270358,
+            "signed_nm": [
+              -0.0,
+              2.934296540270358,
+              1.5555361438587543,
+              -0.001797877641339029,
+              0.39904731656492065,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1098374977936283,
+              0.8291966515150946,
+              -0.0017658063599078405,
+              0.3919289462711651,
+              0.0
+            ],
+            "peak_abs_nm": 3.4892152891671717,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4892152891671717,
+            "signed_nm": [
+              -0.0,
+              3.4892152891671717,
+              1.9701344696163015,
+              -0.0026807808212929492,
+              0.5950117897005032,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "beeb017d130939dc1d1eec3921a7eead9f1890030d789c3d76fd813bd8b248f3",
+      "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932",
+      "sign": -1,
+      "source_row_sha256": "9d74e82f30bd9889029565c0899108da4d86c3ac815794f73766c0f250c55e8e",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j6_tool_roll",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932",
+      "sign": -1,
+      "source_row_sha256": "f92d3b91491b0990ef36a829b50a44977bf331e85d17691d041a8361e3039cf7",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.386004655558022,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.386004655558022,
+            "signed_nm": [
+              -0.0,
+              2.386004655558022,
+              1.1444006605811234,
+              -0.000914544805397891,
+              0.20316290599849884,
+              -5.324429341174721e-19
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5561431186612844,
+              0.41546419864369644,
+              -0.00088248858407894,
+              0.1960417293868667,
+              -1.0632391234804973e-18
+            ],
+            "peak_abs_nm": 2.9421477742193063,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.9421477742193063,
+            "signed_nm": [
+              -0.0,
+              2.9421477742193063,
+              1.5598648592248199,
+              -0.001797033389476831,
+              0.39920463538536555,
+              -1.5956820575979693e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1122862373225688,
+              0.8309283972873931,
+              -0.00176497716815788,
+              0.3920834587737334,
+              -2.1264782469609943e-18
+            ],
+            "peak_abs_nm": 3.4982908928805907,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4982908928805907,
+            "signed_nm": [
+              -0.0,
+              3.4982908928805907,
+              1.9753290578685165,
+              -0.002679521973555771,
+              0.5952463647722323,
+              -2.6589211810784663e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 0,
+      "q_sha256": "d2febedda3483bb0218a0fd5b3e16f0654b8ddec7402288fa59f7915c31f7bc6",
+      "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05",
+      "sign": 1,
+      "source_row_sha256": "c1bc877c66c362ad9ec5803fe917d645b1f8ba73fdbc674d3c7a17c980173640",
+      "status": "reached",
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3840921033093374,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3840921033093374,
+            "signed_nm": [
+              -0.0,
+              2.3840921033093374,
+              1.146471455742439,
+              -0.000861897081136397,
+              0.20323131474712297,
+              1.0648858682349442e-18
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5562244455188825,
+              0.4159968554051612,
+              -0.000831686244637198,
+              0.1961077403021938,
+              2.1264782469609947e-18
+            ],
+            "peak_abs_nm": 2.94031654882822,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.94031654882822,
+            "signed_nm": [
+              -0.0,
+              2.94031654882822,
+              1.5624683111476,
+              -0.001693583325773595,
+              0.39933905504931677,
+              3.1913641151959386e-18
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1124488910377646,
+              0.8319937108103224,
+              -0.001663372489274396,
+              0.3922154806043876,
+              4.2529564939219886e-18
+            ],
+            "peak_abs_nm": 3.496540994347102,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.496540994347102,
+            "signed_nm": [
+              -0.0,
+              3.496540994347102,
+              1.9784651665527613,
+              -0.002525269570410793,
+              0.5954467953515106,
+              5.3178423621569325e-18
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 1,
+      "q_sha256": "f537d02f0460d00e1cf108db9c8b780021044ae7a7e622f7c2da70171551a9a5",
+      "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05",
+      "sign": 1,
+      "source_row_sha256": "cad235b38f4fe1c2bcdf3264ff764f3bbc930be2346d5cec237acd74a6cce80b",
+      "status": "reached",
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ]
+    },
+    {
+      "assessment": "assessed",
+      "changed_joint": "j6_tool_roll",
+      "loads": [
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "peak_abs_nm": 2.3793777913735434,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.3793777913735434,
+            "signed_nm": [
+              -0.0,
+              2.3793777913735434,
+              1.1409378181012069,
+              -0.0009149744613851088,
+              0.20308284342933808,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              0.5549187488968146,
+              0.4145983257575474,
+              -0.0008829031799539202,
+              0.19596447313558257,
+              0.0
+            ],
+            "peak_abs_nm": 2.934296540270358,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 2.934296540270358,
+            "signed_nm": [
+              -0.0,
+              2.934296540270358,
+              1.5555361438587543,
+              -0.001797877641339029,
+              0.39904731656492065,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "holding": {
+            "increment_from_zero_nm": [
+              0.0,
+              1.1098374977936283,
+              0.8291966515150946,
+              -0.0017658063599078405,
+              0.3919289462711651,
+              0.0
+            ],
+            "peak_abs_nm": 3.4892152891671717,
+            "peak_joint": "j2_shoulder",
+            "peak_signed_nm": 3.4892152891671717,
+            "signed_nm": [
+              -0.0,
+              3.4892152891671717,
+              1.9701344696163015,
+              -0.0026807808212929492,
+              0.5950117897005032,
+              -0.0
+            ]
+          },
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 2,
+      "q_sha256": "598e0653277326444c9fa4a6cfe8d9465f05bc49dc756a7f5d63ee0f0f3d80fc",
+      "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05",
+      "sign": 1,
+      "source_row_sha256": "55923f70233c473dafa5f5f75d4077494f3438f6548e93aef20151a2f9b51d20",
+      "status": "reached",
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ]
+    },
+    {
+      "assessment": "unassessed",
+      "changed_joint": "j6_tool_roll",
+      "loads": [
+        {
+          "holding": null,
+          "payload_kg": 0.0
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.125
+        },
+        {
+          "holding": null,
+          "payload_kg": 0.25
+        }
+      ],
+      "ordinal": 3,
+      "q_sha256": null,
+      "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05",
+      "sign": 1,
+      "source_row_sha256": "6e104bbea50790f789537126f7feb0cde4d0789f7f70c9011c2001ebcff984a8",
+      "status": "outside_reach_bound",
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ]
+    }
+  ],
+  "schema": "daedalus.seed_payload.v1",
+  "scope": "Static holding demand of the same seed-derived postures with point loads at the TCP.\n\nThe base-frame tip force equals payload mass times the registered gravity vector.\nEach target/load ranks the assessed seeds by ascending largest absolute joint torque;\nequal values share rank. No re-solving of IK or actuator capacity assessment.\n",
+  "seeds": [
+    {
+      "changed_joint": null,
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5",
+      "sign": 0
+    },
+    {
+      "changed_joint": "j1_base_yaw",
+      "delta_rad": [
+        -0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        -0.05,
+        -0.8,
+        1.4,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j1_base_yaw",
+      "delta_rad": [
+        0.05,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.05,
+        -0.8,
+        1.4,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256",
+      "sign": 1
+    },
+    {
+      "changed_joint": "j2_shoulder",
+      "delta_rad": [
+        0.0,
+        -0.050000000000000044,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8500000000000001,
+        1.4,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j2_shoulder",
+      "delta_rad": [
+        0.0,
+        0.050000000000000044,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.75,
+        1.4,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec",
+      "sign": 1
+    },
+    {
+      "changed_joint": "j3_elbow",
+      "delta_rad": [
+        0.0,
+        0.0,
+        -0.050000000000000044,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.3499999999999999,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j3_elbow",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.050000000000000044,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.45,
+        0.0,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a",
+      "sign": 1
+    },
+    {
+      "changed_joint": "j4_wrist_roll",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        -0.05,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        -0.05,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j4_wrist_roll",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.05,
+        0.0,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.05,
+        -0.6,
+        0.0
+      ],
+      "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e",
+      "sign": 1
+    },
+    {
+      "changed_joint": "j5_wrist_pitch",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.050000000000000044,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.0,
+        -0.65,
+        0.0
+      ],
+      "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j5_wrist_pitch",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.050000000000000044,
+        0.0
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.0,
+        -0.5499999999999999,
+        0.0
+      ],
+      "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a",
+      "sign": 1
+    },
+    {
+      "changed_joint": "j6_tool_roll",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        -0.05
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.0,
+        -0.6,
+        -0.05
+      ],
+      "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932",
+      "sign": -1
+    },
+    {
+      "changed_joint": "j6_tool_roll",
+      "delta_rad": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.05
+      ],
+      "q_rad": [
+        0.0,
+        -0.8,
+        1.4,
+        0.0,
+        -0.6,
+        0.05
+      ],
+      "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05",
+      "sign": 1
+    }
+  ],
+  "sources": {
+    "embodiment-independent-cartesian-targets-v1.json": "b29ca241e8d700801d8c9eff7ae2822b5872d12bf73c4d3a0ff085acbb881e3e",
+    "embodiment-seed-gravity-v1.json": "a9b65fb89cac8510d32b066f89762bb72b62676ab2190e724ee7f67d04a24581",
+    "embodiment-seed-sensitivity-v1.json": "2b76bf77827b1d241ec0d4bfa7121c5f9b33527daa26c28ed95e6552c4b8e8bc"
+  },
+  "summaries": [
+    {
+      "payload_kg": 0.0,
+      "peak_range_nm": [
+        2.365745528107338,
+        2.400437233595452
+      ],
+      "ranking": [
+        {
+          "peak_abs_nm": 2.365745528107338,
+          "rank": 1,
+          "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a"
+        },
+        {
+          "peak_abs_nm": 2.378132448814479,
+          "rank": 2,
+          "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf"
+        },
+        {
+          "peak_abs_nm": 2.3789105170614473,
+          "rank": 3,
+          "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e"
+        },
+        {
+          "peak_abs_nm": 2.3825308937246237,
+          "rank": 4,
+          "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a"
+        },
+        {
+          "peak_abs_nm": 2.3826651297296557,
+          "rank": 5,
+          "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520"
+        },
+        {
+          "peak_abs_nm": 2.38597928432643,
+          "rank": 6,
+          "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e"
+        },
+        {
+          "peak_abs_nm": 2.386004655558022,
+          "rank": 7,
+          "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5"
+        },
+        {
+          "peak_abs_nm": 2.386004655558022,
+          "rank": 7,
+          "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932"
+        },
+        {
+          "peak_abs_nm": 2.386004655558022,
+          "rank": 7,
+          "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05"
+        },
+        {
+          "peak_abs_nm": 2.386037397766673,
+          "rank": 10,
+          "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256"
+        },
+        {
+          "peak_abs_nm": 2.386967924607008,
+          "rank": 11,
+          "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada"
+        },
+        {
+          "peak_abs_nm": 2.389540368628345,
+          "rank": 12,
+          "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec"
+        },
+        {
+          "peak_abs_nm": 2.400437233595452,
+          "rank": 13,
+          "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711"
+        }
+      ],
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ],
+      "unassessed_count": 0
+    },
+    {
+      "payload_kg": 0.125,
+      "peak_range_nm": [
+        2.9208236032466677,
+        2.9565792924114933
+      ],
+      "ranking": [
+        {
+          "peak_abs_nm": 2.9208236032466677,
+          "rank": 1,
+          "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a"
+        },
+        {
+          "peak_abs_nm": 2.933121955710484,
+          "rank": 2,
+          "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf"
+        },
+        {
+          "peak_abs_nm": 2.9341216656721505,
+          "rank": 3,
+          "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e"
+        },
+        {
+          "peak_abs_nm": 2.9382642050759022,
+          "rank": 4,
+          "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a"
+        },
+        {
+          "peak_abs_nm": 2.9388057374600876,
+          "rank": 5,
+          "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520"
+        },
+        {
+          "peak_abs_nm": 2.9421017619212164,
+          "rank": 6,
+          "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e"
+        },
+        {
+          "peak_abs_nm": 2.9421477742193063,
+          "rank": 7,
+          "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5"
+        },
+        {
+          "peak_abs_nm": 2.9421477742193063,
+          "rank": 7,
+          "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932"
+        },
+        {
+          "peak_abs_nm": 2.9421477742193063,
+          "rank": 7,
+          "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05"
+        },
+        {
+          "peak_abs_nm": 2.9421729140711523,
+          "rank": 10,
+          "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256"
+        },
+        {
+          "peak_abs_nm": 2.9431025490512472,
+          "rank": 11,
+          "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada"
+        },
+        {
+          "peak_abs_nm": 2.9456837952764614,
+          "rank": 12,
+          "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec"
+        },
+        {
+          "peak_abs_nm": 2.9565792924114933,
+          "rank": 13,
+          "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711"
+        }
+      ],
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ],
+      "unassessed_count": 0
+    },
+    {
+      "payload_kg": 0.25,
+      "peak_range_nm": [
+        3.4759016783859966,
+        3.5127213512275346
+      ],
+      "ranking": [
+        {
+          "peak_abs_nm": 3.4759016783859966,
+          "rank": 1,
+          "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a"
+        },
+        {
+          "peak_abs_nm": 3.48811146260649,
+          "rank": 2,
+          "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf"
+        },
+        {
+          "peak_abs_nm": 3.4893328142828537,
+          "rank": 3,
+          "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e"
+        },
+        {
+          "peak_abs_nm": 3.4939975164271804,
+          "rank": 4,
+          "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a"
+        },
+        {
+          "peak_abs_nm": 3.4949463451905194,
+          "rank": 5,
+          "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520"
+        },
+        {
+          "peak_abs_nm": 3.498224239516002,
+          "rank": 6,
+          "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e"
+        },
+        {
+          "peak_abs_nm": 3.4982908928805907,
+          "rank": 7,
+          "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5"
+        },
+        {
+          "peak_abs_nm": 3.4982908928805907,
+          "rank": 7,
+          "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932"
+        },
+        {
+          "peak_abs_nm": 3.4982908928805907,
+          "rank": 7,
+          "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05"
+        },
+        {
+          "peak_abs_nm": 3.4983084303756318,
+          "rank": 10,
+          "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256"
+        },
+        {
+          "peak_abs_nm": 3.499237173495487,
+          "rank": 11,
+          "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada"
+        },
+        {
+          "peak_abs_nm": 3.501827221924578,
+          "rank": 12,
+          "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec"
+        },
+        {
+          "peak_abs_nm": 3.5127213512275346,
+          "rank": 13,
+          "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711"
+        }
+      ],
+      "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "target_m": [
+        0.453,
+        0.182,
+        0.025
+      ],
+      "unassessed_count": 0
+    },
+    {
+      "payload_kg": 0.0,
+      "peak_range_nm": [
+        2.3727426591870375,
+        2.406610209418358
+      ],
+      "ranking": [
+        {
+          "peak_abs_nm": 2.3727426591870375,
+          "rank": 1,
+          "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a"
+        },
+        {
+          "peak_abs_nm": 2.3840921033093374,
+          "rank": 2,
+          "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5"
+        },
+        {
+          "peak_abs_nm": 2.3840921033093374,
+          "rank": 2,
+          "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932"
+        },
+        {
+          "peak_abs_nm": 2.3840921033093374,
+          "rank": 2,
+          "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05"
+        },
+        {
+          "peak_abs_nm": 2.38518801860379,
+          "rank": 5,
+          "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf"
+        },
+        {
+          "peak_abs_nm": 2.385810864102732,
+          "rank": 6,
+          "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e"
+        },
+        {
+          "peak_abs_nm": 2.3888309210983456,
+          "rank": 7,
+          "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520"
+        },
+        {
+          "peak_abs_nm": 2.3891735349406558,
+          "rank": 8,
+          "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a"
+        },
+        {
+          "peak_abs_nm": 2.389527044005228,
+          "rank": 9,
+          "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec"
+        },
+        {
+          "peak_abs_nm": 2.3921648546559062,
+          "rank": 10,
+          "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e"
+        },
+        {
+          "peak_abs_nm": 2.3922134966178548,
+          "rank": 11,
+          "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256"
+        },
+        {
+          "peak_abs_nm": 2.3931315555468835,
+          "rank": 12,
+          "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada"
+        },
+        {
+          "peak_abs_nm": 2.406610209418358,
+          "rank": 13,
+          "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711"
+        }
+      ],
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ],
+      "unassessed_count": 0
+    },
+    {
+      "payload_kg": 0.125,
+      "peak_range_nm": [
+        2.9290913832256353,
+        2.9639108581149243
+      ],
+      "ranking": [
+        {
+          "peak_abs_nm": 2.9290913832256353,
+          "rank": 1,
+          "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a"
+        },
+        {
+          "peak_abs_nm": 2.94031654882822,
+          "rank": 2,
+          "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5"
+        },
+        {
+          "peak_abs_nm": 2.94031654882822,
+          "rank": 2,
+          "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932"
+        },
+        {
+          "peak_abs_nm": 2.94031654882822,
+          "rank": 2,
+          "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05"
+        },
+        {
+          "peak_abs_nm": 2.9414541562121683,
+          "rank": 5,
+          "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf"
+        },
+        {
+          "peak_abs_nm": 2.942274438853162,
+          "rank": 6,
+          "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e"
+        },
+        {
+          "peak_abs_nm": 2.9458855129793395,
+          "rank": 7,
+          "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec"
+        },
+        {
+          "peak_abs_nm": 2.946128296194331,
+          "rank": 8,
+          "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a"
+        },
+        {
+          "peak_abs_nm": 2.9461303935043093,
+          "rank": 9,
+          "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520"
+        },
+        {
+          "peak_abs_nm": 2.9494454048019083,
+          "rank": 10,
+          "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e"
+        },
+        {
+          "peak_abs_nm": 2.949508183431844,
+          "rank": 11,
+          "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256"
+        },
+        {
+          "peak_abs_nm": 2.950425690405468,
+          "rank": 12,
+          "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada"
+        },
+        {
+          "peak_abs_nm": 2.9639108581149243,
+          "rank": 13,
+          "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711"
+        }
+      ],
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ],
+      "unassessed_count": 0
+    },
+    {
+      "payload_kg": 0.25,
+      "peak_range_nm": [
+        3.485440107264234,
+        3.5212115068114906
+      ],
+      "ranking": [
+        {
+          "peak_abs_nm": 3.485440107264234,
+          "rank": 1,
+          "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a"
+        },
+        {
+          "peak_abs_nm": 3.496540994347102,
+          "rank": 2,
+          "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5"
+        },
+        {
+          "peak_abs_nm": 3.496540994347102,
+          "rank": 2,
+          "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932"
+        },
+        {
+          "peak_abs_nm": 3.496540994347102,
+          "rank": 2,
+          "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05"
+        },
+        {
+          "peak_abs_nm": 3.497720293820546,
+          "rank": 5,
+          "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf"
+        },
+        {
+          "peak_abs_nm": 3.498738013603593,
+          "rank": 6,
+          "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e"
+        },
+        {
+          "peak_abs_nm": 3.50224398195345,
+          "rank": 7,
+          "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec"
+        },
+        {
+          "peak_abs_nm": 3.503083057448006,
+          "rank": 8,
+          "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a"
+        },
+        {
+          "peak_abs_nm": 3.503429865910272,
+          "rank": 9,
+          "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520"
+        },
+        {
+          "peak_abs_nm": 3.5067259549479104,
+          "rank": 10,
+          "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e"
+        },
+        {
+          "peak_abs_nm": 3.5068028702458345,
+          "rank": 11,
+          "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256"
+        },
+        {
+          "peak_abs_nm": 3.507719825264052,
+          "rank": 12,
+          "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada"
+        },
+        {
+          "peak_abs_nm": 3.5212115068114906,
+          "rank": 13,
+          "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711"
+        }
+      ],
+      "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "target_m": [
+        0.454,
+        0.181,
+        0.024
+      ],
+      "unassessed_count": 0
+    },
+    {
+      "payload_kg": 0.0,
+      "peak_range_nm": [
+        2.366863393012612,
+        2.3938204491160686
+      ],
+      "ranking": [
+        {
+          "peak_abs_nm": 2.366863393012612,
+          "rank": 1,
+          "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a"
+        },
+        {
+          "peak_abs_nm": 2.371492434509367,
+          "rank": 2,
+          "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e"
+        },
+        {
+          "peak_abs_nm": 2.375476416745916,
+          "rank": 3,
+          "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a"
+        },
+        {
+          "peak_abs_nm": 2.3760483732571775,
+          "rank": 4,
+          "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520"
+        },
+        {
+          "peak_abs_nm": 2.379353408188098,
+          "rank": 5,
+          "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e"
+        },
+        {
+          "peak_abs_nm": 2.3793777913735434,
+          "rank": 6,
+          "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5"
+        },
+        {
+          "peak_abs_nm": 2.3793777913735434,
+          "rank": 6,
+          "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932"
+        },
+        {
+          "peak_abs_nm": 2.3793777913735434,
+          "rank": 6,
+          "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05"
+        },
+        {
+          "peak_abs_nm": 2.3794102553215772,
+          "rank": 9,
+          "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256"
+        },
+        {
+          "peak_abs_nm": 2.379850726333379,
+          "rank": 10,
+          "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf"
+        },
+        {
+          "peak_abs_nm": 2.380355323762209,
+          "rank": 11,
+          "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada"
+        },
+        {
+          "peak_abs_nm": 2.3829024453387646,
+          "rank": 12,
+          "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec"
+        },
+        {
+          "peak_abs_nm": 2.3938204491160686,
+          "rank": 13,
+          "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711"
+        }
+      ],
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ],
+      "unassessed_count": 0
+    },
+    {
+      "payload_kg": 0.125,
+      "peak_range_nm": [
+        2.9217830250273957,
+        2.9487380107391363
+      ],
+      "ranking": [
+        {
+          "peak_abs_nm": 2.9217830250273957,
+          "rank": 1,
+          "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a"
+        },
+        {
+          "peak_abs_nm": 2.925376119965309,
+          "rank": 2,
+          "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e"
+        },
+        {
+          "peak_abs_nm": 2.929927856264129,
+          "rank": 3,
+          "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a"
+        },
+        {
+          "peak_abs_nm": 2.9309641552801238,
+          "rank": 4,
+          "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520"
+        },
+        {
+          "peak_abs_nm": 2.9342513611463055,
+          "rank": 5,
+          "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e"
+        },
+        {
+          "peak_abs_nm": 2.934296540270358,
+          "rank": 6,
+          "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5"
+        },
+        {
+          "peak_abs_nm": 2.934296540270358,
+          "rank": 6,
+          "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932"
+        },
+        {
+          "peak_abs_nm": 2.934296540270358,
+          "rank": 6,
+          "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05"
+        },
+        {
+          "peak_abs_nm": 2.9343209077654846,
+          "rank": 9,
+          "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256"
+        },
+        {
+          "peak_abs_nm": 2.9347227670222367,
+          "rank": 10,
+          "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf"
+        },
+        {
+          "peak_abs_nm": 2.93526455686003,
+          "rank": 11,
+          "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada"
+        },
+        {
+          "peak_abs_nm": 2.937821634662834,
+          "rank": 12,
+          "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec"
+        },
+        {
+          "peak_abs_nm": 2.9487380107391363,
+          "rank": 13,
+          "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711"
+        }
+      ],
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ],
+      "unassessed_count": 0
+    },
+    {
+      "payload_kg": 0.25,
+      "peak_range_nm": [
+        3.4767026570421793,
+        3.503655572362205
+      ],
+      "ranking": [
+        {
+          "peak_abs_nm": 3.4767026570421793,
+          "rank": 1,
+          "seed_id": "b9364cdb4ee2152fe3b0190005b2e10d5407d44c4b1fae4a2771592e82b21f6a"
+        },
+        {
+          "peak_abs_nm": 3.4792598054212514,
+          "rank": 2,
+          "seed_id": "ca6b2bd9cca4009d3a3c8094c5fad262fb0ab9aea0ceea8944dafef3095cd40e"
+        },
+        {
+          "peak_abs_nm": 3.4843792957823427,
+          "rank": 3,
+          "seed_id": "e3a70e87e9d268c16cbde7e1a247f388437ef9730772085c395bb5c4ad64df1a"
+        },
+        {
+          "peak_abs_nm": 3.48587993730307,
+          "rank": 4,
+          "seed_id": "b0f9fe999a48c856ea3cc997e9fb75a7fc60239801703a6bbf6fb6ce76e96520"
+        },
+        {
+          "peak_abs_nm": 3.4891493141045125,
+          "rank": 5,
+          "seed_id": "702f7d2b5349592ba8a55f8a78e00a3d0ac4b74d2ce933bf6c7d4abd8851ec4e"
+        },
+        {
+          "peak_abs_nm": 3.4892152891671717,
+          "rank": 6,
+          "seed_id": "36a60c73764c8153fd777cf41b7f4df5a90320f0421276210ec72e7029a52ed5"
+        },
+        {
+          "peak_abs_nm": 3.4892152891671717,
+          "rank": 6,
+          "seed_id": "462e7ba72ae91d306f3f2059aab4667bff05ea5b20b09a7c0bde29cee0a52932"
+        },
+        {
+          "peak_abs_nm": 3.4892152891671717,
+          "rank": 6,
+          "seed_id": "50eaf103ef8a88d41a67415878db555acc6e284a4d7d8b901bbc6ba43120ff05"
+        },
+        {
+          "peak_abs_nm": 3.489231560209392,
+          "rank": 9,
+          "seed_id": "71534a63163cda0fb2faaefa83a3dac05fe3d57f14b82af112977c53ac931256"
+        },
+        {
+          "peak_abs_nm": 3.4895948077110943,
+          "rank": 10,
+          "seed_id": "508681d982b0f2574013fe8ddbff5dc87eb8138a99649379dbc0115beb534caf"
+        },
+        {
+          "peak_abs_nm": 3.4901737899578515,
+          "rank": 11,
+          "seed_id": "4e60e596836a650c47b7705fd092875ca863f414297c628d25cfc968af236ada"
+        },
+        {
+          "peak_abs_nm": 3.492740823986903,
+          "rank": 12,
+          "seed_id": "b3dd8c6ecb0b10c3e3169d9c070fa9479aa2936f21fc69982e1cc226b7eeb6ec"
+        },
+        {
+          "peak_abs_nm": 3.503655572362205,
+          "rank": 13,
+          "seed_id": "679e075ac74aa39fdfb668a194a70ca159220174e9cec13067eb92dc4a7c3711"
+        }
+      ],
+      "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "target_m": [
+        0.452,
+        0.183,
+        0.025
+      ],
+      "unassessed_count": 0
+    },
+    {
+      "payload_kg": 0.0,
+      "peak_range_nm": null,
+      "ranking": [],
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ],
+      "unassessed_count": 13
+    },
+    {
+      "payload_kg": 0.125,
+      "peak_range_nm": null,
+      "ranking": [],
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ],
+      "unassessed_count": 13
+    },
+    {
+      "payload_kg": 0.25,
+      "peak_range_nm": null,
+      "ranking": [],
+      "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ],
+      "unassessed_count": 13
+    }
+  ],
+  "tcp_local_center_m": [
+    0.0,
+    0.0,
+    0.0
+  ]
+}

@@ -1908,3 +1908,7 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Gravity loads linked to IK seed records
 
 [`embodiment-seed-gravity-v1.json`](embodiment-seed-gravity-v1.json) links each source seed/target row to a matched design hash and signed six-joint holding torque. It preserves 39 accepted static postures and marks all 13 outside-reach records unassessed. The archive uses zero payload and registered uniform-density gravity only; it is not a measured actuator dataset.
+
+## Payload and IK-seed paired rows
+
+[`embodiment-seed-payload-v1.json`](embodiment-seed-payload-v1.json) pairs each source seed/target posture with 0/125/250 g TCP-origin point loads. It retains signed six-joint holding torque, the load increment from zero, per-target rankings and all outside-reach nulls. These are 117 static model outputs from 39 reached postures, not independent physical trials.
