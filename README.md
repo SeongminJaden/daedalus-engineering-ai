@@ -2083,6 +2083,8 @@ The [active fallback segment](docs/physical_ai/embodiment.md#sampled-exact-stock
 
 A nested 9/17/33/65-pose exact-stock refinement keeps the same 6.229629 mm base-column/forearm endpoint witness across all 1,240 nonadjacent checks. This sampled stability does not certify clearance between poses; see the [refinement evidence](docs/physical_ai/embodiment.md#sampled-exact-stock-clearance-on-the-active-fallback-segment).
 
+The active fallback has also been replayed on paired 2/4 mm forearms using one shared 46.095 ms rigid-plant simulation. Both reach within 0.73 mm with no torque clipping; the 2 mm design lowers peak shoulder torque by 0.640 N·m. This is a two-update simulation after policy abstention, not learned policy motion or a physical result. See the [timed fallback evidence](docs/physical_ai/embodiment.md#timed-direct-ik-fallback-across-forearm-wall-gauges).
+
 
 A [nine-pose static load screen](docs/physical_ai/embodiment.md#static-structural-demand-across-the-sampled-fallback-segment) records thin-link stress, TCP displacement and six-axis holding demand along the fallback segment. Peak incremental root stress is 26.995 kPa and displacement is 0.4591 µm in this beam model. No allowables or rated actuator limits were supplied.
 

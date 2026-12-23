@@ -19481,3 +19481,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Replayed the registered seed-to-direct-IK fallback segment at 9, 17, 33 and 65 evenly spaced configurations. Adjacent stock pairs are excluded; all 1,240 sampled nonadjacent distances were positive. The minimum remained 6.22962923 mm between base column and forearm at the endpoint across all four nested schedules. Every coarser pose hash is present unchanged at the finer levels.
 - Denser sampling did not produce a smaller sampled gap, but the endpoint already witnesses the minimum at every level. This is finite, untimed evidence and does not establish a continuous-clearance bound or include hardware, mounts, fixtures, cables or a controller-executed route.
 - Focused tests passed (2 tests, 23.03 s), including byte-exact regeneration, nested schedules, pair classifications and witness consistency. Archive SHA-256: `97c20c2e1d7a387eca36308715ef04ffc05539a93b31cb618933a4c350b52fa5`.
+
+
+## 2026-12-23 — Timed fallback replay on paired forearm walls
+
+- Timed the existing direct-IK fallback after frozen-policy abstention using paired 2 and 4 mm walls, one shared rest-to-rest duration and matched per-design rigid plant/controller. The shared duration is 46.095 ms: twice the slower 21-sample inverse-dynamics minimum (23.048 ms). The plant runs at 800 Hz with explicit midpoint integration; feedback updates are at 40 Hz and the illustrative clamp is ±10 N·m.
+- Both designs pass the 1 mm terminal target tolerance after two updates, at 0.727809/0.729171 mm for 2/4 mm. There are no clipped commands or travel-limit failures. Peak shoulder torque is 3.010489/3.650964 N·m and peak elbow torque is 1.659194/1.829512 N·m. The thinner design reduces peak shoulder demand by 0.640475 N·m in this simulated path.
+- No new policy inference occurred. This is a newly authored timing simulation on the fallback, not a physical trial, collision-safe path or flexible-structure result. It uses 2700 kg/m³ dynamics density, no payload and no external wrench; previous beam archives use a different material density and are not coupled to this plant.
+- Focused tests passed (2 tests, 6.52 s), including exact archive replay, paired command timing, limit checks and an incompatible-duration control. Archive SHA-256: `c089890f6509bbb577911b33173de58f6dbde5bad8c51ce98a6f89c0e3a284a7`.

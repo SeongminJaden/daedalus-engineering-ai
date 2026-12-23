@@ -1,0 +1,293 @@
+{
+  "schema": "daedalus.arch_fallback_wall_feedback.v1",
+  "sources": {
+    "embodiment-arch-probe-active-fallback-v1.json": "7918464c6f33c2dc121fe5454d722f1833d04b97bee1c88f2d1d69314623bf54",
+    "embodiment-arch-fallback-wall-samples-v1.json": "1ee271b4a43e566d0b1c3613ad9efc033f38872d98be7bdfff421a197f29c12b",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0"
+  },
+  "task": {
+    "family": "arch",
+    "split": "held_out",
+    "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+    "xyz_m": [
+      [
+        0.45,
+        0.18,
+        0.02
+      ],
+      [
+        0.455,
+        0.186,
+        0.029
+      ],
+      [
+        0.46,
+        0.186,
+        0.036
+      ],
+      [
+        0.465,
+        0.18,
+        0.041
+      ]
+    ]
+  },
+  "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+  "target_sha256": "a2f6c39d1985e40d00a42fe479a049790a46df7c0bfbfdee4d7d5cc9ac0fe968",
+  "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+  "policy_contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+  "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+  "mode": "direct_ik",
+  "policy_command": null,
+  "hull_violation_m": 0.009475640104105065,
+  "reference": {
+    "rows": [
+      {
+        "retained_q_rad": [
+          -0.06270679071396251,
+          -1.0871133994242017,
+          1.7517929746983485,
+          -0.008155362308561565,
+          -0.35424835435196317,
+          7.156181107203477e-19
+        ],
+        "goal_m": [
+          0.45479052060722003,
+          0.18610769485210427,
+          0.029068939903898437
+        ],
+        "passes": true
+      },
+      {
+        "retained_q_rad": [
+          -0.0568940985511983,
+          -1.1148086507510975,
+          1.7848252752446032,
+          -0.007396302485473315,
+          -0.3517774091404556,
+          9.44994200433785e-19
+        ],
+        "goal_m": [
+          0.449,
+          0.186,
+          0.026
+        ],
+        "passes": true
+      }
+    ]
+  },
+  "reference_sha256": "d699021751da202f9b7d78df6f96e1acf68b6bc63d1adb7155a605a96e203725",
+  "duration_s": 0.04609536139893847,
+  "cases": [
+    {
+      "wall_mm": 2,
+      "design_sha256": "cdcd824f1fe9756dbc9b8c782f862a88262f4f15daf8e4b1cbacfa44957dc0eb",
+      "retiming": {
+        "status": "bounded",
+        "minimum_common_segment_s": 0.01972709766762319,
+        "maximum_common_segment_s": null,
+        "witness": [
+          0,
+          16,
+          1
+        ],
+        "boundary_nm": 9.999999999999956,
+        "one_percent_shorter_nm": 10.165543372419926
+      },
+      "feedback": {
+        "sites": [
+          {
+            "site": 0,
+            "time_s": 0.0,
+            "error_m": 0.0,
+            "passes": true
+          },
+          {
+            "site": 1,
+            "time_s": 0.04609536139893847,
+            "error_m": 0.0007278091313340541,
+            "passes": true
+          }
+        ],
+        "failure": null,
+        "passes_all": true,
+        "commands": [
+          {
+            "time_s": 0.0,
+            "requested_nm": [
+              0.668763198639042,
+              0.8404426452607563,
+              1.6591944496379234,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "applied_nm": [
+              0.668763198639042,
+              0.8404426452607563,
+              1.6591944496379234,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "clipped": false
+          },
+          {
+            "time_s": 0.025,
+            "requested_nm": [
+              -0.7317105311274993,
+              3.0104890085006564,
+              0.5007135796502417,
+              -0.035213162783731586,
+              0.14897463559642218,
+              -0.000268727746077166
+            ],
+            "applied_nm": [
+              -0.7317105311274993,
+              3.0104890085006564,
+              0.5007135796502417,
+              -0.035213162783731586,
+              0.14897463559642218,
+              -0.000268727746077166
+            ],
+            "clipped": false
+          }
+        ],
+        "clipped_commands": 0,
+        "peak_absolute_requested_nm": [
+          0.7317105311274993,
+          3.0104890085006564,
+          1.6591944496379234,
+          0.035213162783731586,
+          0.24017285534058894,
+          0.000268727746077166
+        ],
+        "peak_absolute_applied_nm": [
+          0.7317105311274993,
+          3.0104890085006564,
+          1.6591944496379234,
+          0.035213162783731586,
+          0.24017285534058894,
+          0.000268727746077166
+        ]
+      }
+    },
+    {
+      "wall_mm": 4,
+      "design_sha256": "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68",
+      "retiming": {
+        "status": "bounded",
+        "minimum_common_segment_s": 0.023047680699469233,
+        "maximum_common_segment_s": null,
+        "witness": [
+          0,
+          16,
+          1
+        ],
+        "boundary_nm": 9.999999999999824,
+        "one_percent_shorter_nm": 10.159773657940363
+      },
+      "feedback": {
+        "sites": [
+          {
+            "site": 0,
+            "time_s": 0.0,
+            "error_m": 0.0,
+            "passes": true
+          },
+          {
+            "site": 1,
+            "time_s": 0.04609536139893847,
+            "error_m": 0.0007291710213006826,
+            "passes": true
+          }
+        ],
+        "failure": null,
+        "passes_all": true,
+        "commands": [
+          {
+            "time_s": 0.0,
+            "requested_nm": [
+              0.7227937584595803,
+              0.8061210619854804,
+              1.8295119417741184,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "applied_nm": [
+              0.7227937584595803,
+              0.8061210619854804,
+              1.8295119417741184,
+              0.031274606091716894,
+              0.24017285534058894,
+              0.0002538949638120149
+            ],
+            "clipped": false
+          },
+          {
+            "time_s": 0.025,
+            "requested_nm": [
+              -0.7919312389983715,
+              3.6509643186802787,
+              0.5760017243225194,
+              -0.03521123531248323,
+              0.14897200227392376,
+              -0.00026866765430129516
+            ],
+            "applied_nm": [
+              -0.7919312389983715,
+              3.6509643186802787,
+              0.5760017243225194,
+              -0.03521123531248323,
+              0.14897200227392376,
+              -0.00026866765430129516
+            ],
+            "clipped": false
+          }
+        ],
+        "clipped_commands": 0,
+        "peak_absolute_requested_nm": [
+          0.7919312389983715,
+          3.6509643186802787,
+          1.8295119417741184,
+          0.03521123531248323,
+          0.24017285534058894,
+          0.00026866765430129516
+        ],
+        "peak_absolute_applied_nm": [
+          0.7919312389983715,
+          3.6509643186802787,
+          1.8295119417741184,
+          0.03521123531248323,
+          0.24017285534058894,
+          0.00026866765430129516
+        ]
+      }
+    }
+  ],
+  "protocol": {
+    "gains": [
+      36,
+      12
+    ],
+    "control_hz": 40,
+    "plant_hz": 800,
+    "integration": "explicit midpoint",
+    "feedforward": "hold-end position targeted",
+    "initial_velocity_rad_s": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "torque_cap_nm": 10,
+    "target_tolerance_m": 0.001,
+    "payload_kg": 0,
+    "dynamics_density_kg_m3": 2700,
+    "timing": "Twice the slower 21-sample inverse-dynamics minimum, subject to both upper bounds."
+  },
+  "scope": "Authored timing for a previously untimed supervisory direct-IK fallback. A common joint quintic starts from the archived seed at rest. Geometry is matched between each plant and controller. The existing dynamics density is 2700 kg/m\u00b3; prior static beam records use 2670 kg/m\u00b3. No external tool wrench, contact, flexible-plant response, hardware or new policy inference."
+}
