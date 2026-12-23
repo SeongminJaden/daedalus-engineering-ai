@@ -19606,3 +19606,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All six runs pass their final target within 5 mm and all 168 recorded states pass modeled joint limits and the static holding screen. Both teacher and clone miss intermediate 5 mm checks on 14/28 short-arm, 19/28 nominal and 20/28 long-arm samples. The clone’s achieved-state input displacement falls outside its checkpoint training hull on 83/84 ticks.
 - This is a closed-loop kinematic simulation with static gravity checks, not a dynamic actuator plant, held-out evaluation or hardware result. High outside-hull frequency and repeated intermediate misses remain explicit failures despite terminal success.
 - Three focused adapter/rollout tests pass (1.41 s), including byte-exact trace reproduction, parity of all 84 teacher ticks with the existing rollout, independent clone action checks and malformed-input rejection. Archive SHA-256: `54a3d7ddba735cff3b1c0c7b96ec7560f1ba15c19837f43e5cc5992e12ce93f1`.
+
+
+## 2026-12-24 — Frozen-clone training-hull abstention gate
+
+- Added a versioned convex-hull runtime check using only hash-verified training displacement inputs. Requests outside the hull return explicit abstention before clone inference; an in-hull request uses the original frozen response. The supervisor sends abstentions to the gain-one target and deterministic position IK, labeled separately from learned output.
+- On the same inspection-stair development task, the gate abstains on 83/84 requests; only the nominal arm at 1.10 s invokes the clone. Gated terminal errors are 4.898/4.897/2.450 mm for short/nominal/long arms. The intermediate failed-tick sets are unchanged from teacher and ungated controls (14/28, 19/28, 20/28). All gated states pass joint limits and the illustrative static gravity screen.
+- This prevents out-of-hull clone commands in the recorded run but does not improve intermediate tracking. It is one synthetic development family, not a safety certificate, held-out result, dynamic actuator or hardware evidence.
+- Three focused tests passed (0.97 s), including exact byte regeneration, hull-boundary parity and a guard proving abstention occurs before inference. Archive SHA-256: `8b14489b903f25b3e5ca241e858c87e54db754cc0dd5c2fba7ac2a189bac400e`.

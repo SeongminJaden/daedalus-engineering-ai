@@ -1846,3 +1846,8 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Frozen behavior-clone rollout traces
 
 [`embodiment-demo-clone-rollout-v1.json`](embodiment-demo-clone-rollout-v1.json) records paired gain-one teacher and frozen-checkpoint behavior-clone feedback on the permitted inspection-stair development demonstration. Rows preserve the source observation, checkpoint adapter request/response, design hash, current and achieved FK state, per-joint velocity-clipped IK command, static holding torque, training-displacement-hull flag and goal result. All run variants share the same development trajectory group; this is one synthetic task family, not a new held-out benchmark.
+
+
+## Frozen-clone training-hull gate traces
+
+[`embodiment-demo-clone-gate-v1.json`](embodiment-demo-clone-gate-v1.json) stores each versioned domain decision, signed facet distance, request digest and either the unchanged clone response or an explicit null abstention. It links the training archive, frozen checkpoint contract, source demonstration and paired teacher/ungated controls. The deterministic IK fallback after abstention is separately labeled and is not policy output. The archive is development-family synthetic evidence only; the finite training hull is not a safety certificate. Reproduce it with `python -m projects.manipulator.embodiment_demo_clone_gate`.
