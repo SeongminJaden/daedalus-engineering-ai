@@ -2019,3 +2019,6 @@ A [base load-path readiness audit](docs/physical_ai/embodiment.md#readiness-chec
 
 
 A [shoulder-bridge geometry concept](docs/physical_ai/embodiment.md#shoulder-bridge-concept-for-the-archived-base) closes the current CAD gap at three tested base heights with no sampled forearm overlap. Its mount and strength are unassessed.
+
+
+The broader [all-stock collision screen](docs/physical_ai/embodiment.md#full-stock-collision-screen-rejects-the-bridge-concept) rejects that bridge concept: it intersects the upper arm at every tested 90/130 mm endpoint and most 171.5625 mm endpoints.

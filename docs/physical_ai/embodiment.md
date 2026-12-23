@@ -4211,3 +4211,8 @@ Before calculating how the resized base changes TCP lateral compliance, the regi
 ### Shoulder bridge concept for the archived base
 
 A parameterized **10 × 10 mm** rectangular bridge spans the current shoulder-to-stock gap while keeping the shoulder center fixed. Its foot is centered on the stock top face and contacts 50 mm² in the CAD model; its tip meets the shoulder center. The required span is 105, 85 and 64.21875 mm at base heights 90, 130 and 171.5625 mm. Across 32 recorded route endpoints per height, OpenCascade reports no common volume with the forearm and minimum separations of 70.228, 83.639 and 99.783 mm. This is a geometry concept only: the foot partly overhangs the proximal stock edge, and mounting, strength, restraint, other-body clearance and swept motion are not qualified. See the [bridge archive](embodiment-arch-shoulder-bridge-v1.json).
+
+
+### Full-stock collision screen rejects the bridge concept
+
+The forearm-only bridge check was too narrow for design decisions. Comparing the 10 × 10 mm bridge with all six registered link stocks at every endpoint finds upper-arm intersection at 32/32 occurrences for 90 mm and 130 mm bases, and 26/32 at 171.5625 mm. Peak common volume is 930.61 mm³. The forearm, wrist bodies and tool flange clear in these endpoint checks; six joint housings and a separate pedestal have no registered solids. Across 576 bridge-to-stock pairs there are 90 overlaps, 96 intended zero-gap base contacts and 390 positive gaps; minimum positive gap is 0.333 mm. The tested bridge therefore fails the upper-arm collision screen at all three heights. No swept-motion conclusion follows. See the [all-stock archive](embodiment-arch-shoulder-bridge-links-v1.json).

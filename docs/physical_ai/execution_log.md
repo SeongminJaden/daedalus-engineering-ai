@@ -19231,3 +19231,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added a synthetic 10 × 10 mm rectangular adapter bridge from the base-stock top face to the unchanged shoulder center. The required spans are 105, 85 and 64.21875 mm for 90, 130 and 171.5625 mm base heights. Foot contact with modeled stock is 50 mm²; half the foot projects past the proximal stock edge.
 - OpenCascade found zero common volume with the forearm across 32 recorded endpoint occurrences per height; minimum separations were 70.22780516, 83.63901887 and 99.78277850 mm respectively. This screens only forearm endpoint geometry. No claims about mounting, strength, base restraint, other bodies or swept motion.
 - Two focused tests passed, including independent CAD contact/center checks and byte-exact archive regeneration. Archive SHA-256: `6e91a45c08870e8feb2c011d605c8771c610336c9e5dcfbf778abad2a8740ff1`. No beta/cloud operation.
+
+
+## 2026-12-23 — Full-stock rejection of shoulder bridge concept
+
+- Expanded the previous forearm-only screen to all six registered link stocks at 32 route endpoint occurrences per base height. The 10 × 10 mm bridge intersects upper-arm stock at 32/32 endpoints for 90 mm, 32/32 for 130 mm and 26/32 for 171.5625 mm. Peak common volume is 930.61378192 mm³. The bridge concept fails at every height.
+- Across 576 checks, 90 overlap, 96 are intentional zero-gap base contacts and 390 have positive gaps; the smallest positive gap is 0.33261639 mm. Forearm, wrist bodies and tool flange clear at all endpoints. Joint housings and a separate pedestal have no registered solid; swept motion remains unassessed.
+- Two focused tests passed, including byte-exact archive regeneration and forearm parity. Archive SHA-256: `75838a94c2b28d3b4835eeff7b788fc6d6090227c18b4e2ea5b284221e22a201`. No beta/cloud operation.
