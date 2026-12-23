@@ -1,0 +1,528 @@
+{
+  "cases": [
+    {
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "intervals": [
+        {
+          "interval": 0,
+          "knot_status": [
+            "accepted",
+            "accepted"
+          ],
+          "trace_hashes_by_kg": {
+            "0.0": "c86efdf19d0aa81e8885bd7c46d5c028e6e64dc4edfb037bb979c5baf3caba1c",
+            "0.125": "6410131a4825112665ace648aa4ccf8f1d67baa4c7ff4a1704b0141c1b38ba38",
+            "0.25": "20d1162bfcd863f85a9bb8dcd3d4f5859085bdd10f02c9a53b4b7bec6352e09a"
+          }
+        },
+        {
+          "interval": 1,
+          "knot_status": [
+            "accepted",
+            "accepted"
+          ],
+          "trace_hashes_by_kg": {
+            "0.0": "cd4bc46ee4f5597372b0696c3bfef2dd3dbb608ceb82661d91043234940a95b4",
+            "0.125": "e1b4fe027bd20b91dd553dc965b9c286ea275066fb96668dc335b884e70e7f49",
+            "0.25": "ad2bbb39edc78ef2b295fab3535bda35998c19cbfa76699eb12dcdf1d8ae1680"
+          }
+        },
+        {
+          "interval": 2,
+          "knot_status": [
+            "accepted",
+            "accepted"
+          ],
+          "trace_hashes_by_kg": {
+            "0.0": "84f204b2097c8ccd663e170ce318d2d5700a33330a686528c31ee8ad3acd8fd5",
+            "0.125": "45b7f243cf29a2792607784c5e1de6dbf8d51b38a9cd8faae12fb85bd58233fa",
+            "0.25": "ad59ec84d19817e552041109a8f94994eede654b192df06016806c3f9c848cc3"
+          }
+        }
+      ],
+      "joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+      "metrics_by_kg": {
+        "0.0": {
+          "count": 771,
+          "max_projection_error_nm": 2.8632651805082787e-13,
+          "peaks": {
+            "peak_stress_pa": {
+              "corner_stress_pa": [
+                -54507.55234777028,
+                -74320.67873633553,
+                60483.07854492804,
+                40669.95215636279
+              ],
+              "elbow_projection_error_nm": 1.9872992140790302e-14,
+              "fraction": 0.796875,
+              "interval": 0,
+              "peak_stress_pa": 74320.67873633553,
+              "root_force_n": [
+                -6.1992448857505575,
+                -5.014928875067692,
+                0.6370553162991831
+              ],
+              "root_moment_nm": [
+                0.0007891422978582897,
+                -0.13725688601938757,
+                -0.9774510267561739
+              ],
+              "time_s": 0.27890624999999997,
+              "tip_displacement_m": 1.986867104873883e-07,
+              "tip_local_m": [
+                0.0,
+                -1.9293620237436402e-07,
+                4.7455565929169125e-08
+              ]
+            },
+            "tip_displacement_m": {
+              "corner_stress_pa": [
+                -65637.33319301048,
+                -71966.94056468247,
+                60329.84013894061,
+                54000.23276726863
+              ],
+              "elbow_projection_error_nm": 4.440892098500626e-16,
+              "fraction": 0.8125,
+              "interval": 2,
+              "peak_stress_pa": 71966.94056468247,
+              "root_force_n": [
+                -5.213420990732352,
+                -5.7449018595973245,
+                0.22935933309368026
+              ],
+              "root_moment_nm": [
+                -0.004870220211688712,
+                -0.043848819238464946,
+                -1.0707545645678063
+              ],
+              "time_s": 1.2468750000000002,
+              "tip_displacement_m": 2.0946910633763792e-07,
+              "tip_local_m": [
+                0.0,
+                -2.0895737640181467e-07,
+                1.4632886152738388e-08
+              ]
+            }
+          },
+          "response_trace_sha256": "f6510724cf173280918fcbe4fd02d15894323dbf5dcd62f0fcdab981bf899d81"
+        },
+        "0.125": {
+          "count": 771,
+          "max_projection_error_nm": 2.864375403532904e-13,
+          "peaks": {
+            "peak_stress_pa": {
+              "corner_stress_pa": [
+                -74658.03308642849,
+                -103079.9226968825,
+                87025.12854744097,
+                58603.23893698696
+              ],
+              "elbow_projection_error_nm": 1.9984014443252818e-14,
+              "fraction": 0.796875,
+              "interval": 0,
+              "peak_stress_pa": 103079.9226968825,
+              "root_force_n": [
+                -7.192547778949808,
+                -5.853965525330991,
+                0.75957387689352
+              ],
+              "root_moment_nm": [
+                0.00220949723058041,
+                -0.19689472454832485,
+                -1.37434998939766
+              ],
+              "time_s": 0.27890624999999997,
+              "tip_displacement_m": 2.921461580531056e-07,
+              "tip_local_m": [
+                0.0,
+                -2.834160141381591e-07,
+                7.088540466999512e-08
+              ]
+            },
+            "tip_displacement_m": {
+              "corner_stress_pa": [
+                -89752.84049051724,
+                -98387.88153553693,
+                84885.88011081712,
+                76250.83906579742
+              ],
+              "elbow_projection_error_nm": 2.220446049250313e-16,
+              "fraction": 0.8125,
+              "interval": 2,
+              "peak_stress_pa": 98387.88153553693,
+              "root_force_n": [
+                -6.048896638274481,
+                -6.681789435266527,
+                0.27489107702232624
+              ],
+              "root_moment_nm": [
+                -0.00950752607609986,
+                -0.05981988007571728,
+                -1.4844756954368359
+              ],
+              "time_s": 1.2468750000000002,
+              "tip_displacement_m": 3.03208142232367e-07,
+              "tip_local_m": [
+                0.0,
+                -3.0250494031602676e-07,
+                2.0638279976789854e-08
+              ]
+            }
+          },
+          "response_trace_sha256": "38d66416b355375cd95c56330c2c3de1945df264cd9d6fa3cdd8cecb612e667d"
+        },
+        "0.25": {
+          "count": 771,
+          "max_projection_error_nm": 2.8621549574836536e-13,
+          "peaks": {
+            "peak_stress_pa": {
+              "corner_stress_pa": [
+                -94808.51382508673,
+                -131839.16665742948,
+                113567.17854995391,
+                76536.52571761116
+              ],
+              "elbow_projection_error_nm": 1.9539925233402755e-14,
+              "fraction": 0.796875,
+              "interval": 0,
+              "peak_stress_pa": 131839.16665742948,
+              "root_force_n": [
+                -8.185850672149057,
+                -6.693002175594289,
+                0.8820924374878568
+              ],
+              "root_moment_nm": [
+                0.0036298521633024855,
+                -0.2565325630772622,
+                -1.771248952039146
+              ],
+              "time_s": 0.27890624999999997,
+              "tip_displacement_m": 3.856079015872818e-07,
+              "tip_local_m": [
+                0.0,
+                -3.738958259019541e-07,
+                9.431524341082112e-08
+              ]
+            },
+            "tip_displacement_m": {
+              "corner_stress_pa": [
+                -113851.31190940473,
+                -124824.09092853521,
+                109453.97109184798,
+                98481.1920727175
+              ],
+              "elbow_projection_error_nm": 1.1324274851176597e-14,
+              "fraction": 0.80859375,
+              "interval": 2,
+              "peak_stress_pa": 124824.09092853521,
+              "root_force_n": [
+                -6.885813686835875,
+                -7.61799028959015,
+                0.3211907878295267
+              ],
+              "root_moment_nm": [
+                -0.014112066873502032,
+                -0.07601473132548783,
+                -1.8981544535861152
+              ],
+              "time_s": 1.2447265625000001,
+              "tip_displacement_m": 3.9694926922655104e-07,
+              "tip_local_m": [
+                0.0,
+                -3.9604852762435244e-07,
+                2.6726131520956552e-08
+              ]
+            }
+          },
+          "response_trace_sha256": "4b10cf4cfdfad318f2089a8c01d878b9bf6d0748710cac0d0ba5c1a0a4573344"
+        }
+      },
+      "section": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.14546153846153848,
+        "mass_kg": 0.35190055384615393,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      }
+    },
+    {
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "intervals": [
+        {
+          "interval": 0,
+          "knot_status": [
+            "accepted",
+            "accepted"
+          ],
+          "trace_hashes_by_kg": {
+            "0.0": "0402d2c5d207bbb106dff2fe9b553d4a74b2e9327092ff42f9912dc1dc4bc935",
+            "0.125": "d29df3dea171b41ab6b822b2c7a26a8db248ec39c36d95522ef1e2fefd894d00",
+            "0.25": "8f49761636b725c7b95a026324208081e7bf3c7f0b0945e2fd406cf3799f718e"
+          }
+        },
+        {
+          "interval": 1,
+          "knot_status": [
+            "accepted",
+            "accepted"
+          ],
+          "trace_hashes_by_kg": {
+            "0.0": "6ec1613bab4302ad4dc8990e4dbb3626ed5444b70c74b2a0e3c94ef529fd3279",
+            "0.125": "030614d7454834a773101e2171dfa7eb851ce91ca812a8bc321cc6027302f202",
+            "0.25": "09995249a8fb5f31c2981debb0190f211cc94d90b451ea1ebd9b4eb3b796b336"
+          }
+        },
+        {
+          "interval": 2,
+          "knot_status": [
+            "accepted",
+            "accepted"
+          ],
+          "trace_hashes_by_kg": {
+            "0.0": "8a5e43be21085d07c7b4036b545c30f6d2f9ac4af897f463f3e3005531816106",
+            "0.125": "ac393139d470fa0c03f537b23ee9577ba8a9455a8e3d336c053e7cd26e9bafed",
+            "0.25": "93a544bd3883e356752f71e5cb55bf29ec77114328909c0c9ae288b201bcf163"
+          }
+        }
+      ],
+      "joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "metrics_by_kg": {
+        "0.0": {
+          "count": 771,
+          "max_projection_error_nm": 3.306244167333716e-13,
+          "peaks": {
+            "peak_stress_pa": {
+              "corner_stress_pa": [
+                -60247.36346858629,
+                -81930.81380328233,
+                67258.36809330653,
+                45574.91775861049
+              ],
+              "elbow_projection_error_nm": 1.1324274851176597e-14,
+              "fraction": 0.796875,
+              "interval": 0,
+              "peak_stress_pa": 81930.81380328233,
+              "root_force_n": [
+                -6.573255678069159,
+                -5.327391525472148,
+                0.6608941757056483
+              ],
+              "root_moment_nm": [
+                0.0007269452314142798,
+                -0.15021369231329806,
+                -1.083832719804506
+              ],
+              "time_s": 0.27890624999999997,
+              "tip_displacement_m": 2.783382991499664e-07,
+              "tip_local_m": [
+                0.0,
+                -2.7042940165317486e-07,
+                6.587979580419177e-08
+              ]
+            },
+            "tip_displacement_m": {
+              "corner_stress_pa": [
+                -72087.25072601777,
+                -79084.6262535311,
+                66548.84686490448,
+                59551.47133739116
+              ],
+              "elbow_projection_error_nm": 6.661338147750939e-15,
+              "fraction": 0.8125,
+              "interval": 2,
+              "peak_stress_pa": 79084.6262535311,
+              "root_force_n": [
+                -5.616029166104721,
+                -6.0274331006567605,
+                0.2379335203374842
+              ],
+              "root_moment_nm": [
+                -0.00497793300160323,
+                -0.04847483210772059,
+                -1.1784437991488639
+              ],
+              "time_s": 1.2468750000000002,
+              "tip_displacement_m": 2.915806438087189e-07,
+              "tip_local_m": [
+                0.0,
+                -2.908577749781706e-07,
+                2.0518932200650142e-08
+              ]
+            }
+          },
+          "response_trace_sha256": "9cc261056c06430b76d97be6ab6dfa9c99162afb22bbdf4d2626f07b2dc24117"
+        },
+        "0.125": {
+          "count": 771,
+          "max_projection_error_nm": 3.306244167333716e-13,
+          "peaks": {
+            "peak_stress_pa": {
+              "corner_stress_pa": [
+                -81231.1525610447,
+                -111872.84563546797,
+                94986.90530315996,
+                64345.21222873669
+              ],
+              "elbow_projection_error_nm": 1.1324274851176597e-14,
+              "fraction": 0.796875,
+              "interval": 0,
+              "peak_stress_pa": 111872.84563546797,
+              "root_force_n": [
+                -7.564901268873985,
+                -6.168121611117851,
+                0.7833431653767473
+              ],
+              "root_moment_nm": [
+                0.0022119426633548656,
+                -0.21227257583055947,
+                -1.497900483327837
+              ],
+              "time_s": 0.27890624999999997,
+              "tip_displacement_m": 4.031431049080005e-07,
+              "tip_local_m": [
+                0.0,
+                -3.9127395240688337e-07,
+                9.710333260377347e-08
+              ]
+            },
+            "tip_displacement_m": {
+              "corner_stress_pa": [
+                -97087.06315457985,
+                -106533.22946615615,
+                92103.23233512645,
+                82657.06602355016
+              ],
+              "elbow_projection_error_nm": 1.1102230246251565e-14,
+              "fraction": 0.80859375,
+              "interval": 2,
+              "peak_stress_pa": 106533.22946615615,
+              "root_force_n": [
+                -6.464638714701305,
+                -6.952842332803629,
+                0.2840316904762468
+              ],
+              "root_moment_nm": [
+                -0.009648822339036625,
+                -0.06543900984230772,
+                -1.6081679624079677
+              ],
+              "time_s": 1.2447265625000001,
+              "tip_displacement_m": 4.1629830257245274e-07,
+              "tip_local_m": [
+                0.0,
+                -4.1531040464504477e-07,
+                2.866259789821201e-08
+              ]
+            }
+          },
+          "response_trace_sha256": "79d2d93940582e82d664ab76b225a4f769e60a3e2a5fdd0ad9fce8dbe6d49df1"
+        },
+        "0.25": {
+          "count": 771,
+          "max_projection_error_nm": 3.306244167333716e-13,
+          "peaks": {
+            "peak_stress_pa": {
+              "corner_stress_pa": [
+                -102214.94165350308,
+                -141814.8774676536,
+                122715.4425130134,
+                83115.50669886288
+              ],
+              "elbow_projection_error_nm": 1.1324274851176597e-14,
+              "fraction": 0.796875,
+              "interval": 0,
+              "peak_stress_pa": 141814.8774676536,
+              "root_force_n": [
+                -8.556546859678809,
+                -7.0088516967635535,
+                0.9057921550478464
+              ],
+              "root_moment_nm": [
+                0.003696940095295413,
+                -0.2743314593478208,
+                -1.9119682468511683
+              ],
+              "time_s": 0.27890624999999997,
+              "tip_displacement_m": 5.279518412604609e-07,
+              "tip_local_m": [
+                0.0,
+                -5.121185031605919e-07,
+                1.283268694033552e-07
+              ]
+            },
+            "tip_displacement_m": {
+              "corner_stress_pa": [
+                -122098.20567261342,
+                -133973.20534651805,
+                117651.31551038091,
+                105776.31583647626
+              ],
+              "elbow_projection_error_nm": 1.1102230246251565e-14,
+              "fraction": 0.80859375,
+              "interval": 2,
+              "peak_stress_pa": 133973.20534651805,
+              "root_force_n": [
+                -7.312206646589441,
+                -7.878795355254222,
+                0.3295145231334248
+              ],
+              "root_moment_nm": [
+                -0.014329277159921364,
+                -0.08226493107428383,
+                -2.037934863261101
+              ],
+              "time_s": 1.2447265625000001,
+              "tip_displacement_m": 5.410190307057682e-07,
+              "tip_local_m": [
+                0.0,
+                -5.397697148060233e-07,
+                3.674570130006027e-08
+              ]
+            }
+          },
+          "response_trace_sha256": "4daa319a2782eab6f9772c8700a1189a076fda7f176fbdf411d61d9122795117"
+        }
+      },
+      "section": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.16546153846153847,
+        "mass_kg": 0.4002845538461539,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      }
+    }
+  ],
+  "demo_id": "inspection-stair-development-001",
+  "density_kg_m3": 2700.0,
+  "grid_points_per_interval": 257,
+  "knots_sha256": "4169fed422e00c7a945adb06247bb62d08c564923d552a6995d684d9f764e967",
+  "schema": "daedalus.demo_pose_beam.v1",
+  "scope": "Equivalent-static clamped forearm response to prescribed rigid joint quintics.\n\nThe uniform hollow beam carries its own distributed gravity and rigid translational\nand rotary inertia, plus downstream rigid bodies and a TCP point mass. Independent\ninstantaneous equilibria give axial-plus-biaxial root corner stress and transverse\nforearm-end deflection. No root compliance, vibration, material allowable, stress\nconcentration or deformation feedback is assessed. Displacement is at the forearm tip.\n",
+  "sources": {
+    "embodiment-demo-development-v1.json": "0cbea2f36b1b6123055970db473605ea24af762bc9423aa1aab9ca5491ec0259",
+    "embodiment-demo-pose-dynamics-v1.json": "3eb108af74c7cfe02878938148534e95406dd73703e2592220bd2c9d3cddce84",
+    "embodiment-demo-pose-payload-v1.json": "2973a9623c076ad9084c81c602a95700cc70ad043b50bde79758901af70cec99",
+    "embodiment-demo-pose-schedule-v1.json": "383b8bba5b582a3873c3178e8384198a7fbdd71dbbc3b033ebd517c4b04caff0"
+  },
+  "split": "development",
+  "tcp_local_center_m": [
+    0.0,
+    0.0,
+    0.0
+  ]
+}
