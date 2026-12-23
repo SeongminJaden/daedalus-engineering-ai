@@ -19114,3 +19114,11 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 - Reused the 16 local corrected-TCP waypoint states and 0.20 rad correction paths for fixed first-setpoint and fresh-inference modes. Each wall/mode sample comprises the same 16 entry states and 93 updates (109 configurations); all 16 waypoint goals pass in both modes.
 - Under the existing 1 N·m base-frame free couple, peak 2/3/4 mm wall stress is 112.399/78.592/61.834 kPa (fixed setpoint) versus 112.415/78.603/61.843 kPa (fresh inference). Peak TCP displacement is identical by mode: 2.466/1.723/1.355 µm, at a shared entry pose. Max stress occurs on the nominal arm at target four after update four.
 - Two focused tests pass (1.30 s); regenerated archive matches byte-for-byte. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_path_load`; archive SHA-256 `2b3994cf46bf25acf1470758eda33aad927f1a2ee960c4c35c57b242898dfc24`. Static linear beam model only; no dynamic, compliance-feedback, strength or hardware claim.
+
+
+## 2026-12-23 KST 16:19 — Offset wrench over held-out TCP correction paths
+
+- Transferred the registered tool-frame wrench (−1 N along Y at +20 mm Z from TCP and +0.05 N·m about +X) to all archived fixed-setpoint and fresh-inference correction states across 2/3/4 mm forearm walls. Preserved design and motion lineage; all 654 joint-state samples matched the source archive.
+- Across both modes, maximum sampled peak stress was 49.4156/34.5364/27.1607 kPa and peak TCP displacement was 0.8533/0.5964/0.4691 µm for 2/3/4 mm. The same wall ordering held in all 32 paired comparisons. Incremental static beam calculation only; no material allowable, dynamic, physical or hardware conclusion.
+- Three focused tests passed in 2.10 s, including equivalent-force/couple mapping at TCP, direct root moment balance and every archived state. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_path_wrench`; archive SHA-256 `53a187c3c3525a9dac07012584651f1574e5d73661034f43d5502a642522a117`.
+- AeroPyle read-only refresh: 231 Monthly, 0 Accumulated; 18 reports. The new 3DGS Editor generic-error report is still New with no reply. No editor retry, upload, job or credit debit. The APP 100-credit allocation remains protected; host approval remains unverified.
