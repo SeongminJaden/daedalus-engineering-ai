@@ -19025,3 +19025,10 @@ Jobs still lists #646 as DRAFT without a visible quote; #619 is the latest compl
 - The unshifted gaps were 1.00248977, 1.00648495 and 1.01048013 mm. Shifted gaps were 0.99848977, 1.00248495 and 1.00648013 mm. All six measurements had zero common volume; every gap remained above the conservative 0.997484945 mm lower bound. The low-height shifted geometry is separated but misses the illustrative 1 mm threshold by 0.00151023 mm.
 - The archive stores the pose/design digests and the actual signed translations. Focused regression passed: `.venv/bin/python -m pytest tests/test_embodiment_pose_clearance_witness.py -q` (1 passed).
 - Scope is one pair at one fixed pose and three height values. The rigid translations do not model uniform stock dilation or real manufacturing error; no other pair, new IK state or between-knot clearance is established.
+
+## 2026-12-23 KST 13:39 — Bounded base-height design choice and AeroPyle gate
+
+- Compared the existing 144.415283 mm base, a predeclared +0.05 mm candidate, and the 150 mm reference at the nominal forearm's third ordered full-pose knot. The base-column/forearm pair alone was evaluated under the declared centered ±0.010 mm height and 0.002 mm radial allowance per body.
+- Conservative lower bounds are 0.997485, 1.017461 and 3.228678 mm. The current selected base keeps the archived separated 0.998490 mm failure witness; the +0.05 mm candidate clears the declared 1 mm pair/knot bound and adds 0.203 g of modeled base stock. This does not establish other-pair, inter-knot, global, manufacturing or physical clearance.
+- Added a deterministic evaluator, archived output and focused regression. `.venv/bin/python -m pytest tests/test_embodiment_pose_clearance_choice.py -q` passed (1 test); regenerated evaluator output matches the checked-in archive byte-for-byte.
+- AeroPyle read-only refresh: #646 remains DRAFT without a quote; #619 is latest completed, 24 jobs total, no active run. Issue Reports remains 17 with #1/#4 New and unanswered. Desktop guide still requires APP host approval and none is visible. No job, upload, cloud launch or debit; the APP allocation remains protected.

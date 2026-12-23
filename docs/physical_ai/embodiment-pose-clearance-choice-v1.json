@@ -1,0 +1,81 @@
+{
+  "schema": "daedalus.pose_clearance_choice.v1",
+  "sources": {
+    "embodiment-pose-clearance-witness-v1.json": "21601b33c87e64fdb4cabf0171ebd928e4b46104786c6582a59b4046759f297f",
+    "embodiment-pose-clearance-tolerance-v1.json": "eeaaf62ced9c1ba8158d997987340d4c5771a4a51b807f6a27e682aa4c3d0818",
+    "embodiment-independent-pose-route-v1.json": "ff2f5e83b6085392896c1b89be5f6965004b8773bd42f995b5e22671283dfaff"
+  },
+  "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+  "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3",
+  "pair": [
+    "base_column",
+    "forearm"
+  ],
+  "required_gap_mm": 1.0,
+  "height_tolerance_mm": 0.01,
+  "per_body_radial_mm": 0.002,
+  "rounding_allowance_mm": 5e-09,
+  "candidates": [
+    {
+      "height_mm": 144.415283203125,
+      "design_sha256": "ce0e6da30d72a95c7062bb5b457824379e8c4fba9048e58ed24ebbd64abb45ef",
+      "base_stock_mass_kg": 0.9088818969726564,
+      "nominal_source": "archived_cad",
+      "nominal_gap_mm": 1.00648495,
+      "nominal_pass": true,
+      "gap_lower_bound_mm": 0.9974849449999998,
+      "sufficient": false,
+      "witnessed_failures": [
+        {
+          "height_change_mm": -0.01,
+          "height_mm": 144.405283203125,
+          "design_sha256": "78e05158bcd7bfd3f3868300761e845d6d555109a63ac2f8198ad1e0f6ca4fc4",
+          "per_body_shift_mm": 0.002,
+          "signed_body_translations_base_mm": [
+            [
+              0.0012003848254806928,
+              -0.0015980707444032884,
+              7.243042618958992e-05
+            ],
+            [
+              -0.0012003848254806928,
+              0.0015980707444032884,
+              -7.243042618958992e-05
+            ]
+          ],
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.99848977,
+          "status": "positive_gap",
+          "above_archived_lower_bound": true,
+          "within_gap_requirement": false
+        }
+      ],
+      "verdict": "witnessed_requirement_violation"
+    },
+    {
+      "height_mm": 144.465283203125,
+      "design_sha256": "95d0bb6ad12d452b00ec3797212d6e14e9a1baeecf26e6697a780baeddbf40c7",
+      "base_stock_mass_kg": 0.9090843969726566,
+      "nominal_source": "new_cad",
+      "nominal_gap_mm": 1.02646083,
+      "nominal_pass": true,
+      "gap_lower_bound_mm": 1.017460825,
+      "sufficient": true,
+      "witnessed_failures": [],
+      "verdict": "sufficient_bound"
+    },
+    {
+      "height_mm": 150.0,
+      "design_sha256": "81c5e4cd9f40182f997685235562f97356af7a14b4592771d22a2c38a8d9ecbd",
+      "base_stock_mass_kg": 0.9315,
+      "nominal_source": "archived_cad",
+      "nominal_gap_mm": 3.23767808,
+      "nominal_pass": true,
+      "gap_lower_bound_mm": 3.2286780749999995,
+      "sufficient": true,
+      "witnessed_failures": [],
+      "verdict": "sufficient_bound"
+    }
+  ],
+  "scope": "One nominal-forearm third knot and base/forearm pair only. Centered height variation, fixed link frames, independent Euclidean stock-envelope allowances. No other-pair, motion, material, physical or global design verdict."
+}
