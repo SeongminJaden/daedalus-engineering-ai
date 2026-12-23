@@ -1886,3 +1886,8 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Five-objective design tradeoff archive
 
 [`embodiment-demo-pose-drive-frontier-v1.json`](embodiment-demo-pose-drive-frontier-v1.json) combines exact design, trajectory, payload and structural response identities for six registered short/nominal × 3/3.5/4 mm candidates at each of 0/250 g. It preserves forearm mass and separate sampled peak shoulder torque, shoulder speed, root stress and tip deflection. All six designs remain nondominated when minimizing these five quantities. The result is task-specific and does not define a qualified winner.
+
+
+## Intermediate point-load experiment
+
+[`embodiment-demo-pose-midload-v1.json`](embodiment-demo-pose-midload-v1.json) adds 125 g at the TCP origin to six registered short/nominal forearm designs with 3/3.5/4 mm walls. It stores 1,170 synchronized shoulder torque/speed and beam stress/deflection samples, exact 0/250 g endpoint links, per-design hashes and five-objective frontier membership. It is one prescribed synthetic task and does not establish payload capacity.

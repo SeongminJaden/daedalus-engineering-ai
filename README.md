@@ -2155,3 +2155,6 @@ The follow-up demand archive now recomputes all 195 timed samples per forearm/wa
 
 
 Adding peak shoulder speed as a fifth design objective preserves all six short/nominal × 3/3.5/4 mm candidates on the discrete frontier at both 0 and 250 g. Without speed, the three short arms dominate the nominal candidates; with speed, the nominal arm’s lower 0.065333 rad/s peak preserves its tradeoff against the 0.067001 rad/s short arm. These are separate sampled task extrema, not a design qualification ([method and archive](docs/physical_ai/embodiment.md#five-objective-design-frontier-with-actuator-speed)).
+
+
+A 125 g TCP midpoint study extends the registered 0/250 g design comparison across six forearm variants. All 1,170 torque samples agree with same-state endpoint-load interpolation to numerical precision; stress and tip deflection are recomputed from the distributed beam. All six designs remain nondominated at 125 g across five sampled objectives ([method, results and archive](docs/physical_ai/embodiment.md#midpoint-tcp-load-and-structural-response)).
