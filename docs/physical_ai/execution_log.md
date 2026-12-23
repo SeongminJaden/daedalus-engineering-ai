@@ -19636,3 +19636,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All maxima occur inside intervals. At 257 points, peak short-arm error is 4.009207 mm and 4.925775 mrad; nominal is 4.007128 mm and 4.889589 mrad. The maximum 65-to-257 grid increase is 2.463 µm and 1.320 µrad.
 - These are finite-grid kinematic results with a timing mismatch in the declared references; they are not a continuous bound or dynamic/hardware tracking result.
 - Three focused tests passed (0.86 s), including exact regeneration, independent FK at peak witnesses and failure propagation. Archive SHA-256: `9fced9db71ae2002b2df083fce778db3309a4818cda1c800b393f172cb3f1579`.
+
+## 2026-12-24 — Sampled inverse dynamics on paired timed-pose schedules
+
+- Evaluated the nominal and 20 mm shorter forearms over all six accepted rest-to-rest quintic intervals using analytic joint derivatives and rigid-body inverse dynamics at 2700 kg/m³. Separated gravity at zero rates/acceleration from motion-dependent demand; retained per-joint and net power, signed witnesses and nested 17/65/257-point grids.
+- At 257 points, peak shoulder torque is 2.714573 N·m short and 2.760400 N·m nominal, both at 1.253320 s; shoulder RMS is 2.574478/2.614815 N·m. Peak motion-dependent torque is base yaw, 0.219049/0.220572 N·m. No payload, measured friction, actuator ratings or feedback are modeled.
+- Four focused regressions passed (0.92 s); Pages output regenerated and `scripts/build_project_site.py --check` passed. Archive SHA-256: `3eb108af74c7cfe02878938148534e95406dd73703e2592220bd2c9d3cddce84`. Commit `8fdcd065` was pushed and remote HEAD verified.
+- AeroPyle read-only refresh: balance 231, jobs #731/#646 remain DRAFT without quote, #619 latest completed, 19 issue reports with #1/#2/#3/#6 still New and no replies, no new GRENETA email. One refreshed tab temporarily showed zero items while loading; no state change inferred from that transient view. No charge or pending job. APP approval remains unverified; 100 APP credits reserved, 0 spent.
