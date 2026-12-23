@@ -2040,3 +2040,5 @@ The pinned frozen clone [abstains on these held-out displacements](docs/physical
 A bounded [local support map](docs/physical_ai/embodiment.md#local-policy-support-map-around-the-held-out-probe) then found 12 in-hull queries among 54 reachable points. The frozen policy's single Jacobian step met 1 mm on all 12; 990 endpoint stock-pair checks still leave adjacent interfaces unresolved.
 
 A separate AeroPyle issue report records that “Continue in Optimizer” on #646 opens a blank import workflow instead of restoring the draft. The report appears as New; no file was uploaded and no optimization was started.
+
+The same 12 held-out support-map design/target pairs now include a [static wall-response comparison](docs/physical_ai/embodiment.md#wall-thickness-response-at-matched-policy-and-ik-endpoints). Under the same offset wrench, reducing the 50 × 70 mm AlSi10Mg forearm wall from 4 to 2 mm raises the modeled peak stress and TCP displacement by about 82%; using the frozen clone endpoint instead of matched IK changes the fixed-wall response by less than 0.0024%. This is a clamped-root beam estimate with rigid distal links, not hardware or allowable evidence.
