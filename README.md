@@ -45,6 +45,8 @@ A paired [TCP point-load sweep](docs/physical_ai/embodiment.md#payload-demand-ac
 
 The paired [forearm beam screen](docs/physical_ai/embodiment.md#forearm-root-stress-and-tip-deflection) estimates static root stress and transverse tip deflection for the same postures and point loads. At 250 g, the 39 reached cases span 122.891–125.867 kPa and 0.515530–0.529069 µm. These are model outputs without a material allowable or hardware validation.
 
+A caller-input [structural design filter](docs/physical_ai/embodiment.md#scenario-filter-for-structural-demands) applies independent stress and deflection screens to six short/nominal forearm wall designs at three payloads. Under the illustrative 150 kPa and 0.5 µm caps, only the short 3.5 and 4 mm designs pass every case. No limits means all designs are unassessed.
+
 A [paired six-dimensional pose action](docs/physical_ai/embodiment.md#single-step-six-dimensional-pose-action) applies the same authored base-frame translation and rotation to short and long forearm designs. One damped geometric-Jacobian step leaves 0.532/0.472 mm translation residual and 3.353/3.390 mrad angular residual. This is a single synthetic kinematic step, not a learned policy rollout or task-success result.
 
 A [sampled concurrent shaft-power screen](docs/physical_ai/embodiment.md#concurrent-shaft-power-on-the-held-out-arch-reference) compares 2/3 mm forearms on matched frozen teacher/clone arch trajectories. The 2 mm case has about 8.4% lower positive peak shaft power in both references, with net work closing to endpoint potential change within 1.34 nJ. These remain sampled mechanical demands, not electrical or hardware evidence.

@@ -19785,3 +19785,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Across the 39 reached cases, peak root stress spans 72.485–74.600 kPa at 0 g, 97.688–100.233 kPa at 125 g and 122.891–125.867 kPa at 250 g. Transverse tip deflection spans 0.277022–0.286428, 0.396276–0.407749 and 0.515530–0.529069 µm, respectively.
 - Each beam root moment projects to the archived elbow holding torque. Three focused regressions pass, including byte-exact regeneration, complete source roster/refusals and independent signed stress and displacement increment checks. Archive SHA-256: `edb3c5fa70daa276734dbe3753e2fa34014a2dda74be860c4d6d7a850537f1cb`.
 - This is a static linear beam estimate with no material allowable, dynamic amplification, distal/joint flexibility or physical validation. AeroPyle UI still shows 231 Monthly/0 Accumulated, two unquoted DRAFT jobs and 19 issue reports with no new responses. APP desktop guide requires host approval; no approval was found. No WEB/APP/cloud operation or credit debit occurred.
+
+
+## 2026-12-24 — Payload-aware structural scenario filter
+
+- Added a deterministic caller-input filter for six short/nominal 3/3.5/4 mm forearm designs, linking existing source-pinned peak stress and tip-deflection responses at 0/125/250 g. No additional simulation or AeroPyle job was run.
+- With illustrative 150 kPa stress and 0.5 µm deflection caps, only short 3.5 and 4 mm pass all three sampled loads. Short 3 mm exceeds stress; nominal 3 and 3.5 mm exceed both, and nominal 4 mm exceeds deflection at 250 g. Removing both limits marks every design unassessed.
+- Three focused regressions pass, including exact archive regeneration and source parity. Archive SHA-256: `00bbabf5b58ae416d11f797edd2db9c8b07d56375f60523baaf42c86782f220c`.
+- These are illustrative decision thresholds on six fixed synthetic design/load cases, not allowables or a continuous design/payload guarantee. AeroPyle remains at 231 Monthly/0 Accumulated; jobs #731/#646 are DRAFT without quotes, issue reports remain 19 with no new replies, and APP installation approval is unverified. No service credits were spent.

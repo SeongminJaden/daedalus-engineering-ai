@@ -4659,3 +4659,18 @@ The [beam archive](embodiment-seed-beam-v1.json) carries the same seed-derived p
 | 250 g | 122.891–125.867 kPa | 0.515530–0.529069 µm |
 
 Each beam root moment projects to the corresponding archived elbow holding torque. Focused regressions check exact source hashes and roster, byte-identical archive regeneration, refusal handling, and independent cantilever calculations for signed stress and deflection increments. Reproduce with `python -m projects.manipulator.embodiment_seed_beam` and `python -m pytest -q tests/test_embodiment_seed_beam.py`. The beam is a static linear model; no material allowable, joint/distal compliance, dynamic amplification, fatigue, contact, actuator rating or physical measurement is included.
+
+### Scenario filter for structural demands
+
+The [structural filter archive](embodiment-pose-structural-filter-v1.json) applies two independent caller-supplied limits to the existing short/nominal 3, 3.5 and 4 mm forearm-wall cases at 0/125/250 g. The decision requires both peak root stress and tip deflection to meet their respective limits at all three sampled loads. A known limit exceedance excludes a design; if either limit is omitted and no supplied limit is exceeded, the result stays unassessed.
+
+| Design | Peak stress across loads | Peak deflection across loads | 150 kPa and 0.5 µm scenario |
+|---|---:|---:|---|
+| Short, 3 mm | 163.566 kPa | 0.498 µm | Excluded: stress |
+| Short, 3.5 mm | 145.371 kPa | 0.440 µm | Passes scenario |
+| Short, 4 mm | 131.839 kPa | 0.397 µm | Passes scenario |
+| Nominal, 3 mm | 175.168 kPa | 0.676 µm | Excluded: stress and deflection |
+| Nominal, 3.5 mm | 156.035 kPa | 0.599 µm | Excluded: stress and deflection |
+| Nominal, 4 mm | 141.815 kPa | 0.541 µm | Excluded: deflection |
+
+The caps are illustrative inputs, not material allowables or procurement criteria. Each row joins a hash-pinned 125 g trace to existing 0 and 250 g controls and checks source-pose identity before comparison. Reproduce with `python -m projects.manipulator.embodiment_pose_structural_filter --stress-limit-pa 150000 --deflection-limit-m 5e-7` and `python -m pytest -q tests/test_embodiment_pose_structural_filter.py`. This compares six fixed synthetic designs at three payload points, not a continuous design or payload guarantee.
