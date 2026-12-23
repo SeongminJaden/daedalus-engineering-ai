@@ -2056,3 +2056,5 @@ A [bounded loaded-error optimizer](docs/physical_ai/embodiment.md#bounded-local-
 
 
 A [bounded loaded-error optimizer](docs/physical_ai/embodiment.md#bounded-local-optimization-of-loaded-target-error) reduces recomputed static loaded target error in all 72 matched states. Updates are joint-limit checked and accepted only after the beam displacement is recomputed and the objective strictly decreases. This is local static optimization without dynamic or hardware validation.
+
+The [fixed-pose load-scale study](docs/physical_ai/embodiment.md#fixed-pose-robustness-to-wrench-magnitude) evaluates the nominally optimized design from 0.5× to 1.5× wrench magnitude. It improves on the original in 351 of 360 cases; nine small reversals occur at the lowest load scale, motivating direct multi-scenario robust optimization.
