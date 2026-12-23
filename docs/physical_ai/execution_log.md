@@ -18954,3 +18954,7 @@ Compared the 150 mm base with the selected 144.140625 mm section on both frozen 
 ### 2026-12-23 KST — AeroPyle preflight and issue refresh
 
 Authenticated Jobs still shows #646 as DRAFT with no visible quote or credit estimate; #619 remains the latest completed job. Issue Reports remains at 17 with #1 and #4 New and no new reply; the Desktop guide still requires APP host approval, with no approval visible. No WEB/APP operation, upload, cloud launch or credit debit occurred. The APP allocation remains protected pending verified eligibility and pricing.
+
+### 2026-12-23 KST — Current no-card GPU credit candidate
+
+Refreshed the AeroPyle workspace and current vendor pages. #646 remains DRAFT without a quote, #619 remains the latest completed run, and Issue Reports still shows #1/#4 New with no new reply. APP host approval remains unverified. Nebius's official AI Builder page currently advertises USD 25 in AI Cloud GPU credit at Spot prices, says no payment card is required, and describes free signup followed by email verification and credit claim. This is a small, useful trial candidate, not an approved credit balance; AeroPyle desktop license compatibility remains unknown. Nebius for Startups is separate: its current public page says there is no public credit application and requires at least USD 5 million raised through an approved venture partner. No program signup/application, billing change, cloud resource, AeroPyle job or credit debit occurred. See [APP field-study shortlist](app-field-study.md#cloud-gpu-shortlist).
