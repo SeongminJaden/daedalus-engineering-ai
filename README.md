@@ -2037,4 +2037,6 @@ A paired [base-height / forearm-length endpoint screen](docs/physical_ai/embodim
 
 The pinned frozen clone [abstains on these held-out displacements](docs/physical_ai/embodiment.md#frozen-policy-domain-gate-at-the-independent-probe): both reachable probes lie outside its training-displacement hull, while direct IK solves them from the same seeds within 10 µm. This records a policy-support limit; no clone action or tracking result is inferred.
 
+A bounded [local support map](docs/physical_ai/embodiment.md#local-policy-support-map-around-the-held-out-probe) then found 12 in-hull queries among 54 reachable points. The frozen policy's single Jacobian step met 1 mm on all 12; 990 endpoint stock-pair checks still leave adjacent interfaces unresolved.
+
 A separate AeroPyle issue report records that “Continue in Optimizer” on #646 opens a blank import workflow instead of restoring the draft. The report appears as New; no file was uploaded and no optimization was started.
