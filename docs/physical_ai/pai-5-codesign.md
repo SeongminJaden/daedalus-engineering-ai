@@ -398,3 +398,8 @@ On the separately registered timed arch route, increasing base height from 90 to
 ### Held-out arch replication of null-space orientation stabilization
 
 Applied the unchanged secondary IK objective to the registered gated arch support map. It reduced rotation on all four archived actions but added 41.537–221.402 µm of finite-FK Cartesian error. Sixteen pre-existing abstentions remain null and were not queried. Although the partition is marked held out, the task origin was used in earlier work and includes a +20 mm TCP extension; this is not first-use task-family transfer. No sequential, dynamic, collision or hardware result is claimed. See the [replication evidence](embodiment-arch-nullspace-rotation-v1.json).
+
+
+### Timed execution of issued arch-probe actions
+
+Timed all four previously issued frozen-clone actions on matched rigid plants, with one shared duration per target and no new inference. All four reached the task target within 1 mm without command clipping or joint stops. The 20 mm shorter arm reduced sampled forearm beam stress and tip deflection on both targets, but peak shoulder torque was slightly higher. Task-goal and policy-command errors are recorded separately. This is one reused arch origin and two offsets; beam outputs are not allowables and are uncoupled from the rigid controller. See the [paired action archive](embodiment-arch-issued-action-feedback-v1.json).

@@ -19513,3 +19513,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - For the 20 mm shorter arm, the two target rotations fall 20.672→1.308 mrad and 13.504→0.491 mrad, while Cartesian error rises by 221.402 and 58.167 µm. For nominal, rotation falls 20.884→1.078 and 10.628→0.335 mrad; error rises by 183.031 and 41.537 µm. All four total joint steps remain under 0.2 rad; maximum is 0.137969 rad.
 - The origin is in the held-out partition but was used in earlier studies and has a +20 mm TCP extension. This is not a first-use held-out origin or isolated family-transfer result. The steps are independent, with no sequential, dynamic, collision or physical measurement.
 - Four focused tests passed (1.38 s), covering exact archive reproduction, call counts, abstention retention and independent FK checks. Archive SHA-256: `35e7cfadce9bc63cdd9784f25de93dd7b0b15763607a3d52a038e12f180c314e`.
+
+
+## 2026-12-24 — Timed primary actions on the gated arch probe map
+
+- Replayed the four archived clone actions on matched rigid plant/controller variants, starting at the registered seed. Each target has a paired duration shared across designs: 53.542 ms (+6 mm Z) and 48.646 ms (+6 mm X), twice the slower 21-point sampled minimum. No new inference occurred. All 16 prior abstentions remain null.
+- All four terminal states meet the 1 mm task goal tolerance without torque clipping or joint stops. Goal errors are 0.305970/0.304836 mm for the shorter/nominal arms at +6 mm Z and 0.384786/0.396095 mm at +6 mm X. The emitted policy-command errors are separately 0.324517/0.323368 and 0.394293/0.405628 mm.
+- Sampled forearm root normal stress and tip deflection are lower on the shorter arm at both targets: 149.477/162.112 kPa and 0.439573/0.604221 µm at +6 mm Z; 119.778/138.078 kPa and 0.326051/0.479682 µm at +6 mm X. Peak shoulder torque is slightly higher on the short design (2.306647 vs 2.293418 N·m; 3.532006 vs 3.451922 N·m). Maximum elbow equilibrium residual is 1.66e−12 N·m.
+- This is a newly timed rigid simulation and an uncoupled sampled beam calculation, not physical or contact evidence. There is one previously reused origin and two offsets, no material allowable, no external load and zero payload. The illustrative clamp is not an actuator rating.
+- Focused regeneration/no-inference, paired schedule, scoring and load checks passed (2 tests, 19.39 s). Archive SHA-256: `b326bdd90c0b9c0d7bdbe55386dfad811a1c22690d4acda92e6e5596dbe7ed16`.

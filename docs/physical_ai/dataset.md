@@ -110,6 +110,8 @@ The [frozen-clone null-space archive](embodiment-clone-nullspace-rotation-v1.jso
 
 The [gated arch replication](embodiment-arch-nullspace-rotation-v1.json) retains all 20 support-map probes per design. Four have archived requests and responses; 16 have explicit pre-existing abstentions and must remain null without additional policy calls. The two available targets are paired across two arm designs. This is held-out partition evidence from a previously reused task origin with a TCP extension, not a first-use or isolated task-family generalization estimate.
 
+The [timed issued-action archive](embodiment-arch-issued-action-feedback-v1.json) adds paired rigid-plant execution and sampled beam response for those same four archived commands. It preserves the 20-row roster, the four request/response hashes and 16 abstentions. Rows distinguish task-goal error from emitted Cartesian-command error, and retain shared per-target duration, torque traces and design identity. These are two targets at one previously reused origin, not independent family samples or physical records.
+
 ### Kinematic replay v1
 
 The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and shares its held-out partition. Keep both together even though the extra waypoint changes the trajectory hash. The loader requires declared static evaluation and kinematic rollout permissions. Within a trajectory, `pair_id` matches steps at the same configured interval across speed caps and designs. Group rows by `run_id` and order by `step`. The [terminal subset](embodiment-rollout-v1.jsonl) retains six final states. Use `all_goals_so_far` to check sampled position tracking separately from terminal success.

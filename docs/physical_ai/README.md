@@ -100,3 +100,6 @@ When phase status changes, update the phase specification, `roadmap.json` and RE
 A lightweight STL-to-GLB preparation tool and four targeted local tests are available. This partial implementation does not satisfy the PAI-0/1 acceptance gates. See [local preparation](local_preparation.md) and the [execution ledger](execution_log.md).
 
 The latest local dataset pilot is a synthetic keyed-shaft assembly with a 36-pose, tolerance-sensitive static geometry protocol. The offline package has no duplicate source IDs, source hashes or asset bytes across the nine archived cases checked. Its package, cross-platform replay, canonical input hashes and returned-mesh evaluator are documented in [local preparation](local_preparation.md#keyed-shaft-assembly-candidate-cross-platform-replay). The service has not been run with this package.
+
+
+The [timed issued-action replay](embodiment.md#timed-primary-action-replay-with-sampled-structural-demand) executes four archived policy commands on paired rigid plants without new inference. All four pass the 1 mm endpoint criterion. Sampled beam demand favors the shorter link while peak shoulder demand slightly favors nominal; this small two-target set does not establish a general design winner or structural qualification.
