@@ -388,3 +388,8 @@ The [static tool-load screen](embodiment.md#offset-tool-wrench-stress-at-held-ou
 ### Joint-space demand under the offset tool wrench
 
 The [paired actuator screen](embodiment.md#actuator-hold-demand-for-the-offset-tool-wrench) maps the same TCP force/couple/offset used in the forearm stress study through the full six-axis geometric Jacobian and adds link self-weight. It checks all 16 accepted design/policy knots against a declared symmetric output-torque scenario and retains a zero-wrench equilibrium control. The 3 mm section has greater holding demand but lower modeled incremental root stress for this scenario. The input limits are hypothetical and do not establish installed motor ratings, temperature, tracking or task feasibility.
+
+
+### Timed response to a clearance-driven base change
+
+On the separately registered timed arch route, increasing base height from 90 to 171.5625 mm raised peak/RMS modeled yaw torque by 4.1% while leaving the discrete result at three of four 1 mm waypoint deadlines, with no command clipping. See the [paired study](arch-base-dynamic-method.md). This isolates one geometry-to-control cost for the candidate resize; it is one single-rate synthetic route, not an actuator or hardware qualification.
