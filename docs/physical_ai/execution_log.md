@@ -19853,3 +19853,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Peak sampled error changes 480.682→481.953 µm (short) and 477.360→478.930 µm (nominal), both at the deadline. Largest sampled increase is +1.636/+2.125 µm at 36.25 ms; the minimum change is −0.016/−0.059 µm. This is finite-clock postprocessing and does not bound inter-sample motion, include flex feedback or measure physical behavior.
 - Three focused tests pass, including exact prior terminal parity, unchanged q/v across the left/right torque switch, torque projection and byte-exact regeneration. Archive SHA-256: `6f4260fdd7b1e75f7f204196f0e4b26b0a8edee8c78635b8014422438cdc9971`.
 - AeroPyle remains at 231 Monthly/0 Accumulated; #731/#646 have no quoted cost, 19 issue reports have no new replies and APP access is unverified. No job, upload, pending charge or cloud session occurred.
+
+## 2026-12-24 — Paired payload sensitivity of sampled bending
+
+- Replayed the saved `x+6_z+0` action at 0 and 250 g for short and nominal 4 mm-wall forearms. Each mass uses its own archived command trace, but shares the pinned task, arm geometry, 125 g matched joint-quintic reference and 41 time/side samples. Both torque-switch sides at 25 ms are retained. Rigid terminal TCPs reproduce their load-specific source executions within 1e−12 m.
+- Bending-corrected endpoint goal error rises 385.484→393.673 µm (short) and 396.924→404.814 µm (nominal), both under 1 mm. Across matched times, load changes bending's contribution by −0.096 to +1.208 µm (short) and −0.109 to +1.525 µm (nominal). This remains a two-arm/two-load postprocess of existing commands without flexible feedback, fresh inference or physical measurements.
+- Three focused tests pass, including exact archive regeneration, matched clock/side verification and changed-lineage rejection. Archive SHA-256: `941cabaf942adddd634de04c13c8861d1bcd15a94cc6ee979c46aeeb0f92c804`.
+- AeroPyle status remains unchanged at 231 Monthly/0 Accumulated, jobs #731/#646 unquoted, 19 reports without new replies and APP approval unverified. No upload/job/cloud use or credit debit occurred.
