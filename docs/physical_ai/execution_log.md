@@ -19238,3 +19238,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Expanded the previous forearm-only screen to all six registered link stocks at 32 route endpoint occurrences per base height. The 10 × 10 mm bridge intersects upper-arm stock at 32/32 endpoints for 90 mm, 32/32 for 130 mm and 26/32 for 171.5625 mm. Peak common volume is 930.61378192 mm³. The bridge concept fails at every height.
 - Across 576 checks, 90 overlap, 96 are intentional zero-gap base contacts and 390 have positive gaps; the smallest positive gap is 0.33261639 mm. Forearm, wrist bodies and tool flange clear at all endpoints. Joint housings and a separate pedestal have no registered solid; swept motion remains unassessed.
 - Two focused tests passed, including byte-exact archive regeneration and forearm parity. Archive SHA-256: `75838a94c2b28d3b4835eeff7b788fc6d6090227c18b4e2ea5b284221e22a201`. No beta/cloud operation.
+
+
+## 2026-12-23 — Offset shoulder-support geometry sweep
+
+- Following the full-stock rejection of a straight bridge, evaluated eight connected L-shaped support concepts with ±20/±40 mm lateral offsets and 10/20 mm square sections. The centered 10 × 10 × 10 mm stock-contact foot and shoulder center stayed fixed. All six registered link stocks were checked at 32 route endpoint occurrences per base height (4,608 OpenCascade pairs).
+- Every candidate intersects upper-arm stock at least once at all three heights. At 90/130 mm, 0/32 endpoints clear for every candidate. At 171.5625 mm, the ±20 mm, 10 mm-section variants clear 6/32 endpoints each, matching the straight-bridge control; the other six clear 0/32. The upper arm has 756 intersections, maximum common volume 10,906.38878 mm³. All 768 designed foot contacts have zero common volume; forearm, wrist bodies and tool flange clear at all endpoints.
+- Two focused tests passed. Archive SHA-256: `9752602f596cbe84cc1f55fb2228471bc448aaa94d4d8ff80c7cc2222dcd3e88`. This is a bounded endpoint geometry search, not continuous collision, attachment, strength or hardware evidence. No AeroPyle job, quote, upload, debit or cloud action occurred; APP approval remains unverified.
