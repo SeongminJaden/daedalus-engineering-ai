@@ -2149,3 +2149,6 @@ A hash-linked global design audit joins ten short/nominal forearm variants acros
 
 
 A synchronous actuator-demand follow-up pairs shoulder torque with analytic speed at 31 retained peak witnesses across 12 design/load cases. It explicitly leaves the complete sample-level torque-speed frontier unassessed because the source archives do not retain the full torque series. Separate catalog rating ratios are not actuator feasibility ([method and archive](docs/physical_ai/embodiment.md#synchronous-torque-and-speed-at-retained-witnesses)).
+
+
+The follow-up demand archive now recomputes all 195 timed samples per forearm/wall/payload condition: 2,340 synchronized shoulder torque–speed samples across 12 cases. Previous peak witnesses reproduce, while full-grid fronts contain 36–39 nondominated points per case. This is sampled rigid-body model evidence, not a continuous operating envelope or hardware feasibility finding ([method and archive](docs/physical_ai/embodiment.md#full-sampled-shoulder-torquespeed-demand-traces)).

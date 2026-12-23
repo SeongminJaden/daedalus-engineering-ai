@@ -1876,3 +1876,8 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Synchronous actuator demand witnesses
 
 [`embodiment-demo-pose-drive-witness-v1.json`](embodiment-demo-pose-drive-witness-v1.json) joins the exact archived shoulder torque witnesses with analytic shoulder speed at the same timestamps. It preserves 31 distinct points from torque/stress/deflection peak records across 12 designs and payload cases. Only these retained witnesses are compared; the parent stores no full torque trace, so a complete sample-level frontier is not available. Catalog-normalized coordinates are separate rating ratios, not a motor envelope.
+
+
+## Full sampled actuator-demand trajectories
+
+[`embodiment-demo-pose-drive-full-trace-v1.json`](embodiment-demo-pose-drive-full-trace-v1.json) stores synchronized shoulder torque and analytic speed at 195 samples per short/nominal × 3/3.5/4 mm × 0/250 g case. The 12 cases produce 2,340 samples over 193 distinct times per case because adjacent interval endpoints are represented twice. All prior peak witnesses are joined by exact design, schedule and trace lineage. Sampled nondominated demand points are preserved per case; they do not define a continuous motor envelope or installation feasibility.
