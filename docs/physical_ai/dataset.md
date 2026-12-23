@@ -1900,3 +1900,7 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Independent Cartesian target records
 
 [`embodiment-independent-cartesian-targets-v1.json`](embodiment-independent-cartesian-targets-v1.json) is a small synthetic static-IK example. Each target is solved from the same fixed joint seed and keeps its design and target digests, tolerance, solver result and failure status. Reordering rows is not a motion sequence. The archive is useful as a deterministic design-to-task input record for paired embodiment studies; it contains no learned policy outputs, path rollout, collision evidence, or physical measurements.
+
+## IK seed sensitivity records
+
+[`embodiment-seed-sensitivity-v1.json`](embodiment-seed-sensitivity-v1.json) links four target identities to one baseline and twelve single-joint seed perturbations of ±0.05 rad. It preserves status and residual for all 52 rows, including repeated outside-reach refusals. The deterministic roster is a solver sensitivity design, not a probability sample or learned-policy robustness dataset.

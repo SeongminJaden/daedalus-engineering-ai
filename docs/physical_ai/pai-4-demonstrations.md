@@ -2491,3 +2491,7 @@ Four previously issued primary policy commands were kept fixed while the matched
 ## Independent Cartesian target interface
 
 The [independent target retargeter](embodiment-independent-cartesian-targets-v1.json) supplies a deterministic static IK reference for each authored site from one common seed. The target set is deliberately not interpreted as a route: target order has no effect, and each row carries its own design digest, target digest, result and failure status. In the current three-site synthetic example, all sites reach within 1 mm; an outside-reach negative control remains recorded. This interface can support future frozen-policy and design comparisons, but it does not itself apply a learned policy or establish transfer, path safety, timing or physical task success.
+
+## Seed sensitivity of static IK references
+
+To characterize the new independent-target interface, the [finite sensitivity archive](embodiment-seed-sensitivity-v1.json) applies paired ±0.05 rad changes to one of six joints while holding the four targets and design fixed. The 39 reachable rows pass the 1 mm position screen, and the outside-reach target is refused for every seed. This isolates numerical IK dependence on its initial joint state. It does not characterize policy initialization, observation uncertainty, a distribution of users or safe motion.
