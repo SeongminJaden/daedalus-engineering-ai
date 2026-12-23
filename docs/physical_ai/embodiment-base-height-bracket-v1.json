@@ -1,0 +1,636 @@
+{
+  "schema": "daedalus.base_height_bracket.v1",
+  "source_sha256": "064348ce2ffe330c3dc9d70ebffa8eef456f9f03f2995268c4ed02c0152a8758",
+  "route_sha256": "df9ce1fcaf6bff4797bc5a90c8d8e042da0bce3a42d8e815f57a83e6a6b0ffe6",
+  "required_mm": 1.0,
+  "bracket": {
+    "observed_failure_mm": 143.90625,
+    "observed_pass_mm": 144.140625,
+    "width_mm": 0.234375
+  },
+  "trials": [
+    {
+      "height_mm": 90.0,
+      "base_mass_kg": 0.6884999999999996,
+      "checked": 80,
+      "passed": 72,
+      "minimum": {
+        "pair": [
+          "base_column",
+          "forearm"
+        ],
+        "endpoint": "route_start",
+        "q_sha256": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+        "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+        "passes": false,
+        "common_volume_mm3": 2591.31017241,
+        "distance_mm": 0.0,
+        "status": "positive_material_overlap"
+      },
+      "failures": [
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "route_start",
+          "q_sha256": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "passes": false,
+          "common_volume_mm3": 2591.31017241,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "q_sha256": "1a12e70eb5c4b9e38e8a4213d56b995039dc648d35dd8939e030a1f018577dd8",
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "passes": false,
+          "common_volume_mm3": 2598.38669661,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "q_sha256": "3bc17eaa304fd06f381454cb0091dfbecdc8bc407877eeaba8a89d888bf35630",
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "passes": false,
+          "common_volume_mm3": 2599.64938343,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "q_sha256": "4b22a7e0a134d2f49b1b0c77f6de6c7de0c5a4179ca2e63a8c171a8fc4b04dbb",
+          "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+          "passes": false,
+          "common_volume_mm3": 2597.42185544,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "route_start",
+          "q_sha256": "9fd8bdf3028920f956a5300bbc38f178f539fe3074b9e4aa717139d9c28197b3",
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "passes": false,
+          "common_volume_mm3": 3276.35996821,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "q_sha256": "2cd51427d84bf4517701b636c56c086d180ede53210d1f52bff905092df2db11",
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "passes": false,
+          "common_volume_mm3": 2743.55813077,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "q_sha256": "e1976a0b208ceea12651f54d9f92b72299e2eddda733c6a725de5ec5102e2c5c",
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "passes": false,
+          "common_volume_mm3": 2717.80757738,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+          "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+          "passes": false,
+          "common_volume_mm3": 2772.3060796,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        }
+      ]
+    },
+    {
+      "height_mm": 150.0,
+      "base_mass_kg": 0.9315,
+      "checked": 80,
+      "passed": 80,
+      "minimum": {
+        "pair": [
+          "base_column",
+          "forearm"
+        ],
+        "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+        "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+        "design_sha256": "81c5e4cd9f40182f997685235562f97356af7a14b4592771d22a2c38a8d9ecbd",
+        "passes": true,
+        "common_volume_mm3": 0.0,
+        "distance_mm": 3.40301961,
+        "status": "positive_gap"
+      },
+      "failures": []
+    },
+    {
+      "height_mm": 120.0,
+      "base_mass_kg": 0.8099999999999994,
+      "checked": 80,
+      "passed": 72,
+      "minimum": {
+        "pair": [
+          "base_column",
+          "forearm"
+        ],
+        "endpoint": "route_start",
+        "q_sha256": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+        "design_sha256": "14997ffea45b275fef1a5fd7ee2c67a79b2db0bc7099efb74c412ac4c17911e8",
+        "passes": false,
+        "common_volume_mm3": 1646.59683608,
+        "distance_mm": 0.0,
+        "status": "positive_material_overlap"
+      },
+      "failures": [
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "route_start",
+          "q_sha256": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+          "design_sha256": "14997ffea45b275fef1a5fd7ee2c67a79b2db0bc7099efb74c412ac4c17911e8",
+          "passes": false,
+          "common_volume_mm3": 1646.59683608,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "q_sha256": "1a12e70eb5c4b9e38e8a4213d56b995039dc648d35dd8939e030a1f018577dd8",
+          "design_sha256": "14997ffea45b275fef1a5fd7ee2c67a79b2db0bc7099efb74c412ac4c17911e8",
+          "passes": false,
+          "common_volume_mm3": 1669.59124746,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "q_sha256": "3bc17eaa304fd06f381454cb0091dfbecdc8bc407877eeaba8a89d888bf35630",
+          "design_sha256": "14997ffea45b275fef1a5fd7ee2c67a79b2db0bc7099efb74c412ac4c17911e8",
+          "passes": false,
+          "common_volume_mm3": 1639.0662544,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "q_sha256": "4b22a7e0a134d2f49b1b0c77f6de6c7de0c5a4179ca2e63a8c171a8fc4b04dbb",
+          "design_sha256": "14997ffea45b275fef1a5fd7ee2c67a79b2db0bc7099efb74c412ac4c17911e8",
+          "passes": false,
+          "common_volume_mm3": 1695.99611659,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "route_start",
+          "q_sha256": "9fd8bdf3028920f956a5300bbc38f178f539fe3074b9e4aa717139d9c28197b3",
+          "design_sha256": "6191d3e0640b2a661c94fb3c377fcf5cd0fd92f129d4b592acb23861d6392302",
+          "passes": false,
+          "common_volume_mm3": 1851.08431897,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "q_sha256": "2cd51427d84bf4517701b636c56c086d180ede53210d1f52bff905092df2db11",
+          "design_sha256": "6191d3e0640b2a661c94fb3c377fcf5cd0fd92f129d4b592acb23861d6392302",
+          "passes": false,
+          "common_volume_mm3": 1830.22205582,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "q_sha256": "e1976a0b208ceea12651f54d9f92b72299e2eddda733c6a725de5ec5102e2c5c",
+          "design_sha256": "6191d3e0640b2a661c94fb3c377fcf5cd0fd92f129d4b592acb23861d6392302",
+          "passes": false,
+          "common_volume_mm3": 1819.01491966,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+          "design_sha256": "6191d3e0640b2a661c94fb3c377fcf5cd0fd92f129d4b592acb23861d6392302",
+          "passes": false,
+          "common_volume_mm3": 1841.14779027,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        }
+      ]
+    },
+    {
+      "height_mm": 135.0,
+      "base_mass_kg": 0.8707500000000004,
+      "checked": 80,
+      "passed": 72,
+      "minimum": {
+        "pair": [
+          "base_column",
+          "forearm"
+        ],
+        "endpoint": "route_start",
+        "q_sha256": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+        "design_sha256": "0edec3cc5223c543a061e6443cd1899c4666547255fb657abdc6201ad4a77d29",
+        "passes": false,
+        "common_volume_mm3": 9.40886652,
+        "distance_mm": 0.0,
+        "status": "positive_material_overlap"
+      },
+      "failures": [
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "route_start",
+          "q_sha256": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+          "design_sha256": "0edec3cc5223c543a061e6443cd1899c4666547255fb657abdc6201ad4a77d29",
+          "passes": false,
+          "common_volume_mm3": 9.40886652,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "q_sha256": "1a12e70eb5c4b9e38e8a4213d56b995039dc648d35dd8939e030a1f018577dd8",
+          "design_sha256": "0edec3cc5223c543a061e6443cd1899c4666547255fb657abdc6201ad4a77d29",
+          "passes": false,
+          "common_volume_mm3": 15.39347045,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "q_sha256": "3bc17eaa304fd06f381454cb0091dfbecdc8bc407877eeaba8a89d888bf35630",
+          "design_sha256": "0edec3cc5223c543a061e6443cd1899c4666547255fb657abdc6201ad4a77d29",
+          "passes": false,
+          "common_volume_mm3": 6.30752675,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "q_sha256": "4b22a7e0a134d2f49b1b0c77f6de6c7de0c5a4179ca2e63a8c171a8fc4b04dbb",
+          "design_sha256": "0edec3cc5223c543a061e6443cd1899c4666547255fb657abdc6201ad4a77d29",
+          "passes": false,
+          "common_volume_mm3": 27.89711563,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "route_start",
+          "q_sha256": "9fd8bdf3028920f956a5300bbc38f178f539fe3074b9e4aa717139d9c28197b3",
+          "design_sha256": "82428ab6a0b244494aae89da2e9736410a1844db32dd5dc004d4cb8e6bacd434",
+          "passes": false,
+          "common_volume_mm3": 354.57336164,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "q_sha256": "2cd51427d84bf4517701b636c56c086d180ede53210d1f52bff905092df2db11",
+          "design_sha256": "82428ab6a0b244494aae89da2e9736410a1844db32dd5dc004d4cb8e6bacd434",
+          "passes": false,
+          "common_volume_mm3": 279.84165917,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "q_sha256": "e1976a0b208ceea12651f54d9f92b72299e2eddda733c6a725de5ec5102e2c5c",
+          "design_sha256": "82428ab6a0b244494aae89da2e9736410a1844db32dd5dc004d4cb8e6bacd434",
+          "passes": false,
+          "common_volume_mm3": 213.92572094,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+          "design_sha256": "82428ab6a0b244494aae89da2e9736410a1844db32dd5dc004d4cb8e6bacd434",
+          "passes": false,
+          "common_volume_mm3": 351.91565923,
+          "distance_mm": 0.0,
+          "status": "positive_material_overlap"
+        }
+      ]
+    },
+    {
+      "height_mm": 142.5,
+      "base_mass_kg": 0.9011249999999997,
+      "checked": 80,
+      "passed": 76,
+      "minimum": {
+        "pair": [
+          "base_column",
+          "forearm"
+        ],
+        "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+        "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+        "design_sha256": "be9f0a080243e4094f19e3c7391e952f49b6b039a9a23355f28a17315534bbea",
+        "passes": false,
+        "common_volume_mm3": 0.0,
+        "distance_mm": 0.40199273,
+        "status": "positive_gap"
+      },
+      "failures": [
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "route_start",
+          "q_sha256": "9fd8bdf3028920f956a5300bbc38f178f539fe3074b9e4aa717139d9c28197b3",
+          "design_sha256": "be9f0a080243e4094f19e3c7391e952f49b6b039a9a23355f28a17315534bbea",
+          "passes": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.40287798,
+          "status": "positive_gap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "q_sha256": "2cd51427d84bf4517701b636c56c086d180ede53210d1f52bff905092df2db11",
+          "design_sha256": "be9f0a080243e4094f19e3c7391e952f49b6b039a9a23355f28a17315534bbea",
+          "passes": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.69221292,
+          "status": "positive_gap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "q_sha256": "e1976a0b208ceea12651f54d9f92b72299e2eddda733c6a725de5ec5102e2c5c",
+          "design_sha256": "be9f0a080243e4094f19e3c7391e952f49b6b039a9a23355f28a17315534bbea",
+          "passes": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.9922687,
+          "status": "positive_gap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+          "design_sha256": "be9f0a080243e4094f19e3c7391e952f49b6b039a9a23355f28a17315534bbea",
+          "passes": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.40199273,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 146.25,
+      "base_mass_kg": 0.9163125000000003,
+      "checked": 80,
+      "passed": 80,
+      "minimum": {
+        "pair": [
+          "base_column",
+          "forearm"
+        ],
+        "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+        "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+        "design_sha256": "d2658aa7801b4dd55681dcaaef8f0742ed7a38a00659ed20d3d74639e7e5881f",
+        "passes": true,
+        "common_volume_mm3": 0.0,
+        "distance_mm": 1.90250617,
+        "status": "positive_gap"
+      },
+      "failures": []
+    },
+    {
+      "height_mm": 144.375,
+      "base_mass_kg": 0.9087187500000004,
+      "checked": 80,
+      "passed": 80,
+      "minimum": {
+        "pair": [
+          "base_column",
+          "forearm"
+        ],
+        "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+        "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+        "design_sha256": "92e6ad069e67514be3c65f72263cb623e18c1f630278acd4dc010090dedee905",
+        "passes": true,
+        "common_volume_mm3": 0.0,
+        "distance_mm": 1.15224945,
+        "status": "positive_gap"
+      },
+      "failures": []
+    },
+    {
+      "height_mm": 143.4375,
+      "base_mass_kg": 0.904921875,
+      "checked": 80,
+      "passed": 78,
+      "minimum": {
+        "pair": [
+          "base_column",
+          "forearm"
+        ],
+        "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+        "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+        "design_sha256": "3cf25a5ced737c4b66694b07d5ff85d6f15273000b536fd7a62dc7b4d76fe676",
+        "passes": false,
+        "common_volume_mm3": 0.0,
+        "distance_mm": 0.77712109,
+        "status": "positive_gap"
+      },
+      "failures": [
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "route_start",
+          "q_sha256": "9fd8bdf3028920f956a5300bbc38f178f539fe3074b9e4aa717139d9c28197b3",
+          "design_sha256": "3cf25a5ced737c4b66694b07d5ff85d6f15273000b536fd7a62dc7b4d76fe676",
+          "passes": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.77899926,
+          "status": "positive_gap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+          "design_sha256": "3cf25a5ced737c4b66694b07d5ff85d6f15273000b536fd7a62dc7b4d76fe676",
+          "passes": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.77712109,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 143.90625,
+      "base_mass_kg": 0.9068203125000006,
+      "checked": 80,
+      "passed": 78,
+      "minimum": {
+        "pair": [
+          "base_column",
+          "forearm"
+        ],
+        "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+        "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+        "design_sha256": "752627ffa3fbdb806a35955f01bd3deb7394e0b777dcefc9600654ec6f785c03",
+        "passes": false,
+        "common_volume_mm3": 0.0,
+        "distance_mm": 0.96468527,
+        "status": "positive_gap"
+      },
+      "failures": [
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "route_start",
+          "q_sha256": "9fd8bdf3028920f956a5300bbc38f178f539fe3074b9e4aa717139d9c28197b3",
+          "design_sha256": "752627ffa3fbdb806a35955f01bd3deb7394e0b777dcefc9600654ec6f785c03",
+          "passes": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.96705989,
+          "status": "positive_gap"
+        },
+        {
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+          "design_sha256": "752627ffa3fbdb806a35955f01bd3deb7394e0b777dcefc9600654ec6f785c03",
+          "passes": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.96468527,
+          "status": "positive_gap"
+        }
+      ]
+    },
+    {
+      "height_mm": 144.140625,
+      "base_mass_kg": 0.9077695312499998,
+      "checked": 80,
+      "passed": 80,
+      "minimum": {
+        "pair": [
+          "base_column",
+          "forearm"
+        ],
+        "endpoint": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+        "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918",
+        "design_sha256": "2bac01c133bf5303bb1751fbaf429de5d77dbf4aa8c85bbdc25aa5903b4604bd",
+        "passes": true,
+        "common_volume_mm3": 0.0,
+        "distance_mm": 1.05846736,
+        "status": "positive_gap"
+      },
+      "failures": []
+    }
+  ],
+  "scope": "Observed opposite verdicts at two tested heights; no monotonicity or global minimum proved. All nonadjacent stock pairs at eight endpoint poses only. Invariant pairs and anchors are archived. No mounting, intermediate motion or engineering acceptance criterion inferred."
+}
