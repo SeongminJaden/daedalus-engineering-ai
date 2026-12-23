@@ -1,12 +1,12 @@
 # Physical AI research and development roadmap
 
-**Research plan updated 21 December 2026.** The [behavior cloning baseline](pai-4-demonstrations.md#cartesian-behavior-cloning) compares a frozen linear policy with its synthetic teacher on two arm designs. The historical P0–P9 numerical tracks have separate completion criteria.
+**Research plan updated 23 December 2026.** The [behavior cloning baseline](pai-4-demonstrations.md#cartesian-behavior-cloning) compares a frozen linear policy with its synthetic teacher on two arm designs. The historical P0–P9 numerical tracks have separate completion criteria.
 
 ## Research objective
 
 Use demonstrations and pretrained manipulation policies to guide the joint design of robot bodies and controllers. The [Daedalus-Embodiment protocol](embodiment.md) defines the primary experiment, dataset lineage and release gates. Fixed synthetic commands and an [independently authored held-out Cartesian path](pai-3-interaction.md#retargeting-an-independent-cartesian-waypoint-path) now compare copied joint commands with sequential IK across ±20 mm forearm variants. Next, add path continuity, collision and dynamic feasibility checks before treating these waypoint successes as executable motions.
 
-The [six-axis design example](../../core/assembly/README.md#static-payload-across-poses) supplies a static engineering screen. Eligibility for policy evaluation also requires collision checks, actuator limits and manufacturing tolerances. Assembly and mesh fidelity studies support those checks.
+The [six-axis design example](../../core/assembly/README.md#static-payload-across-poses) supplies a static engineering screen. Eligibility for policy evaluation also requires collision checks, actuator limits and manufacturing tolerances. Assembly and mesh fidelity studies support those checks. A new independent-target design pair evaluates static gravity torque and a caller-defined six-blank cut-stock budget. Under the declared 1,000 mm usable bar and 2 mm kerf, the 20 mm shorter forearm fits with 115.231 mm spare while the nominal arm exceeds stock by 4.769 mm. Both reach the three common points; a fourth distant goal remains unreachable for both. This is a limited static and stock-length screen, not a manufacturing release or hardware finding; see the [paired design and stock evidence](embodiment.md#batch-stock-feasibility-for-the-paired-forearms).
 
 ## Secondary study on asset fidelity
 

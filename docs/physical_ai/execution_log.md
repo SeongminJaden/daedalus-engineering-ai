@@ -18878,3 +18878,11 @@ Reused the four hash-linked independent Cartesian queries and exact direct-IK so
 ### 2026-12-23 KST — AeroPyle read-only preflight refresh
 
 Refreshed authenticated Jobs, Issue Reports and the saved #646 preflight. The draft still has no quote or estimated size/reduction/runtime, and its footer states credits are charged when the job starts. #619 is still the latest completed job; 17 reports retain the same status counts. No run, upload or charge was initiated. The official Desktop guide still requires host approval for APP; approval remains unverified.
+
+### 2026-12-23 KST — Cut-stock feasibility under the independent-point design pair
+
+Added a source-checked arithmetic screen for caller-selected bar length, kerf, batch quantity and required-target scope. At 1,000 mm usable stock, 2 mm kerf and six blanks, the recorded 145.462 mm forearm needs 884.769 mm and leaves 115.231 mm; the 165.462 mm forearm needs 1,004.769 mm and exceeds stock by 4.769 mm. Both candidates satisfy the three shared reachable IK targets, so only the shorter qualifies under that target scope. When all four points are required, neither qualifies because the distant goal remains outside reach. Tests cover the exact stock boundary, invalid inputs and the retained reach failure. This is cut-length arithmetic only; end trim is represented by the supplied usable length, with interfaces, allowances, tolerances and material suitability unassessed. Reproduce with `python -m projects.manipulator.embodiment_independent_point_stock --bar-mm 1000 --kerf-mm 2 --quantity 6 --target-scope shared_reachable`.
+
+### 2026-12-23 KST — AeroPyle account and beta gate refresh
+
+Refreshed authenticated Jobs and Issue Reports. The account displays the same balance, 24 jobs and 17 reports. #646 remains a DRAFT, #619 remains the latest completed job and no active/pending run is visible. Issue #1 and #4 remain New; #5–9 and #17 remain In progress; #2–3 and #10–16 remain Resolved. The official Desktop guide still states that APP participation requires host approval, which remains unverified. No upload, optimization, install, cloud resource or credit use occurred.
