@@ -413,3 +413,8 @@ The four issued primary actions also pass at fixed zero-load paired durations un
 ### Payload center-of-mass offset under fixed commands
 
 At fixed 250 g, moving the point center of mass along tool-local X from −50 to +50 mm keeps all 20 loaded design/target replays within 1 mm, with no clipping. Across the four actions, worst sampled forearm stress rises from 280.6 to 333.6 kPa and tip bending from 1.136 to 1.439 µm; peak shoulder torque falls from 4.564 to 4.471 N·m. The task TCP, commands and zero-load paired schedule are unchanged. This narrow model sensitivity has no attached mesh, clearance check, material allowable or hardware evidence. See the [COM offset archive](embodiment-arch-issued-payload-offset-v1.json).
+
+
+### Static support footprint from sampled arm-stock COM
+
+Added a reusable convex support-polygon check for caller-supplied base-frame X/Z vertical contacts. It reports signed COM-to-edge margins and gravitational edge moments; absent contact coordinates remain unassessed. Across three reached poses per design, the centered zero-margin rectangle spanning modeled arm-stock COM projections is 287.435 × 15.729 mm for the short arm and 281.558 × 15.370 mm for nominal. The lighter short design therefore has a 5.877 mm wider sampled X span. This is an envelope of three static stock-only projections, not a baseplate sizing or tipping certification. See the [support-footprint archive](embodiment-support-footprint-v1.json).

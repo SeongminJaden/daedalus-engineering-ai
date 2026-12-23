@@ -118,6 +118,8 @@ Each nonzero-load result is a fresh plant replay from the same registered initia
 
 The [COM-offset archive](embodiment-arch-issued-payload-offset-v1.json) preserves the same roster and 250 g point mass while translating its tool-local X coordinate in five positions from −50 through +50 mm. Task TCP, joint command knots and zero-load paired duration do not change. The controller, rigid plant and effective beam wrench share the same COM vector. Both zero-load and 250 g origin controls reproduce their source records; the other 16 probes remain abstentions.
 
+The [support-footprint archive](embodiment-support-footprint-v1.json) links three reached independent point configurations per arm to a modeled stock-mass center-of-mass projection. One unreachable target per design remains present without fabricated state or support verdict. Its default support polygon is null because the project has no registered contact coordinates; callers may supply explicit base-frame X/Z contacts to evaluate edge margins. The centered zero-margin spans contain only these sampled stock-COM projections and imply no actual support or tip stability.
+
 ### Kinematic replay v1
 
 The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and shares its held-out partition. Keep both together even though the extra waypoint changes the trajectory hash. The loader requires declared static evaluation and kinematic rollout permissions. Within a trajectory, `pair_id` matches steps at the same configured interval across speed caps and designs. Group rows by `run_id` and order by `step`. The [terminal subset](embodiment-rollout-v1.jsonl) retains six final states. Use `all_goals_so_far` to check sampled position tracking separately from terminal success.

@@ -1,0 +1,153 @@
+{
+  "schema": "daedalus.support_footprint.v1",
+  "source": {
+    "embodiment-independent-point-design-v1.json": "9e07e72c9d30da50ffe624804945d069edfa65b893e8aa557f7d4fcbb0281b91"
+  },
+  "dataset_sha256": "1c6e2b2e25025209924a4a7496ef46d4ce235256746542167783f5e861d41c48",
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "density_kg_m3": 2700.0,
+  "gravity_base_m_s2": [
+    0.0,
+    -9.80665,
+    0.0
+  ],
+  "support_polygon_xz_m": null,
+  "edge_epsilon_m": 1e-12,
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "modeled_mass_kg": 2.0185366153846145,
+      "zero_margin_centered_spans_xz_m": [
+        0.28743460717764063,
+        0.015729298207301283
+      ],
+      "rows": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "start_pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+          "source_status": "reached",
+          "q_sha256": "1a12e70eb5c4b9e38e8a4213d56b995039dc648d35dd8939e030a1f018577dd8",
+          "modeled_com_m": [
+            0.14342086333130147,
+            0.055800138992998134,
+            0.007864649103650641
+          ],
+          "support": {
+            "status": "unassessed_missing_contacts",
+            "signed_edge_margin_m": null,
+            "limiting_edges": []
+          }
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "start_pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+          "source_status": "reached",
+          "q_sha256": "2cca92084ee536f568bd9324ff89ddb96d049d0d47c3fabb91b6ac9676855911",
+          "modeled_com_m": [
+            0.14371730358882032,
+            0.05573388633572543,
+            0.007549579572302655
+          ],
+          "support": {
+            "status": "unassessed_missing_contacts",
+            "signed_edge_margin_m": null,
+            "limiting_edges": []
+          }
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "start_pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+          "source_status": "reached",
+          "q_sha256": "bf3085e47ad24f98a630c141e219a9a75f50bd26c4ece71d0a50145dab8b4b8d",
+          "modeled_com_m": [
+            0.14312172387058605,
+            0.05585678404024603,
+            0.00786233279019075
+          ],
+          "support": {
+            "status": "unassessed_missing_contacts",
+            "signed_edge_margin_m": null,
+            "limiting_edges": []
+          }
+        },
+        {
+          "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+          "start_pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+          "source_status": "outside_reach_bound",
+          "q_sha256": null,
+          "modeled_com_m": null,
+          "support": null
+        }
+      ]
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "modeled_mass_kg": 2.066920615384615,
+      "zero_margin_centered_spans_xz_m": [
+        0.28155752852330174,
+        0.015369774758417713
+      ],
+      "rows": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "start_pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+          "source_status": "reached",
+          "q_sha256": "2cd51427d84bf4517701b636c56c086d180ede53210d1f52bff905092df2db11",
+          "modeled_com_m": [
+            0.14046575143742057,
+            0.053986083509332726,
+            0.007684887379208857
+          ],
+          "support": {
+            "status": "unassessed_missing_contacts",
+            "signed_edge_margin_m": null,
+            "limiting_edges": []
+          }
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "start_pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+          "source_status": "reached",
+          "q_sha256": "c6b9f1ecdefe8b692fc0b03aed0997575ba09667567cf17b38b87efe0fdc12f6",
+          "modeled_com_m": [
+            0.14077876426165087,
+            0.053898821241620716,
+            0.0073785266776032745
+          ],
+          "support": {
+            "status": "unassessed_missing_contacts",
+            "signed_edge_margin_m": null,
+            "limiting_edges": []
+          }
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "start_pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+          "source_status": "reached",
+          "q_sha256": "2798b880b7900ead7d42912339b6b29340acd31395172a71fec71dc4f5fed988",
+          "modeled_com_m": [
+            0.14014851762166125,
+            0.05406514545643179,
+            0.007681203624486306
+          ],
+          "support": {
+            "status": "unassessed_missing_contacts",
+            "signed_edge_margin_m": null,
+            "limiting_edges": []
+          }
+        },
+        {
+          "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+          "start_pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+          "source_status": "outside_reach_bound",
+          "q_sha256": null,
+          "modeled_com_m": null,
+          "support": null
+        }
+      ]
+    }
+  ],
+  "scope": "Caller-supplied coplanar unilateral vertical contacts, rigid stock mass only, gravity-only static equilibrium. Positive minimum signed edge margin places the gravity projection strictly inside the hull. Boundary has zero tipping reserve. Restoring moments are positive inward. Centered spans contain only the sampled reached projections. Physical support points, baseplate and drive masses, anchoring, horizontal loads, bearing capacities, compliance and dynamics are unassessed."
+}

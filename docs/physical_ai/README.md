@@ -109,3 +109,6 @@ The [fixed-clock payload sensitivity](embodiment.md#fixed-clock-payload-sensitiv
 
 
 The [tool-local COM offset study](embodiment.md#payload-center-offset-at-fixed-task-tcp) separates payload placement from the task TCP. Its five configured offsets all pass sampled timing and torque checks, while structural demand changes with the lever arm. The offsets are authored sensitivity inputs, not measured fixture tolerances or physical reach clearances.
+
+
+The new [support-footprint evaluator](embodiment.md#static-gravity-support-footprint-of-modeled-arm-stock) requires explicit caller-supplied contacts and keeps absent mounting geometry unassessed. Its centered spans cover only three static arm-stock COM projections per design; baseplate, drives and loads remain outside the model.

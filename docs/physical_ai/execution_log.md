@@ -19538,3 +19538,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 20 loaded design/target/offset cases meet 1 mm endpoint tolerance without torque clipping or travel stops. Across the four actions, worst goal error increases from 0.398652 to 0.406001 mm; peak root normal stress from 280.551 to 333.613 kPa; peak tip bending from 1.136265 to 1.438750 µm. Peak shoulder torque changes in the other direction, 4.564164 to 4.471487 N·m.
 - These five tool-frame offsets are synthetic inputs at one reused task origin and two targets, not measured gripper placement or tolerance. No attached geometry, collision, material allowable or physical result is evaluated. All 16 gated abstentions remain null.
 - Focused exact-regeneration and frame/control tests passed (2 tests, 89.51 s). Maximum elbow-to-wrench residual: 2.44e−12 N·m. Archive SHA-256: `f2e929872ba8e9821d97574f10a6c5e09467ed362054feafd6855f425c679dd2`.
+
+
+## 2026-12-24 — Static support footprint from sampled stock COM
+
+- Added a reusable evaluator for caller-supplied unilateral vertical contacts in base-frame X/Z. The convex hull yields signed edge margins and gravity restoring moments from the hash-linked whole modeled link-stock COM. Missing contact geometry is represented as unassessed, never as a pass.
+- Across the three reached independent-point poses for each arm, the minimum origin-centered zero-margin rectangle containing sampled COM projections is 287.434607 × 15.729298 mm for the 20 mm shorter design and 281.557529 × 15.369775 mm for nominal. Modeled link-stock masses are 2.018537 and 2.066921 kg. The shorter design therefore needs 5.877 mm more sampled X span despite lower stock mass. Each arm's outside-reach target remains present with no state or support result.
+- This is a finite set of static projections only. Actual contacts, baseplate and drive masses, anchoring, bearing/contact limits, horizontal load, structural allowables, continuous motion and physical tipping are not assessed.
+- Three focused tests passed (0.54 s), including independently solved vertical reactions and 3D edge moment projection. Archive SHA-256: `1f2368349d172aa75829c60843b8a4ec8c334c2ddf3a0015185b6c1c1b33f929`.
