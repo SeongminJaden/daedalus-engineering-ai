@@ -1,0 +1,430 @@
+{
+  "schema": "daedalus.arch_shoulder_mount_readiness.v1",
+  "sources": {
+    "embodiment-arch-base-compliance-readiness-v1.json": "8646a85f6e698caf7e4ffe5505c2d516f066fc6ffb90f1af10e36558f80b946d",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0",
+    "embodiment-joint-interface-input-v1.json": "5992eeaa87afafcd4d9570d310fe4368ee1eeca596a0325a84cdaab903e23243"
+  },
+  "frame": "Column vectors; j2 origin maps joint-local metres into base_column at zero angle. Its axis is expressed in that origin frame. Stock length is +X, height Y and width Z.",
+  "existing_forearm_contract": {
+    "design_sha256": "51935a1b4157d3efd88180fe0cda3af2b9c46a4c193a3420203e4dfc818ff6d2",
+    "joints": [
+      "j4_wrist_roll",
+      "j3_elbow"
+    ],
+    "reusable_input_fields": [
+      "component",
+      "placement",
+      "attachment",
+      "pilot_or_bearing_seat",
+      "fastening_pattern"
+    ]
+  },
+  "required_evidence": {
+    "base_contact": "Assigned stock face and support footprint in column-local metres, face normal and edge limits.",
+    "shoulder_contact": "Stationary mating part and revision, face datum and clocking relative to j2, contact profile and axial extents.",
+    "retention": "Joining method and permitted fastening features on each face. If bolted: face-local hole centers, diameter, depth and engagement restrictions.",
+    "joint_clearance": "Moving and stationary interface envelopes about the registered joint axis, permitted contact and excluded regions over joint travel.",
+    "support_boundary": "Supported surfaces and constrained translations/rotations or stiffness on those surfaces, and how joint reactions transfer into stock."
+  },
+  "cases": {
+    "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c": {
+      "height_mm": 90.0,
+      "parent_design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "column": {
+        "name": "base_column",
+        "genome": {
+          "section": {
+            "outer_width_m": 0.09,
+            "outer_height_m": 0.09,
+            "wall_thickness_m": 0.005
+          },
+          "material_id": "alsi10mg_slm",
+          "topology": null,
+          "structure": null
+        },
+        "length_m": 0.15,
+        "com_fraction": 0.5
+      },
+      "joint": {
+        "name": "j2_shoulder",
+        "type": "revolute",
+        "parent": "base_column",
+        "child": "upper_arm",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lower_limit": -3.14,
+        "upper_limit": 3.14
+      },
+      "shoulder_to_stock_mm": 105.0,
+      "mount_inputs": {
+        "base_contact": null,
+        "shoulder_contact": null,
+        "retention": null,
+        "joint_clearance": null,
+        "support_boundary": null
+      }
+    },
+    "da7c855a9533f3b5333536811165524a90eff08b20cecbcb3655397013dad296": {
+      "height_mm": 130.0,
+      "parent_design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "column": {
+        "name": "base_column",
+        "genome": {
+          "section": {
+            "outer_width_m": 0.09,
+            "outer_height_m": 0.13,
+            "wall_thickness_m": 0.005
+          },
+          "material_id": "alsi10mg_slm",
+          "topology": null,
+          "structure": null
+        },
+        "length_m": 0.15,
+        "com_fraction": 0.5
+      },
+      "joint": {
+        "name": "j2_shoulder",
+        "type": "revolute",
+        "parent": "base_column",
+        "child": "upper_arm",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lower_limit": -3.14,
+        "upper_limit": 3.14
+      },
+      "shoulder_to_stock_mm": 84.99999999999999,
+      "mount_inputs": {
+        "base_contact": null,
+        "shoulder_contact": null,
+        "retention": null,
+        "joint_clearance": null,
+        "support_boundary": null
+      }
+    },
+    "376a1016b8d2446ba7a324e1465ab7c79a4ba8a6336bf323b784aa61f6ce4c68": {
+      "height_mm": 171.5625,
+      "parent_design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "column": {
+        "name": "base_column",
+        "genome": {
+          "section": {
+            "outer_width_m": 0.09,
+            "outer_height_m": 0.1715625,
+            "wall_thickness_m": 0.005
+          },
+          "material_id": "alsi10mg_slm",
+          "topology": null,
+          "structure": null
+        },
+        "length_m": 0.15,
+        "com_fraction": 0.5
+      },
+      "joint": {
+        "name": "j2_shoulder",
+        "type": "revolute",
+        "parent": "base_column",
+        "child": "upper_arm",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lower_limit": -3.14,
+        "upper_limit": 3.14
+      },
+      "shoulder_to_stock_mm": 64.21874999999999,
+      "mount_inputs": {
+        "base_contact": null,
+        "shoulder_contact": null,
+        "retention": null,
+        "joint_clearance": null,
+        "support_boundary": null
+      }
+    },
+    "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb": {
+      "height_mm": 90.0,
+      "parent_design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "column": {
+        "name": "base_column",
+        "genome": {
+          "section": {
+            "outer_width_m": 0.09,
+            "outer_height_m": 0.09,
+            "wall_thickness_m": 0.005
+          },
+          "material_id": "alsi10mg_slm",
+          "topology": null,
+          "structure": null
+        },
+        "length_m": 0.15,
+        "com_fraction": 0.5
+      },
+      "joint": {
+        "name": "j2_shoulder",
+        "type": "revolute",
+        "parent": "base_column",
+        "child": "upper_arm",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lower_limit": -3.14,
+        "upper_limit": 3.14
+      },
+      "shoulder_to_stock_mm": 105.0,
+      "mount_inputs": {
+        "base_contact": null,
+        "shoulder_contact": null,
+        "retention": null,
+        "joint_clearance": null,
+        "support_boundary": null
+      }
+    },
+    "51dfcb9e3a3107ac3c9393a8a35cf49a7ccddfb75deba84582f00c66d1b27e85": {
+      "height_mm": 130.0,
+      "parent_design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "column": {
+        "name": "base_column",
+        "genome": {
+          "section": {
+            "outer_width_m": 0.09,
+            "outer_height_m": 0.13,
+            "wall_thickness_m": 0.005
+          },
+          "material_id": "alsi10mg_slm",
+          "topology": null,
+          "structure": null
+        },
+        "length_m": 0.15,
+        "com_fraction": 0.5
+      },
+      "joint": {
+        "name": "j2_shoulder",
+        "type": "revolute",
+        "parent": "base_column",
+        "child": "upper_arm",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lower_limit": -3.14,
+        "upper_limit": 3.14
+      },
+      "shoulder_to_stock_mm": 84.99999999999999,
+      "mount_inputs": {
+        "base_contact": null,
+        "shoulder_contact": null,
+        "retention": null,
+        "joint_clearance": null,
+        "support_boundary": null
+      }
+    },
+    "b478c9946b39b479fcffad29e9d2fa3fa203c02f75ce6d3249e1176c19c9d107": {
+      "height_mm": 171.5625,
+      "parent_design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "column": {
+        "name": "base_column",
+        "genome": {
+          "section": {
+            "outer_width_m": 0.09,
+            "outer_height_m": 0.1715625,
+            "wall_thickness_m": 0.005
+          },
+          "material_id": "alsi10mg_slm",
+          "topology": null,
+          "structure": null
+        },
+        "length_m": 0.15,
+        "com_fraction": 0.5
+      },
+      "joint": {
+        "name": "j2_shoulder",
+        "type": "revolute",
+        "parent": "base_column",
+        "child": "upper_arm",
+        "axis": [
+          0.0,
+          0.0,
+          1.0
+        ],
+        "origin": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.15
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "lower_limit": -3.14,
+        "upper_limit": 3.14
+      },
+      "shoulder_to_stock_mm": 64.21874999999999,
+      "mount_inputs": {
+        "base_contact": null,
+        "shoulder_contact": null,
+        "retention": null,
+        "joint_clearance": null,
+        "support_boundary": null
+      }
+    }
+  },
+  "status": "missing_design_specific_mount_inputs",
+  "source_scope": "The registered assembly contains joint frames and hollow-stock genomes. The forearm endpoint draft, topology actuator faces and chosen floor-mount pattern belong to other interfaces or representations. No placed shoulder mating surfaces or mechanical constraints are attached to these six design records. Concept CAD contacts are not assigned interfaces."
+}
