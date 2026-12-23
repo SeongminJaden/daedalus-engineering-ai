@@ -1,0 +1,285 @@
+{
+  "schema": "daedalus.arch_interior_point_wrench.v1",
+  "sources": {
+    "embodiment-arch-interior-point-ik-v1.json": "c00ce59b49a5a9defd41fe42c1a9797e35dd6af50b64b9e38c024a19a413e096",
+    "embodiment-arch-tcp-route-budget-v1.json": "18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0",
+    "embodiment-arch-three-limits-v1.json": "8b7efdf16a34e07dd3650468155e5d9b6959d4bab1d3595c5ac268bea80ade01"
+  },
+  "task": {
+    "family": "arch",
+    "split": "held_out",
+    "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+    "xyz_m": [
+      [
+        0.45,
+        0.18,
+        0.02
+      ],
+      [
+        0.455,
+        0.186,
+        0.029
+      ],
+      [
+        0.46,
+        0.186,
+        0.036
+      ],
+      [
+        0.465,
+        0.18,
+        0.041
+      ]
+    ]
+  },
+  "seed_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+  "wrench": {
+    "frame": "tool",
+    "force_n": [
+      0.0,
+      -1.0,
+      0.0
+    ],
+    "free_couple_nm": [
+      0.05,
+      0.0,
+      0.0
+    ],
+    "offset_from_tcp_m": [
+      0.0,
+      0.0,
+      0.02
+    ]
+  },
+  "cases": [
+    {
+      "case": "registered_site",
+      "target_m": [
+        0.455,
+        0.186,
+        0.029
+      ],
+      "target_sha256": "4705843734855445716397bb2b81531b0cced04a39ce28fcff8948bff5ad77bb",
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "forearm_change_m": 0.0,
+      "q_sha256": "3b2c242037c5835b0d46db06ea739935b614024c8e13381c0f030b7d2cc9d7bf",
+      "status": "reached",
+      "residual_m": 8.578766447964396e-08,
+      "length_m": 0.16546153846153847,
+      "section": {
+        "outer_width_m": 0.05,
+        "outer_height_m": 0.07,
+        "wall_thickness_m": 0.004
+      },
+      "material": "alsi10mg_slm",
+      "E_pa": 70000000000.0,
+      "G_pa": 25735294118.0,
+      "load": {
+        "peak_von_mises_pa": 26994.223528109367,
+        "forearm_tip_displacement_m": 1.1922760821484228e-07,
+        "tcp_displacement_m": 4.587942278953928e-07,
+        "tcp_displacement_base_m": [
+          2.0959549416130666e-07,
+          -4.0666896561757964e-07,
+          3.4383495763739704e-08
+        ]
+      },
+      "zero_control": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "case": "independent_probe",
+      "target_m": [
+        0.455,
+        0.186,
+        0.032
+      ],
+      "target_sha256": "5fe94f3c1a3be6af7c9db9516c24ab344e8561da8813dc7a9f0828455c9375cd",
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "forearm_change_m": 0.0,
+      "q_sha256": "c89222b250794503ad49775d4f60da015a113b2713595118fd5bcaa6c183077d",
+      "status": "reached",
+      "residual_m": 9.853321635960096e-06,
+      "length_m": 0.16546153846153847,
+      "section": {
+        "outer_width_m": 0.05,
+        "outer_height_m": 0.07,
+        "wall_thickness_m": 0.004
+      },
+      "material": "alsi10mg_slm",
+      "E_pa": 70000000000.0,
+      "G_pa": 25735294118.0,
+      "load": {
+        "peak_von_mises_pa": 27018.7705465183,
+        "forearm_tip_displacement_m": 1.1924138213010515e-07,
+        "tcp_displacement_m": 4.588195994205057e-07,
+        "tcp_displacement_base_m": [
+          2.092248227005623e-07,
+          -4.067115269808178e-07,
+          3.641609807822782e-08
+        ]
+      },
+      "zero_control": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "case": "unreachable_control",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ],
+      "target_sha256": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "pair_id": "cd8ac09accfbbe68f2f9857ff1cfcaa5b9beb52fc90df46352da8ae353798087",
+      "design_sha256": "5af91c41fc1808c57291c928e15e2fc56c1de62c20aad277e4040656dfb48b7c",
+      "forearm_change_m": 0.0,
+      "q_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "status": "outside_reach_bound",
+      "residual_m": 0.3953606988678808,
+      "length_m": 0.16546153846153847,
+      "section": {
+        "outer_width_m": 0.05,
+        "outer_height_m": 0.07,
+        "wall_thickness_m": 0.004
+      },
+      "material": "alsi10mg_slm",
+      "E_pa": 70000000000.0,
+      "G_pa": 25735294118.0,
+      "load": null,
+      "zero_control": null
+    },
+    {
+      "case": "registered_site",
+      "target_m": [
+        0.455,
+        0.186,
+        0.029
+      ],
+      "target_sha256": "4705843734855445716397bb2b81531b0cced04a39ce28fcff8948bff5ad77bb",
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "forearm_change_m": -0.02,
+      "q_sha256": "13e33743e43d48b03e6dc0ea1abf96721243b43d266c250eba65789737590146",
+      "status": "reached",
+      "residual_m": 1.3975488093828357e-06,
+      "length_m": 0.14546153846153848,
+      "section": {
+        "outer_width_m": 0.05,
+        "outer_height_m": 0.07,
+        "wall_thickness_m": 0.004
+      },
+      "material": "alsi10mg_slm",
+      "E_pa": 70000000000.0,
+      "G_pa": 25735294118.0,
+      "load": {
+        "peak_von_mises_pa": 25898.300406209386,
+        "forearm_tip_displacement_m": 8.892239273687122e-08,
+        "tcp_displacement_m": 3.788308190504525e-07,
+        "tcp_displacement_base_m": [
+          1.729505710337782e-07,
+          -3.3589586049311135e-07,
+          2.783631342543387e-08
+        ]
+      },
+      "zero_control": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "case": "independent_probe",
+      "target_m": [
+        0.455,
+        0.186,
+        0.032
+      ],
+      "target_sha256": "5fe94f3c1a3be6af7c9db9516c24ab344e8561da8813dc7a9f0828455c9375cd",
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "forearm_change_m": -0.02,
+      "q_sha256": "322791a1fa27e8b160442ce30ee77de2a20ac2401717d4cdc331086afc38121b",
+      "status": "reached",
+      "residual_m": 1.4771008692150715e-06,
+      "length_m": 0.14546153846153848,
+      "section": {
+        "outer_width_m": 0.05,
+        "outer_height_m": 0.07,
+        "wall_thickness_m": 0.004
+      },
+      "material": "alsi10mg_slm",
+      "E_pa": 70000000000.0,
+      "G_pa": 25735294118.0,
+      "load": {
+        "peak_von_mises_pa": 25922.451081454055,
+        "forearm_tip_displacement_m": 8.893304510081056e-08,
+        "tcp_displacement_m": 3.788486029739791e-07,
+        "tcp_displacement_base_m": [
+          1.7262092718947804e-07,
+          -3.359408815301384e-07,
+          2.9529706878566766e-08
+        ]
+      },
+      "zero_control": {
+        "peak_von_mises_pa": 0.0,
+        "forearm_tip_displacement_m": 0.0,
+        "tcp_displacement_m": 0.0,
+        "tcp_displacement_base_m": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "case": "unreachable_control",
+      "target_m": [
+        0.85,
+        0.18,
+        0.02
+      ],
+      "target_sha256": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "pair_id": "9a9b460b1d012dbfa95c4c48b2de9218188a491206a0ba3445dcf5d506ebcbe8",
+      "design_sha256": "3003447199028f24d944caa598bbb3570f6e845257a6af89d5f8d4f4c6fafdfb",
+      "forearm_change_m": -0.02,
+      "q_sha256": "2a9e8d0ec0084e47414ddfa9083932c0721c9a8de25e95df2fb76f8412a43598",
+      "status": "outside_reach_bound",
+      "residual_m": 0.4110474991196796,
+      "length_m": 0.14546153846153848,
+      "section": {
+        "outer_width_m": 0.05,
+        "outer_height_m": 0.07,
+        "wall_thickness_m": 0.004
+      },
+      "material": "alsi10mg_slm",
+      "E_pa": 70000000000.0,
+      "G_pa": 25735294118.0,
+      "load": null,
+      "zero_control": null
+    }
+  ],
+  "scope": "Static incremental axial/bending/closed-cell torsion of a clamped uniform forearm, rigid distal links and joints. TCP displacement at the extended tool origin. Gravity, dynamic loading, shear deformation, material allowables and hardware unassessed."
+}

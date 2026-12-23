@@ -19266,3 +19266,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added target (455, 186, 32) mm, a +3 mm base-frame Z perturbation from registered reachable site 1, to the reused held-out `arch` task. The target is verified absent from both the route and all training points. Nominal and 20 mm-shorter forearms use the same reset joint seed per pair and the existing 0.1 mm direct IK tolerance.
 - Residuals are 9.853 µm nominal and 1.477 µm short. Registered-site controls are 0.086 and 1.398 µm. The archived far target (850, 180, 20) mm is still rejected by the outer reach bound for both designs, with 230.764/250.764 mm excess. No new policy inference, task family, training, collision, timing or dynamics.
 - Two focused tests passed, including byte-exact reproduction and a copied-point rejection control. Archive SHA-256: `c00ce59b49a5a9defd41fe42c1a9797e35dd6af50b64b9e38c024a19a413e096`. AeroPyle account/jobs/issue state unchanged; no WEB or APP operation.
+
+
+## 2026-12-23 — Static wrench response at the independent IK point
+
+- Evaluated the archived registered waypoint and new +3 mm base-Z target with the same tool-local wrench: −1 N along Y at +20 mm Z plus +0.05 N·m about X. Used the existing clamped-root 50 × 70 × 4 mm AlSi10Mg beam approximation and rigid distal chain.
+- Reference-arm registered→new root stress is 26.994224→27.018771 kPa, forearm-tip displacement 0.119228→0.119241 µm and TCP displacement 0.458794→0.458820 µm. The 20 mm-shorter arm gives 25.898300→25.922451 kPa, 0.088922→0.088933 µm and 0.378831→0.378849 µm. Zero-load controls are zero; both unreachable controls retain null response.
+- Two tests passed, including byte-exact archive reproduction and independent direct-wrench comparison. Archive SHA-256: `ae880a12a7039bccf82eb4cb9e90fac3516a21f8d303791cd0e8969a61e40959`. Results are static incremental beam estimates, not material allowables or hardware data. No AeroPyle operation or debit.

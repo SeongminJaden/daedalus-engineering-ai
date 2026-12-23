@@ -2028,3 +2028,5 @@ A mirrored [shoulder-stanchion sweep](docs/physical_ai/embodiment.md#paired-shou
 A [shoulder-mount readiness audit](docs/physical_ai/embodiment.md#shoulder-mount-interface-readiness) shows the current design lacks a registered shoulder mating face, retention pattern, moving-clearance envelope and support boundary. Those interface inputs must be supplied before the failed bridge concepts can become a structural design.
 
 A [new independent Cartesian point](docs/physical_ai/embodiment.md#direct-ik-on-an-independent-interior-point) is reachable by direct IK on the nominal and 20 mm-shorter forearms within 0.1 mm from a matched reset seed, while an archived far target stays outside both reach bounds. This reuses the held-out `arch` family and does not test policy generalization.
+
+The same authored target’s [incremental static wrench response](docs/physical_ai/embodiment.md#static-wrench-screen-at-the-independent-cartesian-target) changes root stress and tip compliance only slightly for the existing 4 mm forearm model. Both unreachable controls remain unscored. The load case is synthetic static beam evidence, not a safety limit.
