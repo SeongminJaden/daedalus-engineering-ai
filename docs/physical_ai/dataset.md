@@ -114,6 +114,8 @@ The [timed issued-action archive](embodiment-arch-issued-action-feedback-v1.json
 
 The [payload sensitivity archive](embodiment-arch-issued-payload-v1.json) carries the exact four zero-load executions forward as controls and adds 125 g and 250 g TCP point-mass cases at their original paired clocks. It retains all 20 roster rows; the 16 abstentions have no load cases or commands. The 12 evaluated design/target/load cells include dynamics and sampled beam response under the same synthetic point load. No mass level is a product rating.
 
+Each nonzero-load result is a fresh plant replay from the same registered initial seed with the archived control inputs and matched design-specific controller. The original zero-load command history is retained as baseline provenance; loaded states are regenerated, not copied from the zero-load plant. The load is a point mass under gravity at the TCP with no intrinsic inertia or separate applied couple.
+
 ### Kinematic replay v1
 
 The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and shares its held-out partition. Keep both together even though the extra waypoint changes the trajectory hash. The loader requires declared static evaluation and kinematic rollout permissions. Within a trajectory, `pair_id` matches steps at the same configured interval across speed caps and designs. Group rows by `run_id` and order by `step`. The [terminal subset](embodiment-rollout-v1.jsonl) retains six final states. Use `all_goals_so_far` to check sampled position tracking separately from terminal success.
