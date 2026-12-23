@@ -4112,3 +4112,18 @@ A follow-up design-choice study compared 144.415283, 144.465283 and 150 mm base-
 ## Forearm angular response to a matched task-frame couple
 
 To compare the two forearm embodiments under a shared off-axis task demand, a 1 N·m pure couple about the authored target-frame Z axis was applied at each of the three accepted Cartesian targets. The archived position-only IK and fixed-orientation IK postures were evaluated separately using the same thin-wall torsion and Euler–Bernoulli bending model. Peak modeled angular response is 3.493044 µrad for the 20 mm shorter forearm and 3.973288 µrad for nominal under position-only IK; with fixed tool orientation it is 3.493971 and 3.974371 µrad. The shorter forearm is about 12.1% lower in this forearm-only model. Switching between the two archived postures changes the peak by less than 0.03% for either design under this particular couple direction. This is incremental static response at discrete knots, not a physical stiffness measurement, strength margin, controller result or general claim that orientation constraints do not matter. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_route_couple_drift`; see the [hash-linked archive](embodiment-route-couple-drift-v1.json).
+
+## Wall-gauge trade under the same route couple
+
+A follow-on design screen reuses the exact six accepted load/posture cases per arm from the matched-couple study and changes only the forearm wall thickness to 4, 3 or 2 mm while preserving 50 × 70 mm outer dimensions. It computes modeled link mass, angular deflection and peak incremental von Mises stress from the same local couple; the 4 mm variant is checked against the parent response before comparison.
+
+| Forearm | Wall | Stock mass | Peak angular deflection | Peak stress |
+|---|---:|---:|---:|---:|
+| 20 mm shorter | 4 mm | 351.9 g | 3.494 µrad | 59.197 kPa |
+| 20 mm shorter | 3 mm | 268.6 g | 4.442 µrad | 75.264 kPa |
+| 20 mm shorter | 2 mm | 182.2 g | 6.356 µrad | 107.673 kPa |
+| Nominal | 4 mm | 400.3 g | 3.974 µrad | 59.194 kPa |
+| Nominal | 3 mm | 305.6 g | 5.053 µrad | 75.261 kPa |
+| Nominal | 2 mm | 207.3 g | 7.230 µrad | 107.668 kPa |
+
+The 4-to-2 mm change reduces modeled stock mass by 48.2% and increases both response and incremental stress by about 82% for each length. All six candidates remain nondominated across the three reported objectives. At each matching wall, stress differs by only a few pascals across lengths; that does not support a robust stress ranking. These static, linear calculations omit self-weight, joints, path retargeting, feedback and material allowables. They do not qualify a thin wall. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_route_couple_wall`; see the [paired archive](embodiment-route-couple-wall-v1.json).

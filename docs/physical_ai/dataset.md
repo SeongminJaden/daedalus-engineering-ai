@@ -10,6 +10,8 @@ The [ordered route archive](embodiment-independent-pose-route-v1.json) adds sequ
 
 The [route-stock archive](embodiment-pose-route-stock-v1.json) links the same pose and design identities to explicit base-section variants and all nonadjacent hollow-stock pair measurements. Retain sub-threshold positive gaps as results rather than converting them to collision failures; this archive contains knot measurements, not path clearance labels.
 
+The [matched couple archive](embodiment-route-couple-drift-v1.json) pairs position-only and fixed-orientation IK postures at the same three accepted targets under one authored target-frame 1 N·m pure couple. The [wall-gauge design archive](embodiment-route-couple-wall-v1.json) derives six 2/3/4 mm section variants from those frozen arm designs and retains per-knot loads, response, stress and design hashes. These are paired static model observations, not new episodes or material-qualified labels; keep all gauges and both postures grouped with their source task when splitting.
+
 ## Daedalus-Embodiment
 
 The [research protocol](embodiment.md) specifies two data flows. Demonstrations and policy metadata constrain candidate designs. Paired evaluations produce new records for design selection, failure analysis and future learning. The [v1 sample](embodiment-pilot-v1.jsonl) contains five paired kinematic observations under a synthetic command sequence. Group observations by trajectory before splitting data. Keep the reference and every derived variant together.

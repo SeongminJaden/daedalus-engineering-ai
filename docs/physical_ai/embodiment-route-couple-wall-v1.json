@@ -1,0 +1,990 @@
+{
+  "schema": "daedalus.route_couple_wall.v1",
+  "source_sha256": "e6d844bcb4745dc157619ab130dc9ad71fa72df277c72e9087816315deffffd2",
+  "route_sources": {
+    "embodiment-independent-point-route-v1.json": "b620130053697016367b969a0c5862cf25627a725290b0a119f4d9c9be2d7e54",
+    "embodiment-independent-pose-route-v1.json": "ff2f5e83b6085392896c1b89be5f6965004b8773bd42f995b5e22671283dfaff"
+  },
+  "moment_base_nm": [
+    -0.046663238913776064,
+    0.003787101742327491,
+    0.9989034988398373
+  ],
+  "stock_density_kg_m3": 2700.0,
+  "minimized_objectives": [
+    "forearm_mass_kg",
+    "worst_angle_rad",
+    "worst_stress_pa"
+  ],
+  "cases": [
+    {
+      "forearm_change_m": -0.02,
+      "wall_mm": 4,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "parent_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_mass_kg": 0.35190055384615393,
+      "samples": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008703116882080992,
+              -0.001571282018089352,
+              0.9999608926499857
+            ],
+            "angular_deflection_rad": 3.493039688903042e-06,
+            "corner_normal_pa": [
+              58932.79148821702,
+              58705.975842610096,
+              -58705.975842610096,
+              -58932.79148821702
+            ],
+            "torsion_shear_pa": 358.3299111528735,
+            "peak_von_mises_pa": 58936.05953547747
+          },
+          "q_sha256": "1a12e70eb5c4b9e38e8a4213d56b995039dc648d35dd8939e030a1f018577dd8"
+        },
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.012988597161615234,
+              -0.004978603816267541,
+              0.9999032502436492
+            ],
+            "angular_deflection_rad": 3.4939340201331043e-06,
+            "corner_normal_pa": [
+              59175.325493403565,
+              58456.66059059957,
+              -58456.66059059957,
+              -59175.325493403565
+            ],
+            "torsion_shear_pa": 534.7742573128802,
+            "peak_von_mises_pa": 59182.574274604776
+          },
+          "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.006770791266058213,
+              -0.00016567693222756808,
+              0.9999770642053674
+            ],
+            "angular_deflection_rad": 3.4927681120295117e-06,
+            "corner_normal_pa": [
+              58832.2926933878,
+              58808.37711368106,
+              -58808.37711368106,
+              -58832.2926933878
+            ],
+            "torsion_shear_pa": 278.77105015061807,
+            "peak_von_mises_pa": 58834.274053953086
+          },
+          "q_sha256": "3bc17eaa304fd06f381454cb0091dfbecdc8bc407877eeaba8a89d888bf35630"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.010191146808321302,
+              -0.002813582640540864,
+              0.9999441105779141
+            ],
+            "angular_deflection_rad": 3.4933057640633503e-06,
+            "corner_normal_pa": [
+              59021.46781533005,
+              58615.325216015684,
+              -58615.325216015684,
+              -59021.46781533005
+            ],
+            "torsion_shear_pa": 419.5959654282486,
+            "peak_von_mises_pa": 59025.942139017585
+          },
+          "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008725916257780596,
+              -0.0016185257375947826,
+              0.9999606186045021
+            ],
+            "angular_deflection_rad": 3.4930437007099284e-06,
+            "corner_normal_pa": [
+              58936.185200186315,
+              58702.54989100713,
+              -58702.54989100713,
+              -58936.185200186315
+            ],
+            "torsion_shear_pa": 359.2686206266714,
+            "peak_von_mises_pa": 58939.470202708486
+          },
+          "q_sha256": "4b22a7e0a134d2f49b1b0c77f6de6c7de0c5a4179ca2e63a8c171a8fc4b04dbb"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.01311737910150401,
+              -0.005180246342788433,
+              0.9999005447609953
+            ],
+            "angular_deflection_rad": 3.4939705871330397e-06,
+            "corner_normal_pa": [
+              59189.719971411534,
+              58441.94783049999,
+              -58441.94783049999,
+              -59189.719971411534
+            ],
+            "torsion_shear_pa": 540.076544034256,
+            "peak_von_mises_pa": 59197.1114017767
+          },
+          "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550"
+        }
+      ],
+      "excluded_target": {
+        "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+        "goal_m": [
+          0.85,
+          0.18,
+          0.02
+        ],
+        "position_status": "outside_reach_bound",
+        "outer_reach_excess_m": 0.2707643622061282
+      },
+      "complete": true,
+      "worst_angle_rad": 3.4939705871330397e-06,
+      "worst_stress_pa": 59197.1114017767
+    },
+    {
+      "forearm_change_m": -0.02,
+      "wall_mm": 3,
+      "design_sha256": "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+      "parent_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_mass_kg": 0.26863836923076934,
+      "samples": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008703116882080992,
+              -0.001571282018089352,
+              0.9999608926499857
+            ],
+            "angular_deflection_rad": 4.441326062262992e-06,
+            "corner_normal_pa": [
+              74930.79531673624,
+              74644.95384239926,
+              -74644.95384239926,
+              -74930.79531673624
+            ],
+            "torsion_shear_pa": 460.6286060167773,
+            "peak_von_mises_pa": 74935.04268989686
+          },
+          "q_sha256": "1a12e70eb5c4b9e38e8a4213d56b995039dc648d35dd8939e030a1f018577dd8"
+        },
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.012988597161615234,
+              -0.004978603816267541,
+              0.9999032502436492
+            ],
+            "angular_deflection_rad": 4.442441099726744e-06,
+            "corner_normal_pa": [
+              75236.40751728829,
+              74330.719398543,
+              -74330.719398543,
+              -75236.40751728829
+            ],
+            "torsion_shear_pa": 687.4455997467574,
+            "peak_von_mises_pa": 75245.82885758723
+          },
+          "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.006770791266058213,
+              -0.00016567693222756808,
+              0.9999770642053674
+            ],
+            "angular_deflection_rad": 4.440987317912074e-06,
+            "corner_normal_pa": [
+              74804.15371262787,
+              74774.0144136183,
+              -74774.0144136183,
+              -74804.15371262787
+            ],
+            "torsion_shear_pa": 358.3566881580508,
+            "peak_von_mises_pa": 74806.72878297982
+          },
+          "q_sha256": "3bc17eaa304fd06f381454cb0091dfbecdc8bc407877eeaba8a89d888bf35630"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.010191146808321302,
+              -0.002813582640540864,
+              0.9999441105779141
+            ],
+            "angular_deflection_rad": 4.441657840470009e-06,
+            "corner_normal_pa": [
+              75042.5374054289,
+              74530.70146453327,
+              -74530.70146453327,
+              -75042.5374054289
+            ],
+            "torsion_shear_pa": 539.3853502869324,
+            "peak_von_mises_pa": 75048.35261292222
+          },
+          "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008725916257780596,
+              -0.0016185257375947826,
+              0.9999606186045021
+            ],
+            "angular_deflection_rad": 4.441331062379388e-06,
+            "corner_normal_pa": [
+              74935.07201691974,
+              74640.63615005415,
+              -74640.63615005415,
+              -74935.07201691974
+            ],
+            "torsion_shear_pa": 461.8353052704877,
+            "peak_von_mises_pa": 74939.34142844152
+          },
+          "q_sha256": "4b22a7e0a134d2f49b1b0c77f6de6c7de0c5a4179ca2e63a8c171a8fc4b04dbb"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.01311737910150401,
+              -0.005180246342788433,
+              0.9999005447609953
+            ],
+            "angular_deflection_rad": 4.442486652242813e-06,
+            "corner_normal_pa": [
+              75254.5461816502,
+              74312.17604375993,
+              -74312.17604375993,
+              -75254.5461816502
+            ],
+            "torsion_shear_pa": 694.2616228169794,
+            "peak_von_mises_pa": 75264.15294553492
+          },
+          "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550"
+        }
+      ],
+      "excluded_target": {
+        "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+        "goal_m": [
+          0.85,
+          0.18,
+          0.02
+        ],
+        "position_status": "outside_reach_bound",
+        "outer_reach_excess_m": 0.2707643622061282
+      },
+      "complete": true,
+      "worst_angle_rad": 4.442486652242813e-06,
+      "worst_stress_pa": 75264.15294553492
+    },
+    {
+      "forearm_change_m": -0.02,
+      "wall_mm": 2,
+      "design_sha256": "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+      "parent_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_mass_kg": 0.18223421538461557,
+      "samples": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008703116882080992,
+              -0.001571282018089352,
+              0.9999608926499857
+            ],
+            "angular_deflection_rad": 6.354075360063633e-06,
+            "corner_normal_pa": [
+              107199.84301033524,
+              106794.49453562107,
+              -106794.49453562107,
+              -107199.84301033524
+            ],
+            "torsion_shear_pa": 666.5990258946837,
+            "peak_von_mises_pa": 107206.06048271942
+          },
+          "q_sha256": "1a12e70eb5c4b9e38e8a4213d56b995039dc648d35dd8939e030a1f018577dd8"
+        },
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.012988597161615234,
+              -0.004978603816267541,
+              0.9999032502436492
+            ],
+            "angular_deflection_rad": 6.355642522612212e-06,
+            "corner_normal_pa": [
+              107633.17385831347,
+              106348.82805667046,
+              -106348.82805667046,
+              -107633.17385831347
+            ],
+            "torsion_shear_pa": 994.8374051482256,
+            "peak_von_mises_pa": 107646.96567577732
+          },
+          "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.006770791266058213,
+              -0.00016567693222756808,
+              0.9999770642053674
+            ],
+            "angular_deflection_rad": 6.353599002346139e-06,
+            "corner_normal_pa": [
+              107020.2692462182,
+              106977.5290563601,
+              -106977.5290563601,
+              -107020.2692462182
+            ],
+            "torsion_shear_pa": 518.596144765488,
+            "peak_von_mises_pa": 107024.03868018219
+          },
+          "q_sha256": "3bc17eaa304fd06f381454cb0091dfbecdc8bc407877eeaba8a89d888bf35630"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.010191146808321302,
+              -0.002813582640540864,
+              0.9999441105779141
+            ],
+            "angular_deflection_rad": 6.35454173857734e-06,
+            "corner_normal_pa": [
+              107358.28736996495,
+              106632.45876714525,
+              -106632.45876714525,
+              -107358.28736996495
+            ],
+            "torsion_shear_pa": 780.5719062746094,
+            "peak_von_mises_pa": 107366.80001059253
+          },
+          "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008725916257780596,
+              -0.0016185257375947826,
+              0.9999606186045021
+            ],
+            "angular_deflection_rad": 6.354082384566477e-06,
+            "corner_normal_pa": [
+              107205.90749120819,
+              106788.3714082729,
+              -106788.3714082729,
+              -107205.90749120819
+            ],
+            "torsion_shear_pa": 668.3453016069695,
+            "peak_von_mises_pa": 107212.15722734072
+          },
+          "q_sha256": "4b22a7e0a134d2f49b1b0c77f6de6c7de0c5a4179ca2e63a8c171a8fc4b04dbb"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.01311737910150401,
+              -0.005180246342788433,
+              0.9999005447609953
+            ],
+            "angular_deflection_rad": 6.355706477585675e-06,
+            "corner_normal_pa": [
+              107658.89354065244,
+              106322.52939372082,
+              -106322.52939372082,
+              -107658.89354065244
+            ],
+            "torsion_shear_pa": 1004.701217946079,
+            "peak_von_mises_pa": 107672.9568276527
+          },
+          "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550"
+        }
+      ],
+      "excluded_target": {
+        "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+        "goal_m": [
+          0.85,
+          0.18,
+          0.02
+        ],
+        "position_status": "outside_reach_bound",
+        "outer_reach_excess_m": 0.2707643622061282
+      },
+      "complete": true,
+      "worst_angle_rad": 6.355706477585675e-06,
+      "worst_stress_pa": 107672.9568276527
+    },
+    {
+      "forearm_change_m": 0.0,
+      "wall_mm": 4,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "parent_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_mass_kg": 0.4002845538461539,
+      "samples": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008545965403340215,
+              -0.0016415980296124386,
+              0.9999621350987415
+            ],
+            "angular_deflection_rad": 3.9732832843852785e-06,
+            "corner_normal_pa": [
+              58937.9396535831,
+              58700.973843100284,
+              -58700.973843100284,
+              -58937.9396535831
+            ],
+            "torsion_shear_pa": 351.85957688324334,
+            "peak_von_mises_pa": 58941.09047256367
+          },
+          "q_sha256": "2cd51427d84bf4517701b636c56c086d180ede53210d1f52bff905092df2db11"
+        },
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.012999928158302814,
+              -0.00494894130749585,
+              0.9999032502436492
+            ],
+            "angular_deflection_rad": 3.974328659820863e-06,
+            "corner_normal_pa": [
+              59173.18459157948,
+              58458.801492423656,
+              -58458.801492423656,
+              -59173.18459157948
+            ],
+            "torsion_shear_pa": 535.2407838563412,
+            "peak_von_mises_pa": 59180.4462875978
+          },
+          "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.006648505093909153,
+              -0.0002071172705784888,
+              0.9999778769965125
+            ],
+            "angular_deflection_rad": 3.972984263812565e-06,
+            "corner_normal_pa": [
+              58835.33147387694,
+              58805.43395267974,
+              -58805.43395267974,
+              -58835.33147387694
+            ],
+            "torsion_shear_pa": 273.7362110469842,
+            "peak_von_mises_pa": 58837.24181316362
+          },
+          "q_sha256": "e1976a0b208ceea12651f54d9f92b72299e2eddda733c6a725de5ec5102e2c5c"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.010195979061542963,
+              -0.0027960206580894716,
+              0.9999441105779142
+            ],
+            "angular_deflection_rad": 3.973612819843161e-06,
+            "corner_normal_pa": [
+              59020.20027317595,
+              58616.59275816981,
+              -58616.59275816981,
+              -59020.20027317595
+            ],
+            "torsion_shear_pa": 419.79492183559626,
+            "peak_von_mises_pa": 59024.678936992066
+          },
+          "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008568229899661023,
+              -0.0016878052286463468,
+              0.9999618676479101
+            ],
+            "angular_deflection_rad": 3.973287696437947e-06,
+            "corner_normal_pa": [
+              58941.25894223759,
+              58697.62309062919,
+              -58697.62309062919,
+              -58941.25894223759
+            ],
+            "torsion_shear_pa": 352.77626398472586,
+            "peak_von_mises_pa": 58944.42602123797
+          },
+          "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.013132202276420512,
+              -0.0051425528714254985,
+              0.9999005447609954
+            ],
+            "angular_deflection_rad": 3.974370835407993e-06,
+            "corner_normal_pa": [
+              59186.99943208635,
+              58444.66836982517,
+              -58444.66836982517,
+              -59186.99943208635
+            ],
+            "torsion_shear_pa": 540.6868526194215,
+            "peak_von_mises_pa": 59194.40791655557
+          },
+          "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3"
+        }
+      ],
+      "excluded_target": {
+        "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+        "goal_m": [
+          0.85,
+          0.18,
+          0.02
+        ],
+        "position_status": "outside_reach_bound",
+        "outer_reach_excess_m": 0.2507643622061282
+      },
+      "complete": true,
+      "worst_angle_rad": 3.974370835407993e-06,
+      "worst_stress_pa": 59194.40791655557
+    },
+    {
+      "forearm_change_m": 0.0,
+      "wall_mm": 3,
+      "design_sha256": "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+      "parent_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_mass_kg": 0.3055743692307693,
+      "samples": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008545965403340215,
+              -0.0016415980296124386,
+              0.9999621350987415
+            ],
+            "angular_deflection_rad": 5.051946251160426e-06,
+            "corner_normal_pa": [
+              74937.2840472628,
+              74638.65095934414,
+              -74638.65095934414,
+              -74937.2840472628
+            ],
+            "torsion_shear_pa": 452.311072474871,
+            "peak_von_mises_pa": 74941.37906590056
+          },
+          "q_sha256": "2cd51427d84bf4517701b636c56c086d180ede53210d1f52bff905092df2db11"
+        },
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.012999928158302814,
+              -0.00494894130749585,
+              0.9999032502436492
+            ],
+            "angular_deflection_rad": 5.053249652066652e-06,
+            "corner_normal_pa": [
+              75233.70947354368,
+              74333.41744228761,
+              -74333.41744228761,
+              -75233.70947354368
+            ],
+            "torsion_shear_pa": 688.0453137664239,
+            "peak_von_mises_pa": 75243.14759638226
+          },
+          "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.006648505093909153,
+              -0.0002071172705784888,
+              0.9999778769965125
+            ],
+            "angular_deflection_rad": 5.051573286864872e-06,
+            "corner_normal_pa": [
+              74807.98383399984,
+              74770.30587084539,
+              -74770.30587084539,
+              -74807.98383399984
+            ],
+            "torsion_shear_pa": 351.8844656456628,
+            "peak_von_mises_pa": 74810.46660287229
+          },
+          "q_sha256": "e1976a0b208ceea12651f54d9f92b72299e2eddda733c6a725de5ec5102e2c5c"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.010195979061542963,
+              -0.0027960206580894716,
+              0.9999441105779142
+            ],
+            "angular_deflection_rad": 5.052357191513044e-06,
+            "corner_normal_pa": [
+              75040.94000187614,
+              74532.29886808606,
+              -74532.29886808606,
+              -75040.94000187614
+            ],
+            "torsion_shear_pa": 539.6411062529354,
+            "peak_von_mises_pa": 75046.76084905895
+          },
+          "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008568229899661023,
+              -0.0016878052286463468,
+              0.9999618676479101
+            ],
+            "angular_deflection_rad": 5.051951749806591e-06,
+            "corner_normal_pa": [
+              74941.46696079211,
+              74634.42804009182,
+              -74634.42804009182,
+              -74941.46696079211
+            ],
+            "torsion_shear_pa": 453.48946224521126,
+            "peak_von_mises_pa": 74945.58311410084
+          },
+          "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.013132202276420512,
+              -0.0051425528714254985,
+              0.9999005447609954
+            ],
+            "angular_deflection_rad": 5.053302196134797e-06,
+            "corner_normal_pa": [
+              75251.11765726592,
+              74315.60456814422,
+              -74315.60456814422,
+              -75251.11765726592
+            ],
+            "torsion_shear_pa": 695.0461668477035,
+            "peak_von_mises_pa": 75260.74658272948
+          },
+          "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3"
+        }
+      ],
+      "excluded_target": {
+        "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+        "goal_m": [
+          0.85,
+          0.18,
+          0.02
+        ],
+        "position_status": "outside_reach_bound",
+        "outer_reach_excess_m": 0.2507643622061282
+      },
+      "complete": true,
+      "worst_angle_rad": 5.053302196134797e-06,
+      "worst_stress_pa": 75260.74658272948
+    },
+    {
+      "forearm_change_m": 0.0,
+      "wall_mm": 2,
+      "design_sha256": "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9",
+      "parent_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_mass_kg": 0.2072902153846156,
+      "samples": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008545965403340215,
+              -0.0016415980296124386,
+              0.9999621350987415
+            ],
+            "angular_deflection_rad": 7.227672584651151e-06,
+            "corner_normal_pa": [
+              107209.04577335644,
+              106785.55765999643,
+              -106785.55765999643,
+              -107209.04577335644
+            ],
+            "torsion_shear_pa": 654.5623011136805,
+            "peak_von_mises_pa": 107215.04022781391
+          },
+          "q_sha256": "2cd51427d84bf4517701b636c56c086d180ede53210d1f52bff905092df2db11"
+        },
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.012999928158302814,
+              -0.00494894130749585,
+              0.9999032502436492
+            ],
+            "angular_deflection_rad": 7.2295045658553325e-06,
+            "corner_normal_pa": [
+              107629.34779381697,
+              106352.65412116697,
+              -106352.65412116697,
+              -107629.34779381697
+            ],
+            "torsion_shear_pa": 995.7052817327522,
+            "peak_von_mises_pa": 107643.16417472418
+          },
+          "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.006648505093909153,
+              -0.0002071172705784888,
+              0.9999778769965125
+            ],
+            "angular_deflection_rad": 7.227148125083871e-06,
+            "corner_normal_pa": [
+              107025.7014620019,
+              106972.27078008138,
+              -106972.27078008138,
+              -107025.7014620019
+            ],
+            "torsion_shear_pa": 509.22986319769853,
+            "peak_von_mises_pa": 107029.33578507471
+          },
+          "q_sha256": "e1976a0b208ceea12651f54d9f92b72299e2eddda733c6a725de5ec5102e2c5c"
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.010195979061542963,
+              -0.0027960206580894716,
+              0.9999441105779142
+            ],
+            "angular_deflection_rad": 7.22825029615113e-06,
+            "corner_normal_pa": [
+              107356.0221105406,
+              106634.72402656963,
+              -106634.72402656963,
+              -107356.0221105406
+            ],
+            "torsion_shear_pa": 780.9420237088665,
+            "peak_von_mises_pa": 107364.54300527742
+          },
+          "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "position_only",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.008568229899661023,
+              -0.0016878052286463468,
+              0.9999618676479101
+            ],
+            "angular_deflection_rad": 7.227680308964196e-06,
+            "corner_normal_pa": [
+              107214.97726267256,
+              106779.56893547848,
+              -106779.56893547848,
+              -107214.97726267256
+            ],
+            "torsion_shear_pa": 656.2676087362915,
+            "peak_von_mises_pa": 107221.00265786654
+          },
+          "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918"
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "mode": "fixed_orientation",
+          "status": "accepted",
+          "demand": {
+            "moment_local_nm": [
+              0.013132202276420512,
+              -0.0051425528714254985,
+              0.9999005447609954
+            ],
+            "angular_deflection_rad": 7.229578345289679e-06,
+            "corner_normal_pa": [
+              107654.0315900453,
+              106327.39134432796,
+              -106327.39134432796,
+              -107654.0315900453
+            ],
+            "torsion_shear_pa": 1005.8365714170121,
+            "peak_von_mises_pa": 107668.12731359115
+          },
+          "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3"
+        }
+      ],
+      "excluded_target": {
+        "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+        "goal_m": [
+          0.85,
+          0.18,
+          0.02
+        ],
+        "position_status": "outside_reach_bound",
+        "outer_reach_excess_m": 0.2507643622061282
+      },
+      "complete": true,
+      "worst_angle_rad": 7.229578345289679e-06,
+      "worst_stress_pa": 107668.12731359115
+    }
+  ],
+  "nondominated_designs": [
+    "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+    "53871688b2759088663f9db039a0867bf484e9ec5a767150461257f0ae23bb5d",
+    "8dde2832a6021ee740ebb6e8e1939701877f06d7f116bc3a35f442d87712c323",
+    "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+    "cd2cc9947845a9ec95fc5973318462e9d672674f4158db676c13e2d950202b06",
+    "3447b7c7a9b5776312fc8aabc387fd45fa91abe984df5cf360dfb01e733816f9"
+  ],
+  "scope": "Six matched rigid poses per section. Static incremental angular deflection and outer-corner von Mises screen with thin-wall torsional shear. No self-weight, path retarget, controller tracking, material allowable or joint flexibility included."
+}
