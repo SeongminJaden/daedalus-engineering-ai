@@ -14,6 +14,10 @@ The archived position-only IK controls depart from that fixed orientation by 1.6
 
 The [route archive](embodiment-independent-pose-route-v1.json) uses the same three reachable target poses in the same order for both arm designs. Each solve starts from that design's preceding accepted joint solution, retaining the shared orientation and the 10⁻⁷ m/rad tolerances. All six knots pass. The short arm's two inter-knot joint increments have norms 0.015922 and 0.022723 rad; nominal has 0.015617 and 0.021578 rad. A controlled regression forces the middle knot to fail and verifies the route rejects it and does not solve the final knot. The distant outside-reach control remains excluded. This improves sequence and failure-propagation coverage, but finite knots do not certify the interpolated path, collision, timing, actuator loads or physical execution. Reproduce with `python -m projects.manipulator.embodiment_independent_pose_route` and `python -m pytest -q tests/test_embodiment_independent_pose_route.py`.
 
+### Stock clearance at fixed-orientation knots
+
+The [paired CAD archive](embodiment-pose-route-stock-v1.json) measures each of the ten nonadjacent hollow-stock pairs at all three pose knots for the short and nominal forearms with both 150 and 144.140625 mm bases. All 120 checks have zero common material volume and positive distance. Minimum gaps are 3.691/3.238 mm on short/nominal at 150 mm, and 1.355/0.897 mm at 144.140625 mm. The sole check below the prior illustrative 1 mm margin is nominal forearm/base-column at the third knot with the shorter base. This qualifies the local sampled evidence only; it does not bound inter-knot clearance or certify the assembled robot. Reproduce with `python -m projects.manipulator.embodiment_pose_route_stock` and `python -m pytest -q tests/test_embodiment_pose_route_stock.py`.
+
 ## Objective
 
 Import licensed demonstrations, freeze a versioned policy and compare direct replay, adapter-only transfer and fine-tuning under matched conditions. [Study protocol](embodiment.md)

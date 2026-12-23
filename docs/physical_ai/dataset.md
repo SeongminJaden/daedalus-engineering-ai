@@ -8,6 +8,8 @@ The [independent full-pose archive](embodiment-independent-pose-hold-v1.json) li
 
 The [ordered route archive](embodiment-independent-pose-route-v1.json) adds sequence order and per-design carried seeds over those same pose IDs. Keep each knot's acceptance or failure, joint update, design digest and excluded reach control. It contains no continuous trajectory samples or inferred policy orientation.
 
+The [route-stock archive](embodiment-pose-route-stock-v1.json) links the same pose and design identities to explicit base-section variants and all nonadjacent hollow-stock pair measurements. Retain sub-threshold positive gaps as results rather than converting them to collision failures; this archive contains knot measurements, not path clearance labels.
+
 ## Daedalus-Embodiment
 
 The [research protocol](embodiment.md) specifies two data flows. Demonstrations and policy metadata constrain candidate designs. Paired evaluations produce new records for design selection, failure analysis and future learning. The [v1 sample](embodiment-pilot-v1.jsonl) contains five paired kinematic observations under a synthetic command sequence. Group observations by trajectory before splitting data. Keep the reference and every derived variant together.

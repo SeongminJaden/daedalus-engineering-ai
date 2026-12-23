@@ -18986,3 +18986,11 @@ Added a hash-linked knot route over the same three independent point targets and
 ### 2026-12-23 KST — AeroPyle status unchanged
 
 The authenticated Jobs page still lists #646 as DRAFT without a quote, #619 as latest completed, 24 jobs, and no active run. Issue Reports remains at 17; #1 and #4 are New and unanswered. The Desktop guide still requires APP host approval, with no approval visible. No operation, upload, cloud launch or debit occurred; the APP allocation remains protected.
+
+### 2026-12-23 KST — Hollow-stock screen at shared-orientation knots
+
+Measured ten nonadjacent link-stock pairs at each of the three ordered full-pose knots for both forearm designs and both base sections (120 checks). Every pair has zero common volume and positive gap. Minimum gaps at 150 mm bases are 3.691 mm (short forearm) and 3.238 mm (nominal); at 144.140625 mm they are 1.355 and 0.897 mm. The nominal forearm's third knot/base-column pair is below the prior illustrative 1 mm margin but remains separated. The evaluator verifies target poses, body frames and base-section design hashes. This is only discrete knot evidence; adjacent bodies, mounts, between-knot clearance and physical assembly remain unassessed. One focused regression passes; reproduce with `.venv/bin/python -m projects.manipulator.embodiment_pose_route_stock`.
+
+### 2026-12-23 KST — AeroPyle eligibility and quote gate refresh
+
+Authenticated Jobs still lists #646 as DRAFT without a quote, #619 as the latest completed optimization, 24 jobs and no active run. Issue Reports remains at 17, with #1/#4 New and unanswered. The Desktop guide still requires APP host approval and none is visible. No operation, upload, cloud launch or debit occurred; the APP allocation remains protected.
