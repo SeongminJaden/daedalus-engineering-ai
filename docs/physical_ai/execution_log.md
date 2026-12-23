@@ -19505,3 +19505,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Mean orientation drift falls from 12.166 to 0.528 mrad on the shorter arm and 13.179 to 0.537 mrad on the nominal arm. Mean finite-FK Cartesian command error rises from 0.161576 to 0.220679 mm and 0.151699 to 0.209719 mm, respectively. Every action incurs 48.096–74.150 µm extra command error even though the predicted first-order position change is below 4.61e-17 m.
 - This is an authored secondary IK objective applied after an unchanged frozen-clone output, not policy learning or orientation conditioning. The steps are independent; no sequential route, held-out family, dynamics, collision or hardware is measured.
 - Focused tests passed (2 tests, 0.51 s), including byte-exact archive reproduction, independent FK checks and rank/cap abstention controls. Archive SHA-256: `0053d5ef824ae37550f1c05baa6bab16d7b46e448cc43f19ca8bb420ebfc7410`.
+
+
+## 2026-12-24 — Gated arch replication of null-space stabilization
+
+- Applied the unchanged secondary controller to the registered held-out arch support-map roster. Both designs retain all ten probes. Four archived position actions were reproduced exactly; the 16 other probes remain pre-existing abstentions with null requests, responses and increments. No policy inference was made for those abstentions.
+- For the 20 mm shorter arm, the two target rotations fall 20.672→1.308 mrad and 13.504→0.491 mrad, while Cartesian error rises by 221.402 and 58.167 µm. For nominal, rotation falls 20.884→1.078 and 10.628→0.335 mrad; error rises by 183.031 and 41.537 µm. All four total joint steps remain under 0.2 rad; maximum is 0.137969 rad.
+- The origin is in the held-out partition but was used in earlier studies and has a +20 mm TCP extension. This is not a first-use held-out origin or isolated family-transfer result. The steps are independent, with no sequential, dynamic, collision or physical measurement.
+- Four focused tests passed (1.38 s), covering exact archive reproduction, call counts, abstention retention and independent FK checks. Archive SHA-256: `35e7cfadce9bc63cdd9784f25de93dd7b0b15763607a3d52a038e12f180c314e`.

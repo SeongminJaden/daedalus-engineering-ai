@@ -393,3 +393,8 @@ The [paired actuator screen](embodiment.md#actuator-hold-demand-for-the-offset-t
 ### Timed response to a clearance-driven base change
 
 On the separately registered timed arch route, increasing base height from 90 to 171.5625 mm raised peak/RMS modeled yaw torque by 4.1% while leaving the discrete result at three of four 1 mm waypoint deadlines, with no command clipping. See the [paired study](arch-base-dynamic-method.md). This isolates one geometry-to-control cost for the candidate resize; it is one single-rate synthetic route, not an actuator or hardware qualification.
+
+
+### Held-out arch replication of null-space orientation stabilization
+
+Applied the unchanged secondary IK objective to the registered gated arch support map. It reduced rotation on all four archived actions but added 41.537–221.402 µm of finite-FK Cartesian error. Sixteen pre-existing abstentions remain null and were not queried. Although the partition is marked held out, the task origin was used in earlier work and includes a +20 mm TCP extension; this is not first-use task-family transfer. No sequential, dynamic, collision or hardware result is claimed. See the [replication evidence](embodiment-arch-nullspace-rotation-v1.json).
