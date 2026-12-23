@@ -1,0 +1,403 @@
+{
+  "schema": "daedalus.route_couple_drift.v1",
+  "sources": {
+    "embodiment-independent-point-route-v1.json": "b620130053697016367b969a0c5862cf25627a725290b0a119f4d9c9be2d7e54",
+    "embodiment-independent-pose-route-v1.json": "ff2f5e83b6085392896c1b89be5f6965004b8773bd42f995b5e22671283dfaff"
+  },
+  "couple_base_nm": [
+    -0.046663238913776064,
+    0.003787101742327491,
+    0.9989034988398373
+  ],
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "forearm_length_m": 0.14546153846153848,
+      "material_id": "alsi10mg_slm",
+      "section": {
+        "outer_width_m": 0.05,
+        "outer_height_m": 0.07,
+        "wall_thickness_m": 0.004
+      },
+      "rows": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "goal_m": [
+            0.453,
+            0.182,
+            0.025
+          ],
+          "position_only": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.008703116882080992,
+                -0.001571282018089352,
+                0.9999608926499857
+              ],
+              "rotation_vector_local_rad": [
+                7.471681623949536e-08,
+                -9.42655793060889e-09,
+                3.492227771155323e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.246863005429856e-07,
+                3.581660383612414e-08,
+                3.4906298522757193e-06
+              ],
+              "twist_rad": 7.471681623949536e-08,
+              "bending_slope_rad": 3.4922404936691993e-06,
+              "total_angle_rad": 3.493039688903042e-06
+            },
+            "q_sha256": "1a12e70eb5c4b9e38e8a4213d56b995039dc648d35dd8939e030a1f018577dd8"
+          },
+          "fixed_orientation": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.012988597161615234,
+                -0.004978603816267541,
+                0.9999032502436492
+              ],
+              "rotation_vector_local_rad": [
+                1.1150793910757976e-07,
+                -2.986802925719456e-08,
+                3.4920264628704846e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.0261653290696124e-07,
+                4.2824755148442795e-08,
+                3.49216420355116e-06
+              ],
+              "twist_rad": 1.1150793910757976e-07,
+              "bending_slope_rad": 3.4921541942702724e-06,
+              "total_angle_rad": 3.4939340201331043e-06
+            },
+            "q_sha256": "430193293da1dd84e2ab28416b6c2b5bb8d9b07e01e62b35c38faeb019a52a91"
+          }
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "goal_m": [
+            0.454,
+            0.181,
+            0.024
+          ],
+          "position_only": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.006770791266058213,
+                -0.00016567693222756808,
+                0.9999770642053674
+              ],
+              "rotation_vector_local_rad": [
+                5.812767697784709e-08,
+                -9.93942004954532e-10,
+                3.492284248118794e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.3465612471255142e-07,
+                3.286171793868411e-08,
+                3.4900167506735145e-06
+              ],
+              "twist_rad": 5.812767697784709e-08,
+              "bending_slope_rad": 3.492284389562133e-06,
+              "total_angle_rad": 3.4927681120295117e-06
+            },
+            "q_sha256": "3bc17eaa304fd06f381454cb0091dfbecdc8bc407877eeaba8a89d888bf35630"
+          },
+          "fixed_orientation": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.010191146808321302,
+                -0.002813582640540864,
+                0.9999441105779141
+              ],
+              "rotation_vector_local_rad": [
+                8.749164852822166e-08,
+                -1.687946495172439e-08,
+                3.49216916204513e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.1708899384127957e-07,
+                3.836657153231857e-08,
+                3.4911320993265663e-06
+              ],
+              "twist_rad": 8.749164852822166e-08,
+              "bending_slope_rad": 3.4922099554116216e-06,
+              "total_angle_rad": 3.4933057640633503e-06
+            },
+            "q_sha256": "d99c1d6975b673bb6d400b2169179f0888ea1387e0d4554099e86ab7fdb94acc"
+          }
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "goal_m": [
+            0.452,
+            0.183,
+            0.025
+          ],
+          "position_only": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.008725916257780596,
+                -0.0016185257375947826,
+                0.9999606186045021
+              ],
+              "rotation_vector_local_rad": [
+                7.49125503411515e-08,
+                -9.709986146325959e-09,
+                3.492226814088646e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.24593999664974e-07,
+                3.5908304626280925e-08,
+                3.4906362205156328e-06
+              ],
+              "twist_rad": 7.49125503411515e-08,
+              "bending_slope_rad": 3.4922403131615523e-06,
+              "total_angle_rad": 3.4930437007099284e-06
+            },
+            "q_sha256": "4b22a7e0a134d2f49b1b0c77f6de6c7de0c5a4179ca2e63a8c171a8fc4b04dbb"
+          },
+          "fixed_orientation": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.01311737910150401,
+                -0.005180246342788433,
+                0.9999005447609953
+              ],
+              "rotation_vector_local_rad": [
+                1.1261354031551558e-07,
+                -3.107773886733499e-08,
+                3.4920170143393196e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.0197537497296356e-07,
+                4.31924211909651e-08,
+                3.492215042262086e-06
+              ],
+              "twist_rad": 1.1261354031551558e-07,
+              "bending_slope_rad": 3.49215530214342e-06,
+              "total_angle_rad": 3.4939705871330397e-06
+            },
+            "q_sha256": "5080ebf69dc7c88b9fb6ca732ccf523844f4343eaad38d6a868497cc2146c550"
+          }
+        }
+      ],
+      "excluded": {
+        "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+        "goal_m": [
+          0.85,
+          0.18,
+          0.02
+        ],
+        "position_status": "outside_reach_bound",
+        "outer_reach_excess_m": 0.2707643622061282
+      }
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "forearm_length_m": 0.16546153846153847,
+      "material_id": "alsi10mg_slm",
+      "section": {
+        "outer_width_m": 0.05,
+        "outer_height_m": 0.07,
+        "wall_thickness_m": 0.004
+      },
+      "rows": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+          "goal_m": [
+            0.453,
+            0.182,
+            0.025
+          ],
+          "position_only": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.008545965403340215,
+                -0.0016415980296124386,
+                0.9999621350987415
+              ],
+              "rotation_vector_local_rad": [
+                8.345522909229137e-08,
+                -1.120249359007748e-08,
+                3.97239094083777e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.4293132552011188e-07,
+                4.085557362997707e-08,
+                3.970501418745986e-06
+              ],
+              "twist_rad": 8.345522909229137e-08,
+              "bending_slope_rad": 3.9724067368174445e-06,
+              "total_angle_rad": 3.9732832843852785e-06
+            },
+            "q_sha256": "2cd51427d84bf4517701b636c56c086d180ede53210d1f52bff905092df2db11"
+          },
+          "fixed_orientation": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.012999928158302814,
+                -0.00494894130749585,
+                0.9999032502436492
+              ],
+              "rotation_vector_local_rad": [
+                1.2695019596152938e-07,
+                -3.3772264753497995e-08,
+                3.972157018315395e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.1664690307322316e-07,
+                4.866284853156729e-08,
+                3.972318431778818e-06
+              ],
+              "twist_rad": 1.2695019596152938e-07,
+              "bending_slope_rad": 3.972300585809038e-06,
+              "total_angle_rad": 3.974328659820863e-06
+            },
+            "q_sha256": "ef963ee2fec3e4881f77991b46cf71a482cb2eddd105c0d5baf6606c7ad1ca6b"
+          }
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+          "goal_m": [
+            0.454,
+            0.181,
+            0.024
+          ],
+          "position_only": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.006648505093909153,
+                -0.0002071172705784888,
+                0.9999778769965125
+              ],
+              "rotation_vector_local_rad": [
+                6.492566837640002e-08,
+                -1.4133971009928916e-09,
+                3.972453476177762e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.540985348750678e-07,
+                3.74725458364626e-08,
+                3.969817805688337e-06
+              ],
+              "twist_rad": 6.492566837640002e-08,
+              "bending_slope_rad": 3.972453727620769e-06,
+              "total_angle_rad": 3.972984263812565e-06
+            },
+            "q_sha256": "e1976a0b208ceea12651f54d9f92b72299e2eddda733c6a725de5ec5102e2c5c"
+          },
+          "fixed_orientation": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.010195979061542963,
+                -0.0027960206580894716,
+                0.9999441105779142
+              ],
+              "rotation_vector_local_rad": [
+                9.956836100327462e-08,
+                -1.9080434390729842e-08,
+                3.972319337683276e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.3314594518298464e-07,
+                4.3608560146823416e-08,
+                3.97114206403966e-06
+              ],
+              "twist_rad": 9.956836100327462e-08,
+              "bending_slope_rad": 3.9723651624075346e-06,
+              "total_angle_rad": 3.973612819843161e-06
+            },
+            "q_sha256": "b33ab6282c330c7c1c1bdcf180addf002091b789e0ba48ebe8e0174fe7c63bcf"
+          }
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+          "goal_m": [
+            0.452,
+            0.183,
+            0.025
+          ],
+          "position_only": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.008568229899661023,
+                -0.0016878052286463468,
+                0.9999618676479101
+              ],
+              "rotation_vector_local_rad": [
+                8.367265199928691e-08,
+                -1.15178179518611e-08,
+                3.97238987837828e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.428274216822602e-07,
+                4.095561859267988e-08,
+                3.970508542187822e-06
+              ],
+              "twist_rad": 8.367265199928691e-08,
+              "bending_slope_rad": 3.972406576116369e-06,
+              "total_angle_rad": 3.973287696437947e-06
+            },
+            "q_sha256": "bb8edf0a18632990a35ac116118c40599a88f7ffac63b75fc3d386213c95d918"
+          },
+          "fixed_orientation": {
+            "source_status": "accepted",
+            "angular_response": {
+              "moment_local_nm": [
+                0.013132202276420512,
+                -0.0051425528714254985,
+                0.9999005447609954
+              ],
+              "rotation_vector_local_rad": [
+                1.2824191273189903e-07,
+                -3.5093497031291864e-08,
+                3.972146270673652e-06
+              ],
+              "rotation_vector_base_rad": [
+                -1.1589490902357878e-07,
+                4.906886749237776e-08,
+                3.972377644893176e-06
+              ],
+              "twist_rad": 1.2824191273189903e-07,
+              "bending_slope_rad": 3.972301291337364e-06,
+              "total_angle_rad": 3.974370835407993e-06
+            },
+            "q_sha256": "905a9502d6b3b812618d50d86358cf6ad7a0cbedb541ec381fb8bc653c732cf3"
+          }
+        }
+      ],
+      "excluded": {
+        "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+        "goal_m": [
+          0.85,
+          0.18,
+          0.02
+        ],
+        "position_status": "outside_reach_bound",
+        "outer_reach_excess_m": 0.2507643622061282
+      }
+    }
+  ],
+  "scope": "Authored 1 Nm pure couple around the same target-frame Z at all knots and both IK postures. Forearm-only clamped uniform beam, rigid distal stock, Euler-Bernoulli bending and thin-wall Saint-Venant torsion. Incremental linear angles only. No gravity, joint flexibility, control feedback, material allowable or physical measurement."
+}
