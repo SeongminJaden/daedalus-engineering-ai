@@ -1,0 +1,119 @@
+{
+  "schema": "daedalus.pose_action_step.v1",
+  "command": {
+    "translation_m": [
+      0.004,
+      -0.002,
+      0.003
+    ],
+    "rotation_vector_rad": [
+      0.02,
+      -0.01,
+      0.015
+    ],
+    "frame": "arm_base",
+    "characteristic_length_m": 0.1,
+    "damping_m_per_rad": 0.01,
+    "step_cap_rad": 0.2
+  },
+  "seed_q_rad": [
+    0.0,
+    -0.25,
+    0.5,
+    0.0,
+    -0.25,
+    0.0
+  ],
+  "command_sha256": "1302b56ed4a68f3baaa76c5dbd67cae2405eb9b98ca67ee5bfa618d85df49465",
+  "cases": [
+    {
+      "forearm_change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "q_after_rad": [
+        -0.004488660416969522,
+        -0.22195476450712875,
+        0.42830541008975115,
+        -0.012477692289932793,
+        -0.19197853224829717,
+        0.03177207035049406
+      ],
+      "dq_rad": [
+        -0.004488660416969522,
+        0.028045235492871246,
+        -0.07169458991024885,
+        -0.012477692289932793,
+        0.05802146775170283,
+        0.03177207035049406
+      ],
+      "norm_capped": false,
+      "clamped_joints": [],
+      "rank": 6,
+      "scaled_singular_values": [
+        0.7199429345351297,
+        0.577418958692378,
+        0.13956526429528013,
+        0.06983191381546303,
+        0.04159561186485764,
+        0.012463407952595339
+      ],
+      "scaled_condition": 57.76453256392134,
+      "translation_residual_base_m": [
+        0.0005280578420977476,
+        2.6898056088910452e-05,
+        5.614675073056449e-05
+      ],
+      "rotation_residual_base_rad": [
+        0.0005138838672814312,
+        -0.003272884916852061,
+        0.0005164839780197939
+      ],
+      "translation_error_m": 0.000531715194102907,
+      "angle_error_rad": 0.0033529998520073026
+    },
+    {
+      "forearm_change_m": 0.02,
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "q_after_rad": [
+        -0.004119751410239454,
+        -0.22168987973759172,
+        0.43430132214893014,
+        -0.013683638189388166,
+        -0.19809328373264262,
+        0.03292895744147761
+      ],
+      "dq_rad": [
+        -0.004119751410239454,
+        0.028310120262408284,
+        -0.06569867785106986,
+        -0.013683638189388166,
+        0.05190671626735738,
+        0.03292895744147761
+      ],
+      "norm_capped": false,
+      "clamped_joints": [],
+      "rank": 6,
+      "scaled_singular_values": [
+        0.7718253854895656,
+        0.6154981712204978,
+        0.13962260683625627,
+        0.071200940861323,
+        0.04478979327568886,
+        0.012803283012312903
+      ],
+      "scaled_condition": 60.283396434125684,
+      "translation_residual_base_m": [
+        0.0004681314712924288,
+        2.4806024715664024e-05,
+        5.642098991290182e-05
+      ],
+      "rotation_residual_base_rad": [
+        0.0005209687083996498,
+        -0.00332947114121721,
+        0.00036700661739885623
+      ],
+      "translation_error_m": 0.00047217130512067337,
+      "angle_error_rad": 0.003389908602388032
+    }
+  ],
+  "scope": "Authored synthetic six-dimensional action, shared seed, one kinematic step per design. Orientation is an extrinsic base-frame increment; no trained six-dimensional policy or clock."
+}
