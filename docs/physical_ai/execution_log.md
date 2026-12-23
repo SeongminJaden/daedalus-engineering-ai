@@ -19138,3 +19138,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - A forced one-update timeout stops route scoring and leaves later targets unassessed. The first target reproduces its archived control exactly. Four focused route and step-budget tests passed; the deterministic archive hash is `18c488887e4306d501be6fc71d18d8c29eb620903d99830eabac63dc081d4fc0`.
 - This remains discrete kinematics on one synthetic family. Timing, inter-waypoint clearance and actuator demands were not evaluated. No physical or hardware claim follows.
 - Integration verification: 14 focused route, step-budget, call-lineage and wrench regressions passed; project site rebuilt and `--check` passed. Commit `16643ab1` was pushed to `origin/master` and the remote head was verified.
+
+## 2026-12-23 KST 16:59 — exact stock interference on carried TCP routes
+
+- Reconstructed the eight carried route traces and evaluated exact hollow link blanks with OpenCascade. The screen covers 84 distinct design–pose combinations and all ten nonadjacent pairs (840 checks): 778 positive gaps, 62 positive material overlaps. Every reached waypoint endpoint has base-column/forearm overlap; all sampled overlaps are that same pair. Maximum common volume is 5,047.411 mm³.
+- Independent reproduction matched the checked-in archive byte-for-byte. Four route/stock tests passed, including full pose and pair lineage plus reconstruction of the maximum overlap. This contradicts a collision-free interpretation of the TCP endpoint passes and flags an interface/layout failure in the current modeled blanks.
+- The screen excludes adjacent bodies, joints, mounts, tools, fixtures and inter-update motion; it does not establish physical contact. APP remains gated on explicit Desktop host approval; no cloud or AeroPyle operation was initiated.
