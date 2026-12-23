@@ -19057,3 +19057,10 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 - Stale calibration reproduces the parent requests/actions/joint commands exactly but misses all 12 actual TCP goals (19.860–19.896 mm). Corrected calibration passes 12/12 at 0.143–0.617 mm actual error. Cases cover two translations of one synthetic development family; the extension changes the control point only and adds no solid or mass.
 - Two focused regressions passed (0.38 s), including exact zero-extension recovery and same-start/pair identity. Regenerated output matches the archive. No physical sensing or dynamics are inferred.
 - AeroPyle account-state cross-tab discrepancy remains: workspace still shows #646 DRAFT without quote, while refreshed Issue Reports showed no identity and zero reports instead of the prior 17. Mark live balance/account state unverified; no service action or debit. APP host approval remains unverified and reserve remains protected.
+
+## 2026-12-23 KST 14:19 — Held-out fixed-command TCP calibration transfer
+
+- Extended the previous +20 mm TCP calibration comparison to the registered synthetic `arch` holdout. The evaluator replays the archived frozen-clone absolute Cartesian setpoints under stale and corrected kinematics with iterative IK and carried joint state; it does not infer new actions on extended poses.
+- Stale calibration misses all 16 actual TCP goals by 19.98769–20.15773 mm. Corrected FK/IK passes all 16 with 0.01473–0.17067 mm endpoint errors. Task, checkpoint, split and complete paired design roster are pinned; injected family overlap and a missing held-out case are rejected.
+- Focused tests passed (2, 0.69 s) and regenerated JSON matches the checked-in archive. This is fixed-command simulation within one previously evaluated family, not policy adaptation, continuous motion or physical tracking.
+- No AeroPyle operation was attempted. The account-state discrepancy logged at 14:09 remains unresolved; credit state is unverified and the APP reserve remains untouched.
