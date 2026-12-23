@@ -19801,3 +19801,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - At illustrative 150 kPa and 0.5 µm caps, four designs have an observed violation. The short 3.5 and 4 mm cases have no observed violation but remain unassessed over their intervals. No design is confirmed across continuous tolerance. At 3.4 mm and 250 g, short 3.5 mm reaches 148.572 kPa; a 147 kPa scenario cap changes its nominal pass to an observed exclusion.
 - Three focused regressions pass, including byte-identical archive regeneration and source lineage checks. Archive SHA-256: `5bab4a142982191ea1e04beef8936071e322dcdbcd82451733138ac030ee9d4b`.
 - AeroPyle's 3DGS Editor route still renders a generic error before file selection after one retry; this matches the existing Dec 23 issue report, so no duplicate was submitted. Jobs #731/#646 remain unquoted DRAFTs; the WEB balance and issue list are unchanged. APP approval remains unverified. No upload, job, debit or pending charge occurred.
+
+
+## 2026-12-24 — Sampled dynamic and structural design screen
+
+- Joined sampled dynamic shoulder torque with existing root-stress and tip-deflection traces for six short/nominal 3/3.5/4 mm designs at 0/125/250 g. All 18 rows match exact task, joint schedule, geometry and payload trace lineage; no new simulation was run. The three metrics are separate trajectory maxima and need not coincide in time.
+- Under illustrative limits of 3.9 N·m, 150 kPa and 0.5 µm, only the short 3.5 mm design passes all three loads. The short 4 mm design exceeds the torque limit despite lower structural response; all nominal designs exceed deflection. These limits are caller inputs, not motor/material ratings.
+- Three focused regressions pass, including byte-identical regeneration and schedule mismatch rejection. Archive SHA-256: `2a64a72d421f93218c39d5572be6820e7360bb47536ff38b63d853fd1078d0a4`.
+- AeroPyle has no new jobs or issue replies: 231 Monthly/0 Accumulated; jobs #731/#646 still unquoted DRAFTs; issue count 19. The 3DGS Editor still errors before file selection, matching existing report #2. APP approval is unverified. No AeroPyle/cloud operation or credit debit occurred.

@@ -4689,3 +4689,18 @@ The [tolerance filter archive](embodiment-pose-tolerance-filter-v1.json) joins t
 | Nominal, 4 mm | Excluded | 4 mm / 250 g exceeds deflection | Excluded |
 
 The exact archive supplies 26 of 54 design/gauge/load combinations. For the short 3.5 mm design, the 3.4 mm, 250 g observed peak is 148.572 kPa; lowering the illustrative stress cap to 147 kPa changes the nominal pass to an observed exclusion. Reproduce with `python -m projects.manipulator.embodiment_pose_tolerance_filter --stress-limit-pa 150000 --deflection-limit-m 5e-7` and `python -m pytest -q tests/test_embodiment_pose_tolerance_filter.py`. This is sampled sensitivity data; it does not bound intermediate thicknesses or certify manufacturing.
+
+### Sampled dynamic and structural design screen
+
+The [three-constraint archive](embodiment-pose-dynamic-filter-v1.json) combines dynamic peak shoulder torque with root stress and tip deflection for the six short/nominal 3/3.5/4 mm designs at 0/125/250 g. It joins the exact task schedule, source geometry and payload trace for all 18 design/load rows. Each metric is its own peak over the sampled trajectory, so the three maxima need not occur at the same timestep.
+
+| Design | Peak sampled shoulder torque | Peak root stress | Peak tip deflection | 3.9 N·m / 150 kPa / 0.5 µm |
+|---|---:|---:|---:|---|
+| Short, 3 mm | 3.759 N·m | 163.566 kPa | 0.498 µm | Excluded: stress |
+| Short, 3.5 mm | 3.847 N·m | 145.371 kPa | 0.440 µm | Passes scenario |
+| Short, 4 mm | 3.933 N·m | 131.839 kPa | 0.397 µm | Excluded: torque |
+| Nominal, 3 mm | 3.786 N·m | 175.168 kPa | 0.676 µm | Excluded: stress and deflection |
+| Nominal, 3.5 mm | 3.883 N·m | 156.035 kPa | 0.599 µm | Excluded: stress and deflection |
+| Nominal, 4 mm | 3.979 N·m | 141.815 kPa | 0.541 µm | Excluded: torque and deflection |
+
+The 18 rows are paired source records; no new simulation was run. Reproduce with `python -m projects.manipulator.embodiment_pose_dynamic_filter --dynamic-torque-limit-nm 3.9 --stress-limit-pa 150000 --deflection-limit-m 5e-7` and `python -m pytest -q tests/test_embodiment_pose_dynamic_filter.py`. Limits are illustrative caller inputs, not ratings. This is a discrete synthetic development-schedule screen, not continuous-time, material or actuator qualification.
