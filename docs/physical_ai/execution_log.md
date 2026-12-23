@@ -19451,3 +19451,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Forearm masses are 204.987/302.179/395.837 g for 2/3/4 mm. Peak incremental root stress is 49.120/34.328/26.995 kPa, and peak TCP displacement is 0.8351/0.5837/0.4591 µm. The peak shoulder holding demand is 2.3146/2.4622/2.6045 N·m; elbow demand is 1.4889/1.5510/1.6108 N·m. Thin walls reduce modeled mass and self-weight torque while increasing beam response under the fixed external wrench. The study reports a fixed-trajectory tradeoff only, with no material allowables, motor ratings, policy-per-wall adjustment or motion validation.
 - Focused tests passed (2 tests, 3.52 s), including byte-identical regeneration, matched pose hashes, area-normalized mass, monotonic wall response and external torque identity. Archive SHA-256: `1ee271b4a43e566d0b1c3613ad9efc033f38872d98be7bdfff421a197f29c12b`.
 - AeroPyle remains read-only with no replies, APP approval or new credit operation; APP allocation remains held.
+
+
+## 2026-12-23 — Distributed forearm self-weight in the fallback beam model
+
+- Added a uniform centroidal self-weight line load for the forearm in each pose's local frame on the same nine fallback states and 2/3/4 mm gauges. Signed corner stresses, torsion and TCP displacement vectors are superposed with the registered external tool wrench before magnitude metrics.
+- Combined peak root stress is 65.601/51.255/44.375 kPa and TCP displacement 0.9547/0.7071/0.5863 µm for 2/3/4 mm. Self-weight-only peaks are 16.679/17.105/17.541 kPa and 0.1203/0.1239/0.1276 µm. Combined stress peaks at the seed for all walls; displacement peaks at the final 2 mm pose and seed for 3/4 mm. The beam self-weight includes only forearm stock, not downstream bodies. Joint compliance, dynamic loads, material allowables and between-pose extrema are unassessed.
+- Focused tests passed (2 tests, 7.53 s), including independent quadrature, signed vector/stress superposition, all 27 zero-gravity control comparisons and byte-exact regeneration. Archive SHA-256: `564023241ed2c1fef7be30eb2c535ad648201e5f31fde431dbd8df590936eec1`.
+- AeroPyle UI refresh at 22:59 KST remained unchanged: no issue replies, APP approval or new transaction. No chargeable operation; APP reserve remains fully held.

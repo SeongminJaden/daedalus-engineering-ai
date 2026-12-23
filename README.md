@@ -2084,3 +2084,6 @@ A [nine-pose static load screen](docs/physical_ai/embodiment.md#static-structura
 
 
 A paired [2/3/4 mm wall study](docs/physical_ai/embodiment.md#paired-wall-gauge-study-on-the-fallback-segment) replays the same nine IK states on distinct forearm designs. The thinner 2 mm wall reduces modeled forearm mass by 190.9 g versus 4 mm, while peak static beam stress rises from 27.0 to 49.1 kPa and TCP displacement from 0.459 to 0.835 µm. Static shoulder holding demand decreases with the lighter section. These are synthetic load estimates, not material or motor qualifications.
+
+
+A [distributed forearm self-weight screen](docs/physical_ai/embodiment.md#forearm-self-weight-in-the-fallback-segment-beam-model) combines gravity bending with the same external tool wrench at nine poses. Combined peak stress falls from 65.60 kPa at 2 mm wall to 44.37 kPa at 4 mm, and peak TCP displacement from 0.955 to 0.586 µm. This covers only the forearm’s beam response; distal-link weight, joint compliance and material allowables remain open.
