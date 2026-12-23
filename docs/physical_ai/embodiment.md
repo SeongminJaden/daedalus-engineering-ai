@@ -4647,3 +4647,15 @@ The [payload archive](embodiment-seed-payload-v1.json) adds 125 g and 250 g poin
 | (452, 183, 25) | 2.366863–2.393820 | 2.921783–2.948738 | 3.476703–3.503656 |
 
 At the second target, the ±shoulder seed perturbations exchange their relative order by 125 g; the minimum- and maximum-demand seeds remain the same. All 13 outside-reach records remain unassessed at every load. The force is a static point mass at the tool origin with registered gravity. No payload capacity, actuator rating, tool geometry or motion is represented. An independent FK-difference Jacobian check verifies the load increments at all reached states.
+
+### Forearm root stress and tip deflection
+
+The [beam archive](embodiment-seed-beam-v1.json) carries the same seed-derived postures and 0/125/250 g TCP point loads through the existing clamped forearm beam model. It includes forearm self-weight, downstream link weights and the payload. All 39 reached posture/load cases are assessed; the 13 outside-reach cases stay unassessed at all loads.
+
+| TCP payload | Peak root stress across postures | Transverse forearm-tip deflection |
+|---:|---:|---:|
+| 0 g | 72.485–74.600 kPa | 0.277022–0.286428 µm |
+| 125 g | 97.688–100.233 kPa | 0.396276–0.407749 µm |
+| 250 g | 122.891–125.867 kPa | 0.515530–0.529069 µm |
+
+Each beam root moment projects to the corresponding archived elbow holding torque. Focused regressions check exact source hashes and roster, byte-identical archive regeneration, refusal handling, and independent cantilever calculations for signed stress and deflection increments. Reproduce with `python -m projects.manipulator.embodiment_seed_beam` and `python -m pytest -q tests/test_embodiment_seed_beam.py`. The beam is a static linear model; no material allowable, joint/distal compliance, dynamic amplification, fatigue, contact, actuator rating or physical measurement is included.

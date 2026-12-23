@@ -1912,3 +1912,5 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 ## Payload and IK-seed paired rows
 
 [`embodiment-seed-payload-v1.json`](embodiment-seed-payload-v1.json) pairs each source seed/target posture with 0/125/250 g TCP-origin point loads. It retains signed six-joint holding torque, the load increment from zero, per-target rankings and all outside-reach nulls. These are 117 static model outputs from 39 reached postures, not independent physical trials.
+
+[`embodiment-seed-beam-v1.json`](embodiment-seed-beam-v1.json) pairs those same 117 reached posture/load rows with clamped-beam root stress and transverse tip displacement. It records the source load-row hash, corner stresses, root force and moment, and local/world tip displacement; 39 outside-reach/load combinations remain unassessed. These are deterministic static model outputs, not physical samples or material qualification.
