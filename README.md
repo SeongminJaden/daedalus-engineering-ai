@@ -62,6 +62,8 @@ The [paired coverage audit](docs/physical_ai/dataset.md#paired-demo-policy-evalu
 
 The [Cartesian action step](docs/physical_ai/embodiment.md#one-bounded-cartesian-policy-action-per-design) applies the same archived task-space action through each arm design's Jacobian and preserves all 12 paired traces in [an evidence archive](docs/physical_ai/embodiment-cartesian-action-step-v1.json). A one-update joint-step cap leaves 146–176 mm of residual on this long displacement, identifying action scale and repeated-step control as an open design-transfer question.
 
+A bounded null-space controller applied after 12 frozen-clone position actions reduced mean tool rotation to about 0.53 mrad, but increased finite-FK Cartesian error by 48–74 µm on every action. This is a secondary IK objective on independent development samples, not a learned orientation policy or sequential transfer result. See the [null-space evidence](docs/physical_ai/embodiment.md#secondary-null-space-orientation-stabilization-after-a-frozen-clone-action).
+
 A sequential [frozen-clone transfer replay](docs/physical_ai/pai-4-demonstrations.md#sequential-learned-action-transfer-across-arm-designs) now carries the achieved forward-kinematics position into each next policy call. Across three waypoints, two starts and two forearm lengths, all 12 steps finish within 1 mm; this remains one synthetic development family without timing, dynamics or held-out transfer.
 
 An [edited-waypoint detour](docs/physical_ai/pai-4-demonstrations.md#retargeting-a-waypoint-after-execution) then changes only the middle target by 20 mm and rejoins the original final target. All eight single-step results stay within 1 mm, while final error rises to 0.738–0.792 mm; collision and dynamic execution remain untested.

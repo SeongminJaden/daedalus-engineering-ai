@@ -19497,3 +19497,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Matched 2/2 and 4/4 terminal errors are 0.727809 and 0.729171 mm (both pass 1 mm). The 2 mm plant controlled with a 4 mm model ends at 1.952504 mm; the 4 mm plant with a 2 mm model ends at 1.653203 mm (both miss). The mismatches add 1.224695 and 0.924032 mm versus each plant's matched result. No case clips torque or hits a travel limit.
 - This is a single synthetic inverse-dynamics model-transfer comparison, not a learned policy query, adaptation, or generalization result. It excludes payload, external wrench, collision, flexible body and hardware effects.
 - Focused tests passed (2 tests, 7.28 s), including exact regeneration, matched-control replay, command pairing and changed-target rejection. Archive SHA-256: `d38583b233183cee33f8bcc5740ca86b5cbca652ea62c8e87aa1a7c007ff6172`.
+
+
+## 2026-12-24 — Null-space orientation stabilization on frozen clone actions
+
+- Replayed 12 archived Cartesian actions from two translations of one synthetic development family across nominal and 20 mm shorter arms. Each original damped least-squares position step was reproduced; a deterministic SVD null-space correction then reduced tool rotation while respecting joint limits and the 0.2 rad total step cap. All 12 corrections were applied; largest step was 0.089302 rad.
+- Mean orientation drift falls from 12.166 to 0.528 mrad on the shorter arm and 13.179 to 0.537 mrad on the nominal arm. Mean finite-FK Cartesian command error rises from 0.161576 to 0.220679 mm and 0.151699 to 0.209719 mm, respectively. Every action incurs 48.096–74.150 µm extra command error even though the predicted first-order position change is below 4.61e-17 m.
+- This is an authored secondary IK objective applied after an unchanged frozen-clone output, not policy learning or orientation conditioning. The steps are independent; no sequential route, held-out family, dynamics, collision or hardware is measured.
+- Focused tests passed (2 tests, 0.51 s), including byte-exact archive reproduction, independent FK checks and rank/cap abstention controls. Archive SHA-256: `0053d5ef824ae37550f1c05baa6bab16d7b46e448cc43f19ca8bb420ebfc7410`.

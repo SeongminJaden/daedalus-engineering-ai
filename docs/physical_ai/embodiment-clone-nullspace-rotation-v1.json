@@ -1,0 +1,742 @@
+{
+  "schema": "daedalus.clone_nullspace_rotation.v1",
+  "sources": {
+    "embodiment-clone-increment-transfer-v1.json": "ef9ec93b031c27708d8d352b0e362a6c1f6f637ac00384ad633ef0acd6c08254",
+    "embodiment-behavior-clone-starts-v1.json": "80715dbfaf014bb5f1b966bb9103a9fcdd69047f14650b0d4276d23f2dc4f724"
+  },
+  "family": "diagonal_sweep",
+  "split": "development",
+  "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+  "primary_damping_m_per_rad": 0.01,
+  "joint_step_cap_rad": 0.2,
+  "angular_damping": 0.01,
+  "trial_scales": [
+    1.0,
+    0.5,
+    0.25,
+    0.125,
+    0.0625,
+    0.03125,
+    0.015625,
+    0.0078125
+  ],
+  "pairs": [
+    {
+      "pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100",
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "origin_m": [
+        0.45,
+        0.18,
+        0.02
+      ],
+      "start_pass": true,
+      "sites": [
+        {
+          "site": 1,
+          "request_sha256": "ceb58b23f40329e87b8750691ec8ae949e33a170b14760be1a9f350657832134",
+          "response_sha256": "7d683dc4806b2217ef464dc0fec26fbf9635898121e4a982134c18113bd0002d",
+          "initial_q_sha256": "86f05d253973f5695df7853e2079b65f9fd446bcecf6a91970e3550433b26daa",
+          "action_m": [
+            0.0039926394638251355,
+            0.005988217081841741,
+            -0.004988114361745649
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.0058961304745182505,
+            0.0012840737255433998,
+            0.0024643392722301094,
+            -0.0593490868715875,
+            -0.009320671385128876,
+            0.05016392528545703
+          ],
+          "primary": {
+            "q_rad": [
+              -0.032646120086014946,
+              -0.9009485825225643,
+              1.5295281110371535,
+              -0.0032148702613419627,
+              -0.28313649295795495,
+              -3.605424986651298e-19
+            ],
+            "total_joint_step_rad": 0.042504968056627276,
+            "actual_rotation_rad": 0.01323502349064898,
+            "cartesian_command_residual_m": 0.00015084887414077734
+          },
+          "secondary": {
+            "q_rad": [
+              -0.026749989611496695,
+              -0.8996645087970209,
+              1.5319924503093836,
+              -0.06256395713292946,
+              -0.29245716434308383,
+              0.05016392528545703
+            ],
+            "total_joint_step_rad": 0.08930155040677881,
+            "actual_rotation_rad": 0.0007365874270871041,
+            "cartesian_command_residual_m": 0.00022499840905518755
+          },
+          "linear_translation_change_m": [
+            1.9488534050426942e-17,
+            -1.485356976305141e-17,
+            4.336808689942018e-19
+          ],
+          "command_residual_change_m": 7.414953491441021e-05
+        },
+        {
+          "site": 2,
+          "request_sha256": "4d1ce19de60b779fb9fc84fdc7946f82080da5cdc611d7423c9608aa13f75a70",
+          "response_sha256": "3541114e9bccac746b4098ae968a452fe495910f4c4e71a91817de2309b1e162",
+          "initial_q_sha256": "3c66fec179f0191d9fe220fac72c7029a2dc339e2eae70d1ec2f75e96b0e6e9f",
+          "action_m": [
+            0.004127115631818249,
+            0.005932701371763822,
+            -0.004955070823340531
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.005683034698794661,
+            0.0010325575485350402,
+            0.0019358140060343754,
+            -0.05729567451794254,
+            -0.007410900515476049,
+            0.04825606263821548
+          ],
+          "primary": {
+            "q_rad": [
+              -0.021556355593954822,
+              -0.8674386823545057,
+              1.5028032690771125,
+              -0.0021054781610476804,
+              -0.2855212605379021,
+              -3.2069154358386996e-19
+            ],
+            "total_joint_step_rad": 0.04435122693674142,
+            "actual_rotation_rad": 0.012569730025615084,
+            "cartesian_command_residual_m": 0.00015735652903690593
+          },
+          "secondary": {
+            "q_rad": [
+              -0.01587332089516016,
+              -0.8664061248059707,
+              1.5047390830831469,
+              -0.059401152678990224,
+              -0.29293216105337816,
+              0.04825606263821548
+            ],
+            "total_joint_step_rad": 0.0875814198982793,
+            "actual_rotation_rad": 0.0006274018319288394,
+            "cartesian_command_residual_m": 0.00022256173754933462
+          },
+          "linear_translation_change_m": [
+            1.8810907692623502e-17,
+            -1.9678269430611905e-17,
+            8.673617379884035e-19
+          ],
+          "command_residual_change_m": 6.520520851242869e-05
+        },
+        {
+          "site": 3,
+          "request_sha256": "143a65d237b746d9c4d2445cea15c8089b3ae073a5b89e28b81bbfcebd7e099e",
+          "response_sha256": "dff780a4a3082b8a6ba20a41e491ee76af3cbf8747e9fdfe18e06cd4dc29f2ef",
+          "initial_q_sha256": "d6d90b47cc033b912443d486c3c093039e873efc20edb9af39c8010b3de50238",
+          "action_m": [
+            0.004133167090812024,
+            0.005929291753361925,
+            -0.004954991325048726
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.005505630554155974,
+            0.0008661097674043106,
+            0.001582715677958424,
+            -0.05555863914518677,
+            -0.006136598577267671,
+            0.046633437250600714
+          ],
+          "primary": {
+            "q_rad": [
+              -0.010655881423733422,
+              -0.8333827258786876,
+              1.4748679657415529,
+              -0.001018520325993988,
+              -0.28798082511640455,
+              -6.415761980714246e-19
+            ],
+            "total_joint_step_rad": 0.04545591948601657,
+            "actual_rotation_rad": 0.012143295511639327,
+            "cartesian_command_residual_m": 0.0001613459198922063
+          },
+          "secondary": {
+            "q_rad": [
+              -0.0051502508695774486,
+              -0.8325166161112832,
+              1.4764506814195113,
+              -0.05657715947118076,
+              -0.2941174236936722,
+              0.046633437250600714
+            ],
+            "total_joint_step_rad": 0.08601689028751182,
+            "actual_rotation_rad": 0.0005519991876544752,
+            "cartesian_command_residual_m": 0.00022092583218720927
+          },
+          "linear_translation_change_m": [
+            1.2048196641745168e-17,
+            -2.699663409488906e-17,
+            0.0
+          ],
+          "command_residual_change_m": 5.9579912295002976e-05
+        }
+      ]
+    },
+    {
+      "pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+      "task_id": "c8f17dd2fa551ad18bab9a5852333e0635fa96b7fa738f34e9053ec90999c100",
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "origin_m": [
+        0.45,
+        0.18,
+        0.02
+      ],
+      "start_pass": true,
+      "sites": [
+        {
+          "site": 1,
+          "request_sha256": "517b1afccf1fe4e71cdbdce5946a882f77d9769be88d352b38f08a6bd5bacde6",
+          "response_sha256": "cff142f744c329495dda3ded0c3edcfb844ef330c7dcf8f1eb1db2a35a26cf07",
+          "initial_q_sha256": "9fd8bdf3028920f956a5300bbc38f178f539fe3074b9e4aa717139d9c28197b3",
+          "action_m": [
+            0.00399263979402629,
+            0.005988217160435863,
+            -0.004988114377552061
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.006049923458426865,
+            0.0021912759432389795,
+            0.002889985108953219,
+            -0.051601362716106,
+            -0.013103263418614619,
+            0.042248495452759535
+          ],
+          "primary": {
+            "q_rad": [
+              -0.03257349797925206,
+              -0.996723153260362,
+              1.6441827402165974,
+              -0.0033846338160286567,
+              -0.33301183482191593,
+              -1.1826379117219385e-18
+            ],
+            "total_joint_step_rad": 0.04162068645225758,
+            "actual_rotation_rad": 0.014514914610056837,
+            "cartesian_command_residual_m": 0.0001448226144687539
+          },
+          "secondary": {
+            "q_rad": [
+              -0.026523574520825197,
+              -0.994531877317123,
+              1.6470727253255506,
+              -0.05498599653213466,
+              -0.34611509824053055,
+              0.042248495452759535
+            ],
+            "total_joint_step_rad": 0.08000855162542271,
+            "actual_rotation_rad": 0.0007108948852054871,
+            "cartesian_command_residual_m": 0.0002150611800991471
+          },
+          "linear_translation_change_m": [
+            -9.920449878242366e-18,
+            3.2959746043559335e-17,
+            -1.3010426069826053e-18
+          ],
+          "command_residual_change_m": 7.023856563039322e-05
+        },
+        {
+          "site": 2,
+          "request_sha256": "0da40ffedf2b618aa920186bedb91f94e496acb1757e8745c23a06b59ed78955",
+          "response_sha256": "aea23fc26eb03283d3dfc6cce80d4affc786be443087bf499a34566915785c2f",
+          "initial_q_sha256": "88660985034b72083a2cb22dcb1068a951ebebd349ea569a92b86d2483e6fe24",
+          "action_m": [
+            0.004119291193298154,
+            0.005931070774887771,
+            -0.004955878565291562
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.005823272155874842,
+            0.0019167239523077972,
+            0.0025068139627839603,
+            -0.050135104187867416,
+            -0.011450625002309256,
+            0.04092410116288605
+          ],
+          "primary": {
+            "q_rad": [
+              -0.021525668622429196,
+              -0.9638238760707143,
+              1.6184376995411682,
+              -0.002091943993028789,
+              -0.33318246452260497,
+              -1.4990709940685894e-18
+            ],
+            "total_joint_step_rad": 0.0432310565907369,
+            "actual_rotation_rad": 0.013776685546692426,
+            "cartesian_command_residual_m": 0.00015005347259061406
+          },
+          "secondary": {
+            "q_rad": [
+              -0.015702396466554355,
+              -0.9619071521184065,
+              1.6209445135039522,
+              -0.052227048180896206,
+              -0.3446330895249142,
+              0.04092410116288605
+            ],
+            "total_joint_step_rad": 0.0789444123441818,
+            "actual_rotation_rad": 0.0006233828497576695,
+            "cartesian_command_residual_m": 0.0002132536450232413
+          },
+          "linear_translation_change_m": [
+            -1.8431436932253575e-18,
+            8.239936510889834e-18,
+            0.0
+          ],
+          "command_residual_change_m": 6.320017243262725e-05
+        },
+        {
+          "site": 3,
+          "request_sha256": "a1167e68dafb7d04cc8443006b88016a57c20cb19daf1068a75e4cb39082fc6d",
+          "response_sha256": "2e5bb83747a62b13f26053e67b7e9c84881ab6d6bc987509b62cc4f1cacad2ec",
+          "initial_q_sha256": "84ee33eaf20608f903c289893ee031462ffdc26a675a0a531d976da39ede9d39",
+          "action_m": [
+            0.004123734982469468,
+            0.005927531024295906,
+            -0.004955815524742309
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.005632342991250465,
+            0.0017286350288278074,
+            0.002237019060904455,
+            -0.04892586430665468,
+            -0.010305102275231959,
+            0.0398250056262291
+          ],
+          "primary": {
+            "q_rad": [
+              -0.010662773092959286,
+              -0.9304723434247723,
+              1.5916506635579815,
+              -0.0008350308293254465,
+              -0.3334330677486751,
+              -1.9138369863235175e-18
+            ],
+            "total_joint_step_rad": 0.04415331424208228,
+            "actual_rotation_rad": 0.013271703798093733,
+            "cartesian_command_residual_m": 0.00015307850256406088
+          },
+          "secondary": {
+            "q_rad": [
+              -0.005030430101708822,
+              -0.9287437083959444,
+              1.593887682618886,
+              -0.04976089513598013,
+              -0.34373817002390705,
+              0.0398250056262291
+            ],
+            "total_joint_step_rad": 0.07794355190558262,
+            "actual_rotation_rad": 0.0005613720965996958,
+            "cartesian_command_residual_m": 0.00021169411568504098
+          },
+          "linear_translation_change_m": [
+            9.784924606681678e-18,
+            -1.7564075194265172e-17,
+            4.336808689942018e-19
+          ],
+          "command_residual_change_m": 5.86156131209801e-05
+        }
+      ]
+    },
+    {
+      "pair_id": "ee0efd1db0b8462d5e12de48cd386fdb198b6a4b2aaf200d65030ec4b4c3be67",
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "origin_m": [
+        0.475,
+        0.2,
+        0.04
+      ],
+      "start_pass": true,
+      "sites": [
+        {
+          "site": 1,
+          "request_sha256": "fa3a7b2b0b0ac3e74e148cf46cd60a036d046c74c70fa7cc2783b4ec6573b5f3",
+          "response_sha256": "5c08780db07ca5492e7c38d24ed5eca46042d523e3f5e5f84528a3f5fcbfea0b",
+          "initial_q_sha256": "15bbf5a872115f6ba59fd5f6a64f0a0ac35ce5b2bfa08170f6229569ff273d4f",
+          "action_m": [
+            0.003992639461214944,
+            0.00598821708120303,
+            -0.004988114361764841
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.005301345856671663,
+            0.000774168852094137,
+            0.0012163840553340854,
+            -0.054832337325857516,
+            -0.005214062068246261,
+            0.04622044758434622
+          ],
+          "primary": {
+            "q_rad": [
+              -0.07223443293533671,
+              -0.7260075270898115,
+              1.348868584458695,
+              -0.006774349861988385,
+              -0.2914610582715069,
+              -4.0002792112254785e-19
+            ],
+            "total_joint_step_rad": 0.04429657068590118,
+            "actual_rotation_rad": 0.012086870978622842,
+            "cartesian_command_residual_m": 0.0001582181690547191
+          },
+          "secondary": {
+            "q_rad": [
+              -0.06693308707866505,
+              -0.7252333582377174,
+              1.350084968514029,
+              -0.0616066871878459,
+              -0.2966751203397532,
+              0.04622044758434622
+            ],
+            "total_joint_step_rad": 0.08463138191457209,
+            "actual_rotation_rad": 0.0004880335012567785,
+            "cartesian_command_residual_m": 0.0002145114699605579
+          },
+          "linear_translation_change_m": [
+            -1.0842021724855044e-17,
+            2.200930410145574e-17,
+            -4.336808689942018e-19
+          ],
+          "command_residual_change_m": 5.6293300905838804e-05
+        },
+        {
+          "site": 2,
+          "request_sha256": "f055ec78ac6db2e4cb7f52fd3d15f627e8f5ad4d4dbdf354b47d6b4d152673cd",
+          "response_sha256": "102f91ee296552b18fec26bb8a11f1ff901af7b5acc9b80c7c61e1878607b7a4",
+          "initial_q_sha256": "14cde58e0744c16f4afccdaceb8ce6546ad79a73921747c5ae6e36a05661b844",
+          "action_m": [
+            0.0041391787421214505,
+            0.005942201785014588,
+            -0.004952394690763571
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.005138107308351611,
+            0.0004905832757645667,
+            0.0007294208423866966,
+            -0.05325162932004869,
+            -0.003245038059855765,
+            0.04477932857701043
+          ],
+          "primary": {
+            "q_rad": [
+              -0.06142759686378958,
+              -0.6920194783548955,
+              1.3188554455937769,
+              -0.005705491208507718,
+              -0.2934980211784668,
+              -4.927354612670245e-19
+            ],
+            "total_joint_step_rad": 0.04666964049480802,
+            "actual_rotation_rad": 0.0116179736501797,
+            "cartesian_command_residual_m": 0.0001676656435225081
+          },
+          "secondary": {
+            "q_rad": [
+              -0.05628948955543797,
+              -0.691528895079131,
+              1.3195848664361636,
+              -0.05895712052855641,
+              -0.29674305923832256,
+              0.04477932857701043
+            ],
+            "total_joint_step_rad": 0.0840040640826393,
+            "actual_rotation_rad": 0.00040783759953161357,
+            "cartesian_command_residual_m": 0.00021895901169020633
+          },
+          "linear_translation_change_m": [
+            -1.3552527156068805e-17,
+            2.596664203102783e-17,
+            -4.336808689942018e-19
+          ],
+          "command_residual_change_m": 5.129336816769823e-05
+        },
+        {
+          "site": 3,
+          "request_sha256": "38036dcca90e489d0d808d4e937e07d12e1dea725f70f7be9b61ac0dfe6cd006",
+          "response_sha256": "6c8ab068ee461704c47dbb9b3cb544d94bf76495d3491f59bd4dd9580069924e",
+          "initial_q_sha256": "4ce51093bde5bcf6401464be47d084b32827de5f87e8f9a6a8a27f08d57cb0f7",
+          "action_m": [
+            0.004148706291655964,
+            0.0059394604791387215,
+            -0.004951732762455244
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.00500083851604418,
+            0.000304173399366392,
+            0.0004218445056072273,
+            -0.05190414859206034,
+            -0.001969944866980766,
+            0.04355140592676074
+          ],
+          "primary": {
+            "q_rad": [
+              -0.050786623491654324,
+              -0.6572724864658395,
+              1.2873033250203518,
+              -0.00465629346972132,
+              -0.2955208716547158,
+              -6.821723138608728e-19
+            ],
+            "total_joint_step_rad": 0.0481800042784235,
+            "actual_rotation_rad": 0.01134245111592953,
+            "cartesian_command_residual_m": 0.00017402273722960844
+          },
+          "secondary": {
+            "q_rad": [
+              -0.045785784975610144,
+              -0.6569683130664731,
+              1.287725169525959,
+              -0.056560442061781666,
+              -0.29749081652169657,
+              0.04355140592676074
+            ],
+            "total_joint_step_rad": 0.08331409217184911,
+            "actual_rotation_rad": 0.0003585791418516819,
+            "cartesian_command_residual_m": 0.0002221185083778541
+          },
+          "linear_translation_change_m": [
+            -2.439454888092385e-19,
+            1.973247953923618e-17,
+            4.336808689942018e-19
+          ],
+          "command_residual_change_m": 4.809577114824566e-05
+        }
+      ]
+    },
+    {
+      "pair_id": "c5a3ce0dad431b0a1437f4fab0670458d1643520a314e4dcc02cd31e07d93248",
+      "task_id": "e15023e6b3d47f44c3c752d90455ba982b94b0db78d2718b97abb5022c7a3907",
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "origin_m": [
+        0.475,
+        0.2,
+        0.04
+      ],
+      "start_pass": true,
+      "sites": [
+        {
+          "site": 1,
+          "request_sha256": "edf271063f13dab96474c1adf45260e38e7ab168467b0041aee567a42f702ddf",
+          "response_sha256": "f1dd747766e1142609280b5ff093072c36be6ba6a53c73deffe34c579a7eadfa",
+          "initial_q_sha256": "d9782340c5db41e0021344f4d52dce4e5773d30a842cc0bcc08635052fc41756",
+          "action_m": [
+            0.003992639803120413,
+            0.005988217139573547,
+            -0.004988114318855887
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.005387335998137413,
+            0.0015466562312516086,
+            0.001838261779324446,
+            -0.048958412329926405,
+            -0.009124173971299887,
+            0.040118750468543005
+          ],
+          "primary": {
+            "q_rad": [
+              -0.07210844753703141,
+              -0.8268956026260772,
+              1.473004115523494,
+              -0.007168679201154568,
+              -0.3303174649758964,
+              1.1639504440703756e-19
+            ],
+            "total_joint_step_rad": 0.04252665780812816,
+            "actual_rotation_rad": 0.01304337819104553,
+            "cartesian_command_residual_m": 0.0001479320550317607
+          },
+          "secondary": {
+            "q_rad": [
+              -0.066721111538894,
+              -0.8253489463948256,
+              1.4748423773028185,
+              -0.056127091531080975,
+              -0.3394416389471963,
+              0.040118750468543005
+            ],
+            "total_joint_step_rad": 0.07702598388229981,
+            "actual_rotation_rad": 0.0005066526047905741,
+            "cartesian_command_residual_m": 0.00020400320470957423
+          },
+          "linear_translation_change_m": [
+            1.349831704744453e-17,
+            -1.962405932198763e-17,
+            2.6020852139652106e-18
+          ],
+          "command_residual_change_m": 5.607114967781353e-05
+        },
+        {
+          "site": 2,
+          "request_sha256": "84b64e3e1ec80be3c4dcd5dad4b2f9a34acab934de5c3f7991c3bd0fb257f59b",
+          "response_sha256": "3f2b93fae199836d45f6dc05b3abb37448833fe5bb8560d119da8a6b79151446",
+          "initial_q_sha256": "95bd0d5cb3be138a411d6a4695060ba4ea1dde2ee6247320be9943bd4d7a5454",
+          "action_m": [
+            0.004126955634984952,
+            0.005940194042094557,
+            -0.004953725231565599
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.005213637227099346,
+            0.0012752571607292928,
+            0.0014824358830334283,
+            -0.04778265409975926,
+            -0.007479169185085621,
+            0.0390766095099718
+          ],
+          "primary": {
+            "q_rad": [
+              -0.061333684010689005,
+              -0.7941017254125733,
+              1.4449678710789293,
+              -0.005967856805057445,
+              -0.33044369303358284,
+              1.703332797722737e-19
+            ],
+            "total_joint_step_rad": 0.04448620934905416,
+            "actual_rotation_rad": 0.012433918000241125,
+            "cartesian_command_residual_m": 0.0001549431325369357
+          },
+          "secondary": {
+            "q_rad": [
+              -0.05612004678358966,
+              -0.792826468251844,
+              1.4464503069619628,
+              -0.0537505109048167,
+              -0.33792286221866846,
+              0.0390766095099718
+            ],
+            "total_joint_step_rad": 0.07665592049977715,
+            "actual_rotation_rad": 0.0004351055442492302,
+            "cartesian_command_residual_m": 0.0002064438987903198
+          },
+          "linear_translation_change_m": [
+            -1.8919327909872052e-17,
+            4.195862407518902e-17,
+            -1.734723475976807e-18
+          ],
+          "command_residual_change_m": 5.15007662533841e-05
+        },
+        {
+          "site": 3,
+          "request_sha256": "0db3717fa7b74e4de64bba307d6708299067e217997fb5b6792d3e1ee179b501",
+          "response_sha256": "a1425d4c633a5adaafc580bd756e392774dbacda531decaf5a66f94af5478477",
+          "initial_q_sha256": "0d508ccf4a81e20b07384ffc77b936dde2f86c59b80a9516c822418148ac2e92",
+          "action_m": [
+            0.004133721864116476,
+            0.0059372666321262915,
+            -0.004953223771352877
+          ],
+          "status": "applied",
+          "position_rank": 3,
+          "angular_rank_in_nullspace": 3,
+          "scale": 1.0,
+          "secondary_joint_delta_rad": [
+            0.005065805968992365,
+            0.0010950940733077674,
+            0.0012421755138700696,
+            -0.04680499069461183,
+            -0.0063760189196989114,
+            0.03821049516763101
+          ],
+          "primary": {
+            "q_rad": [
+              -0.050721464388422725,
+              -0.7607140991005594,
+              1.4156827374461685,
+              -0.004796650413712652,
+              -0.33058069748346824,
+              -6.000752273529811e-20
+            ],
+            "total_joint_step_rad": 0.045676715540644675,
+            "actual_rotation_rad": 0.012033493936249936,
+            "cartesian_command_residual_m": 0.00015936587879405761
+          },
+          "secondary": {
+            "q_rad": [
+              -0.04565565841943036,
+              -0.7596190050272517,
+              1.4169249129600385,
+              -0.051601641108324485,
+              -0.33695671640316716,
+              0.03821049516763101
+            ],
+            "total_joint_step_rad": 0.07619822619901138,
+            "actual_rotation_rad": 0.0003867040765503369,
+            "cartesian_command_residual_m": 0.0002078570154514761
+          },
+          "linear_translation_change_m": [
+            -1.8810907692623502e-17,
+            2.417770844642675e-17,
+            -1.3010426069826053e-18
+          ],
+          "command_residual_change_m": 4.849113665741849e-05
+        }
+      ]
+    }
+  ],
+  "scope": "Independent one-step replays from archived states on two translations of one synthetic development family. Secondary controller prefers unchanged orientation, an authored objective external to the position-only policy. Null-space preservation applies locally; finite FK command errors are reported. No carried secondary trajectory, timing, collision, force, hardware or held-out evaluation."
+}

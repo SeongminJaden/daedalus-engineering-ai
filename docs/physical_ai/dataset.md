@@ -104,6 +104,10 @@ Join [policy evaluations](embodiment-policy-evaluation-v1.jsonl) to the direct d
 
 The [timed fallback transfer archive](embodiment-arch-fallback-controller-transfer-v1.json) crosses the controller's inverse-dynamics design and physical simulation design in a complete 2 × 2 matrix. Keep matched and crossed controller/plant hashes distinct while sharing one task, seed, reference, gains and clock. Compare terminal deadline verdicts, commanded torques and clipping; verify the matched conditions reproduce the source archive exactly. These are four paired conditions on one synthetic task, not four independent tasks or evidence of learned-policy transfer. No payload, external tool wrench, physical embodiment, or hardware result is represented.
 
+#### Secondary Cartesian null-space control
+
+The [frozen-clone null-space archive](embodiment-clone-nullspace-rotation-v1.json) retains the original position-only policy request and response, then records an independent secondary IK correction. Join rows by task, policy, design, source request and archived state. Separate the primary linearized Cartesian residual from the secondary finite-FK residual and report both rotation drift and the position penalty. The 12 rows are independent action/design conditions from one development family, not a sequential trajectory, held-out sample or learned orientation policy.
+
 ### Kinematic replay v1
 
 The [return fixture](embodiment-return-v1.json) extends `bench-transfer-001` and shares its held-out partition. Keep both together even though the extra waypoint changes the trajectory hash. The loader requires declared static evaluation and kinematic rollout permissions. Within a trajectory, `pair_id` matches steps at the same configured interval across speed caps and designs. Group rows by `run_id` and order by `step`. The [terminal subset](embodiment-rollout-v1.jsonl) retains six final states. Use `all_goals_so_far` to check sampled position tracking separately from terminal success.
