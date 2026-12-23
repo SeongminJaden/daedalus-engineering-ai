@@ -1,0 +1,338 @@
+{
+  "cases": [
+    {
+      "change_m": -0.02,
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "joint_records_sha256": "9599099853208b48fc668b3e03ed41b196e3e1d05b781c83425c270b5113cea8",
+      "results": [
+        {
+          "count": 771,
+          "mass_kg": 0.0,
+          "scenarios": [
+            {
+              "factor": 0.9,
+              "modulus_pa": 63000000000.0,
+              "peak_root_stress_pa": 74320.67873633553,
+              "peak_tip_displacement_m": 2.3274345148626433e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -2.3217486266868296e-07,
+                1.6258762391931542e-08
+              ],
+              "tip_time_s": 1.2468750000000002
+            },
+            {
+              "factor": 1.0,
+              "modulus_pa": 70000000000.0,
+              "peak_root_stress_pa": 74320.67873633553,
+              "peak_tip_displacement_m": 2.0946910633763792e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -2.0895737640181467e-07,
+                1.4632886152738388e-08
+              ],
+              "tip_time_s": 1.2468750000000002
+            },
+            {
+              "factor": 1.1,
+              "modulus_pa": 77000000000.0,
+              "peak_root_stress_pa": 74320.67873633553,
+              "peak_tip_displacement_m": 1.9042646030694355e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -1.8996125127437695e-07,
+                1.3302623775216715e-08
+              ],
+              "tip_time_s": 1.2468750000000002
+            }
+          ],
+          "source_response_trace_sha256": "f6510724cf173280918fcbe4fd02d15894323dbf5dcd62f0fcdab981bf899d81"
+        },
+        {
+          "count": 771,
+          "mass_kg": 0.125,
+          "scenarios": [
+            {
+              "factor": 0.9,
+              "modulus_pa": 63000000000.0,
+              "peak_root_stress_pa": 103079.9226968825,
+              "peak_tip_displacement_m": 3.368979358137411e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -3.3611660035114087e-07,
+                2.293142219643317e-08
+              ],
+              "tip_time_s": 1.2468750000000002
+            },
+            {
+              "factor": 1.0,
+              "modulus_pa": 70000000000.0,
+              "peak_root_stress_pa": 103079.9226968825,
+              "peak_tip_displacement_m": 3.03208142232367e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -3.0250494031602676e-07,
+                2.0638279976789854e-08
+              ],
+              "tip_time_s": 1.2468750000000002
+            },
+            {
+              "factor": 1.1,
+              "modulus_pa": 77000000000.0,
+              "peak_root_stress_pa": 103079.9226968825,
+              "peak_tip_displacement_m": 2.756437656657881e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -2.750044911963879e-07,
+                1.8762072706172592e-08
+              ],
+              "tip_time_s": 1.2468750000000002
+            }
+          ],
+          "source_response_trace_sha256": "38d66416b355375cd95c56330c2c3de1945df264cd9d6fa3cdd8cecb612e667d"
+        },
+        {
+          "count": 771,
+          "mass_kg": 0.25,
+          "scenarios": [
+            {
+              "factor": 0.9,
+              "modulus_pa": 63000000000.0,
+              "peak_root_stress_pa": 131839.16665742948,
+              "peak_tip_displacement_m": 4.410547435850567e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -4.4005391958261383e-07,
+                2.9695701689951723e-08
+              ],
+              "tip_time_s": 1.2447265625000001
+            },
+            {
+              "factor": 1.0,
+              "modulus_pa": 70000000000.0,
+              "peak_root_stress_pa": 131839.16665742948,
+              "peak_tip_displacement_m": 3.9694926922655104e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -3.9604852762435244e-07,
+                2.6726131520956552e-08
+              ],
+              "tip_time_s": 1.2447265625000001
+            },
+            {
+              "factor": 1.1,
+              "modulus_pa": 77000000000.0,
+              "peak_root_stress_pa": 131839.16665742948,
+              "peak_tip_displacement_m": 3.6086297202413726e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -3.6004411602213857e-07,
+                2.429648320086959e-08
+              ],
+              "tip_time_s": 1.2447265625000001
+            }
+          ],
+          "source_response_trace_sha256": "4b10cf4cfdfad318f2089a8c01d878b9bf6d0748710cac0d0ba5c1a0a4573344"
+        }
+      ],
+      "section": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.14546153846153848,
+        "mass_kg": 0.35190055384615393,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      }
+    },
+    {
+      "change_m": 0.0,
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "joint_records_sha256": "912e23e2284e5a78a48438924ca54253e752d33ed6253092ea9761b6509fdea2",
+      "results": [
+        {
+          "count": 771,
+          "mass_kg": 0.0,
+          "scenarios": [
+            {
+              "factor": 0.9,
+              "modulus_pa": 63000000000.0,
+              "peak_root_stress_pa": 81930.81380328233,
+              "peak_tip_displacement_m": 3.239784931207988e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -3.2317530553130065e-07,
+                2.2798813556277934e-08
+              ],
+              "tip_time_s": 1.2468750000000002
+            },
+            {
+              "factor": 1.0,
+              "modulus_pa": 70000000000.0,
+              "peak_root_stress_pa": 81930.81380328233,
+              "peak_tip_displacement_m": 2.915806438087189e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -2.908577749781706e-07,
+                2.0518932200650142e-08
+              ],
+              "tip_time_s": 1.2468750000000002
+            },
+            {
+              "factor": 1.1,
+              "modulus_pa": 77000000000.0,
+              "peak_root_stress_pa": 81930.81380328233,
+              "peak_tip_displacement_m": 2.6507331255338084e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -2.644161590710642e-07,
+                1.8653574727863765e-08
+              ],
+              "tip_time_s": 1.2468750000000002
+            }
+          ],
+          "source_response_trace_sha256": "9cc261056c06430b76d97be6ab6dfa9c99162afb22bbdf4d2626f07b2dc24117"
+        },
+        {
+          "count": 771,
+          "mass_kg": 0.125,
+          "scenarios": [
+            {
+              "factor": 0.9,
+              "modulus_pa": 63000000000.0,
+              "peak_root_stress_pa": 111872.84563546797,
+              "peak_tip_displacement_m": 4.625536695249475e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -4.6145600516116085e-07,
+                3.184733099801334e-08
+              ],
+              "tip_time_s": 1.2447265625000001
+            },
+            {
+              "factor": 1.0,
+              "modulus_pa": 70000000000.0,
+              "peak_root_stress_pa": 111872.84563546797,
+              "peak_tip_displacement_m": 4.1629830257245274e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -4.1531040464504477e-07,
+                2.866259789821201e-08
+              ],
+              "tip_time_s": 1.2447265625000001
+            },
+            {
+              "factor": 1.1,
+              "modulus_pa": 77000000000.0,
+              "peak_root_stress_pa": 111872.84563546797,
+              "peak_tip_displacement_m": 3.7845300233859336e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -3.77554913313677e-07,
+                2.6056907180192733e-08
+              ],
+              "tip_time_s": 1.2447265625000001
+            }
+          ],
+          "source_response_trace_sha256": "79d2d93940582e82d664ab76b225a4f769e60a3e2a5fdd0ad9fce8dbe6d49df1"
+        },
+        {
+          "count": 771,
+          "mass_kg": 0.25,
+          "scenarios": [
+            {
+              "factor": 0.9,
+              "modulus_pa": 63000000000.0,
+              "peak_root_stress_pa": 141814.8774676536,
+              "peak_tip_displacement_m": 6.011322563397424e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -5.99744127562248e-07,
+                4.0828557000066964e-08
+              ],
+              "tip_time_s": 1.2447265625000001
+            },
+            {
+              "factor": 1.0,
+              "modulus_pa": 70000000000.0,
+              "peak_root_stress_pa": 141814.8774676536,
+              "peak_tip_displacement_m": 5.410190307057682e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -5.397697148060233e-07,
+                3.674570130006027e-08
+              ],
+              "tip_time_s": 1.2447265625000001
+            },
+            {
+              "factor": 1.1,
+              "modulus_pa": 77000000000.0,
+              "peak_root_stress_pa": 141814.8774676536,
+              "peak_tip_displacement_m": 4.918354824597892e-07,
+              "stress_time_s": 0.27890624999999997,
+              "tip_local_m": [
+                0.0,
+                -4.906997407327483e-07,
+                3.340518300005479e-08
+              ],
+              "tip_time_s": 1.2447265625000001
+            }
+          ],
+          "source_response_trace_sha256": "4daa319a2782eab6f9772c8700a1189a076fda7f176fbdf411d61d9122795117"
+        }
+      ],
+      "section": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.16546153846153847,
+        "mass_kg": 0.4002845538461539,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      }
+    }
+  ],
+  "demo_id": "inspection-stair-development-001",
+  "density_kg_m3": 2700.0,
+  "factors": [
+    0.9,
+    1.0,
+    1.1
+  ],
+  "knots_sha256": "4169fed422e00c7a945adb06247bb62d08c564923d552a6995d684d9f764e967",
+  "schema": "daedalus.demo_pose_modulus.v1",
+  "scope": "Audit uniform E scaling on archived sampled cantilever extrema at fixed loads.\n\nWith section and applied wrench fixed, axial and bending corner stress depend only\non geometry and force/moment. Both bending rigidities scale with E, so both signed\ntransverse tip components divide by the same positive factor at every sample.\nPeak locations therefore remain valid even though only the parent's peak witnesses\nare stored. No mass, inertia, load, motion or material property is reidentified.\nDeflection does not feed back into dynamics. Factors are illustrative scenarios.\n",
+  "sources": {
+    "embodiment-demo-development-v1.json": "0cbea2f36b1b6123055970db473605ea24af762bc9423aa1aab9ca5491ec0259",
+    "embodiment-demo-pose-beam-v1.json": "f78f3f5137ebd3ea900805ef81b64f53b126076fd19d56adb138141714ae58d0",
+    "embodiment-demo-pose-dynamics-v1.json": "3eb108af74c7cfe02878938148534e95406dd73703e2592220bd2c9d3cddce84",
+    "embodiment-demo-pose-payload-v1.json": "2973a9623c076ad9084c81c602a95700cc70ad043b50bde79758901af70cec99",
+    "embodiment-demo-pose-schedule-v1.json": "383b8bba5b582a3873c3178e8384198a7fbdd71dbbc3b033ebd517c4b04caff0"
+  },
+  "split": "development"
+}
