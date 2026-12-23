@@ -1,0 +1,20 @@
+{
+  "schema": "daedalus.workcell.high_detail.v1",
+  "file": "complex-workcell-002.glb",
+  "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "bytes": 3344668,
+  "source_file": "complex-workcell-001.glb",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "nodes": 147,
+  "replaced_bushings": 36,
+  "sections_per_bushing": 512,
+  "source_faces_per_bushing": [
+    3072
+  ],
+  "result_faces_per_bushing": 12288,
+  "triangles_before": 167370,
+  "triangles_after": 499146,
+  "maximum_radial_chord_sagitta_um_before": 8.131895202485252,
+  "maximum_radial_chord_sagitta_um_after": 0.5082673697700546,
+  "method": "Replace only the 36 lathed bushings with 512-section meshes from the same closed analytic profile; preserve centres, bounds and all other scene meshes."
+}
