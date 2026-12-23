@@ -19846,3 +19846,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three focused tests pass, including exact rigid endpoint replay, torque projection, independent rotated-lever checks and corrupted-source rejection. Archive SHA-256: `51c337c751668408ce8e4a523566bbcb3fb5d9c5f1a233629c22b439fa868405`.
 - Correction to the preceding log entry: the issued-wall archive spans 2 arm lengths (short and nominal) × 3 wall gauges × 3 payloads, not 3 arm lengths. The 18 design/payload conditions and reported coverage counts are unchanged.
 - AeroPyle UI remains at 231 Monthly/0 Accumulated, with jobs #731/#646 unquoted and 19 issues without new replies. APP access approval remains unverified; no job/upload/cloud run or credit debit occurred.
+
+## 2026-12-24 — Sampled TCP tracking under terminal bending correction
+
+- Extended the same saved `x+6_z+0` policy commands to all 41 parent structural samples for short and nominal forearms at 4 mm wall/125 g. The two sides of the 25 ms command switch share the same q/v, and both trajectories reproduce the previous endpoint vectors exactly. Each row compares FK(TCP) with the prescribed joint-quintic TCP reference, then adds equivalent-static beam translation and small-angle rotation of the wrist-to-TCP lever.
+- Peak sampled error changes 480.682→481.953 µm (short) and 477.360→478.930 µm (nominal), both at the deadline. Largest sampled increase is +1.636/+2.125 µm at 36.25 ms; the minimum change is −0.016/−0.059 µm. This is finite-clock postprocessing and does not bound inter-sample motion, include flex feedback or measure physical behavior.
+- Three focused tests pass, including exact prior terminal parity, unchanged q/v across the left/right torque switch, torque projection and byte-exact regeneration. Archive SHA-256: `6f4260fdd7b1e75f7f204196f0e4b26b0a8edee8c78635b8014422438cdc9971`.
+- AeroPyle remains at 231 Monthly/0 Accumulated; #731/#646 have no quoted cost, 19 issue reports have no new replies and APP access is unverified. No job, upload, pending charge or cloud session occurred.
