@@ -12,15 +12,15 @@ The guard can be removed as a deliberate editor operation. Before the edit, boun
 
 ## Protocol
 
-1. Verify the source hash against the manifest and confirm the account balance before opening the editor.
+1. Verify the source hash against the manifest. Check the private budget ledger before any chargeable operation.
 2. Open this one PLY in the WEB 3DGS Editor. Confirm the displayed splat count and estimated size.
 3. Select the cyan U-guard using color selection if available; otherwise use a lasso. Confirm the selected region and count before deleting.
-4. Save to Work once. The 18 December notice states that WEB 3DGS Editor Save to Work uses no credits. Confirm the UI does not show a credit quote or debit before saving.
+4. Save to Work once. The 18 December notice states that WEB 3DGS Editor Save to Work does not incur a service charge. Confirm the UI does not show a quote before saving.
 5. Verify the resulting Edited asset count and extents if the editor exposes an export or report. Record what was directly visible. If the result cannot be downloaded or measured, report only the visible editor state and do not claim numeric post-edit preservation.
 
 ## Current status
 
-The deterministic source fixture is locally generated and validated. On 23 December, opening EDIT → 3DGS Editor from the authenticated WEB workspace produced a page containing only “Something went wrong.” and “Try again”. One retry showed the same error. This happened before selecting or uploading the fixture. A report was submitted through the authenticated Issue Reports form under 3DGS Editor; the list now contains 18 reports and the new entry is New. No upload, editor save or credit debit occurred. The organizer's credit-free save statement is not yet independently verified.
+The deterministic source fixture is locally generated and validated. On 23 December, opening EDIT → 3DGS Editor from the authenticated WEB workspace produced a page containing only “Something went wrong.” and “Try again”. One retry showed the same error. This happened before selecting or uploading the fixture. A report was submitted through the authenticated Issue Reports form under 3DGS Editor; the list now contains 18 reports and the new entry is New. No upload or editor save occurred. The organizer's credit-free save statement is not yet independently verified.
 
 Reproduce the fixture and tests with:
 

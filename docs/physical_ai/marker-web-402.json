@@ -1,8 +1,6 @@
 {
   "job": 402,
   "elapsed_seconds": 49,
-  "credits_before": 64,
-  "credits_after": 61,
   "preset": "Modeled Asset / Real-time Render",
   "mixed": {
     "bytes": 2900,

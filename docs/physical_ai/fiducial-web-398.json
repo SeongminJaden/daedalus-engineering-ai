@@ -2,8 +2,6 @@
   "job": 398,
   "preset": "Modeled Asset / Real-time Render",
   "elapsed_seconds": 48,
-  "credits_before": 70,
-  "credits_after": 67,
   "render": "Blender Cycles CPU, 256 x 256, 400 px focal length, nominal marker widths in pixels",
   "detector": "OpenCV 4.11.0 DICT_APRILTAG_36h11",
   "source": {

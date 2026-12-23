@@ -1,8 +1,6 @@
 {
   "job": 350,
   "elapsed_s": 64,
-  "credit_cost": 3,
-  "balance_after": 88,
   "source": {
     "sha256": "c17d9c67f3128cda63bfd517eb8cbde3cb330c5d18d85557ce0c054466e6977b",
     "section_y_m": 0,

@@ -1,12 +1,9 @@
 {
   "job": 407,
   "operation": "Optimize Asset",
-  "target_application": "Measurement \u00b7 Digital Twin",
+  "target_application": "Measurement · Digital Twin",
   "capture_method": "Unspecified",
   "elapsed_seconds": 50,
-  "credits_before": 58,
-  "credits_charged": 3,
-  "credits_after": 55,
   "source": {
     "sha256": "971d29cff6eedb0780474d30a48cb25d0771e3b71085d3ec74845acd3b1274b4",
     "bytes": 2500,

@@ -2,8 +2,6 @@
   "job": 400,
   "preset": "Modeled Asset / Real-time Render",
   "elapsed_seconds": 81,
-  "credits_before": 67,
-  "credits_after": 64,
   "geometry": {
     "source": {
       "bytes": 1220000,

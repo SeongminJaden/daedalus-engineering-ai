@@ -4931,7 +4931,7 @@ Lifting polar angles along mesh edges found a unit winding cycle on each ring. E
 python -m scripts.check_chain_links docs/physical_ai/interlocked-chain-001.glb
 ```
 
-Job 613 used Optimize Asset, Measurement · Digital Twin, Auto and GLB. The confirmation quoted three credits. After submission the balance fell from 243 to 240.
+Job 613 used Optimize Asset, Measurement · Digital Twin, Auto and GLB.
 
 The [returned inventory](chain-web-613.json) records 34,730 triangles and 422,588 bytes after 96 seconds, down from 73,728 triangles and 522,188 bytes. All twelve shells remained closed, consistently wound and of Euler characteristic zero. The original angular bound was inconclusive on the longer exported edges. Splitting each triangle into four at edge midpoints without smoothing preserved the piecewise planar surface and gave a positive lower bound of 0.26015 mm across all 66 pairs. All eleven adjacent links survived. The bound is conservative. Differences between bounds do not measure clearance loss.
 

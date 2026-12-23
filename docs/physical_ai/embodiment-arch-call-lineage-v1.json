@@ -1,0 +1,30 @@
+{
+  "call_file_sha256": "942d29d28e0858ebfd03d32ee233808d066cb8b5a2eaee031060eafa4e409f53",
+  "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "demo_content_sha256": "44c3280154722605e11d4d4f1bbf2523f05f1919c2e03f409dc523cb6b4af84c",
+  "demo_file_sha256": "cdbb940b57924148f756a0897e0af5792c8b9fbe8db7a28e4fb575082d65f8c7",
+  "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+  "family_group": "arch",
+  "goal_pass": false,
+  "ik_success": false,
+  "knot": 2,
+  "permitted_use": [
+    "offline_static_evaluation"
+  ],
+  "request_sha256": "30fc95c78ebe3b03269de81649555cd1d62a716c01ca0db43161fb7c6521a545",
+  "schema": "daedalus.arch_call_lineage.v1",
+  "source_files": {
+    "embodiment-cartesian-arch-origins-v1.json": "00307296be9b45286b4e9e7159922f78319ff809d518abaec59798504fb77f2e",
+    "embodiment-cartesian-arch-waypoints-v1.json": "9bd31852d411e9df0a8b9ddb900740eabcd7041e20d36ed04c3db0e4894d689a"
+  },
+  "source_record_id": "45f2f115c55ab519e41e0bba5116c9ef48a7d252aa8d089f2c55f7c5036f1734",
+  "source_task_id": "e32ad00699d04ca0ec9f5827d31dac27e173c0d3033a2977fd62b73ed684b5cb",
+  "split": "held_out",
+  "training_families": [
+    "dogleg",
+    "terrace"
+  ],
+  "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093",
+  "training_sha256": "15b3c1224266850ba6ff0c93a5b7099259cb773426b272ce95bf480baff0e9d2"
+}

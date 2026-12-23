@@ -63,5 +63,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--call", type=Path, default=DEFAULT_CALL)
     parser.add_argument("--demo", type=Path, default=DEFAULT_DEMO)
+    parser.add_argument("--output", type=Path, help="Write the receipt to this file; defaults to stdout")
     args = parser.parse_args()
-    print(json.dumps(audit(args.call, args.demo), sort_keys=True, indent=2, allow_nan=False))
+    receipt = json.dumps(audit(args.call, args.demo), sort_keys=True, indent=2, allow_nan=False)
+    if args.output is None:
+        print(receipt)
+    else:
+        args.output.write_bytes((receipt + "\n").encode("utf-8"))

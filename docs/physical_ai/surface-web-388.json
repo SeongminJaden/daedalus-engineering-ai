@@ -1,9 +1,7 @@
 {
   "job": 388,
-  "preset": "Measurement \u00b7 Digital Twin",
+  "preset": "Measurement · Digital Twin",
   "elapsed_seconds": 55,
-  "credits_before": 82,
-  "credits_after": 79,
   "source_bytes": 729988,
   "output_bytes": 22096,
   "source_triangles": 32768,

@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 
 import pytest
 
@@ -31,3 +33,13 @@ def test_rejects_contradictory_or_missing_lineage(tmp_path, case):
     path.write_text(json.dumps(call))
     with pytest.raises(ValueError, match="Saved call"):
         lineage.audit(path)
+
+
+
+def test_cli_receipt_reproduces_archive_bytes(tmp_path):
+    archived = (lineage.clone.ROOT / "embodiment-arch-call-lineage-v1.json").read_bytes()
+    cli = [sys.executable, "-m", "projects.manipulator.embodiment_arch_call_lineage"]
+    stdout = subprocess.run(cli, capture_output=True, check=True, timeout=30).stdout
+    output = tmp_path / "receipt.json"
+    subprocess.run([*cli, "--output", str(output)], check=True, timeout=30)
+    assert output.read_bytes() == stdout == archived

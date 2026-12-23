@@ -1,9 +1,7 @@
 {
   "job": 386,
-  "preset": "Measurement \u00b7 Digital Twin",
+  "preset": "Measurement · Digital Twin",
   "elapsed_seconds": 53,
-  "credits_before": 85,
-  "credits_after": 82,
   "source": {
     "sha256": "e4647bc773ee6b212c438d28bff9bb13b283615eff7c176f31fa8256dcc0d701",
     "bytes": 1272,

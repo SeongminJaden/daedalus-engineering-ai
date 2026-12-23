@@ -1,8 +1,6 @@
 {
   "job": 405,
   "elapsed_seconds": 44,
-  "credits_before": 61,
-  "credits_after": 58,
   "source_sha256": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556",
   "source_bytes": 7232,
   "source_triangles": 312,

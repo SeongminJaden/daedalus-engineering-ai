@@ -2436,7 +2436,7 @@ offsets, where the static collider already shows asymmetric signed gaps.
 
 ## AeroPyle WEB workspace preflight — 2026-12-09
 
-The authenticated Chrome session opened the Optimizer with 100 credits displayed.
+The authenticated Chrome session opened the Optimizer with [private amount] displayed.
 Its Import 3D screen states that advancing to project definition uploads the
 selected file. The final preflight and review screen was disabled before import.
 The per-job cost remains unknown. No file was uploaded and no job was submitted.
@@ -2549,7 +2549,7 @@ as an automatic attachment. The manual description supplied the input and
 output triangle counts, seated-key comparison, negative controls, and a link
 to the frozen public measurements. My Page > Issue Reports displayed the
 submitted title after refresh. Await the organizer's response before any
-follow-up on this ticket. The account displayed 97 monthly credits and zero
+follow-up on this ticket. The account displayed [private service balance] and zero
 accumulated credits, with monthly credits resetting on day 1 UTC.
 
 ## Paired WEB pilot dataset — 2026-12-09
@@ -2686,8 +2686,7 @@ the settings, quoted cost and returned hash when a job is submitted.
 
 Job 346 used the ascending sleeve from the frozen package (1,728 triangles,
 31,852 bytes). The WEB configuration used Modeled Asset, Measurement · Digital
-Twin, automatic quality limits and GLB output. The confirmation quoted 3
-credits from an opening balance of 97. Jobs showed processing at 14:52:42 KST.
+Twin, automatic quality limits and GLB output. The confirmation quoted [private amount] from an opening balance of 97. Jobs showed processing at 14:52:42 KST.
 The descending sleeve remains an offline reference.
 
 Job 346 completed in 50 seconds. Jobs displayed 94 remaining credits. The
@@ -2821,7 +2820,7 @@ and a link to the public reproduction record. Requested a warning when output
 coordinate resolution exceeds the user's dimensional tolerance. The refreshed
 table listed both titles, each marked New with an empty reply indicator.
 Two WEB jobs completed, two manual report receipts verified, no organizer
-reply or confirmed fix observed. The displayed balance remained 94 credits.
+reply or confirmed fix observed. The displayed balance remained [private amount].
 No APP job ran. Next prepare the textured multi-part assembly and use a
 degraded inspection target as a local control before service evaluation.
 
@@ -2854,7 +2853,7 @@ contains the candidate, local control, frozen measurements, evaluator and
 pinned preparation dependencies. Both measurements matched the archived
 records from a fresh extraction. The WEB guide requests visual texture
 inspection and an output size and polygon comparison. My Page displayed
-94 credits and both prior issues still showed New with no reply. No organizer
+[private amount] and both prior issues still showed New with no reply. No organizer
 authorization for automated upload or inspection-stage job quote was observed.
 The quote follows import. A manual import of inspection-stage.glb can advance
 the job to quote review. Keep the downsampled control offline.
@@ -3099,7 +3098,7 @@ only and consumed no optimizer credits.
 
 We submitted the hollow block once through the WEB interface using the
 Measurement · Digital Twin preset and GLB output. The quoted and observed
-cost was 3 credits (85 to 82). The job finished in 53 seconds. Both meshes
+cost was [private amount] (85 to 82). The job finished in 53 seconds. Both meshes
 contained two closed shells with opposite signed volumes after coincident
 vertices were merged. The returned volume was 168.01026 cm³ versus 167.99999
 cm³ in the source, a relative increase of 0.0061%. The x coordinate of the
@@ -3250,7 +3249,7 @@ measured zero. This calibration used local synthetic geometry only.
 
 We uploaded the 128-cell, 512-pixel synthetic surface once, selected
 Measurement · Digital Twin with automatic limits and exported GLB. The job
-completed in 55 seconds. The quoted and observed charge was 3 credits
+completed in 55 seconds. The quoted and observed charge was [private amount]
 (82 to 79). File size decreased from 729,988 to 22,096 bytes and triangle
 count from 32,768 to 2,826. Both meshes yielded a unique height at each of
 the 289 fixed positions. Output-minus-source displacement was 0.06204 mm
@@ -3461,7 +3460,7 @@ texture alpha and mode. The opaque variant remains a local control.
 We supplied the masked input from `alpha-target-001` once. Preflight listed
 two triangles and GLB output. We used Measurement · Digital Twin with
 automatic quality limits. The job completed in 48 seconds. The quoted and
-observed charge was three monthly credits, reducing the balance from 79 to 76.
+observed charge was a monthly credit charge, with the exact account totals private.
 
 The returned 2,008-byte GLB retained two triangles covering all four band
 centres. Its sole material omitted alphaMode, which defaults to OPAQUE,
@@ -3664,7 +3663,7 @@ The open edges in the indexed representation therefore give no evidence
 of a physical gap. Retain the original UV seams for appearance checks.
 
 The WEB account again displayed seven reports with empty reply fields and
-73 credits. For the first eligible APP comparison, record connectivity
+[private amount]. For the first eligible APP comparison, record connectivity
 both before and after grouping identical positions.
 
 ## Edge incidence across nine WEB exports — 2026-12-11 KST
@@ -3774,7 +3773,7 @@ intermediate values reflect partial coverage. This was a local simulation.
 ## Metallic and roughness factors — 2026-12-11 KST
 
 All seven WEB reports remained New with empty reply fields. The monthly
-balance was 73 credits. No upload was made during this check.
+balance was [private amount]. No upload was made during this check.
 
 For `material-spheres-001`, run
 `python scripts/prepare_material_spheres.py --output spheres.glb`.
@@ -3855,7 +3854,7 @@ returned zero throughout. Black and white controls gave 255 in either
 order, and a tile without shared opaque pixels raised an error.
 
 All eight reports still showed New with no reply. The balance remained
-70 credits. Use the same camera and pixel mask rule on a future APP
+[private amount]. Use the same camera and pixel mask rule on a future APP
 return if paired input reuse is permitted.
 
 ## AprilTag localization at constant identity — 2026-12-11 KST
@@ -3884,7 +3883,7 @@ The 24 and 16 px references remained unreadable. The wrong-ID, missing
 and multiple-marker controls produced no displacement estimates. These
 image manipulations calibrate the scorer. They establish no physical pose
 accuracy. Compare both corner and centre displacement on an eligible APP
-export. All eight WEB reports remained New without replies, with 70 credits.
+export. All eight WEB reports remained New without replies, with [private amount].
 
 ## WEB job 398 — AprilTag localization — 2026-12-11 KST
 
@@ -3941,7 +3940,7 @@ detection JSON exactly. The workcell therefore has its own five-view
 denominator. Compare against these records with `python -m core.fiducial`.
 
 Chrome control timed out before file selection. No workcell upload or
-charge occurred. The last confirmed balance was 67 credits after job 398.
+charge occurred. The last confirmed balance was [private amount] after job 398.
 Check Jobs before submitting the workcell once. Use the same Real-time
 Render preset and frozen overhead camera. Compare transverse sections
 through the rollers and cable bundle even if output node names change.
@@ -3950,7 +3949,7 @@ through the rollers and cable bundle even if output node names change.
 
 We submitted the verified workcell once with the job 398 settings.
 Jobs reported 81 seconds. The quote and actual charge both matched
-67 − 3 = 64 credits. The downloaded GLB measured 460,556 bytes with
+67 − 3 = [private amount]. The downloaded GLB measured 460,556 bytes with
 50,656 triangles and 103 mesh-bearing glTF nodes, down from 1,220,000 bytes,
 167,370 triangles and 147 geometry nodes. Node counts alone cannot
 identify a missing part. [Digests, sections and detections](workcell-web-400.json)
@@ -4049,7 +4048,7 @@ image alone did not guarantee recognition. The WEB atlas used fractional
 UV bounds, so the 10 px result cannot directly predict its behaviour.
 Next compare fixed-size textures at controlled subtexel shifts. No new
 upload was made. All nine reports remained New with no reply and the
-monthly balance was 61 credits.
+monthly balance was [private amount].
 
 ## Horizontal sampling phase after job 402 — 2026-12-11 KST
 
@@ -4141,7 +4140,7 @@ with SciPy and the source manifest. Oppositely shifted squares reduced a
 shared radius from 10 to 9 mm. A notch left a 10 mm convex bound but only
 6 mm at the tested centre. The original fixed-axis output reproduced
 byte for byte. No new WEB run was needed. All nine reports remained New
-without replies and the balance stayed at 61 credits. Next evaluate the
+without replies and the balance stayed at [private amount]. Next evaluate the
 five unresolved locations with a bounded search on the original segments.
 
 ## Straight gauge at 19.6 mm diameter in job 400 — 2026-12-11 KST
@@ -4397,7 +4396,7 @@ test checked that subsampling the fine grid reproduced independently cast
 coarse rays at each offset. The original 0.5 mm/pixel record reproduced
 unchanged. This analysis used no WEB credits.
 
-My Page showed ten manual reports, all New with empty replies. The account balance was 58 credits.
+My Page showed ten manual reports, all New with empty replies. The account balance was [private amount].
 
 ## Cable gaps along the routed harness in WEB job 400 — 2026-12-11 KST
 
@@ -4432,7 +4431,7 @@ strand by 1 mm over a short section reduced the local gap from 3 to 2 mm
 while all three original sample stations retained 3 mm. This CPU replay
 created no optimizer job or credit charge.
 
-A separate [full-mesh spacing bound](workcell-web-400-cable-distance.json) places the global minimum adjacent jacket distance between 2.33656 and 2.41844 mm, including the terminal ends. My Page showed ten New reports, no replies and 58 credits.
+A separate [full-mesh spacing bound](workcell-web-400-cable-distance.json) places the global minimum adjacent jacket distance between 2.33656 and 2.41844 mm, including the terminal ends. My Page showed ten New reports, no replies and [private amount].
 
 ## Minimum three-dimensional cable spacing in WEB job 400 — 2026-12-11 KST
 
@@ -4467,7 +4466,7 @@ Clipping the mesh to its interior narrowed the location of the 2.5 mm
 threshold crossing. Removing 1 mm from each nominal end still failed the
 threshold. Removing 5 mm at both ends passed for the retained surfaces.
 [Interior bounds and witnesses](workcell-web-400-cable-interior.json).
-My Page still showed ten New reports, no replies and 58 credits.
+My Page still showed ten New reports, no replies and [private amount].
 
 ## Projected cable spacing and width near the terminal in WEB 400
 
@@ -4486,7 +4485,7 @@ both interval endpoints, file hashes and contributions. On rectangular
 controls, translating one jacket inward by 1 mm and widening it by 2 mm
 each reduced the gap by 1 mm, through different terms. The archived WEB
 job supplied both files. Ten reports remained New with no replies and the
-balance was 58 credits.
+balance was [private amount].
 
 ## Centred gripper envelope at the four bin rims in WEB job 400
 
@@ -4524,7 +4523,7 @@ all 24 first-contact side lengths within 1e-7 mm. No WEB credits were used.
 A full-height obstacle check around individual targets retained all 36
 approach sites at a 43.9 mm gripper radius in both meshes. The tightest
 returned radius was 43.96222 mm. [Sweep and controls](pai-2-compression.md#approach-clearance-for-individual-bushings-in-job-400).
-My Page showed ten New reports, empty replies and 58 credits.
+My Page showed ten New reports, empty replies and [private amount].
 
 ## Continuous descent past the four bin rims in WEB job 400
 
@@ -4561,7 +4560,7 @@ At −0.1° and +0.1° yaw the same square contacted every source and export
 tray. In the ideal source the contact side fell to 227.603 mm. A second,
 barycentric linear-program formulation reproduced all 24 continuous yaw
 measurements within 1e-7 mm. [Comparison by yaw](workcell-web-400-bin-yaw.json).
-The ten manual reports remained New with no replies. The balance was 58 credits.
+The ten manual reports remained New with no replies. The balance was [private amount].
 
 ## Lateral alignment of the 227.930 mm square at zero yaw in job 400
 
@@ -4633,7 +4632,7 @@ for this experiment.
 Reproduce with `python -m scripts.measure_roller_platen SOURCE.glb EXPORT.glb`.
 The [measurement file](workcell-web-400-platen.json) records the hashes and
 all individual gaps. My Page showed ten New issues with empty reply fields
-and 58 credits. This offline check incurred no charge.
+and [private amount]. This offline check incurred no charge.
 
 ### Job 400 · can the platen settle onto all three rollers?
 
@@ -4657,14 +4656,14 @@ heights. The [pitch record](workcell-web-400-platen-pitch.json) contains the
 input digests, contact spans and per-roller gaps. Reproduce it with
 `python -m scripts.measure_roller_platen_pitch SOURCE.glb EXPORT.glb`.
 No WEB run or additional report was submitted. My Page showed ten New
-reports with empty replies and a balance of 58 credits.
+reports with empty replies and a balance of [private amount].
 
 ### Retest criteria for the reported marker and axle-pin failures
 
 The [retest protocol](pai-2-compression.md#retesting-the-two-reported-job-400-failures)
 maps each report to its smallest submitted reproducer and the measurements
 required before returning to the mixed scene. No output was regenerated or
-submitted. The last verified account balance remains 58 credits. This pass
+submitted. The last verified account balance remains [private amount]. This pass
 did not refresh My Page while the shared browser was in use. The next
 service action depends on an organizer reply or relevant optimizer change.
 
@@ -4678,7 +4677,7 @@ smallest axis-to-boundary distance was 5.6656 mm, versus 5.9486 mm across
 the source. [Method and replay command](pai-2-compression.md#retesting-the-two-reported-job-400-failures).
 This offline check used no credits. Chrome accessibility timed out on both
 attempts, so replies and balance were not refreshed. Last confirmed balance
-was 58 credits. Await an applicable organizer change for a service retest.
+was [private amount]. Await an applicable organizer change for a service retest.
 
 ### Job 400 · paired changes in support across platen placements
 
@@ -4688,7 +4687,7 @@ above it. At placement 4 the gap increased from 0.0806 to 0.1584 mm.
 The [paired figure](workcell-web-400-platen-comparison.png) shows every
 placement. The source and export digests match between the two runs.
 My Page was refreshed and showed ten New reports, ten empty replies and
-58 credits. The separate notice page timed out. No job was submitted.
+[private amount]. The separate notice page timed out. No job was submitted.
 
 ### Optimizer maintenance notice · 2026-12-11
 
@@ -4699,7 +4698,7 @@ requires confirmation in the workspace. Maintenance alone provides no
 evidence that either reported optimizer failure has been fixed. Defer
 new WEB submissions during downtime and continue offline design work.
 After closing the notice, My Page showed ten New reports, no replies and
-58 credits. No job was submitted.
+[private amount]. No job was submitted.
 
 ### Job 400 · first obstruction during a fixed-axis bushing approach
 
@@ -4741,7 +4740,7 @@ location-dependent offsets during the descent were outside this test.
 Run `python -m scripts.measure_bushing_entry_depth artifacts/beta/complex-workcell-001 --axis-error`.
 [Per-site clearance margins and limiting points](workcell-web-400-axis-error.json).
 No new service run or credit charge occurred. My Page could not be refreshed
-while Chrome was being used. Last confirmed balance was 58 credits.
+while Chrome was being used. Last confirmed balance was [private amount].
 
 ### Job 400 · where the three-section inspection misses interference
 
@@ -4771,7 +4770,7 @@ The minimum duration rises from 1.519671 to 1.686865 s. These values are
 analytic trajectory estimates.
 
 The authenticated WEB issue list still showed ten reports marked New,
-with no replies, and a balance of 58 credits. An independently replayed
+with no replies, and a balance of [private amount]. An independently replayed
 synthetic carriage provides a candidate test of animated clearance.
 Blender measured 40, 15 and −10 mm at 0, 0.5 and 1 s. A frozen carriage
 kept 40 mm at every sample. These are source controls. No upload or
@@ -4796,7 +4795,7 @@ insertion force was measured. The zero-offset calculation reproduces all
 Reproduce with `python -m scripts.measure_bushing_bank artifacts/beta/complex-workcell-001`.
 [Source and export hashes, poses and limiting sites](workcell-web-400-nine-pin.json).
 The refreshed WEB issue list showed ten New reports and ten empty reply
-fields, with 58 credits remaining. The analysis reused the archived job.
+fields, with [private amount] remaining. The analysis reused the archived job.
 
 ### Robot design · tool orientation under static load
 
@@ -4828,7 +4827,7 @@ tool tilt, compliance, and physical insertion forces.
 Reproduce with `python -m scripts.measure_bushing_bank artifacts/beta/complex-workcell-001 --bound-fourth-tray`.
 [Registration witnesses and bounds](workcell-web-400-registration-bound.json).
 The authenticated WEB list showed ten New reports, ten empty replies and
-58 credits. This calculation used the previous download.
+[private amount]. This calculation used the previous download.
 
 ### Robot design · pointing direction under static load
 
@@ -4874,7 +4873,7 @@ contact event, with a 0.04151 mm difference in travel at first touch.
 The original download has no motion track. [Witnesses and replay method](animated-slide-001.md#contact-timing-with-the-source-motion-reapplied-locally).
 
 The authenticated report list showed ten New submissions, ten empty
-reply fields and 55 credits. No new WEB job or manual report was filed.
+reply fields and [private amount]. No new WEB job or manual report was filed.
 
 ### Robot design · qualify a range of working distances
 
@@ -4909,7 +4908,7 @@ both limiting widths to within 0.000001 mm.
 Run `python -m scripts.measure_cable_comb artifacts/beta/complex-workcell-001`.
 [Geometry hashes, jacket extrema and registration intervals](workcell-web-400-cable-comb.json).
 The refreshed WEB list contained ten New reports and ten empty replies.
-The analysis reused job 400; the balance remained 55 credits.
+The analysis reused job 400; the balance remained [private amount].
 
 ### Robot design · torsional compliance under an eccentric tool load
 
@@ -4941,7 +4940,7 @@ mesh. This is a geometric result about the archived jackets.
 [Replay and complete limits](workcell-web-400-cable-comb.json).
 
 The refreshed report list showed ten New reports and ten empty replies;
-the balance was 55 credits. No service run was needed for this control.
+the balance was [private amount]. No service run was needed for this control.
 
 ### Robot design · torsional wall shear with manufacturing undersize
 
@@ -4972,7 +4971,7 @@ and Shapely 2.1.2, run
 [Hashes, elevations and individual tray areas](workcell-web-400-tray-seating.json).
 
 The authenticated WEB report list showed ten New submissions, ten empty
-reply fields and 55 credits. This control used the existing job 400 files.
+reply fields and [private amount]. This control used the existing job 400 files.
 
 ### Robot design · combined root stress under an eccentric load
 
@@ -5006,8 +5005,7 @@ Raw index accessor counts independently reproduced all eight decoded
 triangle counts. With Shapely 2.1.2 in the beta geometry environment run
 `python -m scripts.measure_tray_node_selection artifacts/beta/complex-workcell-001`.
 [Per-node bounds and footprint areas](workcell-web-400-tray-nodes.json).
-The WEB report list showed ten New reports with empty replies and 55
-credits. We reused the archived job; no new service job or report.
+The WEB report list showed ten New reports with empty replies and [private amount]. We reused the archived job; no new service job or report.
 
 ### Robot design · independent tensile and compressive principal stress
 
@@ -5033,7 +5031,7 @@ preservation option or a warning for movable components.
 My Page then showed eleven reports and the new title, “Job 400:
 selecting the named tray floor also selects geometry outside its original
 footprint”, marked New. No asset was uploaded and the balance stayed at
-55 credits. Await an organizer response or a relevant optimizer update
+[private amount]. Await an organizer response or a relevant optimizer update
 before retesting. [Per-node evidence](workcell-web-400-tray-nodes.json).
 
 ### Robot design · elastic column applicability
@@ -5067,7 +5065,7 @@ variable. The two assets have not been sent to the service.
 Rebuild with `python -m scripts.prepare_tray_seat_control artifacts/beta/complex-workcell-001/workcell.glb artifacts/beta/tray-seat-control-001`.
 [File digests and measurements](tray-seat-control-001.json).
 The WEB issue list still showed all eleven reports marked New, no
-replies and a balance of 55 credits.
+replies and a balance of [private amount].
 
 ### Robot design · optional inelastic axial-column screen
 
@@ -5099,7 +5097,7 @@ four-node results against the nominal design rectangles were reproduced
 unchanged. This procedure checks lateral selection only; a vertical
 offset still requires inspection of the reported world bounds.
 
-Eleven manual WEB reports remained New with empty replies and 55 credits.
+Eleven manual WEB reports remained New with empty replies and [private amount].
 No new optimizer result or organizer fix was available for this test.
 
 ### Robot design · local elastic stability of tube walls
@@ -5136,7 +5134,7 @@ with `python -m scripts.measure_workcell_pin_depth_map artifacts/beta/complex-wo
 [Matched overhead views](workcell-400-pin-depth.png).
 
 The refreshed WEB issue list contained eleven New reports with empty
-replies and 55 credits. No duplicate run or manual report was submitted.
+replies and [private amount]. No duplicate run or manual report was submitted.
 
 ### Robot design · why a lighter tube pair was rejected
 
@@ -5170,7 +5168,7 @@ no physical camera or noise model was involved.
 Run `python -m scripts.measure_workcell_pin_depth_map artifacts/beta/complex-workcell-001 --all-sites`.
 [Per-site depths and cross-check](workcell-web-400-pin-bank-depth.json).
 Eleven WEB reports remained New with empty replies, and the balance
-remained 55 credits. No service run or new manual report was needed.
+remained [private amount]. No service run or new manual report was needed.
 
 ### Robot design · CAD and URDF handoff for selected wall gauges
 
@@ -5205,7 +5203,7 @@ discrete pixel grid in a synthetic scene, not a calibrated camera tolerance.
 Ten directly translated camera views reproduced the corresponding cropped
 depth arrays at roller 12. Run `python -m scripts.measure_pin_inspection_offset artifacts/beta/complex-workcell-001`.
 [Per-site classification errors at all tested offsets](workcell-web-400-pin-inspection-offset.json).
-Eleven WEB reports were New with empty replies and 55 credits remained.
+Eleven WEB reports were New with empty replies and [private amount] remained.
 No upload or duplicate report was required.
 
 ### Robot design · selected STEP and URDF link frames
@@ -5241,7 +5239,7 @@ recovery on that scene; independent scenes and sensor noise remain untested.
 Run `python -m scripts.measure_pin_inspection_offset artifacts/beta/complex-workcell-001 --register`.
 [Registered depth results](workcell-web-400-pin-registration.json).
 The authenticated report page showed eleven New reports, eleven empty
-reply fields and 55 credits. No new WEB job or manual report was filed.
+reply fields and [private amount]. No new WEB job or manual report was filed.
 
 ### Robot design · selected stock at a specified joint pose
 
@@ -5284,7 +5282,7 @@ calibration error or another workcell needs separate treatment.
 Run the existing offset replay with `--depth-bounds`. It reproduces the
 previous unperturbed results and adds minimum margins and witness sites.
 [Margins and assumptions](workcell-web-400-pin-depth-margins.json).
-My Page showed eleven New reports, eleven empty replies and 55 credits.
+My Page showed eleven New reports, eleven empty replies and [private amount].
 The offline analysis used the previous job and incurred no credit cost.
 
 ### Robot design · include the exported pose in wall selection
@@ -5312,7 +5310,7 @@ on saved geometry. No physical camera was used.
 
 Run the offset replay with `--roi-dropout` to reproduce the
 [limits and witness sites](workcell-web-400-roi-dropout.json). GRENETA My Page
-showed eleven New reports, eleven empty reply fields and 55 credits.
+showed eleven New reports, eleven empty reply fields and [private amount].
 This analysis used no additional WEB jobs or credits.
 
 ### Robot design · nominal clearance at the exported pose
@@ -5334,7 +5332,7 @@ pin outlines still identifiable by enclosure, zero met that band. Across
 the four, the extrema reached 5.666 and 6.511 mm. A separate decode of the
 same return reproduced both extrema. This screen measures nominal geometry
 in the GLB. The tolerance is an experimental choice. My Page showed eleven
-New reports with empty replies and 55 credits. No additional job was run.
+New reports with empty replies and [private amount]. No additional job was run.
 [Measurement and repeat procedure](pai-2-compression.md#retesting-the-two-reported-job-400-failures).
 
 ### Robot design · clearance as a condition for CAD handoff
@@ -5355,7 +5353,7 @@ that no 6.25 mm radius circle could contain, even with free lateral
 alignment. The comparison uses three section planes and a parallel axis.
 [Bounds and positive witness](workcell-web-400-pin-axis-translation.json).
 The eleven WEB reports remained New with empty replies. The balance was
-55 credits and no new job was submitted.
+[private amount] and no new job was submitted.
 
 ### Robot design · intermediate stock interference along a joint segment
 
@@ -5379,7 +5377,7 @@ describe the selected geometry, independently of its node depth in the file.
 
 The [retest protocol](pai-2-compression.md#retesting-the-three-job-400-reports)
 now covers all three job 400 reports. The two-object floor controls remain
-local. My Page showed eleven New reports, no replies and 55 credits.
+local. My Page showed eleven New reports, no replies and [private amount].
 
 ### Robot design · size link walls for sampled gravity loads
 
@@ -5402,7 +5400,7 @@ projected area by 79.99 mm² in XY and 83.30 mm² in YZ. A rigid translation
 preserves projected area, which rules it out as the sole explanation.
 These are measurements on the named subtree of the archived GLB.
 [Projection records](workcell-web-400-tray-elevations.json).
-My Page showed eleven New reports, no replies and 55 credits. No new
+My Page showed eleven New reports, no replies and [private amount]. No new
 service job or manual report was submitted.
 
 ### Robot design · joint output torque margins over the sampled segment
@@ -5427,7 +5425,7 @@ with the support-angle calculation within 0.025 mm. This check covers
 the selected geometry only, with the floor held level.
 [Dimensions and reproducible inputs](workcell-web-400-tray-aperture.json).
 Eleven manual reports remained New without replies and the balance was
-55 credits. This was an offline analysis of the existing export.
+[private amount]. This was an offline analysis of the existing export.
 
 ### Robot design · payload headroom for the sampled task
 
@@ -5448,7 +5446,7 @@ The 250 mm test opening has the same scale in both panels. The orange
 region is the part of the selection outside the opening at that placement.
 The figure generator checks the original GLB digests before rendering.
 The authenticated report page showed eleven New reports, empty replies
-and 55 credits. No further service run or submission was necessary.
+and [private amount]. No further service run or submission was necessary.
 
 ### Robot design · displacement-limited payload with manufacturing undersize
 
@@ -5471,7 +5469,7 @@ were 322.02, 325.03, 265.00 and 338.05 mm. The modeled decision reversed
 for every tray in this export. No additional service submission was needed.
 [Per-floor yaw and aperture records](workcell-web-400-all-tray-apertures.json).
 The WEB dashboard showed eleven New reports, eleven empty replies and
-55 credits.
+[private amount].
 
 ### Robot design · root-normal-stress-limited payload
 
@@ -5514,7 +5512,7 @@ the absence of texture. Optimize Asset / Measurement · Digital Twin quoted
 three credits from 55. Job 409 completed in 58 seconds. The downloaded
 6,532-byte GLB retained 40 triangles across two mesh definitions. Its stem
 and tip gaps were 44.0000 and 30.0000 mm, preserving the source decision.
-The refreshed workspace showed 52 credits. The existing eleven reports
+The refreshed workspace showed [private amount]. The existing eleven reports
 showed no replies before this run. No new issue was filed for this result.
 
 Generate the matched fixtures with
@@ -5537,7 +5535,7 @@ friction, clamping force or workpiece retention.
 
 Run the jaw evaluator with `--measure FILE --pads`.
 [Areas, bounds and file hashes](mirrored-jaws-web-409-pads.json).
-My Page showed eleven New reports with empty replies and 52 credits.
+My Page showed eleven New reports with empty replies and [private amount].
 The surface audit used the prior export without a new service job.
 
 ### Robot design · select tube stock with an explicit payload reserve
@@ -5564,7 +5562,7 @@ early contact is attributable to the local collision representation.
 It is not an observed optimizer error or a physical insertion measurement.
 [Replay values and GLB hashes](mirrored-jaws-web-409-entry.json).
 Run `python -m scripts.measure_jaw_entry artifacts/beta/mirrored-jaws-001`.
-My Page showed eleven New reports without replies and 52 credits. No
+My Page showed eleven New reports without replies and [private amount]. No
 additional service job was needed.
 
 ### Robot design · mass budget for load-qualified link stock
@@ -5595,7 +5593,7 @@ or the outcome of a dynamically driven trajectory.
 Use `python -m scripts.export_jaw_collision_control RETURNED.glb MODEL.xml`
 to reconstruct the fixture and `python -m scripts.replay_jaw_collision_control MODEL.xml`
 with MuJoCo installed to obtain the [contact records](mirrored-jaws-web-409-mujoco.json).
-My Page showed eleven New reports without replies and 52 credits. No WEB
+My Page showed eleven New reports without replies and [private amount]. No WEB
 upload was needed for this independent local simulation.
 
 ### Robot design · link mass versus peak tool displacement
@@ -5619,7 +5617,7 @@ increase above each predicted minimum cleared the channel; a 0.1 mm
 decrease produced contact. Each channel was compiled at its final width.
 These are static collision queries using archived geometry.
 [Contact sets and file hashes](workcell-web-400-tray-mujoco.json).
-The dashboard still showed eleven New reports, no replies and 52 credits.
+The dashboard still showed eleven New reports, no replies and [private amount].
 No service job was submitted.
 
 ### Robot design · select for worst-case tool displacement
@@ -5640,7 +5638,7 @@ All 48 records belong to one scene. A constant absent prediction gets
 91.7% overall accuracy and misses every retained pin. The strict source-depth
 majority recovers 4/4 positives and rejects 44/44 negatives on this scene.
 [Dataset, field definitions and grouping limits](dataset.md#pin-retention-in-the-industrial-workcell).
-My Page showed eleven New reports without replies and 52 credits. No new
+My Page showed eleven New reports without replies and [private amount]. No new
 job or report was submitted for packaging existing measurements.
 
 ### Robot design · payload centre offset independent of the tool
@@ -5663,7 +5661,7 @@ pitch. Reading the archive with pickle disabled reproduced both 1 mm
 agreement counts and all three depth-error percentiles for every JSONL
 row. The images are simulated world-space surface heights from one scene.
 [Archive, coordinates and reader example](dataset.md#per-pixel-heights-and-source-masks).
-My Page showed eleven New reports, eleven empty replies and 52 credits.
+My Page showed eleven New reports, eleven empty replies and [private amount].
 No new service run was needed.
 
 ### Robot design · common tube stock across stated payload centres
@@ -5686,7 +5684,7 @@ section labels at full size. Shrinking the central patch from 10 × 26
 pixels to 8 × 24 missed all four retained pins at the same threshold.
 This is a local inspection failure on stored simulated heights. The WEB
 geometry and job were unchanged. The refreshed account showed eleven New
-reports, eleven empty replies and 52 credits. No new upload or report.
+reports, eleven empty replies and [private amount]. No new upload or report.
 [Method and replay](dataset.md#scoring-an-export-patch-without-a-reference-mask).
 
 ### Robot design · export one arm qualified at several payload centres
@@ -5707,7 +5705,7 @@ site correctly at all 289 offsets within ±4 mm per axis; the 10 × 26
 crop did so at 185 and the 8 × 24 crop at 139. In the 10 × 26 crop,
 a 0.5 mm axial shift in either direction missed one retained pin.
 This offline study changes inspection coordinates on the same service output.
-My Page showed eleven New issues, no replies and 52 credits. No upload.
+My Page showed eleven New issues, no replies and [private amount]. No upload.
 [Method and replay](dataset.md#positioning-error-at-fixed-inspection-size).
 
 ### Robot design · distinct governing loads for stress, displacement and shear
@@ -5730,7 +5728,7 @@ remained negative at every tested height. Direct casts against explicit
 backing meshes reproduced all 36 scores. These are local, simulated
 interventions on archived geometry. The official WEB guide still requests
 an authorized GLB and a credit check. My Page listed eleven New reports,
-eleven empty replies and 52 credits. No service job or report was submitted.
+eleven empty replies and [private amount]. No service job or report was submitted.
 [Cross-job comparison](dataset.md#transfer-to-the-isolated-roller-with-a-known-background).
 
 ### Robot design · signed joint holding torque across load cases
@@ -5752,7 +5750,7 @@ positive and both pin-removed controls and both exports remained negative.
 The new score assumes a known centre and pin axis. An analytic tilted plane
 and a parabola with known chord height checked the sign and units.
 No service retest. The account showed eleven New issues without replies
-and 52 credits.
+and [private amount].
 [Detector and controls](dataset.md#local-pin-profile-across-backing-heights).
 
 ### Robot design · motor shaft torque at standstill
@@ -5771,7 +5769,7 @@ axial error missed three retained pins and a +2.5 mm error missed none.
 At ±3 mm axial error all four positives were lost. The full ±4 mm square
 passed at 183/289 offsets. This is a sampling limit of a local inspector
 on the archived output. Eleven reports remained New with empty replies;
-the account showed 52 credits. No job or report was submitted.
+the account showed [private amount]. No job or report was submitted.
 [Error maps and benchmark](dataset.md#axial-registration-limit-of-the-crown-measurement).
 
 ### Robot design · continuous standstill rating changes the selected gauge
@@ -5792,7 +5790,7 @@ transverse error, discrete ±2 mm axial error and ±0.10 mm pixel height
 error, all 48 calls remained determinate. At ±2.5 mm axial error only the
 44 absent sites remained determinate. At ±3 mm, 21 sites were definitely
 absent and 27 required another observation. No new service run. Eleven
-issue reports remained New with empty replies and 52 credits.
+issue reports remained New with empty replies and [private amount].
 [Method and reproduction](dataset.md#which-sites-remain-decidable-with-uncertain-alignment-and-depth).
 
 ### Robot design · reduction needed at the shoulder motor
@@ -5814,7 +5812,7 @@ pins above a 775 mm backing, the combined rule flagged a conflict at exact
 alignment but called both absent under ±4 mm uncertainty. The 740 mm
 backing gave two correct positive calls in both conditions. This failure
 belongs to the inspection rule. No service retest or new issue submission.
-My Page displayed eleven New reports, eleven empty replies and 52 credits.
+My Page displayed eleven New reports, eleven empty replies and [private amount].
 [Reproduction and negative transfer result](dataset.md#a-second-measurement-can-resolve-a-pin-call-incorrectly).
 
 ### Robot design · speed ceiling bounds the allowable shoulder reduction
@@ -5834,7 +5832,7 @@ fixture. All 48 workcell calls were preserved. At 775 mm backing, both
 known intact isolated pins remained positive when centred and were withheld
 under ±4 mm uncertainty. The unchecked rule called both absent in the
 latter case. The chosen band is an inspection assumption. The refreshed
-account listed eleven New reports with no replies and 52 credits. No new
+account listed eleven New reports with no replies and [private amount]. No new
 service run or report. [Method and controls](dataset.md#checking-the-backing-before-using-patch-relief).
 
 ### Robot design · compare discrete gearbox options for one joint
@@ -5855,7 +5853,7 @@ Across 48 returned sites the admitted vertical offset spans approximately
 look nominal. Both known intact pins then receive false absence calls at
 ±4 mm alignment uncertainty. Relative crown and relief scores cancel a
 uniform shift. This is an offline negative control. My Page showed eleven
-New reports, eleven empty replies and 52 credits. No new job or issue.
+New reports, eleven empty replies and [private amount]. No new job or issue.
 [Data and replay](dataset.md#sensitivity-to-a-vertical-datum-error).
 
 ### Robot design · gearbox output holding rating can govern stock selection
@@ -5895,7 +5893,7 @@ intervals contained the true bias at ±0.10 mm per reading. Only the source
 interval contained it at ±0.01 mm. At the nominal backing, both missing
 export pins were classified absent even at ±4 mm alignment. These are
 offline measurements on the archived service output. My Page displayed
-eleven New reports without replies and 52 credits. No job or issue submitted.
+eleven New reports without replies and [private amount]. No job or issue submitted.
 [Reproduction and geometry identities](dataset.md#check-the-reference-surfaces-on-the-returned-mesh).
 
 ### Robot design · output backlash limits tool positioning
@@ -5916,7 +5914,7 @@ thickness change and −21.935 µm midplane shift. Opposing probes on the
 named rail could not establish thickness on the other 23 patches. The
 next control is to distinguish missing faces from coincident bench surface
 ownership before attributing a service failure. Eleven New reports, eleven
-empty replies and 52 credits; no new submission.
+empty replies and [private amount]; no new submission.
 [Method and paired results](dataset.md#rail-thickness-and-midplane-in-the-two-optimizer-runs).
 
 ### Robot design · backlash at an eccentric tool centre point
@@ -5935,7 +5933,7 @@ on the remaining 420 both nodes supplied coincident surfaces. Returned rails
 with zero in the source. This resolves the sampled membership question for
 the 23 incomplete patches. The optimizer's internal mechanism is unknown.
 No new service run or duplicate report. Eleven reports remained New with
-no replies and 52 credits. [Counts and replay](dataset.md#which-mesh-supplies-the-railbench-contact-surface).
+no replies and [private amount]. [Counts and replay](dataset.md#which-mesh-supplies-the-railbench-contact-surface).
 
 ### Robot design · gearbox play and tool pointing error
 
@@ -5952,7 +5950,7 @@ and 56.250% on rail 1, down from 100% on both sources. The rest of each
 projected footprint had a bench face alone. Direct sums of the downward rail
 triangle areas reproduced the two intersection areas. The prior 54.688%
 centreline ray frequency is a different sampling statistic. No new run or
-issue was submitted. Eleven New reports, no replies and 52 credits.
+issue was submitted. Eleven New reports, no replies and [private amount].
 [Areas, assumptions and replay](dataset.md#area-of-the-shared-railbench-interface).
 
 ### Robot design · inverse gearbox backlash specification
@@ -5970,7 +5968,7 @@ the isolated undersides covered all 48,800 orthographic rays across the two
 rails, just as in the source. On 21,369 rays, however, the visible surface
 lay 59.991 mm beyond the source bottom. The front-only control lost these
 same hits. This is a perception consequence of the existing contact-face
-observation. Eleven reports remained New with empty replies and 52 credits;
+observation. Eleven reports remained New with empty replies and [private amount];
 no duplicate issue or service run. [Material flags and depth results](dataset.md#a-complete-underside-silhouette-can-hide-a-60-mm-depth-error).
 
 ### Robot design · simultaneous shoulder and elbow backlash
@@ -5990,7 +5988,7 @@ and 1 were 321.5 and 208 mm. Within each strip, every ray lay more
 than 30 mm behind the source underside. At full rail width, seven 10 mm
 long placements on rail 1 appeared entirely affected at 1 mm pitch, but
 none at 0.5 mm pitch. These are raster results on archived geometry.
-Eleven reports remained New without replies and 52 credits remained.
+Eleven reports remained New without replies and [private amount] remained.
 No new job or issue. [Grid comparison and replay](dataset.md#spatial-extent-of-the-underside-depth-error).
 
 ### Robot design · refine simultaneous-play bounds inside the interval
@@ -6025,8 +6023,7 @@ Reinstating only the workcell bench removed all 21,369 depth discrepancies
 above 30 mm in the detached-rail view. The bench occluded both rails on
 every sampled ray in both assets. This distinguishes a detached component
 inspection from an observation available on the assembled conveyor.
-The WEB issue list still showed 11 New reports, empty reply fields and 52
-credits. This offline replay required no upload.
+The WEB issue list still showed 11 New reports, empty reply fields and [private amount]. This offline replay required no upload.
 [Ray counts, scope and reproduction](dataset.md#does-the-bench-hide-the-missing-rail-underside).
 
 ### Robot design · elastic shortening under a vertical payload
@@ -6043,7 +6040,7 @@ These static calculations include tube self-weight and assume rigid joints.
 Ranking exact-coordinate connected patches by projected area restored the
 250 mm level lift on all four downloaded tray floors. Each selected patch
 still included at least 10.285 mm² beyond the nominal footprint. The WEB
-report page showed 11 New issues, 11 empty replies and 52 credits. This
+report page showed 11 New issues, 11 empty replies and [private amount]. This
 local control used the archived pair.
 [Measurements and replay](pai-2-compression.md#selecting-a-connected-tray-patch-for-a-level-lift).
 
@@ -6062,7 +6059,7 @@ All four recovered patches clear the test opening but contain open and
 nonmanifold edges. Without hole repair, the shell audit isolated a closed
 submesh in the first three and none in the fourth. Prior aperture and
 footprint values reproduced identically. The WEB issue list showed 11 New
-reports, empty replies and 52 credits. No new job or manual report.
+reports, empty replies and [private amount]. No new job or manual report.
 [Raw counts, shell volumes and implications](pai-2-compression.md#closed-shells-within-the-recovered-tray-patches).
 
 ### Robot design · payload interval from axial strain, bending and joint torque
@@ -6080,7 +6077,7 @@ The complete bin-3 selection had 927 open edges on export and zero at
 source. A local floor with its bottom faces removed preserved all three
 silhouettes and the passage width while losing solid closure. Record
 shell evidence independently when evaluating a candidate return.
-The authenticated WEB page showed 11 New reports, no replies and 52 credits.
+The authenticated WEB page showed 11 New reports, no replies and [private amount].
 [Paired CLI and sensitivity control](pai-2-compression.md#replaying-a-complete-named-floor-on-a-candidate-export).
 
 ### Robot design · common payload across manufacturing endpoints
@@ -6098,7 +6095,7 @@ At fixed density, whole-node convex hulls of the four returned floors
 increased inferred mass by 16.54% to 27.57% relative to source. Using
 only the largest connected patch limited the change to 0.732% in all four.
 This is an offline importer assumption. The refreshed service list showed
-11 New reports, 11 empty replies and 52 credits. No new service run.
+11 New reports, 11 empty replies and [private amount]. No new service run.
 [Volumes, centroids and replay](pai-2-compression.md#mass-assigned-from-a-convex-collision-proxy).
 
 ### Robot design · select stock for symmetric payload variation
@@ -6117,7 +6114,7 @@ With 120 mm between ideal support lines, the complete returned bin-3
 convex proxy put 0.78181 source weights on one support, compared with
 0.50000 on the source floor. Keeping the largest connected patch gave
 0.50367. The calculation reuses the archived centroids and volumes.
-WEB showed 11 New issues, no replies and 52 credits; no upload.
+WEB showed 11 New issues, no replies and [private amount]; no upload.
 [Fixture and force balance](pai-2-compression.md#support-loads-during-a-level-tray-lift).
 
 ### Robot design · stress bound over a payload interval
@@ -6136,7 +6133,7 @@ At +45 mm shift, all four source trays remained statically supported, but
 the returned whole-node convex model for bin-1 exceeded its +43.132 mm
 contact-loss boundary. All twelve per-proxy intervals were checked using
 force balance immediately inside and outside both endpoints. WEB showed
-11 New reports, no replies and 52 credits. No new submission.
+11 New reports, no replies and [private amount]. No new submission.
 [Support coordinates and boundaries](pai-2-compression.md#support-placement-at-first-loss-of-contact).
 
 ### Robot design · signed wall shear under opposing eccentric loads
@@ -6155,7 +6152,7 @@ The public workcell matches the original job 400 input digest, geometry
 counts and byte length. Regenerating the flush and raised controls reproduced
 both archived GLBs byte for byte. The paired whole-floor replay with the
 archived service return also reproduced the recorded JSON byte for byte.
-The issue list showed 11 New reports, no replies and 52 credits. No upload.
+The issue list showed 11 New reports, no replies and [private amount]. No upload.
 [Source asset and reproduction instructions](pai-2-compression.md#offline-replay-with-the-published-workcell).
 
 ### Robot design · equivalent stress of a combined bending and torsion load
@@ -6174,7 +6171,7 @@ published job 400 input. The source hashes match both original receipts.
 All six roller sections matched the recorded contours. The input GLBs are
 2,900 and 7,232 bytes respectively. Both are now downloadable from the WEB
 evidence index. The issue list showed 11 New reports, no replies and
-52 credits. No job was resubmitted.
+[private amount]. No job was resubmitted.
 [Paired controls and reproduction commands](pai-2-compression.md#offline-replay-with-the-published-workcell).
 
 ### Robot design · column buckling versus a positioning requirement
@@ -6193,7 +6190,7 @@ Replayed the six archived marker corner records against the renderer's camera
 distances. The source and plain-support control yield identical ranges in the
 four readable views. The returned WEB asset yields zero ranges. Local texture
 restoration yields six ranges, with a +133.33 mm error at 2 m. The organizer
-issue list still showed eleven New reports, zero replies and 52 credits.
+issue list still showed eleven New reports, zero replies and [private amount].
 No new upload or charge. [Per-distance results and replay](pai-2-compression.md#marker-range-from-the-job-402-corner-record).
 
 ### Robot design · local wall buckling over a static payload interval
@@ -6211,7 +6208,7 @@ The range replay now reads detector output from a candidate render, alongside
 the archived reference and export. Replaying each of the mixed, returned and
 restored records in the candidate column reproduced all six archived values
 or misses. Omitting a camera width rejected the comparison. Eleven reports
-still appeared as New and the displayed balance was 52 credits. No new service
+still appeared as New and the displayed balance was [private amount]. No new service
 job was submitted. [Comparison command](pai-2-compression.md#marker-range-from-the-job-402-corner-record).
 
 ### Robot design · design factor for local wall buckling
@@ -6227,7 +6224,7 @@ screen and payload interval both reject the 20 kg target at the reduced wall.
 The downloadable 2,500-byte input matches the original job receipt and the
 archived submission byte for byte. Rebuilding the frozen control removed
 the translation clip while retaining the reference geometry. The issue
-dashboard showed eleven New reports with empty replies and 52 credits.
+dashboard showed eleven New reports with empty replies and [private amount].
 The public notice list showed no relevant clip-retention update. No service
 job was submitted. [Exact source and replay](animated-slide-001.md#reproduction).
 
@@ -6251,7 +6248,7 @@ at 29.571 mm in those two cases. This is a geometric check of the archived
 return, with no friction, compliance or physical trials. The zero-offset
 replay reproduced the original JSON. Reproduce each offset with
 `python -m scripts.measure_jaw_entry artifacts/beta/mirrored-jaws-001 --offset-x-mm 0.6`.
-The WEB dashboard showed eleven New reports with empty replies and 52 credits;
+The WEB dashboard showed eleven New reports with empty replies and [private amount];
 no new run was submitted.
 
 ### Robot design · tool displacement headroom at the governing stock endpoint
@@ -6278,7 +6275,7 @@ and calibration errors are outside this ideal command-grid calculation.
 Replay `python -m scripts.measure_bin_command_grid 10` and repeat with
 `5`. The test uses [archived bounds and verified offsets](workcell-web-400-bin-recenter.json).
 Eleven WEB reports remained New with empty replies, and the displayed
-balance was 52 credits. No upload or charge occurred.
+balance was [private amount]. No upload or charge occurred.
 
 ### Robot design · closest stock missing only the displacement requirement
 
@@ -6309,7 +6306,7 @@ is assumed.
 
 Replay `python -m scripts.measure_bin_command_grid 5 --error-um 2` and repeat
 with `2.5`. The WEB issue dashboard showed eleven New reports, no replies and
-52 credits. The archived output supplied all geometry for this comparison.
+[private amount]. The archived output supplied all geometry for this comparison.
 
 ### Robot design · governing load at the mass-budget threshold
 
@@ -6362,8 +6359,7 @@ for all four returned bins under ±2.5 µm axis error. Direct sweeps verified
 both; the better setting retains 0.221 µm of geometric clearance beyond
 the allowed error. Integer-micrometre settings cannot satisfy the Z bound.
 [Bounds, offsets and replay](pai-2-compression.md#datum-resolution-for-a-shared-four-bin-insertion).
-The WEB dashboard showed eleven New reports with empty replies and 52
-credits. No new job was submitted.
+The WEB dashboard showed eleven New reports with empty replies and [private amount]. No new job was submitted.
 
 ### Robot design · limiting rated shaft in a geared shoulder
 
@@ -6382,7 +6378,7 @@ With the common fixture correction and ±2.5 µm translation error, allowing
 source bins remain clear, while every returned bin has a collision witness.
 The default command also reproduced the archived 225 mm control record.
 [Pose bounds and replay](pai-2-compression.md#sensitivity-to-tool-yaw-at-the-calibrated-datum).
-The WEB dashboard showed eleven New issues with no replies and 52 credits.
+The WEB dashboard showed eleven New issues with no replies and [private amount].
 No resubmission occurred.
 
 ### Robot design · independent speed and standstill limits
@@ -6401,7 +6397,7 @@ collision witnesses. Replay controls returned one distinct extreme with
 zero translation and rotation error, four with translation alone, and two
 with rotation alone. The previous nonzero-error control reproduced the
 archived record. The issue dashboard showed eleven New reports, no replies,
-and 52 credits. No new service run was submitted.
+and [private amount]. No new service run was submitted.
 [Replay records](workcell-web-400-calibrated-yaw.json).
 
 ### Robot design · same-sample motor torque and speed on a return cycle
@@ -6422,7 +6418,7 @@ calibrated bin-0 entry. The source had no feasible contact and the returned
 mesh gave Y = 826.015294 mm. Both file hashes matched the archived job.
 [Independent replay](pai-2-compression.md#sensitivity-to-tool-yaw-at-the-calibrated-datum).
 The eleven existing WEB reports remained New with empty replies and the
-balance remained 52 credits. No service job was submitted.
+balance remained [private amount]. No service job was submitted.
 
 ### Robot design · braking torque under the return load
 
@@ -6439,8 +6435,7 @@ energy is outside the calculation.
 Extended the independent barycentric replay from one contact to all 128
 signed pose/geometry comparisons. The two methods agreed on 110 clear
 approaches and 18 collisions and matched every contact height within
-0.00001 mm. The dashboard showed eleven New reports, no replies and 52
-credits. No new service run was submitted.
+0.00001 mm. The dashboard showed eleven New reports, no replies and [private amount]. No new service run was submitted.
 [Verification command](pai-2-compression.md#sensitivity-to-tool-yaw-at-the-calibrated-datum).
 
 ### Robot design · directional gearbox efficiency under a return load
@@ -6476,8 +6471,7 @@ work. This result provides a loss input for a separate thermal model.
 Added the source/export comparison for the four bin openings to the project
 homepage, with the gauge width, error assumptions and a direct link to the
 128-pose replay. The generated Pages output matched the site template.
-The WEB issue dashboard showed eleven New reports, no replies and 52
-credits. No optimizer job was submitted.
+The WEB issue dashboard showed eleven New reports, no replies and [private amount]. No optimizer job was submitted.
 
 ### Robot design · dwell required by a mean transmission-loss budget
 
@@ -6497,7 +6491,7 @@ match in world coordinates; a local quarter-turn puts the same end point
 `4de99dddf1d3d2697f49737c21dc2a89181ea06499f6c65786c2bd2d956ed08d`.
 [Control and proposed service measurement](pai-2-compression.md#hinge-datum-retention-in-a-fixture-cover-offline-control).
 No file was submitted. Eleven WEB reports remained New without replies,
-no relevant fix appeared in the public notice list, and the balance was 52 credits.
+no relevant fix appeared in the public notice list, and the balance was [private amount].
 
 ### Robot design · fixed-motion cycle deadline with loss-constrained dwell
 
@@ -6519,7 +6513,7 @@ These values describe the mechanical model; hardware measurements are pending.
 ### WEB job 411 · fixture cover hinge replay
 
 After reviewing the WEB guide and job list, the left-hinge run completed
-in 63 s. The quote and observed deduction were both 3 credits (52 to 49).
+in 63 s. The quote and observed deduction were both [private amount] (52 to 49).
 The eleven existing reports still showed New with no replies. The named
 hinge remained selectable after the optimizer folded its child into it;
 its simulated quarter-turn reproduced the reference tip within 0.000002 mm.
@@ -6553,7 +6547,7 @@ depth rays at bushing-1-4 and the exported hinge aimed all nine at rail-1.
 Both workcell variants reproduced the switch. Every ray hit solid geometry.
 [Crossed comparison and replay](pai-2-compression.md#offset-hinge-as-a-workcell-inspection-mount).
 The twelve reports were New with empty replies, and the balance remained
-46 credits. This local follow-up reused the existing exports.
+[private amount]. This local follow-up reused the existing exports.
 
 ### Robot design · effect of wall undersize on governing root normal stress
 
@@ -6606,7 +6600,7 @@ geometry. Job 413 failed the example 0.01 mm criterion at all four poses;
 job 411 and the locally restored frame passed. A translation along the
 rotation axis passed the motion check as expected. No further job was
 submitted. The twelve reports remained New without replies and the
-balance was 46 credits. [Inputs and CLI](pai-2-compression.md#reproducing-the-named-hinge-frame-defect).
+balance was [private amount]. [Inputs and CLI](pai-2-compression.md#reproducing-the-named-hinge-frame-defect).
 
 ### Robot design · lightest catalog stock meeting a required margin
 
@@ -6623,7 +6617,7 @@ detached cover passes the frame-only check with unchanged closed geometry,
 but fails the attachment check. Job 411 retained the eight corners within
 0.000002 mm across all sampled poses. Job 413 matched at rest and missed
 by 282.843 mm at 90°. The twelve reports remained New without replies.
-The balance stayed at 46 credits. [Replay](pai-2-compression.md#verifying-that-the-cover-follows-its-hinge).
+The balance stayed at [private amount]. [Replay](pai-2-compression.md#verifying-that-the-cover-follows-its-hinge).
 
 ### Robot design · closest attainable common headroom
 
@@ -6640,7 +6634,7 @@ The named base corners stayed within 0.000002 mm of their fixed reference
 positions in jobs 411 and 413. An intentionally coupled offline base
 passed the moving cover check but failed the stationary base check at
 +90° by over 283 mm. No new job or issue was submitted. The twelve
-reports remained New without replies, with 46 credits available.
+reports remained New without replies, with [private amount] available.
 [Control and method](pai-2-compression.md#stationary-base-during-a-cover-rotation).
 
 ### Robot design · mass allowance needed to retain common headroom
@@ -6658,7 +6652,7 @@ The decoded return exceeded the example 5° limit at 201 sites on 32
 bushings. The peak was 29.146°. The local replay used the archived meshes;
 no job was resubmitted. A separate manual Optimizer report with the
 job log was filed for this surface defect. The dashboard listed thirteen
-reports and the new title showed New. The balance remained 46 credits.
+reports and the new title showed New. The balance remained [private amount].
 [Coordinates, heights and method](pai-2-compression.md#depth-derived-approach-tilt-on-the-bushing-inspection-faces).
 
 ### Robot design · intermediate mass and common-headroom choices
@@ -6697,7 +6691,7 @@ These are joint output requirements under gravity.
 ### WEB job 415 · isolated control for the job 400 bushing report
 
 The guide and job list were checked before submitting the single verified
-3,072-triangle input. The quote and observed deduction were 3 credits,
+3,072-triangle input. The quote and observed deduction were [private amount],
 from 46 to 43. The isolated job completed in 49 s and returned a 41,868-byte
 GLB with 2,638 triangles. At the same sixteen sites, the peak tilt was
 3.215° in isolation versus 29.146° on the corresponding 814-triangle
@@ -6711,7 +6705,7 @@ A local profile-preserving bushing with 814 triangles retained zero tilt
 at all 16 sites. A general quadric run targeting 814 stopped at 1,126
 triangles and peaked at 25.340°. At 2,638 triangles both controls were
 below 0.00005°. These results concern the inspection annulus only.
-Thirteen reports remained New without replies, with 43 credits available.
+Thirteen reports remained New without replies, with [private amount] available.
 [Matched counts and method](pai-2-compression.md#local-controls-at-the-service-triangle-counts).
 
 ### Robot design · governing joint by holding rating
@@ -6729,7 +6723,7 @@ The 19.96 mm test pin had +16.96 µm minimum radial clearance on the three
 source sections. The flat 814-triangle profile control showed −28.17 µm;
 the 2,638-triangle profile control showed +7.93 µm. Job 415 showed
 −22.86 µm and job 400 showed −237.53 µm. No additional job was run and
-the thirteen reports remained New without replies, with 43 credits.
+the thirteen reports remained New without replies, with [private amount].
 [Sections and independent chord check](pai-2-compression.md#pin-clearance-on-the-planar-face-controls).
 
 ### Robot design · joint rating required to retain reserve at peak holding load
@@ -6746,7 +6740,7 @@ available after lateral adjustment was below 19.526179 mm in job 400
 and 19.921461 mm in job 415. Both exclude the 19.96 mm pin. The source
 admitted 19.993934 mm. Re-slicing at the two reported service witness
 centers reproduced their lower bounds. The dashboard showed thirteen New
-reports, no replies and 43 credits. [Method and bounds](pai-2-compression.md#can-lateral-registration-recover-the-1996-mm-pin).
+reports, no replies and [private amount]. [Method and bounds](pai-2-compression.md#can-lateral-registration-recover-the-1996-mm-pin).
 
 ### Robot design · common holding rating across eligible wall options
 
@@ -6762,7 +6756,7 @@ Triangle projection over the complete bushing height gave signed radial
 clearances of −245.22 µm for the workcell export and −24.08 µm for the
 isolated export. The source cleared by 16.96 µm. Independent polygon
 distances reproduced the export results. Thirteen reports remained New
-without replies and the balance was 43 credits. [Full-depth method](pai-2-compression.md#full-depth-straight-pin-sweep).
+without replies and the balance was [private amount]. [Full-depth method](pai-2-compression.md#full-depth-straight-pin-sweep).
 
 ### Robot design · discrete actuator output rating candidates
 
@@ -6777,8 +6771,7 @@ illustrative static output ratings supplied by the user in the CLI example.
 The 19.96 mm pin cleared the source over 43 mm of travel. First contact
 occurred at 3.5273 to 3.5280 mm on the workcell export and 3.9774 to
 3.9782 mm on the isolated export, measured from the same approach plane.
-The authenticated dashboard showed 13 New reports, no replies and 43
-credits. This comparison reused both exports and consumed zero credits.
+The authenticated dashboard showed 13 New reports, no replies and [private amount]. This comparison reused both exports and consumed zero credits.
 [Protocol and controls](pai-2-compression.md#first-contact-on-pin-descent).
 
 ### Robot design · one catalog rating across shoulder and elbow
@@ -6796,7 +6789,7 @@ by 145.36 µm while the isolated export retained 240.53 µm radial clearance.
 The source and both triangle-count controls also cleared. At 1 mm the
 isolated export interfered by 23.52 µm. The 40 mm endpoint reproduced all
 five independent full-depth projections. Dashboard showed 13 New reports,
-no replies, and 43 credits. Existing exports provided all measurements.
+no replies, and [private amount]. Existing exports provided all measurements.
 [Finite-engagement evidence](pai-2-compression.md#finite-engagement-from-the-source-face).
 
 ### Robot design · common reduction interval across axes
@@ -6814,7 +6807,7 @@ For a fixed pin axis anywhere within 0.10 mm of nominal, the first possible
 contact occurred at 0.4636 to 0.4644 mm engagement on the workcell export,
 0.8829 to 0.8837 mm on the isolated export, and 0.9164 to 0.9171 mm on
 the source. An explicit allowed offset reproduced contact on each mesh.
-Thirteen reports remained New without replies, with 43 credits available.
+Thirteen reports remained New without replies, with [private amount] available.
 Existing exports supplied this control. [Method and data](pai-2-compression.md#seating-depth-with-lateral-registration-error).
 
 ### Robot design · screen discrete common reductions
@@ -6830,7 +6823,7 @@ The vertical 19.2 mm pin cleared the source and both saved exports. On
 the same original bore, 15/16 local orientation estimates from job 400
 and 6/16 from job 415 predicted interference. All source estimates passed.
 An independent line-to-triangle calculation reproduced the signed margins.
-The WEB dashboard showed 13 New reports, no replies and 43 credits.
+The WEB dashboard showed 13 New reports, no replies and [private amount].
 [Method and negative control](pai-2-compression.md#pin-alignment-from-an-inspection-face-normal).
 
 ### Robot design · per-axis motor demand at a shared reduction
@@ -6846,7 +6839,7 @@ A plane fitted to the entire 16-site inspection ring gave +132.4 µm
 of simulated pin clearance on the workcell export. Four-site fits
 failed at all four sampled phases, and one of the two eight-site fits
 failed. All seven fits passed on the isolated export. The dashboard
-showed 13 New reports without replies and 43 credits. Archived exports
+showed 13 New reports without replies and [private amount]. Archived exports
 provided all measurements. [Protocol and results](pai-2-compression.md#ring-plane-estimate-for-pin-insertion).
 
 ### Robot design · independent motor holding and speed reserves
@@ -6863,7 +6856,7 @@ missing rays caused one failure across 16 mask positions. With eight
 adjacent rays missing, only 3/16 passed on the workcell export and 7/16
 on the original bore with the same estimated directions. The isolated
 export passed every mask. The WEB dashboard showed 13 New reports, no
-replies and 43 credits; this control reused saved exports.
+replies and [private amount]; this control reused saved exports.
 [Partial visibility protocol](pai-2-compression.md#partial-visibility-of-the-inspection-annulus).
 
 ### Robot design · allowable tool error from catalog backlash
@@ -6882,7 +6875,7 @@ full-ring guidance. One interfered in both orientations. All 36 estimated
 directions passed on the original bores. The prior reference location
 reproduced its archived margins and all 36 export slopes matched a
 separate first-harmonic calculation. The dashboard showed 13 New
-reports without replies and 43 credits. [Results by location](pai-2-compression.md#full-ring-insertion-across-the-workcell).
+reports without replies and [private amount]. [Results by location](pai-2-compression.md#full-ring-insertion-across-the-workcell).
 
 ### Robot design · backlash at an offset probe tip
 
@@ -6899,7 +6892,7 @@ four listed nominal pins accepted across all 36 export locations was
 19.10 mm vertically and 18.95 mm under ring guidance. On the original
 bores the export-estimated directions accepted 19.10 mm. Replaying all
 576 decisions at upper OD verified the stock list. The dashboard showed
-13 New reports, no replies and 43 credits. [Design inputs and thresholds](pai-2-compression.md#one-nominal-pin-size-for-all-36-locations).
+13 New reports, no replies and [private amount]. [Design inputs and thresholds](pai-2-compression.md#one-nominal-pin-size-for-all-36-locations).
 
 ### Robot design · constrain angular backlash at the tool frame
 
@@ -6914,7 +6907,7 @@ Using the center bushing for all nine targets per tray passed 24/36
 export locations and 36/36 original bores. The all-pairs check reproduced
 all 36 site-specific baselines on its diagonal. Even the best single
 reference on tray 3 passed at most eight export sites. The dashboard
-showed 13 New reports without replies and 43 credits. No upload was
+showed 13 New reports without replies and [private amount]. No upload was
 needed. [Tray reference comparison](pai-2-compression.md#one-orientation-measurement-per-tray).
 
 ### Robot design · constrain a roll-insensitive probe direction
@@ -6931,7 +6924,7 @@ One selected reference per tray covered 35/36 targets on both meshes,
 compared with 24 using the four centers. Bushing-3-4 remained unreachable
 with any measured same-tray direction. The weakest qualifying margin
 was +5.79 µm. Reference selection used the existing export. The dashboard
-showed 13 New reports, no replies and 43 credits.
+showed 13 New reports, no replies and [private amount].
 [Assignments and limitations](pai-2-compression.md#selecting-a-reference-bushing-for-each-tray).
 
 ### Robot design · infer allowable joint play from pointing accuracy
@@ -6947,7 +6940,7 @@ Retaining the tray's chosen direction, a +20 µm Z shift cleared the last
 uncovered export bore by 1.29 µm. The best of 317 sampled shifts gave
 53.79 µm on the export and 312.86 µm on the source. This is a fitted
 nominal mesh correction. The WEB dashboard showed 13 New reports without
-replies and 43 credits. [Offsets and controls](pai-2-compression.md#lateral-correction-at-the-uncovered-bushing).
+replies and [private amount]. [Offsets and controls](pai-2-compression.md#lateral-correction-at-the-uncovered-bushing).
 
 ### Robot design · size shoulder play with the elbow fixed
 
@@ -6963,7 +6956,7 @@ At +10 µm pin OD and 25 µm transverse positioning error, 34/36 sites
 retained positive clearance on both meshes. The corrected bushing-3-4
 retained +23.79 µm. Bushing-3-5 governed at −24.21 µm. A displaced-axis
 replay verified all 36 results. The dashboard showed 13 New reports,
-no replies and 43 credits. [Per-site budgets](pai-2-compression.md#error-budget-after-the-final-center-correction).
+no replies and [private amount]. [Per-site budgets](pai-2-compression.md#error-budget-after-the-final-center-correction).
 
 ### Robot design · discrete replacement backlash catalog
 
@@ -6980,7 +6973,7 @@ The nearest passing grid shifts at bushing-2-5 and bushing-3-5 were
 plan cleared 36/36 at +10 µm pin OD and 25 µm transverse error. Its
 minimum margin was +2.88 µm. Replaying the maximum-diameter pin at the
 worst transverse offset reproduced the two corrected margins. Thirteen
-reports remained New without replies, with 43 credits.
+reports remained New without replies, with [private amount].
 [Offsets and trade-off](pai-2-compression.md#recovering-clearance-at-the-two-tolerance-failures).
 
 ### Robot design · combined elastic and gearbox position allowance
@@ -6998,7 +6991,7 @@ commanded shift at bushing-3-4. Three of 317 sampled offsets there met
 both insertion and pivot tests. The selected −20, +50 µm shift left
 4.83 µm of radial clearance after the combined 30 µm allowance. All
 36 positions met both requirements in the mesh replay. Dashboard showed
-13 New reports, no replies and 43 credits.
+13 New reports, no replies and [private amount].
 [Datum rule and selected offsets](pai-2-compression.md#joint-insertion-and-assembly-datum-limits).
 
 ### Robot design · select link wall stock with combined position allowance
@@ -7016,7 +7009,7 @@ Applying the 80 µm datum limit at both ends of the 41 mm bushings left
 11/36 qualifying locations on the frozen four-reference plan. All 36 met
 the entry requirement. Tray 1 reached an exit error of about 165.05 µm.
 Direct line-plane intersections verified the 72 decisions. The dashboard
-showed 13 New reports, no replies and 43 credits.
+showed 13 New reports, no replies and [private amount].
 [Exit-face method and data](pai-2-compression.md#exit-face-datum-on-the-corrected-workcell-plan).
 
 ### Robot design · payload interval including elastic deflection and backlash
@@ -7033,8 +7026,7 @@ Centering at mid-depth yielded 26/36 robust passages under the existing
 diameter, positioning and two-face limits. The tray 1 direction imposes
 a minimum worst-face error of 95.02 µm against the 80 µm allowance,
 independent of translation. Direct geometric witnesses reproduced all
-36 bounds. Thirteen WEB reports remained New, with no replies and 43
-credits. [Translation control](pai-2-compression.md#can-translation-recover-both-end-positions).
+36 bounds. Thirteen WEB reports remained New, with no replies and [private amount]. [Translation control](pai-2-compression.md#can-translation-recover-both-end-positions).
 
 ### Robot design · select stock for a continuous operating load range
 
@@ -7050,7 +7042,7 @@ locations with one direction per tray and midpoint centering. Changing
 tray 1 to reference 3 recovered all nine targets. No sampled tray 3
 direction passed bushing-3-4 at the midpoint placement. All prior
 reference results reproduced. The dashboard showed 13 New reports, no
-replies and 43 credits. [Results](pai-2-compression.md#reference-selection-with-both-end-faces-constrained).
+replies and [private amount]. [Results](pai-2-compression.md#reference-selection-with-both-end-faces-constrained).
 
 ### Robot design · service payload headroom against link mass
 
@@ -7065,7 +7057,7 @@ clearance under any entry translation for the nine measured tray
 directions. Five directions failed the relaxed datum test; the other
 four had negative continuous clearance upper bounds. The closest
 unresolved coarse case was excluded at 1 µm grid spacing. Thirteen
-reports remained New without replies and 43 credits were available.
+reports remained New without replies and [private amount] were available.
 [Coverage argument and records](pai-2-compression.md#can-the-final-bore-be-recovered-by-an-off-midpoint-entry).
 
 ### Robot design · common service interval across load centers
@@ -7081,7 +7073,7 @@ A 19.17 mm nominal pin qualified across 36 locations using four measured
 directions and a final (+30, +45) µm correction. A fifth reference also
 qualified a 19.19 mm pin. Direct maximum-OD sweeps with transverse error
 reproduced both plans. The dashboard showed 13 New reports without replies
-and 43 credits. [Bounds and offsets](pai-2-compression.md#pin-diameter-at-the-two-face-constraint).
+and [private amount]. [Bounds and offsets](pai-2-compression.md#pin-diameter-at-the-two-face-constraint).
 
 ### Robot design · continuous center-of-mass segment
 
@@ -7096,7 +7088,7 @@ Bushing-3-4 governs both plans through the end datum. The 19.17 mm
 four-reference plan loses its guarantee at about 25.303 µm transverse
 error and the 19.19 mm five-reference plan at about 25.530 µm. Mesh
 contact alone would permit larger radii. Thirteen reports remained
-New without replies and 43 credits were available.
+New without replies and [private amount] were available.
 [Per-site budgets and replay](pai-2-compression.md#transverse-positioning-margin-for-the-two-passing-plans).
 
 ### Robot design · payload center uncertainty over a convex region
@@ -7120,7 +7112,7 @@ Repositioning bushing-3-4 alone gave a modelled transverse error budget
 above 26.99 µm on the 19.17 mm plan and 26.13 µm on the 19.19 mm plan,
 even with commands rounded to integer micrometres. The source and returned
 meshes were reused offline. The refreshed WEB dashboard showed 13 New
-reports, no replies and 43 credits.
+reports, no replies and [private amount].
 [Bounds and reproduction](pai-2-compression.md#adjusting-one-entry-command-to-maximize-lateral-tolerance).
 
 ### WEB job 400 · finite command resolution
@@ -7128,7 +7120,7 @@ reports, no replies and 43 credits.
 The 5 µm entry grid retained all 36 positions for the 19.17 mm plan and
 35 for the 19.19 mm plan. The latter failed at bushing-3-4 across every
 eligible grid command. Both plans passed on the 1 µm grid. The dashboard
-showed 13 New reports without replies and 43 credits. This offline replay
+showed 13 New reports without replies and [private amount]. This offline replay
 used the saved source and export.
 [Grid origin, conditions and counts](pai-2-compression.md#command-resolution-across-all-36-bushing-entries).
 
@@ -7145,7 +7137,7 @@ At 5 µm command pitch, nine of 25 tested origins retained the 25 µm error
 allowance for both pin plans across all 36 sites. At 10 µm, each pin had
 viable origins but none worked for both. The original local-grid control
 reproduced byte-for-byte. The WEB dashboard showed 13 New reports without
-replies and 43 credits.
+replies and [private amount].
 [World-grid replay](pai-2-compression.md#one-grid-origin-for-both-pin-sizes).
 Further grid sweeps are deferred pending organizer feedback. The next
 independent WEB question is whether a moving camera can localize a fixture
@@ -7164,7 +7156,7 @@ All nine depth landmarks survived in three overhead views of the fourth
 tray. Local XZ translation error stayed below 0.19 mm on both meshes.
 Without a tray ID the measurements admit four CAD placements 270 mm
 apart. This offline test used the existing meshes. The WEB dashboard
-showed 13 New reports without replies and 43 credits.
+showed 13 New reports without replies and [private amount].
 [Detection and ambiguity control](pai-2-compression.md#tray-localization-after-marker-loss).
 
 ### Robot design · motor holding capacity over the load stroke
@@ -7179,7 +7171,7 @@ margin, the required rating is 5.361850 N·m for the specified transmission.
 A 1,300 mm workbench silhouette scanline distinguished all four repeated
 trays on source and export. Cropping it to 800 mm identified only the
 outer two; a 210 mm crop identified none. The frozen pair was reused
-offline. The dashboard showed 13 New reports, no replies and 43 credits.
+offline. The dashboard showed 13 New reports, no replies and [private amount].
 [Identification controls](pai-2-compression.md#identifying-the-tray-from-the-workbench-silhouette).
 
 ### Robot design · gearbox ratio at the mandatory stroke
@@ -7196,7 +7188,7 @@ rejected every candidate. A world-height threshold recovered the four
 tray IDs on both saved meshes for two background heights. For a plane
 40 mm below the bench, ±19 mm of scanline height bias retained the IDs;
 ±21 mm caused rejection. The original empty-background replay reproduced
-byte-for-byte. The dashboard showed 13 New reports and 43 credits.
+byte-for-byte. The dashboard showed 13 New reports and [private amount].
 [Background and bias controls](pai-2-compression.md#tray-identity-with-a-visible-background).
 
 ### Robot design · explicit torque and speed reserve per ratio
@@ -7212,7 +7204,7 @@ A height separation fitted from the scanline recovered all four tray
 identities on both meshes with the background 1 mm below the bench and
 a 0.25 mm per-ray error allowance. At 0.49 mm only the source retained
 the specified separation. A common 21 mm height offset preserved the
-result. The dashboard showed 13 New reports and 43 credits; saved meshes
+result. The dashboard showed 13 New reports and [private amount]; saved meshes
 supplied the measurements.
 [Cutoff inference and controls](pai-2-compression.md#inferring-the-height-cutoff-from-the-scanline).
 
@@ -7229,7 +7221,7 @@ A contiguous dropout of at most 52 of 260 rays retained unique tray
 identity on all four poses on both meshes. At 53 rays a neighboring
 identity became possible at two of the four poses. Missing rays were
 explicitly marked; local landmark observations were retained. The
-dashboard showed 13 New reports and 43 credits. No upload was needed.
+dashboard showed 13 New reports and [private amount]. No upload was needed.
 [Occlusion witnesses](pai-2-compression.md#missing-depth-strips-and-tray-identity).
 
 ### Robot design · gearbox output holding rating
@@ -7247,7 +7239,7 @@ neighbor on either outer tray. The shortest example covered 53 rays and
 shifted the inferred pose by 270 mm. Source and export agreed across all
 33,930 strips per view. This estimator control did not establish a new
 compression defect. The WEB dashboard showed 13 New reports without
-replies and 43 credits.
+replies and [private amount].
 [False assignments and negative controls](pai-2-compression.md#a-valid-foreground-return-can-select-the-wrong-tray).
 
 ### Robot design · part-specific output backlash and link deflection
@@ -7264,7 +7256,7 @@ Three scanlines 40 mm apart identified all four trays under any tested
 single-line foreground strip. Covering two adjacent scanlines could
 restore the 270 mm false assignment. Counts were the same on both saved
 meshes. No new WEB job was needed. The dashboard showed 13 New reports
-without replies and 43 credits.
+without replies and [private amount].
 [Two-of-three replay](pai-2-compression.md#can-a-second-observation-veto-a-false-tray-assignment).
 
 ### Robot design · simultaneous gearbox play across two axes
@@ -7281,7 +7273,7 @@ displacement gate retained the correct initial pose and reacquired the
 next clean frame 7.700 mm away. A consistently wrong initialization
 passed the same motion check. This closes the three-frame control using
 existing evidence. Thirteen reports remained New without replies and the
-balance was 43 credits.
+balance was [private amount].
 [Motion and initialization controls](pai-2-compression.md#tracking-through-a-single-false-tray-assignment).
 
 ### Robot design · size link stock for a nominated gearbox assembly
@@ -7296,7 +7288,7 @@ admitted 27.802831 kg and was selected for the 10–25 kg requirement.
 One command now checks a candidate against the archived tilt and bore-fit
 measurements without requiring the full workcell export. The prior return
 reproduced zero deltas for both metrics; the original source passed both
-criteria. Thirteen reports remained New without replies, with 43 credits.
+criteria. Thirteen reports remained New without replies, with [private amount].
 No revised export has been evaluated.
 [Command and reference outcomes](pai-2-compression.md#comparing-a-revised-isolated-bushing-with-job-415).
 
@@ -7313,7 +7305,7 @@ The retest now measures full-depth concentric pin clearance. A synthetic
 tab passed all three section checks at +16.958 µm yet intersected the pin
 by 30.006 µm between sections. The archived export reproduced −24.078 µm
 full-depth clearance. No upload or revised export was involved. The WEB
-dashboard showed 13 New reports without replies and 43 credits.
+dashboard showed 13 New reports without replies and [private amount].
 [Control and reproduction](pai-2-compression.md#comparing-a-revised-isolated-bushing-with-job-415).
 
 ### Robot design · equal play specification for shoulder and elbow
@@ -7330,7 +7322,7 @@ The source cleared 47 mm in both directions. The archived export made
 contact about 3.978 mm from the top start and 3.980 mm from the bottom
 start, each 3 mm outside its nominal face. Known tab geometry verified
 both approach directions. The dashboard showed 13 New reports without
-replies and 43 credits; the archived files supported this offline replay.
+replies and [private amount]; the archived files supported this offline replay.
 [Approach distances and controls](pai-2-compression.md#comparing-a-revised-isolated-bushing-with-job-415).
 
 ### Robot design · assembly play at the upper manufacturing allowance
@@ -7346,7 +7338,7 @@ At 1.02 mm insertion past the face the original retained 16.96 µm radial
 clearance on both approaches. The returned mesh interfered by 24.08 µm
 from above and 16.62 µm from below. Four curves from 61 depths per mesh
 and direction use the saved GLBs. The dashboard showed 13 New reports
-without replies and 43 credits.
+without replies and [private amount].
 [Entry figure](bushing-web-415-entry-clearance.svg).
 
 ### Robot design · equally increasing dissimilar catalog allowances
@@ -7362,7 +7354,7 @@ At 0.75 mm engagement, job 400 interfered by 145.36 µm from above and
 120.07 µm from below. Job 415 retained 240.53 and 238.26 µm of radial
 clearance at the same depths. Both exports rejected the pin at 1.02 mm.
 The authenticated WEB dashboard showed 13 New reports, no organizer replies
-and 43 credits. The comparison used archived exports and consumed no credits.
+and [private amount]. The comparison used archived exports and consumed no credits.
 [Two-sided comparison](pai-2-compression.md#seating-from-both-faces-in-the-full-workcell).
 
 For the 60 mm link stock example over 10–25 kg, increasing the first wall
@@ -7378,7 +7370,7 @@ closest tie across the six frames was 134.978 mm from ground truth.
 Perturbing the prior by 1 µm across each boundary switched the selected
 tray from 3 to 2. The earlier motion replay remained byte-identical.
 The authenticated WEB dashboard showed 13 New reports with empty reply
-fields and 43 credits. No upload or new issue was needed for this offline
+fields and [private amount]. No upload or new issue was needed for this offline
 control. [Camera data and reproduction](pai-2-compression.md#initial-tray-identification-from-an-independent-position-estimate).
 
 ### Robot design · selecting link stock for specified gearbox play
@@ -7396,7 +7388,7 @@ At simulated camera yaw angles 8° and 98°, the nine-center grid gave
 the same fitted orientation modulo 90° on each mesh (8.001° source,
 8.033° WEB). The original zero-yaw translation replay remained
 byte-identical. The WEB guide and authenticated issue dashboard were
-checked. All 13 reports were New with empty reply fields and 43 credits
+checked. All 13 reports were New with empty reply fields and [private amount]
 remained. The two meshes share this geometric ambiguity, so the control
 did not warrant a service issue or another upload.
 [Yaw replay](pai-2-compression.md#camera-yaw-from-the-nine-bushing-centers).
@@ -7413,7 +7405,7 @@ Four depth spokes from the fourth tray center matched all four headings
 at 200 mm radius. At 400 mm radius only 98° matched, with zero of 320
 rays mismatching and at least 72 mismatches for every competing heading.
 The source and the archived WEB export agreed. The authenticated issue
-dashboard showed 13 New reports, no replies and 43 credits. The guide
+dashboard showed 13 New reports, no replies and [private amount]. The guide
 was reviewed and the control used no credits.
 [Workcell orientation comparison](pai-2-compression.md#breaking-the-quarter-turn-ambiguity-with-the-surrounding-workcell).
 
@@ -7432,7 +7424,7 @@ every tray had a unique correct pose among all 16 candidates on both
 meshes. The nearest wrong pose incurred at least 38 of 480 mismatches.
 The earlier known-tray result replayed byte-for-byte. The WEB guide
 and authenticated dashboard were checked; 13 reports remained New with
-empty reply fields, and the balance remained 43 credits. This offline
+empty reply fields, and the balance remained [private amount]. This offline
 control used the archived workcell without another submission.
 [Joint pose replay](pai-2-compression.md#joint-identification-of-tray-and-camera-yaw).
 
@@ -7450,7 +7442,7 @@ every tray and heading tested. No two-spoke configuration did. Removing
 spoke 0 retained the full 38-ray minimum score difference. Removing
 spoke 1 left only tray 3 uniquely identified. All 15 subsets agreed
 between source and export. The live WEB dashboard showed 13 New reports,
-no replies and 43 credits. This archived control required no upload.
+no replies and [private amount]. This archived control required no upload.
 [Per-subset scores and protocol](pai-2-compression.md#loss-of-a-depth-spoke-during-pose-identification).
 
 At 25 kg the peak root normal stress was 9.230782 MPa on the upper arm
@@ -7465,7 +7457,7 @@ For tray 1, forcing foreground returns on 38 adjacent samples of spoke 1
 made the 480-ray observation identical to tray 2, 270 mm away. An exact
 match would accept the wrong translation. Source and export shared the
 effect. The authenticated dashboard displayed 13 New reports, no replies
-and 43 credits. The control used archived geometry and incurred no cost.
+and [private amount]. The control used archived geometry and incurred no cost.
 [Intervals and direct replay](pai-2-compression.md#a-foreground-return-can-exactly-match-the-wrong-workcell-pose).
 
 At 25 kg, assumed tensile and compressive allowables of 15 and 10 MPa
@@ -7480,7 +7472,7 @@ A 5° camera rotation ranked the true tray first on both meshes for
 20 and 80 mm foreground widths. Summing the two view scores still favored
 the wrong tray. At 2° the 80 mm strip preserved the exact false match.
 No new service job or report was needed. The guide and issue dashboard
-were checked; 13 New reports had no replies and 43 credits remained.
+were checked; 13 New reports had no replies and [private amount] remained.
 [Camera and obstacle controls](pai-2-compression.md#reobserving-the-exact-alias-at-a-second-camera-yaw).
 
 Across the 10–25 kg service range, the 25 kg endpoint governed
@@ -7497,7 +7489,7 @@ trays 0 and 1 at 98° for both widths on both meshes. The original alias
 was excluded and a unique position remained unjustified. Exhaustive small
 binary masks independently verified the interval feasibility criterion.
 The WEB guide and the authenticated dashboard were checked. All 13 reports
-were New without replies, and 43 credits remained. No credits were used.
+were New without replies, and [private amount] remained. No credits were used.
 [Feasible pose sets](pai-2-compression.md#which-poses-remain-possible-with-an-unknown-foreground-strip).
 
 Over the prescribed 10–25 kg excursion the largest same-corner stress
@@ -7515,7 +7507,7 @@ bound of 206.16 mm on the synthetic obstacle diagonal excludes the
 competing pose. At 2° the wider obstacle still gave an exact alias with
 no foreground required. All prior unbounded results replayed, and an
 exhaustive small-mask oracle verified minimum lengths. The WEB dashboard
-showed 13 New reports, no replies and 43 credits. The archived experiment
+showed 13 New reports, no replies and [private amount]. The archived experiment
 consumed no credits. [Bounded pose fit](pai-2-compression.md#using-an-obstacle-size-bound-to-distinguish-the-remaining-trays).
 
 A designer-specified 5.35 MPa same-corner stress-range limit over
@@ -7530,7 +7522,7 @@ At 5° the 80 mm strip admitted minimum footprints of 185.00 × 39.66 mm
 for tray 1 and 455.55 × 39.66 mm for tray 0. Stationarity alone left
 both positions feasible. A 4,096-pair brute-force mask control verified
 the rectangle solver. Both archived meshes agreed. The guide and WEB
-dashboard were checked: 13 New reports, no replies, 43 credits.
+dashboard were checked: 13 New reports, no replies, [private amount].
 [Stationary rectangle test](pai-2-compression.md#does-a-single-stationary-obstruction-explain-both-views).
 
 With a 10 kg lower service mass, the 5.35 MPa stress-range criterion
@@ -7546,7 +7538,7 @@ known obstacle dimensions. The standard-library renderer reads the public
 CSV, checks agreement between source and export and requires no service
 account or downloaded workcell. The SVG was rendered and inspected.
 The figure links back to the isolated marker recovery protocol. The WEB
-guide and issue dashboard were checked: 13 New reports, no replies, 43 credits.
+guide and issue dashboard were checked: 13 New reports, no replies, [private amount].
 [Figure and reproduction](pai-2-compression.md#does-a-single-stationary-obstruction-explain-both-views).
 
 Anchoring at 10 kg, applying the nominated gearbox play alongside the
@@ -7563,7 +7555,7 @@ the correct ID returned at 1 m with a +2.291° heading change and
 −0.625 mm rightward coordinate change relative to the source. The
 plain support control reproduced the source corners. The retest command
 now accepts candidate corners for center and heading comparison.
-The authenticated dashboard had 13 New reports, no replies and 43 credits.
+The authenticated dashboard had 13 New reports, no replies and [private amount].
 [Planar pose evidence](pai-2-compression.md#marker-center-and-heading-after-local-texture-restoration).
 
 With illustrative 4.77 N·m shoulder motor and 215 N·m gearbox output
@@ -7580,7 +7572,7 @@ bounds from the source workcell confirmed the 230 and 1,040 mm offsets.
 The archived service return supplied no pose. Zero-offset, pure translation
 and quarter-turn controls verified the transform, and the earlier planar
 comparison remained byte-identical. The authenticated dashboard showed
-13 New reports, no replies and 43 credits. No new job was submitted.
+13 New reports, no replies and [private amount]. No new job was submitted.
 [Transfer measurements](pai-2-compression.md#position-transfer-from-the-marker-to-the-tray-centers).
 
 For the 4/3 mm rated example, the shoulder gearbox output rating limited
@@ -7596,7 +7588,7 @@ the next 70 mm row. A 10 mm lookup cutoff removed every wrong match
 but retained only six intended sites. The plain support control gave
 144 correct assignments over four source-readable ranges. Ties were
 tested separately. Job 402 still supplied no pose. The authenticated
-dashboard showed 13 New reports, no replies and 43 credits.
+dashboard showed 13 New reports, no replies and [private amount].
 [Assignment evidence and replay](pai-2-compression.md#does-marker-registration-select-the-intended-bushing).
 
 At a 25.17 kg operating endpoint the inverse holding-rating calculation
@@ -7614,7 +7606,7 @@ with 28.29 mm RMS displacement. Six of 36 single-omission trials yielded
 one or two wrong IDs. A four-site exhaustive permutation control verified
 the assignment objective and the previous independent lookup replayed
 byte-for-byte. The WEB guide and authenticated dashboard were checked:
-13 New reports, no replies, 43 credits. The locally restored marker
+13 New reports, no replies, [private amount]. The locally restored marker
 supplied the test pose; no new service run was needed.
 [Assignment protocol](pai-2-compression.md#one-to-one-assignment-with-an-incomplete-bushing-pattern).
 
@@ -7635,8 +7627,7 @@ to 10.00698429%. The strict selection replay accepted the computed fraction
 and rejected the next larger representable fraction. Missing output ratings
 leave the common reserve unknown. See the [static design example](../../core/assembly/README.md).
 
-The WEB report dashboard still showed 13 New reports, no replies and 43
-credits. Five local controls now distinguish valid marker rotation from
+The WEB report dashboard still showed 13 New reports, no replies and [private amount]. Five local controls now distinguish valid marker rotation from
 malformed corner order before replaying range and registration. The archived
 planar comparison and all bushing-layout rows reproduced byte-for-byte.
 No new service job or issue was submitted.
@@ -7656,7 +7647,7 @@ the expected bin floor. The plain support reproduced all 144 comparable
 source rays and the original service return provided no pose. A two-box
 control checked nearest-surface and miss behavior. The WEB guide and issue
 dashboard were checked. All 13 reports remained New without replies and
-43 credits remained. [First-surface replay](pai-2-compression.md#which-surface-does-the-registered-depth-ray-see).
+[private amount] remained. [First-surface replay](pai-2-compression.md#which-surface-does-the-registered-depth-ray-see).
 
 ### 2026-12-12 · forearm stock selection and fixed-ray mesh comparison
 
@@ -7672,7 +7663,7 @@ first surface on all 180 rays. The greatest height difference, −0.344847
 mm at bushing-2-8, was independently reproduced from the triangles.
 The nominal floor rays changed by +0.008166 mm. The previous source-only
 results reproduced byte-for-byte. The WEB guide and dashboard were checked:
-13 New reports, no replies, 43 credits and no new submission.
+13 New reports, no replies, [private amount] and no new submission.
 [Matched surfaces](pai-2-compression.md#holding-the-inspection-rays-fixed-across-workcell-exports).
 
 ### 2026-12-12 · forearm qualification over payload and floor-return ambiguity
@@ -7689,7 +7680,7 @@ outside their intended bushing flange in the local marker-restoration
 control. Six traversed their intended bore. Independent radial offsets
 agreed with every classified floor ray at all four comparable ranges,
 and the original first-surface table replayed byte-for-byte. The WEB
-dashboard showed 13 New reports, no replies and 43 credits. No new upload.
+dashboard showed 13 New reports, no replies and [private amount]. No new upload.
 [Per-ray geometry](pai-2-compression.md#does-a-floor-return-verify-that-the-ray-traversed-its-intended-bore).
 
 ### 2026-12-12 · eccentric payload bending and annular depth samples
@@ -7706,7 +7697,7 @@ to match the nominal source heights within 1 mm rejected every off-flange
 floor return. It retained three of six true bore rays. Requiring all four
 neighbors retained none. The plain marker reproduced all 144 comparable
 five-ray patterns; job 402 supplied no pose. The guide and WEB dashboard
-were checked. All 13 reports remained New without replies, with 43 credits
+were checked. All 13 reports remained New without replies, with [private amount]
 remaining. [Depth comparison](pai-2-compression.md#can-neighboring-depth-samples-reject-floor-returns-outside-the-bore).
 
 ### 2026-12-12 · qualified forearm CAD handoff and depth check on the exported workcell
@@ -7725,7 +7716,7 @@ source height references. One peripheral vote changed at bushing-3-3,
 where the center already failed. The preceding source-only stencil and
 matched center-ray CSVs replayed byte-for-byte. The WEB guide and issue
 dashboard were checked. All 13 reports remained New without replies,
-with 43 credits remaining. [Matched decision replay](pai-2-compression.md#does-the-two-neighbor-decision-transfer-to-the-web-workcell-mesh).
+with [private amount] remaining. [Matched decision replay](pai-2-compression.md#does-the-two-neighbor-decision-transfer-to-the-web-workcell-mesh).
 
 ### 2026-12-12 · independent hollow-link readback and job 402 recovery protocol
 
@@ -7741,7 +7732,7 @@ and local restoration images with the exact overhead camera command.
 The pinned detector reproduced IDs, mirrored IDs and corners on all 18
 archived rendered frames. The camera target matched the source GLB tag
 center to within 0.0001 mm. This used existing renders. The authenticated
-dashboard still showed 13 New reports, no replies and 43 credits.
+dashboard still showed 13 New reports, no replies and [private amount].
 No service retest was submitted. [Job 402 recovery test](pai-2-compression.md#job-402-marker-recovery-test).
 
 ### 2026-12-12 · single-joint startup and axle-pin recovery
@@ -7761,7 +7752,7 @@ had no enclosing profiles. A synthetic 0.4 mm lateral shift on one pin
 preserved its contours but failed its radial band, while the opposite end
 still passed. Targeted results matched filtering the full 24-axis replay.
 The guide and issue dashboard were checked. All 13 reports remained New
-without replies and 43 credits remained. No new job was submitted.
+without replies and [private amount] remained. No new job was submitted.
 [Reproduction](pai-2-compression.md#job-405-axle-pin-recovery-test).
 
 ### 2026-12-12 · acceleration interval and axle gaps between sections
@@ -7779,7 +7770,7 @@ passed all six transverse radial checks on roller 12. A longitudinal
 section detected the gap. The source covered 3 mm per end in this section,
 whereas the archived job 405 return had no coverage. The synthetic control
 regression passed. The guide and issue dashboard were checked. All 13
-reports remained New without replies and 43 credits remained.
+reports remained New without replies and [private amount] remained.
 [Gap control and longitudinal measurements](pai-2-compression.md#an-axle-break-between-inspection-stations).
 
 ### 2026-12-12 · eccentric startup load and conveyor axle coverage
@@ -7794,7 +7785,7 @@ Of 48 job 400 source axle locations, all covered the central 3 mm in the
 longitudinal inspection plane. Four negative-Z sites retained the complete
 trace in the archive export; all four failed the independent radial band
 on their nominal axes. The guide and issue dashboard were checked. There
-were 13 New reports, no replies and 43 credits. No new submission.
+were 13 New reports, no replies and [private amount]. No new submission.
 [Conveyor measurements](pai-2-compression.md#axial-coverage-across-the-assembled-conveyor).
 
 ### 2026-12-12 · startup payload interval and axle placement tolerance
@@ -7810,7 +7801,7 @@ survived 3.270 µm of arbitrary lateral positioning error at one translated
 axis. Rectangle subdivision bounded the best possible reserve above by
 3.353 µm. Separate distance calculations checked 64 error directions at
 all three sections. The guide and dashboard still showed 13 New reports,
-no replies and 43 credits. No new job was submitted.
+no replies and [private amount]. No new job was submitted.
 [Axis uncertainty bounds](pai-2-compression.md#how-precisely-must-the-recovered-axle-axis-be-placed).
 
 ### 2026-12-12 · output ratings for eccentric startup and continuous axle radial bounds
@@ -7825,7 +7816,7 @@ Clipping the actual job 400 triangles throughout the central 3 mm of the
 negative-Z roller-23 pin retained the 3.270 µm positioning allowance at
 the archived axis. Both radial extrema occurred at end sections. A separate
 31-section replay reproduced both values within 0.00000001 mm. The guide
-and issue dashboard were checked: 13 New reports, no replies, 43 credits.
+and issue dashboard were checked: 13 New reports, no replies, [private amount].
 [Continuous-span measurements](pai-2-compression.md#radial-limits-between-the-three-axle-stations).
 
 ### 2026-12-12 · motor ratio with rotor inertia and axle inspection figure
@@ -7841,7 +7832,7 @@ compares the four surviving nominal radial ranges and roller 23's
 recentered continuous-span measurement. Its input reports were matched
 by export digest, and the SVG was rendered for inspection. The WEB guide
 and dashboard were checked. All 13 reports remained New without replies,
-with 43 credits and no duplicate job.
+with [private amount] and no duplicate job.
 
 ### 2026-12-12 · elbow drive selection under torque and speed limits
 
@@ -7855,7 +7846,7 @@ Ten startup regressions passed. [Reproduce the drive selection](../../core/assem
 
 The WEB guide still specifies one authorized GLB and a credit check before
 running a job. The refreshed issue list showed all 13 reports as New with
-no replies and 43 credits remaining. The flush tray-floor control remains
+no replies and [private amount] remaining. The flush tray-floor control remains
 ready for a targeted retest after a relevant service update.
 
 ### 2026-12-12 · sensitivity of elbow drive selection to transmission losses
@@ -7869,7 +7860,7 @@ both checks. Twelve focused tests passed, including a case governed by
 holding torque within the acceleration interval.
 [Model assumptions and reproduction](../../core/assembly/README.md#check-sensitivity-to-transmission-losses-at-startup).
 
-The WEB dashboard showed 13 New reports, no replies and 43 credits.
+The WEB dashboard showed 13 New reports, no replies and [private amount].
 The pilot index now links the completed full-scene and isolated runs
 directly. Both tray-control GLBs matched the recorded SHA-256 digests.
 [Workcell evidence and retest criteria](pai-2-compression.md#retesting-the-three-job-400-reports).
@@ -7885,7 +7876,7 @@ ratios and the assumed loss model. Thirteen startup tests passed.
 [Reproduction and thresholds](../../core/assembly/README.md#restore-a-feasible-ratio-by-changing-one-motor-specification).
 
 The WEB guide and issue list were checked. All 13 reports remained New
-without replies and the balance was 43 credits. The project homepage now
+without replies and the balance was [private amount]. The project homepage now
 links directly to the [workcell inputs and recovery criteria](pai-2-compression.md#retesting-the-three-job-400-reports).
 
 ### 2026-12-12 · loaded operating point and roller support through rotation
@@ -7902,7 +7893,7 @@ An offline rotation of the archived job 405 roller midsection produced
 0.171 mm of peak-to-peak support height change on the source and 0.323 mm
 on the WEB export. A square-section analytic control and a 4,096-angle
 sweep checked the extrema. Both GLB digests matched the job record.
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 [Rotating roller comparison](pai-2-compression.md#roller-support-over-a-full-revolution).
 
 ### 2026-12-12 · joint output ratings during elbow motion and 24 rotating roller profiles
@@ -7917,7 +7908,7 @@ At all 24 workcell roller midsections, peak-to-peak support excursion over
 one modeled revolution increased in the job 400 export. The largest was
 0.445810 mm at roller 22. Source values were approximately 0.171 mm. The
 isolated job 405 replay remained identical to the archived report. The WEB
-dashboard showed 13 New reports, no replies and 43 credits.
+dashboard showed 13 New reports, no replies and [private amount].
 [Individual geometric measurements](workcell-web-400-roller-turn.json).
 
 ### 2026-12-12 · output-limited elbow speed and finite-width roller contact
@@ -7933,8 +7924,7 @@ Across the central 300 mm of each job 400 roller, a level flat follower
 had peak-to-peak excursions of 0.378–0.472 mm on the WEB mesh. All 24
 exceeded their respective midspan values. The source excursions remained
 unchanged. Independent triangle clipping reproduced all 48 source/export
-envelopes. The WEB dashboard showed 13 New reports, no replies and 43
-credits. [Finite-width comparison](workcell-web-400-roller-width.json).
+envelopes. The WEB dashboard showed 13 New reports, no replies and [private amount]. [Finite-width comparison](workcell-web-400-roller-width.json).
 
 ### 2026-12-12 · acceleration of a moving elbow and conveyor evidence figure
 
@@ -7949,7 +7939,7 @@ dynamics comparison. [Reproduce the moving load case](../../core/assembly/README
 The [conveyor figure](workcell-web-400-roller-support.svg) pairs the midspan
 and 300 mm follower results at each roller, using matched input digests and
 axes. The generated SVG was rendered and inspected. The WEB dashboard
-showed 13 New reports without replies and 43 credits.
+showed 13 New reports without replies and [private amount].
 
 ### 2026-12-12 · joint load extrema across a motion range and neighboring roller steps
 
@@ -7966,7 +7956,7 @@ absolute height step between neighboring rollers was 0.1712 mm in the
 source and 0.4711 mm on the WEB mesh, the latter from roller 8 to roller 9.
 Angular samples agreed with the continuous bounds to within 0.0019 mm.
 The WEB guide and refreshed dashboard showed no new response, 13 New
-reports and 43 credits. [Signed height differences](workcell-web-400-neighbor-step.json).
+reports and [private amount]. [Signed height differences](workcell-web-400-neighbor-step.json).
 
 ### 2026-12-12 · payload capacity over a motion range and equal roller rotations
 
@@ -7983,7 +7973,7 @@ step was between 0.44454 and 0.44649 mm across the 23 adjacent pairs with
 300 mm contact width. A witness occurred at rollers 20 and 21. Both asset
 hashes matched the finite-width study. An independent angular extrema
 calculation checked all 46 pair bounds. The WEB dashboard showed 13 New
-reports, no replies and 43 credits. [Phase constraint](pai-2-compression.md#equal-roller-rotation-from-the-archived-pose).
+reports, no replies and [private amount]. [Phase constraint](pai-2-compression.md#equal-roller-rotation-from-the-archived-pose).
 
 ### 2026-12-12 · common payload across named poses and signed roller height extrema
 
@@ -7998,7 +7988,7 @@ stood 0.44194 mm above roller 19 and 0.44460 mm above roller 21. At that
 orientation both source differences were below 0.00005 mm in magnitude.
 The continuous signed extrema and normals are now reproducible from the
 archived meshes. A translated square with known extrema verified the
-calculation. The dashboard showed 13 New reports, no replies and 43 credits.
+calculation. The dashboard showed 13 New reports, no replies and [private amount].
 [Roller height calculations](pai-2-compression.md#equal-roller-rotation-from-the-archived-pose).
 
 ### 2026-12-12 · three-pose output ratings for the 20 kg target
@@ -8012,7 +8002,7 @@ pitch and full extension governed the other two upgrades. Replaying
 [Three-pose design comparison](../../core/assembly/README.md#size-output-ratings-for-20-kg-at-every-named-pose).
 
 The WEB guide and dashboard were checked. All 13 reports remained New with
-no replies and 43 credits remaining. The README evidence table now links
+no replies and [private amount] remaining. The README evidence table now links
 the shared-orientation height-step measurements to the 24-roller figure.
 
 ### 2026-12-12 · intermediate load cases and roller-platen equilibrium
@@ -8029,7 +8019,7 @@ under central load rested on rollers 20 and 21 of the WEB mesh, leaving
 0.85329 mm above roller 19. In the source it rested on 19 and 21 with
 less than 0.000036 mm clearance over the middle roller. A separate upper
 hull calculation checked both equilibria. The issue dashboard showed
-13 New reports without replies and 43 credits.
+13 New reports without replies and [private amount].
 [Static contact and pitch](workcell-web-400-rotated-platen.json).
 
 ### 2026-12-12 · gravity response of thinner stock and platen placement sensitivity
@@ -8048,7 +8038,7 @@ At the fixed job 400 roller orientation, moving the loaded WEB platen
 A 1 mm right shift selected 20 and 21 and gave −0.48323°. Both source
 placements retained the outer supports. Independent convex hull calculations
 verified all four offset equilibria. The WEB dashboard showed 13 New
-reports without replies and 43 credits. [Platen measurements](workcell-web-400-rotated-platen.json).
+reports without replies and [private amount]. [Platen measurements](workcell-web-400-rotated-platen.json).
 
 ### 2026-12-12 · structural requirements and the platen support transition
 
@@ -8064,7 +8054,7 @@ On the archived WEB mesh the two platen support segments met 37.648 µm
 left of the nominal load line. Independent hull inspection verified the
 vertex and checked 33 pitches within the equilibrium interval. Displacing
 the load line by ±1 µm from the vertex selected opposite pitch signs.
-The WEB dashboard showed 13 New reports, no replies and 43 credits.
+The WEB dashboard showed 13 New reports, no replies and [private amount].
 [Transition and replays](workcell-web-400-rotated-platen.json).
 
 ### 2026-12-12 · forearm stock selection across structural and drive requirements
@@ -8079,7 +8069,7 @@ regressions passed. [Gauge comparison](../../core/assembly/README.md#select-a-fo
 
 The project homepage now connects the WEB platen contact result to the
 archived mesh experiment and reproduction instructions. The refreshed
-dashboard showed 13 New reports, no replies and 43 credits.
+dashboard showed 13 New reports, no replies and [private amount].
 
 ### 2026-12-12 · specified wall deviations and platen contact map
 
@@ -8094,7 +8084,7 @@ A [contact map](workcell-web-400-platen-contact.svg) now shows which
 rollers supported the loaded platen at three X placements on each mesh.
 All 18 cell labels were checked against the recorded contact results.
 The WEB guide and refreshed dashboard showed 13 New reports without
-replies and 43 credits.
+replies and [private amount].
 
 ### 2026-12-12 · qualified nominal gauge to STEP and URDF
 
@@ -8108,7 +8098,7 @@ failed selection producing no bundle and rejection of a mismatched nominal
 gauge record. [Export and audit commands](../../core/assembly/README.md#export-the-qualifying-nominal-arm).
 
 The WEB guide and issue dashboard were checked. All 13 reports remained
-New without replies. No new job was submitted and the balance was 43 credits.
+New without replies. No new job was submitted and the balance was [private amount].
 
 ### 2026-12-12 · exported tool frame at the nine qualification poses
 
@@ -8125,7 +8115,7 @@ published synthetic GLB, axis list and support normal. The center roller
 gap was 0.000035744 mm, with zero gaps on the two outer rollers. The
 [public source replay](pai-2-compression.md#which-rollers-support-a-platen-at-the-maximum-drop-orientation)
 requires no service submission. The dashboard showed 13 New reports
-without replies and 43 credits.
+without replies and [private amount].
 
 ### 2026-12-12 · Joint travel in the exported 20 kg arm
 
@@ -8138,7 +8128,7 @@ velocity placeholders separately from the load-case qualification.
 
 The WEB guide and dashboard were checked again. All 13 reports were
 marked New with no replies shown. No job was submitted. The balance
-remained 43 credits.
+remained [private amount].
 
 ### 2026-12-12 · Forearm selection by loaded working-point displacement
 
@@ -8152,7 +8142,7 @@ payload mass and center were held fixed. The startup suite passed
 The public evidence index now links the contact map for job 400.
 The archived geometry reproduces the support change for a 1 mm shift
 toward roller 19. All 13 WEB reports remained New without replies.
-No new job was submitted and the dashboard balance was 43 credits.
+No new job was submitted and the dashboard balance was [private amount].
 
 ### 2026-12-12 · Rigid probe length at a specified displacement tolerance
 
@@ -8164,7 +8154,7 @@ on the pose displacement and rotation vectors reproduced the latter upper bound 
 The model holds payload mass and center fixed while varying probe length.
 [Probe sizing example](../../core/assembly/README.md#size-the-rigid-probe-length).
 
-The WEB dashboard showed 13 New reports, no replies and 43 credits.
+The WEB dashboard showed 13 New reports, no replies and [private amount].
 There was no organizer request for a workcell retest.
 
 ### 2026-12-12 · Probe sizing at specified forearm wall tolerances
@@ -8178,7 +8168,7 @@ wall at full extension. The intersection covers the sampled poses and
 three specified thicknesses. [Probe model and reproducible inputs](../../core/assembly/README.md#size-the-rigid-probe-length).
 
 The WEB dashboard showed 13 New reports without replies. No retest
-was requested and the balance remained 43 credits.
+was requested and the balance remained [private amount].
 
 ### 2026-12-12 · Adding tool weight to the eccentric workpiece case
 
@@ -8192,7 +8182,7 @@ normal stress was 6.785 MPa at the primary pose, below the specified
 [Model and reproduction command](../../core/assembly/README.md#include-the-probes-own-weight-in-the-static-check).
 
 The WEB issue dashboard showed 13 New reports without replies and
-43 credits. No duplicate workcell job was submitted.
+[private amount]. No duplicate workcell job was submitted.
 
 ### 2026-12-12 · Tool mass budget at the probe working point
 
@@ -8205,7 +8195,7 @@ displacement verdict. Full extension governed both cases.
 [Reproduction and scope](../../core/assembly/README.md#size-a-tool-mass-budget-for-the-working-point).
 
 The WEB dashboard still listed 13 New reports with no replies.
-The balance was 43 credits and no additional job was submitted.
+The balance was [private amount] and no additional job was submitted.
 
 ### 2026-12-12 · Sizing tool mass under two static requirements
 
@@ -8220,7 +8210,7 @@ mass the peak root stress was 6.731455 MPa.
 [Reproduction and assumptions](../../core/assembly/README.md#size-tool-mass-against-both-tcp-bending-and-forearm-stress).
 
 The WEB dashboard still showed 13 New reports without replies and
-43 credits. No duplicate workcell job was submitted.
+[private amount]. No duplicate workcell job was submitted.
 
 ### 2026-12-12 · Static tool mass under joint holding ratings
 
@@ -8233,7 +8223,7 @@ torque was 138.788 N·m before applying the multiplier. These bounds
 apply to the nine sampled static poses.
 [Command and load assumptions](../../core/assembly/README.md#include-joint-holding-ratings-in-the-tool-mass-budget).
 
-The WEB dashboard listed 13 New reports without replies and 43 credits.
+The WEB dashboard listed 13 New reports without replies and [private amount].
 No new optimization was submitted.
 
 ### 2026-12-12 · Joint holding ratings for a specified tool
@@ -8247,7 +8237,7 @@ A 154 N·m shoulder passed the holding check while the working-point
 displacement still exceeded its allowance by 3.079 µm.
 [Per-joint ratings and witnesses](../../core/assembly/README.md#size-the-holding-outputs-for-a-chosen-tool).
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No new optimization was submitted.
 
 ### 2026-12-12 · Select actual forearm stock for the loaded probe
@@ -8262,7 +8252,7 @@ demand for all three walls. These closely spaced limits describe the
 nominal static model.
 [Selection example](../../core/assembly/README.md#resolve-the-20-kg-tool-point-displacement-miss-by-choosing-a-wall).
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No additional service job was submitted.
 
 ### 2026-12-13 · Check both wall endpoints for the loaded static arm
@@ -8278,7 +8268,7 @@ This check does not estimate manufacturing accuracy or model uncertainty.
 [Inputs and results](../../core/assembly/README.md#check-the-loaded-tool-at-specified-stock-endpoints).
 
 The WEB issue dashboard showed 13 New reports without replies and
-43 credits. No new job was submitted.
+[private amount]. No new job was submitted.
 
 ### 2026-12-13 · Alternate forearm profiles at fixed wall tolerance
 
@@ -8291,7 +8281,7 @@ and collision clearance for the taller outer profile remain open.
 [Stock comparison and inputs](../../core/assembly/README.md#compare-tube-profiles-at-the-same-wall-tolerance).
 
 The WEB dashboard still listed 13 New reports without replies. The
-balance remained 43 credits and no additional job was submitted.
+balance remained [private amount] and no additional job was submitted.
 
 ### 2026-12-13 · Sampled STEP clearance for the taller forearm
 
@@ -8304,7 +8294,7 @@ at 77.957098 mm. The reference forearm was closest to wrist pitch at
 joint interfaces, fixtures, tool and workpiece geometry.
 [Reproduction and checked pairs](../../core/assembly/README.md#compare-sampled-stock-clearance-for-the-selected-outer-profile).
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No new optimization was submitted.
 
 ### 2026-12-13 · Select forearm stock with a clearance requirement
@@ -8317,7 +8307,7 @@ profile. No candidate met 81 mm. This example uses one pose and an
 illustrative clearance requirement. The earlier nine-pose results remain
 separate. [Selection procedure](../../core/assembly/README.md#require-clearance-during-profile-selection).
 
-The WEB dashboard listed 13 New reports without replies and 43 credits.
+The WEB dashboard listed 13 New reports without replies and [private amount].
 No additional job was submitted.
 
 ### 2026-12-13 · Pose-specific forearm clearance requirements
@@ -8330,7 +8320,7 @@ found 1.005102 mm of headroom at the folded pose and 1.053477 mm at
 extension. The 80 × 38 mm profile failed the extension clearance.
 [Inputs, comparisons and scope](../../core/assembly/README.md#reserve-extra-clearance-at-a-named-configuration).
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No new job was submitted.
 
 ### 2026-12-13 · Audited STEP and URDF export for the selected static arm
@@ -8344,7 +8334,7 @@ representations. The manifest retains the static eligibility measurements
 at the nominal wall and the specified 3.4 and 3.6 mm walls.
 [Export and independent readback](../../core/assembly/README.md#publish-the-selected-static-profile).
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No service job was submitted.
 
 ### 2026-12-13 · Replay the saved nominal static qualification
@@ -8358,7 +8348,7 @@ using the original nine poses. Changes to the recorded displacement,
 stress or signed torque caused the replay to fail. This software
 reanalysis covers nominal stock.
 
-The WEB dashboard listed 13 New reports without replies and 43 credits.
+The WEB dashboard listed 13 New reports without replies and [private amount].
 No additional optimization job was submitted.
 
 ### 2026-12-13 · Replay both specified wall endpoints from the static bundle
@@ -8371,7 +8361,7 @@ replay checks the recorded dimensions against the signed deviations and
 reruns all six holding demands across nine poses.
 [Endpoint command and results](../../core/assembly/README.md#reanalyse-the-specified-static-wall-endpoints).
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No new service job was submitted.
 
 ### 2026-12-13 · Outward tool center displacement under the holding rating
@@ -8385,7 +8375,7 @@ The result assumes a 154 N·m rating and a 1.1 torque multiplier and
 addresses static holding only.
 [Inputs and boundary replay](../../core/assembly/README.md#place-the-tool-center-of-mass-under-a-holding-torque-ceiling).
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No new service job was submitted.
 
 ### 2026-12-14 · Tool balance under simultaneous static requirements
@@ -8395,7 +8385,7 @@ tool center limit with the 370 µm and 7 MPa checks enabled. At this
 boundary, forward evaluation returned 353.991 µm and 6.460736 MPa.
 The extended shoulder governed. [Alternative limits and governing poses](../../core/assembly/README.md#combine-tool-balance-and-structural-limits).
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No job was submitted.
 
 ### 2026-12-14 · Common tool balance across forearm stock
@@ -8407,7 +8397,7 @@ shoulder at the thick endpoint. A +52 mm center fails the catalog
 selection even though a feasible adjustment exists.
 
 The browser was in active use. The last verified WEB record remains
-13 New reports and 43 credits. A live reply check is pending.
+13 New reports and [private amount]. A live reply check is pending.
 
 ### 2026-12-14 · Screen a specified tool balance tolerance
 
@@ -8419,7 +8409,7 @@ respectively. The working point and the workpiece stayed fixed.
 [Static limits and reproduction](../../core/assembly/README.md#require-a-tool-center-placement-tolerance).
 
 A refreshed WEB dashboard confirmed 13 New reports with no replies
-and a balance of 43 credits. No new job was submitted.
+and a balance of [private amount]. No new job was submitted.
 
 ### 2026-12-14 · Holding ratings across tool and wall tolerances
 
@@ -8431,7 +8421,7 @@ confirmed the maximum. Only the shoulder exceeded its specified rating.
 The 154.001 N·m replay checks a numerical threshold in the static model.
 
 The WEB guide and refreshed issue dashboard were checked. All 13 reports
-were New without replies. The balance was 43 credits.
+were New without replies. The balance was [private amount].
 
 ### 2026-12-14 · Holding capacity over stock and tool center variation
 
@@ -8442,7 +8432,7 @@ both center endpoints for all three walls. At 20.14 kg the shoulder
 required 155.027 N·m at the governing configuration.
 [Static load study](../../core/assembly/README.md#find-the-workpiece-mass-ceiling-across-the-tool-placement-tolerance).
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No new optimization job was submitted.
 
 ### 2026-12-14 · Workpiece capacity under simultaneous static limits
@@ -8455,7 +8445,7 @@ mass and 6.948212 MPa peak forearm stress.
 [Static criteria and replay](../../core/assembly/README.md#include-tcp-and-stress-in-workpiece-capacity-across-the-tool-tolerance).
 
 The refreshed WEB dashboard showed 13 New reports without replies.
-No new job was submitted and the balance was 43 credits.
+No new job was submitted and the balance was [private amount].
 
 ### 2026-12-14 · Screen the complete specified workpiece mass range
 
@@ -8466,7 +8456,7 @@ at the 3.4 mm wall and +51 mm center. The latter exceeded the 370 µm
 allowance. The wider 20 ±0.6 kg specification blocked export.
 [Inputs and scope](../../core/assembly/README.md#require-the-complete-workpiece-production-range).
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No new job was submitted.
 
 ### Equal-mass forearm comparison
@@ -8494,7 +8484,7 @@ python -m projects.manipulator.payload --target-kg 20 --payload-com-m .08 .04 .0
 
 These are static calculations at three wall thicknesses and nine poses.
 Clearance uses rigid nonadjacent forearm stock. The WEB dashboard listed
-13 New reports with no replies and 43 credits. No job was submitted.
+13 New reports with no replies and [private amount]. No job was submitted.
 
 ### 2026-12-14 · Rated holding output at the maximum workpiece load
 
@@ -8510,7 +8500,7 @@ wall endpoints passed the bundle audit.
 [Holding calculations](../../core/assembly/README.md#size-holding-actuators-over-the-workpiece-range).
 
 The refreshed WEB dashboard showed 13 New reports without replies.
-The balance was 43 credits and no job was submitted.
+The balance was [private amount] and no job was submitted.
 
 ### Elbow startup with two offset masses
 
@@ -8536,7 +8526,7 @@ point masses. The calculation excludes motor rotor inertia, friction,
 elastic vibration and motion elsewhere on the path.
 
 The refreshed WEB dashboard listed 13 New reports without replies and
-43 credits. No new optimization job was submitted.
+[private amount]. No new optimization job was submitted.
 
 ### 2026-12-14 · Nine-pose elbow startup
 
@@ -8552,7 +8542,7 @@ arm mass matrix and the stationary gravity loads. These are starts
 from rest at discrete poses. The calculation excludes drive speed,
 thermal limits and the path between configurations.
 
-The WEB dashboard listed 13 New reports without replies and 43 credits.
+The WEB dashboard listed 13 New reports without replies and [private amount].
 No new service job was submitted.
 
 ### 2026-12-14 · Elbow acceleration while moving
@@ -8568,7 +8558,7 @@ This calculation holds the 20.6 kg workpiece, 0.5 kg tool and 3.6 mm
 wall fixed. Only the elbow moves. The nine configurations are discrete
 checks and the model assumes constant joint output ratings.
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No new optimization job was submitted.
 
 ### 2026-12-14 · Speed limits at a specified elbow acceleration range
@@ -8584,7 +8574,7 @@ positive rating margin to overload. The check assumes only the elbow
 moves and fixed joint output ratings.
 
 The refreshed WEB dashboard showed 13 New reports with no replies.
-The balance remained 43 credits and no new job was submitted.
+The balance remained [private amount] and no new job was submitted.
 
 ### 2026-12-14 · Elbow shaft demand with three reductions
 
@@ -8606,7 +8596,7 @@ holding factor. The shaft requirements use illustrative inputs. Motor
 torque curves and thermal duty require separate checks.
 
 The refreshed WEB dashboard showed 13 New reports without replies and
-43 credits. No additional job was submitted.
+[private amount]. No additional job was submitted.
 
 ### 2026-12-14 · Elbow drive comparison against a speed-dependent torque curve
 
@@ -8628,7 +8618,7 @@ minimum margin occurred at extension and +4 rad/s² for all three ratios.
 Only 50:1 met this assumed curve. These are simulated operating points
 with a fixed transfer model and no thermal duty calculation.
 
-The WEB dashboard showed 13 New reports without replies and 43 credits.
+The WEB dashboard showed 13 New reports without replies and [private amount].
 No new job was submitted.
 
 ### Elbow reduction sweep
@@ -8647,7 +8637,7 @@ ratios by torque margin under the assumed curve and transfer factors.
 It makes no assumption about commercial availability or thermal duty.
 
 The refreshed WEB dashboard showed 13 New reports without replies and
-43 credits. No new optimization was submitted.
+[private amount]. No new optimization was submitted.
 
 ### Elbow braking sensitivity
 
@@ -8673,7 +8663,7 @@ braking limit. Hardware selection requires measured or rated braking
 curves and a duty cycle.
 
 The refreshed WEB dashboard still showed all 13 reports as New with
-no replies and 43 credits. No duplicate runs were submitted.
+no replies and [private amount]. No duplicate runs were submitted.
 
 ### 2026-12-14 · Braking limits and workcell support reactions
 
@@ -8697,7 +8687,7 @@ placed 98.03% to 99.93% of the modeled load on roller 20 in the WEB
 mesh. The rigid source model placed none there. The small source gap
 makes the result sensitive to compliance. This offline analysis extends
 the existing contact record. The WEB dashboard showed 13 New reports
-without replies and 43 credits. No upload or duplicate report was made.
+without replies and [private amount]. No upload or duplicate report was made.
 
 ### 2026-12-14 · Elbow braking power and compliant roller supports
 
@@ -8714,7 +8704,7 @@ tested the rigid-contact assumption for job 400. At 0.5 mm of full-load
 spring travel the source and decoded center rollers carried 33.33% and
 92.44% respectively. The spring travel values are hypothetical.
 The refreshed WEB dashboard showed 13 New reports without replies and
-43 credits. No further service job was run.
+[private amount]. No further service job was run.
 
 ### 2026-12-14 · Reverse elbow speed and third roller contact
 
@@ -8737,7 +8727,7 @@ The [job 400 contact transition](pai-2-compression.md#when-does-the-third-roller
 occurred at 0.00007149 mm of full-load spring travel for the source and
 0.44374 mm for the WEB export. The eight earlier spring cases replayed
 unchanged. The WEB dashboard showed 13 New reports without replies and
-43 credits. No new job was submitted.
+[private amount]. No new job was submitted.
 
 ### 2026-12-14 · Elbow stroke time and public roller replay
 
@@ -8759,7 +8749,7 @@ checks do not validate a continuous trajectory or predict controller timing.
 
 The [28-point replay](pai-2-compression.md#replaying-the-load-shares-without-the-decoded-glb)
 reproduced all eight job 400 spring cases by contact enumeration.
-The dashboard still showed 13 New reports without replies and 43 credits.
+The dashboard still showed 13 New reports without replies and [private amount].
 No service jobs were submitted.
 
 ### 2026-12-14 · Joint travel across starting poses and platen placement
@@ -8777,7 +8767,7 @@ found one unloaded outer roller at 199 of 1,001 WEB placements and none
 on the source grid. We checked both ends and four transition-adjacent
 placements against the full profiles. This is an offline calculation.
 The refreshed WEB dashboard showed 13 New reports without replies and
-43 credits. No new service job was submitted.
+[private amount]. No new service job was submitted.
 
 ### Elbow stroke height
 
@@ -8801,7 +8791,7 @@ For [job 400](pai-2-compression.md#placement-sensitivity-with-compliant-supports
 requiring each roller to carry more than 2% of the load reduced the
 WEB count from 802 to 390 placements. All 1,001 source placements
 passed. This threshold is illustrative. The WEB dashboard showed
-13 New reports without replies and 43 credits. No new job was submitted.
+13 New reports without replies and [private amount]. No new job was submitted.
 
 ### Elbow stroke link clearance
 
@@ -8827,7 +8817,7 @@ variation, deflection, inter-link contacts and controller error.
 The [roller load plot](workcell-web-400-roller-load.png) compares the
 weakest support across 1,001 offsets in the archived job 400 spring
 model. The refreshed WEB dashboard showed 13 New reports without
-replies and 43 credits. No new job was submitted.
+replies and [private amount]. No new job was submitted.
 
 ### Attachment clearance
 
@@ -8853,7 +8843,7 @@ The [job 400 orientation sweep](pai-2-compression.md#how-often-does-the-middle-r
 found a median WEB center share of 31.20% and a peak of 91.88%.
 The earlier high-load example describes a specific orientation.
 The refreshed dashboard showed 13 New reports without replies and
-43 credits. No new job was submitted.
+[private amount]. No new job was submitted.
 
 ### 2026-12-14 · Floor clearance and roller profile substitution
 
@@ -8876,7 +8866,7 @@ The [eight roller profile combinations](pai-2-compression.md#which-roller-profil
 isolated the center profile as necessary for a majority load in this
 sampled model. Substituting only roller 20 reproduced 157 of 160 WEB
 angles and added 51 crossings. The dashboard still showed 13 New
-reports without replies and 43 credits. No new service job was run.
+reports without replies and [private amount]. No new service job was run.
 
 ### 2026-12-14 · Vertical mount displacement and profile translation
 
@@ -8892,7 +8882,7 @@ held both neighboring source profiles fixed. Removing the fitted XY
 shift left 201 of 720 angles above half load on the center roller.
 Adding the shift alone to the source produced none. This offline
 comparison used the archived job 400 meshes. The WEB dashboard showed
-13 New reports without replies and 43 credits. No upload was made.
+13 New reports without replies and [private amount]. No upload was made.
 
 ### Mount height and task reach
 
@@ -8917,7 +8907,7 @@ test at their endpoints. Other orientations and paths remain untested.
 The [roller 20 size control](pai-2-compression.md#does-uniform-scaling-account-for-the-remaining-roller-error)
 left 128 of 720 orientations above half load after fitting and removing
 translation and uniform scale. The WEB dashboard showed all 13 reports
-as New without replies and 43 credits. No new upload was made.
+as New without replies and [private amount]. No new upload was made.
 
 ### Forearm length and endpoint clearance
 
@@ -8942,7 +8932,7 @@ should constrain clearance during the solve before ranking lengths.
 The [roller phase control](pai-2-compression.md#does-a-phase-shift-explain-the-remaining-support-difference)
 lowered the RMS support residual from 110.75 to 110.63 µm. It used
 the archived job 400 profiles. The WEB dashboard showed 13 New reports
-without replies and 43 credits. No new optimization was submitted.
+without replies and [private amount]. No new optimization was submitted.
 
 ### Floor-constrained endpoint recovery
 
@@ -8965,7 +8955,7 @@ validate grip orientation, connecting paths, elastic deflection or loads.
 The [22-group WEB replay](pai-2-compression.md#does-the-load-concentration-extend-across-the-conveyor)
 found central majority loads at 430 of 3,168 sampled configurations on
 the export and none on the source. All 13 reports showed New without
-replies and the balance remained 43 credits. No service job was submitted.
+replies and the balance remained [private amount]. No service job was submitted.
 
 ### 2026-12-14 · Tool orientation tolerance and roller phase map
 
@@ -8990,7 +8980,7 @@ IK solutions may exist and actual grasp tolerances are unspecified.
 The [job 400 phase map](workcell-web-400-platen-phase.png) locates all
 430 center-majority cases in the existing grid. The maximum count was
 11 of 22 placements at 7.5°. The refreshed dashboard showed 13 New
-reports without replies and 43 credits. No service job was submitted.
+reports without replies and [private amount]. No service job was submitted.
 
 ### Attachment orientation bounds
 
@@ -9018,7 +9008,7 @@ The [short job 400 replay](pai-2-compression.md#three-angles-for-a-short-replay)
 covers all 22 placements at three angles. A separate integer set-cover
 solve verified minima of three angles for single samples and six for
 samples with qualifying neighbors. All 13 WEB reports remained New
-without replies. The balance was 43 credits and no job was submitted.
+without replies. The balance was [private amount] and no job was submitted.
 
 ### 2026-12-14 · Offset grip and short replay sensitivity
 
@@ -9033,7 +9023,7 @@ It does not qualify the assembly, grasp or original workpiece placement.
 
 The [short WEB replay](pai-2-compression.md#sensitivity-of-the-short-replay-to-spring-travel)
 missed two placements at W/k = 0.6 mm. Both reproduced at 232.5°.
-All 13 reports remained New without replies. The balance was 43 credits
+All 13 reports remained New without replies. The balance was [private amount]
 and no new optimization was submitted.
 
 ### Offset grip holding torque
@@ -9061,7 +9051,7 @@ dynamic load, deflection and retention checks.
 The [four-angle replay](pai-2-compression.md#a-common-four-angle-test-across-three-spring-settings)
 reproduced a center majority in all 22 WEB placements across the three
 spring settings. The refreshed dashboard showed 13 New reports without
-replies and 43 credits. No new job was submitted.
+replies and [private amount]. No new job was submitted.
 
 ### Offset grip wall thickness
 
@@ -9089,7 +9079,7 @@ wall variation, joint compliance and dynamic loads remain unverified.
 
 The [WEB angular offset check](pai-2-compression.md#sensitivity-to-a-shared-angular-offset)
 missed one or two placements at 0.6 mm full-load spring travel. The
-dashboard showed 13 New reports without replies and 43 credits.
+dashboard showed 13 New reports without replies and [private amount].
 No job was submitted.
 
 ### Offset grip wall tolerance
@@ -9115,7 +9105,7 @@ thicknesses, motion loads and measured stock remain unverified.
 The [six-angle WEB plan](pai-2-compression.md#selecting-angles-with-phase-error-included)
 covered all 22 placements across 15 spring and phase combinations,
 including two offsets withheld from selection. The refreshed dashboard
-showed 13 New reports without replies and 43 credits. No upload was made.
+showed 13 New reports without replies and [private amount]. No upload was made.
 
 ### Offset grip startup torque
 
@@ -9143,7 +9133,7 @@ joint play and simultaneous joint motion were outside this check.
 The [independent roller offset replay](pai-2-compression.md#independent-phase-offsets-within-each-roller-group)
 reproduced a center majority in all 594 WEB cases and no source cases.
 All 13 reports remained New without replies. The dashboard showed
-43 credits and no new optimization was submitted.
+[private amount] and no new optimization was submitted.
 
 ### Simultaneous shoulder and elbow starts
 
@@ -9170,7 +9160,7 @@ loads, drivetrain losses and transient structural response.
 The [public hull replay](pai-2-compression.md#public-replay-of-independent-roller-offsets)
 reproduced every placement count and weakest peak share in the archived
 offset study. All 13 WEB reports remained New without replies. The
-balance was 43 credits and no new service job was submitted.
+balance was [private amount] and no new service job was submitted.
 
 ### Coupled acceleration intervals
 
@@ -9191,8 +9181,7 @@ active upper bound beyond the specified rating reserve.
 
 The [public WEB replay](pai-2-compression.md#angle-by-angle-verification-of-the-public-replay)
 matched all 7,128 binary angle decisions across the source and export.
-The dashboard still showed 13 New reports without replies and 43
-credits. No job was submitted.
+The dashboard still showed 13 New reports without replies and [private amount]. No job was submitted.
 
 ### Common startup scale
 
@@ -9216,7 +9205,7 @@ trajectory or hardware was tested.
 The [roller rounding control](pai-2-compression.md#sensitivity-to-coordinate-rounding)
 changed two of 3,564 WEB angle decisions on a 1 µm grid while leaving
 the 594 case verdicts intact. All 13 reports remained New without
-replies and 43 credits remained. No service job was submitted.
+replies and [private amount] remained. No service job was submitted.
 
 ### Forearm stress at startup
 
@@ -9245,7 +9234,7 @@ transients and hardware measurements.
 WEB job 400 [rounding replay](pai-2-compression.md#sensitivity-to-coordinate-rounding)
 located both 1 µm flips at center 17 and 5°. The 202.5° measurement
 retained a center majority in both cases. All 13 reports remained New
-with no replies. The balance stayed at 43 credits. No new job or report.
+with no replies. The balance stayed at [private amount]. No new job or report.
 
 ### Working-point displacement at startup
 
@@ -9278,7 +9267,7 @@ section dimensions against all three criteria at the requested startup.
 WEB job 400 gained a [fixed-angle control at center 16](pai-2-compression.md#a-single-follow-up-measurement-at-center-16).
 At 157.5° the highest source share was 35.78% and the lowest decoded
 share was 70.95% over 108 paired local simulations. No job or issue was
-submitted. All 13 reports remained New without replies, with 43 credits.
+submitted. All 13 reports remained New without replies, with [private amount].
 
 ### Forearm stock selection
 
@@ -9307,7 +9296,7 @@ WEB job 400 [unequal spring replay](pai-2-compression.md#unequal-support-stiffne
 identified 24 misses at 1.1 mm reference travel. A separate numerical
 root solve for height and pitch reproduced the limiting center shares
 at 1.0 and 1.1 mm (50.75% and 48.78%). The issue dashboard still showed
-13 New reports without replies and 43 credits. No job or report was added.
+13 New reports without replies and [private amount]. No job or report was added.
 
 ### Forearm outer section comparison
 
@@ -9339,7 +9328,7 @@ equivalent-load estimates at zero speed.
 WEB job 400 [angle refinement](pai-2-compression.md#angular-resolution-near-the-majority-threshold)
 found five of 24 previously missed center majorities. The three-angle
 control detected eight WEB cases and zero source cases out of 27.
-All 13 reports remained New without replies and 43 credits remained.
+All 13 reports remained New without replies and [private amount] remained.
 No service job or issue was submitted.
 
 ### Floor clearance between recovered poses
@@ -9373,7 +9362,7 @@ WEB job 400 [fixed bias study](pai-2-compression.md#fixed-angular-bias-in-the-th
 identified an eight-command plan that retained all eight observed WEB
 triplets across five selection biases and four held-out biases. No
 source triplet crossed 50%. All 13 reports remained New without replies,
-with 43 credits. No new job or report was submitted.
+with [private amount]. No new job or report was submitted.
 
 ### Continuous floor clearance
 
@@ -9405,7 +9394,7 @@ WEB job 400 [command error replay](pai-2-compression.md#a-different-angular-erro
 found 576 zero-detection sequences among 390,625 possible error vectors.
 All five fixed biases still detected eight WEB triplets. No new issue
 or job was submitted. The dashboard showed 13 New reports without
-replies and 43 credits.
+replies and [private amount].
 
 ### Joint tracking error and floor clearance
 
@@ -9439,8 +9428,7 @@ Elastic deformation and manufacturing variation remain outside the bound.
 WEB job 400 [center-share comparison](pai-2-compression.md#separating-mesh-responses-below-half-load)
 separated the source and WEB profiles by 18.27 percentage points at
 157.5° on four held-out angular errors. The calculation uses archived
-geometry. All 13 issue reports remained New without replies, with 43
-credits. No new issue or job was submitted.
+geometry. All 13 issue reports remained New without replies, with [private amount]. No new issue or job was submitted.
 
 ### Sizing joint tracking limits
 
@@ -9471,7 +9459,7 @@ WEB job 400 [placement transfer](pai-2-compression.md#transfer-to-other-conveyor
 kept the center-16 diagnostic fixed. Three of 21 other placements
 retained the same threshold separation and seven showed disjoint
 ranges in the opposite direction. The dashboard showed 13 New reports
-without replies and 43 credits. No new job or report was submitted.
+without replies and [private amount]. No new job or report was submitted.
 
 ### Selective tracking limits
 
@@ -9505,7 +9493,7 @@ WEB job 400 [profile substitutions](pai-2-compression.md#isolating-the-reversal-
 isolated rollers 16 and 18 in the three-placement reversal. Restoring
 their original profiles reduced the maximum share difference from
 22.098 to 0.694 percentage points in the model. The dashboard showed
-13 New reports without replies and 43 credits. No job or report was added.
+13 New reports without replies and [private amount]. No job or report was added.
 
 ### Joint travel under tracking error
 
@@ -9536,7 +9524,7 @@ WEB job 400 [full-turn substitution study](pai-2-compression.md#does-the-two-pro
 found that restoring 16 and 18 increased the largest grid error from
 21.922 to 23.609 percentage points. Restoring 16, 17 and 18 reduced
 it to 10.929 points and gave 10.453 points at held-out midpoints.
-The dashboard showed 13 New reports without replies and 43 credits.
+The dashboard showed 13 New reports without replies and [private amount].
 No new job or issue was submitted.
 
 ### Sampled link interference
@@ -9568,7 +9556,7 @@ WEB job 400 [neighbor check](pai-2-compression.md#neighboring-placements-change-
 showed that the three-profile restoration improved the three inner
 placements but raised the five-center maximum from 22.805 to 22.921
 percentage points. Center 19 governed both grids. All 13 issue reports
-remained New without replies, with 43 credits. No job or issue was added.
+remained New without replies, with [private amount]. No job or issue was added.
 
 ### Continuous link separation
 
@@ -9597,7 +9585,7 @@ WEB job 400 [full-conveyor study](pai-2-compression.md#full-conveyor-restoration
 required 22 of 24 source profiles to halve the sampled maximum load
 share error. Both grid optima were independently checked at each
 profile count. The dashboard showed 13 New reports without replies
-and 43 credits. No job or issue was submitted.
+and [private amount]. No job or issue was submitted.
 
 ### Link separation under tracking error
 
@@ -9627,7 +9615,7 @@ WEB job 400 [inverse restoration study](pai-2-compression.md#minimum-source-prof
 tested nine maximum load-share error limits. Seven selected assignments
 met their respective limits at the new angles. The 25- and 21-point
 cases exceeded their limits. All 13 reports remained New without replies
-and 43 credits remained. No job or report was submitted.
+and [private amount] remained. No job or report was submitted.
 
 ### Minimum link clearance
 
@@ -9656,7 +9644,7 @@ These values apply to the modeled link envelopes before deflection.
 WEB job 400 [revised plans](pai-2-compression.md#revising-the-two-plans-that-missed-their-limits)
 needed one more source profile each for the 25- and 21-point limits.
 Both passed the fourth angle grid, as did their previous versions.
-The dashboard showed 13 New reports without replies and 43 credits.
+The dashboard showed 13 New reports without replies and [private amount].
 No issue or service job was submitted.
 
 ### Refined link clearance
@@ -9692,7 +9680,7 @@ WEB job 400 [independent phase checks](pai-2-compression.md#independent-phase-er
 found three and six exceedances for the revised 25- and 21-point
 plans. Adding the source profiles at centers 9 and 3 respectively
 eliminated the observed failures on this six-angle set. The dashboard
-still showed 13 New reports without replies and 43 credits. No new
+still showed 13 New reports without replies and [private amount]. No new
 job or issue was submitted.
 
 ### Attachment clearance
@@ -9725,7 +9713,7 @@ WEB job 400 [phase holdout](pai-2-compression.md#phase-controls-at-previously-un
 tested four frozen plans at 36 new angles. Retaining roller 9 or 3 in
 the corresponding plan removed the observed exceedances. No new job
 or issue was submitted. All 13 reports remained New without replies
-and 43 credits remained.
+and [private amount] remained.
 
 ### Grasp pose uncertainty
 
@@ -9756,7 +9744,7 @@ The example assumes rigid geometry and does not measure physical slip.
 WEB job 400 [support-rate checks](pai-2-compression.md#sensitivity-of-the-revised-profiles-to-support-rates)
 found 17 and 81 exceedances out of 243 cases at the two selected
 positions at W/k = 1.1 mm. The dashboard showed 13 New reports without
-replies and 43 credits. No service job or report was submitted.
+replies and [private amount]. No service job or report was submitted.
 
 ### Grasp shortfall replay
 
@@ -9788,7 +9776,7 @@ WEB job 400 [local substitution study](pai-2-compression.md#local-profile-choice
 found that restoring roller 22 or 6 in the respective plan eliminated
 the observed local exceedances. The two shifted-angle tests also had
 zero exceedances in 3,402 paired comparisons at W/k = 0.8 mm.
-The dashboard showed 13 New reports without replies and 43 credits.
+The dashboard showed 13 New reports without replies and [private amount].
 No job or issue was submitted.
 
 ### Sizing grasp rotation
@@ -9824,7 +9812,7 @@ grids. For the second plan, restoring profile 11 removed all 316 remaining
 exceedances, while restoring profile 10 removed only one. The revised
 plan still needs testing at independent angles.
 The WEB dashboard still showed 13 New reports without replies and
-43 credits. No submission or new optimization was needed.
+[private amount]. No submission or new optimization was needed.
 
 ### Sizing grasp translation
 
@@ -9860,7 +9848,7 @@ reproduced the center-10 majority change. The next control should
 separate radial bias from angular variation at rollers 7 and 10.
 The WEB guide and dashboard were checked. All 13 reports remained
 New without replies. No upload or issue was submitted. Balance
-remained 43 credits.
+remained [private amount].
 
 ### Proportional grasp tolerances
 
@@ -9889,7 +9877,7 @@ WEB job 400 [center and scale controls](pai-2-compression.md#center-and-scale-co
 retained 480 of 639 paired half-turn exceedances after inverse fitting.
 The next question is whether angular registration explains the residual.
 The WEB guide and dashboard were checked. All 13 issues were New
-without replies and the balance was 43 credits. No submission was made.
+without replies and the balance was [private amount]. No submission was made.
 
 ### Offset grasp pivots
 
@@ -9920,7 +9908,7 @@ removed all observed exceedances at 187.1875° but recovered 479 of
 the previous 480 residual failures at the compensated command.
 A wider sweep can test whether the peak over a full turn is stable.
 The guide and issue dashboard were checked. All 13 reports were New
-without replies and 43 credits remained. No upload or report was sent.
+without replies and [private amount] remained. No upload or report was sent.
 
 ### Grasp rotation about a pin
 
@@ -9950,7 +9938,7 @@ showed a 60° displacement of all five affected sectors per roller.
 The two corrected profiles retained 69 and 71 exceedances in 1,440
 samples each. A follow-up can refine the threshold crossings.
 The guide and dashboard were checked. All 13 reports remained New
-without replies. No submission was made and 43 credits remained.
+without replies. No submission was made and [private amount] remained.
 
 ### Pin direction and flange clearance
 
@@ -9986,7 +9974,7 @@ left a maximum edge mismatch of about 0.00128°. A useful next check
 is sensitivity to a change in the assumed support compliance.
 The WEB guide and dashboard were checked. No new replies or fixes
 were visible on the 13 New reports. No submission was made and the
-balance remained 43 credits.
+balance remained [private amount].
 
 ### Pin installation tolerance
 
@@ -10019,7 +10007,7 @@ found 26 missed center-7 exceedances near 292° at W/k = 1.1 mm.
 The next control should check whether finer sampling changes the
 zero counts at 1.4 mm. The guide and dashboard were checked.
 All 13 reports remained New without replies. No submission was
-made and 43 credits remained.
+made and [private amount] remained.
 
 ### Pin station spacing
 
@@ -10050,7 +10038,7 @@ found no exceedances at 1.4 mm on the refined grids. The largest
 observed error was 19.121 percentage points. A follow-up can test
 other phase offsets near that peak. The WEB guide and dashboard
 were checked. All 13 reports remained New without replies. No
-submission was made and 43 credits remained.
+submission was made and [private amount] remained.
 
 ### Minimum pin station span
 
@@ -10080,7 +10068,7 @@ matched settings near four peaks. The source had none. A uniform
 angle control would separate window selection from the observed
 difference in counts. The guide and dashboard were checked. All
 13 reports remained New without replies. No submission was made
-and 43 credits remained.
+and [private amount] remained.
 
 ### Manufactured pin spacing
 
@@ -10113,7 +10101,7 @@ registered geometry peaked just below half load despite the earlier
 74 local majority observations. A shifted uniform grid can test the
 dependence on grid origin. The guide and dashboard were checked.
 All 13 issues remained New without replies. No job or report was
-submitted and the balance remained 43 credits.
+submitted and the balance remained [private amount].
 
 ### Pin station qualification in profile selection
 
@@ -10140,7 +10128,7 @@ WEB job 400 [grid-origin control](pai-2-compression.md#sensitivity-to-the-first-
 found 291 WEB and 13 registered majority cases on the integer grid.
 The next control can bracket the registered transitions at fixed
 phase triples. The guide and dashboard were checked. All 13 reports
-remained New without replies. No submission was made and 43 credits
+remained New without replies. No submission was made and [private amount]
 remained.
 
 ### Clearance headroom at the shortest span
@@ -10172,7 +10160,7 @@ identified 12 distinct poses among the 13 integer-grid hits. All
 52 bracket endpoints agreed on replay. The next comparison should
 separate shared command shifts from relative roller phase changes.
 The guide and dashboard were checked. All 13 reports remained New
-without replies. No submission was made and 43 credits remained.
+without replies. No submission was made and [private amount] remained.
 
 ### Sizing for a clearance reserve
 
@@ -10207,7 +10195,7 @@ found 11 poses requiring both neighbor offsets and one synchronized
 majority. A follow-up can isolate that synchronized case with a
 common-angle sweep. The WEB guide and dashboard were checked. All
 13 reports remained New without replies. No submission was made
-and 43 credits remained.
+and [private amount] remained.
 
 ### One adjustable station at fixed spacing
 
@@ -10241,7 +10229,7 @@ found one remaining registered majority interval at center 10 and
 none at center 7. The next control can vary the support rate at
 the synchronized maximum. The WEB guide and dashboard were checked.
 All 13 reports remained New without replies. No submission was
-made and 43 credits remained.
+made and [private amount] remained.
 
 ### Preserving the station radius ratio
 
@@ -10275,7 +10263,7 @@ identified six majority transitions on the registered profiles at
 247.5°. A full-turn check at the perturbed rates could test whether
 the peak angle moves. The WEB guide and dashboard were checked.
 All 13 reports remained New without replies. No submission was
-made and the balance remained 43 credits.
+made and the balance remained [private amount].
 
 ### Drawing increments for station radii
 
@@ -10312,7 +10300,7 @@ rate increased by 1%. Peak commands changed by at most one local
 grid step. A useful control is to check the secondary peak with
 unequal outer support stiffness. The guide and dashboard were
 checked. All 13 reports remained New without replies. No job or
-issue was submitted and 43 credits remained.
+issue was submitted and [private amount] remained.
 
 ### Revising one station on an existing drawing
 
@@ -10341,7 +10329,7 @@ found that the wider registered majority interval shifted between
 the two windows when the outer rates were exchanged at 5% bias.
 A follow-up can locate where the peak and width rankings switch.
 The WEB guide and dashboard were checked. All 13 reports remained
-New without replies. No submission was made and 43 credits remained.
+New without replies. No submission was made and [private amount] remained.
 
 ### Selecting stock with a revised pin drawing
 
@@ -10368,7 +10356,7 @@ include tooling costs or measured assembly variation.
 WEB job 400 [window rankings](pai-2-compression.md#peak-share-and-interval-width-switch-at-different-biases)
 changed at different biases for peak share and width. The guide
 and dashboard were checked. All 13 reports remained New without
-replies. No submission was made and 43 credits remained.
+replies. No submission was made and [private amount] remained.
 
 ### Review the selected forearm and drawing in CSV
 
@@ -10402,7 +10390,7 @@ kept the higher peak and wider interval together on WEB geometry at
 all five tested biases. The 3% divergence appeared on the corrected
 profiles. This limits the earlier conclusion to the offline study.
 The guide and dashboard were checked. All 13 reports remained New
-without replies. No submission was made and 43 credits remained.
+without replies. No submission was made and [private amount] remained.
 
 ### Review every forearm candidate
 
@@ -10431,7 +10419,7 @@ WEB job 400 [complete triplets](pai-2-compression.md#transfer-from-isolated-prof
 identified 71 combined-only decisions. Center 22 at 233.5° offers
 a compact control for testing the two neighbors separately.
 The WEB guide and dashboard were checked. All 13 reports remained
-New without replies. No submission was made and 43 credits remained.
+New without replies. No submission was made and [private amount] remained.
 
 ### Pareto comparison across six forearm sections
 
@@ -10460,7 +10448,7 @@ profiles in the static model. Test sensitivity to independent roller
 phase at center 3 before generalizing from synchronized rotation.
 The WEB guide and dashboard were checked. All 13 reports remained
 New without replies. No new jobs or reports were submitted. Balance
-remained 43 credits.
+remained [private amount].
 
 ### Packaging the forearm within 82 by 43 mm
 
@@ -10490,7 +10478,7 @@ grid. At center 3 and 175°, only a common +0.5° shift removed the
 majority. Next locate the crossing between 175° and 175.5° and check
 its dependence on individual roller stiffness. The guide and WEB report list
 were checked. All 13 reports remained New with no replies. No job or
-issue was submitted and the balance stayed at 43 credits.
+issue was submitted and the balance stayed at [private amount].
 
 ### Recovering assembly clearance with a narrower section
 
@@ -10533,7 +10521,7 @@ WEB job 400 [support stiffness screen](pai-2-compression.md#center-3-load-transi
 found six bracketed transitions in the WEB model and none in the source.
 The next useful control is an independent geometry check on the roller
 crowns near the baseline transition. The guide and report list were
-checked. All 13 issues remained New without replies, with 43 credits
+checked. All 13 issues remained New without replies, with [private amount]
 remaining and no new jobs or submissions.
 
 ### Forearm selection at reduced outside dimensions
@@ -10564,7 +10552,7 @@ reproduced the six transitions with unchanged contact indices on the
 grid. To test the geometric explanation, isolate vertical height errors
 from lateral contact shifts before extending the angle range. The WEB
 guide and dashboard were checked. All 13 issues remained New without
-replies. No jobs or reports were submitted and 43 credits remained.
+replies. No jobs or reports were submitted and [private amount] remained.
 
 ### Independent forearm dimension checks
 
@@ -10594,7 +10582,7 @@ isolated one threshold reversal at 175.46°. Before suggesting a correction,
 compare a fixed height adjustment against the angle-specific controls.
 The WEB guide and dashboard were checked. All 13 reports remained New
 without replies. No new uploads or issues were submitted. Balance remained
-43 credits.
+[private amount].
 
 ### Balancing shoulder rating against forearm bending
 
@@ -10628,7 +10616,7 @@ elsewhere. Retain the unadjusted export as the reference. Next compare
 with a center-only correction fitted over multiple angles and evaluated
 on held-out angles. The WEB guide and dashboard were checked. All 13
 reports remained New without replies. No job or issue was submitted
-and 43 credits remained.
+and [private amount] remained.
 
 ### Payload sensitivity at the shoulder limit
 
@@ -10656,7 +10644,7 @@ angles. Keep the original WEB geometry. The next experiment should
 test whether a coarser command schedule can capture narrow excursions
 on other roller triplets. The WEB guide and report list were reviewed.
 All 13 issues remained New without replies. No new jobs or reports
-were submitted and 43 credits remained.
+were submitted and [private amount] remained.
 
 ### Sizing individual outputs for the two payloads
 
@@ -10690,7 +10678,7 @@ covered all 61 previously sampled load intervals with 23 commands under
 five common angle offsets. Next check independent phase errors before
 relying on the shorter schedule for unsynchronized rollers. The WEB
 guide and report list were checked. All 13 reports remained New without
-replies. No jobs or issues were submitted. The balance held at 43 credits.
+replies. No jobs or issues were submitted. The balance held at [private amount].
 
 ### Screening six-axis drive combinations
 
@@ -10731,7 +10719,7 @@ required 38 replanned angles for the recoverable samples. Next expand
 the search around the 140 interval and phase pairs without a hit to
 distinguish shifted peaks from suppressed peaks. The WEB guide and
 dashboard were checked. All 13 issues remained New without replies.
-No upload or report was submitted. Balance remained 43 credits.
+No upload or report was submitted. Balance remained [private amount].
 
 ### Checking the shoulder at lift and carry speeds
 
@@ -10759,7 +10747,7 @@ recovered 41 of 140 cases. Next test how many extra commands capture
 these cases without sacrificing coverage of the original intervals.
 The guide and WEB reports were reviewed. All 13 issues remained New
 without replies. No jobs or reports were submitted. Balance remained
-43 credits.
+[private amount].
 
 ### Motor torque over a repeated cycle
 
@@ -10786,7 +10774,7 @@ WEB job 400 [schedule extension](pai-2-compression.md#extending-the-38-commands-
 added 20 angles for 41 cases. Next check the sensitivity of the six
 single-sample cases to small command errors. The WEB guide and dashboard
 were reviewed. All 13 issues remained New with no replies. No job or
-issue was submitted and 43 credits remained.
+issue was submitted and [private amount] remained.
 
 ### Synchronized duty and cycle time
 
@@ -10819,7 +10807,7 @@ recovered 33 missed detections with four extra angles under common bias.
 Next check independent command jitter before applying the same test to
 other placements. The guide and WEB reports were checked. All 13 issues
 remained New without replies. No new jobs or reports were submitted
-and 43 credits remained.
+and [private amount] remained.
 
 ### Continuous ratings at four cycle deadlines
 
@@ -10849,7 +10837,7 @@ showed that extra samples cannot guarantee detection for two centers
 at ±0.025° independent error. Next examine how measured angle feedback
 could distinguish an angular miss from a change in geometry. The guide
 and report list were checked. All 13 issues remained New with no
-replies. No new jobs or reports were submitted and 43 credits remained.
+replies. No new jobs or reports were submitted and [private amount] remained.
 
 ### Drive cost and cycle time
 
@@ -10887,7 +10875,7 @@ WEB job 400 [synthetic encoder study](pai-2-compression.md#can-angle-readback-ex
 identified decisions that remain ambiguous under angle uncertainty.
 Next include load measurement uncertainty in the paired comparison.
 The guide and WEB reports were checked. All 13 reports remained New
-without replies. No upload or issue was submitted and 43 credits remained.
+without replies. No upload or issue was submitted and [private amount] remained.
 
 ### Cycle time under a drive budget
 
@@ -10919,7 +10907,7 @@ preserved separation between source and WEB share ranges after the
 half-load test became ambiguous. Next check whether that separation
 survives uncertainty in the relative roller phases. The guide and WEB
 reports were reviewed. All 13 reports remained New without replies.
-No job or report was submitted and the balance remained 43 credits.
+No job or report was submitted and the balance remained [private amount].
 
 ### Cost and cycle time frontier
 
@@ -10945,7 +10933,7 @@ preserved a positive gap at center 13 for all 49 sampled pairs. Center
 whether center 12 has overlapping discrete predictions or only overlapping
 outer bounds. The guide and report list were checked. All 13 issues
 remained New without replies. No jobs or issues were submitted and
-43 credits remained.
+[private amount] remained.
 
 ### Six-axis drive bills of materials
 
@@ -10974,7 +10962,7 @@ showed that matched neighboring phases remove the observed overlaps.
 Next determine how precisely the outer phases must be known to retain
 separation. The guide and report list were checked. All 13 reports
 remained New without replies. No new job or issue was submitted and
-43 credits remained.
+[private amount] remained.
 
 ### Gravity loads from parent-mounted drives
 
@@ -11010,7 +10998,7 @@ identified the first sensor-error bounds permitting common readings.
 Next test whether the thresholds persist when the two neighbors have
 different nonzero shift magnitudes. The guide and report list were
 checked. All 13 reports remained New without replies. No new job or
-issue was submitted and 43 credits remained.
+issue was submitted and [private amount] remained.
 
 ### Combined static holding loads
 
@@ -11046,7 +11034,7 @@ reduced the first two-sensor ambiguity threshold from 5° to 3.5°.
 Next check whether retaining the individual force channels resolves
 ambiguity lost in the middle share. The WEB guide and reports were
 checked. All 13 remained New with no replies. No new jobs or issues
-were submitted and 43 credits remained.
+were submitted and [private amount] remained.
 
 ### Static payload versus workpiece center
 
@@ -11082,7 +11070,7 @@ WEB job 400 [three-force comparison](pai-2-compression.md#retaining-all-three-ro
 separated the sampled cases using known total force. Next test whether
 the three-channel result survives unknown applied load. The guide and
 WEB queue were checked. All 13 reports remained New without replies.
-No jobs or issues were submitted and 43 credits remained.
+No jobs or issues were submitted and [private amount] remained.
 
 ### Workpiece center at fixed mass
 
@@ -11116,7 +11104,7 @@ WEB job 400 [applied load sensitivity](pai-2-compression.md#uncertainty-in-appli
 retained separation at the closest nominal code. Test intermediate
 loads before extending that observation. The WEB guide and reports
 were rechecked. All 13 remained New with no replies. No upload or
-manual report was submitted. Balance remained 43 credits.
+manual report was submitted. Balance remained [private amount].
 
 ### Coupled workpiece center motion
 
@@ -11148,7 +11136,7 @@ mass distribution is possible. No motion or hardware test was run.
 WEB job 400 [continuous load](pai-2-compression.md#continuous-load-at-the-critical-code)
 gave a smaller force separation at an intermediate load. The guide
 and report queue were checked. All 13 reports remained New without
-replies and 43 credits remained. No new upload or report was made.
+replies and [private amount] remained. No new upload or report was made.
 Next check the fixture envelope and determine whether another encoder
 code changes the force threshold.
 
@@ -11188,7 +11176,7 @@ Next quantify placement tolerance before accepting the narrow margin.
 WEB job 400 [adjacent readings](pai-2-compression.md#adjacent-encoder-codes-under-continuous-load)
 changed the ordering under uncertain load. Extend the comparison
 toward higher readings. The WEB guide and issue list were checked.
-All 13 reports remained New without replies. Balance was 43 credits.
+All 13 reports remained New without replies. Balance was [private amount].
 No service job or manual report was submitted.
 
 ### Placement tolerance at the wrist
@@ -11226,7 +11214,7 @@ WEB job 400 [upper encoder window](pai-2-compression.md#upper-end-of-the-encoder
 reached its lowest simulated threshold at 22.690° in the upper half.
 Next isolate the role of encoder precision at that code. The WEB
 guide and issue list were checked. All 13 reports remained New with
-no replies and 43 credits remained. No new upload or manual report.
+no replies and [private amount] remained. No new upload or manual report.
 
 ### Mass reserve under placement error
 
@@ -11263,7 +11251,7 @@ WEB job 400 [angle uncertainty](pai-2-compression.md#angle-uncertainty-at-a-sing
 changed the separation decision only under the higher hypothetical
 sensor error. The guide and 13 New reports showed no actionable
 update. No upload or issue submission was made. Balance remained
-43 credits. Next distinguish independent and common force offsets.
+[private amount]. Next distinguish independent and common force offsets.
 
 ### Fixture mass and roll moment
 
@@ -11305,7 +11293,7 @@ the wrist envelope before relying on counterbalancing.
 WEB job 400 [common sensor offsets](pai-2-compression.md#shared-zero-offset-across-force-channels)
 changed the decision at the higher hypothetical error. The guide
 and issue queue were checked. All 13 reports remained New without
-replies and 43 credits remained. No new job or manual report was
+replies and [private amount] remained. No new job or manual report was
 submitted. Next check whether a differential reading can reject a
 shared offset without estimating its magnitude.
 
@@ -11345,7 +11333,7 @@ WEB job 400 [differential readings](pai-2-compression.md#differential-force-read
 showed an exact outer-channel ambiguity. Next isolate the effect of
 matching the neighboring phases. The guide and WEB reports were
 checked. All 13 remained New without replies. No new job or report
-was submitted and 43 credits remained.
+was submitted and [private amount] remained.
 
 ### Drilled counterweight plate
 
@@ -11383,7 +11371,7 @@ retained an ambiguous outer difference under identical simulated
 conditions. Next isolate the roller responsible for the redistribution.
 The guide and issue list were checked. All 13 reports remained New
 without replies. No new job or issue was submitted. Balance remained
-43 credits.
+[private amount].
 
 ### Flange wall and hole position errors
 
@@ -11420,7 +11408,7 @@ WEB job 400 [roller substitutions](pai-2-compression.md#which-profiles-hide-the-
 identified six hidden redistributions with all three WEB profiles.
 Next test persistence over nearby angles. All 13 reports remained
 New without replies after the guide and queue check. No new upload
-or manual report was made. Balance remained 43 credits.
+or manual report was made. Balance remained [private amount].
 
 ### Rounded flange sensitivity
 
@@ -11462,7 +11450,7 @@ shows the same six ambiguous phase pairs across the command window.
 Next check whether a single persistent sensor offset can explain the
 entire sequence. The guide and report queue were checked. All 13
 reports remained New with no replies. No job or issue was submitted.
-The balance remained 43 credits.
+The balance remained [private amount].
 
 ### Paired bore fit on the flat-side plate
 
@@ -11500,7 +11488,7 @@ WEB job 400 [constant bias](pai-2-compression.md#constant-bias-across-the-angle-
 alone could not explain the six outer matches. Next compare two
 endpoint readings with the full sweep under a bounded drift model.
 The WEB guide and issue queue were checked. All 13 reports remained
-New without replies and 43 credits remained. No upload or manual
+New without replies and [private amount] remained. No upload or manual
 report was submitted.
 
 ### Relative rotation budget for the plate
@@ -11536,7 +11524,7 @@ WEB job 400 [return sweep](pai-2-compression.md#linear-drift-and-a-return-sweep)
 isolated the effect of a linear sensor trend. The result depends on
 the assumed residual allowance. Next compare a shorter reversal
 protocol with the full record. The guide and all 13 New reports were
-checked. No replies, uploads or new reports. Balance remained 43 credits.
+checked. No replies, uploads or new reports. Balance remained [private amount].
 
 ### Common plate adjustment
 
@@ -11572,7 +11560,7 @@ WEB job 400 [three-reading reversal](pai-2-compression.md#three-reading-reversal
 preserved the simulated classifications on the six development
 traces. Test it at independent phase settings before generalizing.
 The guide and all 13 New reports were checked. No replies or new
-submissions. Balance remained 43 credits.
+submissions. Balance remained [private amount].
 
 ### Rotation after a fixed plate correction
 
@@ -11605,7 +11593,7 @@ found misses in the original three-reading test. A wider reversal
 agreed on the second grid. Next quantify its sensitivity to endpoint
 setting errors. The guide and report list were checked. All 13
 reports remained New without replies. No job or report was submitted
-and 43 credits remained.
+and [private amount] remained.
 
 ### Plate width after correction
 
@@ -11641,7 +11629,7 @@ WEB job 400 [inward endpoint errors](pai-2-compression.md#inward-endpoint-errors
 exposed a missed separation at one tick of error. Before relying on
 the short protocol, compare a readout that retains the middle channel
 on these same phase grids. The guide and all 13 New reports were
-checked. No replies, uploads or new reports. Balance remained 43 credits.
+checked. No replies, uploads or new reports. Balance remained [private amount].
 
 ### Fastener head clearance after alignment
 
@@ -11679,7 +11667,7 @@ WEB job 400 [middle-channel comparisons](pai-2-compression.md#retaining-the-midd
 separated every sampled pair under matched phases. Next check the
 two-sensor result with uncertain neighbor phase. The guide and all
 13 New reports were checked. No replies or new submissions. Balance
-remained 43 credits.
+remained [private amount].
 
 ### Washer seating and hardware mass
 
@@ -11714,7 +11702,7 @@ WEB job 400 [phase uncertainty](pai-2-compression.md#phase-uncertainty-with-a-mi
 broke the two-channel separation at sampled error bounds. Next
 check which neighboring phase readout matters most. The guide and
 13 New reports were checked. No replies or additional submissions.
-The balance remained 43 credits.
+The balance remained [private amount].
 
 ### Washer float and supported area
 
@@ -11749,7 +11737,7 @@ WEB job 400 [unequal phase errors](pai-2-compression.md#different-phase-error-li
 changed the result for one two-sensor choice. Next check whether
 the same preference holds with independent applied loads. The WEB
 guide and all 13 New reports were checked. No replies or new
-submissions. The balance remained 43 credits.
+submissions. The balance remained [private amount].
 
 ### Washer location by a shallow recess
 
@@ -11785,7 +11773,7 @@ Next include washer and recess size limits in the location calculation.
 WEB job 400 [independent loads](pai-2-compression.md#independent-loads-and-unequal-phase-errors)
 retained the nominal decisions at three sampled levels. The guide and
 all 13 New reports were checked. No replies or new submissions.
-Balance remained 43 credits. Next test transfer of the sensor choice
+Balance remained [private amount]. Next test transfer of the sensor choice
 to a different roller group before generalizing.
 
 ### Washer pocket diameter tolerances
@@ -11825,7 +11813,7 @@ WEB job 400 [adjacent roller control](pai-2-compression.md#moving-the-sensors-on
 found 19 ambiguous differential readings at equal settings in 4,770
 simulations. The guide and report queue were checked on 15 December.
 All 13 reports remained New without replies. No uploads or reports
-were submitted. Balance remained 43 credits.
+were submitted. Balance remained [private amount].
 
 ### Washer opening and pocket selection
 
@@ -11856,7 +11844,7 @@ WEB job 400 [individual substitutions](pai-2-compression.md#individual-roller-su
 removed the initial 19 overlaps with a source right roller and revealed
 1,958 elsewhere. These are simulated readout comparisons. The WEB guide
 and queue were checked again. All 13 reports remained New without replies.
-No new service runs or reports. Balance remained 43 credits.
+No new service runs or reports. Balance remained [private amount].
 
 ### Washer projection and pocket floor
 
@@ -11891,7 +11879,7 @@ for the [depth sweep](offset-grip-pocket-depth.json).
 WEB job 400 [matched peak reactions](pai-2-compression.md#peak-reactions-at-matched-settings)
 increased by up to 8.349 percentage points in the static model.
 The guide and issue queue were checked. All 13 reports remained New
-without replies. No service runs or submissions. Balance remained 43 credits.
+without replies. No service runs or submissions. Balance remained [private amount].
 
 ### Plate thickness and washer height
 
@@ -11923,7 +11911,7 @@ WEB job 400 [unequal support stiffness](pai-2-compression.md#unequal-stiffness-a
 preserved the simulated 40% crossing for 1,377 settings at one phase
 pair. The WEB guide and queue were checked. All 13 reports remained
 New without replies. No uploads or new submissions. Balance remained
-43 credits.
+[private amount].
 
 ### Blind bolt length for the offset gripper
 
@@ -11961,7 +11949,7 @@ WEB job 400 [local phase study](pai-2-compression.md#neighbor-phase-sensitivity-
 found a higher simulated peak in all 6,561 settings, with 24 remaining
 below the illustrative 40% threshold on both shapes. Guide and queue
 checked. All 13 reports remained New without replies. No uploads or
-reports submitted. Balance remained 43 credits.
+reports submitted. Balance remained [private amount].
 
 ### Bolt length under tap depth variation
 
@@ -11992,7 +11980,7 @@ WEB job 400 [opposite neighbor shifts](pai-2-compression.md#reversing-the-neighb
 preserved the direction of the peak change in 6,561 matched simulations.
 Both profiles stayed within the illustrative 40% bound in 281 settings.
 Guide and queue checked. All 13 reports remained New without replies.
-No uploads or submissions. Balance remained 43 credits.
+No uploads or submissions. Balance remained [private amount].
 
 ### Rear wall behind the gripper tap
 
@@ -12024,7 +12012,7 @@ and its position affect the gripper load model.
 WEB job 400 [peak location](pai-2-compression.md#which-roller-carries-the-largest-reaction)
 changed in 278 of 281 simulated cases where both shapes met the 40%
 criterion. The guide and report queue were checked. All 13 reports
-remained New without replies. Balance remained 43 credits with no new
+remained New without replies. Balance remained [private amount] with no new
 service runs or reports.
 
 ### Installed bolt mass and joint torque
@@ -12057,7 +12045,7 @@ loads that could shift the limiting wrist moment.
 WEB job 400 [readout error](pai-2-compression.md#readout-error-at-the-share-limit)
 left 71 simulated decisions sensitive to the assumed measurement error.
 Guide and queue checked. All 13 reports remained New without replies.
-No new submissions or service runs. Balance remained 43 credits.
+No new submissions or service runs. Balance remained [private amount].
 
 ### Cable routing and wrist reserve
 
@@ -12088,7 +12076,7 @@ describes segment integration and tool-frame inputs.
 WEB job 400 [normalized load shares](pai-2-compression.md#gain-errors-in-normalized-load-shares)
 revealed 61 ambiguous settings missed by endpoint testing at ±0.5%
 gain error. The guide and all 13 New reports were checked. No replies,
-uploads or new submissions. Balance remained 43 credits.
+uploads or new submissions. Balance remained [private amount].
 
 ### Cable clearance and payload at fixed endpoints
 
@@ -12123,7 +12111,7 @@ agreed for all 50 routes.
 WEB job 400 [fixed calibration](pai-2-compression.md#one-calibration-for-the-entire-grid)
 changed at most 95 decisions on the sampled gain grid. Guide and queue
 checked. All 13 reports remained New without replies. No submissions
-or service runs. Balance remained 43 credits.
+or service runs. Balance remained [private amount].
 
 ### Rounded harness routes
 
@@ -12160,7 +12148,7 @@ the housing corner and rail checked all 50 clearance bounds.
 WEB job 400 [platen translation](pai-2-compression.md#translating-the-loaded-platen)
 produced a 50.394% right-roller reaction in one simulated case.
 Guide and queue checked. All 13 reports remained New without replies.
-No uploads or submissions. Balance remained 43 credits.
+No uploads or submissions. Balance remained [private amount].
 
 ### Harness installation tolerance
 
@@ -12198,7 +12186,7 @@ cable diameter, bend radius and connector constraints.
 WEB job 400 [full-turn check](pai-2-compression.md#right-roller-majority-over-one-turn)
 found a right-roller majority over about 2.576° in the static WEB model.
 All 13 reports remained New without replies after the guide and queue
-review. No uploads or submissions. Balance remained 43 credits.
+review. No uploads or submissions. Balance remained [private amount].
 
 ### Connector exit and straight lead
 
@@ -12230,7 +12218,7 @@ forces and retention remain unverified.
 WEB job 400 [angular inspection](pai-2-compression.md#angular-inspection-schedule)
 found no misses at the 2° pitch on the tested grid. Guide and queue
 checked. All 13 reports remained New without replies. No uploads or
-submissions. Balance remained 43 credits.
+submissions. Balance remained [private amount].
 
 ### External pull at the harness clamp
 
@@ -12263,7 +12251,7 @@ A separate finite-difference virtual-work test checks all six axes.
 WEB job 400 [consecutive readings](pai-2-compression.md#confirming-a-majority-with-consecutive-readings)
 showed why a single-reading schedule can miss a repeated observation.
 The WEB guide and 13 New reports were checked. No replies, uploads
-or submissions. Balance remained 43 credits.
+or submissions. Balance remained [private amount].
 
 ### Force direction at a moving clamp
 
@@ -12298,7 +12286,7 @@ WEB job 400 [angular averaging](pai-2-compression.md#angular-averaging-before-co
 showed that a 3° window could hide three consecutive majority readings
 at every tested start. The guide and queue were checked. All 13 reports
 remained New without replies. No uploads or submissions. Balance
-remained 43 credits.
+remained [private amount].
 
 ### Spring length at the harness clamp
 
@@ -12328,7 +12316,7 @@ Run `python -m scripts.check_harness_pull --tethers` for the
 WEB job 400 [readout lag](pai-2-compression.md#rotation-direction-and-readout-lag)
 changed three-hit detection with rotation direction in the offline
 model. The WEB guide and report list were checked. All 13 reports
-remained New with no reply. No upload or new report. Balance 43 credits.
+remained New with no reply. No upload or new report. Balance [private amount].
 
 ### Spring ratings and actuator margin
 
@@ -12354,7 +12342,7 @@ WEB jobs 413 and 400 yielded [twelve wrong-part readings](pai-2-compression.md#c
 per cell in a synthetic inspection sweep. This extends the reported
 hinge defect. Check the trajectory on a revised export. The guide
 and report list were reviewed. All 13 reports remained New without
-replies. No new submission or upload. Balance 43 credits.
+replies. No new submission or upload. Balance [private amount].
 
 ### Spring travel between waypoints
 
@@ -12385,7 +12373,7 @@ WEB jobs 413 and 400 [local pivot recovery](pai-2-compression.md#inspection-afte
 restored every sampled inspection stop on both workcells. A revised
 service export remains to be checked when available. The guide and
 queue were reviewed. All 13 reports remained New without replies.
-No new job or report. Balance 43 credits.
+No new job or report. Balance [private amount].
 
 ### Joint moments during a transfer
 
@@ -12415,7 +12403,7 @@ WEB jobs 413 and 400 [pivot alignment](pai-2-compression.md#first-failed-inspect
 changed the inspection verdict at seven of 101 synthetic offsets.
 Keep +2 mm as a comparison for a revised export. The WEB guide and
 queue were checked. All 13 issues remained New without replies.
-No new upload or report. Balance 43 credits.
+No new upload or report. Balance [private amount].
 
 ### Transfer route and drive limits
 
@@ -12448,7 +12436,7 @@ WEB jobs 413 and 400 [depth uncertainty](pai-2-compression.md#depth-uncertainty-
 left five discrepancies robust to ±50 µm at fixed rays. Retain the
 90° stop for comparison after a service revision. The guide and queue
 were reviewed. All 13 issues remained New without replies. No new
-submission or upload. Balance 43 credits.
+submission or upload. Balance [private amount].
 
 ### Workpiece placement during the transfer
 
@@ -12477,7 +12465,7 @@ Run `python -m scripts.check_transfer_holding --placement` for the
 WEB jobs 413 and 400 [registration replay](pai-2-compression.md#lateral-registration-at-the-quarter-turn)
 identified a shifted inspection center for a future export comparison.
 The guide and report list were checked. All 13 reports remained New
-without replies. No new submission or upload. Balance 43 credits.
+without replies. No new submission or upload. Balance [private amount].
 
 ### Payload limits between waypoints
 
@@ -12509,7 +12497,7 @@ WEB jobs 413 and 400 [missing returns](pai-2-compression.md#independent-registra
 showed that one lost ray can hide the discrepancy on the original
 three-by-three grid. Retain the denser control for a revised export.
 The guide and report queue were checked. All 13 reports remained New
-without replies. No new job or report. Balance 43 credits.
+without replies. No new job or report. Balance [private amount].
 
 ### Payload acceleration and elbow margin
 
@@ -12542,7 +12530,7 @@ WEB jobs 413 and 400 [nine-ray placement](pai-2-compression.md#placing-nine-rays
 retained three diagnostic rays on both sampled grids. Retest on a
 revised export before generalizing. The guide and queue were reviewed.
 All 13 reports remained New without replies. No new job or report.
-Balance 43 credits.
+Balance [private amount].
 
 ### Timed transfer and payload inertia
 
@@ -12575,7 +12563,7 @@ differences of the world position and replayed a governing load.
 WEB jobs 413 and 400 [contiguous dropout](pai-2-compression.md#contiguous-loss-of-inspection-rays)
 showed the cost of clustering probes. Retest the wider footprint on a
 revised export. The guide and queue were reviewed. All 13 reports
-remained New without replies. No new upload or report. Balance 43 credits.
+remained New without replies. No new upload or report. Balance [private amount].
 
 ### Shaft speed and transfer time
 
@@ -12609,7 +12597,7 @@ WEB jobs 413 and 400 [rotated masks](pai-2-compression.md#rotation-of-the-occlud
 exposed an orientation dependence in the prior 300 µm result. Compare
 the wider pattern on a revised export. The guide and report queue were
 reviewed. All 13 reports remained New without replies. No new submission
-or upload. Balance 43 credits.
+or upload. Balance [private amount].
 
 ### Motor inertia on the six second transfer
 
@@ -12641,7 +12629,7 @@ WEB jobs 413 and 400 [finite spot analysis](pai-2-compression.md#finite-depth-sa
 found a loss of two-return redundancy at 120 µm. Preserve the point and
 finite-area controls for a revised export. The guide and queue were
 reviewed. All 13 reports remained New without replies. No new upload
-or report. Balance 43 credits.
+or report. Balance [private amount].
 
 ### Braking demand on the six second transfer
 
@@ -12674,7 +12662,7 @@ WEB jobs 413 and 400 [partial masks](pai-2-compression.md#partial-occlusion-of-d
 showed why losing part of a spot can affect even the reference mesh.
 Retain the 450 µm case for a revised export. The guide and queue were
 checked. All 13 reports remained New without replies. No new upload
-or report. Balance 43 credits.
+or report. Balance [private amount].
 
 ### Time weighted motor demand
 
@@ -12706,7 +12694,7 @@ WEB jobs 413 and 400 [intact reference sites](pai-2-compression.md#selecting-int
 recovered the reference at 450 µm strip width. Preserve the original
 criterion and the diagnostic for a revised export. The guide and report
 queue were checked. All 13 reports remained New without replies. No
-submission or upload. Balance 43 credits.
+submission or upload. Balance [private amount].
 
 ### Loaded round trip and dwell location
 
@@ -12737,7 +12725,7 @@ WEB job 400 [transfer across bushings](pai-2-compression.md#transferring-four-in
 found that only three of 35 other bushings reproduced the original
 two-loss guarantee. Evaluate additional inspection locations before
 generalizing. The WEB guide and queue were checked. All 13 issues
-remained New without replies. No new upload or report. Balance 43 credits.
+remained New without replies. No new upload or report. Balance [private amount].
 
 ### Loaded outbound and empty return
 
@@ -12769,7 +12757,7 @@ WEB job 400 [four-direction scan](pai-2-compression.md#four-inspection-direction
 raised two-loss coverage from 4 to 13 bushings. Compare the additional
 visits against a smaller site set. The guide and report list were
 checked. All 13 issues remained New without replies. No new upload
-or report. Balance 43 credits.
+or report. Balance [private amount].
 
 ### Pickup timing in a closed cycle
 
@@ -12799,7 +12787,7 @@ WEB job 400 [subset search](pai-2-compression.md#reducing-the-number-of-inspecti
 preserved the two-loss count with 14 readings. A revised export is
 needed to test transfer. The guide and report queue were checked.
 All 13 issues remained New with no reply. No upload or report.
-Balance 43 credits.
+Balance [private amount].
 
 ### Grip preload during the closed cycle
 
@@ -12828,7 +12816,7 @@ WEB job 400 [tray holdout](pai-2-compression.md#testing-site-selection-on-exclud
 reduced the 14-reading two-loss count from 13 to eight. Retain the
 16-reading control for a revised export. The guide and report list
 were reviewed. All 13 reports remained New without replies. No new
-job or report. Balance 43 credits.
+job or report. Balance [private amount].
 
 ### Contact spacing and grasp offset
 
@@ -12861,7 +12849,7 @@ WEB job 400 [mirrored sites](pai-2-compression.md#two-opposed-visits-with-mirror
 increased intact coverage with two visits but lost coverage under
 dropout. Recheck both layouts on a revised export. The guide and
 queue were reviewed. All 13 reports remained New without replies.
-No upload or new report. Balance 43 credits.
+No upload or new report. Balance [private amount].
 
 ### Finite pads for the offset grasp
 
@@ -12892,7 +12880,7 @@ Run `python -m scripts.check_transfer_holding --pads` for the
 WEB job 400 [three-visit comparison](pai-2-compression.md#three-visits-at-a-fixed-reading-budget)
 favored keeping the four-visit control after excluding each tray.
 The guide and report queue were checked. All 13 issues remained New
-without replies. No new upload or report. Balance 43 credits.
+without replies. No new upload or report. Balance [private amount].
 
 ### Mean pressure and preload selection
 
@@ -12924,7 +12912,7 @@ Run `python -m scripts.check_transfer_holding --pressure` for
 WEB job 400 [early stopping](pai-2-compression.md#stopping-after-the-first-height-discrepancy)
 retained binary coverage while reducing the worst-case visit count.
 The guide and report queue were checked. All 13 reports remained
-New without replies. No upload or report. Balance 43 credits.
+New without replies. No upload or report. Balance [private amount].
 
 ### Constant preload for the offset transfer
 
@@ -12946,7 +12934,7 @@ at the original 300 N setting.
 WEB job 400 [inspection order comparison](pai-2-compression.md#inspection-order-and-angular-travel)
 used archived results. The WEB guide and issue queue were checked.
 All 13 reports remained New without replies. No uploads or new reports.
-Balance 43 credits. Keep the two-loss baseline for a future fix check.
+Balance [private amount]. Keep the two-loss baseline for a future fix check.
 
 ### Force tracking on the offset transfer
 
@@ -12971,7 +12959,7 @@ tracking error before selecting a physical controller. Reproduce the
 WEB job 400 [held-out tray replay](pai-2-compression.md#closed-routes-on-held-out-trays)
 supports retaining the original two-loss sweep. The WEB guide and
 report queue were checked. All 13 reports remained New without replies.
-No upload or new report. Balance 43 credits.
+No upload or new report. Balance [private amount].
 
 ### Discrete gripper commands
 
@@ -12997,7 +12985,7 @@ These figures are sampled design estimates. Reproduce the
 WEB job 400 [blocked approach replay](pai-2-compression.md#one-unavailable-inspection-direction)
 showed why a future retest must compare part identities. The guide
 and queue were checked. All 13 reports remained New without replies.
-No upload or new report. Balance 43 credits.
+No upload or new report. Balance [private amount].
 
 ### Individual jaw reaction limits
 
@@ -13026,7 +13014,7 @@ for the [six rating cases and witnesses](offset-grip-transfer-jaw-limit.json).
 WEB job 400 [recovery passes](pai-2-compression.md#recovering-the-original-bushing-identities)
 restored every two-loss baseline ID only for a blocked 90° approach.
 The WEB guide and queue were checked. All 13 reports remained New
-without replies. No uploads or new reports. Balance 43 credits.
+without replies. No uploads or new reports. Balance [private amount].
 
 ### Opposed screw closing torque
 
@@ -13060,7 +13048,7 @@ WEB job 400 [mixed patterns](pai-2-compression.md#mixed-probe-patterns-with-one-
 recovered the 13 baseline guarantees for each single blocked direction
 in offline replay. The guide and issue queue were checked. All 13
 reports remained New without replies. No uploads or new reports.
-Balance 43 credits.
+Balance [private amount].
 
 ### Gripper approach time and reduction
 
@@ -13088,7 +13076,7 @@ Run `python -m scripts.check_transfer_holding --approach` for the
 WEB job 400 [sensor field replay](pai-2-compression.md#sensor-field-for-mirrored-sites)
 identified the 6.15 mm long-axis requirement for complete mirrored
 passes. The WEB guide and queue were checked. All 13 reports remained
-New without replies. No upload or new report. Balance 43 credits.
+New without replies. No upload or new report. Balance [private amount].
 
 ### Pickup deadline after force buildup
 
@@ -13116,7 +13104,7 @@ for the [combined checks](offset-grip-transfer-ready.json).
 WEB job 400 [sensor roll](pai-2-compression.md#rotating-the-sensor-window)
 retained the mixed schedules within a recentered 4.5 mm square at 45°.
 The guide and report queue were checked. All 13 reports remained New
-without replies. No uploads or new reports. Balance 43 credits.
+without replies. No uploads or new reports. Balance [private amount].
 
 ### Choosing a command under two deadlines
 
@@ -13145,7 +13133,7 @@ Run `python -m scripts.check_transfer_holding --select` for the
 WEB job 400 [alignment bounds](pai-2-compression.md#roll-and-centering-tolerance)
 used the archived pattern. The WEB guide and issue queue were checked.
 All 13 reports remained New without replies. No upload or new report.
-Balance 43 credits.
+Balance [private amount].
 
 ### Pickup timing under controller uncertainty
 
@@ -13170,7 +13158,7 @@ force ramps under load before using these assumed bounds. Run
 WEB job 400 [clipped spot replay](pai-2-compression.md#clipped-spots-and-bushing-identity)
 matched at both integration resolutions. The WEB guide and queue
 were checked. All 13 reports remained New without replies. No upload
-or new report. Balance 43 credits.
+or new report. Balance [private amount].
 
 ### Remaining delay at two grip settings
 
@@ -13187,7 +13175,7 @@ latency before hardware use. Run
 
 WEB job 400 [roll uncertainty](pai-2-compression.md#refitting-inspection-plans-for-roll-uncertainty)
 used the archived meshes. The public WEB guide was checked. Reports
-required sign-in. The last verified 13 pending reports and 43 credits
+required sign-in. The last verified 13 pending reports and [private amount]
 could not be refreshed. No upload or new report. Recheck after login.
 
 ### Minimum nominal force ramp
@@ -13212,7 +13200,7 @@ use. Run `python -m scripts.check_transfer_holding --uncertainty` for
 WEB job 400 [field sizing](pai-2-compression.md#sizing-the-field-for-discrepancy-detection)
 used the archived source and export. The public guide was checked.
 Sign-in remains pending. The last verified 13 pending reports and
-43 credits could not be refreshed. No upload or new report.
+[private amount] could not be refreshed. No upload or new report.
 
 ### Torque-limited gripper approach
 
@@ -13239,7 +13227,7 @@ Run `python -m scripts.check_transfer_holding --dynamics` for the
 WEB job 400 [continuous roll bounds](pai-2-compression.md#continuous-roll-under-clipping)
 matched the sampled field limits. The public guide was checked. The
 workspace still requires sign-in. The last verified 13 pending reports
-and 43 credits could not be refreshed. No upload or new report.
+and [private amount] could not be refreshed. No upload or new report.
 
 ### Motor torque required by the pickup deadline
 
@@ -13263,7 +13251,7 @@ curve and actual inertia before hardware selection. Run
 WEB job 400 [denser registration replay](pai-2-compression.md#replaying-frozen-plans-at-1681-registrations)
 required 3 µm more field width with 0° blocked. The public guide was
 checked. Sign-in remains pending. The last verified 13 pending reports
-and 43 credits could not be refreshed. No upload or new report.
+and [private amount] could not be refreshed. No upload or new report.
 
 ### Motor-side inertia at the pickup deadline
 
@@ -13290,7 +13278,7 @@ and drag before choosing hardware. Run
 WEB job 400 [field recentering](pai-2-compression.md#recentering-the-mirrored-field)
 recovered the missing guarantee on the dense grid. The public guide
 was checked. Sign-in remains pending. The last verified 13 pending
-reports and 43 credits could not be refreshed. No upload or new report.
+reports and [private amount] could not be refreshed. No upload or new report.
 
 ### Rotor, screw and jaw contributions
 
@@ -13317,7 +13305,7 @@ for the [component breakdown and timing](offset-grip-transfer-components.json).
 WEB job 400 [center drift study](pai-2-compression.md#centering-margin-at-fixed-field-widths)
 identified one passing ±4 µm candidate on the tested grid. The public
 guide was checked. Sign-in remains pending. The last verified 13 pending
-reports and 43 credits could not be refreshed. No upload or new report.
+reports and [private amount] could not be refreshed. No upload or new report.
 
 ### Screw bore and pickup time
 
@@ -13341,8 +13329,7 @@ for [all five geometric inputs and timing results](offset-grip-transfer-shaft.js
 
 WEB job 400 [expanded centering study](pai-2-compression.md#expanding-the-center-search)
 found a boundary candidate at +500 µm in X. The public guide was checked.
-Sign-in remains pending. The last verified 13 pending reports and 43
-credits could not be refreshed. No upload or new report.
+Sign-in remains pending. The last verified 13 pending reports and [private amount] could not be refreshed. No upload or new report.
 
 ### Shaft twist and timing tradeoff
 
@@ -13368,7 +13355,7 @@ fatigue require separate checks before selecting hardware. Run
 WEB job 400 [center refinement](pai-2-compression.md#refining-the-center-beyond-the-original-boundary)
 identified an interior candidate with ±453 µm modeled drift allowance.
 The public guide was checked. Sign-in remains pending. The last verified
-13 pending reports and 43 credits could not be refreshed. No upload or
+13 pending reports and [private amount] could not be refreshed. No upload or
 new report.
 
 ### Shaft bending under a center load
@@ -13397,7 +13384,7 @@ Run `python -m scripts.check_transfer_holding --bending` for the
 WEB job 400 [revised inspection plans](pai-2-compression.md#reducing-readings-at-the-refined-center)
 saved eight readings per part with 270° blocked. The public guide was
 checked. Sign-in remains pending. The last verified 13 pending reports
-and 43 credits could not be refreshed. No upload or new report.
+and [private amount] could not be refreshed. No upload or new report.
 
 ### Bore tolerance at a fixed grip command
 
@@ -13425,7 +13412,7 @@ for the [five bore ranges](offset-grip-transfer-tolerance.json).
 WEB job 400 [whole-pass loss study](pai-2-compression.md#loss-of-one-complete-inspection-pass)
 retained all baseline IDs with revised schedules. The public guide
 was checked. Sign-in remains pending. The last verified 13 pending
-reports and 43 credits could not be refreshed. No upload or new report.
+reports and [private amount] could not be refreshed. No upload or new report.
 
 ### Joint shaft diameter limits
 
@@ -13452,7 +13439,7 @@ variation in load and material remain unresolved. Run
 WEB job 400 [same-pose retry](pai-2-compression.md#retrying-a-flagged-exposure)
 reduced attempted readings under immediate outage detection. The public
 guide was checked. Sign-in remains pending. The last verified 13 pending
-reports and 43 credits could not be refreshed. No uploads or new reports.
+reports and [private amount] could not be refreshed. No uploads or new reports.
 
 ### Support compliance at the selected bore
 
@@ -13481,7 +13468,7 @@ and does not assess off-center peak displacement. Run
 WEB job 400 [delayed retry comparison](pai-2-compression.md#when-the-outage-flag-arrives-late)
 found a sensitivity to flag timing. The public guide was checked.
 Sign-in remains pending. The last verified 13 pending reports and
-43 credits could not be refreshed. No upload or new report.
+[private amount] could not be refreshed. No upload or new report.
 
 ### Off-center displacement under unequal settlement
 
@@ -13506,7 +13493,7 @@ for the [midpoint and full-span verdicts](offset-grip-transfer-supports.json).
 WEB job 400 [report timing](pai-2-compression.md#waiting-for-inspection-reports)
 compared one to three waits under a single flagged outage. The public
 guide was checked. Sign-in remains pending. The last verified 13 pending
-reports and 43 credits could not be refreshed. No upload or new report.
+reports and [private amount] could not be refreshed. No upload or new report.
 
 ### Support stiffness for a displacement limit
 
@@ -13527,7 +13514,7 @@ point step at equality.
 WEB job 400 [concurrent reporting](pai-2-compression.md#overlapping-inspection-and-reporting)
 used archived data only. The public WEB guide was checked on 2026-12-15.
 Sign-in still blocks verification of replies, job changes and balance.
-The last confirmed counts were 13 pending reports and 43 credits.
+The last confirmed counts were 13 pending reports and [private amount].
 No upload or report was submitted. Check organizer replies before retesting.
 
 ### Right support selection under stiffness variation
@@ -13548,8 +13535,7 @@ specified shortfall when selecting a nominal rating.
 
 WEB job 400 [variable inspection delays](pai-2-compression.md#when-earlier-reports-increase-travel)
 used archived plans. The guide was checked on 2026-12-15. The workspace
-still required sign-in. The last verified 13 pending reports and 43
-credits remain unconfirmed this cycle. No upload or report was submitted.
+still required sign-in. The last verified 13 pending reports and [private amount] remain unconfirmed this cycle. No upload or report was submitted.
 Review organizer replies before any service retest.
 
 ### Nominal ratings under unequal stiffness losses
@@ -13566,7 +13552,7 @@ The archived WEB job 400 [corrupt exposure study](pai-2-compression.md#rejecting
 compared two-visit confirmation against a single unflagged fault.
 The public guide was checked on 2026-12-15. Sign-in still blocks
 organizer replies and balance verification. The last verified state
-was 13 pending reports and 43 credits. No upload or report was made.
+was 13 pending reports and [private amount]. No upload or report was made.
 Review replies before retesting the service.
 
 ### When support changes cannot meet the displacement budget
@@ -13587,7 +13573,7 @@ WEB job 400 [persistent direction faults](pai-2-compression.md#when-one-directio
 left seven targets without guaranteed confirmation. Test new viewing
 directions offline before repeating the current patterns. The public
 guide was checked on 2026-12-15. Sign-in still prevents refreshing
-the last confirmed 13 pending reports and 43 credits. No upload or
+the last confirmed 13 pending reports and [private amount]. No upload or
 report was submitted. Check organizer replies before service retests.
 
 ### Transfer shaft diameter under a 60 nm reserve
@@ -13605,7 +13591,7 @@ recovered confirmation for the seven previously unresolved targets
 on both integration grids. Check field clipping at 292.5° next.
 The public guide was checked on 2026-12-15. Sign-in still blocks
 reply and credit verification. The last confirmed state was 13 pending
-reports and 43 credits. No upload or new report. Review organizer
+reports and [private amount]. No upload or new report. Review organizer
 replies before retesting the service.
 
 ### Pickup timing with the resized shaft
@@ -13624,7 +13610,7 @@ retained 13 confirmations at fixed 45° roll. Additional centering
 drift is the next control. The public WEB guide was checked on
 2026-12-15. Sign-in still blocks verification of organizer replies
 and credits. The last confirmed counts were 13 pending reports and
-43 credits. No upload or report. Review replies before service retests.
+[private amount]. No upload or report. Review replies before service retests.
 
 ### Controller delay and force ramp requirements
 
@@ -13643,7 +13629,7 @@ WEB job 400 [fifth field drift](pai-2-compression.md#centering-the-fifth-field)
 was evaluated offline. Test the cardinal fields before extending the
 bound to the full schedule. The public guide was checked on 2026-12-15.
 Sign-in still prevents verification of replies and balance. The last
-confirmed state was 13 pending reports and 43 credits. No upload or
+confirmed state was 13 pending reports and [private amount]. No upload or
 new report. Review replies before any service retest.
 
 ### Pickup deadline on a discrete controller grid
@@ -13664,7 +13650,7 @@ found an 8 µm per-axis limit at nominal roll. A wider field restored
 the 13 confirmations under the illustrative 200 µm bound. Next check
 whether revised site selection can retain the original field size.
 The public guide was checked on 2026-12-15. Sign-in still prevents
-refreshing the last confirmed 13 pending reports and 43 credits.
+refreshing the last confirmed 13 pending reports and [private amount].
 No upload or report was made. Check replies before any service retest.
 
 ### Sampling the pickup ready signal
@@ -13683,7 +13669,7 @@ WEB job 400 [moving fields](pai-2-compression.md#moving-the-field-between-visits
 retained all 13 targets with 16 visits at the original 4.5 mm side.
 Compare repositioning costs before selecting this schedule.
 The public guide was checked on 2026-12-15. Sign-in still blocks
-verification of the last confirmed 13 pending reports and 43 credits.
+verification of the last confirmed 13 pending reports and [private amount].
 No upload or new report. Check organizer replies before service retests.
 
 ### Pickup with an asynchronous controller clock
@@ -13704,7 +13690,7 @@ reduced within-angle moves from three to two for 16 visits. Include
 travel between angles in the next comparison. The public guide was
 checked on 2026-12-15. Sign-in still blocks organizer replies and
 balance verification. The last confirmed counts were 13 pending
-reports and 43 credits. No upload or new report was made. Check
+reports and [private amount]. No upload or new report was made. Check
 organizer replies before any service retest.
 
 ### Bounded controller jitter and a missed update
@@ -13724,7 +13710,7 @@ WEB job 400 [field travel](pai-2-compression.md#travel-between-inspection-direct
 compared closed routes across the five inspection angles. The next
 control should account for sensor roll and settling. The public guide
 was checked on 2026-12-15. Sign-in still blocks verification of the
-last confirmed 13 pending reports and 43 credits. No upload or new
+last confirmed 13 pending reports and [private amount]. No upload or new
 report. Check organizer replies before service retests.
 
 ### Controller period at a fixed force ramp cap
@@ -13744,7 +13730,7 @@ The offline WEB job 400 [sensor roll study](pai-2-compression.md#overlapping-fie
 found a route preference reversal at 85 ms per exposure. Check swept
 clearance before using the longer path. The public guide was checked
 on 2026-12-15. Sign-in still blocks verification of the last confirmed
-13 pending reports and 43 credits. No upload or new report. Check
+13 pending reports and [private amount]. No upload or new report. Check
 organizer replies before any service retest.
 
 ### Mechanical and timing limits on grip commands
@@ -13765,7 +13751,7 @@ found two stop-only false passes on all four routes. Test a height
 adjustment and optical working distance before reusing the routes.
 This is offline evidence for an existing mesh discrepancy. The public
 guide was checked on 2026-12-15. Sign-in still blocks verification
-of the last confirmed 13 pending reports and 43 credits. No upload
+of the last confirmed 13 pending reports and [private amount]. No upload
 or new report. Check replies before any service retest.
 
 ### Shaft stress at the command tracking limits
@@ -13786,7 +13772,7 @@ WEB job 400 [lift and range](pai-2-compression.md#head-lift-and-ranging-requirem
 used archived geometry. Next test lateral placement error before
 accepting a lift allowance. The public guide was checked on 2026-12-15.
 Sign-in still blocks verification of the last confirmed 13 pending
-reports and 43 credits. No upload or new report. Review organizer
+reports and [private amount]. No upload or new report. Review organizer
 replies before service retests.
 
 ### Transverse load capacity at the selected grip commands
@@ -13804,8 +13790,7 @@ Run `python -m scripts.check_transfer_holding --transverse` for the
 The offline WEB job 400 [lateral housing sweep](pai-2-compression.md#lateral-housing-error-across-four-trays)
 extended clearance checks to all 36 bushings. Housing tilt remains
 unmodeled. The public guide was checked on 2026-12-15. Sign-in still
-blocks verification of the last confirmed 13 pending reports and 43
-credits. No upload or new report. Review replies before service retests.
+blocks verification of the last confirmed 13 pending reports and [private amount]. No upload or new report. Review replies before service retests.
 
 ### Shaft redesign for a five percent load increase
 
@@ -13825,7 +13810,7 @@ WEB job 400 [tilt bounds](pai-2-compression.md#tilt-of-the-inspection-head)
 showed a 2° counterexample to the level-head lift. Recheck optical
 range at the raised height. The public guide was checked on 2026-12-15.
 Sign-in still blocks verification of the last confirmed 13 pending
-reports and 43 credits. No upload or new report. Review replies
+reports and [private amount]. No upload or new report. Review replies
 before any service retest.
 
 ### Mass and inertia at nine bore sizes
@@ -13844,7 +13829,7 @@ the [mass and inertia trade-off](offset-grip-transfer-lightweight.json).
 The offline WEB job 400 [raised head range](pai-2-compression.md#vertical-ranging-at-the-raised-head)
 used fixed vertical rays. Check tilted ray directions next. The
 public guide was checked on 2026-12-15. Sign-in still blocks
-verification of the last confirmed 13 pending reports and 43 credits.
+verification of the last confirmed 13 pending reports and [private amount].
 No upload or new report. Review replies before any service retest.
 
 ### Shaft selection with housing and passage limits
@@ -13864,7 +13849,7 @@ WEB job 400 [oblique rays](pai-2-compression.md#rays-attached-to-the-tilted-head
 changed individual export decisions. Check whether part-level
 confirmation survives those changes. The public guide was checked
 on 2026-12-15. Sign-in still blocks verification of the last confirmed
-13 pending reports and 43 credits. No upload or new report. Review
+13 pending reports and [private amount]. No upload or new report. Review
 organizer replies before service retests.
 
 ### Loaded shaft fit with center offsets
@@ -13884,7 +13869,7 @@ The offline WEB job 400 [part replay](pai-2-compression.md#part-confirmation-und
 lost one additional confirmation at X −2°. Check registration
 sensitivity of bushing-1-8 next. The public guide was checked on
 2026-12-15. Sign-in still prevents verification of the last confirmed
-13 pending reports and 43 credits. No upload or new report.
+13 pending reports and [private amount]. No upload or new report.
 Review replies before any service retest.
 
 ### Angular alignment of the housing and insert
@@ -13904,7 +13889,7 @@ WEB job 400 [registration replay](pai-2-compression.md#registration-sensitivity-
 found a candidate (+25, −40) µm shift. Check transfer to the original
 13 targets before adopting it. The public guide was checked on
 2026-12-15. Sign-in still prevents verification of the last confirmed
-13 pending reports and 43 credits. No upload or new report.
+13 pending reports and [private amount]. No upload or new report.
 Review organizer replies before service retests.
 
 ### Clearance at a common axial position
@@ -13923,7 +13908,7 @@ Run `python -m scripts.check_transfer_holding --span-fit` for
 WEB job 400 [offset transfer](pai-2-compression.md#transferring-the-registration-offset)
 retained all original targets. Next vary the offset between stops.
 The public guide was checked on 2026-12-15. Sign-in still blocks
-verification of the last confirmed 13 pending reports and 43 credits.
+verification of the last confirmed 13 pending reports and [private amount].
 No upload or new report. Check replies before service retests.
 
 ### Alignment limits from the combined displacement curve
@@ -13942,7 +13927,7 @@ tolerances beyond the supplied assumptions.
 WEB job 400 [independent stop errors](pai-2-compression.md#independent-registration-at-each-stop)
 retained both part lists. Test combined-axis tilt next. The public
 guide was checked on 2026-12-15. Sign-in still prevents verification
-of the last confirmed 13 pending reports and 43 credits. No upload
+of the last confirmed 13 pending reports and [private amount]. No upload
 or new report. Review replies before service retests.
 
 ### Radial eccentricity and installation clearance
@@ -13962,7 +13947,7 @@ WEB job 400 [intermediate axes](pai-2-compression.md#tilt-about-intermediate-hor
 retained all prior confirmations. Check intermediate tilt magnitudes
 next. The public guide was checked on 2026-12-15. Sign-in still
 prevents verification of the last confirmed 13 pending reports and
-43 credits. No upload or new report. Check organizer replies before
+[private amount]. No upload or new report. Check organizer replies before
 service retests.
 
 ### Joint installation tolerance
@@ -13982,7 +13967,7 @@ WEB job 400 [intermediate tilt magnitudes](pai-2-compression.md#intermediate-til
 preserved the endpoint results. Check whether a revised schedule
 can tolerate a third dropout. The public guide was checked on
 2026-12-16. Sign-in still prevents verification of the last confirmed
-13 pending reports and 43 credits. No upload or new report.
+13 pending reports and [private amount]. No upload or new report.
 Check organizer replies before any service retest.
 
 ### Mass cost of wider installation tolerances
@@ -14002,7 +13987,7 @@ Run `python -m scripts.check_transfer_holding --robust-fit` for
 WEB job 400 [third dropout recovery](pai-2-compression.md#recovering-confirmations-after-three-dropouts)
 required 22 visits for all 17 targets. Compare motion costs next.
 The public guide was checked on 2026-12-16. Sign-in still blocks
-verification of the last confirmed 13 pending reports and 43 credits.
+verification of the last confirmed 13 pending reports and [private amount].
 No upload or new report. Review replies before service retests.
 
 ### Dimensioned shaft blank for the 105 N transfer
@@ -14019,7 +14004,7 @@ WEB job 400 [recovery timing](pai-2-compression.md#cycle-time-for-third-dropout-
 added 425 ms at 85 ms per exposure. Check clearance for the alternate
 seven-stop schedule next. The public guide was checked on 2026-12-16.
 Sign-in still blocks verification of the last confirmed 13 pending
-reports and 43 credits. No upload or new report. Review replies
+reports and [private amount]. No upload or new report. Review replies
 before service retests.
 
 ### Transfer shaft solid and return clearance
@@ -14035,7 +14020,7 @@ identified one additional stationary false pass on the seven-stop plan.
 Next, isolate the return segment at bushing-2-8 and measure how much
 of its length intersects the decoded surface. The WEB guide was checked.
 Sign-in still prevents refreshing the last confirmed 13 pending reports
-and 43 credits. No new upload or report. Check replies before retesting.
+and [private amount]. No new upload or report. Check replies before retesting.
 
 ### Shaft inertia and return distance
 
@@ -14049,7 +14034,7 @@ return crosses the nominal envelope over 91.017% of travel at bushing-2-8.
 The source clears it. Next, compare a local lift with a fixed lift
 under the same nominal height assumption. The public WEB guide was
 checked. Login is still required to refresh replies and credits
-(last confirmed 13 pending and 43 credits). No upload or new report.
+(last confirmed 13 pending and [private amount]). No upload or new report.
 
 ### Hollow shaft visualization and local return lift
 
@@ -14062,7 +14047,7 @@ The [offline job 400 comparison](pai-2-compression.md#fixed-and-local-return-lif
 found that local lift reduces mean height but preserves the peak demand
 of 272 µm. Next, evaluate transition costs including both endpoints.
 The WEB guide was reviewed. Sign-in still blocks checking responses and
-balance (last confirmed 13 pending and 43 credits). No upload or report.
+balance (last confirmed 13 pending and [private amount]). No upload or report.
 
 ### Compound shaft collision geometry and endpoint timing
 
@@ -14077,7 +14062,7 @@ gives 502.650 ms for fixed lift and 633.705 ms for the quickest local
 profile. Next, evaluate whether a continuous ramp can remove the
 intermediate stops while preserving the reserve. The WEB guide was
 reviewed. Sign-in still prevents checking replies and balance (last
-confirmed 13 pending and 43 credits). No upload or report.
+confirmed 13 pending and [private amount]). No upload or report.
 
 ### Collision accuracy and overlapping return motion
 
@@ -14089,7 +14074,7 @@ For the [job 400 return](pai-2-compression.md#overlapping-lift-and-return),
 overlap reduces nominal time by 154.544 ms. The 4 ms lead and 23 ms
 tail leave little clearance margin. Next, bound sensitivity to relative
 axis timing errors. WEB guide checked. Sign-in still blocks a refresh
-of the last confirmed 13 pending reports and 43 credits. No upload
+of the last confirmed 13 pending reports and [private amount]. No upload
 or new report.
 
 ### Diameter tolerances and relative axis timing
@@ -14104,7 +14089,7 @@ found a negative sampled gap with 40 ms vertical advance. Adding 5 ms
 to both lead and tail covers a constant ±5 ms shift in this model.
 Next, combine timing uncertainty with vertical tracking error. WEB
 guide reviewed. Sign-in still prevents refreshing the last confirmed
-13 pending reports and 43 credits. No upload or report.
+13 pending reports and [private amount]. No upload or report.
 
 ### Parallel shaft displacement and combined tracking error
 
@@ -14118,7 +14103,7 @@ a 52 µm lift bias preserves the 348.105 ms schedule under 50 µm
 downward error and ±5 ms phase uncertainty. Next, account for
 handoff to the preceding leg at the increased endpoint height.
 WEB guide checked. Sign-in still blocks replies and credit checks
-(last confirmed 13 pending and 43 credits). No upload or report.
+(last confirmed 13 pending and [private amount]). No upload or report.
 
 ### Midpoint tilt and final approach
 
@@ -14132,7 +14117,7 @@ favors the 322 µm peak across three schedules. It takes 521.351 ms
 including the final approach and home reset. Next, check the final
 view's range requirements at the changed working heights. WEB guide
 checked. Sign-in still prevents checking replies and balance (last
-confirmed 13 pending and 43 credits). No upload or report.
+confirmed 13 pending and [private amount]). No upload or report.
 
 ### Static shaft bow and final exposure range
 
@@ -14144,7 +14129,7 @@ The [final exposure](pai-2-compression.md#range-at-the-final-exposure)
 requires a common 174 to 489 µm spot-mean interval at level. Next,
 check individual ray extrema and compare with the mean bounds. WEB
 guide checked. Login still blocks refreshing the last confirmed 13
-pending reports and 43 credits. No upload or report.
+pending reports and [private amount]. No upload or report.
 
 ### Radial fit from collision boxes and individual ray range
 
@@ -14158,7 +14143,7 @@ The [job 400 ray study](pai-2-compression.md#individual-rays-at-the-final-exposu
 requires a common 174 to 491 µm interval. Next, test for extrema between
 rays by clipping projected surface triangles at the spot boundaries.
 The guide was checked. WEB sign-in still blocks refreshing the last
-confirmed 13 pending reports and 43 credits. No upload or new report.
+confirmed 13 pending reports and [private amount]. No upload or new report.
 
 ### Shaft end clearance and continuous spot coverage
 
@@ -14171,7 +14156,7 @@ nominal placement from feasibility after repositioning.
 confirmed the 174 to 491 µm interval. Next, test range sensitivity
 to small head tilt while checking underside clearance. WEB guide
 reviewed. Sign-in still blocks verification of the last confirmed
-13 pending reports and 43 credits. No upload or new report.
+13 pending reports and [private amount]. No upload or new report.
 
 ### Discrete shaft positioning and exposure tilt
 
@@ -14183,7 +14168,7 @@ command retains 13.735 µm beyond the required clearance at each end.
 reduced the minimum decoded clearance to 64.404 µm at 0.5°. Next,
 size the lift correction and recheck the ray interval after moving
 the head. WEB guide reviewed. Sign-in still blocks refreshing the
-last confirmed 13 pending reports and 43 credits. No upload or report.
+last confirmed 13 pending reports and [private amount]. No upload or report.
 
 ### Axial stroke feasibility and exposure correction
 
@@ -14196,7 +14181,7 @@ The [job 400 exposure correction](pai-2-compression.md#vertical-correction-for-t
 needs 36 µm of additional lift for the decoded pose set. Next, check
 the corrected final approach under the same tilt conditions. WEB
 guide reviewed. Sign-in still blocks refreshing the last confirmed
-13 pending reports and 43 credits. No upload or new report.
+13 pending reports and [private amount]. No upload or new report.
 
 ### End-stop sizing and corrected approach
 
@@ -14209,7 +14194,7 @@ The [job 400 tilted approach](pai-2-compression.md#tilted-final-approach)
 requires 428 µm decoded standoff across 99 tested conditions. Next,
 check the preceding exposure and the sensor range at this height.
 The WEB guide was reviewed. Sign-in still blocks verification of
-the last confirmed 13 pending reports and 43 credits. No upload or report.
+the last confirmed 13 pending reports and [private amount]. No upload or report.
 
 ### Discrete end-stop adjustments and paired exposures
 
@@ -14221,7 +14206,7 @@ The [job 400 paired views](pai-2-compression.md#range-across-the-final-two-expos
 require 154 to 560 µm across the tested poses. Site 5 controls the
 far limit. Next, quantify the effect of omitting it on reliable
 outlier counts. WEB guide checked. Sign-in still prevents refreshing
-the last confirmed 13 pending reports and 43 credits. No upload or report.
+the last confirmed 13 pending reports and [private amount]. No upload or report.
 
 ### Machining uncertainty and range-limiting site
 
@@ -14234,7 +14219,7 @@ The [site omission study](pai-2-compression.md#omitting-the-far-range-site)
 lost two of eleven decoded confirmations at the archived height.
 Next, check whether reallocating the same 17 exposures can restore
 them without site 5 at that stop. WEB guide reviewed. Sign-in still
-blocks refreshing the last confirmed 13 pending reports and 43 credits.
+blocks refreshing the last confirmed 13 pending reports and [private amount].
 No new upload or report.
 
 ### Pocket plane location and exposure reallocation
@@ -14248,7 +14233,7 @@ The [job 400 reallocation](pai-2-compression.md#recovering-the-same-eleven-targe
 restores eleven archived targets in 18 exposures. Next, replay the
 six-stop approach for clearance before applying lower working heights.
 The WEB guide was checked. Sign-in still prevents checking replies
-and balance (last confirmed 13 pending and 43 credits). No upload or report.
+and balance (last confirmed 13 pending and [private amount]). No upload or report.
 
 ### Mating diameter limits and six-stop approach
 
@@ -14261,7 +14246,7 @@ The [job 400 recovery approach](pai-2-compression.md#six-stop-approach-across-fo
 clears all 36 positions at 931 µm for the sampled tilts through
 0.5°. Next, extend the sweep to the archived 2° envelope. WEB guide
 checked. Sign-in still prevents refreshing the last confirmed 13
-pending reports and 43 credits. No upload or report.
+pending reports and [private amount]. No upload or report.
 
 ### Mating-axis displacement and two-degree approach
 
@@ -14274,7 +14259,7 @@ The [extended job 400 sweep](pai-2-compression.md#six-stop-approach-through-two-
 passes at 931 µm. Next, check the other segments of both motion
 orders against the continuous clearance bound. WEB guide reviewed.
 Sign-in still blocks refreshing the last confirmed 13 pending
-reports and 43 credits. No upload or report.
+reports and [private amount]. No upload or report.
 
 ### Mating-axis tilt and closed circuits
 
@@ -14287,7 +14272,7 @@ The [job 400 closed circuits](pai-2-compression.md#complete-six-stop-circuits)
 leave 0.704 µm beyond the modeled reserve at 931 µm. Next, isolate
 the limiting feature and compare the conservative estimate with a
 realizable tilted pose. Guide checked. WEB login still blocks a refresh
-of the last confirmed 13 pending reports and 43 credits. No upload or report.
+of the last confirmed 13 pending reports and [private amount]. No upload or report.
 
 ### Angular limits and a limiting inspection pose
 
@@ -14299,8 +14284,7 @@ and its next larger floating-point value.
 The [job 400 corner pose](pai-2-compression.md#corner-pose-at-the-clearance-threshold)
 misses the reserve at 930 µm. Next, constrain yaw to the scheduled
 motion and compare both orders. WEB guide checked. Sign-in still
-prevents refreshing the last confirmed 13 pending reports and 43
-credits. No upload or report.
+prevents refreshing the last confirmed 13 pending reports and [private amount]. No upload or report.
 
 ### Pivot placement and scheduled yaw
 
@@ -14314,7 +14298,7 @@ did not reproduce the free-yaw deficit at the same point. Next,
 bound the concurrent third leg between samples and during the
 remaining rotation. WEB guide reviewed. Chrome reconnected but
 sign-in still prevents checking the last confirmed 13 pending
-reports and 43 credits. No upload or report.
+reports and [private amount]. No upload or report.
 
 ### Common mounting interval and continuous roll
 
@@ -14326,7 +14310,7 @@ The [continuous third-leg comparison](pai-2-compression.md#continuous-simultaneo
 bounds the decoded minimum above 152.802 µm. Next, vary the tilt
 direction and lateral drift before reducing the whole-route allowance.
 The WEB guide was checked. Sign-in still blocks refreshing the last
-confirmed 13 pending reports and 43 credits. No upload or report.
+confirmed 13 pending reports and [private amount]. No upload or report.
 
 ### Mounting grid and scheduled clearance under drift
 
@@ -14338,7 +14322,7 @@ The [scheduled third leg](pai-2-compression.md#scheduled-clearance-with-tilt-and
 retains 0.934 µm beyond the modeled reserve during translation.
 Next, test whether the same bound holds during the two serial orders.
 Guide checked. WEB sign-in still blocks refreshing the last confirmed
-13 pending reports and 43 credits. No upload or report.
+13 pending reports and [private amount]. No upload or report.
 
 ### Mounting exclusions and motion order
 
@@ -14350,7 +14334,7 @@ The [job 400 circuit comparison](pai-2-compression.md#motion-order-and-drift-on-
 leaves one unresolved translate-first leg at 930 µm. Next, tighten
 the corner enclosure or construct a feasible failing pose. WEB guide
 checked. Sign-in still blocks refreshing the last confirmed 13 pending
-reports and 43 credits. No upload or report.
+reports and [private amount]. No upload or report.
 
 ### Bracket footprint and refined inspection corners
 
@@ -14362,7 +14346,7 @@ The [refined corner calculation](pai-2-compression.md#resolving-the-translate-fi
 closes the scheduled translate-first case at 930 µm. Next, assess
 sensitivity to yaw tracking uncertainty. WEB guide reviewed. Sign-in
 still blocks refreshing the last confirmed 13 pending reports and
-43 credits. No upload or report.
+[private amount]. No upload or report.
 
 ### Bracket service clearance and yaw sensitivity
 
@@ -14375,7 +14359,7 @@ finds a 930 µm reserve violation at +0.15° yaw error inside the drift
 budget. Retain the 931 µm arbitrary-yaw control. Next, check whether
 rotation before translation is less sensitive to the same errors.
 WEB guide reviewed. Sign-in still blocks refreshing the last confirmed
-13 pending reports and 43 credits. No upload or report.
+13 pending reports and [private amount]. No upload or report.
 
 ### Maximum service gap and motion order
 
@@ -14388,7 +14372,7 @@ The [offline job 400 comparison](pai-2-compression.md#motion-order-under-yaw-err
 raises the decoded third-leg gap from 99.801 to 230.984 µm by rotating
 first. Next, check outlier confirmation under yaw error before adopting
 the 930 µm route. WEB guide reviewed. Sign-in prevents checking replies
-and refreshing the last observed 13 pending reports and 43 credits.
+and refreshing the last observed 13 pending reports and [private amount].
 No upload, credit use or report. Six regression suites passed (431 tests).
 
 ### Pivot placement tolerance and yaw-dependent inspection
@@ -14403,7 +14387,7 @@ errors. Bushing-2-5 loses four readings at −1° and −5°. Next, isolate
 the affected 180° view and test vertical shifts before revising the
 931 µm control. WEB guide reviewed. Sign-in still blocks checking
 replies and refreshing the last observed 13 pending reports and
-43 credits. No upload, report or credit use.
+[private amount]. No upload, report or credit use.
 
 ### Shop tolerance selection and height reference
 
@@ -14416,7 +14400,7 @@ isolates a loss of both outliers at one full-scene pose when a
 50 µm lift goes uncorrected. Next, quantify how much residual
 height error the six-stop decision can tolerate. WEB guide checked.
 Sign-in still blocks replies and a refresh of the last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Worst mounting error and six-stop height budget
 
@@ -14429,7 +14413,7 @@ requires 20 exposures at 1 µm independent residual error. At 2 µm
 the current six stops cannot confirm bushing-2-1. Next, test whether
 one of the two unused stops restores coverage. WEB guide checked.
 Sign-in still blocks a refresh of the last observed 13 pending
-reports and 43 credits. No upload, report or credit use.
+reports and [private amount]. No upload, report or credit use.
 
 ### Bracket manufacturing allowances and inspection stop relocation
 
@@ -14442,7 +14426,7 @@ restores all eleven decoded confirmations at 2 µm independent residual
 error by moving the 0° stop from −750 to −1000 µm. Next, check travel
 and clearance at the changed stop before adopting the schedule.
 WEB guide checked. Sign-in prevents checking replies and refreshing
-the last observed 13 pending reports and 43 credits. No upload,
+the last observed 13 pending reports and [private amount]. No upload,
 report or credit use.
 
 ### Channel installation tolerances and relocated circuit
@@ -14456,7 +14440,7 @@ retains the reserve at 36 positions with simultaneous starts and
 adds 6.742 ms per position at equal exposure count. Next, check
 full-scene occlusion at the new stop against the isolated-target
 readings. WEB guide reviewed. Sign-in prevents refreshing the last
-observed 13 pending reports and 43 credits. No upload, report or
+observed 13 pending reports and [private amount]. No upload, report or
 credit use.
 
 ### Channel tolerance limits and first returns
@@ -14469,7 +14453,7 @@ The [job 400 scene comparison](pai-2-compression.md#first-returns-at-the-relocat
 found no changed depths in 11,205,810 paired rays. Next, verify
 the remaining five stops under the same scene comparison. WEB guide
 reviewed. Sign-in prevents refreshing the last observed 13 pending
-reports and 43 credits. No upload, report or credit use.
+reports and [private amount]. No upload, report or credit use.
 
 ### Joint shop tolerances and six-stop scene comparison
 
@@ -14482,7 +14466,7 @@ found zero depth changes from surrounding geometry across 62,752,536
 paired rays. Next, isolate the effects of shared height bias versus
 independent errors on the six-stop decision. WEB guide checked.
 Sign-in prevents refreshing the last observed 13 pending reports
-and 43 credits. No upload, report or credit use.
+and [private amount]. No upload, report or credit use.
 
 ### Service margins and signed reconstruction bias
 
@@ -14495,7 +14479,7 @@ loses one target at +3 µm and none at −3 µm. A shared bias can
 restore confirmations as its magnitude grows. Next, locate the
 first losses between integer samples using signed threshold events.
 WEB guide reviewed. Sign-in prevents refreshing the last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Additional service margin and continuous bias thresholds
 
@@ -14509,7 +14493,7 @@ finds the nearest losses at −9.438886 and +2.647032 µm on the sampled
 poses. Next, assess whether reallocating the twenty exposures widens
 the bias interval without moving the stops. WEB guide checked.
 Sign-in still prevents refreshing the last observed 13 pending reports
-and 43 credits. No upload, report or credit use.
+and [private amount]. No upload, report or credit use.
 
 ### Maximum extra clearance and fixed-stop exposure limits
 
@@ -14523,7 +14507,7 @@ finds only one of 11,628 allocations reaches both nearest bias limits.
 Repeats cannot extend either limit. Next, screen a new viewing direction
 for both limiting bushings before increasing exposure count. WEB guide
 checked. Sign-in prevents refreshing the last observed 13 pending reports
-and 43 credits. No upload, report or credit use.
+and [private amount]. No upload, report or credit use.
 
 ### Angular headroom at shop mounts and a sixth direction
 
@@ -14536,7 +14520,7 @@ The [job 400 direction screen](pai-2-compression.md#screening-a-sixth-inspection
 retains 54 of 243 candidates on the two limiting bushings. Next,
 evaluate 303.75°/+1000 µm across all eleven targets at a fixed
 twenty-exposure budget. WEB guide reviewed. Sign-in prevents
-refreshing the last observed 13 pending reports and 43 credits.
+refreshing the last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Joint angular requirement and five-stop candidate
@@ -14551,7 +14535,7 @@ retains all eleven targets under 10 µm independent error with twenty
 exposures. Next, check the new 303.75° stop for full-scene occlusion
 and replan the closed route before using these timings. WEB guide
 checked. Sign-in prevents refreshing the last observed 13 pending
-reports and 43 credits. No upload, report or credit use.
+reports and [private amount]. No upload, report or credit use.
 
 ### Alignment-constrained service gap and five-stop circuit
 
@@ -14566,7 +14550,7 @@ reserve across 36 positions with simultaneous starts. It costs
 168.949 ms more per position. Next, compare travel across the twelve
 equally robust allocations before selecting a route. WEB guide checked.
 Sign-in prevents refreshing the last observed 13 pending reports and
-43 credits. No upload, report or credit use.
+[private amount]. No upload, report or credit use.
 
 ### Mounting datum shift and travel at equal robustness
 
@@ -14580,7 +14564,7 @@ finds a 3.949 ms modeled advantage for nineteen exposures across six
 stops. Next, check how axis speed and settling assumptions affect the
 choice between this route and the five-stop plan. WEB guide reviewed.
 Sign-in prevents refreshing the last observed 13 pending reports and
-43 credits. No upload, report or credit use.
+[private amount]. No upload, report or credit use.
 
 ### Reserved mounting datum error and schedule sensitivity
 
@@ -14593,7 +14577,7 @@ The [job 400 timing sweep](pai-2-compression.md#route-choice-under-motion-and-se
 finds a 13.949442 ms settling crossover at baseline speed. Next,
 verify the fixed five-stop circuit's clearance across the sampled
 motion profiles. WEB guide checked. Sign-in prevents refreshing the
-last observed 13 pending reports and 43 credits. No upload, report
+last observed 13 pending reports and [private amount]. No upload, report
 or credit use.
 
 ### Total datum allowance and concurrent profile clearance
@@ -14609,7 +14593,7 @@ retains 0.934 µm beyond the reserve for both fixed orders across
 27 profiles each. Next, test the alternative orders selected by
 the timing sweep before treating their modeled gains as feasible.
 WEB guide reviewed. Sign-in prevents refreshing the last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Datum trade-offs and alternate-order clearance loss
 
@@ -14622,7 +14606,7 @@ misses the reserve by 0.220 µm at one permitted pose in the eight
 remaining timing scenarios. Keep the fixed five-stop fallback there.
 Next, rank other feasible orders at the two affected motion profiles.
 WEB guide checked. Sign-in prevents refreshing the last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Offered datum grades and direction-dependent clearance
 
@@ -14635,7 +14619,7 @@ preserves the fastest modeled time in all eight affected scenarios.
 Its decoded witness gap is 238.716 µm. Next, check sensitivity to
 relative start delay between translation and roll on the reversed leg.
 WEB guide reviewed. Sign-in prevents refreshing the last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Required datum grades and roll launch timing
 
@@ -14648,7 +14632,7 @@ simultaneous finishes recreate a 99.780 µm decoded gap without
 saving time. Retain simultaneous starts. Next, isolate the first
 attainable reserve violation above the conservative lead bound.
 WEB guide reviewed. Sign-in prevents refreshing the last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Grade rejection diagnostics and first roll-lead loss
 
@@ -14661,7 +14645,7 @@ The [job 400 lead bounds](pai-2-compression.md#bounding-the-first-reserve-loss)
 narrow the first possible shortfall to less than 3.4 ms for each
 speed. Next, separate the contributions of lateral and yaw error
 to this witness. WEB guide checked. Sign-in prevents refreshing
-the last observed 13 pending reports and 43 credits. No upload,
+the last observed 13 pending reports and [private amount]. No upload,
 report or credit use.
 
 ### Single-tolerance alternatives and launch error controls
@@ -14675,7 +14659,7 @@ In the [job 400 paired controls](pai-2-compression.md#isolating-the-launch-error
 only combined X, Z and yaw error misses the reserve at the witness.
 Next, test whether reducing the yaw budget protects the entire leg
 under the same lateral drift. WEB guide reviewed. Sign-in prevents
-refreshing the last observed 13 pending reports and 43 credits.
+refreshing the last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Joint tolerance recovery and yaw budget
@@ -14690,7 +14674,7 @@ bounds the entire reversed leg at the earlier failing leads for
 as roll lead grows. Next, determine whether the ±4.9° case at the
 previous leads can be resolved by tighter corner bounds. WEB guide
 checked. Sign-in prevents refreshing the last observed 13 pending
-reports and 43 credits. No upload, report or credit use.
+reports and [private amount]. No upload, report or credit use.
 
 ### Drawing changes and corner enclosure
 
@@ -14702,7 +14686,7 @@ The [job 400 corner enclosure](pai-2-compression.md#resolving-the-49-degree-trac
 resolves the ±4.9° budget at both prior leads. Next, locate the
 remaining transition between 4.9° and 5° at the fixed leads.
 WEB guide checked. Sign-in prevents refreshing the last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Largest drawing change and fixed-lead tracking bracket
 
@@ -14715,7 +14699,7 @@ narrows the model transition to 0.006°. The failing pose misses
 by only 1.9 nm. Next, compare the decision with the mesh coordinate
 quantization scale before interpreting the boundary. WEB guide
 checked. Sign-in prevents refreshing the last observed 13 pending
-reports and 43 credits. No upload, report or credit use.
+reports and [private amount]. No upload, report or credit use.
 
 ### Drawing revision limits and coordinate sensitivity
 
@@ -14729,7 +14713,7 @@ finds the +4.954° decision sensitive to one binary32 Y step.
 The earlier +5° witness remains below 100 µm for all 27 variants.
 Next, check whether a coherent shift of the full bushing yields
 the same conclusion. WEB guide checked. Sign-in prevents refreshing
-the last observed 13 pending reports and 43 credits. No upload,
+the last observed 13 pending reports and [private amount]. No upload,
 report or credit use.
 
 ### Minimum revision limits and rigid bushing placement
@@ -14745,7 +14729,7 @@ passing downward sample took four steps. Next compare matched source
 and decoded placements to separate common alignment sensitivity from
 a differential gap change. Chrome access unavailable in this chat.
 Guide changes, replies, jobs and balance remain unverified since the
-last observation of 13 pending reports and 43 credits. Offline only.
+last observation of 13 pending reports and [private amount]. Offline only.
 No submission or credit use.
 
 ### Matched placement and drawing margin comparison
@@ -14761,7 +14745,7 @@ show a 583.005–583.226 µm reduction in gap across 11 samples.
 Next isolate which contact surface controls the largest difference
 by comparing top and side faces at the same pose. Chrome unavailable.
 Guide, replies and credits could not be refreshed. Last recorded
-13 pending reports and 43 credits. No upload, report or spending.
+13 pending reports and [private amount]. No upload, report or spending.
 
 ### Axis drift and bushing rim witnesses
 
@@ -14776,7 +14760,7 @@ The cap reproduces the scene minimum in every sample. Next assess
 whether a localized rim change can alter an inspection depth image
 at the existing camera resolution. Chrome remains inaccessible.
 Guide updates and replies remain unchecked. Last observed 13 pending
-reports and 43 credits. No upload, report or credit use.
+reports and [private amount]. No upload, report or credit use.
 
 ### Radial fit and overhead rim sampling
 
@@ -14790,7 +14774,7 @@ The [job 400 depth replay](pai-2-compression.md#overhead-depth-at-the-bushing-ri
 finds at least two source cap samples rising over 0.5 mm at all
 16 grid phases. Next identify the surfaces behind the five larger
 off-cap peaks. Chrome unavailable. No guide or reply refresh.
-Last observed 13 pending reports and 43 credits. No new WEB job,
+Last observed 13 pending reports and [private amount]. No new WEB job,
 report or credit use.
 
 ### Mating diameter recovery and first-hit attribution
@@ -14807,7 +14791,7 @@ within 21 µm of the source first hit. Next measure how much of
 the pixel footprint the steep face occupies before interpreting
 the single-ray extremes. Chrome unavailable. Guide, replies and
 credits remain unchecked since the last 13 pending reports and
-43 credits. No upload, report or spending.
+[private amount]. No upload, report or spending.
 
 ### Discrete diameters and pixel area
 
@@ -14822,7 +14806,7 @@ places face 264 over 8.11–39.93% of each selected pixel. At
 128 × 128 sampling, 12.66–19.94% of rays per pixel show a rise
 above 25 mm. Next test the sensitivity of the depth statistic
 to the chosen pixel aggregation rule. Chrome unavailable.
-Last recorded 13 pending reports and 43 credits. No guide or
+Last recorded 13 pending reports and [private amount]. No guide or
 reply refresh, upload, report or credit use.
 
 ### Added radial reserve and depth aggregation order
@@ -14838,7 +14822,7 @@ show a 26.016–31.402 mm shift of independently computed medians
 at 128 × 128 sampling. The median paired shift stays within 16 µm.
 Next check how often this layer change occurs outside the five
 selected maxima. Chrome unavailable. Guide and replies unchecked.
-Last observed 13 pending reports and 43 credits. No WEB upload,
+Last observed 13 pending reports and [private amount]. No WEB upload,
 report or credit use.
 
 ### Mating pin bending and neighborhood depth changes
@@ -14855,7 +14839,7 @@ has 14 further median crossings among 792 other centers, including
 11 downward changes. Both finer grids identify the same 19 locations
 overall. Next isolate the reverse crossings with a cross-section.
 Chrome unavailable. Guide and replies remain unchecked. Last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Pin load bounds and downward transitions
 
@@ -14870,7 +14854,7 @@ place all eleven reverse transitions on opposite sides of the
 pixel center in the two meshes. Next check whether the effect
 persists across other bushing sites with the same camera settings.
 Chrome unavailable. No guide or reply refresh. Last observed 13
-pending reports and 43 credits. No upload, report or credit use.
+pending reports and [private amount]. No upload, report or credit use.
 
 ### Bending-limited clearance and cross-site depth replay
 
@@ -14886,7 +14870,7 @@ shows downward crossings on 22 of 35 other sites. Of 385
 overlapping footprints, 142 drop by more than 25 mm. Next check
 a mirrored rim pattern to assess orientation dependence. Chrome
 unavailable. Guide and replies remain unchecked. Last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Installed support span and opposite rim inspection
 
@@ -14902,7 +14886,7 @@ for 30 of 35 comparison bushings. Nine show changes on both sides.
 Next rotate the strips by 90 degrees to inspect the five other
 sites under the same geometry and threshold. Chrome unavailable.
 Guide and replies unchecked. Last observed 13 pending reports
-and 43 credits. No new upload, report or credit use.
+and [private amount]. No new upload, report or credit use.
 
 ### Installed spacing tolerance and quarter-turn inspection
 
@@ -14916,7 +14900,7 @@ Next evaluate sensitivity to support compliance.
 adds four sites for 34 of 35 comparison bushings. Next use
 bushing-1-3 as a negative control and compare its height margins
 against the crossing sites. Chrome unavailable. Guide and replies
-unchecked. Last observed 13 pending reports and 43 credits.
+unchecked. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Elastic supports and a non-crossing depth control
@@ -14932,7 +14916,7 @@ has an 11.197 mm median drop despite zero threshold crossings.
 At 512 × 512 it drops 11.181 mm. Next compare the sensitivity
 of this location to lateral camera registration. Chrome unavailable.
 Guide and replies unchecked. Last observed 13 pending reports
-and 43 credits. No upload, report or credit use.
+and [private amount]. No upload, report or credit use.
 
 ### Support stiffness requirement and camera registration
 
@@ -14947,7 +14931,7 @@ changes the sign of the median difference between +1 and +2 µm
 in X. The source switches layers. Next compare a fixed interior
 footprint away from the rim as a control. Chrome unavailable.
 Guide and replies unchecked. Last observed 13 pending reports
-and 43 credits. No upload, report or credit use.
+and [private amount]. No upload, report or credit use.
 
 ### Unequal supports and flat surface controls
 
@@ -14961,8 +14945,7 @@ against the midpoint criterion.
 show 1.239 µm variation at the cap and zero at the flange, despite
 a 17.822 µm flange bias. Next check whether the flat surface bias
 is consistent across the other sites. Chrome unavailable. Guide
-and replies unchecked. Last observed 13 pending reports and 43
-credits. No upload, report or credit use.
+and replies unchecked. Last observed 13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Off-center displacement and bushing step height
 
@@ -14975,7 +14958,7 @@ Next size the allowable load to the entire span.
 show more than 100 µm of absolute change at 15 of 36 sites.
 Next compare opposite-side steps to separate tilt from a common
 step change. Chrome unavailable. Guide and replies unchecked.
-Last observed 13 pending reports and 43 credits. No upload,
+Last observed 13 pending reports and [private amount]. No upload,
 report or credit use.
 
 ### Whole-span load and opposing step measurements
@@ -14989,7 +14972,7 @@ whole-span check to the installed support spacing endpoints.
 show changes above 100 µm in magnitude on at least one side at
 25 of 36 sites. Next measure the perpendicular pair to check the
 linear gradient hypothesis. Chrome unavailable. Guide and replies
-unchecked. Last observed 13 pending reports and 43 credits.
+unchecked. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Whole-span spacing and four-direction height model
@@ -15003,7 +14986,7 @@ the peak criterion to pin diameter and clearance selection.
 leaves over 100 µm of residual at seven of 36 sites. Next test
 the fitted model on diagonal positions held out of the fit.
 Chrome unavailable. Guide and replies unchecked. Last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Whole-span diameter selection and held-out step prediction
 
@@ -15017,7 +15000,7 @@ have 166.867 µm mean absolute error against 137.248 µm for zero
 change. Next evaluate whether direct eight-direction sampling
 changes the observed worst step relative to four directions.
 Chrome unavailable. Guide and replies unchecked. Last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Installed-span reserve and directional coverage
 
@@ -15032,7 +15015,7 @@ finds one more site above 100 µm and 13 larger peaks when expanding
 from four to eight directions. Next check intermediate angles on
 the site with the greatest shortfall. Chrome unavailable. Guide
 and replies unchecked. Last observed 13 pending reports and
-43 credits. No upload, report or credit use.
+[private amount]. No upload, report or credit use.
 
 ### Integrated reserve design and angular sampling
 
@@ -15047,7 +15030,7 @@ finds a 637.298 µm decrease at 314°. Four of 45 eight-direction
 starts recover at least 95% of that magnitude. Next check the
 local extremum at finer angular spacing and a second sample pitch.
 Chrome unavailable. Guide and replies unchecked. Last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Registration allowance and local step refinement
 
@@ -15062,7 +15045,7 @@ shows a 642.343 µm decrease at 314.35° for the original pitch.
 The decrease at 314° exceeds 600 µm for all three widths.
 Next isolate the contribution of the cap and flange at this angle.
 Chrome unavailable. No new organizer email found. Guide and WEB
-replies unchecked. Last observed 13 pending reports and 43 credits.
+replies unchecked. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Installed load margin and signed surface changes
@@ -15077,7 +15060,7 @@ reconstructed 243 step changes. At 314.35° and 500 µm width the cap
 fell 281.836 µm and the flange rose 360.507 µm. Next compare a local
 plane fit with the median to test sensitivity to facet slope.
 Chrome unavailable. Guide, replies and fixes unchecked. Last observed
-13 pending reports and 43 credits. No upload, report or credit use.
+13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Static load reserve and depth estimator sensitivity
 
@@ -15090,7 +15073,7 @@ The offline [job 400 plane fits](pai-2-compression.md#plane-fit-sensitivity)
 give 593.729 µm loss at 314° and 1 mm width versus 611.049 µm by
 median. Next quantify the angular range of threshold disagreement.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Fixed spacing and angular disagreement
@@ -15105,7 +15088,7 @@ found 0, 4 and 17 differing decisions per 81 angles at 600 µm for
 0.25, 0.50 and 1.00 mm footprints. Next check how a bounded camera
 orientation error affects a nominal 314° inspection.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Single support replacement and inspection placement
@@ -15120,7 +15103,7 @@ selects 314.45° for a ±0.25° sampling window. The smallest loss
 is 600.550 µm across six width and estimator combinations.
 Next test the selected window on interleaved angles without reselection.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Supplier allowance and interleaved inspection
@@ -15136,7 +15119,7 @@ only the lower angle falls below 600 µm. Doubling ray density on
 each axis preserves the 1 mm plane decisions. Next test transfer of
 the frozen inspection coordinates to other bushings without tuning.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Discrete support ratings and site transfer
@@ -15152,7 +15135,7 @@ reproduced the selected site and measured 35 other bushings at
 fixed-angle screening with the existing eight directions to quantify
 missed local changes at a range of thresholds.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Combined support uncertainty and directional loss screening
@@ -15167,7 +15150,7 @@ found that the 314.45° sample misses 20 of 28 sites at 200 µm.
 Five added directions recover all 28. Next check whether a reduced
 pattern selected on three rows transfers to the fourth bushing row.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Retained support limits and tray validation
@@ -15183,7 +15166,7 @@ recover 28 of 28 flags. At 100 and 300 µm the selected patterns
 miss four and one respectively. Next evaluate the frozen five
 directions against intermediate azimuths on the same mesh.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Off-center loads and intermediate inspection angles
@@ -15199,7 +15182,7 @@ added 288 observations. At 200 µm the sixteen directions flag 31
 sites versus 28 for both earlier sets. Next check whether a reduced
 pattern still transfers across trays using the sixteen-direction reference.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Load position interval and dense tray validation
@@ -15215,7 +15198,7 @@ recovered 26 of 31 reference flags at 200 µm. The tray 3 holdout
 missed two to six sites across tied minimum patterns. Next measure
 the effect of adding redundancy to the direction selection criterion.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Adaptive interval checks and redundant directions
@@ -15230,7 +15213,7 @@ recovers 29 of 31 sites at 200 µm with 10 to 12 directions.
 Both misses occur on tray 0. Next compare fixed, evenly spaced
 patterns at matched inspection cost to separate count from selection.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Range-based catalog selection and matched direction counts
@@ -15246,7 +15229,7 @@ at 200 µm recovered 27 to 31 sites over rotations. The zero-phase
 pattern matched the selected 29 of 31. Next evaluate the severity
 of missed losses at matched counts, including the worst missed site.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Shared refinement budget and missed loss magnitude
@@ -15262,7 +15245,7 @@ largest missed losses are 239.565 and 288.031 µm for selected and
 zero-phase patterns. Next test whether a second archived workcell
 offers independent comparable geometry before tuning any angle.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Displacement headroom and isolated bushing control
@@ -15278,7 +15261,7 @@ shows 17.313 µm maximum loss versus 340.032 µm in job 400 on the same
 part. Keep the inspection pattern frozen. Next assess the existing
 triangle-count controls for a matched-budget step comparison.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Required displacement headroom and matched step controls
@@ -15294,7 +15277,7 @@ control targeting 814 returned 1,126 and increased the step by
 993 to 2,384 µm. Next combine step error and bore clearance for
 the same local and WEB outputs to evaluate the design trade-off.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Continuous load bounds and joint geometry checks
@@ -15309,7 +15292,7 @@ shows interference at 814 profile faces despite zero sampled step error.
 The first clear profile in the sweep has 1,534 faces. Next check how
 much transverse pin misalignment that profile tolerates.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Refined capacity bounds and two-axis alignment
@@ -15324,7 +15307,7 @@ finds a 5.631 µm passing half-width for the local 1,534-face profile
 versus 12.011 µm for the source. Next evaluate the minimum profile
 size that retains ±6 µm of position tolerance on both axes.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Target capacity precision and profile selection
@@ -15340,7 +15323,7 @@ retains 93 meridians for ±6 µm placement, with just 0.101 µm radial
 clearance. Next quantify the face cost of allowing additional pin
 radius variation at the same placement bound.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Qualification priority and pin radius allowance
@@ -15355,7 +15338,7 @@ requires 2,686 faces for 1 µm pin radius growth at ±6 µm placement.
 At 2 µm all 128 source meridians are required. Next assess whether
 the selected profiles preserve the approach chamfer and entry depth.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Static overload and bidirectional chamfer entry
@@ -15371,7 +15354,7 @@ the two-face collapse advances centered bottom contact by about
 controls. Next check whether selectively restoring meridians can
 reduce the residual source error under a stated face budget.
 Chrome unavailable. WEB guide, replies and fixes unchecked. No new
-organizer email found. Last observed 13 pending reports and 43 credits.
+organizer email found. Last observed 13 pending reports and [private amount].
 No upload, report or credit use.
 
 ### Overload refinement and selective ring reduction
@@ -15387,7 +15370,7 @@ entry paths match, but the flange contour deviates by 32.555 µm.
 Next evaluate the effect on external radial contact in a locating
 fixture. Chrome unavailable. WEB guide, replies and fixes unchecked.
 No new organizer email found. Last observed 13 pending reports and
-43 credits. No upload, report or credit use.
+[private amount]. No upload, report or credit use.
 
 ### Shared refinement budget and flange location
 
@@ -15395,7 +15378,7 @@ No new organizer email found. Last observed 13 pending reports and
 
 Offline [two-stop location](pai-2-compression.md#two-stop-location) on the job 415 source found interference in 64/256 orientations at 2,048 triangles and 0/256 at 2,304 with full flange rings. Next, verify the latter after GLB serialization against the 30 entry cases, sixteen steps and locator sweep.
 
-Chrome access was unavailable. WEB guide updates, issue replies and fixes remain unchecked. No new organizer email found. Last observed 13 pending reports and 43 credits. No upload, report or credit use.
+Chrome access was unavailable. WEB guide updates, issue replies and fixes remain unchecked. No new organizer email found. Last observed 13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Replacement support grades and GLB replay
 
@@ -15403,7 +15386,7 @@ Chrome access was unavailable. WEB guide updates, issue replies and fixes remain
 
 The [offline GLB replay](pai-2-compression.md#flange-preserving-glb) retained vertex colors, matched 30 entry paths and 16 steps, and produced no interference in 256 orientations. The file was 24.6% smaller than the same-exporter baseline. Next, measure side-view silhouette changes at the reduced outer rings before extending the control to multiple workcell sites.
 
-Browser access remained unavailable. WEB guide, job list, replies and fixes were unverified. No new organizer email in the past day. Last observed 13 pending reports and 43 credits. No upload, report or credit use.
+Browser access remained unavailable. WEB guide, job list, replies and fixes were unverified. No new organizer email in the past day. Last observed 13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Support stiffness differences and optical width
 
@@ -15411,7 +15394,7 @@ Browser access remained unavailable. WEB guide, job list, replies and fixes were
 
 Offline [side-view width](pai-2-compression.md#side-view-width) found a 45.791 µm peak width loss despite a midpoint shift below 0.043 µm. Preserving two barrel rings removed the sampled error at 5,120 additional bytes. Next, evaluate the remaining chamfer regions across the full side profile.
 
-Browser access unavailable. WEB guide, jobs and issue replies remain unverified. No organizer mail found in the past day. Last observed 13 pending reports and 43 credits. No upload, report or credit use.
+Browser access unavailable. WEB guide, jobs and issue replies remain unverified. No organizer mail found in the past day. Last observed 13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Centered overload displacement and bevel widths
 
@@ -15419,7 +15402,7 @@ Browser access unavailable. WEB guide, jobs and issue replies remain unverified.
 
 The offline [chamfer scan](pai-2-compression.md#chamfer-scan) found 1,088 of 15,360 widths outside 25 µm at 2,560 faces and 288 at 2,816 faces. Next, evaluate whether a reduced profile can meet the width tolerance across all six bands while retaining pin fit.
 
-Browser access unavailable. WEB guide, jobs and replies remain unchecked. No organizer mail found in the past day. Last observed 13 pending reports and 43 credits. No upload, report or credit use.
+Browser access unavailable. WEB guide, jobs and replies remain unchecked. No organizer mail found in the past day. Last observed 13 pending reports and [private amount]. No upload, report or credit use.
 
 ### Off-center support comparison and staggered bevels
 
@@ -15427,7 +15410,7 @@ Browser access unavailable. WEB guide, jobs and replies remain unchecked. No org
 
 The [staggered bevel control](pai-2-compression.md#staggered-bevels) passed all 15,360 width samples and 256 mechanical locator checks offline. Next, propagate the observed midpoint bias into a camera-guided insertion model.
 
-Authenticated WEB access restored. Jobs listed 19 entries with job 415 latest and completed. Reports listed 19 completed jobs. All 13 issue reports showed New with no reply. Balance 43 credits. The Korean WEB guide showed a pre-run credit warning. No relevant fix or challenge extension confirmed. The profile entitlement through February 6 UTC does not establish a submission deadline. Retain January 30 KST. No upload, report or credit use.
+Authenticated WEB access restored. Jobs listed 19 entries with job 415 latest and completed. Reports listed 19 completed jobs. All 13 issue reports showed New with no reply. Balance [private amount]. The Korean WEB guide showed a pre-run credit warning. No relevant fix or challenge extension confirmed. The profile entitlement through February 6 UTC does not establish a submission deadline. Retain January 30 KST. No upload, report or credit use.
 
 ### Local displacement margins and camera alignment
 
@@ -15435,7 +15418,7 @@ Authenticated WEB access restored. Jobs listed 19 entries with job 415 latest an
 
 [Camera-guided insertion](pai-2-compression.md#camera-guided-insertion) yielded 0.770 µm minimum clearance using the shoulder and 16.958 µm using the barrel in the offline simulation. Next, test sensitivity to finite pixel sampling and image registration phase.
 
-WEB Jobs listed 19 entries, latest #415 completed. All 13 reports remained New without replies. The first changelog entry covered alpha preservation in 2.0.16. No relevant fix identified. Balance 43 credits. No upload, report or credit use.
+WEB Jobs listed 19 entries, latest #415 completed. All 13 reports remained New without replies. The first changelog entry covered alpha preservation in 2.0.16. No relevant fix identified. Balance [private amount]. No upload, report or credit use.
 
 ### Stress-controlled overload and pixel sampling
 
@@ -15443,7 +15426,7 @@ WEB Jobs listed 19 entries, latest #415 completed. All 13 reports remained New w
 
 The [offline pixel model](pai-2-compression.md#pixel-sampling) found 403 interferences in 8,192 reduced shoulder cases at 5 µm/pixel and zero on the source. Both barrel controls passed at this pitch. Next, test whether subpixel edge estimates recover the remaining clearance under the same phases.
 
-WEB listed 19 jobs and 43 credits. All 13 issue rows remained New without replies. The latest visible optimizer release entry remained 2.0.16. No upload, report or credit use.
+WEB listed 19 jobs and [private amount]. All 13 issue rows remained New without replies. The latest visible optimizer release entry remained 2.0.16. No upload, report or credit use.
 
 ### Stress-driven pin sizing and subpixel alignment
 
@@ -15451,7 +15434,7 @@ WEB listed 19 jobs and 43 credits. All 13 issue rows remained New without replie
 
 [Offline subpixel alignment](pai-2-compression.md#subpixel-alignment) eliminated sampled interference at six coverage bits but retained just 0.332 µm minimum clearance. Next, test sensitivity to edge measurement error at fixed registration phases.
 
-WEB listed 19 jobs and 43 credits. All 13 issue rows remained New without replies. The first optimizer release entry remained 2.0.16. No upload, report or credit use.
+WEB listed 19 jobs and [private amount]. All 13 issue rows remained New without replies. The first optimizer release entry remained 2.0.16. No upload, report or credit use.
 
 ### Rounded pin fit and bounded edge error
 
@@ -15459,7 +15442,7 @@ WEB listed 19 jobs and 43 credits. All 13 issue rows remained New without replie
 
 The [offline edge sensitivity check](pai-2-compression.md#edge-error-tolerance) found a minimum shoulder contact threshold of 0.235 µm at 50 µm/pixel versus 11.638 µm on the barrel. Next, assess whether the barrel remains visible in the assembled workcell before using it for alignment.
 
-WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
+WEB listed 19 jobs and [private amount]. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
 
 ### Symmetric pin tolerance and assembled sightlines
 
@@ -15467,7 +15450,7 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 
 [Assembled visibility](pai-2-compression.md#assembled-barrel-visibility) rejected every sampled horizontal direction at 770 mm on two sites in both job 400 meshes. Isolated controls passed all 360 directions. Next, evaluate elevated viewpoints with the full assembly before selecting a camera position.
 
-WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
+WEB listed 19 jobs and [private amount]. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
 
 ### Shared drawing across support grades and elevated inspection
 
@@ -15475,7 +15458,7 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 
 [Elevated cameras](pai-2-compression.md#elevated-workcell-cameras) at 30° and azimuths 180° and 270° cleared both targets on both job 400 meshes. At 280° the isolated decoded 3-0 part blocked a near-edge ray. Next, use identical world-space rays and compare first-hit positions before assessing a distinct failure mechanism.
 
-WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
+WEB listed 19 jobs and [private amount]. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
 
 ### Repaired pin capacity and fixed camera registration
 
@@ -15483,7 +15466,7 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 
 [Fixed camera rays](pai-2-compression.md#fixed-camera-rays) reached the tray in three of eight near-edge probes on the archived WEB assembly. All eight recovered target identity at 100 µm inset. Next, isolate the contour loss from the previously reported bushing surface distortion before considering a separate report.
 
-WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
+WEB listed 19 jobs and [private amount]. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
 
 ### Capacity ordering and projected barrel contour
 
@@ -15491,7 +15474,7 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 
 The [extracted barrel](pai-2-compression.md#projected-barrel-contour) missed the same three rays without the tray. The job 415 standalone control recovered all eight. Next, compare a matched-count profile control before attributing the change to a separate mechanism.
 
-WEB guide and issue list checked. The existing title covers flat-face tilt. The list did not expose the full report body. All 13 reports remained New. Latest visible optimizer entry 2.0.16. No duplicate report, upload or credit use. Balance 43 credits across 19 listed jobs.
+WEB guide and issue list checked. The existing title covers flat-face tilt. The list did not expose the full report body. All 13 reports remained New. Latest visible optimizer entry 2.0.16. No duplicate report, upload or credit use. Balance [private amount] across 19 listed jobs.
 
 ### Required capacity improvement and equal-count controls
 
@@ -15499,7 +15482,7 @@ WEB guide and issue list checked. The existing title covers flat-face tilt. The 
 
 [Equal-count controls](pai-2-compression.md#equal-count-contour-controls) reproduced barrel misses at 814 faces without reproducing the asymmetric WEB pattern. The evidence does not isolate a separate defect. Next, test an asymmetric sampling control at fixed count.
 
-WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
+WEB listed 19 jobs and [private amount]. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No upload, report or credit use.
 
 ### Refined upgrade decision and asymmetric contour control
 
@@ -15507,7 +15490,7 @@ WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. 
 
 The [asymmetric control](pai-2-compression.md#asymmetric-contour-control) matched the eight-ray pattern at 814 faces after three meridian shifts. Signed distances differed. Next, test held-out angles without refitting the control.
 
-WEB listed 19 jobs and 43 credits. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No separate defect established. No upload, report or credit use.
+WEB listed 19 jobs and [private amount]. All 13 reports remained New without replies. Latest visible optimizer entry 2.0.16. No separate defect established. No upload, report or credit use.
 
 ### Daedalus-Embodiment research baseline
 
@@ -15521,7 +15504,7 @@ Five pilot tests passed. A broader manipulator run timed out at 150 seconds with
 
 [Unseen barrel views](pai-2-compression.md#held-out-barrel-views) yielded 75 workcell misses and four isolated misses across 352 component rays. The fitted control disagreed with the workcell on 168 rays. Next, test occlusion and first-hit identity in the complete assembly. Both output files reproduced byte for byte. The pilot, IK and hinge suites passed 208 tests. The site build check passed.
 
-WEB guide and changelog checked. Latest visible optimizer release 2.0.16. All 13 reports remained New without replies. Jobs listed 19 entries through 415. The profile showed 243 monthly credits and zero accumulated, up from 43 total. The cause of the increase is unverified. No upload, new report or credit use.
+WEB guide and changelog checked. Latest visible optimizer release 2.0.16. All 13 reports remained New without replies. Jobs listed 19 entries through 415. The profile showed [private service balance] and zero accumulated, up from 43 total. The cause of the increase is unverified. No upload, new report or credit use.
 
 ### Independent Cartesian targets and complete workcell visibility
 
@@ -15537,7 +15520,7 @@ WEB guide and changelog checked, latest visible optimizer 2.0.16. All 13 reports
 
 [Inset recovery](pai-2-compression.md#inset-recovery-across-held-out-views) at 100 µm left eight bin hits in 225 source-visible probes. Independent triangle solves confirmed the eight misses. Next, evaluate whether a finite inspection pixel footprint suppresses or retains the bin contribution around the 246°–252° sector before treating these ray errors as a sensing consequence.
 
-WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 19 through 415 with 243 credits. No upload, report or credit use. The embodiment and hinge suites passed 223 tests. Both new outputs reproduced byte for byte and the site build check passed.
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 19 through 415 with [private amount]. No upload, report or credit use. The embodiment and hinge suites passed 223 tests. Both new outputs reproduced byte for byte and the site build check passed.
 
 ### Frozen controller scoring and finite pixel coverage
 
@@ -15545,7 +15528,7 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 
 [Finite inspection pixels](pai-2-compression.md#finite-inspection-pixels) retained a bin majority at all eight selected misses across three grid resolutions. At 250° all 16,641 samples changed from bushing to bin. Next, isolate whether the barrel loss remains when comparing silhouette coverage on the isolated export at the same registered locations. Treat the pixel study as geometric evidence only.
 
-WEB guide checked. Latest visible optimizer 2.0.16, 13 reports New without replies, 19 jobs through 415 and 243 credits. No new service run, report or credit use. The embodiment and hinge suites passed 231 tests. Both new evaluation outputs reproduced byte for byte and the site build check passed.
+WEB guide checked. Latest visible optimizer 2.0.16, 13 reports New without replies, 19 jobs through 415 and [private amount]. No new service run, report or credit use. The embodiment and hinge suites passed 231 tests. Both new evaluation outputs reproduced byte for byte and the site build check passed.
 
 ### Kinematic return and isolated pixel coverage
 
@@ -15553,7 +15536,7 @@ WEB guide checked. Latest visible optimizer 2.0.16, 13 reports New without repli
 
 [Component-only coverage](pai-2-compression.md#registered-bushing-coverage) matched workcell first-hit counts at ten sites across three grid sizes. The isolated export retained every sample. Triangle budgets differ. Next, compare depth fidelity on common hits and close the contour study with a concise retest protocol for a future optimizer revision.
 
-WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New without replies. Jobs remained at 19 through 415 with 243 credits. No upload, report or credit use. The embodiment and hinge suites passed 234 tests. Both new evaluation outputs reproduced byte for byte and the site build check passed.
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New without replies. Jobs remained at 19 through 415 with [private amount]. No upload, report or credit use. The embodiment and hinge suites passed 234 tests. Both new evaluation outputs reproduced byte for byte and the site build check passed.
 
 ### Sampled dynamics and contour study closeout
 
@@ -15561,7 +15544,7 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New w
 
 [Common-ray depth](pai-2-compression.md#common-ray-depth-and-retest-protocol) exceeded 100 µm error at 61,448 workcell and 9,933 isolated hits out of 62,229 shared samples. The 250° patch had no shared depth. The contour study is closed pending a relevant revision. Next, audit prior reports and outstanding complex assembly cases for a distinct connectivity or joint-motion mechanism before considering a new WEB run.
 
-WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 19 through 415 with 243 credits. No new service run, report or credit use. The embodiment and hinge suites passed 238 tests. Both output files reproduced byte for byte and the site build check passed.
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 19 through 415 with [private amount]. No new service run, report or credit use. The embodiment and hinge suites passed 238 tests. Both output files reproduced byte for byte and the site build check passed.
 
 ### Acceleration-limited returns and interlocked rings
 
@@ -15569,7 +15552,7 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 
 The 13 WEB issue titles cover hinge offsets and lost roller spans. Job 407 also lost an animation clip, with no confirmed retention guarantee. A new [offline chain](pai-2-compression.md#interlocked-chain-source-control) tests the topology of twelve interlocked rings. Next, verify adjacent linking and nonintersection with independent controls before considering a quote.
 
-WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New without replies. Jobs remained at 19 through 415 with 243 credits. No new service run, report or credit use. The embodiment and chain suites passed 35 tests. Both dynamics conditions reproduced byte for byte and the site build check passed.
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 issues remained New without replies. Jobs remained at 19 through 415 with [private amount]. No new service run, report or credit use. The embodiment and chain suites passed 35 tests. Both dynamics conditions reproduced byte for byte and the site build check passed.
 
 ### Matched braking and WEB job 613
 
@@ -15585,7 +15568,7 @@ The focused embodiment and chain run passed 38 tests. The expanded chain suite t
 
 [Job 613 mesh clearance](pai-2-compression.md#chain-surface-clearance) decreased from 0.399751 to 0.388242 mm at the global minimum. Reversing the triangle distance inputs reproduced all eleven pairs on both meshes. Next, compare the first contact displacement when the chain is pulled along its axis with the end link translated. Use the existing output, with no resubmission.
 
-WEB guide and changelog checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No upload, report or credit use. The embodiment and chain suites passed 43 tests. Both files reproduced byte for byte and the site build check passed.
+WEB guide and changelog checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with [private amount]. No upload, report or credit use. The embodiment and chain suites passed 43 tests. Both files reproduced byte for byte and the site build check passed.
 
 ### Combined hold screen and constrained chain pull
 
@@ -15593,7 +15576,7 @@ WEB guide and changelog checked. Latest visible optimizer 2.0.16. All 13 reports
 
 [Job 613 end pulls](pai-2-compression.md#first-contact-during-an-axial-pull) contacted 5.817 and 9.119 µm earlier on the export. All four contact witnesses passed independent distance checks. Next, measure the accumulated travel difference for all eleven adjacent pairs under constrained axial translation. No distinct service failure established.
 
-WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No new upload, report or credit use. The embodiment and chain suites passed 46 tests. Both new output files reproduced byte for byte and the site build check passed.
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with [private amount]. No new upload, report or credit use. The embodiment and chain suites passed 46 tests. Both new output files reproduced byte for byte and the site build check passed.
 
 ### Forearm wall sensitivity and accumulated chain travel
 
@@ -15601,7 +15584,7 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 
 [Constrained chain extension](pai-2-compression.md#constrained-chain-extension) decreased by 80.33 µm across eleven interfaces. All 22 assembled contact distances and reverse translations agreed within 0.000001 mm. Next, check whether rotation about the chain axis changes this travel difference under a fixed angular perturbation. Reuse job 613.
 
-WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No new upload, report or credit use. The embodiment and chain suites passed 49 tests. Both outputs reproduced byte for byte and the site build check passed.
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with [private amount]. No new upload, report or credit use. The embodiment and chain suites passed 49 tests. Both outputs reproduced byte for byte and the site build check passed.
 
 ### Matched wall designs and fixed chain twist
 
@@ -15609,7 +15592,7 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 
 [Job 613 twist poses](pai-2-compression.md#chain-extension-under-twist) retained 80.328–80.357 µm of lost travel at five fixed angles. No distinct defect established. Close the chain study pending a relevant change. Next, consider a different assembly mechanism with a measurable robotics consequence and a local negative control before any new quote.
 
-WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No upload, report or credit use. The embodiment and chain suites passed 52 tests and the site build check passed.
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with [private amount]. No upload, report or credit use. The embodiment and chain suites passed 52 tests and the site build check passed.
 
 ### Development task partition and optical encoder control
 
@@ -15617,7 +15600,7 @@ WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New 
 
 [Encoder disk](pai-2-compression.md#optical-encoder-disk) matched the analytic mask on both tracks. A deliberately closed slot lost four of 2,048 counts with zero invalid transitions. This is a local control only. Next, verify the source hash, guide, job list, balance and quote for one WEB comparison. Check registration and decode the export before drawing conclusions.
 
-WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with 240 credits. No upload, report or credit use. The embodiment, chain and encoder suites passed 60 tests. Site build check passed.
+WEB guide checked. Latest visible optimizer 2.0.16. All 13 reports remained New without replies. Jobs remained at 20 through 613 with [private amount]. No upload, report or credit use. The embodiment, chain and encoder suites passed 60 tests. Site build check passed.
 
 ### Frozen forearm selection and WEB encoder sampling
 
@@ -15631,7 +15614,7 @@ The embodiment, chain and encoder suites passed 67 tests. All three encoder test
 
 2026-12-18 KST. Both frozen designs passed both [vertical approaches](embodiment.md#held-out-vertical-approaches). The 48.384 g lighter forearm reached final errors of 2.375 and 1.964 mm against 3.068 and 3.160 mm. Four synthetic rows reproduced byte for byte. Treat these approaches as observed from now on. Next, add a bounded forward dynamics control with explicit actuator saturation and a static equilibrium regression before inferring loaded performance.
 
-[Job 615 aperture measurements](pai-2-compression.md#encoder-aperture-width-and-clock-phase) reproduced by hash. Six widths fell to 88.374–89.726 µm. All 64 clock offsets lost counts at 32 samples per pitch and none did at 128. WEB guide and changelog checked, latest visible Optimizer 2.0.16. The previous 13 reports were New without replies. One manual report, “Job 615: six encoder slots lose nearly half their optical width despite intact topology”, verified New in the 14-report list. The automatic engine-job-615.log attachment is part of that report. No new job or charge. 21 jobs through 615, 237 credits. Next, await feedback on 615 and use its existing export to test finite optical beam width against the ideal point model. No repeat submission.
+[Job 615 aperture measurements](pai-2-compression.md#encoder-aperture-width-and-clock-phase) reproduced by hash. Six widths fell to 88.374–89.726 µm. All 64 clock offsets lost counts at 32 samples per pitch and none did at 128. WEB guide and changelog checked, latest visible Optimizer 2.0.16. The previous 13 reports were New without replies. One manual report, “Job 615: six encoder slots lose nearly half their optical width despite intact topology”, verified New in the 14-report list. The automatic engine-job-615.log attachment is part of that report. No new job or charge. 21 jobs through 615, [private amount]. Next, await feedback on 615 and use its existing export to test finite optical beam width against the ideal point model. No repeat submission.
 
 73 focused tests passed. After adding the interval versus projection check the five encoder tests passed again, the aperture record reproduced exactly and the site build check passed.
 
@@ -15639,7 +15622,7 @@ The embodiment, chain and encoder suites passed 67 tests. All three encoder test
 
 2026-12-18 KST. [Forward dynamics](embodiment.md#shoulder-torque-saturation) held both unloaded arms at equilibrium with 10 N·m limits. A 2 N·m shoulder limit caused 41.129 and 48.542 mm of drift at 100 ms with 5 ms steps. With 1.25 ms steps these fell to 39.664 and 46.858 mm. Next, introduce a known point payload consistently in gravity, inertia and velocity terms, verify against an independent static Jacobian calculation and compare the frozen designs at fixed posture.
 
-WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible version. All 14 reports were New without replies. Jobs remained at 21 through 615 with 237 credits. [Finite beam calculations](pai-2-compression.md#finite-beam-on-the-encoder-track) on the existing export predicted 2,024 counts against the source's 2,048 at a 180 µm footprint and 50% threshold. At 45% both returned 2,048. No hardware measurements, new upload, additional report or cost. Next, close the encoder study pending feedback. Review prior complex workcell evidence for a distinct task involving multi-view occlusion with a synthetic control before any further quote.
+WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible version. All 14 reports were New without replies. Jobs remained at 21 through 615 with [private amount]. [Finite beam calculations](pai-2-compression.md#finite-beam-on-the-encoder-track) on the existing export predicted 2,024 counts against the source's 2,048 at a 180 µm footprint and 50% threshold. At 45% both returned 2,048. No hardware measurements, new upload, additional report or cost. Next, close the encoder study pending feedback. Review prior complex workcell evidence for a distinct task involving multi-view occlusion with a synthetic control before any further quote.
 
 79 focused tests passed. Forward, aperture and beam archives reproduced byte for byte. The generated site matched the template.
 
@@ -15647,7 +15630,7 @@ WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible ve
 
 2026-12-18 KST. The [loaded control](embodiment.md#offset-point-payload) used a 0.5 kg point mass with a known tool offset. Initial shoulder demand reached 6.216 and 6.552 N·m on the shorter and reference models. Both held at 10 N·m. Under a 2 N·m shoulder limit, joint 3 also saturated. Next, isolate this secondary saturation by varying its limit under matched loaded conditions, log onset and verify step sensitivity. Avoid treating identical joint angles as equal reach.
 
-WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. Reused [job 400](pai-2-compression.md#stereo-visibility-beneath-the-cable-harness) with a local displaced-cable control. At 40 mm baseline, 69 of 9,867 originally shared targets lost binocular visibility. No new charge, upload or issue. Next, test whether visibility changes survive finite target size and plausible camera position perturbations before assigning task significance.
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, [private amount]. Reused [job 400](pai-2-compression.md#stereo-visibility-beneath-the-cable-harness) with a local displaced-cable control. At 40 mm baseline, 69 of 9,867 originally shared targets lost binocular visibility. No new charge, upload or issue. Next, test whether visibility changes survive finite target size and plausible camera position perturbations before assigning task significance.
 
 81 embodiment, chain and encoder tests plus two stereo tests passed. Loaded and stereo records reproduced exactly. Site build check passed.
 
@@ -15655,7 +15638,7 @@ WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports
 
 2026-12-18 KST. [18 loaded holds](embodiment.md#elbow-saturation-under-a-restricted-shoulder) isolated the elbow cap at a 2 N·m shoulder limit. Raising the cap from 10 to 20 N·m removed elbow saturation but increased 100 ms tool drift at all three step sizes. Next, compare a shared reachable Cartesian target using independent IK and record full path error, speed and per-joint clipping so endpoint displacement alone does not determine design choice.
 
-WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. [Job 400 stereo squares](pai-2-compression.md#finite-stereo-inspection-targets) had nine persistent losses and 161 persistent gains across seven rig poses. No upload, charge or additional report. Next, separate local cable geometry from the rest of the assembly at the two recorded witnesses and evaluate whether a realistic imaging criterion changes the inspection outcome.
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, [private amount]. [Job 400 stereo squares](pai-2-compression.md#finite-stereo-inspection-targets) had nine persistent losses and 161 persistent gains across seven rig poses. No upload, charge or additional report. Next, separate local cable geometry from the rest of the assembly at the two recorded witnesses and evaluate whether a realistic imaging criterion changes the inspection outcome.
 
 86 focused tests passed. Both archives reproduced exactly. Site build check passed.
 
@@ -15663,7 +15646,7 @@ WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports
 
 2026-12-18 KST. [Independent IK](embodiment.md#shared-cartesian-position-under-load) reversed the drift ordering at one shared position. With the shoulder clipped at 2 N·m, sampled RMS errors were 23.312 mm for the shorter arm and 22.272 mm for the reference. The ordering persisted at 5 and 1.25 ms steps. Orientation remained free. Next, match tool orientation as well as position and check payload center agreement before comparing drift at multiple targets. Preserve failed solves.
 
-WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. [Pixel integration](pai-2-compression.md#stereo-pixel-response-at-the-two-witnesses) isolated cable 6 in job 400. At the first target the export passed all 16 phases at a 20-pixel threshold but only 10 at 24 pixels. At the second target the export passed all phases and the source none. No upload, charge or report. Next, check whether this is a systematic effect by evaluating the preset threshold on all targets without selecting on observed changes. Avoid a new report without evidence of a distinct mechanism.
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, [private amount]. [Pixel integration](pai-2-compression.md#stereo-pixel-response-at-the-two-witnesses) isolated cable 6 in job 400. At the first target the export passed all 16 phases at a 20-pixel threshold but only 10 at 24 pixels. At the second target the export passed all phases and the source none. No upload, charge or report. Next, check whether this is a systematic effect by evaluating the preset threshold on all targets without selecting on observed changes. Avoid a new report without evidence of a distinct mechanism.
 
 89 focused tests passed. Both archives reproduced exactly. Site build check passed.
 
@@ -15671,7 +15654,7 @@ WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports
 
 2026-12-18 KST. [Full-pose holds](embodiment.md#matching-the-initial-tool-frame) matched tool position, rotation and payload center for two pairs. Under the 2 N·m shoulder cap, reference RMS errors were lower by 0.799 and 0.428 mm. Both distant control solves failed and were retained. Next, move from static holds to a bounded time-varying reference using the matched frames, precheck IK continuity and velocity feasibility and keep failed waypoints before dynamic replay.
 
-WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. [Complete grid](pai-2-compression.md#full-stereo-detection-grid) at 20 pixels showed 1,512 lost and 9,227 gained decisions across 321,776 paired observations. Seven sites lost and 103 gained at every phase. No distinct service failure established. No upload, cost or report. Next, close this detector study and review a distinct complex-workcell task involving moving geometry and collision timing against earlier evidence before considering new uploads.
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, [private amount]. [Complete grid](pai-2-compression.md#full-stereo-detection-grid) at 20 pixels showed 1,512 lost and 9,227 gained decisions across 321,776 paired observations. Seven sites lost and 103 gained at every phase. No distinct service failure established. No upload, cost or report. Next, close this detector study and review a distinct complex-workcell task involving moving geometry and collision timing against earlier evidence before considering new uploads.
 
 76 focused tests passed. Both archives reproduced byte for byte. Site build check passed.
 
@@ -15679,7 +15662,7 @@ WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports
 
 2026-12-18 KST. Both arms solved all 13 [transfer waypoints](embodiment.md#timed-pose-path) and passed interpolated joint limits at 2 s. The 0.25 s schedule exceeded both speed and acceleration limits. The distant control retained three unsolved waypoints per arm. Next, check interpolation errors between waypoints and evaluate loaded inverse dynamics over the 2 s path including both sides of each acceleration discontinuity before forward replay.
 
-WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, 237 credits. A [moving inspection tip](pai-2-compression.md#moving-inspection-tip-above-the-harness) intersected the job 400 Real-time Render export on cable 2 for 63.61 ms at +100 µm nominal clearance. Source and seven other export lanes remained clear. No new upload, charge or issue. Next, verify the guide, job list, quote and balance before testing the isolated source cable-sweep-001.glb (SHA-256 839c3a8ef512e5d6c9fb768cfc4d152d90dc743e226153e259df4477611a9790) under Simulation. Check registration before applying the same sweep. Do not repeat job 400.
+WEB guide and changelog checked. Latest visible Optimizer 2.0.16. All 14 reports remained New without replies. 21 jobs through 615, [private amount]. A [moving inspection tip](pai-2-compression.md#moving-inspection-tip-above-the-harness) intersected the job 400 Real-time Render export on cable 2 for 63.61 ms at +100 µm nominal clearance. Source and seven other export lanes remained clear. No new upload, charge or issue. Next, verify the guide, job list, quote and balance before testing the isolated source cable-sweep-001.glb (SHA-256 839c3a8ef512e5d6c9fb768cfc4d152d90dc743e226153e259df4477611a9790) under Simulation. Check registration before applying the same sweep. Do not repeat job 400.
 
 82 focused tests passed. All four sweep tests passed after adding the isolated fixture regression. Both JSON archives and the GLB reproduced byte for byte. Site build check passed.
 
@@ -15703,7 +15686,7 @@ WEB guide and changelog checked. Optimizer 2.0.16 remained the latest visible ve
 
 2026-12-18 KST. The [48 Hz study](embodiment.md#fixed-controller-rate-and-held-torque) found a larger integration effect than the difference between arms. Four substeps gave 2.054 and 2.089 mm RMS tracking error at 10 N·m. Both 2 N·m trials stopped on sampled travel violations. Next, test convergence against a higher-order reference under fixed torque holds before comparing feedback rates or ranking designs.
 
-WEB guide and changelog reviewed. Optimizer 2.0.16 remained visible. All 15 reports were New without replies. 23 jobs through 619, 231 credits. No upload or new report. [Offline jaw closure](pai-2-compression.md#parallel-jaw-closure-on-36-bushings) found seven exported midpoints beyond ±0.1 mm versus zero in the source. Confirmed the largest shift independently by linear programming. Next, check the effect of rotating the closing axis and varying finger depth on the same source poses before considering an isolated control. Avoid duplicating existing dimensional reports.
+WEB guide and changelog reviewed. Optimizer 2.0.16 remained visible. All 15 reports were New without replies. 23 jobs through 619, [private amount]. No upload or new report. [Offline jaw closure](pai-2-compression.md#parallel-jaw-closure-on-36-bushings) found seven exported midpoints beyond ±0.1 mm versus zero in the source. Confirmed the largest shift independently by linear programming. Next, check the effect of rotating the closing axis and varying finger depth on the same source poses before considering an isolated control. Avoid duplicating existing dimensional reports.
 
 19 focused tests passed. Both replay archives and the jaw measurements reproduced byte for byte. Generated site check passed.
 
@@ -15713,7 +15696,7 @@ WEB guide and changelog reviewed. Optimizer 2.0.16 remained visible. All 15 repo
 
 2026-12-18 KST. [RK4 replay](embodiment.md#integration-sensitivity-at-48-hz) gave 2.7234 and 2.7660 mm RMS at 48 Hz with two integration steps per hold. Doubling the resolution changed each estimate by less than 3.3 µm. Next, compare 48 and 96 Hz with a fixed 192 Hz RK4 plant and common observation times. Separate controller sampling effects from integration and scoring frequency.
 
-WEB guide and changelog reviewed. Optimizer 2.0.16, 15 New reports without replies, latest job 619 and 231 credits. The guide still shows conflicting January and February cutoff dates. Retain January 30 KST. No new upload or report. [Jaw orientation](pai-2-compression.md#grasp-orientation-and-finger-depth) changed the screening decision for 19 of 36 bushings. Independent optimization confirmed the largest midpoint offset of 0.28168 mm. Reused isolated job 415 as a matched control for bushing-3-0. Next, test whether one rigid recentering per part explains the directional offsets before attributing the effect to shape distortion.
+WEB guide and changelog reviewed. Optimizer 2.0.16, 15 New reports without replies, latest job 619 and [private amount]. The guide still shows conflicting January and February cutoff dates. Retain January 30 KST. No new upload or report. [Jaw orientation](pai-2-compression.md#grasp-orientation-and-finger-depth) changed the screening decision for 19 of 36 bushings. Independent optimization confirmed the largest midpoint offset of 0.28168 mm. Reused isolated job 415 as a matched control for bushing-3-0. Next, test whether one rigid recentering per part explains the directional offsets before attributing the effect to shape distortion.
 
 22 focused tests passed. Both new archives reproduced byte for byte. Generated site check passed.
 
@@ -15721,7 +15704,7 @@ WEB guide and changelog reviewed. Optimizer 2.0.16, 15 New reports without repli
 
 2026-12-18 KST. [Controller rate](embodiment.md#control-frequency-on-a-common-plant) changed tracking RMS by approximately 49% on both frozen arms under the same 192 Hz plant. Next, evaluate delay sensitivity with a timestamped observation buffer, identical initial history and identical scoring times. Preserve a zero-delay control and report travel or torque failures.
 
-WEB guide and changelog checked. Optimizer 2.0.16, 23 jobs through 619, 15 prior reports New without replies. [Common grasp center](pai-2-compression.md#one-center-across-jaw-orientations) failed the 0.1 mm allowance for three barrels even after registration. Verified manual report “Job 400: three cylindrical parts lose a common grasp center across jaw orientations” as New among 16 reports. No automatic log attached. No new optimization, 231 credits remaining. Close this study pending feedback. Next, inspect existing workcell joints for a distinct motion constraint that has not been assessed, with a synthetic negative control before any service run.
+WEB guide and changelog checked. Optimizer 2.0.16, 23 jobs through 619, 15 prior reports New without replies. [Common grasp center](pai-2-compression.md#one-center-across-jaw-orientations) failed the 0.1 mm allowance for three barrels even after registration. Verified manual report “Job 400: three cylindrical parts lose a common grasp center across jaw orientations” as New among 16 reports. No automatic log attached. No new optimization, [private amount] remaining. Close this study pending feedback. Next, inspect existing workcell joints for a distinct motion constraint that has not been assessed, with a synthetic negative control before any service run.
 
 18 focused tests passed. The center archive reproduced exactly. All four rate records verified against 97 shared ticks and 384 integration steps. Generated site check passed.
 
@@ -15729,7 +15712,7 @@ WEB guide and changelog checked. Optimizer 2.0.16, 23 jobs through 619, 15 prior
 
 2026-12-18 KST. [One update of observation delay](embodiment.md#delayed-observations-during-transfer) raised tracking RMS to 9.714 and 9.660 mm. Peak orientation errors exceeded 84° on both arms. Next, test whether causal state prediction using the previous applied torque recovers pose accuracy without consulting the current plant state. Verify the delayed result at finer integration resolution.
 
-WEB guide and Optimizer 2.0.16 changelog reviewed. Session expired while opening the issue list. Replies remain unverified. Last confirmed 16 reports, 23 jobs through 619 and 231 credits. No upload or report. [Lift bars](pai-2-compression.md#vertical-lift-between-conveyor-rollers) interfered at three parked gaps on the existing export. Independent linear optimization confirmed opposing registration constraints at rollers 14 and 18. Next, compare the archived isolated roller 12 with the full scene and test whether a finite synchronized rotation interval changes the lift limit. Resume authenticated checks after sign-in.
+WEB guide and Optimizer 2.0.16 changelog reviewed. Session expired while opening the issue list. Replies remain unverified. Last confirmed 16 reports, 23 jobs through 619 and [private amount]. No upload or report. [Lift bars](pai-2-compression.md#vertical-lift-between-conveyor-rollers) interfered at three parked gaps on the existing export. Independent linear optimization confirmed opposing registration constraints at rollers 14 and 18. Next, compare the archived isolated roller 12 with the full scene and test whether a finite synchronized rotation interval changes the lift limit. Resume authenticated checks after sign-in.
 
 18 focused tests passed. The lift archive reproduced exactly. Both delayed records cover 384 plant steps and 97 shared ticks. Site check passed.
 
@@ -15737,7 +15720,7 @@ WEB guide and Optimizer 2.0.16 changelog reviewed. Session expired while opening
 
 2026-12-18 KST. [Prediction](embodiment.md#predicting-the-state-from-delayed-observations) brought RMS within 0.261 µm of the zero-delay reference on both arms. The uncompensated 384 Hz control changed RMS by less than 0.1 µm. Next, vary actual payload mass while keeping the controller and predictor nominal. Include matched no-prediction controls and record saturation.
 
-[Official event schedule](https://luma.com/h5lf5252) verified in both Korean and English. The test ends on 2027-02-07 at 23:59 KST, equivalent to 06:59 PST. This supersedes the January 30 fallback. Account entitlement previously displayed February 7 at 08:59 KST. Complete critical submissions by February 6 and stop earlier if access ends. Session still expired. Last verified 16 reports, 23 jobs through 619 and 231 credits. No service run or report. [Lift rotation](pai-2-compression.md#lift-clearance-during-conveyor-rotation) gave 12 blocked positions through +5° and nine through −5°. Next, test whether a common indexed start angle can clear a short rotation interval.
+[Official event schedule](https://luma.com/h5lf5252) verified in both Korean and English. The test ends on 2027-02-07 at 23:59 KST, equivalent to 06:59 PST. This supersedes the January 30 fallback. Account entitlement previously displayed February 7 at 08:59 KST. Complete critical submissions by February 6 and stop earlier if access ends. Session still expired. Last verified 16 reports, 23 jobs through 619 and [private amount]. No service run or report. [Lift rotation](pai-2-compression.md#lift-clearance-during-conveyor-rotation) gave 12 blocked positions through +5° and nine through −5°. Next, test whether a common indexed start angle can clear a short rotation interval.
 
 27 focused tests passed. Both lift archives reproduced exactly. An independent 1,001-point sweep per direction confirmed both 5° counts and width limits. Generated site check passed.
 
@@ -18217,7 +18200,7 @@ Read GRENETA's BCC email dated December 18. Its embedded snapshot is timestamped
 
 [CAD-section-conditioned fitting](pai-4-demonstrations.md#section-conditioned-payload-model) estimated 275.292 g on thin and 275.234 g on thick sections and recovered release at updates 70 and 64. Nominal remained at 275.019 g and update 26. All inputs matched the two-observation experiment; sampled clearance passed and torque clipping remained zero. This supports section inertia mismatch as a cause in simulation, conditional on exact CAD-derived properties and immediate fit/adoption. Next quantify sensitivity to plausible property error and timing; do not claim robustness or physical validation.
 
-Live WEB read-only check: account `daedalus` displayed 231 monthly credits, 0 accumulated and 30/30 generations. Dashboard showed 23 completed jobs through #619; draft #646 remains unrun. After reload, My Page > Issue Reports showed zero, conflicting with the prior archived count of 17 New. The Dec 18 first leaderboard email snapshot showed rank 1 at 67.3/100 but was provisional and combined; current live standing and separate track ranks remain unverified. No quote, upload, run or credit debit.
+Live WEB read-only check: the authenticated account displayed [private service balance], [private accumulated balance] and 30/30 generations. Dashboard showed 23 completed jobs through #619; draft #646 remains unrun. After reload, My Page > Issue Reports showed zero, conflicting with the prior archived count of 17 New. The Dec 18 first leaderboard email snapshot showed rank 1 at 67.3/100 but was provisional and combined; current live standing and separate track ranks remain unverified. No quote, upload, run or credit debit.
 
 ### 2026-12-22 KST — Sensitivity to CAD wall-property error
 
@@ -18336,7 +18319,7 @@ Added catalog motor-plus-gearbox mass to the same 250 g loaded closed-loop task 
 
 ### 2026-12-22 KST — Live beta status and guide review
 
-Read-only authenticated review at 19:18 KST found 231 monthly credits, 0 accumulated and 25 credit transactions. No later credit transaction appeared. The previous job-history observation lists #619 as latest completed and draft #646 as unpriced and unrun; job history was not reopened during this refresh. Issue Reports now show #1–14 and #17 as New with no reply, and #15–16 Resolved with organizer text confirming fixes and reruns for jobs 348 and 346. This corrects the earlier local note that #2–3 had resolved: those reports are currently New in the live UI. The WEB guide remains edited Dec 8 and labels post-process Analyze as free, but does not establish that this separate tool counts toward challenge contribution. No upload or operation was started. The APP guide remains edited Dec 8, requires host approval, and lists Ubuntu 24.04 x86-64, 16 GB minimum/32 GB recommended VRAM and NVIDIA driver 570.26 minimum/580.x recommended. No APP approval, cloud host or authorization was established. No beta credits or cloud resources were used.
+Read-only authenticated review at 19:18 KST found [private service balance], [private accumulated balance] and [private amount] transactions. No later credit transaction appeared. The previous job-history observation lists #619 as latest completed and draft #646 as unpriced and unrun; job history was not reopened during this refresh. Issue Reports now show #1–14 and #17 as New with no reply, and #15–16 Resolved with organizer text confirming fixes and reruns for jobs 348 and 346. This corrects the earlier local note that #2–3 had resolved: those reports are currently New in the live UI. The WEB guide remains edited Dec 8 and labels post-process Analyze as free, but does not establish that this separate tool counts toward challenge contribution. No upload or operation was started. The APP guide remains edited Dec 8, requires host approval, and lists Ubuntu 24.04 x86-64, 16 GB minimum/32 GB recommended VRAM and NVIDIA driver 570.26 minimum/580.x recommended. No APP approval, cloud host or authorization was established. No beta credits or cloud resources were used.
 
 ### 2026-12-22 KST — Parametric housing centre and tensor sensitivity
 
@@ -18344,7 +18327,7 @@ Extended the 4 mm drive-mass plant with a 10 mm centre shift along each moving p
 
 ### 2026-12-22 KST — Refreshed beta issues and job history
 
-Authenticated read-only refresh at 19:28 KST shows 231 monthly credits, 0 accumulated and 25 transactions, unchanged from the previous refresh. The Jobs page has 24 records: #646 is still DRAFT and #619 is the latest completed job. No new run or debit was made. Issue Reports changed: #1 is New with no reply; #2 and #3 are Resolved (the table shows no reply text for either); #4 remains New; #5–9 are In progress; #10–16 are Resolved with replies, including current-version confirmations for reported defects in jobs 396, 390, 388, 356 and 350 as well as 348 and 346; #17 is In progress. This supersedes the 19:18 status snapshot. Do not repeat completed jobs; wait for a relevant change before controlled retest. APP host approval remains unverified.
+Authenticated read-only refresh at 19:28 KST shows [private service balance], [private accumulated balance] and 25 transactions, unchanged from the previous refresh. The Jobs page has 24 records: #646 is still DRAFT and #619 is the latest completed job. No new run or debit was made. Issue Reports changed: #1 is New with no reply; #2 and #3 are Resolved (the table shows no reply text for either); #4 remains New; #5–9 are In progress; #10–16 are Resolved with replies, including current-version confirmations for reported defects in jobs 396, 390, 388, 356 and 350 as well as 348 and 346; #17 is In progress. This supersedes the 19:18 status snapshot. Do not repeat completed jobs; wait for a relevant change before controlled retest. APP host approval remains unverified.
 
 ### 2026-12-22 KST — Velocity-strategy interaction with forearm length
 
@@ -18352,7 +18335,7 @@ Compared the existing acceleration-limited rollout with stopping-distance veloci
 
 ### 2026-12-22 KST — Beta queue follow-up
 
-A second authenticated read-only check at 19:28 KST verified unchanged 231 monthly and 0 accumulated credits. The job list shows 24 jobs, #646 still DRAFT and #619 latest completed. The issue queue has changed since 19:18: #2–3 are now Resolved without reply text, #5–9 are In progress, #10–16 are Resolved, #17 is In progress; #1 and #4 remain New. Replies on #10–16 say organizers reproduced/fixed the reported defects for jobs 396, 390, 388, 356, 350, 348 and 346. No duplicate job was run.
+A second authenticated read-only check at 19:28 KST verified unchanged [private monthly balance] and [private service balance]. The job list shows 24 jobs, #646 still DRAFT and #619 latest completed. The issue queue has changed since 19:18: #2–3 are now Resolved without reply text, #5–9 are In progress, #10–16 are Resolved, #17 is In progress; #1 and #4 remain New. Replies on #10–16 say organizers reproduced/fixed the reported defects for jobs 396, 390, 388, 356, 350, 348 and 346. No duplicate job was run.
 
 ### 2026-12-22 KST — Segment-level Cartesian fidelity
 
@@ -18360,7 +18343,7 @@ Interpolated the previously archived joint knots with a one-second rest-to-rest 
 
 ### 2026-12-22 KST — Beta queue and balance refresh
 
-Authenticated read-only UI refresh at 19:49 KST shows 231 monthly credits and 0 accumulated. Jobs remain at 24 records with #646 DRAFT and #619 latest completed. Issue Reports remain 17 total: #1 New without a reply, #2–3 Resolved without reply text, #4 New, #5–9 In progress, #10–16 Resolved with organizer replies, and #17 In progress. No quote, upload, run or credit debit occurred. The private APP allocation remains 100 credits with 0 spent and no pending charges. APP approval and a cloud host remain unverified.
+Authenticated read-only UI refresh at 19:49 KST shows [private service balance] and [private accumulated balance]. Jobs remain at 24 records with #646 DRAFT and #619 latest completed. Issue Reports remain 17 total: #1 New without a reply, #2–3 Resolved without reply text, #4 New, #5–9 In progress, #10–16 Resolved with organizer replies, and #17 In progress. No quote, upload, run or credit debit occurred. The private APP allocation remains protected, with no spend or pending charges. APP approval and a cloud host remain unverified.
 
 ### 2026-12-22 KST — Frozen policy-call budget on the inspection stair
 
@@ -18368,7 +18351,7 @@ Compared a frozen synthetic linear teacher and its frozen behavior clone on the 
 
 ### 2026-12-22 KST — Read-only beta status and APP eligibility
 
-Authenticated refresh at 20:09 KST confirms 231 monthly credits and 0 accumulated. The job list remains 24 records, with #646 DRAFT and #619 latest completed. Issue Reports remain #1 New/no reply, #2–3 Resolved/no reply text, #4 New, #5–9 In progress, #10–16 Resolved with organizer replies, and #17 In progress. The Dec 8 Desktop guide still requires host approval; approval and an eligible cloud host are not verified. No quote, upload or run was initiated and no credit was spent; APP reserve remains 100 with 0 spent and no pending charges.
+Authenticated refresh at 20:09 KST confirms [private service balance] and [private accumulated balance]. The job list remains 24 records, with #646 DRAFT and #619 latest completed. Issue Reports remain #1 New/no reply, #2–3 Resolved/no reply text, #4 New, #5–9 In progress, #10–16 Resolved with organizer replies, and #17 In progress. The Dec 8 Desktop guide still requires host approval; approval and an eligible cloud host are not verified. No quote, upload or run was initiated and no credit was spent; APP reserve remains private with 0 spent and no pending charges.
 
 ### 2026-12-22 KST — Static policy-conditioned payload capacity
 
@@ -18376,7 +18359,7 @@ Joined the prior frozen teacher/clone archive to each arm's registered clear sta
 
 ### 2026-12-22 KST — Beta account and issue queue check
 
-Authenticated read-only refresh at 20:19 KST shows 231 monthly credits and 0 accumulated. Jobs remain at 24, with #646 DRAFT and #619 latest completed. Issue status is unchanged: #1 and #4 New, #2–3 Resolved, #5–9 In progress, #10–16 Resolved with organizer replies, and #17 In progress. The APP guide still lists host approval as required, which remains unverified. No quote, run or upload was made; APP reserve remains 100 with 0 spent and no pending charges.
+Authenticated read-only refresh at 20:19 KST shows [private service balance] and [private accumulated balance]. Jobs remain at 24, with #646 DRAFT and #619 latest completed. Issue status is unchanged: #1 and #4 New, #2–3 Resolved, #5–9 In progress, #10–16 Resolved with organizer replies, and #17 In progress. The APP guide still lists host approval as required, which remains unverified. No quote, run or upload was made; APP reserve remains private with 0 spent and no pending charges.
 
 ### 2026-12-22 KST — Rechecked non-AWS APP credit programs
 
@@ -18392,7 +18375,7 @@ Replayed both frozen policy paths on the 145.46 and 185.46 mm forearms with a 1.
 
 ### 2026-12-22 KST — Beta balance, queue and issue status
 
-Authenticated read-only UI check at 20:18 KST showed 231 monthly credits, 0 accumulated, 24 jobs, #646 still DRAFT/unpriced and #619 the latest completed job. Issue status remained #1/#4 New, #2–3 Resolved without displayed resolution text, #5–9 In progress, #10–16 Resolved with organizer replies and #17 In progress. No quote, upload, run or debit occurred. Updated the private ignored `.git/daedalus-beta-budget.json`: APP allocation 100, spent 0, no pending charges; shared-billing relationship, APP approval and an eligible cloud host remain unverified.
+Authenticated read-only UI check at 20:18 KST showed [private service balance], [private accumulated balance], 24 jobs, #646 still DRAFT/unpriced and #619 the latest completed job. Issue status remained #1/#4 New, #2–3 Resolved without displayed resolution text, #5–9 In progress, #10–16 Resolved with organizer replies and #17 In progress. No quote, upload, run or debit occurred. Updated the private ignored `.git/daedalus-beta-budget.json`: APP allocation private, spent 0, no pending charges; shared-billing relationship, APP approval and an eligible cloud host remain unverified.
 
 ### 2026-12-22 KST — Deadline tracking decomposition
 
@@ -18404,11 +18387,11 @@ Reconstructed the six-joint computed-torque request at the 0.35 and 0.80 s knots
 
 ### 2026-12-22 KST — Beta queue and guide recheck
 
-Authenticated read-only check at 20:39 KST confirmed 231 monthly credits, 0 accumulated and no cart commitment. The jobs page showed 24 records, #646 DRAFT/unpriced and #619 latest completed. All 17 issue reports remained in their prior states: #1/#4 New, #2–3 Resolved without displayed resolution text, #5–9 In progress, #10–16 Resolved with organizer replies, and #17 In progress. WEB and Desktop guides both still showed the Dec 8 edit date. The Desktop guide states host approval is required; approval remains unverified. No quote, upload, run or debit occurred. Private APP reserve remains 100, spent 0, pending none.
+Authenticated read-only check at 20:39 KST confirmed [private service balance], [private accumulated balance] and no cart commitment. The jobs page showed 24 records, #646 DRAFT/unpriced and #619 latest completed. All 17 issue reports remained in their prior states: #1/#4 New, #2–3 Resolved without displayed resolution text, #5–9 In progress, #10–16 Resolved with organizer replies, and #17 In progress. WEB and Desktop guides both still showed the Dec 8 edit date. The Desktop guide states host approval is required; approval remains unverified. No quote, upload, run or debit occurred. Private APP reserve remains private, spent 0, pending none.
 
 ### 2026-12-22 KST — Beta balance, queue and preflight recheck
 
-Authenticated read-only UI check at 20:49 KST showed 231 monthly credits, 0 accumulated and 17 issue reports. Reports #1/#4 remain New; #2–3 Resolved without displayed resolution text; #5–9 In progress; #10–16 Resolved with organizer replies; #17 In progress. Job #646 remains DRAFT with source workcell-reuse-001 and no quote fields in its summary. Continuing opens an empty dataset import screen, so no source was selected and no quote, run or debit occurred. The Desktop guide remains edited Dec 8 and requires host approval; approval is not verified. The private ledger retains APP allocation 100, spent 0 and no pending charges.
+Authenticated read-only UI check at 20:49 KST showed [private service balance], [private accumulated balance] and 17 issue reports. Reports #1/#4 remain New; #2–3 Resolved without displayed resolution text; #5–9 In progress; #10–16 Resolved with organizer replies; #17 In progress. Job #646 remains DRAFT with source workcell-reuse-001 and no quote fields in its summary. Continuing opens an empty dataset import screen, so no source was selected and no quote, run or debit occurred. The Desktop guide remains edited Dec 8 and requires host approval; approval is not verified. The private ledger retains APP allocation private, spent 0 and no pending charges.
 
 ### 2026-12-22 KST — Controller cadence sensitivity at matched physical deadlines
 
@@ -18416,7 +18399,7 @@ Ran four additional rigid loaded simulations at 40 Hz controller cadence and 400
 
 ### 2026-12-22 KST — Beta issue queue refresh
 
-Authenticated read-only UI refresh at 20:59 KST shows the account at 231 monthly credits and 0 accumulated. The issue list remains at 17 reports: #1/#4 New, #2–3 Resolved without resolution text shown, #5–9 In progress, #10–16 Resolved with replies, and #17 In progress. No new organizer reply, quote, upload, job or debit was observed. The APP approval requirement remains unresolved; the private APP allocation is 100, spent 0, with no pending charges.
+Authenticated read-only UI refresh at 20:59 KST shows the account at [private service balance] and [private accumulated balance]. The issue list remains at 17 reports: #1/#4 New, #2–3 Resolved without resolution text shown, #5–9 In progress, #10–16 Resolved with replies, and #17 In progress. No new organizer reply, quote, upload, job or debit was observed. The APP approval requirement remains unresolved; the private APP allocation is protected, with no spend or pending charges.
 
 ### 2026-12-22 KST — One proportional-gain change at 40 Hz
 
@@ -18424,7 +18407,7 @@ Applied a single Kp change from 36 to 45 across the same four 40 Hz controller /
 
 ### 2026-12-22 KST — WEB queue and credit check
 
-Authenticated read-only UI check at 21:09 KST shows 231 monthly credits and 0 accumulated, with 24 jobs. Draft #646 workcell-reuse-001 remains DRAFT; its summary has no quote or cost fields, and #619 remains the latest completed job. All 17 issue states and organizer replies remain unchanged: #1/#4 New, #2–3 Resolved without displayed resolution text, #5–9 In progress, #10–16 Resolved with replies, and #17 In progress. No file was selected, quoted, uploaded or processed. APP host approval remains unverified; the private reserve remains 100 credits with no spend or pending charges.
+Authenticated read-only UI check at 21:09 KST shows [private service balance] and [private accumulated balance], with 24 jobs. Draft #646 workcell-reuse-001 remains DRAFT; its summary has no quote or cost fields, and #619 remains the latest completed job. All 17 issue states and organizer replies remain unchanged: #1/#4 New, #2–3 Resolved without displayed resolution text, #5–9 In progress, #10–16 Resolved with replies, and #17 In progress. No file was selected, quoted, uploaded or processed. APP host approval remains unverified; the private reserve remains [private amount] with no spend or pending charges.
 
 ### 2026-12-22 KST — Sequential policy transfer on the registered bench holdout
 
@@ -18432,7 +18415,7 @@ Ran the frozen synthetic teacher and ridge clone over the sole registered `bench
 
 ### 2026-12-22 KST — Beta queue, balance and APP gate
 
-Authenticated read-only UI check at 21:19 KST confirmed 231 monthly credits and 0 accumulated, with 24 jobs. #646 workcell-reuse-001 remains DRAFT without a quote in its summary; #619 is still the latest completed job. The 17 report states are unchanged: #1/#4 New, #2–3 Resolved without displayed reply text, #5–9 In progress, #10–16 Resolved with organizer replies, #17 In progress. The Desktop guide remains edited Dec 8 and explicitly requires APP host approval, which is not verified. No upload, quote, service run or debit occurred. The private APP reserve remains 100, spent 0, no pending charge.
+Authenticated read-only UI check at 21:19 KST confirmed [private service balance] and [private accumulated balance], with 24 jobs. #646 workcell-reuse-001 remains DRAFT without a quote in its summary; #619 is still the latest completed job. The 17 report states are unchanged: #1/#4 New, #2–3 Resolved without displayed reply text, #5–9 In progress, #10–16 Resolved with organizer replies, #17 In progress. The Desktop guide remains edited Dec 8 and explicitly requires APP host approval, which is not verified. No upload, quote, service run or debit occurred. The private APP reserve remains private, spent 0, no pending charge.
 
 ### 2026-12-22 KST — Static thin-wall screen on held-out transfer poses
 
@@ -18440,7 +18423,7 @@ Applied the existing clamped linear beam model to 14 accepted `bench-transfer-00
 
 ### 2026-12-22 KST — Beta account and issue queue refresh
 
-Read-only authenticated UI check at 21:29 KST shows 231 monthly credits and 0 accumulated. The jobs page remains at 24 records, with #646 DRAFT/no quote in its summary and #619 latest completed. The 17 issue reports and replies have not changed: #1/#4 New, #2–3 Resolved with no resolution text shown, #5–9 In progress, #10–16 Resolved with organizer replies, #17 In progress. The Desktop guide remains on its Dec 8 revision and requires host approval; no approval is verified. No upload, quote or job started and no credit was spent. The private APP reserve remains 100, spent 0, with no pending charge.
+Read-only authenticated UI check at 21:29 KST shows [private service balance] and [private accumulated balance]. The jobs page remains at 24 records, with #646 DRAFT/no quote in its summary and #619 latest completed. The 17 issue reports and replies have not changed: #1/#4 New, #2–3 Resolved with no resolution text shown, #5–9 In progress, #10–16 Resolved with organizer replies, #17 In progress. The Desktop guide remains on its Dec 8 revision and requires host approval; no approval is verified. No upload, quote or job started and no credit was spent. The private APP reserve remains private, spent 0, with no pending charge.
 
 ### 2026-12-22 KST — Unweighted held-out static design frontier
 
@@ -18448,7 +18431,7 @@ Combined the hash-pinned policy-transfer and beam archives without rerunning IK 
 
 ### 2026-12-22 KST — WEB and APP gate recheck
 
-Authenticated read-only UI check at 21:39 KST shows 231 monthly credits and 0 accumulated. Job history remains at 24; #646 is DRAFT without a quote in its summary and #619 remains the latest completed. Issue Reports still has 17 records with #1/#4 New, #2–3 Resolved without displayed resolution text, #5–9 In progress, #10–16 Resolved with replies and #17 In progress. No new organizer reply, upload, quote, job or debit occurred. The APP guide remains on Dec 8 and requires host approval, which is still unverified. APP reserve is unchanged at 100 credits, 0 spent and no pending charges.
+Authenticated read-only UI check at 21:39 KST shows [private service balance] and [private accumulated balance]. Job history remains at 24; #646 is DRAFT without a quote in its summary and #619 remains the latest completed. Issue Reports still has 17 records with #1/#4 New, #2–3 Resolved without displayed resolution text, #5–9 In progress, #10–16 Resolved with replies and #17 In progress. No new organizer reply, upload, quote, job or debit occurred. The APP guide remains on Dec 8 and requires host approval, which is still unverified. APP reserve remains private, with no spend or pending charges.
 
 ### 2026-12-22 KST — CAD round-trip of a Pareto forearm blank
 
@@ -18456,7 +18439,7 @@ Exported the 185.461538 mm long, 50 × 70 mm section, 2 mm wall Pareto forearm a
 
 ### 2026-12-22 KST — Beta account and issue recheck
 
-Authenticated read-only status at 21:49 KST: 231 monthly credits and 0 accumulated, 24 jobs, #646 DRAFT without a quote in its summary and #619 latest completed. The 17 issue reports remain unchanged: #1/#4 New; #2–3 Resolved without visible resolution text; #5–9 In progress; #10–16 Resolved with organizer replies; #17 In progress. The Desktop guide remains on its Dec 8 revision and requires APP host approval, which is still unverified. No service operation, upload, quote or debit occurred. The private APP reserve remains 100 credits, 0 spent and no pending charges.
+Authenticated read-only status at 21:49 KST: [private service balance] and [private accumulated balance], 24 jobs, #646 DRAFT without a quote in its summary and #619 latest completed. The 17 issue reports remain unchanged: #1/#4 New; #2–3 Resolved without visible resolution text; #5–9 In progress; #10–16 Resolved with organizer replies; #17 In progress. The Desktop guide remains on its Dec 8 revision and requires APP host approval, which is still unverified. No service operation, upload, quote or debit occurred. The private APP reserve remains protected, with no spend or pending charges.
 
 ### 2026-12-22 KST — Forearm interface readiness audit
 
@@ -18472,7 +18455,7 @@ Recomputed the archived held-out 250 g static beam screen across the same two re
 
 ### 2026-12-22 KST — Preference-weight sensitivity of the embodiment frontier
 
-Applied exact dense ranks to mass, stress, tip deflection and separate teacher/clone reach counts for the nine frozen length/wall candidates. All six short/long frontier designs win outright for at least one mix of the four objectives; none wins across the full closed weight simplex. Teacher and clone reach counts coincide in these data, so exchanging their objective weight does not alter scores. On a 495-point weight grid, the long 4 mm design wins outright 137 times with full accepted-site structural peaks and 179 times with common-site peaks; these are grid counts, not preference probabilities. Ties and witness weights are retained in a hash-linked archive, with no default design or physical acceptability threshold. Two focused reproducibility tests pass. No AeroPyle or cloud operation occurred in this check; the live UI still shows 231 monthly credits, no new job, no new issue reply, and APP approval remains unverified.
+Applied exact dense ranks to mass, stress, tip deflection and separate teacher/clone reach counts for the nine frozen length/wall candidates. All six short/long frontier designs win outright for at least one mix of the four objectives; none wins across the full closed weight simplex. Teacher and clone reach counts coincide in these data, so exchanging their objective weight does not alter scores. On a 495-point weight grid, the long 4 mm design wins outright 137 times with full accepted-site structural peaks and 179 times with common-site peaks; these are grid counts, not preference probabilities. Ties and witness weights are retained in a hash-linked archive, with no default design or physical acceptability threshold. Two focused reproducibility tests pass. No AeroPyle or cloud operation occurred in this check; the live UI still shows [private service balance], no new job, no new issue reply, and APP approval remains unverified.
 
 ### 2026-12-22 KST — Normalization sensitivity of preference weights
 
@@ -18588,7 +18571,7 @@ Transferred the unchanged 40 Hz position-targeted controller to the registered h
 
 ### 2026-12-23 KST — AeroPyle status refresh
 
-Read-only authenticated UI check at 01:09 KST shows 231 monthly credits and 0 accumulated. Job history remains 24 records, with #646 DRAFT and no quote/cost shown in its summary; #619 remains latest completed. The 17 issue reports and replies are unchanged. No source selection, quote, upload, run or debit occurred. APP host approval remains unverified; no APP cloud run was performed.
+Read-only authenticated UI check at 01:09 KST shows [private service balance] and [private accumulated balance]. Job history remains 24 records, with #646 DRAFT and no quote/cost shown in its summary; #619 remains latest completed. The 17 issue reports and replies are unchanged. No source selection, quote, upload, run or debit occurred. APP host approval remains unverified; no APP cloud run was performed.
 
 ### 2026-12-23 KST — Exploratory held-out shelf retiming under feedback
 
@@ -18596,7 +18579,7 @@ After the 2× shelf result, compared fixed position-targeted feedback at 2×, 3�
 
 ### 2026-12-23 KST — AeroPyle status refresh
 
-Read-only authenticated Chrome check at 01:19 KST shows 231 monthly credits and 0 accumulated; the Web guide remains edited Dec 8. The job list remains 24 records: #646 is DRAFT without quote/cost in its summary and #619 is latest completed. All 17 issue statuses and replies are unchanged. No quote, source selection, upload, run or debit occurred. APP host approval remains unverified; no APP cloud run was performed.
+Read-only authenticated Chrome check at 01:19 KST shows [private service balance] and [private accumulated balance]; the Web guide remains edited Dec 8. The job list remains 24 records: #646 is DRAFT without quote/cost in its summary and #619 is latest completed. All 17 issue statuses and replies are unchanged. No quote, source selection, upload, run or debit occurred. APP host approval remains unverified; no APP cloud run was performed.
 
 ### 2026-12-23 KST — Structural response on held-out shelf feedback traces
 
@@ -18851,7 +18834,7 @@ Preserved the archived first action, shifted only the middle target by 20 mm in 
 
 ### 2026-12-23 KST — AeroPyle reply and leaderboard refresh
 
-The authenticated account still displays 231 credits, 24 jobs and 17 issue reports; #646 is DRAFT without a visible quote and #619 remains the latest completed job. No charge or cloud operation was made. A Gmail review found 22 December confirmation replies for issues #346, #356, #388, #390 and #396; the refreshed Issue Reports page marks those entries Resolved. Issues #1 and #4 remain New, and #17 remains In progress. The 18 December provisional leaderboard image places `daedalus` first at 67.3 on the combined contribution board; it does not show separate WEB/APP standings and is not a current rank confirmation. The December 8 Desktop guide still requires APP host approval; no approval was found.
+The authenticated account still displays [private amount], 24 jobs and 17 issue reports; #646 is DRAFT without a visible quote and #619 remains the latest completed job. No charge or cloud operation was made. A Gmail review found 22 December confirmation replies for issues #346, #356, #388, #390 and #396; the refreshed Issue Reports page marks those entries Resolved. Issues #1 and #4 remain New, and #17 remains In progress. The 18 December provisional leaderboard image places `daedalus` first at 67.3 on the combined contribution board; it does not show separate WEB/APP standings and is not a current rank confirmation. The December 8 Desktop guide still requires APP host approval; no approval was found.
 
 
 ### 2026-12-23 KST — Bounded frozen-clone correction after a waypoint detour
@@ -19076,9 +19059,9 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 
 ## 2026-12-23 KST 14:39 — AeroPyle account refresh and guide review
 
-- Authenticated Workspace and My Page now agree on account `daedalus` and a displayed balance of 231 Monthly credits, 0 Accumulated. Jobs remain 24 total, #646 `workcell-reuse-001` DRAFT without a quote, and #619 latest completed. Issue Reports remains 17: #1/#4 New, #17 In progress, with no changed replies observed. No run or upload was submitted.
+- Authenticated Workspace and My Page now agree on the authenticated account and a displayed balance of [private service balance], [private accumulated balance]. Jobs remain 24 total, #646 `workcell-reuse-001` DRAFT without a quote, and #619 latest completed. Issue Reports remains 17: #1/#4 New, #17 In progress, with no changed replies observed. No run or upload was submitted.
 - The Dec 8 WEB guide covers 3DGS Editor open/edit/save. The official Dec 18 notice says web 3DGS Editor Save to Work uses no credits and adds camera-file input for 3DGS-to-mesh. Record this as a candidate for one synthetic test; it has not been exercised. The WEB guide says 3DGS Editor accepts PLY/SPZ, while our current study inputs are GLB, so a suitable authorized synthetic splat fixture is still needed.
-- The Dec 8 Desktop guide still requires APP host approval and lists Ubuntu 24.04 x86-64, 16 GB VRAM minimum and NVIDIA driver 570.26 minimum. Approval and cloud billing remain unverified; no cloud resource was provisioned. APP reserve remains 100 credits; no AeroPyle credit was spent.
+- The Dec 8 Desktop guide still requires APP host approval and lists Ubuntu 24.04 x86-64, 16 GB VRAM minimum and NVIDIA driver 570.26 minimum. Approval and cloud billing remain unverified; no cloud resource was provisioned. APP reserve remains [private amount]; no AeroPyle credit was spent.
 
 
 ## 2026-12-23 KST 14:49 — Multi-update diagnosis of held-out TCP feedback
@@ -19086,14 +19069,14 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 - Reconstructed all 16 failed corrected-TCP waypoints from their exact pre-command joint states. The first frozen-clone absolute setpoints lie 0.112–0.197 mm from the goal; policy displacement direction differs from exact goal displacement by 0.020–0.032° and magnitude by at most 0.141%.
 - A single exact-goal displacement update passes 0/16 and a single clone update also passes 0/16. Each first joint-vector update reaches its 0.20 rad norm cap; no joint limit is hit. Holding the first policy setpoint fixed reaches 16/16 after 3–9 updates (0.142–0.798 mm final error). Fresh clone inference at each update also reaches 16/16 after 3–9 updates (0.003–0.859 mm), with no pass-count improvement. This points to one-step joint-update truncation as the immediate failure for these local states, not substantial TCP/action misalignment. It is not a sequential route, timed/dynamic or hardware result.
 - Two focused diagnostic tests pass (0.86 s) and generated archive matches byte-for-byte. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_action_diagnostic`; archive SHA-256 `dc309d265e58f7a26e0ffd44566a84549cd980df8a7f494ef467c6d8b0305d84`.
-- AeroPyle remains read-only: latest verified balance 231 monthly, #646 DRAFT without a quote, 17 issue reports; no upload, charge or cloud launch. APP entitlement/host approval remains unverified and its 100-credit reserve is intact.
+- AeroPyle remains read-only: latest verified balance [private monthly balance], #646 DRAFT without a quote, 17 issue reports; no upload, charge or cloud launch. APP entitlement/host approval remains unverified and its 100-credit reserve is intact.
 
 
 ## 2026-12-23 KST 14:59 — APP entitlement and host requirement review
 
 - Luma event page shows a confirmed attendee registration, but the visible page does not show the selected APP/WEB track. The official Download page and Desktop guide explicitly require APP host approval; no approval signal is visible. The APP requirement remains unverified, not denied.
 - Current Luma and official Download page specify APP minimum Ubuntu 24.04 x86-64, 12 CPU cores/24 threads, 64 GB RAM, NVIDIA GPU with 16 GB VRAM, driver 570.26+, 1 TB workspace and internet; recommended 16 cores/32 threads, 128 GB RAM, 32 GB VRAM and R580 LTS. The Desktop Notion page edited Dec 8 lists GPU minimum/recommended but omits the CPU/RAM rows, so cloud screening should use the stricter live published page.
-- No cloud provider was selected or provisioned, no terms were accepted and no AeroPyle credits were spent. Keep the 100-credit APP reserve and the <code>#646</code> draft hold. Luma defines ranking over combined valid APP/WEB contributions; do not infer a separate APP rank.
+- No cloud provider was selected or provisioned, no terms were accepted and no AeroPyle credits were spent. Keep the APP reserve and the <code>#646</code> draft hold. Luma defines ranking over combined valid APP/WEB contributions; do not infer a separate APP rank.
 
 ## 2026-12-23 KST 14:59 — Held-out TCP joint-vector step-budget sweep
 
@@ -19106,7 +19089,7 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 
 - Created a deterministic 378-splat binary PLY fixture (`inspection-cell-v1.ply`; 95,272 bytes, SHA-256 `47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199`) with 240 plate, 40 rail and 98 U-guard splats. Local binary layout, field finiteness, scales and unit quaternions pass two focused tests. Expected after an isolated guard deletion: 280 splats and Z extent 0–6 mm, with X/Y extents unchanged.
 - In the authenticated AeroPyle WEB UI, EDIT → 3DGS Editor changed to `/workspace-3d?tab=splat-editor` and showed only “Something went wrong.”; one retry showed the same error. This occurred before file selection, so the synthetic PLY was not uploaded and no Editor save or credit charge occurred.
-- Submitted one reproducible Issue Report under 3DGS Editor with steps, expected/actual state and account balance unchanged. The report list now shows 18 entries; the new entry is New. The displayed balance is 231 Monthly, 0 Accumulated. Existing job #646 remains DRAFT without a quote; no optimization job was submitted.
+- Submitted one reproducible Issue Report under 3DGS Editor with steps, expected/actual state and account balance unchanged. The report list now shows 18 entries; the new entry is New. The displayed balance is [private service balance]. Existing job #646 remains DRAFT without a quote; no optimization job was submitted.
 - The organizer states WEB 3DGS Editor saves use no credits, but that path could not be exercised. Do not count this as a 3DGS editing result. The local test protocol and manifest are in `web-3dgs-editor.md` and `artifacts/beta/web-3dgs-editor/`.
 
 ## 2026-12-23 KST 15:59 — Static forearm load audit on held-out TCP correction paths
@@ -19121,12 +19104,12 @@ Read-only workspace still lists #646 as DRAFT without a quote, #619 as latest co
 - Transferred the registered tool-frame wrench (−1 N along Y at +20 mm Z from TCP and +0.05 N·m about +X) to all archived fixed-setpoint and fresh-inference correction states across 2/3/4 mm forearm walls. Preserved design and motion lineage; all 654 joint-state samples matched the source archive.
 - Across both modes, maximum sampled peak stress was 49.4156/34.5364/27.1607 kPa and peak TCP displacement was 0.8533/0.5964/0.4691 µm for 2/3/4 mm. The same wall ordering held in all 32 paired comparisons. Incremental static beam calculation only; no material allowable, dynamic, physical or hardware conclusion.
 - Three focused tests passed in 2.10 s, including equivalent-force/couple mapping at TCP, direct root moment balance and every archived state. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_arch_tcp_path_wrench`; archive SHA-256 `53a187c3c3525a9dac07012584651f1574e5d73661034f43d5502a642522a117`.
-- AeroPyle read-only refresh: 231 Monthly, 0 Accumulated; 18 reports. The new 3DGS Editor generic-error report is still New with no reply. No editor retry, upload, job or credit debit. The APP 100-credit allocation remains protected; host approval remains unverified.
+- AeroPyle read-only refresh: [private service balance]; 18 reports. The new 3DGS Editor generic-error report is still New with no reply. No editor retry, upload, job or credit debit. The private APP allocation remains protected; host approval remains unverified.
 
 
 ## 2026-12-23 KST 16:29 — AeroPyle report and APP approval check
 
-Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error report is still New without a reply; the displayed balance remains 231 Monthly and 0 Accumulated. Gmail shows no newer GRENETA or APP approval message. NVIDIA Inception's Dec 20 receipt still says review is underway; no credits or benefit are verified. No upload, optimization, cloud launch or debit occurred; the 100-credit APP allocation is intact.
+Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error report is still New without a reply; the displayed balance remains [private monthly balance] and [private accumulated balance]. Gmail shows no newer GRENETA or APP approval message. NVIDIA Inception's Dec 20 receipt still says review is underway; no credits or benefit are verified. No upload, optimization, cloud launch or debit occurred; the private APP allocation is intact.
 
 
 ## 2026-12-23 KST 16:29 — Saved frozen-call source lineage
@@ -19134,3 +19117,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added an offline guard that recomputes one saved adapter call from its exact synthetic arch-demo knot and frozen checkpoint, verifies the training archive and family split, and returns a hash-linked receipt. The source permits offline static evaluation only.
 - The registered call maps to held-out family `arch`, knot 2. Its checkpoint training families are `dogleg` and `terrace`. The underlying knot remains an IK failure and goal miss; the validator preserves both. Altered split/family/checkpoint, missing demo identity, and a valid response attributed to a different knot are rejected.
 - Reproduced receipt hashes and six focused tests passed (0.78 s). Run `.venv/bin/python -m projects.manipulator.embodiment_arch_call_lineage`; receipt schema `daedalus.arch_call_lineage.v1`. This is provenance checking, not new task-success evidence.
+
+
+## 2026-12-23 KST 16:39 — reproducible call-lineage receipt
+
+- Added deterministic JSON receipt output to the frozen embodiment call-lineage validator. The default stdout interface remains available; the checked-in receipt is regenerated with `projects.manipulator.embodiment_arch_call_lineage --output docs/physical_ai/embodiment-arch-call-lineage-v1.json`.
+- The receipt pins the demo, checkpoint, training lineage, held-out split, and original failed IK/goal verdict. It does not upgrade the static call into policy generalization or physical evidence.
+- Focused lineage and wrench regressions passed (10 tests). Documentation and generated Pages output were rebuilt and checked; public service-account fields were removed from current documentation artifacts.
+- AeroPyle remains read-only: the 3DGS Editor report is unanswered, APP host approval is not visible, and no chargeable action was taken.

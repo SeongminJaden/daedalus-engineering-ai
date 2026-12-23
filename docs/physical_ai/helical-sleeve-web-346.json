@@ -1,8 +1,6 @@
 {
   "job": 346,
   "elapsed_seconds": 50,
-  "credits_before": 97,
-  "credits_after": 94,
   "source_bytes": 31852,
   "result_bytes": 7228,
   "source_triangles": 1728,
