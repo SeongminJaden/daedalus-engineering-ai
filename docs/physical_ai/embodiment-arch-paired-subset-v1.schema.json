@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Daedalus synthetic arch route/design/pose projections v1",
+  "type": "object",
+  "required": [
+    "schema",
+    "split",
+    "measured_records",
+    "sources",
+    "policy_contract",
+    "training_families",
+    "tasks",
+    "routes",
+    "designs",
+    "poses",
+    "rows"
+  ],
+  "properties": {
+    "schema": {
+      "const": "daedalus.arch_paired_subset.v1"
+    },
+    "split": {
+      "const": "held_out"
+    },
+    "measured_records": {
+      "const": 0
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "file",
+          "file_sha256"
+        ],
+        "properties": {
+          "file": {
+            "type": "string"
+          },
+          "file_sha256": {
+            "$ref": "#/$defs/hash"
+          }
+        }
+      }
+    },
+    "tasks": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/hash"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "family",
+          "split",
+          "xyz_m"
+        ],
+        "properties": {
+          "split": {
+            "const": "held_out"
+          },
+          "family": {
+            "const": "arch"
+          }
+        }
+      }
+    },
+    "routes": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/hash"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "task_id",
+          "mode",
+          "sites",
+          "motion_design_sha256",
+          "achieved_all",
+          "updates",
+          "policy_calls",
+          "samples"
+        ],
+        "properties": {
+          "mode": {
+            "enum": [
+              "fixed_first_setpoint",
+              "fresh_inference"
+            ]
+          },
+          "samples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "pose_id",
+                "ordinal",
+                "site",
+                "update",
+                "segment_fraction"
+              ],
+              "properties": {
+                "pose_id": {
+                  "$ref": "#/$defs/hash"
+                },
+                "segment_fraction": {
+                  "enum": [
+                    0,
+                    0.25,
+                    0.5,
+                    0.75,
+                    1
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "designs": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/hash"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "base_height_mm",
+          "wall_mm",
+          "forearm_change_m"
+        ]
+      }
+    },
+    "poses": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/hash"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "kind",
+          "q_sha256",
+          "q_rad"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "recorded",
+              "interior"
+            ]
+          },
+          "q_rad": {
+            "$ref": "#/$defs/vector6"
+          }
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 990,
+      "maxItems": 990,
+      "items": {
+        "type": "object",
+        "required": [
+          "design_sha256",
+          "pose_id",
+          "cad_pairs",
+          "gravity_holding_nm",
+          "static_forearm",
+          "record_id",
+          "route_ids"
+        ],
+        "properties": {
+          "cad_pairs": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "minItems": 10,
+            "maxItems": 10
+          },
+          "gravity_holding_nm": {
+            "anyOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/$defs/vector6"
+              }
+            ]
+          },
+          "static_forearm": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "design_sha256",
+              "load",
+              "zero"
+            ]
+          },
+          "record_id": {
+            "$ref": "#/$defs/hash"
+          },
+          "design_sha256": {
+            "$ref": "#/$defs/hash"
+          },
+          "pose_id": {
+            "$ref": "#/$defs/hash"
+          },
+          "route_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/hash"
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "vector6": {
+      "type": "array",
+      "minItems": 6,
+      "maxItems": 6,
+      "items": {
+        "type": "number"
+      }
+    }
+  }
+}
