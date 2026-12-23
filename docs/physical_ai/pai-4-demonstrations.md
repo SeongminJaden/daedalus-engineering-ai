@@ -4,6 +4,12 @@ Status: **IN PROGRESS** · As of: 2026-12-21 · Depends on: PAI-3
 
 [Full roadmap](README.md) · [Research basis](research.md) · [Dataset contract](dataset.md)
 
+## Independent targets with a shared tool orientation
+
+The [full-pose archive](embodiment-independent-pose-hold-v1.json) adds an explicit orientation constraint to four existing Cartesian target identities. The requested orientation is taken from the nominal arm's archived Cartesian-start pose and held constant across the 20 mm shorter and nominal forearms; each solve uses the same declared solver seed. All six reachable design/target pairs solve within 10⁻⁷ m position and 10⁻⁷ rad orientation error and remain within modeled joint limits. The distant target remains outside both designs' archived outer reach bound and is not sent to the full-pose solver.
+
+The archived position-only IK controls depart from that fixed orientation by 1.614°–2.130° on the shorter forearm and 0.571°–0.690° on nominal. This quantifies an extra constraint the prior point results did not test. The orientation was authored from a recorded start pose; it is not inferred from the clone's position-only action, and this static reachability result says nothing about path continuity, collision, torque, timing or hardware. Reproduce with `python -m projects.manipulator.embodiment_independent_pose_hold` and `python -m pytest -q tests/test_embodiment_independent_pose_hold.py`.
+
 ## Objective
 
 Import licensed demonstrations, freeze a versioned policy and compare direct replay, adapter-only transfer and fine-tuning under matched conditions. [Study protocol](embodiment.md)

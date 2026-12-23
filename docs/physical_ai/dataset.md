@@ -2,6 +2,10 @@
 
 Status: **PROPOSED** · 2026-12-08 · [Roadmap](README.md)
 
+## Independent full-pose archive
+
+The [independent full-pose archive](embodiment-independent-pose-hold-v1.json) links pose-target IDs to source Cartesian-target IDs, exact design hashes and source dataset/checkpoint digests. It stores the common authored orientation and its source start-pose pair, solver seed and tolerances, each joint solution and residual, joint-limit state, and the outside-reach control. Preserve it as static IK evidence distinct from policy actions, timed episodes and hardware measurements.
+
 ## Daedalus-Embodiment
 
 The [research protocol](embodiment.md) specifies two data flows. Demonstrations and policy metadata constrain candidate designs. Paired evaluations produce new records for design selection, failure analysis and future learning. The [v1 sample](embodiment-pilot-v1.jsonl) contains five paired kinematic observations under a synthetic command sequence. Group observations by trajectory before splitting data. Keep the reference and every derived variant together.

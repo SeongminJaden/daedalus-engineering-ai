@@ -1,0 +1,249 @@
+{
+  "schema": "daedalus.independent_pose_hold.v1",
+  "source_file_sha256": "de386d39812cf84a7dac595d7e166a8a2c0648a288c6e3fae623c3e3998f3a12",
+  "source_dataset_sha256": "1c6e2b2e25025209924a4a7496ef46d4ce235256746542167783f5e861d41c48",
+  "checkpoint_lineage_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "orientation_base": [
+    [
+      0.9524119032688733,
+      -0.3012210295544423,
+      -0.046663238913776064
+    ],
+    [
+      0.3017160230131463,
+      0.9533903184517472,
+      0.003787101742327491
+    ],
+    [
+      0.04334752552214361,
+      -0.017685927644259795,
+      0.9989034988398373
+    ]
+  ],
+  "orientation_source_start_pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+  "orientation_source_q_rad": [
+    -0.04386375831806522,
+    -1.0287312677163258,
+    1.6682349655062148,
+    -0.004719782318237037,
+    -0.3330147170813666,
+    -8.907130277329766e-19
+  ],
+  "full_pose_solver_seed_rad": [
+    0.0,
+    -0.25,
+    0.5,
+    0.0,
+    -0.25,
+    0.0
+  ],
+  "position_tolerance_m": 1e-07,
+  "orientation_tolerance_rad": 1e-07,
+  "rows": [
+    {
+      "position_target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+      "goal_m": [
+        0.453,
+        0.182,
+        0.025
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "position_control_status": "reached",
+      "full_pose": {
+        "q_rad": [
+          -0.0600656392309302,
+          -0.9052486648575181,
+          1.5470179953363676,
+          0.042238502499385114,
+          -0.3355240192741389,
+          -0.03945760105629047
+        ],
+        "position_error_m": 2.7755575615628914e-17,
+        "orientation_error_rad": 2.506589820389736e-16,
+        "within_joint_limits": true,
+        "nfev": 8,
+        "solved": true
+      },
+      "position_control_orientation_error_rad": 0.032996320493272495,
+      "status": "solved"
+    },
+    {
+      "position_target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+      "goal_m": [
+        0.454,
+        0.181,
+        0.024
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "position_control_status": "reached",
+      "full_pose": {
+        "q_rad": [
+          -0.05655160114584822,
+          -0.904427232650579,
+          1.540144231740204,
+          0.032633941474925314,
+          -0.3293702972965626,
+          -0.0315131265564148
+        ],
+        "position_error_m": 1.3882123939089715e-16,
+        "orientation_error_rad": 6.783370145572076e-17,
+        "within_joint_limits": true,
+        "nfev": 8,
+        "solved": true
+      },
+      "position_control_orientation_error_rad": 0.028176159080222,
+      "status": "solved"
+    },
+    {
+      "position_target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+      "goal_m": [
+        0.452,
+        0.183,
+        0.025
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "position_control_status": "reached",
+      "full_pose": {
+        "q_rad": [
+          -0.06026626940827041,
+          -0.9062674849188755,
+          1.5542465152799072,
+          0.04207092522435967,
+          -0.3417349596797613,
+          -0.03915207567970286
+        ],
+        "position_error_m": 7.850462293418876e-17,
+        "orientation_error_rad": 5.613128036559316e-17,
+        "within_joint_limits": true,
+        "nfev": 8,
+        "solved": true
+      },
+      "position_control_orientation_error_rad": 0.037167492924419954,
+      "status": "solved"
+    },
+    {
+      "position_target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "pose_target_id": "a18db7dca185491d4b30b85df16f3f83bbc49949440b4b784cef7e08153ff8dc",
+      "goal_m": [
+        0.85,
+        0.18,
+        0.02
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "position_control_status": "outside_reach_bound",
+      "full_pose": null,
+      "position_control_orientation_error_rad": null,
+      "status": "outside_position_reach_bound"
+    },
+    {
+      "position_target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+      "pose_target_id": "1defa52b4a8ac0ffe1aacc6a6062a2d4fc1819a0d0f3db50242322f43b8d1c81",
+      "goal_m": [
+        0.453,
+        0.182,
+        0.025
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "position_control_status": "reached",
+      "full_pose": {
+        "q_rad": [
+          -0.0600656392309302,
+          -1.0089389064708014,
+          1.6484254990469906,
+          0.042516855421484805,
+          -0.33324333078847845,
+          -0.03975227497242995
+        ],
+        "position_error_m": 7.858125020761362e-17,
+        "orientation_error_rad": 2.482150365228321e-16,
+        "within_joint_limits": true,
+        "nfev": 8,
+        "solved": true
+      },
+      "position_control_orientation_error_rad": 0.011444355366372262,
+      "status": "solved"
+    },
+    {
+      "position_target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+      "pose_target_id": "07958b6983de95f4f41d298af3f31e2310c8460ba128ebe86799a34c4d6582e4",
+      "goal_m": [
+        0.454,
+        0.181,
+        0.024
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "position_control_status": "reached",
+      "full_pose": {
+        "q_rad": [
+          -0.0565516011458482,
+          -1.0081013148520044,
+          1.642095464117797,
+          0.03279927544139822,
+          -0.3276483694331041,
+          -0.03168780131066512
+        ],
+        "position_error_m": 6.245004513516506e-17,
+        "orientation_error_rad": 8.985538390134354e-17,
+        "within_joint_limits": true,
+        "nfev": 8,
+        "solved": true
+      },
+      "position_control_orientation_error_rad": 0.009966992200352694,
+      "status": "solved"
+    },
+    {
+      "position_target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+      "pose_target_id": "2fc3473cb3b4f9679a880a1f2654adc3dddb94e636940d90bc02a4f260d70121",
+      "goal_m": [
+        0.452,
+        0.183,
+        0.025
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "position_control_status": "reached",
+      "full_pose": {
+        "q_rad": [
+          -0.060266269408270394,
+          -1.0099796058587334,
+          1.6550867088617347,
+          0.04241345318341264,
+          -0.33886559423238405,
+          -0.03951544063657326
+        ],
+        "position_error_m": 1.2417518519112547e-16,
+        "orientation_error_rad": 9.042412366329313e-17,
+        "within_joint_limits": true,
+        "nfev": 8,
+        "solved": true
+      },
+      "position_control_orientation_error_rad": 0.012037577766160903,
+      "status": "solved"
+    },
+    {
+      "position_target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+      "pose_target_id": "a18db7dca185491d4b30b85df16f3f83bbc49949440b4b784cef7e08153ff8dc",
+      "goal_m": [
+        0.85,
+        0.18,
+        0.02
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "position_control_status": "outside_reach_bound",
+      "full_pose": null,
+      "position_control_orientation_error_rad": null,
+      "status": "outside_position_reach_bound"
+    }
+  ],
+  "scope": "Authored orientation constraint fixed to the nominal arm's archived Cartesian-start tool frame. Independent static IK queries, common solver seed. Position-only controls retain their archived design-specific seeds. No orientation inference from the position-only clone or timed tracking."
+}
