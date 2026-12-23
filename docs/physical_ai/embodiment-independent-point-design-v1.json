@@ -1,0 +1,267 @@
+{
+  "schema": "daedalus.independent_point_design.v1",
+  "source_sha256": "de386d39812cf84a7dac595d7e166a8a2c0648a288c6e3fae623c3e3998f3a12",
+  "dataset_sha256": "1c6e2b2e25025209924a4a7496ef46d4ce235256746542167783f5e861d41c48",
+  "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "shared_reachable_target_ids": [
+    "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+    "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+    "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07"
+  ],
+  "density_kg_m3": 2700.0,
+  "payload_kg": 0.0,
+  "cases": [
+    {
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "forearm_change_m": -0.02,
+      "modeled_link_mass_kg": 2.0185366153846145,
+      "forearm_mass_kg": 0.35190055384615393,
+      "forearm_length_m": 0.14546153846153848,
+      "section": {
+        "outer_width_m": 0.05,
+        "outer_height_m": 0.07,
+        "wall_thickness_m": 0.004
+      },
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "rows": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "goal_m": [
+            0.453,
+            0.182,
+            0.025
+          ],
+          "position_status": "reached",
+          "static_hold_nm": [
+            -0.0,
+            2.3369021384184467,
+            1.116551012994372,
+            -0.0002513135867212758,
+            0.1929812181103357,
+            1.0648858682349442e-18
+          ],
+          "q_rad": [
+            -0.054672602828082006,
+            -0.9133094690816731,
+            1.5344499876028717,
+            -0.005400846651653888,
+            -0.28355260347562466,
+            -1.9019323416094908e-19
+          ],
+          "start_pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+          "error_m": 6.864037292831644e-05
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "goal_m": [
+            0.454,
+            0.181,
+            0.024
+          ],
+          "position_status": "reached",
+          "static_hold_nm": [
+            -0.0,
+            2.3424274326382974,
+            1.1189249406228918,
+            -0.00024206308809787675,
+            0.1932687060837184,
+            7.986644011762082e-19
+          ],
+          "q_rad": [
+            -0.052378272823201226,
+            -0.9113141394419417,
+            1.52929063208355,
+            -0.0051707523610868234,
+            -0.2846555786386617,
+            -1.903833212048425e-19
+          ],
+          "start_pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+          "error_m": 7.031925357504206e-05
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "goal_m": [
+            0.452,
+            0.183,
+            0.025
+          ],
+          "position_status": "reached",
+          "static_hold_nm": [
+            -0.0,
+            2.33098703430628,
+            1.1141234633472339,
+            -0.00025032738881703397,
+            0.19268381509930507,
+            1.0648858682349442e-18
+          ],
+          "q_rad": [
+            -0.05477068634841756,
+            -0.9155140836373208,
+            1.5398703175557782,
+            -0.005413406601741007,
+            -0.2824052877685048,
+            -2.0744487159615432e-19
+          ],
+          "start_pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc",
+          "error_m": 5.790974392480721e-05
+        },
+        {
+          "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+          "goal_m": [
+            0.85,
+            0.18,
+            0.02
+          ],
+          "position_status": "outside_reach_bound",
+          "static_hold_nm": null,
+          "q_rad": null,
+          "start_pair_id": "0ba015c5ac6fbf01be1c744e77ecde665b7ef00a010c7ad2059ce778a5ecaffc"
+        }
+      ],
+      "reached_count": 3,
+      "peak_abs_hold_nm": [
+        0.0,
+        2.3424274326382974,
+        1.1189249406228918,
+        0.0002513135867212758,
+        0.1932687060837184,
+        1.0648858682349442e-18
+      ]
+    },
+    {
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "forearm_change_m": 0.0,
+      "modeled_link_mass_kg": 2.066920615384615,
+      "forearm_mass_kg": 0.4002845538461539,
+      "forearm_length_m": 0.16546153846153847,
+      "section": {
+        "outer_width_m": 0.05,
+        "outer_height_m": 0.07,
+        "wall_thickness_m": 0.004
+      },
+      "joint_names": [
+        "j1_base_yaw",
+        "j2_shoulder",
+        "j3_elbow",
+        "j4_wrist_roll",
+        "j5_wrist_pitch",
+        "j6_tool_roll"
+      ],
+      "rows": [
+        {
+          "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07",
+          "goal_m": [
+            0.453,
+            0.182,
+            0.025
+          ],
+          "position_status": "reached",
+          "static_hold_nm": [
+            -0.0,
+            2.3450469399913914,
+            1.232402299065145,
+            -0.000320094535925736,
+            0.19502366745489735,
+            1.5973288023524164e-18
+          ],
+          "q_rad": [
+            -0.05451559785993382,
+            -1.0089431364093004,
+            1.648969808708386,
+            -0.0059517236027284755,
+            -0.33402116292657963,
+            -6.63421441335007e-19
+          ],
+          "start_pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+          "error_m": 6.600086072486019e-05
+        },
+        {
+          "target_id": "7cc7c8865b2183b98c3985da252462ec5c6e69348e9196d815b0c7145eff848c",
+          "goal_m": [
+            0.454,
+            0.181,
+            0.024
+          ],
+          "position_status": "reached",
+          "static_hold_nm": [
+            -0.0,
+            2.3510503722744156,
+            1.2349923621318144,
+            -0.00030695441040017474,
+            0.1952590950162109,
+            -5.324429341174721e-19
+          ],
+          "q_rad": [
+            -0.05223067282419725,
+            -1.0070106759919433,
+            1.6439824449903897,
+            -0.005681611853268979,
+            -0.3348067203338127,
+            -7.18125062246733e-19
+          ],
+          "start_pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+          "error_m": 6.673194413380992e-05
+        },
+        {
+          "target_id": "a5ffeb01b5aa7cb6979bd00873eed51720b3944cbcdf1da199eb065aed3a1918",
+          "goal_m": [
+            0.452,
+            0.183,
+            0.025
+          ],
+          "position_status": "reached",
+          "static_hold_nm": [
+            -0.0,
+            2.3386222841231956,
+            1.2297585347674955,
+            -0.0003193904425133316,
+            0.19478105491336217,
+            2.1297717364698883e-18
+          ],
+          "q_rad": [
+            -0.05461252850928523,
+            -1.011080927341412,
+            1.654209774072175,
+            -0.005966356316584327,
+            -0.3332100995557313,
+            -6.591215095336041e-19
+          ],
+          "start_pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9",
+          "error_m": 5.627678901018692e-05
+        },
+        {
+          "target_id": "b45a30b238cd0b21a905b158da88057c91d8dc0b20a6c1c8c5e8fb989e5fbbc6",
+          "goal_m": [
+            0.85,
+            0.18,
+            0.02
+          ],
+          "position_status": "outside_reach_bound",
+          "static_hold_nm": null,
+          "q_rad": null,
+          "start_pair_id": "e84c5447db5e42d2a140494a99203547426a8cc57be430d12ecb2db7a49551d9"
+        }
+      ],
+      "reached_count": 3,
+      "peak_abs_hold_nm": [
+        0.0,
+        2.3510503722744156,
+        1.2349923621318144,
+        0.000320094535925736,
+        0.1952590950162109,
+        2.1297717364698883e-18
+      ]
+    }
+  ],
+  "nondominated_designs": [
+    "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e"
+  ],
+  "scope": "Maximize reach count; minimize link stock mass and each joint's peak absolute gravity holding torque across common reached targets. Pareto treats magnitudes below 1e-12 Nm as numerical zero. No installed drives, joint hardware, material allowable or trajectory assessment."
+}

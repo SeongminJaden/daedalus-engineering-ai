@@ -18870,3 +18870,11 @@ Evaluated four newly authored base-frame XYZ goals independently from one archiv
 ### 2026-12-23 KST — AeroPyle preflight and report-status refresh
 
 The authenticated preflight for saved draft #646 shows no estimated output size, reduction, runtime or credit amount. Its footer says credits are charged when the job starts; the visible control is “Run Optimization.” The existing preflight issue #1 is unanswered. No run, upload or debit was made. Live Issue Reports still lists 17 reports: #1 and #4 New; #5–9 and #17 In progress; #2–3 and #10–16 Resolved. The December 22 confirmation emails for #346, #356, #388, #390 and #396 remain consistent with their resolved statuses. APP approval is still required by the Desktop guide and remains unverified; no APP run was attempted.
+
+### 2026-12-23 KST — Independent-point static design comparison
+
+Reused the four hash-linked independent Cartesian queries and exact direct-IK solutions to compare nominal and 20 mm shorter forearms. Both reach the same three targets and retain the distant unreachable case with null pose and torque. Under the declared zero-payload 2,700 kg/m³ self-weight model, the short design reduces modeled link stock mass by 48.384 g (2.018537 versus 2.066921 kg). Across the three common reached poses, its peak absolute torque is no greater at any joint: shoulder 2.342427 versus 2.351050 N·m, elbow 1.118925 versus 1.234992 N·m, and all other axes also no greater. It is the only nondominated candidate under reach count, mass and six per-joint torque objectives. Two focused tests pass, including source design/torque corruption rejection and frontier checks. This compares two synthetic candidates on static IK poses; it is not a trajectory, collision, payload, drive selection, material qualification or physical result. Archive: `embodiment-independent-point-design-v1.json`.
+
+### 2026-12-23 KST — AeroPyle read-only preflight refresh
+
+Refreshed authenticated Jobs, Issue Reports and the saved #646 preflight. The draft still has no quote or estimated size/reduction/runtime, and its footer states credits are charged when the job starts. #619 is still the latest completed job; 17 reports retain the same status counts. No run, upload or charge was initiated. The official Desktop guide still requires host approval for APP; approval remains unverified.
