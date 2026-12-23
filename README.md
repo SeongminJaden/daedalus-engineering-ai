@@ -2048,3 +2048,5 @@ A discrete [wall-gauge frontier](docs/physical_ai/embodiment.md#discrete-wall-ga
 The wall-gauge frontier is also paired with [gravity holding-torque demand](docs/physical_ai/embodiment.md#structural-gauge-frontier-with-gravity-holding-demand): thicker 2.5/3/4 mm forearms reduce the prior beam response while raising modeled peak shoulder holding torque from 2.458 to 2.669 N·m. No actuator rating or motion claim is inferred.
 
 A [first-order elastic counterstep](docs/physical_ai/embodiment.md#first-order-compensation-for-modeled-elastic-displacement) maps the fixed-state TCP deflection through the geometric Jacobian across 72 matched clone/IK states. All have full rank and joint-limit-feasible proposed steps; this algebraic cancellation has not been executed or load-recomputed.
+
+After virtually applying that step and recomputing the beam load, [loaded target error](docs/physical_ai/embodiment.md#applied-one-step-correction-with-load-recomputation) improves in 9/72 states and worsens in 63/72. Cancelling elastic displacement alone is therefore not a reliable task objective; loaded error must be optimized against the original target and constraints.
