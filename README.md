@@ -2081,3 +2081,6 @@ The [active fallback segment](docs/physical_ai/embodiment.md#sampled-exact-stock
 
 
 A [nine-pose static load screen](docs/physical_ai/embodiment.md#static-structural-demand-across-the-sampled-fallback-segment) records thin-link stress, TCP displacement and six-axis holding demand along the fallback segment. Peak incremental root stress is 26.995 kPa and displacement is 0.4591 µm in this beam model. No allowables or rated actuator limits were supplied.
+
+
+A paired [2/3/4 mm wall study](docs/physical_ai/embodiment.md#paired-wall-gauge-study-on-the-fallback-segment) replays the same nine IK states on distinct forearm designs. The thinner 2 mm wall reduces modeled forearm mass by 190.9 g versus 4 mm, while peak static beam stress rises from 27.0 to 49.1 kPa and TCP displacement from 0.459 to 0.835 µm. Static shoulder holding demand decreases with the lighter section. These are synthetic load estimates, not material or motor qualifications.

@@ -19443,3 +19443,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Peak absolute static holding demand by joints J1–J6 is 0.018925, 2.604489, 1.610774, 0.066117, 0.373583 and 0.070000 N·m. Holding torque includes material-density self-weight plus the external wrench; beam stress and displacement are incremental external-load responses. Zero-wrench beam controls are zero while gravity holding remains. No material allowable or rated actuator limit is available. Nine samples do not bound between-sample extrema or validate a path.
 - Focused regressions passed (2 tests, 2.02 s), including byte-exact regeneration, nine distinct pose hashes, static torque identity and zero-wrench controls. Archive SHA-256: `f4987bb66ebe975d159bcfc1e1ea142c103f862a1bc559c0f38a6ab5c868e67e`.
 - AeroPyle read-only status is unchanged: no new replies or APP approval; no new credit use or job. The 100-credit APP reserve remains held.
+
+
+## 2026-12-23 — Paired wall-gauge study on the fallback segment
+
+- Replayed the same nine hash-checked joint states on 2, 3 and 4 mm AlSi10Mg forearm walls at unchanged 50 × 70 mm outer dimensions, base, target and load. Rigid pose hashes match across gauges; each model has a distinct digest. No policy is queried or adapted.
+- Forearm masses are 204.987/302.179/395.837 g for 2/3/4 mm. Peak incremental root stress is 49.120/34.328/26.995 kPa, and peak TCP displacement is 0.8351/0.5837/0.4591 µm. The peak shoulder holding demand is 2.3146/2.4622/2.6045 N·m; elbow demand is 1.4889/1.5510/1.6108 N·m. Thin walls reduce modeled mass and self-weight torque while increasing beam response under the fixed external wrench. The study reports a fixed-trajectory tradeoff only, with no material allowables, motor ratings, policy-per-wall adjustment or motion validation.
+- Focused tests passed (2 tests, 3.52 s), including byte-identical regeneration, matched pose hashes, area-normalized mass, monotonic wall response and external torque identity. Archive SHA-256: `1ee271b4a43e566d0b1c3613ad9efc033f38872d98be7bdfff421a197f29c12b`.
+- AeroPyle remains read-only with no replies, APP approval or new credit operation; APP allocation remains held.
