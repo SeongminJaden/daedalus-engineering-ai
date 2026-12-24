@@ -2194,3 +2194,7 @@ The [sequential trial](shelf-clone-sequence.md) retains each observed TCP, gated
 ### Morphology transfer evidence
 
 The [paired study](shelf-clone-morphology.md) retains design hashes and each arm's initial TCP. The common joint seed produces different Cartesian observations. The nominal branch blocks later requests after entry abstention.
+
+### Matched-start evidence
+
+The [matched-start record](shelf-clone-matched-start.md) preserves the original common-joint-start abstention and the new position-only initialization. The nominal trial fails its first checkpoint and blocks the remaining sites. No held-out data enter fitting.

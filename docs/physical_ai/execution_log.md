@@ -20759,3 +20759,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three tests passed, including independent FK and support-margin reconstruction and mismatched-design rejection. Archive SHA-256 `c3b8535838c61e12b5a611eb1837464d2569dee7cc223fd84bdd88cfc3b63993`.
 - This is a shared-joint-start comparison on a reused synthetic task. It does not establish nominal-arm geometric or structural infeasibility.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Matched TCP start across forearms
+
+- Solved nominal position IK for the short arm's initial TCP. Residual was 4.481 µm, joint-vector change 0.209336 rad and loaded gravity holding peak 3.790 N·m. Orientation and preparation motion were unassessed.
+- The nominal gate now issued a command 4.586 mm inside the hull. The simulated first leg missed by 68.010 mm, requested 5.635 N·m and clipped 79/96 updates.
+- Peak stress was 104.442 kPa and displacement 0.428 µm. Nine sampled states had base–forearm material overlap, including the prescribed start. The rigid plant has no contact response.
+- The nominal sequence stopped after the failed first checkpoint. The short control passed all three. The earlier common-joint-start abstention remains recorded.
+- Three focused tests passed. Archive SHA-256 `6229e159501bc1b89eb1137ab791bc32c985db60831b2f3c4b79e340d5396c5d`. This is one reused synthetic task.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

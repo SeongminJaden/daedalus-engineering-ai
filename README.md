@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [matched TCP start](docs/physical_ai/shelf-clone-matched-start.md) admits the nominal policy request, but its simulated first leg fails tracking, torque, stress and stock checks. The prescribed start already overlaps stock.
+
 A [paired morphology study](docs/physical_ai/shelf-clone-morphology.md) finds the short arm passes the shelf sequence while the nominal arm abstains at entry from the same joint seed. Nominal physical feasibility remains unassessed.
 
 The [sequential clone trial](docs/physical_ai/shelf-clone-sequence.md) issues all three shelf commands. Simulated goal errors were 0.821, 0.654 and 0.599 mm at 3, 7.5 and 12 s, with no clipping.

@@ -597,3 +597,7 @@ The [shelf sequence](shelf-clone-sequence.md) separates Cartesian policy command
 ### Policy support depends on embodiment
 
 The [paired morphology study](shelf-clone-morphology.md) holds joint start, policy, load and clocks fixed while changing forearm length. The nominal entry exceeds the support hull by 12.966 mm and abstains. No nominal tracking or structural failure can be inferred.
+
+### Position-matched morphology comparison
+
+The [matched-start study](shelf-clone-matched-start.md) separates policy support from physical feasibility. Matching TCP position admits the nominal request, yet the contact-free rigid simulation fails multiple checks. The initial configuration already has base–forearm overlap. Preparation motion and orientation remain unassessed.

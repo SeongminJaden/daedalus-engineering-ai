@@ -5346,3 +5346,7 @@ The [sequential trial](shelf-clone-sequence.md) queries the frozen rotated clone
 ### Paired morphology at a common joint start
 
 The [morphology study](shelf-clone-morphology.md) compares the 145.462 mm and 165.462 mm forearms under the same frozen policy and task. The short arm passes the simulated sequence. The nominal arm's 20 mm TCP shift puts the entry outside policy support, blocking execution.
+
+### Matched TCP start for the nominal arm
+
+The [matched-start study](shelf-clone-matched-start.md) uses nominal-arm IK to match the short arm's initial TCP position within 4.481 µm. The policy then issues a command, but the nominal trial fails tracking, torque, stress and stock checks. The prescribed start itself overlaps stock.
