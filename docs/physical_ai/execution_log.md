@@ -20698,3 +20698,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two tests passed, including reference continuity, independent command and FK checks and a CAD witness. Archive SHA-256 `58a52402d0e1857b63fb6e6f8a0bd119c27a156fc51abbe3c73ba24f983906ee`.
 - The direct branch remains blocked at site one. No learned policy, continuous clearance or hardware qualification was evaluated.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Retimed final shelf leg
+
+- Extended only the third leg from 3 to 4.5 s, retaining the first two achieved checkpoints, inherited joint velocity and fixed reference knots.
+- Checkpoint errors were 0.824, 0.652 and 0.596 mm at 3, 7.5 and 12 s. The original 10.5 s control missed at 1.438 mm; the slower trajectory was 104.084 mm away at that time.
+- Third-leg peak requested torque was 3.490 N·m with zero clips, stress 96.970 kPa and displacement 0.321 µm. The minimum sampled stock gap was 52.682 mm.
+- Integrated squared applied torque rose from 39.527 to 59.279 N²·m²·s. The change was chosen after the prior failure. Continuous clearance and hardware qualification remain unassessed.
+- Two focused tests passed, including FK, beam and CAD witnesses. Archive SHA-256 `1706d1cf1c7904dd1380466c338d83fd3373ebfedd5c74272f45ae2665bde241`.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

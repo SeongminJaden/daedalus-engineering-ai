@@ -2166,3 +2166,7 @@ The [retiming report](shelf-second-retime.md) preserves the prior failed handoff
 ### Three-site sequence evidence
 
 The [third handoff](shelf-third-handoff.md) preserves the registered shelf order, inherited states and reference continuity. The final tracking failure is retained. This is a reused synthetic task with authored references.
+
+### Final-leg timing evidence
+
+The [retimed third leg](shelf-third-retime.md) retains the original failed schedule, inherited state, reference identity and revised deadline. The reused synthetic task does not establish blind generalization.

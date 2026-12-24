@@ -893,3 +893,7 @@ The [second-leg trial](shelf-second-retime.md) retains the original handoff stat
 ### Third-site handoff
 
 The [three-site replay](shelf-third-handoff.md) uses the retimed second leg and a fixed 3 s third leg. The final checkpoint misses the 1 mm limit by 0.438 mm. The complete simulated sequence remains ineligible.
+
+### Final shelf deadline comparison
+
+The [final retiming trial](shelf-third-retime.md) reaches the third site within 0.596 mm at 12 s. The original 10.5 s schedule missed by 1.438 mm. This exploratory change preserves the preceding state and checks sampled stock and beam demands.

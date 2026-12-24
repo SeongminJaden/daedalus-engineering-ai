@@ -5318,3 +5318,7 @@ The [retimed continuation](shelf-second-retime.md) preserves the achieved first-
 ### Third shelf checkpoint
 
 The [three-site replay](shelf-third-handoff.md) carries the achieved state into a fixed 3 s third leg. The first two sites pass, but the final error is 1.438 mm at 10.5 s. No commands clip, and sampled stock and beam limits pass.
+
+### Retimed final shelf leg
+
+The [final-leg trial](shelf-third-retime.md) holds both prior legs and the final reference knots fixed. Extending the final leg to 4.5 s passes the three checkpoints by 12 s. The original deadline is missed and integrated squared torque increases.
