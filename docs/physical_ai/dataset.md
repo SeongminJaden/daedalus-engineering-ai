@@ -2098,3 +2098,5 @@ The [controller-tick CAD archive](sequential-tick-stock.md) pairs 410 nonadjacen
 The [detour screen](sequential-waypoint-detour.md) records candidate joint-linear path fractions and CAD pair labels. These are geometric planning samples, not controller ticks or executed episodes.
 
 The [combined detour archive](sequential-combined-detour.md) preserves four geometric planning candidates and their shared state identities. Keep these path fractions distinct from simulated controller ticks.
+
+The [early-waypoint archive](sequential-early-waypoint.md) preserves the denser local path fractions and ten nonadjacent CAD pairs per state. These are geometric planner observations without execution times.

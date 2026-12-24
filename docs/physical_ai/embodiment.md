@@ -5186,3 +5186,7 @@ The [detour screen](sequential-waypoint-detour.md) checks four shoulder or elbow
 ### Combined joint offsets
 
 The [combined detour screen](sequential-combined-detour.md) checks four paired shoulder and elbow offsets. All retain sampled overlap; none advances to dynamics.
+
+### Local early-waypoint repair
+
+The [early-waypoint screen](sequential-early-waypoint.md) adds a knot near the parent’s overlap. All three offsets move or retain interference. The best peak is 17.87 mm³, and no candidate advances to dynamics.

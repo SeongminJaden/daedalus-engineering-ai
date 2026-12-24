@@ -481,3 +481,7 @@ The [midpoint screen](sequential-waypoint-detour.md) rejects four candidate offs
 ## Combined detour candidates
 
 The [combined offset screen](sequential-combined-detour.md) tests four shoulder–elbow midpoint combinations. All fail the sampled stock screen, so none receives a dynamics verdict.
+
+## Local early-waypoint repair
+
+The [local repair screen](sequential-early-waypoint.md) tests three offsets near the parent detour’s failing pose. The best candidate reduces peak overlap to 17.87 mm³ and still fails the sampled clearance condition.

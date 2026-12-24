@@ -20431,3 +20431,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The −0.25/−0.25 rad candidate had one overlapping sample. The −0.125/−0.25 rad candidate had the lowest peak volume, 326.55 mm³, across two overlapping samples. None advanced to dynamics.
 - Four focused tests passed. Archive SHA-256 `dee6bf1920a5f8c69a1e6b89b6512635a2c3cf49a0e26dd1aebe36b7492d0078`. These are geometric candidates without swept or dynamic validation.
 - WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Local early-waypoint repair
+
+- Added one early knot to the best prior combined detour and tested three fixed shoulder/elbow offsets. All retained overlap on the denser 41-pose grid.
+- The +0.125/−0.125 rad candidate cleared the original failing pose but overlapped at parent index 5, with peak common volume 17.87 mm³. No candidate advanced to dynamics.
+- Four focused tests passed. Archive SHA-256 `85eb06132596098bdb5e5690e4335e1a52996fbb93739c1cfde957d8d24811d6`. Path indices denote geometric fractions.
+- WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
