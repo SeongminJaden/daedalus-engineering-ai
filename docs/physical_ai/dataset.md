@@ -2088,3 +2088,5 @@ The [matched-budget archive](sequential-matched-budget.md) preserves nominal-spe
 The [matched-policy stock audit](sequential-matched-stock.md) links CAD pair measurements to design, achieved joint-state and source-row identities. Preserve missing terminal states and adjacent-pair classifications. These are derived finite-knot geometry labels.
 
 The [base repair audit](sequential-base-repair.md) preserves baseline state IDs, candidate design hashes and paired CAD results. These are saved-pose geometry comparisons; candidate dynamics require new simulation.
+
+The [base dynamics replay](sequential-base-dynamics.md) preserves donor and candidate identities, candidate achieved states, commands and blocked suffixes. Do not reuse the earlier saved-pose CAD results as clearance labels for the new trajectory.

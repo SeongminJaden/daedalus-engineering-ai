@@ -461,3 +461,7 @@ The [stock audit](sequential-matched-stock.md) checks the matched-budget policy 
 ## Base-section repair screen
 
 The [base repair screen](sequential-base-repair.md) compares 90 × 90 and 90 × 150 mm sections at saved policy states. The taller base changes which short-arm route overlaps and does not clear all nominal states. Mass rises by 0.243 kg. Dynamics and swept clearance require revalidation.
+
+## Dynamics replay on the changed base
+
+The [taller-base replay](sequential-base-dynamics.md) uses candidate inertia in the matched controller and plant while retaining donor policy identity. The short arm passes both routes and nominal misses one. Clearance of the newly achieved states remains open.

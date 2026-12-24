@@ -5166,3 +5166,7 @@ The [achieved-state audit](sequential-matched-stock.md) finds base-column/forear
 ### Base-section repair at saved policy poses
 
 The [90 × 150 mm candidate](sequential-base-repair.md) removes the short-arm lateral base–forearm overlaps but introduces two on the other route. Nominal overlaps persist. The section adds 0.243 kg; new dynamics and swept clearance remain unassessed.
+
+### Dynamics on the taller base
+
+The [replay](sequential-base-dynamics.md) uses the changed base inertia in the controller and plant with the original frozen donor policies. All task and sampled beam verdicts match the original base. New achieved-state clearance remains unassessed.
