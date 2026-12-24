@@ -20230,3 +20230,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - At ±4 N·m only the nominal teacher passes all three goals. Its worst error is 0.89334 mm, stress 97.6222 kPa and displacement 0.360167 µm. The short teacher misses tracking at 1.48429 mm and the long teacher exceeds stress at 101.489 kPa. At ±3 N·m no design passes all goals. Both clones lack panel coverage.
 - The decision uses synthetic development reports and illustrative limits. Three focused tests passed and report regeneration was byte-identical. Report SHA-256 `747a6eeb1251d3e94c786d6dd587ceea9db817f6da345e3e0289f3a00093835a`.
 - Read-only WEB job and issue views and the tester guide were reviewed. The same drafts and 19 issue reports remain visible without a new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Design-specific policy support expansion
+
+- Added a per-arm training-only ridge residual and displacement hull using eight authored synthetic teacher examples per design and the pinned original training data. The original checkpoint remains unchanged.
+- The frozen clone abstained on all nine point requests. The adapted methods issued six commands, all within 1 mm and the example static torque, stress and deflection limits. The three extrapolation controls remained unassessed.
+- The pilot shares one initial posture. Both the support gate and weights changed, so the effect of fitting alone is unresolved. No moving-load, collision, hardware or task-family generalization claim is made.
+- Three focused tests passed, including holdout-independent fitting and byte-exact regeneration. Report SHA-256 `2a8726885979aa496b86b719d096fca6e5a0add2a398afd40817c2b895809975`.
+- Read-only WEB jobs, issues and tester guidance were reviewed. The same drafts and 19 reports remain visible without a new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.

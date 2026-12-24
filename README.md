@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [design-specific support expansion](docs/physical_ai/design-support-expansion.md) adds eight synthetic training demonstrations per arm. The adapted policy issued six of nine held-out point requests, all within illustrative static limits. The frozen clone issued none. Both support and weights changed.
+
 The [cross-task design decision](docs/physical_ai/panel-support-decision.md) requires one design and command method to pass both panel corners and a separate support goal. Only the nominal teacher passes at ±4 N·m; none passes at ±3 N·m. Clone coverage remains incomplete.
 
 The [authored-panel tracking study](docs/physical_ai/panel-tracking-beam.md) evaluates two fixed corners on all three arms. Every teacher reference passes the illustrative tracking and beam limits at both torque caps. Both clone variants abstain on every request. The results cover synthetic development goals.
