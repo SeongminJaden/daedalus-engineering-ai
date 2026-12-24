@@ -20614,3 +20614,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Base–forearm stock overlap rejected all six poses. Overlap ranged from 1,087–1,281 mm³ nominal and 368–509 mm³ short. Alternate postures, trajectories, policy execution and hardware remain unassessed.
 - Three focused tests passed, including independent FK and gravity torque checks. Report SHA-256 `4db9b4012b36316735d37abaa0443c574dcd95af4724724028337af0263b9c98`.
 - WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Alternate IK posture at independent sites
+
+- Repeated the independent-site endpoint screen with only the solver seed's elbow angle reflected. Both designs still reject the unreachable control.
+- All six reached poses now have positive modeled nonadjacent stock gaps. The minimum is 59.412 mm nominal and 60.849 mm short.
+- The short arm passes all three static screens, peaking at 3.192 N·m, 91.358 kPa and 0.3002 µm. Nominal stress exceeds 100 kPa by 49–77 Pa at the three sites.
+- Two tests passed, including exact archive reproduction and independent FK, gravity and CAD checks. Archive SHA-256 `944b88e320eebec01be4df383271cfec482a5de307170122f0f572abbf57fc4c`. No transition, dynamic policy execution or hardware was assessed.
+- WEB session remained expired, public guidance was unchanged and the organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

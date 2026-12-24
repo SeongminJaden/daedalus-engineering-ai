@@ -857,3 +857,7 @@ To examine the finite route gaps, sampled the joint-linear interpolation at 25%,
 ### Independent sites on the detour designs
 
 The [direct IK study](detour-independent-sites.md) evaluates the same four independent Cartesian targets on the nominal and short 125 g designs. Both reach three sites and reject the outside-reach control. All six reached poses pass static load bounds and fail stock separation. This is a reused target set, not a fresh holdout.
+
+### Seed sensitivity at independent sites
+
+The [paired posture study](detour-site-postures.md) retains the original failed endpoints and tests a reflected elbow seed. Both designs clear the modeled stock at all three reachable sites. The short design passes the static screen; the nominal design narrowly fails stress. The solver seed is not a physical starting pose.

@@ -5278,3 +5278,7 @@ The [detour decision consumer](detour-observed-choice.md) screens exact task/see
 ### Independent Cartesian sites on detour designs
 
 The [independent-site study](detour-independent-sites.md) retargets both 125 g designs from the same registered seed to three previously authored sites and one unreachable control. Both reach the three sites and meet static load limits, but all six poses have base–forearm stock overlap. The study does not assess alternative postures, motion or policy execution.
+
+### Alternate seed at independent sites
+
+The [paired posture study](detour-site-postures.md) reflects the elbow component of the solver seed. Both designs clear the six previously intersecting endpoints. The short arm passes all three stationary sites, while the nominal arm exceeds the illustrative stress ceiling by 49–77 Pa. No transition or policy execution is tested.
