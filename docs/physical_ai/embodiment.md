@@ -4925,3 +4925,17 @@ Reproduce with `python -m projects.manipulator.embodiment_demo_handoff_base_grid
 The [readiness archive](embodiment-demo-handoff-replay-contract-v1.json) pairs the short arm's 90 × 90 and 90 × 150 mm base sections at the same saved 50 ms clone and teacher handoff. Both branches provide 21 Cartesian command targets. Neither provides joint interval acceleration, requested torque or applied torque; consequently dynamic tracking error, torque and clipping are explicitly null. The clone's 21 short-arm requests are outside its training displacement hull; deterministic teacher IK is analyzed as a separate synthetic controller branch, not frozen-policy generalization.
 
 The base mass changes from 0.6885 to 0.9315 kg. At all 25 unique saved configurations, the rigid six-joint mass matrix changes only in its base-yaw diagonal, by +0.002261925 kg·m². The archive also records the complete base spatial inertia matrices and an independent kinetic-energy cross-check. These quantities describe the modeled geometry; they do not define torque commands or dynamic success. A reproducible plant replay still needs a documented Cartesian-to-servo mapping, initial velocity, controller gains, torque limits, timestep and integrator for the zero-payload case. No plant integration is performed by this audit. Reproduce with `python -m projects.manipulator.embodiment_demo_handoff_replay_contract`; see the [method](demo-handoff-replay-contract-method.md) and [regression](../../tests/test_embodiment_demo_handoff_replay_contract.py). SHA-256: `1bcf2b138f05c998cab25456fb9d74adaaa93f9e332971dee571469ccffd33f6`.
+
+
+### Finite-difference inverse-dynamics demand on the handoff knots
+
+This follow-up applies a declared local quadratic derivative rule to each branch's 22 saved joint states from 0.30 to 1.35 s: central derivatives internally and one-sided three-knot fits at both ends. It uses each branch's own three-knot context at the shared boundary, and supplies no external pre-handoff or post-terminal samples. The resulting positions, velocities and accelerations are evaluated with rigid-body inverse dynamics on the same 90 × 90 and 90 × 150 mm base designs, at 2700 kg/m³ and zero payload.
+
+| Branch | Peak absolute yaw torque, 90 → 150 mm (N·m) | RMS yaw torque, 90 → 150 mm (N·m) | Maximum absolute yaw delta (N·m) |
+|---|---:|---:|---:|
+| Clone | 0.372416 → 0.382101 | 0.217784 → 0.223407 | 0.0096853 |
+| Teacher | 0.372551 → 0.382239 | 0.217899 → 0.223524 | 0.0096887 |
+
+Both largest yaw deltas occur at 0.95 s. The six-axis peak is shoulder torque: 4.942391 N·m for clone and 4.941391 N·m for teacher, unchanged within numerical precision between designs. The per-knot torque delta matches the independent +0.002261925 kg·m² root-yaw inertia change times the reconstructed root acceleration.
+
+This is inverse-dynamics demand from finite differences, not a servo simulation or applied torque. The 50 ms record cannot resolve between-knot acceleration or torque peaks. Clone requests remain outside the recorded training support; teacher values are deterministic IK. Neither branch provides actuator limits, material allowance, tracking, clipping or hardware evidence. Reproduce with `python -m projects.manipulator.embodiment_demo_handoff_difference_demand`; see the [method](demo-handoff-difference-demand-method.md), [tests](../../tests/test_embodiment_demo_handoff_difference_demand.py), and full [archive](embodiment-demo-handoff-difference-demand-v1.json). SHA-256: `398b75d98d77cebaef8a06415391dce2b181022cfb12879906dc1a20eec990a7`.

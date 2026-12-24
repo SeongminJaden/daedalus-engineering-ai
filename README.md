@@ -53,6 +53,8 @@ A [finite base-section grid](docs/physical_ai/embodiment.md#finite-base-section-
 
 The base repair also changes root yaw inertia. The [replay-contract audit](docs/physical_ai/embodiment.md#dynamic-replay-contract-for-the-base-repair) finds 21 Cartesian targets per branch but no acceleration or torque references, so dynamic task error and clipping remain unassessed.
 
+A separate [inverse-dynamics demand screen](docs/physical_ai/embodiment.md#finite-difference-inverse-dynamics-demand-on-the-handoff-knots) reconstructs joint acceleration from the saved 50 ms knots. The 90 × 150 mm base adds at most 0.00969 N·m sampled yaw demand; it does not measure applied torque or inter-sample peaks.
+
 A finite [IK seed sensitivity study](docs/physical_ai/embodiment.md#seed-sensitivity-of-independent-cartesian-ik) varies one joint at a time by ±0.05 rad across the same targets. All 39 reachable cases stay within the 1 mm screen, while every repeated outside-reach control remains refused. This measures solver-initialization sensitivity for one synthetic arm, not learned-policy or population robustness.
 
 Those accepted postures now carry a [matched gravity-only load screen](docs/physical_ai/embodiment.md#gravity-holding-demand-across-ik-seeds). The shoulder remains the peak joint, with up to 0.034692 N·m variation among seeds for a fixed target. No payload or actuator rating is included.

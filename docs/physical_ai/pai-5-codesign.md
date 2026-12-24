@@ -440,3 +440,8 @@ A pinned 3×3 Cartesian behavior-clone checkpoint and gain-one synthetic teacher
 ### Base-section mass and sampled-clearance grid
 
 The handoff short arm now has a finite 5 × 3 base-section screen. Across existing stock widths and previously modeled heights, the lowest-mass candidate passing every saved-pose nonadjacent stock check is 90 × 150 mm (0.9315 kg). The next passing candidate is 90 × 171.5625 mm (1.018828 kg). Narrower sections fail this collision screen. The result does not certify continuous clearance, mounting, structural strength, or manufacturing tolerance; see the [paired records and limitations](embodiment.md#finite-base-section-grid-on-the-saved-handoff-poses).
+
+
+### Inertial cost of the sampled base repair
+
+Applying a three-knot local quadratic to the paired 50 ms handoff states yields up to 0.00969 N·m additional modeled root-yaw demand for the 90 × 150 mm base versus 90 × 90 mm. Six-axis peak demand remains at the shoulder and changes by less than reported numerical precision. This fixed-trajectory, zero-payload inverse-dynamics estimate is not applied motor torque or an actuator pass; 50 ms sampling leaves faster peaks unresolved. See the [archive and stencil limitations](embodiment.md#finite-difference-inverse-dynamics-demand-on-the-handoff-knots).

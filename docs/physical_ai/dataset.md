@@ -1985,3 +1985,6 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 
 
 [`embodiment-demo-handoff-replay-contract-v1.json`](embodiment-demo-handoff-replay-contract-v1.json) joins the short-arm 90 × 90 and 90 × 150 mm base designs to the existing 50 ms clone/teacher handoff. It preserves source row hashes, 25 pose-specific mass matrices, complete spatial inertias and null dynamic fields. Each branch has 21 Cartesian targets but zero interval accelerations and zero requested/applied torques, so the archive is a replay-readiness record, not a dynamic dataset. See the [method and missing controller inputs](demo-handoff-replay-contract-method.md).
+
+
+[`embodiment-demo-handoff-difference-demand-v1.json`](embodiment-demo-handoff-difference-demand-v1.json) applies a local quadratic derivative convention to each clone/teacher branch's 22 joint knots and evaluates the resulting zero-payload inverse-dynamics demand on both base designs. The archive preserves each source row hash, q/q̇/q̈, signed six-axis torques and yaw deltas. It is a 50 ms sampled demand estimate, not a simulated or applied torque trajectory. See the [method and stencil rules](demo-handoff-difference-demand-method.md).
