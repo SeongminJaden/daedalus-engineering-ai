@@ -937,3 +937,7 @@ The [commissioning posture comparison](arch-commissioning-rest.md) finds four pa
 ### Selected arch section replay
 
 The [selected-section replay](arch-selected-section-replay.md) passes three sequential goals on both 40 × 80 × 3.5 mm arms. Peak requested torque falls while modeled stress rises relative to the original sections. The nominal arm has 1.84 kPa of sampled stress margin. Dynamic preparation and hardware remain unassessed.
+
+### Dynamic arch preparation
+
+The [dynamic preparation trial](arch-commissioning-dynamics.md) tests 0.5, 1 and 2 s quintic paths from the folded synthetic rest. No run met all handoff criteria. At 2 s the short arm reached 0.879 mm Cartesian error but missed the joint tolerance. Policy execution from these achieved states remains blocked.

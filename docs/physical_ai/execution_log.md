@@ -20943,3 +20943,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Initial TCP and first policy commands match the original-section controls. Achieved state and reference carry across passing legs. Dynamic preparation, continuous clearance and hardware performance remain unassessed.
 - Two focused tests and byte-exact regeneration passed. Archive SHA-256: `304e7fc2af7eeacbd3a77a0632696f1c36ecef4a717eac56d7850c6c25e7b47e`.
 - The official release notice remains v0.4.1-canary10. WEB and issue reporting require authentication. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Dynamic arch preparation
+
+- Ran six independent rest-to-rest quintic preparations on the selected sections at 0.5, 1 and 2 s with the 125 g payload. No run met all handoff criteria.
+- At 2 s the short arm reached 0.879 mm Cartesian error, 0.00613 rad peak joint error and 0.0184 rad/s peak speed. The nominal arm reached 1.056 mm, 0.00699 rad and 0.0199 rad/s. Both exceed the 0.005 rad joint limit.
+- At 0.5 s both arms clipped commands and exceeded stress limits. All runs respected travel stops, displacement limits and sampled stock gaps. Achieved terminal state and reference are retained; the policy task was not started from failed handoffs.
+- Three focused tests and byte-exact regeneration passed. Archive SHA-256: `1ecf80d5b7a9a1b46adbb4624447699d0af74cb783db78922d918086fb0bad5c`.
+- Continuous clearance and hardware remain unassessed. WEB authentication remains expired; organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
