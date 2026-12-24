@@ -43,6 +43,8 @@ A [same-state teacher substitution study](docs/physical_ai/embodiment.md#same-st
 
 A [sustained teacher handoff](docs/physical_ai/embodiment.md#sustained-teacher-handoff-on-the-development-route) starts from the archived clone state at 0.30 s and carries deterministic teacher IK through the remaining 21 updates. Integrated tracking error falls slightly for all three forearm designs, while the short arm remains best over the route and the long arm finishes closest. This remains a synthetic development-task control; 62/63 archived clone requests are outside the training hull.
 
+A [paired design choice screen](docs/physical_ai/embodiment.md#forearm-choice-under-a-terminal-tracking-budget) selects the forearm with lowest worst-branch route error subject to a caller terminal-error budget and reports the matching gravity-only torque and beam demands. At the registered 5 mm tolerance, the short design is preferred; tighter budgets change the numerical winner. These simulated limits are caller choices, not hardware ratings or structural allowables.
+
 A finite [IK seed sensitivity study](docs/physical_ai/embodiment.md#seed-sensitivity-of-independent-cartesian-ik) varies one joint at a time by ±0.05 rad across the same targets. All 39 reachable cases stay within the 1 mm screen, while every repeated outside-reach control remains refused. This measures solver-initialization sensitivity for one synthetic arm, not learned-policy or population robustness.
 
 Those accepted postures now carry a [matched gravity-only load screen](docs/physical_ai/embodiment.md#gravity-holding-demand-across-ik-seeds). The shoulder remains the peak joint, with up to 0.034692 N·m variation among seeds for a fixed target. No payload or actuator rating is included.
