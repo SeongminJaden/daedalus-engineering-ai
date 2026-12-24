@@ -41,6 +41,8 @@ A reproducible [static demonstration batch receipt](docs/physical_ai/embodiment.
 
 A [same-state teacher substitution study](docs/physical_ai/embodiment.md#same-state-teacher-substitution-on-clone-visited-waypoints) compares one frozen-clone command with the gain-one teacher command from identical saved joint states on nine development updates. Both actions pass the 5 mm tolerance on four updates, with no changed verdict; all clone requests were outside the training hull, so this is an ungated counterfactual control rather than policy generalization.
 
+A [sustained teacher handoff](docs/physical_ai/embodiment.md#sustained-teacher-handoff-on-the-development-route) starts from the archived clone state at 0.30 s and carries deterministic teacher IK through the remaining 21 updates. Integrated tracking error falls slightly for all three forearm designs, while the short arm remains best over the route and the long arm finishes closest. This remains a synthetic development-task control; 62/63 archived clone requests are outside the training hull.
+
 A finite [IK seed sensitivity study](docs/physical_ai/embodiment.md#seed-sensitivity-of-independent-cartesian-ik) varies one joint at a time by ±0.05 rad across the same targets. All 39 reachable cases stay within the 1 mm screen, while every repeated outside-reach control remains refused. This measures solver-initialization sensitivity for one synthetic arm, not learned-policy or population robustness.
 
 Those accepted postures now carry a [matched gravity-only load screen](docs/physical_ai/embodiment.md#gravity-holding-demand-across-ik-seeds). The shoulder remains the peak joint, with up to 0.034692 N·m variation among seeds for a fixed target. No payload or actuator rating is included.

@@ -4875,3 +4875,15 @@ Run `python -m projects.manipulator.embodiment_demo_batch_receipt <demo.json> <e
 The [paired archive](embodiment-demo-same-state-teacher-v1.json) isolates the immediate command effect by restarting each branch from the exact pre-update joint state saved by the frozen-clone rollout. At 0.35, 0.80 and 1.35 s on the short, nominal and long forearms, the evaluator compares the saved clone command against the gain-one teacher command, using the same deterministic position IK and 0.05 rad per-joint increment cap. Each branch is discarded after one update.
 
 Both commands meet the 5 mm tolerance on four of nine updates; no pass/fail verdict changes. At 0.80 s, nominal-arm error falls from 57.557 to 57.485 mm and long-arm error from 85.228 to 85.154 mm; short-arm error rises from 0.057 to 0.059 mm. All nine original clone requests are outside the registered training displacement hull, where the gated clone would abstain. These are archived extrapolated commands used as controls, not a sustained fallback, held-out result, or learned-policy generalization. Reproduce with `python -m projects.manipulator.embodiment_demo_same_state_teacher`; see the [method](demo-same-state-teacher-method.md), [tests](../../tests/test_embodiment_demo_same_state_teacher.py), and archive. SHA-256: `1a551369b7592b0d1696a701542f00274b0696edc087d759c6b0e9a241ae0949`.
+
+### Sustained teacher handoff on the development route
+
+The [handoff archive](embodiment-demo-teacher-handoff-v1.json) starts both branches from the frozen-clone rollout's exact saved joint state at 0.30 s. At the next authored waypoint, 0.35 s, the teacher branch replaces the clone command with a gain-one Cartesian teacher and deterministic position IK, then carries its own state through 21 updates to 1.35 s. The archived clone continuation is the paired control. Both branches use the same interpolated targets, 50 ms clock, 1 rad/s per-joint increment cap, and 5 mm tolerance. The trapezoidal tracking-error integral covers 0.30–1.35 s.
+
+| Forearm | Integrated error, clone → teacher (mm·s) | Terminal error (mm) | Clipped updates in each branch |
+| --- | ---: | ---: | ---: |
+| Short | 31.177 → 31.164 | 4.909 → 4.898 | 7 |
+| Nominal | 85.201 → 85.111 | 4.909 → 4.897 | 12 |
+| Long | 98.074 → 97.986 | 2.462 → 2.450 | 13 |
+
+The teacher reduces the integrated error slightly at all three lengths. The short arm retains the lowest route integral, while the long arm retains the lowest terminal error. Of the 63 archived clone commands, 62 fall outside the checkpoint's training-displacement hull, where the deployed gate would abstain. This is one synthetic development task using perfect kinematic feedback and an ungated archived continuation. It does not show held-out transfer, dynamic actuator feasibility or hardware behavior. Reproduce with `python -m projects.manipulator.embodiment_demo_teacher_handoff`; see the [method](demo-teacher-handoff-method.md), [tests](../../tests/test_embodiment_demo_teacher_handoff.py), and archive. SHA-256: `6e43e5e407f506f3bdc14e3df6ee67819832be3a059b3a3d782a905fbf00a247`.
