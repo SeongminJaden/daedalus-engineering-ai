@@ -20156,3 +20156,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The nominal clone issues and passes 3/3 requests within 1 mm. Short and long arms each abstain on 3/3. The paired deterministic teacher reaches 9/9. Only nominal meets the example two-issued and two-passed screen.
 - The target construction favors nominal support and uses training features. This is not independent holdout, dynamic or hardware evidence. Three focused regressions passed. Task SHA-256 `917902a38ef9d0eb926ee1529fa4bb0300573ec3fa501d25926d1bee69c13422`. Report SHA-256 `857536cee822e5ccce260ef62d358721a6526997c6a5508031b9f33cfd1af9ca`.
 - Read-only WEB review found the same draft jobs and issue states, with no new organizer reply. No new APP approval was verified. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Cross-anchor policy support
+
+- Added a crossed comparison of three station anchors and three evaluated arms. The same three training-derived displacement vectors are translated to each starting TCP before inference. Within each anchor all arms receive identical absolute goals.
+- All nine matched-anchor requests issue and pass within 1 mm. The 18 off-anchor requests abstain. The teacher reaches 27/27. No arm satisfies the example two-issued and two-passed limits across all anchors.
+- This result exposes sensitivity to task construction. It is static development evidence, with no independent holdout or hardware claim. Three focused tests passed and the nominal control reproduces the parent report. Task SHA-256 `3d83afabd3e89b9f0e355f10dcc340c2997a878ca54c0f45c9e9ef638ec60244`. Report SHA-256 `738ec8db38bd5bc7091616dc26e4521d335b81ff1759df1073f1b0e876d40891`.
+- The official notice and download guidance remain unchanged. Read-only WEB review found 19 issue reports and the same draft jobs. No new APP approval mail was found. No upload, charge or cloud operation was started.

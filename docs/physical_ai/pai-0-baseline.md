@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [cross-anchor study](station-anchor-transfer.md) finds that each arm passes 3/3 only at its own anchor. All 18 cross-anchor requests abstain, and the teacher reaches 27/27. No design passes the example screen across all anchors.
+
 The [support-informed station study](support-informed-stations.md) fixes three targets from training displacements around the nominal seed TCP. The nominal arm passes 3/3 clone endpoints, the other arms abstain, and the teacher reaches 9/9. This construction favors nominal support and does not establish generalization.
 
 The [common-seed frozen-policy study](common-seed-clone-targets.md) compares three authored targets on three arms with identical joint seeds and IK settings. All nine clone requests fall outside the support hull. The teacher reaches six targets, while three exceed the reach bound. No clone endpoint accuracy is available for these requests.
