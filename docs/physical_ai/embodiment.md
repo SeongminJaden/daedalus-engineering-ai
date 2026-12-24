@@ -5242,3 +5242,7 @@ The [single slower schedule](detour-nominal-retime.md) lengthens the first leg t
 ### Combined wall and timing candidate
 
 The [paired co-design trial](detour-nominal-combined.md) combines the 4.5 mm wall with the 1.25× first-leg schedule. It passes the revised 4 s sampled screen with 94.566 kPa peak stress, 0.38112 µm peak displacement, 3.797 N·m peak request and no clipping. Final error is 0.140 mm. All 129 distinct controller poses have positive nonadjacent gaps, minimum 1.34590 mm. The old 2.5 s deadline remains missed by 68.339 mm. Continuous clearance and hardware remain unverified.
+
+### Known payload on the combined candidate
+
+The [125 g TCP point-mass replay](detour-combined-payload.md) uses the same load in controller, rigid plant and equivalent-static beam calculations. The fixed schedule reaches the goals, but first-leg stress rises to 129.519 kPa, displacement to 0.5531 µm and requested torque to 5.554 N·m. Eleven updates clip. The second leg reaches 0.148 mm error and exceeds the stress limit at 101.693 kPa. The route is ineligible; one synthetic load does not establish capacity.

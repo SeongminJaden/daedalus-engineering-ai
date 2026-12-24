@@ -2126,3 +2126,5 @@ The [wall variant archive](detour-nominal-thick-wall.md) retains both design has
 The [retimed nominal archive](detour-nominal-retime.md) retains original and shifted deadlines, phase traces, beam witnesses and sampled stock gaps for one fixed 1.25× first-leg schedule. The original structural failure remains recorded.
 
 The [combined candidate archive](detour-nominal-combined.md) joins fixed structural and timing variants with the two failed controls. It records design, policy and reference identities, achieved states, beam checks and sampled stock gaps. The revised schedule is distinct from the original deadline.
+
+The [loaded replay](detour-combined-payload.md) pairs the same design, references and clocks at 0 and 125 g TCP point mass. It retains commanded and applied torque, beam witnesses, sampled stock gaps, release checks and the failed full-route verdict. The point mass has no collision geometry.

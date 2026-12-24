@@ -537,3 +537,7 @@ A [single slower schedule](detour-nominal-retime.md) reduces first-leg stress to
 ## Combined structural and timing candidate
 
 The [4.5 mm / 1.25× candidate](detour-nominal-combined.md) passes sampled tracking, torque, beam and stock screens on a revised 4 s schedule. Peak first-leg stress is 94.566 kPa and final error 0.140 mm. The original 2.5 s deadline fails. Both individual controls failed the whole-route screen. This is one simulated task without continuous-clearance or hardware validation.
+
+## Payload robustness
+
+The [125 g loaded replay](detour-combined-payload.md) fails first-leg torque and beam criteria despite reaching the revised goals. The zero-load candidate's pass does not establish payload feasibility. Further design and timing comparisons require explicit payload and deadline constraints.

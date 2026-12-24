@@ -20536,3 +20536,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 129 distinct controller poses had positive nonadjacent gaps, minimum 1.34590 mm. The original 2.5 s deadline was missed by 68.339 mm. The 4 mm slow control failed stress at 101.489 kPa; the 4.5 mm original-clock control failed stress and clipped twice.
 - Two focused tests passed. Archive SHA-256 `ad57d6e15c68c74031e80e74926454294d41a35e9ec5859175d01f2fe05dd770`. No swept clearance, hardware test or search over further variants was performed.
 - WEB remains signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Combined candidate with 125 g TCP payload
+
+- Replayed one 125 g TCP point mass with matched controller, rigid plant and beam loads on the pinned 4.5 mm / 1.25× schedule. The archived zero-load control passed.
+- First-leg stress rose from 94.566 to 129.519 kPa, displacement from 0.3811 to 0.5531 µm and peak request from 3.797 to 5.554 N·m. Eleven commands clipped. First-goal error was 0.787 mm.
+- The hold gate passed at 0.369 mm and the final error was 0.148 mm, but second-leg stress reached 101.693 kPa. No travel stop occurred. Sampled nonadjacent stock gaps stayed positive, minimum 0.977 mm. The full route failed.
+- Three focused tests passed, including independent gravity-torque and loaded beam witnesses. Archive SHA-256 `394838d553040e05a3ac62bcea6a5bdcc21c9fb7a33eec12925b05f483a50b2f`. No payload capacity, swept clearance or hardware validation is claimed.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

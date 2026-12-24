@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [125 g TCP payload trial](docs/physical_ai/detour-combined-payload.md) reached the revised goals but failed torque and beam screens. First-leg stress rose to 129.519 kPa and 11 commands clipped. The zero-load result does not establish payload capacity.
+
 The [combined wall and timing candidate](docs/physical_ai/detour-nominal-combined.md) passes all sampled screens on a revised 4.0 s protocol. Its peak stress is 94.566 kPa and final error 0.140 mm. The original 2.5 s deadline remains missed.
 
 A [fixed slower schedule](docs/physical_ai/detour-nominal-retime.md) reduces 4 mm nominal-arm stress to 101.489 kPa without clipping, still above the 100 kPa limit. It moves the final deadline to 4.0 s.
