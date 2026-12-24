@@ -20864,3 +20864,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The base column and forearm overlapped by 2,591.310 mm³ at initialization and at all 17 sampled controller states. The contact-free rigid plant makes this diagnostic only. Both later goals remain blocked.
 - Two focused tests passed, and byte-exact regeneration was verified. Archive SHA-256 `4f67244b266a8f8a5fd0356881ed2d17aceafb72dd5b0065176dd7b81063931c`.
 - This is one reused synthetic origin, without hardware qualification. WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Collision-aware arch start roster
+
+- Screened four registered IK seeds at the same first arch origin. Negative wrist pitch and reflected elbow passed static travel, holding, beam and ten-pair stock checks. The shorter joint displacement selected negative wrist pitch.
+- The selected pose matched the origin within 0.413 µm and had 52.002 mm minimum gap. The original and positive wrist-pitch solutions overlapped stock.
+- From the selected prescribed rest state, the baseline abstained. The adapted policy reached the first goal within 0.235 mm at 0.5 s, with 3.508 N·m peak requested torque, zero clips, 82.716 kPa stress and 0.250 µm displacement.
+- All 170 sampled stock-pair checks passed. Preparation motion, continuous clearance and subsequent legs remain unassessed.
+- Two focused tests passed and byte-exact regeneration was verified. Archive SHA-256 `5fda28954f93742525e35a1b43ec065b27352a40e6a4f34644d39aae99b199ec`.
+- WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

@@ -901,3 +901,7 @@ The [final retiming trial](shelf-third-retime.md) reaches the third site within 
 ### Loaded arch residual trial
 
 The [first-origin trial](arch-residual-execution.md) evaluates the adapted command in the loaded rigid plant. Tracking passes the first 1 mm screen, but all 17 sampled states overlap stock. No contact response is modeled and later goals remain blocked.
+
+### Collision-aware arch start
+
+The [start roster](arch-residual-start-roster.md) selects a statically clear pose before first-leg execution. The adapted branch passes all 170 sampled stock-pair checks. The baseline abstains. Continuous clearance and preparation remain unassessed.

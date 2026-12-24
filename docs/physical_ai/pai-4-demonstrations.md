@@ -2524,3 +2524,7 @@ The [arch transfer](arch-clone-residual-transfer.md) fits a versioned residual t
 ### Residual execution control
 
 The [loaded arch trial](arch-residual-execution.md) compares frozen and adapted policies from the same prescribed state. The baseline abstains and the adapted branch executes one diagnostic leg. Stock interference prevents route qualification.
+
+### Adapted command from a static pass
+
+The [arch roster](arch-residual-start-roster.md) tests the frozen residual from a selected statically eligible start. It passes the first simulated leg under the loaded screens. The baseline abstains and later legs remain unassessed.

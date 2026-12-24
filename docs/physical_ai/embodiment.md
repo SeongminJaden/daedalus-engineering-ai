@@ -5398,3 +5398,7 @@ The [arch transfer study](arch-clone-residual-transfer.md) fits a residual using
 ### Arch residual execution
 
 The [first-origin trial](arch-residual-execution.md) connects the frozen residual to the loaded rigid plant. The baseline abstains. The adapted first leg reaches 0.232 mm error but overlaps stock throughout. The invalid start blocks route qualification.
+
+### Collision-aware arch start
+
+The [four-seed start roster](arch-residual-start-roster.md) finds two statically eligible short-arm postures at the first arch origin. From the selected prescribed rest state, the adapted policy passes the first sampled leg at 0.235 mm. The baseline abstains. Preparation and later legs remain unassessed.

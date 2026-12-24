@@ -2246,3 +2246,7 @@ The [residual transfer](arch-clone-residual-transfer.md) uses twelve permitted t
 ### Arch execution evidence
 
 The [arch trial](arch-residual-execution.md) retains requests, model hashes, initial CAD overlap and blocked successors. It uses one reused held-out origin and adds no training records or hardware measurements.
+
+### Arch start selection evidence
+
+The [start roster](arch-residual-start-roster.md) retains all four IK seeds, loaded static checks, CAD pairs and first-leg outcomes. The selection uses only static criteria. The reused held-out origin is not training data.
