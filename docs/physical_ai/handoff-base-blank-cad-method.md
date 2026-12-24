@@ -1,0 +1,7 @@
+# Repaired base-column stock blank
+
+The [STEP blank](../../artifacts/design/handoff-short-base-90x150/base-column.step) and its [verification manifest](../../artifacts/design/handoff-short-base-90x150/manifest.json) reproduce the short arm's 90 × 150 mm base section. The exporter rebuilds the unmodified short arm, verifies its assembly hash, applies only the archived base-column height change, and verifies the repaired assembly hash. Export uses the existing hollow rectangular stock primitive in the base link's local frame.
+
+The proximal face is at X = 0 and the distal face at X = 150 mm. Y spans −75 to +75 mm and Z spans −45 to +45 mm. The 5 mm wall leaves a 140 × 80 mm concentric through-cavity. STEP reimport yielded one valid solid, all 16 expected inner and outer end vertices and a material volume of 345,000 mm³. At the episode's assumed 2700 kg/m³ the implied mass is 0.9315 kg, matching the source design.
+
+Joint origin and axis in the manifest record the abstract robot frame. Mating surfaces, hole pattern, bearing seats, tolerances, joining process and structural qualification remain unspecified. Only the stock blank is exported. Reproduce with `python -m projects.manipulator.embodiment_handoff_base_blank_cad --output DIRECTORY`. The CAD exporter writes creation metadata in the STEP header, so regenerated files are compared by imported geometry; the manifest hashes the actual file written.

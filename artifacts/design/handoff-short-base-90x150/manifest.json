@@ -1,0 +1,90 @@
+{
+  "density_kg_m3": 2700.0,
+  "design_sha256": "051e0521cef95f4ab0f89b8f4cd144b8d97390d8336484eb6907868c3eea55e7",
+  "fastening_pattern": null,
+  "frame": "Local base_column frame: +X from proximal face; centered Y height and Z width.",
+  "length_m": 0.15,
+  "link_id": "base_column",
+  "link_sha256": "4e7d447b2dc3994fed69b9b141864fd133211a0980800f0ad7b94b6f5afba5eb",
+  "manufacturing_qualification": null,
+  "material_id": "alsi10mg_slm",
+  "mating_geometry": null,
+  "parent_joint": {
+    "axis": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "child": "base_column",
+    "lower_limit": -3.14,
+    "name": "j1_base_yaw",
+    "origin": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "parent": null,
+    "type": "revolute",
+    "upper_limit": 3.14
+  },
+  "readback": {
+    "analytic_volume_m3": 0.000345,
+    "archived_mass_kg": 0.9315,
+    "bounds_m": [
+      [
+        0.0,
+        -0.075,
+        -0.045
+      ],
+      [
+        0.15,
+        0.075,
+        0.045
+      ]
+    ],
+    "cavity_yz_m": [
+      0.13999999999999999,
+      0.08
+    ],
+    "solid_count": 1,
+    "valid": true,
+    "verified_end_vertices": 16,
+    "volume_implied_mass_kg": 0.9315,
+    "volume_m3": 0.000345
+  },
+  "schema": "daedalus.handoff_base_blank_cad.v1",
+  "scope": "Parametric hollow stock blank. Mounting, bearings, joining and assembly mass are unresolved.",
+  "section_m": {
+    "outer_height_m": 0.15,
+    "outer_width_m": 0.09,
+    "wall_thickness_m": 0.005
+  },
+  "source": {
+    "embodiment-demo-handoff-base-grid-v1.json": "baaf8318e6822fe4fd97e996db1415ea8ff6196fe441d5a7e6ea79df58076706"
+  },
+  "source_design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "step_file": "base-column.step",
+  "step_sha256": "86e6f48cb050fed3d313b8a1a32778932818eb3119df896a62a989bd09584fde",
+  "tolerances": null
+}
