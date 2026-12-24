@@ -20568,3 +20568,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The short arm reached the first, hold and final goals at 0.549, 0.247 and 0.122 mm error. Three sampled stock states overlapped, maximum 62.003 mm³. Both routes remain ineligible; no swept or hardware verification was performed.
 - Three focused tests passed. Archive SHA-256 `ea8d32d0f41f074aed4a588db603045fcbc5d873349abaed9386e2ace29305da`.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Position-preserving posture adjustment
+
+- Selected tick 17, the highest gravity-stress pose of the short 125 g route. The original pose already passed static screens.
+- One accepted nullspace adjustment preserved TCP position within 2.83 nm. Maximum normalized static demand fell from 0.980924 to 0.975985. Stress fell from 98.092 to 97.509 kPa, while holding torque rose from 3.8513 to 3.9039 N·m.
+- Static tip displacement fell from 0.32449 to 0.32094 µm. Minimum sampled nonadjacent gap rose from 18.521 to 26.433 mm. Three further projected trials yielded no admissible improvement.
+- This local posture result provides no transition or dynamic route guarantee. Four focused tests passed. Archive SHA-256 `6f9711cab4c1b461f02a9980ee3c3d0b31798235be50bec643c379dc414cda39`.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

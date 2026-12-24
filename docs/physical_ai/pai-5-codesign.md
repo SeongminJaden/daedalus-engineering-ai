@@ -553,3 +553,7 @@ The [1.5× loaded candidate](detour-loaded-retime.md) reaches the revised goals 
 ## Shorter forearm under load
 
 A [20 mm shorter arm](detour-short-loaded.md) reduces first-leg stress and torque relative to the nominal loaded control. It still exceeds both limits and has three sampled stock overlaps. The release and final tracking pass without full-route eligibility.
+
+## Position-preserving posture study
+
+A [bounded local posture adjustment](detour-posture.md) improves the worst short-arm gravity-stress pose’s maximum static demand ratio from 0.980924 to 0.975985. The original pose already passed static screens. A connected, dynamically feasible route remains unverified.

@@ -2134,3 +2134,5 @@ The [loaded retiming archive](detour-loaded-retime.md) preserves the 1.25× load
 The [gravity diagnostic](detour-loaded-gravity.md) joins stationary zero/125 g calculations to the saved dynamic commands and beam witnesses at each distinct controller instant. Left and right command observations remain separate from distinct-pose exceedance counts.
 
 The [short-arm archive](detour-short-loaded.md) verifies donor lineage, goal endpoints, shared clocks and initial joints. It retains design-specific joint paths, loaded beam witnesses, clipping and stock overlap. The comparison changes both geometry and references.
+
+The [posture archive](detour-posture.md) retains the source pose roster, selected target, projected trials, signed holding torques, beam results and CAD witnesses. It records rejected trials and preserves the source route failure. No dynamic episode was generated.

@@ -5258,3 +5258,7 @@ The [stationary diagnostic](detour-loaded-gravity.md) evaluates the same 149 ach
 ### Shorter forearm under load
 
 The [short-arm loaded comparison](detour-short-loaded.md) pairs design-specific donor references for a forearm 20 mm shorter than nominal, with the same 4.5 mm wall, 125 g load and 1.5× clock. Peak first-leg stress falls from 122.019 to 108.709 kPa and requested torque from 5.152 to 4.358 N·m. Nine commands clip and three sampled states overlap. The hold and final goal pass, but the full route remains ineligible.
+
+### Position-preserving posture adjustment
+
+The [local posture study](detour-posture.md) selects the highest gravity-stress pose on the short loaded route. A bounded translational-nullspace search reduces the maximum static demand ratio from 0.980924 to 0.975985 while preserving TCP position within 2.83 nm. Stress falls from 98.092 to 97.509 kPa; holding torque rises from 3.8513 to 3.9039 N·m. The minimum sampled nonadjacent gap rises from 18.521 to 26.433 mm. The original pose already passed static limits. This single posture does not establish a feasible transition or route.
