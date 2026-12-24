@@ -20120,3 +20120,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Long-arm IK reduces the 150 ms error from 19.978 to 16.652 mm, but both branches pass 0/4 goals. Nominal passes 2/4 including initialization. Short-arm IK scores the initial 20 mm miss, then blocks all later scoring because its first target is outside reach. The rejected elbow control is retained.
 - No commands clipped or triggered a plant stop. The synthetic beam response is not a hardware or material qualification. Four focused regressions cover lineage, copied parity, independent interval reconstruction and stop handling. Report SHA-256 `d74c73aeecb2bb1f34b0dc87ac157f1def3271bb4b9d8ef3c6cc024408b8b02c`.
 - Read-only AeroPyle review found no new issue replies or APP approval mail. The inspected jobs remain drafts. No new quote, service run or cloud operation was verified.
+
+## 2026-12-24 — Paired goal-duration experiment
+
+- Added a two-schedule comparison from the same resting pose. The doubled schedule repeats each left setpoint for two 50 ms feedback updates. It scores the original four goal occurrences only and preserves the rejected elbow control and blocked short-arm IK suffix.
+- Nominal copied and IK passes rise from 2/4 to 3/4, including initialization. Long-arm IK terminal error falls from 16.652 to 10.710 mm, with 0/4 passes at both durations. Its sampled root stress rises from 98.245 to 100.206 kPa and tip displacement from 0.495 to 0.503 µm, crossing both illustrative ceilings. The doubled schedule has six command-start samples per executed branch instead of three.
+- Four focused tests cover deadline identity, shared first-interval state, independent feedback and FK checks, tamper rejection and deterministic reproduction. Source report SHA-256 `d74c73aeecb2bb1f34b0dc87ac157f1def3271bb4b9d8ef3c6cc024408b8b02c`. Result SHA-256 `f8c1f0a091d4143b0c612d739faf48193d95e23fbac4e4d66a39cd1bb3968c52`.
+- The WEB and Desktop guides were reviewed. Read-only job and issue views showed no new replies or quoted job, and no new APP approval mail was found. No upload, optimizer run or cloud operation was started.
