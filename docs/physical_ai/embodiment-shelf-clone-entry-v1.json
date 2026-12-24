@@ -1,0 +1,180 @@
+{
+  "authored_reference": {
+    "achieved_error_m": [
+      0.0008236715543032567,
+      0.0006515146810920712,
+      0.0005962389537071394
+    ],
+    "deadlines_s": [
+      3.0,
+      7.5,
+      12.0
+    ],
+    "first_fold_reference_sha256": "571e1cbdf18b582f42b12ba4aaf6aada4d354889940bb10cb76218dc2940aaf0",
+    "first_ik_target_fk_m": [
+      0.4799999012460469,
+      0.169999986824532,
+      -0.03999999187807828
+    ],
+    "goals_m": [
+      [
+        0.48,
+        0.17,
+        -0.04
+      ],
+      [
+        0.48,
+        0.22,
+        -0.04
+      ],
+      [
+        0.51,
+        0.24,
+        -0.02
+      ]
+    ]
+  },
+  "contract": {
+    "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+    "checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+    "protocol": {
+      "action": {
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "field": "tool_delta_xyz",
+        "frame": "arm_base",
+        "unit": "m",
+        "version": "cartesian_action.v1"
+      },
+      "action_shape": [
+        3
+      ],
+      "dtype": "float64",
+      "mapping": "(goal_xyz - tool_xyz) @ weights",
+      "normalization": "identity",
+      "observation": {
+        "axes": [
+          "x",
+          "y",
+          "z"
+        ],
+        "fields": [
+          "tool_xyz",
+          "goal_xyz"
+        ],
+        "frame": "arm_base",
+        "unit": "m",
+        "version": "cartesian_observation.v1"
+      },
+      "observation_shape": [
+        2,
+        3
+      ],
+      "schema": "daedalus.frozen_clone_adapter.v1",
+      "state": "stateless",
+      "weights_shape": [
+        3,
+        3
+      ]
+    },
+    "protocol_sha256": "21bd7fdfe96644bbc72c4d83e28ef312b4ebcb7465fd53c884f33b18d694d3c4",
+    "weights": [
+      [
+        0.998769445014,
+        -0.00035084041,
+        6.6655408e-05
+      ],
+      [
+        -0.00035084041,
+        0.998393014747,
+        0.00014752916
+      ],
+      [
+        6.6655408e-05,
+        0.00014752916,
+        0.99785323168
+      ]
+    ],
+    "weights_sha256": "6a356da9db4785fd13b393342eec9f7b137718fc80bd8761ba54007fcbf6bc3d"
+  },
+  "design_sha256": "9a46f3f6acc490fc0c2fe29e647a7326fdcd4f18df759e3bb06df6e732d10409",
+  "entry": {
+    "decision": {
+      "clone_response": null,
+      "max_signed_facet_distance_m": 0.051807676335657644,
+      "request_sha256": "05439559bea667dff7a4ee37425965231ade561d88032a6b95e1c42420ff298d",
+      "schema": "daedalus.training_displacement_gate.v1",
+      "status": "abstained_outside_hull",
+      "tolerance_m": 1e-12,
+      "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+    },
+    "q_rad": [
+      0.02,
+      -0.48,
+      0.98,
+      0.0,
+      -0.5,
+      0.01
+    ],
+    "request": {
+      "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+      "goal_xyz": [
+        0.48,
+        0.17,
+        -0.04
+      ],
+      "request_sha256": "05439559bea667dff7a4ee37425965231ade561d88032a6b95e1c42420ff298d",
+      "schema": "daedalus.clone_request.v1",
+      "tool_xyz": [
+        0.5304179398260667,
+        0.16919059066373035,
+        -0.010609773470709172
+      ]
+    }
+  },
+  "policy_execution": null,
+  "policy_route_error_m": null,
+  "remaining_sites": [
+    {
+      "goal_m": [
+        0.48,
+        0.22,
+        -0.04
+      ],
+      "request": null,
+      "response": null,
+      "site_index": 1,
+      "status": "blocked_by_entry_abstention"
+    },
+    {
+      "goal_m": [
+        0.51,
+        0.24,
+        -0.02
+      ],
+      "request": null,
+      "response": null,
+      "site_index": 2,
+      "status": "blocked_by_entry_abstention"
+    }
+  ],
+  "schema": "daedalus.shelf_clone_entry.v1",
+  "source_record_id": "ddc6c0c4d36082f217ec9991e1540dc6532592c51d86c25fe74124af9db91c4b",
+  "source_task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087",
+  "sources": {
+    "embodiment-behavior-clone-checkpoint-v1.json": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+    "embodiment-behavior-clone-train-v1.json": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093",
+    "embodiment-cartesian-path-transfer-v1.json": "2739847ba1c13419a4c2532e67f85bfeb0882f036623938d7a0f9cc57c6bf4ec",
+    "embodiment-shelf-third-retime-v1.json": "1706d1cf1c7904dd1380466c338d83fd3373ebfedd5c74272f45ae2665bde241",
+    "embodiment-site-fold-shelf-transfer-v1.json": "51d16f81b9e33993d0ae1c8b75139db9bfb8cfa340c21bead0d2fe41ce7c1409"
+  },
+  "split": "held_out",
+  "task": "shelf_lift",
+  "training_families": [
+    "dogleg",
+    "terrace"
+  ]
+}

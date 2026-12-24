@@ -20707,3 +20707,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Integrated squared applied torque rose from 39.527 to 59.279 N²·m²·s. The change was chosen after the prior failure. Continuous clearance and hardware qualification remain unassessed.
 - Two focused tests passed, including FK, beam and CAD witnesses. Archive SHA-256 `1706d1cf1c7904dd1380466c338d83fd3373ebfedd5c74272f45ae2665bde241`.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Frozen clone shelf entry
+
+- Audited the first registered shelf request using the frozen Cartesian clone and its versioned training-hull support gate. The TCP observation came from the recorded short-arm start.
+- The requested displacement exceeded a training-hull facet by 51.808 mm. The gate abstained before inference; no commands were issued and the later two sites were not queried.
+- The authored IK/fold reference reached 0.824, 0.652 and 0.596 mm at 3, 7.5 and 12 s. These errors cannot be attributed to the clone.
+- Two tests passed, including independent facet distance reconstruction, exact report regeneration and a no-inference guard. Archive SHA-256 `53461a754c602b0c7541b064d81bc24ae7beae9a04131112a1573528d0ff1e11`.
+- The shelf family is reused held-out data; no policy training or rollout occurred. Hardware performance remains unassessed.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

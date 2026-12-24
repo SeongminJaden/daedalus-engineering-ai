@@ -573,3 +573,7 @@ The [decision report](detour-observed-choice.md) ranks eligible observed design/
 ### Deadline and effort decision
 
 The [schedule consumer](site-timing-decision.md) evaluates recorded design/control outcomes against inclusive caller limits. It retains the 2 s deadline miss on the 3 s trajectory and the higher integrated squared torque. No new simulation or hardware evidence is generated.
+
+### Policy support at route entry
+
+The [shelf clone audit](shelf-clone-entry.md) separates the frozen policy's support gate from the successful authored IK/fold reference. The policy abstains before inference on the first request. No policy route error or physical outcome is assigned.

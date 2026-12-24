@@ -2170,3 +2170,7 @@ The [third handoff](shelf-third-handoff.md) preserves the registered shelf order
 ### Final-leg timing evidence
 
 The [retimed third leg](shelf-third-retime.md) retains the original failed schedule, inherited state, reference identity and revised deadline. The reused synthetic task does not establish blind generalization.
+
+### Frozen-policy support check
+
+The [entry audit](shelf-clone-entry.md) pins the training data, checkpoint and held-out shelf registry. Training uses terrace and dogleg families. The reused shelf request falls outside the training hull; later requests remain unqueried and policy performance unassessed.

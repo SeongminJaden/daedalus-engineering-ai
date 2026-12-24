@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [frozen clone entry audit](docs/physical_ai/shelf-clone-entry.md) abstains on the first shelf request, 51.808 mm beyond the training hull. The authored reference succeeds; no policy rollout is scored.
+
 A [final-leg retiming trial](docs/physical_ai/shelf-third-retime.md) passes all three sampled shelf checkpoints by 12 s, with 0.596 mm final error. The original 10.5 s deadline remains unmet and effort rises.
 
 A [three-site shelf replay](docs/physical_ai/shelf-third-handoff.md) passes the first two checkpoints and misses the third at 1.438 mm. The failure is tracking alone.

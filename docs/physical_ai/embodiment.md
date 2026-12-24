@@ -5322,3 +5322,7 @@ The [three-site replay](shelf-third-handoff.md) carries the achieved state into 
 ### Retimed final shelf leg
 
 The [final-leg trial](shelf-third-retime.md) holds both prior legs and the final reference knots fixed. Extending the final leg to 4.5 s passes the three checkpoints by 12 s. The original deadline is missed and integrated squared torque increases.
+
+### Frozen policy entry on the shelf route
+
+The [clone entry audit](shelf-clone-entry.md) tests the versioned policy gate on the first shelf request from the short arm's recorded start. The request exceeds a training-hull facet by 51.808 mm, so inference and later requests are blocked. The authored fold's successful route supplies reference evidence only.
