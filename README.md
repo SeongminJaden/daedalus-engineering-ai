@@ -55,6 +55,8 @@ The base repair also changes root yaw inertia. The [replay-contract audit](docs/
 
 A separate [inverse-dynamics demand screen](docs/physical_ai/embodiment.md#finite-difference-inverse-dynamics-demand-on-the-handoff-knots) reconstructs joint acceleration from the saved 50 ms knots. The 90 × 150 mm base adds at most 0.00969 N·m sampled yaw demand; it does not measure applied torque or inter-sample peaks.
 
+A follow-up [fixed-controller plant replay](docs/physical_ai/embodiment.md#fixed-controller-plant-replay-on-the-repaired-base) integrates the paired clone and teacher references on the 90 and 150 mm base models. No torque clipped or joint stop occurred, while terminal target error changed by about 8 µm. The largest sampled error is 117.493 mm at the common route start, so the terminal pass does not establish full-route tracking. This synthetic unloaded replay uses a newly declared controller and does not reconstruct the historical servo or qualify hardware.
+
 A finite [IK seed sensitivity study](docs/physical_ai/embodiment.md#seed-sensitivity-of-independent-cartesian-ik) varies one joint at a time by ±0.05 rad across the same targets. All 39 reachable cases stay within the 1 mm screen, while every repeated outside-reach control remains refused. This measures solver-initialization sensitivity for one synthetic arm, not learned-policy or population robustness.
 
 Those accepted postures now carry a [matched gravity-only load screen](docs/physical_ai/embodiment.md#gravity-holding-demand-across-ik-seeds). The shoulder remains the peak joint, with up to 0.034692 N·m variation among seeds for a fixed target. No payload or actuator rating is included.
