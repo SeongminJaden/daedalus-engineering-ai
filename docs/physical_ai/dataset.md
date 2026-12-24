@@ -2110,3 +2110,5 @@ The [retimed detour archive](sequential-detour-retime.md) retains the same froze
 The [quadrupled detour archive](sequential-detour-quadruple.md) preserves the fixed source identities, new clock, achieved states, sampled stock gaps and blocked suffix. Its relaxed 2.5 s deadline remains distinct from the original 625 ms deadline. These are simulated states, not physical demonstrations.
 
 The [terminal residual diagnostic](detour-terminal-residual.md) derives five terminal samples from the pinned 2.5 s trace, retaining signed vector components, projected contributions and reconstructed commands. Its velocity check uses an independent finite difference. No new rollout or physical measurement was performed.
+
+The [fixed terminal hold](detour-terminal-hold.md) records nine states and eight commands from the pinned failed 2.5 s endpoint. Hold time is distinct from the original deadline. The continuation is simulated and does not issue a new policy request or release the blocked second leg.

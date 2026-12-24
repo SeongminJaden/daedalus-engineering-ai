@@ -5210,3 +5210,7 @@ The [2.5 s replay](sequential-detour-quadruple.md) holds the planner knots, froz
 ### Terminal residual decomposition
 
 The [fixed-deadline diagnostic](detour-terminal-residual.md) resolves the 2.5 s miss into signed Cartesian terms. Achieved-minus-reference contributes 1.28166 mm along the total error direction; endpoint-minus-command contributes 0.00304 mm. The reference ends at rest, while the actual TCP error is decreasing at 1.59949 mm/s. This local derivative does not establish a future crossing or identify the cause of the lag.
+
+### Fixed terminal hold
+
+The [eight-tick continuation](detour-terminal-hold.md) starts at the saved 2.5 s terminal state and holds the IK reference for 250 ms. Goal error first falls below 1 mm at 125 ms and reaches 0.639 mm at the last sample. All 90 sampled nonadjacent stock pairs have positive gaps, with no torque clipping or travel stop. Peak modeled stress and displacement are 72.549 kPa and 0.2230 µm. The original deadline still fails and the second leg remains blocked. Continuous clearance and behavior after the hold remain unverified.

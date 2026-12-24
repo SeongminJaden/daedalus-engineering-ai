@@ -20474,3 +20474,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The terminal reference velocity is zero. The achieved TCP is still approaching the goal at 1.59949 mm/s along the error direction. This instantaneous derivative does not predict a crossing time or establish the cause of lag.
 - Two focused tests passed, including byte-exact regeneration and an independent FK finite-difference velocity check. Archive SHA-256 `07f1fb21cee9947d29236799b3a10ef7d05c652379b9cb947a99f55f9a5ec6b0`. No new dynamics rollout was run.
 - WEB remained signed out. Public guidance was unchanged and the organizer mail search found no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Fixed terminal hold
+
+- Continued the pinned 2.5 s terminal state for exactly eight 32 Hz periods with a fixed IK reference. The first sample inside 1 mm occurred at hold tick 4 (125 ms late), at 0.99013 mm. Tick 8 reached 0.63858 mm.
+- No commands clipped or hit travel stops. Peak requested torque was 2.667 N·m. Peak modeled stress and displacement were 72.549 kPa and 0.2230 µm. All 90 sampled nonadjacent stock checks had positive gaps, minimum 0.97827 mm.
+- The original deadline remains failed and the second leg remains blocked. No release rule, new policy inference or swept-clearance claim is included. Two focused tests passed. Archive SHA-256 `aefbd8916a780a57040ff9b613322ae708d4685b07ce62c6939d1eb6acb233e6`.
+- WEB remains signed out; public guidance is unchanged and the organizer mail search returned no new results. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

@@ -505,3 +505,7 @@ The [2.5 s first-leg trial](sequential-detour-quadruple.md) clears sampled stock
 ## Terminal residual attribution
 
 The [fixed-deadline diagnostic](detour-terminal-residual.md) finds 1.28166 mm of the 1.28470 mm projected miss in achieved-versus-reference tracking. The IK endpoint contributes 0.00304 mm. A controlled terminal feedback or hold experiment remains to be designed under explicit timing and feasibility constraints.
+
+## Fixed terminal hold
+
+An [eight-tick continuation](detour-terminal-hold.md) reaches the 1 mm goal region 125 ms after the failed 2.5 s deadline. Sampled stock and beam screens pass without clipping. The original deadline verdict remains failed. A separately specified release rule and subsequent leg evaluation are needed before claiming task completion.
