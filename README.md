@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [support-informed station study](docs/physical_ai/support-informed-stations.md) fixes three training-derived Cartesian targets before inference. The nominal arm receives and completes 3/3 clone requests within 1 mm, while both other arms abstain on all three. The teacher reaches 9/9. The targets favor the nominal anchor by construction and provide development evidence only.
+
 The [paired design screen](docs/physical_ai/joint-demo-servo-decision.md) combines sampled goal passes, torque, beam demand and stock clearance. Requiring separation of all stock pairs rejects every design. With adjacent interfaces explicitly excluded, short and nominal are nondominated under the example limits. Neither has verified hardware feasibility.
 
 A paired timed-pose study adds a 3.5 mm forearm wall between the 3 and 4 mm designs. At fixed forearm length and 0/250 g payload, it is nondominated among these three gauges: it lowers shoulder torque versus 4 mm and lowers sampled stress and tip deflection versus 3 mm. This is a discrete simulated trade-off, not structural qualification. See the [methods and archive](docs/physical_ai/embodiment.md#intermediate-forearm-wall-thickness-on-the-timed-task).

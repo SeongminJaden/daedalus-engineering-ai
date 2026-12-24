@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [support-informed station study](support-informed-stations.md) records training-feature and nominal-anchor provenance with three predeclared development targets. Keep each station’s design variants and abstentions paired. This training-conditioned task is unsuitable as an independent holdout.
+
 The [common-seed policy comparison](common-seed-clone-targets.md) records each fixed goal, design, seed, gate decision and teacher result. Preserve null clone endpoints for abstentions. Keep the three design variants of each goal together and retain checkpoint and training-content hashes. The separate in-domain control is excluded from the nine task rows.
 
 The [scenario decision output](joint-demo-duration-scenarios.md) retains each option's per-scenario verdict, deadline errors, source-run hash and robust status. Keep the scenario-set digest with the output. These are alternative limits on the same simulated trajectory, so they must remain in one split.

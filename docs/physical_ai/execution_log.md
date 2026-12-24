@@ -20149,3 +20149,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three focused tests passed. Task SHA-256 `c2ec966398f2afa2ae9087fa47243022d34887a5481c0c517c60927f777eeba4`. Report SHA-256 `694fdfda40c381d1b1f52d178c2e2b8e0b272f041d962c9ec0b947e116e9bbaa`.
 - The free WEB OBJ conversion on the existing high-detail workcell failed with a WebGL context error. A smaller existing control failed during selection before Run. No output appeared, and the credit display was unchanged. The same error was observed previously in free Analyze, so no duplicate issue was filed. See the [WEB evidence index](web-report-index.md).
 - No new APP approval mail or new job was verified. The Desktop guide still requires host approval. No cloud operation was started.
+
+## 2026-12-24 — Support-informed Cartesian station screen
+
+- Added a development task with three fixed Cartesian stations derived from the mean and two midpoints of 11 unique training displacements, anchored at the nominal seed TCP. All arms share the same joint seed and absolute targets.
+- The nominal clone issues and passes 3/3 requests within 1 mm. Short and long arms each abstain on 3/3. The paired deterministic teacher reaches 9/9. Only nominal meets the example two-issued and two-passed screen.
+- The target construction favors nominal support and uses training features. This is not independent holdout, dynamic or hardware evidence. Three focused regressions passed. Task SHA-256 `917902a38ef9d0eb926ee1529fa4bb0300573ec3fa501d25926d1bee69c13422`. Report SHA-256 `857536cee822e5ccce260ef62d358721a6526997c6a5508031b9f33cfd1af9ca`.
+- Read-only WEB review found the same draft jobs and issue states, with no new organizer reply. No new APP approval was verified. No upload, charge or cloud operation was started.
