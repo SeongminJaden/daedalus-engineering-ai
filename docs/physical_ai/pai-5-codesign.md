@@ -621,3 +621,7 @@ The [six-offset search](shelf-clone-midpoint-search.md) rejects every candidate 
 ### Layered preparation graph
 
 The [two-layer graph](shelf-preparation-graph.md) finds four passing edges among 15 and no complete passing route. A passing final edge is unreachable through passing edges from the start. The result applies only to sampled configurations.
+
+### Bounded local repair
+
+The [local repair](shelf-preparation-local-repair.md) stops after two unsuccessful waypoint proposals. The best original route retains one rejected edge. Further paths and dynamic handoffs remain unassessed.

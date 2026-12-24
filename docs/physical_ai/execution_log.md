@@ -20808,3 +20808,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Across 229 distinct configurations, 57 failed stock clearance and 29 exceeded holding torque, peaking at 4.064 N·m. Travel, stress and displacement passed. No dynamic handoff or continuous clearance was assessed.
 - Two focused tests passed, covering source hashes, graph connectivity, sample reconstruction and an independent CAD overlap check. Archive SHA-256 `bb79a3cd2c2b39f6312e1c4b96104c0f04bb4d41a82432d1ee42bf4d821c810d`.
 - WEB session remained expired, guide and organizer mail reviewed with no matching replies. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Bounded local preparation repair
+
+- Ranked the nine pinned graph routes and attempted to split the worst edge of the best route at 15/32. Two coupled shoulder/elbow proposals each introduced two rejected edges, with 16 and 29 failed edge samples.
+- The no-improvement rule stopped the search after four new edges and 62 of 128 allowed new pose evaluations. Of those poses, 28 exceeded stress and 21 had stock interference. No complete sampled route qualified.
+- Two focused tests passed, including budget, lineage, sample hashes and independent CAD and torque checks. Archive SHA-256 `d9368bb667f1042195819b62f6a92cd0e887937189ddec082db243323bf34871`. Continuous clearance and dynamic handoff remain unassessed.
+- WEB session remained expired and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

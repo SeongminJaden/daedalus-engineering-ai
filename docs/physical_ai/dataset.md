@@ -2218,3 +2218,7 @@ The [midpoint search](shelf-clone-midpoint-search.md) preserves all six candidat
 ### Layered graph evidence
 
 The [preparation graph](shelf-preparation-graph.md) retains all edge samples, pose and CAD hashes, rejection witnesses and nine route decisions. The static graph adds no policy training or hardware evidence.
+
+### Local repair evidence
+
+The [repair archive](shelf-preparation-local-repair.md) links new static/CAD samples to the pinned graph, retaining both rejected proposals and the search budget. It contains no new training or hardware observations.

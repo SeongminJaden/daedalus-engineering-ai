@@ -5370,3 +5370,7 @@ The [midpoint search](shelf-clone-midpoint-search.md) tests six ±0.25 rad offse
 ### Layered preparation graph
 
 The [coupled-joint graph](shelf-preparation-graph.md) checks 15 edges across two waypoint layers. Four edges pass, but no complete route connects the archived posture and selected shelf start. The finite graph leaves other paths and dynamic handoffs unassessed.
+
+### Bounded local preparation repair
+
+The [local repair](shelf-preparation-local-repair.md) inserts coupled shoulder/elbow waypoints in the best failed graph route. Both proposals increase the number of rejected edges, so the search stops. No dynamic path is qualified.
