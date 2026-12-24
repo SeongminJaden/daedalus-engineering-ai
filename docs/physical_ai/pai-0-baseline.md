@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [scalar adapter](clone-output-gain.md) fits one gain on 12 training rows. Mean FK error decreases from 33.024 to 26.288 µm for nine issued development requests, with 9/9 passes both before and after. Thirty abstentions remain unchanged.
+
 The [subgoal supervisor](panel-subgoal-adapter.md) found no improving training displacement at the twelve prepared panel states. No command was issued. An isolated 16 mm control exercises the gated clone and IK.
 
 The [authored panel study](authored-panel-standoff.md) fixes four inspection corners independently of model geometry. Across three designs, the teacher reaches all 12 goals in both starting conditions. The clone abstains in both, even after 5 mm standoff preparation.

@@ -20178,3 +20178,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - An isolated 16 mm software control exercises a gated intermediate action and IK. It is excluded from the panel results. No weights were fitted or changed. This finite development test does not establish impossibility for other supervisors.
 - Three focused tests passed. Rule SHA-256 `7790c7f7fd02595c8accdc684710fda21784e88d438dbdbf5640dd4d8912bb0c`. Report SHA-256 `d7d0afe6ba1a40b5f37233a488275eee1a78d1d4014c42b65b84474c4372d609`.
 - Official WEB and APP guidance was reviewed. Read-only WEB checks found the same drafts and 19 issue reports without a new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Training-only scalar output calibration
+
+- Added a versioned least-squares gain adapter fitted on 12 permitted synthetic training rows. The frozen checkpoint and support gate are unchanged. Gain 1.0014995075 reduces training action-vector RMSE from 20.362 to 6.401 µm.
+- Across nine supported development requests, mean Cartesian command error falls from 13.288 to 3.714 µm and mean achieved static FK error from 33.024 to 26.288 µm. Both methods pass 9/9 at 1 mm. The 30 original abstentions remain unscored, including all 12 authored-panel requests.
+- The supported controls are training-feature-conditioned development tasks. This is post-gate scalar adaptation, with no checkpoint fine-tuning or held-out generalization claim. Three focused tests passed. Adapter SHA-256 `a42a53f64c5848f3a4b44d3b19c285c265762dfc0ccb085488f8b79f7056ba0f`. Report SHA-256 `34ee654a8a37cce0aa83796c89d39f9879fc96c27154a167a8ceb5de8faa1880`.
+- The separate WEB 3D Editor accepted the local synthetic workcell selection but remained at Loading with a WebGL context creation error. No save or job was observed and the credit display was unchanged. The original WEB context failure is already documented; no duplicate report was filed. No new APP approval was verified or cloud operation started.

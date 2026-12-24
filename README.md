@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [training-only scalar adapter](docs/physical_ai/clone-output-gain.md) reduces mean static FK error from 33.024 to 26.288 µm on nine supported development requests. Both methods pass all nine at 1 mm. The original gate retains 30 abstentions, including all 12 authored-panel requests. These controls do not establish independent generalization.
+
 A [bounded subgoal supervisor](docs/physical_ai/panel-subgoal-adapter.md) found no improving recorded displacement at the twelve 5 mm panel standoffs. It issued no commands. A separate 16 mm software control exercises the gated clone and IK. The result applies to this candidate bank and rule.
 
 The [authored panel study](docs/physical_ai/authored-panel-standoff.md) tests four fixed inspection corners across three arms. A 5 mm IK-prepared standoff reduces the displacement support violation, but the frozen clone abstains on all 12 requests in both conditions. The teacher reaches 12/12 in each condition. This is static synthetic evidence.

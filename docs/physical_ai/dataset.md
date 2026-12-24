@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [scalar output calibration](clone-output-gain.md) fits only the 12 authorized training rows and records the gain, checkpoint, teacher and training hashes. Keep the original gate verdict and null endpoints for abstentions. The reused support-informed controls are not an independent holdout.
+
 The [subgoal supervisor study](panel-subgoal-adapter.md) preserves the original goal, actual FK state, candidate-bank identity and gate decisions. Keep the reused panel and its supervisor variants together. The separate positive software control is not a panel episode.
 
 The [authored panel study](authored-panel-standoff.md) records fixed task corners, actual prepared FK observations, preparation failures and gated policy decisions. Group both starting conditions and all design variants by target. This authored development task is not a held-out real demonstration.
