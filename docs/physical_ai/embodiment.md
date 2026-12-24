@@ -5198,3 +5198,7 @@ The [bounded optimizer](sequential-waypoint-optimizer.md) adjusts the early shou
 ### Dynamic replay of the optimized detour
 
 The [timed replay](sequential-detour-replay.md) allocates the original 625 ms to three segments. Tracking fails at 80.317 mm, six commands clip and sampled stress exceeds the limit. The geometric candidate also intersects at twelve achieved ticks.
+
+### Retiming the optimized detour
+
+The [doubled-duration replay](sequential-detour-retime.md) removes overlap at 41 sampled controller states. The 5.079 mm terminal error and sampled beam peaks still exceed the scenario limits. The original 625 ms deadline is missed by design.

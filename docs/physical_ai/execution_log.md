@@ -20453,3 +20453,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - CAD found interference at 12 of 21 achieved ticks, with peak common volume 5,838.28 mm³. The rigid plant does not model contact response.
 - Four focused tests passed, including independent controller and plant-step reconstruction. Archive SHA-256 `fb2953c855c85fe2882637a4c6ca2f8d18fe1ce1e48f2362659e731759b38814`.
 - WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Retimed detour replay
+
+- Doubled the first detour leg to 1.25 s with the same frozen knots and controller. All 41 achieved controller states had positive nonadjacent gaps; minimum 0.87785 mm.
+- Error fell from 80.317 to 5.079 mm, still above 1 mm. Three commands clipped; peak stress 157.78 kPa and tip displacement 0.5167 µm exceeded the scenario limits. The second leg remained blocked.
+- The original 625 ms deadline was missed by design, with 202.272 mm error at that time. Four focused tests passed. Archive SHA-256 `87a2b1ec4f6519bb5a305aafa8df03aed48ee6c479fb30705c423009fe3694e1`. Sampled clearance does not establish swept clearance.
+- WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.

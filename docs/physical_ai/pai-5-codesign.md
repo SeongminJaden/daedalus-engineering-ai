@@ -493,3 +493,7 @@ The [bounded waypoint optimizer](sequential-waypoint-optimizer.md) finds a candi
 ## Timed detour replay
 
 The [timed replay](sequential-detour-replay.md) fails tracking and beam limits under the original deadline. The sampled-clear geometric reference also intersects at twelve achieved controller ticks. Timing and dynamic feasibility require joint planning.
+
+## Retimed detour replay
+
+The [doubled first-leg schedule](sequential-detour-retime.md) clears sampled stock states, but misses the relaxed tracking limit and both beam limits. It cannot satisfy the original deadline.

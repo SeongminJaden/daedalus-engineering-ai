@@ -1,0 +1,6632 @@
+{
+  "achieved_stock": [
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 11.84630658,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 157.30784504,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 230.93363854,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 309.01323793,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 112.24164364,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 186.74499375,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 265.60004554,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 69.71292538,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 143.05906106,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.53646702,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "3507d8981576be67099610e34d88747d5ba898bb1a48b844e0eed900a3908b30",
+      "tick": 0,
+      "time_s": 0.0
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 11.84630658,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 157.30784504,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 230.93363854,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 309.01323793,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 112.24164364,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 186.74499375,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 265.60004554,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 69.71292538,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 143.05906106,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.53646702,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "3507d8981576be67099610e34d88747d5ba898bb1a48b844e0eed900a3908b30",
+      "tick": 1,
+      "time_s": 0.03125
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 12.29621325,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 157.75775171,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 231.3185509,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 309.363468,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 112.62839679,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 187.23832639,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 266.11861196,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 69.70271503,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 143.03481367,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.52496937,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "09b683dff50adf2e2b23593ba2f2b12fd6518f320b0fdbf901c83083d0c68542",
+      "tick": 2,
+      "time_s": 0.0625
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 13.77051496,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 159.23205342,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 232.60615857,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 310.5628314,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 113.92392671,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 188.90786938,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 267.88681861,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 69.70618946,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 143.04257687,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.5288862,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "0cf2a28130181822636c0d71ff6f20ba31000b2dde631432ceaf4bdec781a1ea",
+      "tick": 3,
+      "time_s": 0.09375
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 16.10319157,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 161.56473003,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 234.67347589,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 312.52693455,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 116.22052324,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 191.83269988,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 270.99019511,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 69.77736821,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 143.20944198,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.60905417,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "90f48901aa55d174f3d4f876e5bdd30e3d98abd7a53d51c194eea1baeb485946",
+      "tick": 4,
+      "time_s": 0.125
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 18.44534986,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 163.90688832,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 236.74302807,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 314.50034875,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 119.11974822,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 195.37088131,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 274.71485663,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 69.89313969,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 143.47952192,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.73947089,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "63107b9eb6dc45ae44331e04e2510a7c15857ebc034d6b11eaf4cf3a0ea6f50d",
+      "tick": 5,
+      "time_s": 0.15625
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 19.21684485,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 164.67838331,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 237.41764278,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 314.91699053,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 121.37348638,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 197.96402127,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 277.39188171,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 69.92833836,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 143.56113325,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.77914694,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "5266364c49a032069e2ba37d9f577c3fc6483c80a7a549df397cbdfa8b3a51f9",
+      "tick": 6,
+      "time_s": 0.1875
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.01006023,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 160.47159869,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 233.88605186,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 311.20546968,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 120.69670386,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 196.93309895,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 276.19646923,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 69.68336189,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 142.98692562,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.50323974,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "fd40daec3875c275e0d1cc998d3d1ed9c6475beb6c0f73901d3f14d4b3c4ef2e",
+      "tick": 7,
+      "time_s": 0.21875
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 3.32689223,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 149.06157887,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 224.47063142,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 302.41767138,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 116.85372531,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 192.08354387,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 270.95960683,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 69.3196646,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 142.11638601,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.09391258,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "4b7b06866327404d5e79c52070f76a1a9bef24a7a27457e6d58f04b66c81765a",
+      "tick": 8,
+      "time_s": 0.25
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 3.50891045,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 136.71744902,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 213.7556721,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 292.57501633,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 113.38426848,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 187.43181688,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 265.83576405,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.99860652,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 141.32906218,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.7329566,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "ab3bf74d7e13f850380c28b9f77b1782396eff6a7dde25823e2fcb6c7b0b2ba8",
+      "tick": 9,
+      "time_s": 0.28125
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 8.3750734,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 128.05712458,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 205.66978645,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 284.75428222,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 111.45612479,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 184.41169437,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 262.21713396,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.54317633,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 140.18286947,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.22179979,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "d621f95423483fc25508cf421101173ae836d307116fb27da334e55754f7e5c4",
+      "tick": 10,
+      "time_s": 0.3125
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 11.9468155,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 121.44933557,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 199.34964855,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 278.32551155,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.34164456,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 182.49414162,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 259.76839349,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.16474339,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.20311532,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.79797434,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "1a849a79a599b5165166f7cea412808188201414aa7eb77ed5ace326e1f85dc2",
+      "tick": 11,
+      "time_s": 0.34375
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 115.78313941,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 193.95668179,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 272.39550418,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.64893289,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 181.25548904,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 258.13076437,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.90557149,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 138.51734492,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.50827044,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "3be140824884c5704cb95cd74a4b80763c11c9b14c1067b34906d76686a91c37",
+      "tick": 12,
+      "time_s": 0.375
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.62605211,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 188.93831147,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 266.33486228,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.1792687,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 180.43082668,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 257.03896758,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.75293502,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 138.10774329,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.33788745,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "aa0c3c008668d5303eefe03ca334a2bbbd8d8132c768225b620b734d49a692e6",
+      "tick": 13,
+      "time_s": 0.40625
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 105.78340444,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 183.25672322,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 259.96857382,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 108.84517142,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 179.87621038,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 256.3234995,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.67865005,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 137.90673682,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.25503464,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "1d091a79290c5cfac05044023e95dd6ff93718fc6945bccb8b5762a32b52072d",
+      "tick": 14,
+      "time_s": 0.4375
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 101.86085562,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 177.6865885,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 253.60904739,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 108.62029361,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 179.52808582,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 255.89310302,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.65443294,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 137.84059228,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.22803688,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "dcff65133c5b65a2bb3512c6acacc3cdc92a370c73f6ecab4421ccb683724db4",
+      "tick": 15,
+      "time_s": 0.46875
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 97.84789976,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 172.85528063,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 247.96052146,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 108.5102014,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 179.37591019,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 255.72057918,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.66041783,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 137.85600717,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.23471201,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "0e239c972c4a2358b2d4958c37602f13d235569fc947f52d8fcab76dcac78745",
+      "tick": 16,
+      "time_s": 0.5
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 95.29461059,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 169.53971574,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 243.89388086,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 108.53511456,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 179.44300866,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 255.82829301,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.6895194,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 137.93390656,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.26716288,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "4cc8452c1f7d894ce6b6042d6d49ea9630d6bd299eedfc7a2ebf294b78def4a5",
+      "tick": 17,
+      "time_s": 0.53125
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 94.74239864,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 168.36627876,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 242.12601885,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 108.71766774,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 179.76598307,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 256.2619063,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.74591734,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 138.08566384,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.33007187,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "7948f0b5b0660190a9d8443c58aac1002ccc07ec290db0c14f41c980d28fa60d",
+      "tick": 18,
+      "time_s": 0.5625
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 96.30544891,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 169.49807076,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 242.87518487,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.06795051,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 180.36287063,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 257.04306518,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.83680868,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 138.33014347,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.4315141,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "c8b75d84c92f4485050c421cd2b3db416692ca740948d604915bc8eeff1637f4",
+      "tick": 19,
+      "time_s": 0.59375
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 99.44545939,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 172.37885906,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 245.57077193,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.55732617,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 181.1833567,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 258.10080111,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.95953037,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 138.65849943,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.56858732,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "162746322cfb0199559c3f301906cec915607e97c506c41c0bdd2958953fb624",
+      "tick": 20,
+      "time_s": 0.625
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 102.82624449,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 175.57643679,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 248.6726045,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.07880801,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 182.04759905,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 259.20060732,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.09047822,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.00580339,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.71497118,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "7b9ddc16791eb892738f0a839f0dd7b41ea2c26d5f0e0efc24c342b84202ff23",
+      "tick": 21,
+      "time_s": 0.65625
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 105.6295529,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 178.27421615,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 251.34514051,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.51818571,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 182.771782,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 260.11404896,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.20401186,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.30394526,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.84197908,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "cf4290255b9b09dbade9f6295e2078d1592d2ec7ee5a2db5489ae5b03f8881ec",
+      "tick": 22,
+      "time_s": 0.6875
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 107.96175986,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 180.69826195,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 253.91688348,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.82297764,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 183.28213505,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 260.76014525,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.293462,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.53674036,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.94209853,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "d443c8e9715ac4da4cb67f278d683fd5584e9498a03e4a999d845d991a393197",
+      "tick": 23,
+      "time_s": 0.71875
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.89668377,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 182.98929281,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 256.58134644,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.96091648,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 183.53438111,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 261.09207837,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.35430067,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.69378124,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.01021614,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "87b6ff48fa7b0116c4b1367da6a5ad38e4cfacd586a257b29a30db373a282c89",
+      "tick": 24,
+      "time_s": 0.75
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 111.46048384,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 185.18596548,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 259.38316445,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.9215876,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 183.51444854,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 261.09620278,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.38453846,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.7709993,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.04407295,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "d29b6612c4d3411acc68961101eb72561a5649449d90ab4f57a9d6121a612de8",
+      "tick": 25,
+      "time_s": 0.78125
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 112.62803963,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 187.22628188,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 262.22515793,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.71441686,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 183.23429556,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 260.78603033,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.38401447,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.76856243,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.04347414,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "e32569b8957a437f45992f9ea098af33b9fed06118d77904a700fddbd0e851d8",
+      "tick": 26,
+      "time_s": 0.8125
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 113.10232761,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 188.97164654,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 264.90259343,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.36458165,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 182.7260142,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 260.19531682,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.35365767,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.68890578,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.00946207,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "2860b0666149a602ee711ec888ab9451b7068d0f96d14fedbaa97537c96a5792",
+      "tick": 27,
+      "time_s": 0.84375
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 112.64333445,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 190.24794756,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 267.15821167,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.90801191,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 182.03584408,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 259.37198475,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.29514388,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.53589835,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.94393032,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "1400c291a12f5ade0e86b5b6a80c60a2bc28ba4d95bd7dd98a0c434c91abf306",
+      "tick": 28,
+      "time_s": 0.875
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 112.12769783,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 190.89403914,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 268.74618733,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 109.38618448,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 181.21861137,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 258.37320524,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.21096524,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.31513719,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.84969919,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "7e44dff6873b6abf92306f9300e1789c7ee571a04fff46441ffc03fd28cab7c7",
+      "tick": 29,
+      "time_s": 0.90625
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 15.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 111.38066011,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 190.10403612,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 269.49187638,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 108.84113897,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 180.33258314,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 257.26135317,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 68.10473009,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 139.03490227,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.73084721,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "04b479a51a8cb27c3a6539f8737caed6a493835eeb0a94aec8e580c7de41dd59",
+      "tick": 30,
+      "time_s": 0.9375
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 12.76574318,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.79198064,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 189.18509012,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 268.67402869,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 108.31106903,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 179.43467995,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 256.10045961,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.98146106,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 138.70719241,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.59303745,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "f3a129c79c1d824c81a16e603307193a3b3fd40901b39b51e828f93e4767860e",
+      "tick": 31,
+      "time_s": 0.96875
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 9.88320516,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.40777102,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 188.2264839,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 267.64373828,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 107.82687266,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 178.57620381,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 254.95295186,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.84770239,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 138.34834129,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.44362632,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "fbbcd9fe772ecd00beccf20f42f6de52c3de19c7decc9a2e9b30ca37d913d102",
+      "tick": 32,
+      "time_s": 1.0
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 7.34889489,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.22261206,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 187.47871759,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 266.6445981,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 107.41005258,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 177.79947924,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 253.8766809,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.71133375,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 137.97887665,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.29144168,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "26dde10a006ff390be8996ef7d6c25dda7dbf96a0d4f54ba15f2d779a36a2e55",
+      "tick": 33,
+      "time_s": 1.03125
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 5.22269449,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.20420215,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 186.94245008,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 265.8613647,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 107.07223655,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 177.13586479,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 252.92233886,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.58107749,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 137.62246919,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.14621971,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "aa55937fd436383ea6452901655ad17d83941a50d7175d673946757def75bee2",
+      "tick": 34,
+      "time_s": 1.0625
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 3.53526056,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.30896845,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 186.60311175,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 265.29780844,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 106.81629491,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 176.60535589,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 252.13129135,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.46575243,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 137.30398336,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 66.01776603,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "3ad9cd09544b814c101f65fd7a2f7034deeaa4d09b0b99b3ba0a95fe0da9cce8",
+      "tick": 35,
+      "time_s": 1.09375
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 2.29028458,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.49555816,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 186.4409905,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 264.95113163,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 106.6386157,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 176.21749852,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 251.53361745,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.37335927,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 137.04677886,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 65.91494116,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "2a7e44fb602d94371fb004bfc8c46ead3c050a6013204dddbb6b8865b0f7e1de",
+      "tick": 36,
+      "time_s": 1.125
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 1.46693042,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 110.7333528,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 186.43738907,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 264.81517783,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 106.53168748,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 175.97275559,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 251.14588869,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.31008538,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 136.86952295,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 65.84456929,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "6e190ed99c177923c38ab5e25d71feed565437fd76370dbccf85ce3eabe6f7c7",
+      "tick": 37,
+      "time_s": 1.15625
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 1.02020837,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 111.00492434,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 186.57545723,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 264.87865429,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 106.4859069,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 175.86309084,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 250.9681113,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.27930852,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 136.78287216,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 65.81035377,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "14044d1832c97ab6e12dcd272080749a694a9562dede7a2032c884e3b37a5e2e",
+      "tick": 38,
+      "time_s": 1.1875
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.87785085,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 111.30280662,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 186.83568827,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 265.11877274,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 106.48963399,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 175.87062437,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 250.97947115,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.28068171,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 136.7864757,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 65.81188008,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "35e5fde49029ac68e89c45284e821476b236bd53a5c0775f6dde71958eb5ced8",
+      "tick": 39,
+      "time_s": 1.21875
+    },
+    {
+      "pairs": [
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 0.93353086,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 111.62222473,
+          "pair": [
+            "base_column",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 187.18756586,
+          "pair": [
+            "base_column",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 265.49213943,
+          "pair": [
+            "base_column",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 106.52706827,
+          "pair": [
+            "upper_arm",
+            "wrist_roll_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 175.96393331,
+          "pair": [
+            "upper_arm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 251.13314271,
+          "pair": [
+            "upper_arm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 67.30941113,
+          "pair": [
+            "forearm",
+            "wrist_pitch_body"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 136.86683338,
+          "pair": [
+            "forearm",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        },
+        {
+          "adjacent": false,
+          "common_volume_mm3": 0.0,
+          "distance_mm": 65.84381907,
+          "pair": [
+            "wrist_roll_body",
+            "tool_flange"
+          ],
+          "status": "positive_gap"
+        }
+      ],
+      "state_id": "56145c3e2c2085265e3768aa865495ba074fb5e8185b926c54ab920ba986dbcd",
+      "tick": 40,
+      "time_s": 1.25
+    }
+  ],
+  "first_goal_error_at_original_deadline_m": 0.20227197915041042,
+  "first_reference_completion_s": 1.25,
+  "identities": {
+    "donor": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+    "plant": "051e0521cef95f4ab0f89b8f4cd144b8d97390d8336484eb6907868c3eea55e7",
+    "policy": "453b8e4a478dc2b9f0af1c5634757ca5c6ebc0186112153a8af9434141102c3b"
+  },
+  "optimizer_sha256": "842fbccf37daa3e017d695159d3c1b3a06d93544c4d54d48354d075485f66e09",
+  "original_protocol": {
+    "control_hz": 32,
+    "displacement_limit_m": 5e-07,
+    "duration_per_leg_s": 0.625,
+    "goal_limit_m": 0.001,
+    "payload_kg": 0,
+    "plant_hz": 256,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4
+  },
+  "route": "lateral_approach",
+  "rows": [
+    {
+      "beam": {
+        "cap_nm": 4.0,
+        "checks": {
+          "displacement_m": false,
+          "stress_pa": false,
+          "tracking": false
+        },
+        "clipped_commands": 3,
+        "completed": true,
+        "peaks": {
+          "displacement_m": {
+            "acceleration_rad_s2": [
+              0.7237136248757166,
+              -52.248014436866875,
+              128.71515932531094,
+              0.15600358042095247,
+              -16.341455576089093,
+              -0.05838941179783351
+            ],
+            "applied_nm": [
+              0.08410713638796878,
+              4.0,
+              2.570223559820222,
+              0.003391631806043018,
+              0.4349366706113057,
+              -1.932160412691577e-06
+            ],
+            "displacement_m": 5.167232791887109e-07,
+            "elbow_projection_error_nm": 1.2820855488371308e-12,
+            "side": "right",
+            "stress_pa": 157738.5175150815,
+            "tick": 6,
+            "time_s": 0.1875,
+            "torque_tick": 6
+          },
+          "stress_pa": {
+            "acceleration_rad_s2": [
+              0.725368118974624,
+              -49.26226217420948,
+              119.81932130732298,
+              0.0034273459099086988,
+              -7.1164123708246185,
+              0.1673960518551999
+            ],
+            "applied_nm": [
+              0.08410713638796878,
+              4.0,
+              2.570223559820222,
+              0.003391631806043018,
+              0.4349366706113057,
+              -1.932160412691577e-06
+            ],
+            "displacement_m": 5.155790819919531e-07,
+            "elbow_projection_error_nm": 3.68860497701462e-12,
+            "side": "left",
+            "stress_pa": 157776.48662475147,
+            "tick": 7,
+            "time_s": 0.21875,
+            "torque_tick": 6
+          }
+        },
+        "status": "fail",
+        "stop": null,
+        "terminal_error_m": 0.005079431467591751
+      },
+      "frozen_policy_command": {
+        "command_m": [
+          0.495000000000209,
+          0.1500000000008101,
+          0.007999999996198319
+        ],
+        "distance_m": -0.006390226529290825
+      },
+      "frozen_policy_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.495,
+          0.15,
+          0.008
+        ],
+        "request_sha256": "8829b68925058780c669023e140a2171f1d2f07303e4e7e9e5664426250ec743",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.5304179398260667,
+          0.16919059066373035,
+          -0.010609773470709172
+        ]
+      },
+      "goal_m": [
+        0.495,
+        0.15,
+        0.008
+      ],
+      "original_deadline_s": 0.625,
+      "original_detour_clips": 6,
+      "original_detour_error_m": 0.08031706414771744,
+      "original_detour_peaks": {
+        "displacement_m": {
+          "acceleration_rad_s2": [
+            2.8195713608904818,
+            -137.71078284458366,
+            235.55214620689353,
+            0.1563540266553734,
+            387.81509483628236,
+            0.3556111572342849
+          ],
+          "applied_nm": [
+            0.31929374151241313,
+            4.0,
+            4.0,
+            0.014397404946278274,
+            1.0778381406730613,
+            1.2584014732867187e-05
+          ],
+          "displacement_m": 8.621051657087291e-07,
+          "elbow_projection_error_nm": 9.976020010071807e-12,
+          "side": "right",
+          "stress_pa": 257615.7290934556,
+          "tick": 3,
+          "time_s": 0.09375,
+          "torque_tick": 3
+        },
+        "stress_pa": {
+          "acceleration_rad_s2": [
+            2.453971824169718,
+            -140.43008963462935,
+            235.57940122035043,
+            15.000113901709645,
+            344.6833553388319,
+            -13.608305287957197
+          ],
+          "applied_nm": [
+            0.31929374151241313,
+            4.0,
+            4.0,
+            0.014397404946278274,
+            1.0778381406730613,
+            1.2584014732867187e-05
+          ],
+          "displacement_m": 8.616842221755207e-07,
+          "elbow_projection_error_nm": 2.12656559028801e-11,
+          "side": "left",
+          "stress_pa": 259832.33183996286,
+          "tick": 4,
+          "time_s": 0.125,
+          "torque_tick": 3
+        }
+      },
+      "original_detour_status": "fail",
+      "periods": [
+        8,
+        12,
+        20
+      ],
+      "reference_knots": [
+        [
+          0.02,
+          -0.48,
+          0.98,
+          0.0,
+          -0.5,
+          0.01
+        ],
+        [
+          0.013411771882904473,
+          -0.4721376387999083,
+          0.6214415728444683,
+          -0.0010549421995394521,
+          -0.5172144471958726,
+          0.01
+        ],
+        [
+          0.0024313916877452615,
+          -0.844853443761833,
+          0.8903723874078402,
+          -0.0028131791987718725,
+          -0.5459051925223268,
+          0.01
+        ],
+        [
+          -0.015137216624509477,
+          -0.7097068875236661,
+          1.3007447748156802,
+          -0.005626358397543745,
+          -0.5918103850446538,
+          0.01
+        ]
+      ],
+      "relaxed_deadline_s": 1.25,
+      "run": {
+        "cap_nm": 4.0,
+        "clipped_commands": 3,
+        "completed": true,
+        "goal_pass": false,
+        "stop": null,
+        "terminal_task_error_m": 0.005079431467591751,
+        "trace": [
+          {
+            "command": {
+              "applied_nm": [
+                0.0,
+                2.9724183078691375,
+                1.2011977157470368,
+                -1.1758114795094172e-18,
+                0.20452785132339008,
+                -1.0648858682349442e-18
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.0,
+                2.9724183078691375,
+                1.2011977157470368,
+                -1.1758114795094172e-18,
+                0.20452785132339008,
+                -1.0648858682349442e-18
+              ]
+            },
+            "q_rad": [
+              0.02,
+              -0.48,
+              0.98,
+              0.0,
+              -0.5,
+              0.01
+            ],
+            "qd_rad_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reference_q_rad": [
+              0.02,
+              -0.48,
+              0.98,
+              0.0,
+              -0.5,
+              0.01
+            ],
+            "segment": 0,
+            "task_error_m": 0.044373786182574565,
+            "time_s": 0.0
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.06818363712066663,
+                1.3495530763527797,
+                0.09923053025564554,
+                -0.0031522502750823502,
+                -0.013394521289628591,
+                -4.894221526843292e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.06818363712066663,
+                1.3495530763527797,
+                0.09923053025564554,
+                -0.0031522502750823502,
+                -0.013394521289628591,
+                -4.894221526843292e-06
+              ]
+            },
+            "q_rad": [
+              0.02,
+              -0.48,
+              0.98,
+              0.0,
+              -0.5,
+              0.01
+            ],
+            "qd_rad_s": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "reference_q_rad": [
+              0.01989424414094262,
+              -0.4798737914431382,
+              0.9742443318883115,
+              -1.6934191801689203e-05,
+              -0.500276330542756,
+              0.01
+            ],
+            "segment": 0,
+            "task_error_m": 0.044373786182574565,
+            "time_s": 0.03125
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.07672596413489738,
+                1.1534597516321592,
+                -0.0031123053653077104,
+                -0.003534363842496581,
+                -0.03861870158873343,
+                -3.489565328254367e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.07672596413489738,
+                1.1534597516321592,
+                -0.0031123053653077104,
+                -0.003534363842496581,
+                -0.03861870158873343,
+                -3.489565328254367e-06
+              ]
+            },
+            "q_rad": [
+              0.019690419568814652,
+              -0.4795256716132038,
+              0.9628601031850011,
+              -5.0695709136723384e-05,
+              -0.50051716771963,
+              0.009998475980961468
+            ],
+            "qd_rad_s": [
+              -0.019742491617668292,
+              0.03754640151289194,
+              -1.1133103908181174,
+              -0.003323880703988865,
+              -0.01259923650842986,
+              -0.0001879373772338595
+            ],
+            "reference_q_rad": [
+              0.019318015448816284,
+              -0.4791861227663967,
+              0.9428836003139781,
+              -0.0001092030011242011,
+              -0.5017819642605102,
+              0.01
+            ],
+            "segment": 0,
+            "task_error_m": 0.04359344042145096,
+            "time_s": 0.0625
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.049526393333569035,
+                1.8135853396805182,
+                0.531401918322391,
+                -0.002241672338675698,
+                0.04982453526091368,
+                3.84453264202534e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.049526393333569035,
+                1.8135853396805182,
+                0.531401918322391,
+                -0.002241672338675698,
+                0.04982453526091368,
+                3.84453264202534e-06
+              ]
+            },
+            "q_rad": [
+              0.01873593025079453,
+              -0.47742843289913156,
+              0.9082692118489336,
+              -0.0002193228080219019,
+              -0.5003411669757075,
+              0.009990248430717327
+            ],
+            "qd_rad_s": [
+              -0.04111506841783645,
+              0.12181325170771351,
+              -2.437506044863195,
+              -0.007997973338200683,
+              0.09607251689836357,
+              -0.00037447589899045525
+            ],
+            "reference_q_rad": [
+              0.0181868700817881,
+              -0.477836219076464,
+              0.8813220246554998,
+              -0.0002903280259840936,
+              -0.5047375453128777,
+              0.01
+            ],
+            "segment": 0,
+            "task_error_m": 0.04630320439276453,
+            "time_s": 0.09375
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.0011810115133572899,
+                2.9776288810151015,
+                1.351516714230459,
+                -4.485350359358311e-05,
+                0.19295216489146835,
+                8.965499162133051e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.0011810115133572899,
+                2.9776288810151015,
+                1.351516714230459,
+                -4.485350359358311e-05,
+                0.19295216489146835,
+                8.965499162133051e-06
+              ]
+            },
+            "q_rad": [
+              0.017251495855149554,
+              -0.4732115792818551,
+              0.8206273054023985,
+              -0.0005129469219677486,
+              -0.4967392444928154,
+              0.009985442719047197
+            ],
+            "qd_rad_s": [
+              -0.053735074944772906,
+              0.17098531464290867,
+              -3.2305573320126024,
+              -0.011572634582985778,
+              0.2234149783331884,
+              0.00034194006808674707
+            ],
+            "reference_q_rad": [
+              0.016705885941452236,
+              -0.47606881939995416,
+              0.8007207864222341,
+              -0.0005274710997697261,
+              -0.5086072235979363,
+              0.01
+            ],
+            "segment": 0,
+            "task_error_m": 0.062203445545958296,
+            "time_s": 0.125
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.05139492097757771,
+                4.0,
+                2.130523599906195,
+                0.002150640101596409,
+                0.3405652488451648,
+                6.2855021532932156e-06
+              ],
+              "clipped_joints": [
+                1
+              ],
+              "requested_nm": [
+                0.05139492097757771,
+                4.274298414241759,
+                2.130523599906195,
+                0.002150640101596409,
+                0.3405652488451648,
+                6.2855021532932156e-06
+              ]
+            },
+            "q_rad": [
+              0.015585008868903339,
+              -0.46872119428988807,
+              0.7223604553649478,
+              -0.0008490438140372527,
+              -0.4908957103084036,
+              0.009990777499808966
+            ],
+            "qd_rad_s": [
+              -0.053017878487289886,
+              0.11160711450627932,
+              -3.0622147084319895,
+              -0.009798314551213497,
+              0.1873996373224964,
+              -0.00010744075000607831
+            ],
+            "reference_q_rad": [
+              0.01522490180111637,
+              -0.47430141972344425,
+              0.7201195481889686,
+              -0.0007646141735553585,
+              -0.5124769018829949,
+              0.01
+            ],
+            "segment": 0,
+            "task_error_m": 0.08766612883021717,
+            "time_s": 0.15625
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.08410713638796878,
+                4.0,
+                2.570223559820222,
+                0.003391631806043018,
+                0.4349366706113057,
+                -1.932160412691577e-06
+              ],
+              "clipped_joints": [
+                1
+              ],
+              "requested_nm": [
+                0.08410713638796878,
+                5.2362168290785345,
+                2.570223559820222,
+                0.003391631806043018,
+                0.4349366706113057,
+                -1.932160412691577e-06
+              ]
+            },
+            "q_rad": [
+              0.014151035385536774,
+              -0.4727131860491505,
+              0.6521755941042231,
+              -0.001062415955318011,
+              -0.4891226910443221,
+              0.009959944549791074
+            ],
+            "qd_rad_s": [
+              -0.03896776334710351,
+              -0.397383212820103,
+              -1.3708776070000892,
+              -0.002762611386651755,
+              -0.12041496922927505,
+              -0.0024330007324203456
+            ],
+            "reference_q_rad": [
+              0.014093756434088188,
+              -0.47295151603351154,
+              0.6585579725304902,
+              -0.000945739198415251,
+              -0.5154324829353624,
+              0.01
+            ],
+            "segment": 0,
+            "task_error_m": 0.11106742957703732,
+            "time_s": 0.1875
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.07179489041241356,
+                4.0,
+                2.4276861961264626,
+                0.0029330887135606506,
+                0.40372094841243156,
+                -6.835330225938903e-06
+              ],
+              "clipped_joints": [
+                1
+              ],
+              "requested_nm": [
+                0.07179489041241356,
+                5.421131093024497,
+                2.4276861961264626,
+                0.0029330887135606506,
+                0.40372094841243156,
+                -6.835330225938903e-06
+              ]
+            },
+            "q_rad": [
+              0.013283006490394768,
+              -0.5110278401287369,
+              0.6727990729807781,
+              -0.001069484372373225,
+              -0.5014978320724025,
+              0.009869829303834112
+            ],
+            "qd_rad_s": [
+              -0.016577798622305035,
+              -2.038555776351281,
+              2.642508817241155,
+              0.0014795587400172384,
+              -0.6209547262390128,
+              -0.0021099157667923097
+            ],
+            "reference_q_rad": [
+              0.013517527741961853,
+              -0.4722638473567701,
+              0.6271972409561568,
+              -0.0010380080077377629,
+              -0.5169381166531166,
+              0.01
+            ],
+            "segment": 0,
+            "task_error_m": 0.12253750592397904,
+            "time_s": 0.21875
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.003849222008865277,
+                3.903027189545952,
+                1.3715752708011584,
+                -0.0002441060868595487,
+                0.18407217415358312,
+                -2.2931723633667225e-07
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.003849222008865277,
+                3.903027189545952,
+                1.3715752708011584,
+                -0.0002441060868595487,
+                0.18407217415358312,
+                -2.2931723633667225e-07
+              ]
+            },
+            "q_rad": [
+              0.013072703143091531,
+              -0.5914914461626147,
+              0.7981868041465658,
+              -0.00103311947479601,
+              -0.5200272615107083,
+              0.009841560664736088
+            ],
+            "qd_rad_s": [
+              0.003530056974897874,
+              -3.030544816187515,
+              5.1956545018889475,
+              -0.001898855585503955,
+              -0.40459170025776925,
+              0.002750214479457844
+            ],
+            "reference_q_rad": [
+              0.013411771882904473,
+              -0.4721376387999083,
+              0.6214415728444683,
+              -0.0010549421995394521,
+              -0.5172144471958726,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.11865869972074777,
+            "time_s": 0.25
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.03971157639300531,
+                2.5816432093500263,
+                0.8568798974591583,
+                -0.0020395611166537726,
+                0.11607097139338213,
+                1.9870926793890746e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.03971157639300531,
+                2.5816432093500263,
+                0.8568798974591583,
+                -0.0020395611166537726,
+                0.11607097139338213,
+                1.9870926793890746e-06
+              ]
+            },
+            "q_rad": [
+              0.013167345756864767,
+              -0.6671280587753977,
+              0.9305217463894108,
+              -0.0010697879429775602,
+              -0.5365490701676274,
+              0.009903541075036318
+            ],
+            "qd_rad_s": [
+              0.0024947263150711814,
+              -1.8305921731267958,
+              3.373626027200012,
+              -8.184852895524574e-05,
+              -0.8341311294313472,
+              0.0008945192933321321
+            ],
+            "reference_q_rad": [
+              0.013355906233281145,
+              -0.4740339311139265,
+              0.62280983099148,
+              -0.00106388770510557,
+              -0.5173604191109933,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.1092369263937944,
+            "time_s": 0.28125
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.05008268798069698,
+                2.0177843230562895,
+                0.7244455647015702,
+                -0.002768043380476222,
+                0.09516376929908477,
+                2.4969185345216332e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.05008268798069698,
+                2.0177843230562895,
+                0.7244455647015702,
+                -0.002768043380476222,
+                0.09516376929908477,
+                2.4969185345216332e-06
+              ]
+            },
+            "q_rad": [
+              0.013050580221053765,
+              -0.716419465247197,
+              1.0162422685878851,
+              -0.0010508404413442913,
+              -0.5602693484587724,
+              0.009885811440492057
+            ],
+            "qd_rad_s": [
+              -0.010210538961756842,
+              -1.3299481201489836,
+              2.1451607390679426,
+              0.0027765481110042824,
+              -0.7543239201535359,
+              -0.0033069309181605845
+            ],
+            "reference_q_rad": [
+              0.013022036166100981,
+              -0.48536674916121114,
+              0.6309869566947114,
+              -0.0011173487596973929,
+              -0.5182327915515955,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.10487216421945865,
+            "time_s": 0.3125
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.045072686588751576,
+                1.894880036711725,
+                0.7842343233482605,
+                -0.0026723418144446354,
+                0.10275800725179708,
+                3.579284747054596e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.045072686588751576,
+                1.894880036711725,
+                0.7842343233482605,
+                -0.0026723418144446354,
+                0.10275800725179708,
+                3.579284747054596e-06
+              ]
+            },
+            "q_rad": [
+              0.012471911650450099,
+              -0.7566260260922211,
+              1.0716621852222894,
+              -0.0009829009248469855,
+              -0.5802507075483337,
+              0.009759218781367061
+            ],
+            "qd_rad_s": [
+              -0.027074417386492536,
+              -1.2400891572229138,
+              1.4025405462685478,
+              0.0030460732911201083,
+              -0.5452805981892026,
+              -0.006176320974598718
+            ],
+            "reference_q_rad": [
+              0.012275130964264944,
+              -0.5107195482979201,
+              0.6492801141957549,
+              -0.0012369472014131207,
+              -0.5201843876300564,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.10680812089470215,
+            "time_s": 0.34375
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.030162353073765236,
+                2.0390324835252707,
+                0.9411896214955744,
+                -0.001939502386158605,
+                0.127875891370754,
+                4.566857412404112e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.030162353073765236,
+                2.0390324835252707,
+                0.9411896214955744,
+                -0.001939502386158605,
+                0.127875891370754,
+                4.566857412404112e-06
+              ]
+            },
+            "q_rad": [
+              0.011378923787199458,
+              -0.7969702403077641,
+              1.1091381896833665,
+              -0.0009386197595327366,
+              -0.5940869480204689,
+              0.009571816100041205
+            ],
+            "qd_rad_s": [
+              -0.04310018775952965,
+              -1.3330388949086953,
+              0.9811956081511636,
+              0.0008773606003802737,
+              -0.3385702890142276,
+              -0.006933975189133768
+            ],
+            "reference_q_rad": [
+              0.011107247644414269,
+              -0.5503619435450036,
+              0.6778838425676451,
+              -0.0014239549030820588,
+              -0.5232359616471037,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.11467982604130991,
+            "time_s": 0.375
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.010085815868540664,
+                2.3352118766835526,
+                1.1400350235996917,
+                -0.0008144273739915768,
+                0.16303634645354637,
+                4.473458938617872e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.010085815868540664,
+                2.3352118766835526,
+                1.1400350235996917,
+                -0.0008144273739915768,
+                0.16303634645354637,
+                4.473458938617872e-06
+              ]
+            },
+            "q_rad": [
+              0.009850974544698889,
+              -0.8405178855874667,
+              1.1362395783875243,
+              -0.0009723631854771703,
+              -0.6022963243810949,
+              0.009381112721364403
+            ],
+            "qd_rad_s": [
+              -0.05486575292019781,
+              -1.4419750665570716,
+              0.7322663890663718,
+              -0.002376389301437723,
+              -0.1776956073711445,
+              -0.006003595671044537
+            ],
+            "reference_q_rad": [
+              0.009605759023495385,
+              -0.6013281696720068,
+              0.7146582120069989,
+              -0.0016643812635818434,
+              -0.5271592162947292,
+              0.009999999999999998
+            ],
+            "segment": 1,
+            "task_error_m": 0.12724145163348172,
+            "time_s": 0.40625
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.01041680364101387,
+                2.69121646694283,
+                1.3395038560003085,
+                0.0004144978085847652,
+                0.20151927507771486,
+                2.8092905914870636e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.01041680364101387,
+                2.69121646694283,
+                1.3395038560003085,
+                0.0004144978085847652,
+                0.20151927507771486,
+                2.8092905914870636e-06
+              ]
+            },
+            "q_rad": [
+              0.008054291847522141,
+              -0.8860142554923895,
+              1.1565232731267885,
+              -0.001100131934606857,
+              -0.606308429857347,
+              0.009230194683047184
+            ],
+            "qd_rad_s": [
+              -0.06020575713758351,
+              -1.4569379199510466,
+              0.5453150203798103,
+              -0.005524108326903627,
+              -0.07184355727064151,
+              -0.003969572472894777
+            ],
+            "reference_q_rad": [
+              0.007921581785324868,
+              -0.6584955412808706,
+              0.7559069801261542,
+              -0.0019340606991556622,
+              -0.5315598198590997,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.1427196102862759,
+            "time_s": 0.4375
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.0273390126500146,
+                3.030059940600683,
+                1.5084212720457746,
+                0.001479227182440087,
+                0.23695785399544583,
+                -2.4589513276399764e-07
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.0273390126500146,
+                3.030059940600683,
+                1.5084212720457746,
+                0.001479227182440087,
+                0.23695785399544583,
+                -2.4589513276399764e-07
+              ]
+            },
+            "q_rad": [
+              0.006202944069099127,
+              -0.9295720444036426,
+              1.1707196225630447,
+              -0.00130727450848833,
+              -0.6076187993180389,
+              0.009145018488397112
+            ],
+            "qd_rad_s": [
+              -0.05823010832342863,
+              -1.3190932933902,
+              0.34751177317329734,
+              -0.007746579290437941,
+              -0.010741740878549497,
+              -0.001417962562687726
+            ],
+            "reference_q_rad": [
+              0.006237404547154348,
+              -0.7156629128897346,
+              0.7971557482453095,
+              -0.0022037401347294815,
+              -0.5359604234234703,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.15909679073388203,
+            "time_s": 0.46875
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.03822890521180647,
+                3.288951279796909,
+                1.627174484947275,
+                0.0021898848668335563,
+                0.26366974821802924,
+                -3.871513161824542e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.03822890521180647,
+                3.288951279796909,
+                1.627174484947275,
+                0.0021898848668335563,
+                0.26366974821802924,
+                -3.871513161824542e-06
+              ]
+            },
+            "q_rad": [
+              0.004518620422680454,
+              -0.9661946334751201,
+              1.1778461844714059,
+              -0.0015584818040875591,
+              -0.607294850452582,
+              0.009133275816325517
+            ],
+            "qd_rad_s": [
+              -0.04940147380496031,
+              -1.0157743143977924,
+              0.0989483316960813,
+              -0.008465519747262824,
+              0.028334970876830817,
+              0.0009495431858694663
+            ],
+            "reference_q_rad": [
+              0.004735915926235468,
+              -0.7666291390167376,
+              0.8339301176846634,
+              -0.0024441664952292654,
+              -0.5398836780710957,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.17440490242698953,
+            "time_s": 0.5
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.04208954927244144,
+                3.414078888497813,
+                1.684923628529083,
+                0.002443265030908779,
+                0.27666514346534443,
+                -6.7974940412813306e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.04208954927244144,
+                3.414078888497813,
+                1.684923628529083,
+                0.002443265030908779,
+                0.27666514346534443,
+                -6.7974940412813306e-06
+              ]
+            },
+            "q_rad": [
+              0.003189498529160299,
+              -0.9911668761919549,
+              1.1762228177858427,
+              -0.0018054143824241741,
+              -0.6057206851049662,
+              0.009181729355896952
+            ],
+            "qd_rad_s": [
+              -0.03547574754718618,
+              -0.5770484680146218,
+              -0.2078885178242072,
+              -0.007378469475253207,
+              0.07031522463121798,
+              0.0023977133456757472
+            ],
+            "reference_q_rad": [
+              0.0035680326063847892,
+              -0.8062715342638213,
+              0.8625338460565536,
+              -0.002631174196898204,
+              -0.5429352520881431,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.18700829349241638,
+            "time_s": 0.53125
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.03817801698570166,
+                3.348225873107795,
+                1.6699015685125258,
+                0.002171003427383071,
+                0.270901997505716,
+                -7.660766662803227e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.03817801698570166,
+                3.348225873107795,
+                1.6699015685125258,
+                0.002171003427383071,
+                0.270901997505716,
+                -7.660766662803227e-06
+              ]
+            },
+            "q_rad": [
+              0.0023327696714215275,
+              -1.0013562921087995,
+              1.1645149799853736,
+              -0.001997779483342266,
+              -0.6026748722351428,
+              0.009258976391033076
+            ],
+            "qd_rad_s": [
+              -0.019258219400580225,
+              -0.07353902679972049,
+              -0.544280774917589,
+              -0.00472782753857709,
+              0.12911149090522353,
+              0.0025329369687404645
+            ],
+            "reference_q_rad": [
+              0.0028211274045487535,
+              -0.8316243334005301,
+              0.880827003557597,
+              -0.002750772638613931,
+              -0.5448868481666039,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.1958530181279036,
+            "time_s": 0.5625
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.02441126698767643,
+                3.014748320345603,
+                1.556465502026287,
+                0.0012624538770404248,
+                0.24011800571523073,
+                -5.4221899829345135e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.02441126698767643,
+                3.014748320345603,
+                1.556465502026287,
+                0.0012624538770404248,
+                0.24011800571523073,
+                -5.4221899829345135e-06
+              ]
+            },
+            "q_rad": [
+              0.00196481763723074,
+              -0.9964566232032638,
+              1.1428975925102114,
+              -0.0021021498288140024,
+              -0.5977795941523606,
+              0.009329484937510301
+            ],
+            "qd_rad_s": [
+              -0.0043227195088820555,
+              0.3850257913795829,
+              -0.8406887138333075,
+              -0.0015387947202732664,
+              0.19624247392484023,
+              0.001686300959300412
+            ],
+            "reference_q_rad": [
+              0.002487257337368579,
+              -0.8429571514478151,
+              0.8890041292608287,
+              -0.002804233693205756,
+              -0.5457592206072062,
+              0.01
+            ],
+            "segment": 1,
+            "task_error_m": 0.20068579159550795,
+            "time_s": 0.59375
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.0035107331625747417,
+                2.3079742824558336,
+                1.2983103982330948,
+                -0.0004770956429663787,
+                0.17623937207051818,
+                3.7058208271057807e-07
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.0035107331625747417,
+                2.3079742824558336,
+                1.2983103982330948,
+                -0.0004770956429663787,
+                0.17623937207051818,
+                3.7058208271057807e-07
+              ]
+            },
+            "q_rad": [
+              0.0019777985866447473,
+              -0.9801905804644612,
+              1.1143064963361984,
+              -0.0021249610565071816,
+              -0.5911957300243639,
+              0.009375478953116403
+            ],
+            "qd_rad_s": [
+              0.005076039827567126,
+              0.6510386151442389,
+              -0.986886957145266,
+              0.0004270838580345429,
+              0.2383425443054506,
+              0.0009494671887202683
+            ],
+            "reference_q_rad": [
+              0.0024313916877452615,
+              -0.844853443761833,
+              0.8903723874078402,
+              -0.0028131791987718725,
+              -0.5459051925223268,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.20227197915041042,
+            "time_s": 0.625
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.014185283141075502,
+                2.6166988188069826,
+                1.4543544925026588,
+                -0.0011520094610299094,
+                0.20747410723508067,
+                2.928008067172318e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.014185283141075502,
+                2.6166988188069826,
+                1.4543544925026588,
+                -0.0011520094610299094,
+                0.20747410723508067,
+                2.928008067172318e-06
+              ]
+            },
+            "q_rad": [
+              0.002115129072398187,
+              -0.9614678322708554,
+              1.0855675352212502,
+              -0.002128780773234213,
+              -0.5842024756777354,
+              0.009412870888268884
+            ],
+            "qd_rad_s": [
+              0.0037276835887907122,
+              0.5411849525003622,
+              -0.8440003741296971,
+              -0.0007452291755721946,
+              0.21358541458029978,
+              0.0015100159519692133
+            ],
+            "reference_q_rad": [
+              0.002411045043243632,
+              -0.8446969271563898,
+              0.8908476499290069,
+              -0.0028164372119314504,
+              -0.5459583564734167,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.20264691206123087,
+            "time_s": 0.65625
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.021344316214528584,
+                2.8302898432599704,
+                1.55656262950324,
+                -0.0015840986418665377,
+                0.228124549893229,
+                4.561813324636206e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.021344316214528584,
+                2.8302898432599704,
+                1.55656262950324,
+                -0.0015840986418665377,
+                0.228124549893229,
+                4.561813324636206e-06
+              ]
+            },
+            "q_rad": [
+              0.002148674338231731,
+              -0.9453267338642626,
+              1.0625182534856101,
+              -0.0021757237137784956,
+              -0.5781653052046358,
+              0.009466206539065007
+            ],
+            "qd_rad_s": [
+              -0.0015445871570680027,
+              0.4862746798498385,
+              -0.6235814307250542,
+              -0.002403434065675023,
+              0.17600230054766894,
+              0.0020377395665084085
+            ],
+            "reference_q_rad": [
+              0.002281004400592361,
+              -0.8436965892404343,
+              0.8938851750440513,
+              -0.0028372600127133597,
+              -0.5462981409703179,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.20232602147222797,
+            "time_s": 0.6875
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.025384143728475132,
+                2.9602060761792037,
+                1.6125915577277972,
+                -0.001822825649429726,
+                0.23990450610446723,
+                5.247357474746993e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.025384143728475132,
+                2.9602060761792037,
+                1.6125915577277972,
+                -0.001822825649429726,
+                0.23990450610446723,
+                5.247357474746993e-06
+              ]
+            },
+            "q_rad": [
+              0.001978235328232786,
+              -0.9303061942211842,
+              1.0470747978668358,
+              -0.002273781287228837,
+              -0.5734254894959445,
+              0.009531289065167689
+            ],
+            "qd_rad_s": [
+              -0.009321548104926835,
+              0.4701928899603826,
+              -0.3580590015438067,
+              -0.00396408717467514,
+              0.12870971352688965,
+              0.0022336933678799636
+            ],
+            "reference_q_rad": [
+              0.0019638580794155776,
+              -0.8412569405005424,
+              0.9012931660849892,
+              -0.00288804317196219,
+              -0.5471268157675819,
+              0.010000000000000002
+            ],
+            "segment": 2,
+            "task_error_m": 0.19992598465556133,
+            "time_s": 0.71875
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.02674691414838666,
+                3.017708589671032,
+                1.629624344556764,
+                -0.0019078541047165456,
+                0.2442759440843061,
+                4.971427519146985e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.02674691414838666,
+                3.017708589671032,
+                1.629624344556764,
+                -0.0019078541047165456,
+                0.2442759440843061,
+                4.971427519146985e-06
+              ]
+            },
+            "q_rad": [
+              0.0015446767525319949,
+              -0.9154030685057204,
+              1.0402199498877072,
+              -0.002417370416917996,
+              -0.5702100274245011,
+              0.00959809700611703
+            ],
+            "qd_rad_s": [
+              -0.01838559207278987,
+              0.47968314198961925,
+              -0.07485368394982625,
+              -0.005203576997349684,
+              0.07645489619307984,
+              0.00207843533810064
+            ],
+            "reference_q_rad": [
+              0.001413817894299467,
+              -0.8370257552245184,
+              0.9141411560865024,
+              -0.0029761185379647394,
+              -0.54856402127322,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.19461863929743203,
+            "time_s": 0.75
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.025810740410924463,
+                3.0147766375856357,
+                1.614211605510126,
+                -0.0018657318533757666,
+                0.24260665193975545,
+                3.837766921393657e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.025810740410924463,
+                3.0147766375856357,
+                1.614211605510126,
+                -0.0018657318533757666,
+                0.24260665193975545,
+                3.837766921393657e-06
+              ]
+            },
+            "q_rad": [
+              0.0008236755487711337,
+              -0.899996104636759,
+              1.0421661884453028,
+              -0.0025964063305966042,
+              -0.5686143574209038,
+              0.009657357621395338
+            ],
+            "qd_rad_s": [
+              -0.027724458928415338,
+              0.5033322042621758,
+              0.2044791406251741,
+              -0.0061068337985766274,
+              0.022820790551630363,
+              0.0016729499545689828
+            ],
+            "reference_q_rad": [
+              0.0006127662179220171,
+              -0.8308636635262415,
+              0.9328523415731049,
+              -0.003104387201769742,
+              -0.5506570972170208,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.18603039842367586,
+            "time_s": 0.78125
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.022871587110156733,
+                2.9638947833530707,
+                1.5722265580461818,
+                -0.001712376337415573,
+                0.2362047424299571,
+                2.0839367054804944e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.022871587110156733,
+                2.9638947833530707,
+                1.5722265580461818,
+                -0.001712376337415573,
+                0.2362047424299571,
+                2.0839367054804944e-06
+              ]
+            },
+            "q_rad": [
+              -0.0001804600666074186,
+              -0.8837909063740487,
+              1.0525274509327556,
+              -0.002801200269728317,
+              -0.56864199525379,
+              0.009703051693311779
+            ],
+            "qd_rad_s": [
+              -0.03651875655082731,
+              0.5314123507127605,
+              0.46356989992057585,
+              -0.0067458186032145805,
+              -0.030147800310265642,
+              0.00114023450679933
+            ],
+            "reference_q_rad": [
+              -0.00043369695581724124,
+              -0.8228137433705127,
+              0.9572959163463107,
+              -0.0032719524625075894,
+              -0.5533914113188679,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.17415768238509508,
+            "time_s": 0.8125
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.018197835431108034,
+                2.877602621193837,
+                1.5089718457378933,
+                -0.0014589897148237396,
+                0.22631272100905997,
+                4.5036837883707336e-08
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.018197835431108034,
+                2.877602621193837,
+                1.5089718457378933,
+                -0.0014589897148237396,
+                0.22631272100905997,
+                4.5036837883707336e-08
+              ]
+            },
+            "q_rad": [
+              -0.0014404964641992128,
+              -0.8667667751500004,
+              1.0704655276873098,
+              -0.003024230828880956,
+              -0.5702439765197438,
+              0.009732571314270237
+            ],
+            "qd_rad_s": [
+              -0.044120291143582534,
+              0.5559933638979295,
+              0.690088293642309,
+              -0.007202731023936715,
+              -0.08127893084988239,
+              0.0005803383839921664
+            ],
+            "reference_q_rad": [
+              -0.0017002069486674895,
+              -0.813071112597901,
+              0.9868794052717997,
+              -0.003474752792710055,
+              -0.5567006879570571,
+              0.010000000000000002
+            ],
+            "segment": 2,
+            "task_error_m": 0.1592943436990345,
+            "time_s": 0.84375
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.012113677523058246,
+                2.7681099036479067,
+                1.4294116635284062,
+                -0.0011186989551244505,
+                0.21409880736895576,
+                -1.9094590748823526e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.012113677523058246,
+                2.7681099036479067,
+                1.4294116635284062,
+                -0.0011186989551244505,
+                0.21409880736895576,
+                -1.9094590748823526e-06
+              ]
+            },
+            "q_rad": [
+              -0.0029113346405031278,
+              -0.8491202282666378,
+              1.0948033652703213,
+              -0.003260079485081509,
+              -0.573336508736755,
+              0.009745930920169196
+            ],
+            "qd_rad_s": [
+              -0.05003062464424901,
+              0.5710641343936959,
+              0.8746929340531564,
+              -0.007534180647693468,
+              -0.12942863169940855,
+              6.144248278164578e-05
+            ],
+            "reference_q_rad": [
+              -0.003145587334896884,
+              -0.8019525209495892,
+              1.020640998066585,
+              -0.0037061948036300157,
+              -0.5604773368366143,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.1419671904260875,
+            "time_s": 0.875
+          },
+          {
+            "command": {
+              "applied_nm": [
+                -0.0050623047547387785,
+                2.646974407615596,
+                1.338456964491196,
+                -0.000711553203599337,
+                0.20065447401287692,
+                -3.447113501865317e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                -0.0050623047547387785,
+                2.646974407615596,
+                1.338456964491196,
+                -0.000711553203599337,
+                0.20065447401287692,
+                -3.447113501865317e-06
+              ]
+            },
+            "q_rad": [
+              -0.004534512380479865,
+              -0.8312058576489956,
+              1.1241108332412175,
+              -0.003504599104679327,
+              -0.5777963334568842,
+              0.009744887443359168
+            ],
+            "qd_rad_s": [
+              -0.05388733673656374,
+              0.5725763238740402,
+              1.010320254849127,
+              -0.007762374745332875,
+              -0.1728997618661147,
+              -0.00037305149785443894
+            ],
+            "reference_q_rad": [
+              -0.0047168028781628,
+              -0.7898659420922218,
+              1.0573418830861787,
+              -0.003957786210561181,
+              -0.5645827816576126,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.12287595968002796,
+            "time_s": 0.90625
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.0023863495163650994,
+                2.5247715962491544,
+                1.2412196954584618,
+                -0.000266353845575661,
+                0.18699430939456635,
+                -4.3368991188655e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.0023863495163650994,
+                2.5247715962491544,
+                1.2412196954584618,
+                -0.000266353845575661,
+                0.18699430939456635,
+                -4.3368991188655e-06
+              ]
+            },
+            "q_rad": [
+              -0.006242409151728292,
+              -0.8134770358913931,
+              1.1567737919132837,
+              -0.0037539605736997394,
+              -0.5834433128485511,
+              0.00973228414531625
+            ],
+            "qd_rad_s": [
+              -0.055460923311634054,
+              0.5583923066369505,
+              1.0918786261920974,
+              -0.007878611918019106,
+              -0.20927549484224967,
+              -0.000696449211709052
+            ],
+            "reference_q_rad": [
+              -0.006352912468382108,
+              -0.7772801656427495,
+              1.09555858111176,
+              -0.0042197687981578086,
+              -0.5688577887834902,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.1028350402832949,
+            "time_s": 0.9375
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.009591275183192065,
+                2.410744701897511,
+                1.1431662940004854,
+                0.00018105936014270007,
+                0.1740524341248147,
+                -4.492242284251769e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.009591275183192065,
+                2.410744701897511,
+                1.1431662940004854,
+                0.00018105936014270007,
+                0.1740524341248147,
+                -4.492242284251769e-06
+              ]
+            },
+            "q_rad": [
+              -0.007962448658707858,
+              -0.7964292623430416,
+              1.191058194124311,
+              -0.004003846308246233,
+              -0.5900222464504502,
+              0.009711580990598963
+            ],
+            "qd_rad_s": [
+              -0.054660401326885745,
+              0.5281410528055929,
+              1.1163187014332845,
+              -0.007850184003469303,
+              -0.23563692006903875,
+              -0.0008958843898582185
+            ],
+            "reference_q_rad": [
+              -0.007989022058601417,
+              -0.7646943891932774,
+              1.1337752791373417,
+              -0.004481751385754437,
+              -0.5731327959093679,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.08271583911831078,
+            "time_s": 0.96875
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.015936269318534042,
+                2.312515643185984,
+                1.0501318789721594,
+                0.0005921931912680858,
+                0.16267442841039612,
+                -3.981324707618331e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.015936269318534042,
+                2.312515643185984,
+                1.0501318789721594,
+                0.0005921931912680858,
+                0.16267442841039612,
+                -3.981324707618331e-06
+              ]
+            },
+            "q_rad": [
+              -0.009621498561700111,
+              -0.7805487293205375,
+              1.2251794413889177,
+              -0.004248876640475307,
+              -0.5971939713116551,
+              0.009686439122336564
+            ],
+            "qd_rad_s": [
+              -0.05154212292343166,
+              0.4829937461881969,
+              1.0829943995258773,
+              -0.007629523492072848,
+              -0.24904167326795756,
+              -0.0009726168389315103
+            ],
+            "reference_q_rad": [
+              -0.009560237601867333,
+              -0.7526078103359097,
+              1.1704761641569355,
+              -0.004733342792685602,
+              -0.5772382407303663,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.0633906364699483,
+            "time_s": 1.0
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.02092193838945606,
+                2.235995063211428,
+                0.9681961928958188,
+                0.0009310680318272099,
+                0.15361099340493356,
+                -3.000765347405963e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.02092193838945606,
+                2.235995063211428,
+                0.9681961928958188,
+                0.0009310680318272099,
+                0.15361099340493356,
+                -3.000765347405963e-06
+              ]
+            },
+            "q_rad": [
+              -0.011150492857175537,
+              -0.7662682210359787,
+              1.2573842575448797,
+              -0.004482363236871118,
+              -0.6045418247778586,
+              0.009660321085571001
+            ],
+            "qd_rad_s": [
+              -0.04631520648208541,
+              0.42538012131624015,
+              0.9941936442416693,
+              -0.00716841352583302,
+              -0.24711498416941102,
+              -0.0009403855106115621
+            ],
+            "reference_q_rad": [
+              -0.011005617988096726,
+              -0.7414892186875981,
+              1.2042377569517206,
+              -0.004964784803605564,
+              -0.5810148896099234,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.045681102661290454,
+            "time_s": 1.03125
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.02421083532378495,
+                2.18561835601215,
+                0.9034602261170193,
+                0.0011679445008992585,
+                0.1475249818997085,
+                -1.8196843684229377e-06
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.02421083532378495,
+                2.18561835601215,
+                0.9034602261170193,
+                0.0011679445008992585,
+                0.1475249818997085,
+                -1.8196843684229377e-06
+              ]
+            },
+            "q_rad": [
+              -0.012489128156701177,
+              -0.7539316949852375,
+              1.286048589696875,
+              -0.004696542148751743,
+              -0.6115953227991703,
+              0.009636188153621288
+            ],
+            "qd_rad_s": [
+              -0.039338894950861625,
+              0.35867828059225937,
+              0.8557044540655633,
+              -0.006437614685589591,
+              -0.22862406349996217,
+              -0.0008197466153766873
+            ],
+            "reference_q_rad": [
+              -0.012272127980946972,
+              -0.7317465879149864,
+              1.2338212458772095,
+              -0.005167585133808028,
+              -0.5843241662481127,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.030319141334647384,
+            "time_s": 1.0625
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.025605813964813307,
+                2.1649519065389757,
+                0.8617871193728189,
+                0.0012800261269965618,
+                0.145023127868552,
+                -7.103827880195832e-07
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.025605813964813307,
+                2.1649519065389757,
+                0.8617871193728189,
+                0.0012800261269965618,
+                0.145023127868552,
+                -7.103827880195832e-07
+              ]
+            },
+            "q_rad": [
+              -0.013590390777008294,
+              -0.7437678106148216,
+              1.309791189972479,
+              -0.004883390121917613,
+              -0.617869520709402,
+              0.009616380162152981
+            ],
+            "qd_rad_s": [
+              -0.031111313114998852,
+              0.2869212243150578,
+              0.6772938917840935,
+              -0.005446648696296883,
+              -0.1939478085397183,
+              -0.0006315246178307775
+            ],
+            "reference_q_rad": [
+              -0.013318591154686232,
+              -0.7236966677592576,
+              1.2582648206504154,
+              -0.0053351503945458754,
+              -0.5870584803499598,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.01794490453479243,
+            "time_s": 1.09375
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.02497318795677345,
+                2.1775884542922714,
+                0.8485738073484914,
+                0.0012489835244935386,
+                0.14671613643386172,
+                1.1553114028243913e-07
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.02497318795677345,
+                2.1775884542922714,
+                0.8485738073484914,
+                0.0012489835244935386,
+                0.14671613643386172,
+                1.1553114028243913e-07
+              ]
+            },
+            "q_rad": [
+              -0.014424702149729225,
+              -0.7358713547409909,
+              1.3275992940263475,
+              -0.005035946439346576,
+              -0.6229163670105318,
+              0.00960265005010861
+            ],
+            "qd_rad_s": [
+              -0.022253484112416077,
+              0.21456794341609453,
+              0.47301160243305035,
+              -0.004256207411348507,
+              -0.14539312487332914,
+              -0.00039410182795005124
+            ],
+            "reference_q_rad": [
+              -0.014119642831063687,
+              -0.7175345760609806,
+              1.2769760061370181,
+              -0.0054634190583508786,
+              -0.5891515562937606,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.009253482724070497,
+            "time_s": 1.125
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.022145183045618876,
+                2.2281242786710376,
+                0.8685997280203825,
+                0.001056697984236112,
+                0.15329740287270166,
+                5.512276120466097e-07
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.022145183045618876,
+                2.2281242786710376,
+                0.8685997280203825,
+                0.001056697984236112,
+                0.15329740287270166,
+                5.512276120466097e-07
+              ]
+            },
+            "q_rad": [
+              -0.014983608949065029,
+              -0.7301901606190427,
+              1.3389607058729502,
+              -0.0051498819097593245,
+              -0.6263831880923479,
+              0.009596223824590418
+            ],
+            "qd_rad_s": [
+              -0.013494857374740049,
+              0.14638372076565523,
+              0.2612728218540332,
+              -0.0029797704868103525,
+              -0.0873292551107518,
+              -0.000125451525403359
+            ],
+            "reference_q_rad": [
+              -0.014669683016179779,
+              -0.7133033907849567,
+              1.2898239961385307,
+              -0.005551494424353426,
+              -0.5905887617993987,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.005445425542344058,
+            "time_s": 1.15625
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.016842038909637567,
+                2.322914122840991,
+                0.9259628367043663,
+                0.00068151450376865,
+                0.16561580454609415,
+                6.113292068939616e-07
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.016842038909637567,
+                2.322914122840991,
+                0.9259628367043663,
+                0.00068151450376865,
+                0.16561580454609415,
+                6.113292068939616e-07
+              ]
+            },
+            "q_rad": [
+              -0.015283122855236243,
+              -0.7265139263953377,
+              1.3439956704623164,
+              -0.005225026558919475,
+              -0.6280726193336014,
+              0.009597787158180472
+            ],
+            "qd_rad_s": [
+              -0.005666057793209031,
+              0.08746594983671928,
+              0.06470805625915621,
+              -0.001777572629400475,
+              -0.026107271789945822,
+              0.00015440296682427747
+            ],
+            "reference_q_rad": [
+              -0.014986829337356573,
+              -0.7108637420450649,
+              1.297231987179469,
+              -0.005602277583602257,
+              -0.5914174365966627,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.005615811663204949,
+            "time_s": 1.1875
+          },
+          {
+            "command": {
+              "applied_nm": [
+                0.008645804612632015,
+                2.4702388865714395,
+                1.0240724965770027,
+                9.705128626684423e-05,
+                0.18470670342776543,
+                4.1650094059552263e-07
+              ],
+              "clipped_joints": [],
+              "requested_nm": [
+                0.008645804612632015,
+                2.4702388865714395,
+                1.0240724965770027,
+                9.705128626684423e-05,
+                0.18470670342776543,
+                4.1650094059552263e-07
+              ]
+            },
+            "q_rad": [
+              -0.015366954730691041,
+              -0.724460389296801,
+              1.3435816654995243,
+              -0.005266683439794165,
+              -0.6279971966467072,
+              0.009607439883076817
+            ],
+            "qd_rad_s": [
+              0.00029811904870524373,
+              0.04344465727302925,
+              -0.09022834717629531,
+              -0.0008477134039323567,
+              0.030287501813876853,
+              0.0004254496933547778
+            ],
+            "reference_q_rad": [
+              -0.015116869980007832,
+              -0.7098634041291095,
+              1.300269512294513,
+              -0.005623100384384165,
+              -0.5917572210935638,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.005771735207734174,
+            "time_s": 1.21875
+          },
+          {
+            "command": null,
+            "q_rad": [
+              -0.015309942080569867,
+              -0.7234535132888327,
+              1.3394638446190683,
+              -0.005286635104625082,
+              -0.6264201775260668,
+              0.009624748116123641
+            ],
+            "qd_rad_s": [
+              0.00334573069819457,
+              0.02088585758392208,
+              -0.1739222942733437,
+              -0.0004126221340378134,
+              0.07291935562487255,
+              0.0006731594482010979
+            ],
+            "reference_q_rad": [
+              -0.015137216624509477,
+              -0.7097068875236661,
+              1.3007447748156802,
+              -0.005626358397543745,
+              -0.5918103850446538,
+              0.01
+            ],
+            "segment": 2,
+            "task_error_m": 0.005079431467591751,
+            "time_s": 1.25
+          }
+        ]
+      },
+      "status": "fail"
+    },
+    {
+      "beam": null,
+      "frozen_policy_command": {
+        "command_m": [
+          0.5029999999999257,
+          0.14200000000047208,
+          0.010999999999379648
+        ],
+        "distance_m": -0.022154297610272915
+      },
+      "frozen_policy_request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.503,
+          0.142,
+          0.011
+        ],
+        "request_sha256": "f19f6a56ad28705ff8c47790064c1fe0a25c74cb6604f314bf23d49d0d221ec3",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.4949750742939266,
+          0.1491976463314032,
+          0.008154297610272908
+        ]
+      },
+      "goal_m": [
+        0.503,
+        0.142,
+        0.011
+      ],
+      "original_deadline_s": 1.25,
+      "original_detour_clips": null,
+      "original_detour_error_m": null,
+      "original_detour_peaks": null,
+      "original_detour_status": "blocked_by_prior_waypoint",
+      "periods": [
+        20
+      ],
+      "reference_knots": [
+        [
+          -0.015137216624509477,
+          -0.7097068875236661,
+          1.3007447748156802,
+          -0.005626358397543745,
+          -0.5918103850446538,
+          0.01
+        ],
+        [
+          -0.02075307751524827,
+          -0.6778713361533741,
+          1.2342265996535697,
+          -0.006197975332106131,
+          -0.5953031561975822,
+          0.009693156286939052
+        ]
+      ],
+      "relaxed_deadline_s": 1.875,
+      "run": null,
+      "status": "blocked_by_prior_waypoint"
+    }
+  ],
+  "schema": "daedalus.sequential_detour_retime.v1",
+  "source_sha256": "fb2953c855c85fe2882637a4c6ca2f8d18fe1ce1e48f2362659e731759b38814"
+}

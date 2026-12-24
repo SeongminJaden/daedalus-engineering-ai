@@ -2104,3 +2104,5 @@ The [early-waypoint archive](sequential-early-waypoint.md) preserves the denser 
 The [waypoint optimizer archive](sequential-waypoint-optimizer.md) records bounded search evaluations, termination and independent CAD measurements on a denser grid. These geometric planner samples are not simulated episodes.
 
 The [detour replay archive](sequential-detour-replay.md) preserves frozen policy endpoints, planner knots, command timing, achieved states and blocked suffixes. Contact results are sampled rigid-stock checks without contact dynamics.
+
+The [retimed detour archive](sequential-detour-retime.md) retains the same frozen knots, changed segment clocks, achieved states, torque clipping and blocked suffix. Keep relaxed and original deadlines distinct.
