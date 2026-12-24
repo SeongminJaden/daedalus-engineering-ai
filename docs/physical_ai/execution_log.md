@@ -20245,3 +20245,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All six runs completed but missed the 1 mm terminal deadline. Short-arm errors were 1.886 and 1.402 mm; nominal errors were 2.727 and 2.274 mm; long-arm errors were 6.129 and 4.038 mm. Long-arm peak stresses of 114.043 and 110.986 kPa and displacements of 0.5424 and 0.5175 µm exceeded the example limits.
 - The fixed controller starts directly at the source posture. The finite equivalent-static screen omits collision and hardware qualification. Thirteen focused and related regression tests passed. Report SHA-256 `84cb4d4a0d662a816f9254d552491feee419c544ee74157840b364916e9755c1`.
 - The WEB jobs view reported an expired session. The issue view showed 19 reports without new reply text, and no new APP approval mail was found. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Time scaling for design-specific policy commands
+
+- Added a paired 250/500 ms evaluation using the pinned six issued endpoints, fixed 32 Hz controller, 256 Hz plant, ±4 N·m cap and zero payload. The extended reference halves velocity and quarters acceleration at matched fractions. Twelve original abstentions remain unexecuted.
+- Only the short adapted arm passed both required goals at 500 ms, with errors of 0.98975 and 0.70955 mm. Nominal errors were 1.521 and 1.202 mm; long errors were 2.060 and 1.766 mm. All extended runs completed without clipping and met sampled structural limits.
+- The tighter short-arm margin is about 0.01025 mm. This finite synthetic comparison does not establish a minimum duration or hardware feasibility. Three focused tests passed, including reference time scaling and original-period parity. Report SHA-256 `9f419030a7027257d89fb2c95b50d40ad18041d0ac14dc0289492474f96ad980`.
+- The WEB session remains expired, so no new authenticated issue or job status was verified. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.

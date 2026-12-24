@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [duration comparison](design-support-duration.md) pairs 250 and 500 ms runs by design, policy, seed and goal. Keep both schedules in the same split and retain the twelve abstentions.
+
 The [closed-loop support study](design-support-tracking.md) pairs each issued command with its achieved trajectory and load witnesses. Preserve all twelve abstentions and the shared seed when splitting the pilot.
 
 The [design support expansion](design-support-expansion.md) keeps the eight authored training points per design separate from the three held-out point goals. Record the shared starting posture, teacher provenance, fitted weights and gate abstentions. This pilot split does not establish task-family generalization.
