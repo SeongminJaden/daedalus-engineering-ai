@@ -565,3 +565,7 @@ The [bounded static search](nominal-loaded-posture.md) lowers worst-pose demand 
 ## Paired episode export
 
 The [detour exporter](detour-episodes.md) packages four episodes in one evaluation group. The matched nominal 0/125 g pair changes the route verdict from pass to fail at the same clock. The other comparisons also change timing or design and reference.
+
+### Constraint-based selection from recorded episodes
+
+The [decision report](detour-observed-choice.md) ranks eligible observed design/reference pairs by completion time and then peak requested torque. The documented query selects the zero-load nominal episode. No 125 g candidate passes all constraints and 250 g has no observations. This is a decision over existing evidence, without new simulation or hardware validation.

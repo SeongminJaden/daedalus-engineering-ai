@@ -1,0 +1,150 @@
+{
+  "decisions": [
+    {
+      "budgets": {
+        "displacement_m": 5e-07,
+        "min_gap_mm": 0.0,
+        "requested_nm": 4.0,
+        "stress_pa": 100000.0,
+        "tracking_m": 0.001
+      },
+      "candidates": [
+        {
+          "design": "nominal",
+          "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+          "episode": "detour-nominal-combined",
+          "failed": [],
+          "missing": [],
+          "policy_sha256": "453b8e4a478dc2b9f0af1c5634757ca5c6ebc0186112153a8af9434141102c3b",
+          "rank_values": [
+            4.0,
+            3.796604802152379
+          ],
+          "reference_sha256": "10d8ebf6315d75a2569b7c920fced04c7d6c476156f0a12cee1a1e679c6ac429",
+          "source_eligible": true,
+          "source_sha256": "ad57d6e15c68c74031e80e74926454294d41a35e9ec5859175d01f2fe05dd770",
+          "status": "eligible"
+        }
+      ],
+      "group_id": "8643de4548b108dc4751e7c1f061626b068f4752fe49e1e4b7bc2b05982e7523",
+      "latest_completion_s": 4.625,
+      "payload_kg": 0.0,
+      "qualification": {
+        "continuous_clearance": null,
+        "hardware": null,
+        "material_allowable": null
+      },
+      "ranked_eligible": [
+        [
+          "detour-nominal-combined"
+        ]
+      ],
+      "status": "eligible_observed"
+    },
+    {
+      "budgets": {
+        "displacement_m": 5e-07,
+        "min_gap_mm": 0.0,
+        "requested_nm": 4.0,
+        "stress_pa": 100000.0,
+        "tracking_m": 0.001
+      },
+      "candidates": [
+        {
+          "design": "nominal",
+          "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+          "episode": "detour-combined-payload",
+          "failed": [
+            "first.requested_nm",
+            "first.stress_pa",
+            "first.displacement_m",
+            "first.clipped_commands",
+            "second.stress_pa"
+          ],
+          "missing": [],
+          "policy_sha256": "453b8e4a478dc2b9f0af1c5634757ca5c6ebc0186112153a8af9434141102c3b",
+          "rank_values": null,
+          "reference_sha256": "10d8ebf6315d75a2569b7c920fced04c7d6c476156f0a12cee1a1e679c6ac429",
+          "source_eligible": false,
+          "source_sha256": "394838d553040e05a3ac62bcea6a5bdcc21c9fb7a33eec12925b05f483a50b2f",
+          "status": "rejected"
+        },
+        {
+          "design": "nominal",
+          "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+          "episode": "detour-loaded-retime",
+          "failed": [
+            "first.requested_nm",
+            "first.stress_pa",
+            "first.displacement_m",
+            "first.stock_failures",
+            "first.clipped_commands",
+            "second.stress_pa"
+          ],
+          "missing": [],
+          "policy_sha256": "453b8e4a478dc2b9f0af1c5634757ca5c6ebc0186112153a8af9434141102c3b",
+          "rank_values": null,
+          "reference_sha256": "10d8ebf6315d75a2569b7c920fced04c7d6c476156f0a12cee1a1e679c6ac429",
+          "source_eligible": false,
+          "source_sha256": "adb4a8514b346acfc9f43bba92cb6fb94f108ba3d17401bbe84992eb99bb6ebf",
+          "status": "rejected"
+        },
+        {
+          "design": "short",
+          "design_sha256": "9a46f3f6acc490fc0c2fe29e647a7326fdcd4f18df759e3bb06df6e732d10409",
+          "episode": "detour-short-loaded",
+          "failed": [
+            "first.requested_nm",
+            "first.stress_pa",
+            "first.stock_failures",
+            "first.clipped_commands"
+          ],
+          "missing": [],
+          "policy_sha256": "453b8e4a478dc2b9f0af1c5634757ca5c6ebc0186112153a8af9434141102c3b",
+          "rank_values": null,
+          "reference_sha256": "d10c5ae8e267b4ad391f432d5aa85c1b7fd1d232643784b4065c3d29a276d102",
+          "source_eligible": false,
+          "source_sha256": "ea8d32d0f41f074aed4a588db603045fcbc5d873349abaed9386e2ace29305da",
+          "status": "rejected"
+        }
+      ],
+      "group_id": "8643de4548b108dc4751e7c1f061626b068f4752fe49e1e4b7bc2b05982e7523",
+      "latest_completion_s": 4.625,
+      "payload_kg": 0.125,
+      "qualification": {
+        "continuous_clearance": null,
+        "hardware": null,
+        "material_allowable": null
+      },
+      "ranked_eligible": [],
+      "status": "all_observed_rejected"
+    },
+    {
+      "budgets": {
+        "displacement_m": 5e-07,
+        "min_gap_mm": 0.0,
+        "requested_nm": 4.0,
+        "stress_pa": 100000.0,
+        "tracking_m": 0.001
+      },
+      "candidates": [],
+      "group_id": "8643de4548b108dc4751e7c1f061626b068f4752fe49e1e4b7bc2b05982e7523",
+      "latest_completion_s": 4.625,
+      "payload_kg": 0.25,
+      "qualification": {
+        "continuous_clearance": null,
+        "hardware": null,
+        "material_allowable": null
+      },
+      "ranked_eligible": [],
+      "status": "unobserved_payload"
+    }
+  ],
+  "jsonl_sha256": "40d3e3d3b61d6116b27c7a95f1bca237e24da791c05af10a13273d7b65ca56d9",
+  "manifest_sha256": "3506b884f8b26ed6c1aba09fc375434f62097310c274401d3848e0fdc4568980",
+  "rank_order": [
+    "earliest recorded completion",
+    "lowest peak absolute requested torque"
+  ],
+  "schema": "daedalus.detour_observed_choice.v1"
+}

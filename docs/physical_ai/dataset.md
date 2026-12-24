@@ -2142,3 +2142,7 @@ The [loaded nominal posture archive](nominal-loaded-posture.md) retains the rank
 ### Detour episode package
 
 The [JSONL and manifest](detour-episodes.md) provide a deterministic four-episode, twelve-phase export with seven pinned source archives. All rows belong to one reused synthetic evaluation group. Keep the group together when merging data. The manifest identifies matched and confounded comparisons. The frozen clone supplied Cartesian commands, the planner supplied joint shaping, and feedback produced simulated states. This export adds no training data or new inference.
+
+### Decision consumer
+
+The [observed choice report](detour-observed-choice.md) verifies the source-pinned episode package before screening candidates. It preserves failure reasons and treats missing measurements or unmatched payloads as unassessed. One reused task/seed group cannot support held-out generalization.

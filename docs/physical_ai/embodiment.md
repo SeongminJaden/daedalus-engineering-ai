@@ -5270,3 +5270,7 @@ The [nominal posture search](nominal-loaded-posture.md) selects the highest norm
 ### Paired detour episode export
 
 The [episode exporter](detour-episodes.md) packages four source-pinned synthetic episodes across nominal and short designs, with twelve phase records. All share one task/seed evaluation group. The nominal 0/125 g pair shares design, references, policy, limits and clocks, enabling a matched payload comparison. The 1.5× rows change timing or design and reference.
+
+### Observed candidate screening
+
+The [detour decision consumer](detour-observed-choice.md) screens exact task/seed and payload matches against explicit deadline, tracking, torque, stress, displacement and sampled clearance limits. At the documented bounds, only the observed zero-load nominal episode passes. All 125 g candidates fail and 250 g remains unassessed. The result is limited to recorded synthetic observations.

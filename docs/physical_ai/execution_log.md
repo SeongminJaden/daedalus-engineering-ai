@@ -20599,3 +20599,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - At the same 3.125 s first deadline, the loaded case failed with 11 clipped updates, 129.519 kPa peak stress and 0.5531 µm displacement. The zero-load case passed at 94.566 kPa and 0.3811 µm.
 - The manifest identifies changed factors for all six pairings. All rows remain in one reused task/seed evaluation group. Four tests and byte-exact validation passed. JSONL SHA-256 `40d3e3d3b61d6116b27c7a95f1bca237e24da791c05af10a13273d7b65ca56d9`; manifest SHA-256 `3506b884f8b26ed6c1aba09fc375434f62097310c274401d3848e0fdc4568980`.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Observed design and reference selection
+
+- Added a source-verified consumer of the four-episode detour package. It screens exact task/seed and payload matches against caller-specified limits and retains rejection reasons.
+- At the documented 4.625 s deadline and bounds, the nominal zero-load episode passes at 4.000 s. All three 125 g episodes fail, and 250 g is unassessed. Only one synthetic task/seed group is represented.
+- Three focused tests passed. Decision report SHA-256 `e3c219a7fab8d577dedf9162c3b13eed363ab5c37a3acf25759c524b52895c90`. No new simulation, policy training or physical measurement was performed.
+- WEB session remained expired, public guidance was unchanged and the organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
