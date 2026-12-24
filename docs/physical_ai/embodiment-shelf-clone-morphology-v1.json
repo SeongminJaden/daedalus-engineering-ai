@@ -1,0 +1,170 @@
+{
+  "common_seed_rad": [
+    0.02,
+    -0.48,
+    0.98,
+    0.0,
+    -0.5,
+    0.01
+  ],
+  "common_start_velocity_rad_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "controller_hz": 32,
+  "deadlines_s": [
+    3.0,
+    7.5,
+    12.0
+  ],
+  "kd": 12.0,
+  "kp": 36.0,
+  "limits": {
+    "displacement_limit_m": 5e-07,
+    "goal_limit_m": 0.001,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4
+  },
+  "nominal": {
+    "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+    "forearm_length_m": 0.16546153846153847,
+    "rows": [
+      {
+        "command_to_goal_m": null,
+        "decision": {
+          "command_target_xyz_m": null,
+          "max_signed_facet_distance_m": 0.012966080850635997,
+          "status": "abstained_outside_hull",
+          "tolerance_m": 1e-12
+        },
+        "goal_m": [
+          0.48,
+          0.17,
+          -0.04
+        ],
+        "request": {
+          "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+          "goal_xyz": [
+            0.48,
+            0.17,
+            -0.04
+          ],
+          "model_sha256": "e85c8ab1347ea770648c688595ef6e3cc77c60be2af76e0a280e5a96070c8b40",
+          "tool_xyz": [
+            0.547966080850636,
+            0.1787791014358144,
+            -0.010960783093731712
+          ]
+        },
+        "request_sha256": "29f6181f2be0a775f3134cb0979f8bdafe4ff42f9e37cea33869991e693b772d",
+        "run": null,
+        "site": 0,
+        "status": "abstained"
+      },
+      {
+        "command_to_goal_m": null,
+        "decision": null,
+        "goal_m": [
+          0.48,
+          0.22,
+          -0.04
+        ],
+        "request": null,
+        "run": null,
+        "site": 1,
+        "status": "blocked_by_predecessor"
+      },
+      {
+        "command_to_goal_m": null,
+        "decision": null,
+        "goal_m": [
+          0.51,
+          0.24,
+          -0.02
+        ],
+        "request": null,
+        "run": null,
+        "site": 2,
+        "status": "blocked_by_predecessor"
+      }
+    ],
+    "sequence_pass": false,
+    "start_tcp_m": [
+      0.547966080850636,
+      0.1787791014358144,
+      -0.010960783093731712
+    ]
+  },
+  "payload_kg": 0.125,
+  "plant_hz": 256,
+  "policy_sha256": "e85c8ab1347ea770648c688595ef6e3cc77c60be2af76e0a280e5a96070c8b40",
+  "schema": "daedalus.shelf_clone_morphology.v1",
+  "short": {
+    "design_sha256": "9a46f3f6acc490fc0c2fe29e647a7326fdcd4f18df759e3bb06df6e732d10409",
+    "forearm_length_m": 0.14546153846153848,
+    "rows": [
+      {
+        "checks": {
+          "completed": true,
+          "displacement_m": true,
+          "sampled_stock_clear": true,
+          "stress_pa": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "error_m": 0.0008206847760404039,
+        "gate_distance_m": -0.004582060173933367,
+        "site": 0,
+        "status": "passed"
+      },
+      {
+        "checks": {
+          "completed": true,
+          "displacement_m": true,
+          "sampled_stock_clear": true,
+          "stress_pa": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "error_m": 0.0006540479507559133,
+        "gate_distance_m": -0.004624171095940682,
+        "site": 1,
+        "status": "passed"
+      },
+      {
+        "checks": {
+          "completed": true,
+          "displacement_m": true,
+          "sampled_stock_clear": true,
+          "stress_pa": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "error_m": 0.0005988919411418543,
+        "gate_distance_m": -0.024514949085906235,
+        "site": 2,
+        "status": "passed"
+      }
+    ],
+    "sequence_pass": true,
+    "start_tcp_m": [
+      0.5304179398260667,
+      0.16919059066373035,
+      -0.010609773470709172
+    ]
+  },
+  "source_record_id": "ddc6c0c4d36082f217ec9991e1540dc6532592c51d86c25fe74124af9db91c4b",
+  "source_task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087",
+  "sources": {
+    "embodiment-detour-loaded-retime-v1.json": "adb4a8514b346acfc9f43bba92cb6fb94f108ba3d17401bbe84992eb99bb6ebf",
+    "embodiment-shelf-clone-rotations-v1.json": "922110b0646fd86e71a4259185e22c15bed18e3c39129772b860add17c34cf70",
+    "embodiment-shelf-clone-sequence-v1.json": "35c4d5539a5cc525221f529fd4f8cd0c02ae2faa07c3546284769bc165d3cbcc",
+    "embodiment-site-fold-shelf-transfer-v1.json": "51d16f81b9e33993d0ae1c8b75139db9bfb8cfa340c21bead0d2fe41ce7c1409"
+  },
+  "split": "held_out",
+  "task": "shelf_lift"
+}

@@ -20750,3 +20750,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 3,870 sampled nonadjacent stock-pair checks passed, including duplicate handoff states. Minimum gap was 11.846307 mm. Three focused tests passed, including gate and failure propagation checks.
 - Archive SHA-256 `35c4d5539a5cc525221f529fd4f8cd0c02ae2faa07c3546284769bc165d3cbcc`. This reused synthetic route does not establish continuous clearance or hardware qualification.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Paired shelf morphology transfer
+
+- Compared the short and nominal forearms, 145.462 and 165.462 mm, with the same joint start, frozen clone, 125 g load, task, clocks and planning rules.
+- The 20 mm forearm difference shifted the starting TCP by 20 mm. Short entry was 4.582 mm inside the support hull; nominal entry was 12.966 mm outside.
+- The nominal branch abstained before IK and simulation. Later sites and physical outcomes remain unassessed. The short control passed at 0.821, 0.654 and 0.599 mm.
+- Three tests passed, including independent FK and support-margin reconstruction and mismatched-design rejection. Archive SHA-256 `c3b8535838c61e12b5a611eb1837464d2569dee7cc223fd84bdd88cfc3b63993`.
+- This is a shared-joint-start comparison on a reused synthetic task. It does not establish nominal-arm geometric or structural infeasibility.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

@@ -593,3 +593,7 @@ The [first-leg simulation](shelf-clone-first-leg.md) compares the clone-command 
 ### Sequential policy-to-planner trial
 
 The [shelf sequence](shelf-clone-sequence.md) separates Cartesian policy commands from authored IK, wrist-fold planning and feedback. All three simulated checkpoints passed with zero clips or stops. The result does not establish blind generalization or hardware performance.
+
+### Policy support depends on embodiment
+
+The [paired morphology study](shelf-clone-morphology.md) holds joint start, policy, load and clocks fixed while changing forearm length. The nominal entry exceeds the support hull by 12.966 mm and abstains. No nominal tracking or structural failure can be inferred.

@@ -5342,3 +5342,7 @@ The [first-leg simulation](shelf-clone-first-leg.md) passes the rotation-augment
 ### Sequential clone-command execution
 
 The [sequential trial](shelf-clone-sequence.md) queries the frozen rotated clone from each achieved checkpoint state. All three commands were issued and the authored IK/fold planner met the sampled 1 mm goal limits at 3, 7.5 and 12 s. This is a reused synthetic route.
+
+### Paired morphology at a common joint start
+
+The [morphology study](shelf-clone-morphology.md) compares the 145.462 mm and 165.462 mm forearms under the same frozen policy and task. The short arm passes the simulated sequence. The nominal arm's 20 mm TCP shift puts the entry outside policy support, blocking execution.

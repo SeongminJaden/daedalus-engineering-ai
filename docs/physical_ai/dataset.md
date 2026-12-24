@@ -2190,3 +2190,7 @@ The [first-leg experiment](shelf-clone-first-leg.md) pins the rotated policy dec
 ### Sequential policy evidence
 
 The [sequential trial](shelf-clone-sequence.md) retains each observed TCP, gated command, achieved-to-command and achieved-to-goal distances. The reused shelf route and frozen model are pinned. Requests after a failed predecessor or abstention remain blocked.
+
+### Morphology transfer evidence
+
+The [paired study](shelf-clone-morphology.md) retains design hashes and each arm's initial TCP. The common joint seed produces different Cartesian observations. The nominal branch blocks later requests after entry abstention.
