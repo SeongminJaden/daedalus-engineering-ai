@@ -19957,3 +19957,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Four-to-two mm thinning reduces mass 48.2% and peak torque about 14.8%, while raising sampled root stress about 62% and tip displacement about 69%. No material allowable or actuator rating is supplied, so no gauge is declared feasible.
 - Three focused tests passed, including byte-exact archive regeneration, 4 mm parent parity, section mass/load checks and paired CAD witnesses. Archive SHA-256: `6d0f95307ee3abcd8971c7aed894ecb6d7125b83fbacc3d1b3de367745150f39`.
 - AeroPyle remains at 231 Monthly/0 Accumulated; #731/#646 unquoted DRAFT; 19 issue reports with no new replies and #615 still New. APP approval remains unverified, 100 credits remain reserved, and no beta/cloud credits were used.
+
+
+## 2026-12-24 — TCP point-load sweep across route and wall choices
+
+- Added 0/125/250 g point masses at the archived extended TCP for both straight and elbow-detour prescribed paths at 2/3/4 mm walls. All 18 cases reuse the exact source joint position/velocity/acceleration traces, common 5.081155 s duration, held-out task and abstained-policy label. The load has no payload geometry or rotational inertia.
+- At 250 g, straight/detour peaks for 2 mm are 4.32344/4.39731 N·m torque, 238.134/246.300 kPa root stress and 1.04357/1.08572 µm tip displacement; at 3 mm, 4.58161/4.66144 N·m, 172.043/178.022 kPa and 0.74360/0.77424 µm; at 4 mm, 4.83056/4.91596 N·m, 139.577/144.432 kPa and 0.59558/0.62056 µm. The 125 g midpoint falls between 0 and 250 g for every metric, path and gauge. No wall or route ranking reversal occurred.
+- The straight route's two overlap witnesses and the detour's 0.315465 mm finite-sample nonadjacent minimum remain as prior rigid-stock controls. This point-load and equivalent-static structural model does not provide physical gripping/contact, motor ratings, material allowables, vibration, tracking or continuous clearance.
+- Three focused tests passed, including byte-exact regeneration, complete 18-case roster, zero-payload trace parity, signed mass linearity and independent virtual-work check. Archive SHA-256: `933543d81ca53d4bff0128059df5f4faa4da320548e9a568bbd22cec1bc6376a`.
+- AeroPyle UI recheck remains unchanged: 231 Monthly/0 Accumulated, #731/#646 unquoted DRAFT, 19 issues/no new replies, #615 still New. No operation/debit/pending charge. APP approval remains unverified; 100 APP credits reserved, 0 spent.

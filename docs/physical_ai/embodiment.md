@@ -105,6 +105,22 @@ The [wall-demand archive](embodiment-arch-waypoint-wall-demand-v1.json) replays 
 
 From 4 to 2 mm, forearm mass falls 48.2% and sampled peak torque falls about 14.8%; root stress rises about 62% and tip displacement about 69% on either route. The two sampled straight-path base-column/forearm overlaps and the 0.315465 mm sampled detour minimum remain unchanged at the three recomputed witness poses. The changed material is removed inward, preserving other positive gaps at the same poses; no continuous clearance follows. Stress allowables, actuator limits, vibration, payload and physical behavior remain unassessed. Reproduce with `python -m projects.manipulator.embodiment_arch_waypoint_wall_demand` and `python -m pytest -q tests/test_embodiment_arch_waypoint_wall_demand.py`. Archive SHA-256: `6d0f95307ee3abcd8971c7aed894ecb6d7125b83fbacc3d1b3de367745150f39`.
 
+
+
+### Payload sensitivity of paired route demand
+
+The [payload-demand archive](embodiment-arch-waypoint-payload-demand-v1.json) adds a point mass at the archived extended TCP to each 2/3/4 mm wall design and both fixed route variants. It preserves the same design-specific joint samples and 5.081155 s time law, and pairs 0, 125 and 250 g payloads for 18 conditions. The rigid payload has no separately modeled geometry or rotational inertia.
+
+At 250 g, straight → elbow-detour peaks are:
+
+| Wall | Absolute joint torque | Forearm root stress | Tip displacement |
+|---:|---:|---:|---:|
+| 2 mm | 4.3234 → 4.3973 N·m | 238.134 → 246.300 kPa | 1.0436 → 1.0857 µm |
+| 3 mm | 4.5816 → 4.6614 N·m | 172.043 → 178.022 kPa | 0.7436 → 0.7742 µm |
+| 4 mm | 4.8306 → 4.9160 N·m | 139.577 → 144.432 kPa | 0.5956 → 0.6206 µm |
+
+All three metrics rise monotonically from 0 to 125 to 250 g for every gauge and route. The midpoint is independently paired and virtual-work checked; it stays between the unloaded and 250 g values. The wall and route orderings also remain unchanged. The straight route retains its two stock intersections and the elbow route retains the prior 0.315465 mm minimum sampled nonadjacent gap. This is an imposed point-load, prescribed-motion and equivalent-static beam study; payload shape, gripping/contact, tracking, vibration, actuator ratings, material allowables and inter-sample clearance are unassessed. Reproduce with `python -m projects.manipulator.embodiment_arch_waypoint_payload_demand` and `python -m pytest -q tests/test_embodiment_arch_waypoint_payload_demand.py`. Archive SHA-256: `933543d81ca53d4bff0128059df5f4faa4da320548e9a568bbd22cec1bc6376a`.
+
 ## Dataset as input and output
 
 The input contains demonstrations and policy metadata. The output links each design to its control condition, engineering evidence, episode and outcome. Use immutable design, task, policy, adapter and run IDs. Preserve failed attempts, their reasons and parent-to-repair links. Store large CAD, simulator and trajectory files by digest. Publish only materials with redistribution rights. Keep third-party beta evidence separate from the public training corpus.

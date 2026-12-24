@@ -1964,3 +1964,6 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 
 
 [`embodiment-arch-waypoint-wall-demand-v1.json`](embodiment-arch-waypoint-wall-demand-v1.json) pairs straight and waypoint-detour dynamic samples across 2/3/4 mm inward forearm walls. It preserves the common 5.081155 s schedule and task/design lineage, then records each design's mass, inverse-dynamics torque and equivalent-static beam response. CAD witness checks retain the same two straight intersections and detour minimum at the tested configurations. The finite screen shows thinner stock reduces mass and torque while increasing stress and deflection; it does not qualify material strength or continuous clearance.
+
+
+[`embodiment-arch-waypoint-payload-demand-v1.json`](embodiment-arch-waypoint-payload-demand-v1.json) adds 0/125/250 g point payloads at the archived extended TCP across the 2/3/4 mm straight and detour route traces. It keeps 18 paired results, exact task/design/policy lineage, shared schedule, joint torque and beam-response samples. The 125 g midpoint was checked for linear signed torque response; the load is not a physical end-effector assembly. These are synthetic prescribed-motion records with no controller, motor or material feasibility labels.
