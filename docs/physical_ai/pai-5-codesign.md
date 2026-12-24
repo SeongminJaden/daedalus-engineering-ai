@@ -521,3 +521,7 @@ The [two-interval grid](detour-release-gap-refinement.md) adds 300 positive nona
 ## Paired morphology transfer
 
 The [frozen joint-reference transfer](detour-morphology-transfer.md) fails on the nominal arm at the 2.75 s hold gate (19.449 mm). First-leg stress also exceeds 100 kPa. A nominal-specific retargeting comparison is needed to separate reference mismatch from plant feasibility.
+
+## Nominal-specific retargeting
+
+[Cartesian retargeting](detour-nominal-retarget.md) recovers both goals on the nominal arm, with 0.661 mm hold-end and 0.132 mm final error. First-leg stress exceeds the 100 kPa ceiling at 109.687 kPa. Positive sampled stock gaps and no clipping do not make the route structurally eligible.

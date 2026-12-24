@@ -20504,3 +20504,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - At 2.75 s the nominal hold error was 19.449 mm versus 0.639 mm. The nominal release was blocked despite passing hold beam and 90 sampled stock checks. The short arm completed the second leg at 0.105 mm.
 - No nominal-specific IK or policy adaptation was tested. Two focused tests passed. Archive SHA-256 `2cef00a0274aabfbd2eed1efd2d3b741db21fc203ab4a67bf2a6554456bb35d6`.
 - WEB remains signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Nominal Cartesian retargeting
+
+- Solved the two frozen Cartesian commands on the nominal arm with deterministic sequential IK and mapped the donor's two relative joint-space shaping offsets. Tested one candidate with the same clocks, controller and limits.
+- Hold-end error improved from 19.449 mm with copied joints to 0.661 mm. The second goal reached 0.132 mm. First-leg stress was 109.687 kPa, above the 100 kPa limit, so the route remains ineligible.
+- No torque clipped. All ten nonadjacent stock pairs had positive gaps at 109 distinct controller states, minimum 2.409 mm. These are sampled rigid-stock checks without contact response or continuous clearance.
+- Two focused tests passed. Archive SHA-256 `ffe4344869f7234cd301286870bb4a1f0dff2b78fab214e544ba995e800ad40f`. Nominal structural feasibility remains open.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

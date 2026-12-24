@@ -5226,3 +5226,7 @@ The [two-interval refinement](detour-release-gap-refinement.md) adds 300 joint-l
 ### Frozen schedule transfer across embodiments
 
 The [paired morphology experiment](detour-morphology-transfer.md) copies the short-arm joint references to the nominal arm, with identical initial joints, goals, clocks and controller gains. The 20 mm longer forearm misses the first goal by 19.449 mm at the hold gate and exceeds the first-leg stress limit at 109.248 kPa. The short arm completes the new release protocol. Nominal-specific IK and policy adaptation remain untested.
+
+### Nominal-specific Cartesian retargeting
+
+The [single-candidate retarget](detour-nominal-retarget.md) solves both Cartesian commands on the nominal arm and transfers two relative joint-space shaping offsets. Hold-end error falls from 19.449 mm for copied joints to 0.661 mm. The second goal reaches 0.132 mm, but first-leg stress reaches 109.687 kPa against a 100 kPa ceiling. All sampled nonadjacent stock gaps remain positive, minimum 2.409 mm, and no torque clips. The full route is ineligible. No continuous-clearance or hardware claim follows.
