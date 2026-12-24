@@ -5154,3 +5154,7 @@ The [two-route evaluation](sequential-route-holdout.md) compares the frozen orig
 ### Sequential arm-policy selection
 
 The [paired decision](sequential-design-choice.md) compares short and nominal arms at 20 synthetic training records. Both abstain on the two routes. The 28-record short policy passes both routes, while the nominal counterpart is unavailable. Collision and manufacturing qualification remain open.
+
+### Matched training budgets for sequential design
+
+The [matched-budget comparison](sequential-matched-budget.md) adds eight nominal-arm teacher lessons using the same training protocol. At 28 records the short arm passes both reused routes and nominal passes one. The nominal lateral first waypoint misses the deadline; its suffix remains blocked. This comparison includes design-specific learned weights and does not qualify hardware.

@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+At 28 records per design, the [matched-budget study](docs/physical_ai/sequential-matched-budget.md) finds that the short arm passes 2/2 reused routes and the nominal arm 1/2. The nominal lateral approach misses its first deadline by 0.222 mm.
+
 The [paired arm-policy decision](docs/physical_ai/sequential-design-choice.md) finds no qualifying arm at 20 training records. A 28-record short-arm policy passes both routes; the corresponding nominal policy is unassessed.
 
 Two additional [synthetic evaluation routes](docs/physical_ai/sequential-route-holdout.md) passed with the augmented policy (4/4 waypoints). The original policy abstained on both routes. Both routes share one arm and starting posture.

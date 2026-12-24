@@ -449,3 +449,7 @@ Applying a three-knot local quadratic to the paired 50 ms handoff states yields 
 ## Sequential policy-conditioned design choice
 
 The [paired screen](sequential-design-choice.md) compares the short and nominal designs at an equal 20-record budget. Both policies abstain. The 28-record short policy passes both routes, but the nominal counterpart is unassessed. The evidence does not isolate an arm-length advantage or qualify collision and manufacturing feasibility.
+
+## Matched-budget sequential comparison
+
+The [matched-budget study](sequential-matched-budget.md) fills the nominal 28-record cell using the same eight additional training poses and displacement protocol. Both designs abstain at 20 records. At 28 records the short arm passes 2/2 reused routes and nominal 1/2. Collision and manufacturing remain unassessed.

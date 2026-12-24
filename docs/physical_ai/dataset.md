@@ -2082,3 +2082,5 @@ The [portable sequential policy bundle](sequential-policy-bundle.md) records tra
 The [sequential route evaluation archive](sequential-route-holdout.md) preserves paired policy decisions, blocked suffixes, state handoffs and trace digests for two additional evaluation-only routes. No evaluation rows are used to fit the policies.
 
 The [sequential design choice](sequential-design-choice.md) joins policy and design identities with paired route evidence. Preserve missing higher-budget nominal evidence and null loads for abstentions. The reused routes do not constitute new independent episodes.
+
+The [matched-budget archive](sequential-matched-budget.md) preserves nominal-specific training lessons, model identity and the reused evaluation routes. Keep training records separate from all evaluation requests and retain the blocked suffix.
