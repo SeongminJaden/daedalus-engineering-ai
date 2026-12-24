@@ -19931,3 +19931,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Adjacent outcomes are retained separately: 1,148 positive-volume overlaps, 1,028 touching/unresolved, and 394 positive gaps. Discrete rigid-stock samples do not establish inter-sample clearance, dynamic or policy feasibility, or physical behavior.
 - Three focused tests passed, including independent CAD checks inside and outside the earlier refinement window. Archive SHA-256: `34a6b13dc92da61dd6cedd9b0fb9a33c7be52c8125a3431df2a4d2a322bb26c0`.
 - AeroPyle remains at 231 Monthly/0 Accumulated. Existing jobs have no quote and issue reports have no new replies. APP approval remains unverified; no upload, job, debit or pending charge occurred. APP reserve 100, verified APP spend 0.
+
+
+## 2026-12-24 — Gravity-work cost of the clearance-improving detour
+
+- Compared the nominal elbow waypoint detour to held-out `x-6_z+0` with a straight joint-linear control, holding design, seed and endpoint fixed. Under zero-payload gravity-only quasistatics, positive joint work is 5.613901 J straight and 5.704389 J detour (+0.090488 J, 1.61%). Negative work is −3.051809 and −3.142294 J; peak shoulder holding demand is 3.392696 and 3.456309 N·m.
+- Both signed work totals agree within 0.000053 J with the independently evaluated 2.562144 J potential-energy increase. The straight control retains two sampled nonadjacent stock overlaps; the detour has 0.315465 mm minimum gap over finite samples, while adjacent overlaps/touching remain separate. This quantifies a narrow modeled clearance-versus-effort trade-off, not electrical consumption, dynamics, hardware or inter-sample clearance.
+- Three focused tests passed, including byte-exact archive regeneration, signed work under reversed joint motion, paired endpoint/geometry evidence and conservative integral comparison. Archive SHA-256: `62aeb05dc3639feb983d52cc8cb554bf686b002eec935fb7b9a6c092c4bd0626`.
+- AeroPyle UI recheck: balance 231 Monthly/0 Accumulated; jobs #731/#646 remain DRAFT without quotes; #615 is completed with its related issue still New; 19 reports and no new replies. Optimizer awaits input, Assets route shows a generic error. Desktop guide requires granted APP access; approval remains unverified. No operation or credit debit. APP reserve 100 and verified spend 0.

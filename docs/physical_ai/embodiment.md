@@ -69,6 +69,14 @@ The [route-wide archive](embodiment-arch-waypoint-global-gap-v1.json) refines bo
 
 Adjacent-pair statuses are reported separately: 1,148 positive-volume overlaps, 1,028 touching or unresolved observations, and 394 positive gaps. These are not counted as nonadjacent clearance failures or silently treated as valid interfaces. The check samples rigid CAD stock at discrete poses; it provides no inter-sample clearance bound, dynamic feasibility, policy behavior or physical assembly evidence. Reproduce with `python -m projects.manipulator.embodiment_arch_waypoint_global_gap` and `python -m pytest -q tests/test_embodiment_arch_waypoint_global_gap.py`. Archive SHA-256: `34a6b13dc92da61dd6cedd9b0fb9a33c7be52c8125a3431df2a4d2a322bb26c0`.
 
+
+
+### Gravity-only work cost of the clearance detour
+
+The [paired work archive](embodiment-arch-waypoint-gravity-work-v1.json) compares the straight seed-to-target joint interpolation with the elbow waypoint detour on the same held-out `x-6_z+0` target, same nominal arm and identical endpoints. At zero payload, the detour's integrated positive joint work is 5.704389 J versus 5.613901 J on the straight control (+0.090488 J, 1.61%). Negative work is −3.142294 versus −3.051809 J; the peak shoulder holding demand is 3.456309 versus 3.392696 N·m. Both signed work estimates agree within 0.000053 J with the independently computed 2.562144 J gravitational potential increase.
+
+The straight path retains two sampled nonadjacent stock overlaps, while the detour's 514 sampled poses have a minimum nonadjacent gap of 0.315465 mm; adjacent overlaps and unresolved contacts remain. This pairs a clearance benefit with a small modeled gravity-work and holding-torque increase. It does not estimate electrical consumption, regeneration, friction, payload effects, dynamic motion or inter-sample clearance. Reproduce with `python -m projects.manipulator.embodiment_arch_waypoint_gravity_work` and `python -m pytest -q tests/test_embodiment_arch_waypoint_gravity_work.py`. Archive SHA-256: `62aeb05dc3639feb983d52cc8cb554bf686b002eec935fb7b9a6c092c4bd0626`.
+
 ## Dataset as input and output
 
 The input contains demonstrations and policy metadata. The output links each design to its control condition, engineering evidence, episode and outcome. Use immutable design, task, policy, adapter and run IDs. Preserve failed attempts, their reasons and parent-to-repair links. Store large CAD, simulator and trajectory files by digest. Publish only materials with redistribution rights. Keep third-party beta evidence separate from the public training corpus.

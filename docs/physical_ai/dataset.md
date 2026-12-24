@@ -1955,3 +1955,6 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 
 
 [`embodiment-arch-waypoint-global-gap-v1.json`](embodiment-arch-waypoint-global-gap-v1.json) extends the worst locally refined nominal elbow detour over both complete waypoint legs at 257 sampled poses per leg. It records 5,140 positive nonadjacent stock-pair gaps and a 0.315465 mm minimum at index 149/256 on leg one. Adjacent pair outcomes remain separately labeled (1,148 overlaps, 1,028 touch/unresolved, 394 positive gaps). Reused rows are provenance-linked; 378 new CAD poses were evaluated. Discrete samples do not certify clearance between poses or physical behavior.
+
+
+[`embodiment-arch-waypoint-gravity-work-v1.json`](embodiment-arch-waypoint-gravity-work-v1.json) pairs the straight sampled path that has two nonadjacent stock overlaps with a one-waypoint elbow detour between the same exact design, seed and target. It retains per-joint holding torque at each pose, fine/coarse positive and negative mechanical-work integrals, and an independent gravitational potential check. Zero-payload positive work rises 1.61% (5.613901 to 5.704389 J); the minimum detour gap is 0.315465 mm on discrete samples. This is a quasistatic model comparison, not electrical energy or collision-free continuous motion evidence.
