@@ -20916,3 +20916,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All sampled nonadjacent stock gaps remained positive. Policy execution on the new designs, dynamic preparation and manufacturing qualification remain unassessed.
 - Two focused tests and exact regeneration passed. Archive SHA-256: `7fb401b95e42c5b7f3954daef242927a66489dad2c1370aec3257c3747b46edd`.
 - WEB authentication remains expired. Organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Arch preparation section comparison
+
+- Compared 40 × 80 × 3.5 and 60 × 60 × 3.5 mm tubes with the original and thicker controls at 33 stationary poses per arm. The illustrative packaging envelope was 60 × 80 mm. A 35 × 85 mm rejection control was excluded before evaluation.
+- The equal-mass rectangular section reduced peak stress to 112.77 kPa on the short arm and 123.65 kPa on the nominal arm, versus 127.35 and 139.65 kPa for the square section.
+- Peak holding torque was 3.923 N·m on the short arm and 4.176 N·m on the nominal arm for either new section. The rectangular alternative failed 23/33 and 28/33 poses respectively. No candidate met all limits.
+- All sampled stock gaps remained positive and travel limits passed. Packaging, manufacturing, dynamic preparation and policy execution on new designs remain unverified.
+- Two focused tests and exact regeneration passed. Archive SHA-256: `c084cb0fa76cbad05b476b93d59abdeaa48ade889714dcadb1dfb714e51e0b93`.
+- WEB authentication remains expired. Organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.

@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [section comparison](docs/physical_ai/arch-preparation-sections.md) finds a lower-demand 40 × 80 × 3.5 mm alternative at equal mass to a square tube. No tested section passes all preparation checks.
+
 The [wall redesign](docs/physical_ai/arch-preparation-wall.md) clears the short arm’s sampled stress limit by increasing the wall from 4 to 4.5 mm. Holding torque rises, and neither arm passes the full preparation screen.
 
 The [two-waypoint comparison](docs/physical_ai/arch-preparation-waypoints.md) finds no passing detour. Both arms retain sampled stress violations despite reduced holding torque on one detour.

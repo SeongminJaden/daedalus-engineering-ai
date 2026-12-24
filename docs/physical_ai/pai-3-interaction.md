@@ -925,3 +925,7 @@ The [two-waypoint comparison](arch-preparation-waypoints.md) tests opposite shou
 ### Arch preparation wall design
 
 The [inward wall redesign](arch-preparation-wall.md) compares 4 and 4.5 mm tube walls at fixed outer dimensions. The thicker short arm clears the sampled stress limit but increases holding torque. Neither design passes all preparation checks. Policy execution on revised geometry remains unassessed.
+
+### Arch preparation section choice
+
+The [section comparison](arch-preparation-sections.md) screens equal-mass rectangular alternatives under an assumed packaging envelope. The 40 × 80 × 3.5 mm tube reduces modeled demand relative to 60 × 60 × 3.5 mm, but no candidate meets all preparation limits.
