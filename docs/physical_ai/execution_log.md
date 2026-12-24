@@ -20496,3 +20496,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 300 new nonadjacent pair checks were positive. The minimum interior gap was 0.12245573 mm at interpolated time 3.373046875 s. The 0.12243177 mm final recorded gap remains the overall minimum.
 - The archive retains 210 original measurements separately from interpolation. The remaining 18 intervals and actual intersample plant motion were not assessed. Two focused tests passed, including an independent CAD witness. Archive SHA-256 `b456a4b0cefa1e7967b95a064b1de400b70bf94a10f39acbf7b35d771e000871`.
 - WEB remains signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Paired morphology transfer
+
+- Replayed the short-arm joint references on the nominal arm with a 20 mm longer forearm, matched initial joints, goals, timing and controller gains. The nominal plant uses its own mass and inertia.
+- First-goal error at 2.5 s was 18.713 mm versus 1.285 mm on the short arm. Nominal peak stress was 109.248 kPa versus 96.871 kPa. Neither clipped torque.
+- At 2.75 s the nominal hold error was 19.449 mm versus 0.639 mm. The nominal release was blocked despite passing hold beam and 90 sampled stock checks. The short arm completed the second leg at 0.105 mm.
+- No nominal-specific IK or policy adaptation was tested. Two focused tests passed. Archive SHA-256 `2cef00a0274aabfbd2eed1efd2d3b741db21fc203ab4a67bf2a6554456bb35d6`.
+- WEB remains signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

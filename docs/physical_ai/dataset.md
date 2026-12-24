@@ -2116,3 +2116,5 @@ The [fixed terminal hold](detour-terminal-hold.md) records nine states and eight
 The [hold-release archive](detour-hold-release.md) pairs a fixed release gate with the original second-leg reference, carrying achieved position and velocity across the boundary. It retains the earlier failed deadline and blocked result separately from the new 3.375 s protocol.
 
 The [local clearance refinement](detour-release-gap-refinement.md) keeps all 210 recorded pair measurements separate from 300 interpolated pair measurements. Each interior row links its two source states and records its fixed subdivision fraction. The other 18 intervals have no new interior checks.
+
+The [morphology transfer archive](detour-morphology-transfer.md) pairs the saved short-arm run with a nominal-plant replay of the same joint references. Design hashes, clocks, common goals, failures and the blocked nominal suffix are retained. Equal joint starts can yield different Cartesian starts.

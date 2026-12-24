@@ -5222,3 +5222,7 @@ The [separate release protocol](detour-hold-release.md) checks the eight-tick ho
 ### Local release clearance refinement
 
 The [two-interval refinement](detour-release-gap-refinement.md) adds 300 joint-linear interior pair checks at 16 subdivisions of the two tightest controller intervals. All have positive gaps. The minimum remains 0.12243177 mm at the final recorded state; the smallest new interior gap is 0.12245573 mm. These interpolated configurations do not recover the integrated plant path or bound continuous clearance.
+
+### Frozen schedule transfer across embodiments
+
+The [paired morphology experiment](detour-morphology-transfer.md) copies the short-arm joint references to the nominal arm, with identical initial joints, goals, clocks and controller gains. The 20 mm longer forearm misses the first goal by 19.449 mm at the hold gate and exceeds the first-leg stress limit at 109.248 kPa. The short arm completes the new release protocol. Nominal-specific IK and policy adaptation remain untested.

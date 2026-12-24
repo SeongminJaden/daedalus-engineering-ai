@@ -517,3 +517,7 @@ The [two-leg release experiment](detour-hold-release.md) passes the new 3.375 s 
 ## Local release clearance refinement
 
 The [two-interval grid](detour-release-gap-refinement.md) adds 300 positive nonadjacent stock-pair checks. The 0.12243 mm recorded endpoint remains the minimum. This finite joint-linear screen leaves the actual intersample plant path and continuous clearance open.
+
+## Paired morphology transfer
+
+The [frozen joint-reference transfer](detour-morphology-transfer.md) fails on the nominal arm at the 2.75 s hold gate (19.449 mm). First-leg stress also exceeds 100 kPa. A nominal-specific retargeting comparison is needed to separate reference mismatch from plant feasibility.
