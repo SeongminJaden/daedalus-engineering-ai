@@ -531,3 +531,7 @@ WEB 400 · [Facet phase control](pai-2-compression.md#roller-facet-rotation-and-
 [Axial holdout](pai-2-compression.md#axial-holdout-for-height-correction) reduced deviations from 41 to six but introduced four at previously passing sites on roller 17. Offline WEB 400 analysis.
 
 WEB issue 12 (Job 388 open-surface volume) was marked Resolved on 2026-12-22. GRENETA says a rerun now reports volume as N/A with a reason while retaining surface deviation and area change; older reports may retain the prior value. We did not rerun the job, and this is not a fresh independent verification.
+
+## Read-only review — 24 December 2026
+
+The authenticated job list still shows #771, #731 and #646 as drafts. The issue list contains 19 reports, with the draft-restoration, 3DGS Editor and preflight reports still New. No new fix or quote was verified. Keep the existing reports open for a controlled retest after a relevant change. No upload or optimizer run was started.

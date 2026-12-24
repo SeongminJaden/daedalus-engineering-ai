@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [scenario-robust screen](joint-demo-duration-scenarios.md) evaluates the same twelve options under five named limit sets. Two nominal 300 ms options pass every scenario, with copied commands alone on the modeled frontier. Eight fail and two remain unassessed. This is sensitivity on one development trajectory.
+
 The [duration-aware decision](joint-demo-duration-decision.md) screens twelve paired options without rerunning the plant. Four pass, six fail and two remain unassessed under the example limits. The nominal copied options at 150 and 300 ms are nondominated; a two-timed-pass requirement leaves only the 300 ms option on the frontier.
 
 The [two-duration study](joint-demo-ik-duration.md) doubles the goal spacing at a fixed feedback rate. Nominal sampled passes rise from 2/4 to 3/4. Long-arm IK improves terminal error to 10.710 mm but crosses the illustrative stress and deflection ceilings. Short-arm IK remains blocked.
