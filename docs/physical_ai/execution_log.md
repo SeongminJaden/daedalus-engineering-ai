@@ -20986,3 +20986,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The frozen policy abstained at the first request, 37.93 mm outside its support. Neither of the two transitions passed and the second was blocked. No downstream dynamics or hardware result is inferred.
 - Three focused tests and byte-exact regeneration passed. Archive SHA-256: `7c5c88ac5694c61749a59bf2148084856405df9d31cbc1cd88463879ef58fbad`.
 - WEB authentication remains expired. Live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Shelf abstention supervision
+
+- Reused the exact settled short-arm handoff and frozen policy. A deterministic unit-gain teacher supplies the goal only on explicit outside-support abstention. The original policy decision is retained.
+- Position IK reached the requested point within 0.020 mm. At the fixed 0.5 s deadline, the simulated error was 1.471 mm against a 1 mm limit. Peak sampled stress was 102.754 kPa against 100 kPa.
+- Peak requested torque was 3.817 N·m with no clipping; minimum sampled stock gap was 55.622 mm. The failed first leg blocked the second. No learned coverage, continuous clearance or hardware result is claimed.
+- Two focused tests and byte-exact regeneration passed. Archive SHA-256: `235278fbf28bdb64edf59af3160d000be469785dafbdb649bfd5285f9e32b408`.
+- No new organizer conversations were visible in the existing mail search. WEB authentication remains expired, and APP approval and live balance remain unverified. No upload, charge or cloud action was started.

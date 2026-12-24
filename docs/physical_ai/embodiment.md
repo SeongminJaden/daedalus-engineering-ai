@@ -5454,3 +5454,7 @@ The [two-origin design decision](arch-two-origin-choice.md) selects the short fo
 ### Arch-selected shelf transfer
 
 The [shelf transfer](arch-choice-shelf-validation.md) evaluates the fixed short-arm design on a different registered synthetic family. Preparation and settled release pass, but the frozen policy abstains at the first shelf transition outside its training support. The second transition remains blocked. Shelf was used in earlier project studies, so this is not a blind benchmark.
+
+### Shelf abstention supervision
+
+The [shelf abstention supervisor](shelf-abstention-supervisor.md) substitutes a deterministic unit-gain teacher only after the frozen policy abstains. The first transition misses the 1 mm tracking limit at 1.471 mm and exceeds the 100 kPa stress limit at 102.754 kPa. The second transition remains blocked. This does not expand learned policy coverage.

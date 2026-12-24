@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [shelf fallback](docs/physical_ai/shelf-abstention-supervisor.md) supplies a deterministic teacher after abstention. The first transition still fails tracking and stress limits.
+
 The [shelf transfer](docs/physical_ai/arch-choice-shelf-validation.md) passes preparation with the selected short arm, but the frozen policy abstains before its first transition. Shelf is a previously studied synthetic family.
 
 The [two-origin design decision](docs/physical_ai/arch-two-origin-choice.md) selects the short forearm under the fixed frozen-policy protocol. It passes 6/6 goals across the two evaluated placements. Independent validation remains open.
