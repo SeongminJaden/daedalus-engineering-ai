@@ -485,3 +485,7 @@ The [combined offset screen](sequential-combined-detour.md) tests four shoulder�
 ## Local early-waypoint repair
 
 The [local repair screen](sequential-early-waypoint.md) tests three offsets near the parent detour’s failing pose. The best candidate reduces peak overlap to 17.87 mm³ and still fails the sampled clearance condition.
+
+## Automatic local waypoint repair
+
+The [bounded waypoint optimizer](sequential-waypoint-optimizer.md) finds a candidate passing all 570 sampled nonadjacent CAD checks. The route-wide minimum gap is 0.0586 mm. The solver reached its evaluation cap, and dynamics and swept clearance remain open.

@@ -5190,3 +5190,7 @@ The [combined detour screen](sequential-combined-detour.md) checks four paired s
 ### Local early-waypoint repair
 
 The [early-waypoint screen](sequential-early-waypoint.md) adds a knot near the parent’s overlap. All three offsets move or retain interference. The best peak is 17.87 mm³, and no candidate advances to dynamics.
+
+### Automatic local waypoint optimization
+
+The [bounded optimizer](sequential-waypoint-optimizer.md) adjusts the early shoulder and elbow waypoint using a separating-axis surrogate. Exact CAD checks pass 570 sampled nonadjacent pairs. The route minimum is 0.0586 mm at the final IK endpoint. Dynamics and swept clearance remain unassessed.

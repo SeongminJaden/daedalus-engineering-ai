@@ -2100,3 +2100,5 @@ The [detour screen](sequential-waypoint-detour.md) records candidate joint-linea
 The [combined detour archive](sequential-combined-detour.md) preserves four geometric planning candidates and their shared state identities. Keep these path fractions distinct from simulated controller ticks.
 
 The [early-waypoint archive](sequential-early-waypoint.md) preserves the denser local path fractions and ten nonadjacent CAD pairs per state. These are geometric planner observations without execution times.
+
+The [waypoint optimizer archive](sequential-waypoint-optimizer.md) records bounded search evaluations, termination and independent CAD measurements on a denser grid. These geometric planner samples are not simulated episodes.

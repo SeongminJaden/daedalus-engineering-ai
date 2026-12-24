@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [automatic waypoint optimizer](docs/physical_ai/sequential-waypoint-optimizer.md) found a geometric candidate with positive gaps in all 570 sampled nonadjacent CAD checks. The minimum is 0.0586 mm at the final IK endpoint. Dynamics and swept clearance remain unverified.
+
 A [local early-waypoint repair](docs/physical_ai/sequential-early-waypoint.md) reduces the best sampled peak overlap to 17.87 mm³, but all three candidates still intersect. None advances to dynamics.
 
 The [combined detour screen](docs/physical_ai/sequential-combined-detour.md) rejects four shoulder–elbow offset combinations. Each retains sampled stock overlap.
