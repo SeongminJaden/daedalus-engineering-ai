@@ -885,3 +885,7 @@ The [shelf transfer](site-fold-shelf-transfer.md) evaluates one target from a se
 ### Sequential shelf checkpoints
 
 The [handoff experiment](site-fold-shelf-handoff.md) releases only a passing first branch and preserves achieved velocity and reference continuity. The second folded leg misses the 1 mm target by 0.567 mm. The direct branch remains blocked after its first failure.
+
+### Retimed shelf continuation
+
+The [second-leg trial](shelf-second-retime.md) retains the original handoff state, reference knots and failed 6 s control. The revised 7.5 s deadline passes sampled checks while increasing integrated squared torque. It does not establish a minimum duration or hardware feasibility.

@@ -2158,3 +2158,7 @@ The [shelf transfer](site-fold-shelf-transfer.md) pins the registered task and p
 ### Sequential handoff evidence
 
 The [shelf handoff](site-fold-shelf-handoff.md) pins the first-site transfer and registered task, preserving the blocked direct branch and the second-leg tracking failure. The reused synthetic held-out family supplies no learned-policy or hardware evidence.
+
+### Second-leg timing evidence
+
+The [retiming report](shelf-second-retime.md) preserves the prior failed handoff and a compact witness of the revised simulation. The same reused shelf task and design are evaluated. The duration was chosen after the prior failure.

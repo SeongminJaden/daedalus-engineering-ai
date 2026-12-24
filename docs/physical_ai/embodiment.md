@@ -5310,3 +5310,7 @@ The [shelf transfer](site-fold-shelf-transfer.md) applies the fixed short-arm fo
 ### Sequential shelf handoff
 
 The [two-site handoff](site-fold-shelf-handoff.md) carries the achieved joint state and velocity into the second shelf leg. The fold passes the first site at 3 s and misses the second by 1.567 mm at 6 s. Clipping, beam and sampled stock checks pass on the second leg.
+
+### Second-leg retiming
+
+The [retimed continuation](shelf-second-retime.md) preserves the achieved first-site state and changes only the second leg from 3 to 4.5 s. The second target passes at 7.5 s with 0.652 mm error. At the old 6 s deadline the error is 102.227 mm. This is an exploratory schedule change.

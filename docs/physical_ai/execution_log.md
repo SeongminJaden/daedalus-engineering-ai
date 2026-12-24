@@ -20680,3 +20680,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two focused tests passed, including state continuity, independent command reconstruction, terminal FK and a CAD witness. Archive SHA-256 `860bd00e43f9a467d975ec1ca7ae054fb57c1f8f49d1b5b81180dd8e7104a964`.
 - No policy inference, complete shelf route, continuous clearance or hardware performance was assessed.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Retimed second shelf leg
+
+- Compared one exploratory 4.5 s second leg with the failed 3 s control, preserving the achieved first-site state and reference knots. The first checkpoint remains at 3 s.
+- The second target passed at 0.652 mm at 7.5 s. At the original 6 s deadline error was 102.227 mm. The control finished at 1.567 mm.
+- Both had zero clipped updates and 3.403 N·m peak requested torque. The retimed stress and displacement peaked at 94.818 kPa and 0.3123 µm. Minimum sampled stock gap was 50.425 mm.
+- Integrated squared torque increased from 37.907 to 56.871 N²·m²·s. No full route, continuous clearance, policy adaptation or hardware qualification was established.
+- Two tests passed, including FK and beam reconstruction. Archive SHA-256 `5d3e51757b2bf7d2771e99d2fcc58fef5a3a7e18643d0083ec9b7ad4e9a043de`.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
