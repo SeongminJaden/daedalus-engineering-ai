@@ -2210,3 +2210,7 @@ The [preparation record](shelf-clone-preparation.md) retains 107 earlier rejecte
 ### Preparation waypoint evidence
 
 The [waypoint screen](shelf-clone-preparation-vias.md) preserves three archived phase endpoints, velocities, sampled static demands and collision witnesses. The 65-position paths are geometric interpolations, with no new policy training or dynamic rollout.
+
+### Midpoint search evidence
+
+The [midpoint search](shelf-clone-midpoint-search.md) preserves all six candidate paths, 65 samples each, with failed constraints and stock witnesses. The exploratory geometric paths add no policy training or hardware data.

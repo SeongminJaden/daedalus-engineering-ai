@@ -5362,3 +5362,7 @@ The [preparation study](shelf-clone-preparation.md) connects the first staticall
 ### Archived waypoint preparation screen
 
 The [three-waypoint study](shelf-clone-preparation-vias.md) connects archived phase endpoints to the selected nominal shelf posture. All three first segments pass static checks. The second segments have 12, 12 and 11 sampled base–forearm overlaps. Other paths and dynamic handoffs remain unassessed.
+
+### Single-joint midpoint detours
+
+The [midpoint search](shelf-clone-midpoint-search.md) tests six ±0.25 rad offsets on base yaw, shoulder and elbow. Every path has sampled stock overlap. Negative shoulder and elbow offsets also exceed the static stress cap. No candidate is selected or dynamically qualified.

@@ -20792,3 +20792,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All travel and static load checks passed. Peak holding torque was 3.976 N·m, stress 99.949 kPa and displacement 0.408 µm. No candidate qualified. No dynamic handoff or continuous clearance was assessed.
 - Two focused tests passed, including source hash validation and an independent interior CAD and torque witness. Archive SHA-256 `ddbf171c4c7062ff2df9797041ff7bb8f03ebec14668f239244fda39f33831b7`.
 - WEB session remained expired, guide and organizer mail reviewed with no matching replies. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Single-joint midpoint detour search
+
+- Tested six predeclared ±0.25 rad offsets on base yaw, shoulder and elbow at the arithmetic midpoint of the same nominal preparation connection. Each path had 65 samples under a 125 g static load.
+- Base-yaw offsets had 21 stock failures each, shoulder offsets 6 and 13, and elbow offsets 10 and 31. Negative shoulder and elbow also exceeded 100 kPa at 52 samples each, peaking at 104.432 kPa.
+- All travel, holding and displacement checks passed. No path qualified. This finite geometric search does not establish global infeasibility or dynamic handoff.
+- Three focused tests passed, including independent midpoint CAD and torque reconstruction and incomplete-candidate rejection. Archive SHA-256 `27ad3cf94fab73d41910aaab06871d2b259b7546aaec0b77c1b4ac85f40a8efb`.
+- WEB session remained expired, guide and organizer mail reviewed with no matching replies. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

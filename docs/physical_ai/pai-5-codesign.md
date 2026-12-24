@@ -613,3 +613,7 @@ The [joint-linear screen](shelf-clone-preparation.md) rejects one connection bet
 ### Archived waypoint alternatives
 
 The [three registered vias](shelf-clone-preparation-vias.md) all fail the stock screen on the second connection despite passing static load and travel limits. This rejects the sampled paths. A timed, clearance-preserving preparation remains unverified.
+
+### Bounded midpoint search
+
+The [six-offset search](shelf-clone-midpoint-search.md) rejects every candidate on sampled stock overlap. The negative shoulder offset has six stock failures and 52 stress failures. Other paths and dynamic handoff remain unassessed.
