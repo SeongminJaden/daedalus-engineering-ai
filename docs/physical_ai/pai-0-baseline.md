@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [sequential augmentation](sequential-policy-augmentation.md) passed both waypoints on a new synthetic route. The original policy abstained before movement, so its tracking remains unassessed.
+
 The [sequential task](sequential-policy-task.md) leaves both arms unassessed after first-waypoint support abstention. A separate software control exercises two real simulated legs.
 
 The [v2 numeric controls](length-noise-controls-v2.md) close the v1 load-evidence gap. Both clean and signed-noise calibration pass all registered numeric limits; nominal geometry passes 1/4.

@@ -20349,3 +20349,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both short and nominal policies abstained on the first predeclared request. Their maximum signed hull distances were +1.610 and +1.961 mm. No servo command or load result was produced for the authored route.
 - A separate test-only command oracle exercised two real simulated legs and verified nonzero velocity handoff. It is excluded from learned-policy results. Seven focused tests passed. Report SHA-256 `2a5ef9b824af3b4daaca97bf7762881658c05ba73d799457be2cb2bbb33f8405`.
 - The WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Sequential training augmentation
+
+- Added eight synthetic teacher-labeled short-arm displacement lessons at distinct training poses. The adapter fits a ridge residual and expands its training hull before evaluating a separately authored two-waypoint task. The previous blocked route remains development evidence.
+- The original policy abstained at waypoint one and produced no motion. The augmented policy completed both legs with 0.391241 and 0.124173 mm terminal errors, no clipping or stops, and sampled stress of 75.591 and 73.443 kPa. The actual joint position and velocity carry across the waypoint boundary.
+- Both weights and support changed. This single synthetic route does not establish generalization or hardware performance. Eleven focused and related tests passed. Task SHA-256 `48deb2979ea563a984935b828738d265770bbdbc2954fd9920bf583be9ebef57`, model SHA-256 `453b8e4a478dc2b9f0af1c5634757ca5c6ebc0186112153a8af9434141102c3b`, report SHA-256 `2b2236a8eb66b160bb221da1ced9dd278a10256a3e6786b3290a28447ba02f12`.
+- The WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
