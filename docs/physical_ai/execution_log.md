@@ -20899,3 +20899,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two focused tests passed and byte-exact regeneration was verified. Archive SHA-256: `3b6a2faae88e64786c8d7780c1fcba40736467990de5e6d39d1843b805a52a68`.
 - The prior policy passes remain conditional on prescribed starts. Alternative preparation paths, dynamics and hardware remain unassessed.
 - WEB and issue reporting remain blocked by expired authentication. Organizer mail search returned no matches. APP approval and live balance remain unverified. No chargeable operation or cloud action was started.
+
+## 2026-12-25 — Arch preparation waypoint controls
+
+- Tested two opposite shoulder/elbow offsets at the midpoint for each design, with 16 intervals per leg. Both retain the failed initial rest posture.
+- Excluding endpoints, the straight path and both detours exceed the stress cap at 18/31 short-arm and 24/31 nominal-arm samples. The negative shoulder offset reduces holding violations from 8 to 5 and 22 to 20 respectively.
+- All sampled stock pairs have positive gaps and joint travel passes. The detours do not qualify. Static samples do not establish dynamic execution or continuous clearance.
+- Two focused tests and exact regeneration passed. Archive SHA-256: `6f7d0b8c369be4bde582152a80336474bd74271bd7924a63cefa7db2b826d170`.
+- WEB authentication remains expired. Organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.

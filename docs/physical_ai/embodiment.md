@@ -5414,3 +5414,7 @@ The [paired arch trial](arch-residual-morphology.md) passes three sampled goals 
 ### Arch start preparation
 
 The [preparation screen](arch-residual-preparation.md) rejects the straight joint-space path for both forearms under static load limits. The earlier arch policy passes remain conditional on the prescribed starts. Alternative paths and dynamic preparation remain unassessed.
+
+### Arch preparation detours
+
+The [two-waypoint comparison](arch-preparation-waypoints.md) tests opposite shoulder/elbow offsets on both designs. Neither removes the static stress violations. The lower-torque detour still fails the interior stress screen.
