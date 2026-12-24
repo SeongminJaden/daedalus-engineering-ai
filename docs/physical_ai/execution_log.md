@@ -20815,3 +20815,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The no-improvement rule stopped the search after four new edges and 62 of 128 allowed new pose evaluations. Of those poses, 28 exceeded stress and 21 had stock interference. No complete sampled route qualified.
 - Two focused tests passed, including budget, lineage, sample hashes and independent CAD and torque checks. Archive SHA-256 `d9368bb667f1042195819b62f6a92cd0e887937189ddec082db243323bf34871`. Continuous clearance and dynamic handoff remain unassessed.
 - WEB session remained expired and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Paired shelf morphology decision
+
+- Screened archived frozen-policy executions for the 145.462 and 165.462 mm forearms under common-joint and matched-TCP initialization. The short control is shared and counted once.
+- The short arm alone passed all three goals. Worst goal error was 0.821 mm, peak requested torque 3.957 N·m, stress 96.970 kPa, displacement 0.321 µm and minimum sampled gap 11.846 mm.
+- The nominal common-start branch abstained. Its matched-TCP branch missed the first goal by 68.010 mm, requested 5.635 N·m, exceeded the stress cap and overlapped stock. Later goals remain blocked.
+- Three focused tests passed, including exact reproduction, threshold boundaries, missing evidence and lineage mismatch. Archive SHA-256 `e136607dee330c36ca44fbc1e433c92e1dc221d2b24984387382fd580537346e`.
+- The decision covers reused synthetic simulations from prescribed starts. Preparation, continuous clearance and hardware qualification remain unassessed.
+- WEB session remained expired, guide and organizer mail reviewed with no matching replies. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

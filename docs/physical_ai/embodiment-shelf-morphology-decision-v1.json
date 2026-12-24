@@ -1,0 +1,310 @@
+{
+  "common_seed_rad": [
+    0.02,
+    -0.48,
+    0.98,
+    0.0,
+    -0.5,
+    0.01
+  ],
+  "controller_hz": 32,
+  "deadlines_s": [
+    3.0,
+    7.5,
+    12.0
+  ],
+  "designs": [
+    {
+      "design": "short",
+      "design_sha256": "9a46f3f6acc490fc0c2fe29e647a7326fdcd4f18df759e3bb06df6e732d10409",
+      "eligible": true,
+      "protocols": {
+        "common_joint": "short_control",
+        "matched_tcp": "short_control"
+      }
+    },
+    {
+      "design": "nominal",
+      "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+      "eligible": false,
+      "protocols": {
+        "common_joint": "nominal_joint_start",
+        "matched_tcp": "nominal_tcp_start"
+      }
+    }
+  ],
+  "eligible": [
+    "short"
+  ],
+  "hardware_qualification": null,
+  "kd": 12.0,
+  "kp": 36.0,
+  "matching_residual_m": 4.481438129458163e-06,
+  "outcomes": {
+    "nominal_joint_start": {
+      "eligible": false,
+      "rows": [
+        {
+          "absolute_deadline_s": 3.0,
+          "checks": null,
+          "goal_m": [
+            0.48,
+            0.17,
+            -0.04
+          ],
+          "issued": false,
+          "metrics": null,
+          "reasons": [
+            "abstained"
+          ],
+          "site": 0,
+          "source_status": "abstained",
+          "trace_sha256": null
+        },
+        {
+          "absolute_deadline_s": 7.5,
+          "checks": null,
+          "goal_m": [
+            0.48,
+            0.22,
+            -0.04
+          ],
+          "issued": false,
+          "metrics": null,
+          "reasons": [
+            "blocked_by_predecessor"
+          ],
+          "site": 1,
+          "source_status": "blocked_by_predecessor",
+          "trace_sha256": null
+        },
+        {
+          "absolute_deadline_s": 12.0,
+          "checks": null,
+          "goal_m": [
+            0.51,
+            0.24,
+            -0.02
+          ],
+          "issued": false,
+          "metrics": null,
+          "reasons": [
+            "blocked_by_predecessor"
+          ],
+          "site": 2,
+          "source_status": "blocked_by_predecessor",
+          "trace_sha256": null
+        }
+      ]
+    },
+    "nominal_tcp_start": {
+      "eligible": false,
+      "rows": [
+        {
+          "absolute_deadline_s": 3.0,
+          "checks": {
+            "completed": true,
+            "min_gap_mm": false,
+            "requested_torque_nm": false,
+            "source_pass": false,
+            "stock_clear": false,
+            "stock_coverage": true,
+            "stress_pa": false,
+            "task_error_m": false,
+            "tip_displacement_m": true,
+            "unclipped": false
+          },
+          "goal_m": [
+            0.48,
+            0.17,
+            -0.04
+          ],
+          "issued": true,
+          "metrics": {
+            "min_gap_mm": 0.0,
+            "requested_torque_nm": 5.635075316978571,
+            "stress_pa": 104442.35426563518,
+            "task_error_m": 0.06800959263890888,
+            "tip_displacement_m": 4.284100502536949e-07
+          },
+          "reasons": [
+            "task_error_m",
+            "requested_torque_nm",
+            "stress_pa",
+            "min_gap_mm",
+            "source_pass",
+            "unclipped",
+            "stock_clear"
+          ],
+          "site": 0,
+          "source_status": "failed",
+          "trace_sha256": "f687bed8b8486ef633dcb280f49412f073aa2bd9e68dc3369ea428662563b3b3"
+        },
+        {
+          "absolute_deadline_s": 7.5,
+          "checks": null,
+          "goal_m": [
+            0.48,
+            0.22,
+            -0.04
+          ],
+          "issued": false,
+          "metrics": null,
+          "reasons": [
+            "blocked_by_predecessor"
+          ],
+          "site": 1,
+          "source_status": "blocked_by_predecessor",
+          "trace_sha256": null
+        },
+        {
+          "absolute_deadline_s": 12.0,
+          "checks": null,
+          "goal_m": [
+            0.51,
+            0.24,
+            -0.02
+          ],
+          "issued": false,
+          "metrics": null,
+          "reasons": [
+            "blocked_by_predecessor"
+          ],
+          "site": 2,
+          "source_status": "blocked_by_predecessor",
+          "trace_sha256": null
+        }
+      ]
+    },
+    "short_control": {
+      "eligible": true,
+      "rows": [
+        {
+          "absolute_deadline_s": 3.0,
+          "checks": {
+            "completed": true,
+            "min_gap_mm": true,
+            "requested_torque_nm": true,
+            "source_pass": true,
+            "stock_clear": true,
+            "stock_coverage": true,
+            "stress_pa": true,
+            "task_error_m": true,
+            "tip_displacement_m": true,
+            "unclipped": true
+          },
+          "goal_m": [
+            0.48,
+            0.17,
+            -0.04
+          ],
+          "issued": true,
+          "metrics": {
+            "min_gap_mm": 11.84630658,
+            "requested_torque_nm": 3.957449966957051,
+            "stress_pa": 95039.48330286505,
+            "task_error_m": 0.0008206847760404039,
+            "tip_displacement_m": 3.066706149095928e-07
+          },
+          "reasons": [],
+          "site": 0,
+          "source_status": "passed",
+          "trace_sha256": "282baaf512651d431b889c8473d893ba1c247bbd7ea0023a20c100559608ceea"
+        },
+        {
+          "absolute_deadline_s": 7.5,
+          "checks": {
+            "completed": true,
+            "min_gap_mm": true,
+            "requested_torque_nm": true,
+            "source_pass": true,
+            "stock_clear": true,
+            "stock_coverage": true,
+            "stress_pa": true,
+            "task_error_m": true,
+            "tip_displacement_m": true,
+            "unclipped": true
+          },
+          "goal_m": [
+            0.48,
+            0.22,
+            -0.04
+          ],
+          "issued": true,
+          "metrics": {
+            "min_gap_mm": 50.42593617,
+            "requested_torque_nm": 3.402930679813159,
+            "stress_pa": 94817.93980070064,
+            "task_error_m": 0.0006540479507559133,
+            "tip_displacement_m": 3.1231051144820883e-07
+          },
+          "reasons": [],
+          "site": 1,
+          "source_status": "passed",
+          "trace_sha256": "d48e7807cc2479fdbf5c525421455f32f980147072daf8df156d6381ceda4cf4"
+        },
+        {
+          "absolute_deadline_s": 12.0,
+          "checks": {
+            "completed": true,
+            "min_gap_mm": true,
+            "requested_torque_nm": true,
+            "source_pass": true,
+            "stock_clear": true,
+            "stock_coverage": true,
+            "stress_pa": true,
+            "task_error_m": true,
+            "tip_displacement_m": true,
+            "unclipped": true
+          },
+          "goal_m": [
+            0.51,
+            0.24,
+            -0.02
+          ],
+          "issued": true,
+          "metrics": {
+            "min_gap_mm": 52.68141178,
+            "requested_torque_nm": 3.4897859995576495,
+            "stress_pa": 96969.77655493846,
+            "task_error_m": 0.0005988919411418543,
+            "tip_displacement_m": 3.2069047646765057e-07
+          },
+          "reasons": [],
+          "site": 2,
+          "source_status": "passed",
+          "trace_sha256": "3ac126942edbc376a7b78352a27e82dc551bf98164a706ee0221407a4766264c"
+        }
+      ]
+    }
+  },
+  "payload_kg": 0.125,
+  "plant_hz": 256,
+  "policy_sha256": "e85c8ab1347ea770648c688595ef6e3cc77c60be2af76e0a280e5a96070c8b40",
+  "preparation_feasibility": null,
+  "schema": "daedalus.shelf_morphology_decision.v1",
+  "scope": "Observed three-site shelf execution from prescribed starts",
+  "screen_limits": {
+    "min_gap_mm": 0.0,
+    "requested_torque_nm": 4.0,
+    "stress_pa": 100000.0,
+    "task_error_m": 0.001,
+    "tip_displacement_m": 5e-07
+  },
+  "simulation_limits": {
+    "displacement_limit_m": 5e-07,
+    "goal_limit_m": 0.001,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4
+  },
+  "sole_eligible": "short",
+  "source_record_id": "ddc6c0c4d36082f217ec9991e1540dc6532592c51d86c25fe74124af9db91c4b",
+  "source_task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087",
+  "sources": {
+    "embodiment-shelf-clone-matched-start-v1.json": "6229e159501bc1b89eb1137ab791bc32c985db60831b2f3c4b79e340d5396c5d",
+    "embodiment-shelf-clone-morphology-v1.json": "c3b8535838c61e12b5a611eb1837464d2569dee7cc223fd84bdd88cfc3b63993",
+    "embodiment-shelf-clone-sequence-v1.json": "35c4d5539a5cc525221f529fd4f8cd0c02ae2faa07c3546284769bc165d3cbcc"
+  },
+  "split": "held_out",
+  "task": "shelf_lift"
+}

@@ -5374,3 +5374,7 @@ The [coupled-joint graph](shelf-preparation-graph.md) checks 15 edges across two
 ### Bounded local preparation repair
 
 The [local repair](shelf-preparation-local-repair.md) inserts coupled shoulder/elbow waypoints in the best failed graph route. Both proposals increase the number of rejected edges, so the search stops. No dynamic path is qualified.
+
+### Paired shelf morphology decision
+
+The [decision consumer](shelf-morphology-decision.md) screens the two forearms under common-joint and matched-TCP starts using archived frozen-policy simulations. Only the short arm passes all registered goals and physical screens. The nominal arm abstains or fails its first goal. Preparation and hardware remain unassessed.

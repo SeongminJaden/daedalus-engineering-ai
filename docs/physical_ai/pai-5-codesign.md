@@ -625,3 +625,7 @@ The [two-layer graph](shelf-preparation-graph.md) finds four passing edges among
 ### Bounded local repair
 
 The [local repair](shelf-preparation-local-repair.md) stops after two unsuccessful waypoint proposals. The best original route retains one rejected edge. Further paths and dynamic handoffs remain unassessed.
+
+### Paired morphology decision
+
+The [shelf decision](shelf-morphology-decision.md) combines task error, requested torque, beam limits, stock clearance and complete execution evidence. The short forearm alone qualifies under the specified screens. The nominal arm's alternative static posture does not establish a prepared or successful rollout.

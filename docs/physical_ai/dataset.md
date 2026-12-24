@@ -2222,3 +2222,7 @@ The [preparation graph](shelf-preparation-graph.md) retains all edge samples, po
 ### Local repair evidence
 
 The [repair archive](shelf-preparation-local-repair.md) links new static/CAD samples to the pinned graph, retaining both rejected proposals and the search budget. It contains no new training or hardware observations.
+
+### Paired morphology decision evidence
+
+The [shelf decision](shelf-morphology-decision.md) links three archived executions to two designs and two initialization protocols. The short-arm execution is shared across protocols and counted once. No training data or new rollout is added.

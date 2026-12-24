@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [paired morphology decision](docs/physical_ai/shelf-morphology-decision.md) selects the short forearm under the registered shelf simulation limits. The nominal arm abstains or fails depending on initialization. Preparation and hardware qualification remain unassessed.
+
 A [bounded local repair](docs/physical_ai/shelf-preparation-local-repair.md) tries two repairs to the best failed graph route. Neither passes, and the planner stops under its no-improvement rule after 62 new pose checks. Dynamic execution remains unassessed.
 
 A [layered preparation graph](docs/physical_ai/shelf-preparation-graph.md) evaluates 15 coupled-joint edges. Four pass, but none of nine full routes connects the nominal start and shelf posture. Dynamic preparation remains unassessed.
