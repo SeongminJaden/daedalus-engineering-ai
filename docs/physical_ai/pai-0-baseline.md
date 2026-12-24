@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [schedule mitigation](short-length-schedule.md) passes six of six sampled cases at 625 ms, compared with five at 500 ms. It is an exploratory two-schedule comparison.
+
 The [length transfer](short-length-transfer.md) finds that a +0.5 mm forearm perturbation misses the first goal at 1.0112 mm. The nominal short arm passes both goals.
 
 The [factorial transfer study](design-support-factorial.md) shows the short arm passes both goals in three of four start/goal cells. The new start with original goals contains an abstention.

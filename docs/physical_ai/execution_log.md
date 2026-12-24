@@ -20282,3 +20282,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - First-goal errors were 0.984503, 0.997823 and 1.011161 mm respectively. Second-goal errors were 0.691784, 0.704841 and 0.717916 mm. All six commands passed static and sampled structural checks without clipping or stops. The +0.5 mm case missed the first tracking limit.
 - The experiment assumes known geometry and evaluates three illustrative lengths at one start and 256 Hz. It provides no production tolerance, interval-wide or hardware guarantee. Three focused tests passed. Report SHA-256 `18adbc6e9d12328d7a7a7ddcc936626e45f9695ed68673e2fee7639ce3a8a8e0`.
 - Public tester guidance and approval mail were reviewed. The WEB session remains expired; authenticated jobs and issue replies were not refreshed. No new APP approval, upload, charge or cloud operation was verified.
+
+## 2026-12-24 — Retiming for sampled forearm deviations
+
+- After the +0.5 mm failure, tested one alternative 625 ms schedule on the same three lengths and two goals. The frozen commands and IK endpoints remain fixed. The reference velocity scales by 0.8 and acceleration by 0.64. Controller and plant remain at 32 and 256 Hz.
+- All six runs passed at 625 ms, compared with five at 500 ms. The +0.5 mm first-goal error fell from 1.011161 to 0.725085 mm. Peak sampled stress and displacement were 75.169 kPa and 0.2339 µm. No run clipped or stopped.
+- The 625 ms schedule is the shortest passing choice among the two tested schedules. The mitigation was selected after observing the failure, and intermediate lengths and durations remain untested. Three focused tests passed. Report SHA-256 `75279e83c7bb136b3ccda658683a7bca6123746f024caeb50c61109569a7ef67`.
+- The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
