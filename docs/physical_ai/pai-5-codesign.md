@@ -557,3 +557,7 @@ A [20 mm shorter arm](detour-short-loaded.md) reduces first-leg stress and torqu
 ## Position-preserving posture study
 
 A [bounded local posture adjustment](detour-posture.md) improves the worst short-arm gravity-stress pose’s maximum static demand ratio from 0.980924 to 0.975985. The original pose already passed static screens. A connected, dynamically feasible route remains unverified.
+
+## Loaded nominal posture search
+
+The [bounded static search](nominal-loaded-posture.md) lowers worst-pose demand from 1.08465 to 1.03068. None of 12 trials meets all limits. The best tested posture still exceeds stress and torque limits, and no transition was evaluated.

@@ -5262,3 +5262,7 @@ The [short-arm loaded comparison](detour-short-loaded.md) pairs design-specific 
 ### Position-preserving posture adjustment
 
 The [local posture study](detour-posture.md) selects the highest gravity-stress pose on the short loaded route. A bounded translational-nullspace search reduces the maximum static demand ratio from 0.980924 to 0.975985 while preserving TCP position within 2.83 nm. Stress falls from 98.092 to 97.509 kPa; holding torque rises from 3.8513 to 3.9039 N·m. The minimum sampled nonadjacent gap rises from 18.521 to 26.433 mm. The original pose already passed static limits. This single posture does not establish a feasible transition or route.
+
+### Loaded nominal posture search
+
+The [nominal posture search](nominal-loaded-posture.md) selects the highest normalized static demand from 149 saved poses. At tick 34, eight accepted position-preserving adjustments reduce the maximum ratio from 1.08465 to 1.03068. Root stress falls to 103.068 kPa, while torque rises to 4.10763 N·m. Both remain over their limits. Positive stock gaps at the final posture do not establish a connecting route.

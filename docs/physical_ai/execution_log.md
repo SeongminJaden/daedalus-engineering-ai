@@ -20576,3 +20576,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Static tip displacement fell from 0.32449 to 0.32094 µm. Minimum sampled nonadjacent gap rose from 18.521 to 26.433 mm. Three further projected trials yielded no admissible improvement.
 - This local posture result provides no transition or dynamic route guarantee. Four focused tests passed. Archive SHA-256 `6f9711cab4c1b461f02a9980ee3c3d0b31798235be50bec643c379dc414cda39`.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Loaded nominal posture search
+
+- Selected tick 34 (1.0625 s), the highest normalized gravity demand among 149 saved nominal 125 g poses. Ran a bounded position-preserving nullspace search with eight iterations.
+- Eight of 12 trials were accepted. Maximum demand ratio fell from 1.08465 to 1.03068. Root stress fell from 108.465 to 103.068 kPa and displacement from 0.45405 to 0.42296 µm. Holding torque rose from 3.72515 to 4.10763 N·m.
+- The final minimum nonadjacent gap was 27.849 mm. No tested posture passed all limits. The result applies to one position and does not establish global infeasibility or a dynamic route.
+- Three focused tests passed, including archive regeneration and independent torque, beam and CAD checks. Archive SHA-256 `e7e6bfc8eddd5abfdd367a51782fc80aa162e897576b54ae28a37ded8dd43775`.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

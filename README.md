@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [loaded nominal posture search](docs/physical_ai/nominal-loaded-posture.md) reduces the worst sampled static demand ratio from 1.08465 to 1.03068 at a fixed TCP position. Stress and torque still exceed limits.
+
 A [position-preserving posture study](docs/physical_ai/detour-posture.md) improves the worst gravity-stress pose of the short loaded arm. The static objective falls from 0.9809 to 0.9760, trading a small torque increase for lower stress and greater sampled clearance. No trajectory was validated.
 
 A [20 mm shorter forearm trial](docs/physical_ai/detour-short-loaded.md) reduces loaded stress and torque but still fails the full 125 g route: 108.709 kPa, nine clipped commands and three overlapping stock samples.
