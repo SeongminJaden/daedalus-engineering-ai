@@ -435,3 +435,8 @@ The same six retargeted inspection-stair schedules were checked at 101 points pe
 ### Frozen clone feedback on an authorized development demonstration
 
 A pinned 3×3 Cartesian behavior-clone checkpoint and gain-one synthetic teacher were run at 50 ms updates on the permitted inspection-stair development demo. Each step queried the policy at the achieved tool position and retargeted the requested Cartesian command with IK and a 1 rad/s per-joint cap. Across all three forearm designs, both policies pass the final 5 mm goal criterion, while missing intermediate 5 mm checks on 14/28, 19/28 and 20/28 samples (short, nominal and long). All 168 states pass modeled joint-limit and illustrative 10 N·m static gravity screens. The clone’s 83/84 input displacements fall outside its training hull. This is a synthetic development rollout with no inertial/actuator plant and is not held-out policy generalization; it identifies a terminal-success and training-domain limitation. See [the trace archive](embodiment-demo-clone-rollout-v1.json).
+
+
+### Base-section mass and sampled-clearance grid
+
+The handoff short arm now has a finite 5 × 3 base-section screen. Across existing stock widths and previously modeled heights, the lowest-mass candidate passing every saved-pose nonadjacent stock check is 90 × 150 mm (0.9315 kg). The next passing candidate is 90 × 171.5625 mm (1.018828 kg). Narrower sections fail this collision screen. The result does not certify continuous clearance, mounting, structural strength, or manufacturing tolerance; see the [paired records and limitations](embodiment.md#finite-base-section-grid-on-the-saved-handoff-poses).

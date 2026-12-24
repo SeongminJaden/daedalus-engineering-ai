@@ -49,6 +49,8 @@ A follow-up [sampled stock-clearance screen](docs/physical_ai/embodiment.md#samp
 
 A [base-section repair screen](docs/physical_ai/embodiment.md#base-section-repair-on-the-saved-handoff-poses) tests two previously modeled base heights on the same saved poses. Both larger sections clear the short arm at all sampled poses, adding 0.243 kg or 0.330 kg; nominal and long designs still intersect. These are finite bare-stock checks, not swept clearance or a qualified assembly.
 
+A [finite base-section grid](docs/physical_ai/embodiment.md#finite-base-section-grid-on-the-saved-handoff-poses) compares 15 width/height pairs against the same short-arm states. Only 90 × 150 mm and 90 × 171.5625 mm pass the sampled nonadjacent stock check; the lightest passing grid point is 0.9315 kg. This is a discrete bare-stock result, not a global optimum or continuous-clearance proof.
+
 A finite [IK seed sensitivity study](docs/physical_ai/embodiment.md#seed-sensitivity-of-independent-cartesian-ik) varies one joint at a time by ±0.05 rad across the same targets. All 39 reachable cases stay within the 1 mm screen, while every repeated outside-reach control remains refused. This measures solver-initialization sensitivity for one synthetic arm, not learned-policy or population robustness.
 
 Those accepted postures now carry a [matched gravity-only load screen](docs/physical_ai/embodiment.md#gravity-holding-demand-across-ik-seeds). The shoulder remains the peak joint, with up to 0.034692 N·m variation among seeds for a fixed target. No payload or actuator rating is included.
