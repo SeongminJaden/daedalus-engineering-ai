@@ -4955,3 +4955,16 @@ This is an unloaded synthetic plant replay, not policy inference, a hardware res
 The [paired CAD archive](embodiment-demo-handoff-feedback-stock-v1.json) reconstructs all six hollow link blanks at the 22 saved 20 Hz states for each branch and base height, and compares them to the kinematic reference joints at matching ticks. All 15 stock pairs are measured with OpenCascade. At the repaired 90 × 150 mm base, every nonadjacent pair remains separated at all 22 samples on clone and teacher branches. The minimum gap rises from 0.662379 mm on the kinematic references to 0.788294 mm and 0.788276 mm, respectively, at 0.35 s. The archived 90 × 90 mm control still intersects the forearm at ticks 9–27 (19/22) on both branches.
 
 The improved global minimum does not mean every local gap improved. At 0.75 s the achieved-state minimum is 1.2870 mm smaller for clone and 1.2847 mm smaller for teacher than the paired kinematic minimum, while still positive. Adjacent stock contacts remain. The postprocessed intersections did not feed back into the contact-free plant. Only the 50 ms controller knots are checked; the 400 Hz substeps, between-knot sweep, fixtures, mounts, floor and hardware remain unassessed. Reproduce with `python -m projects.manipulator.embodiment_demo_handoff_feedback_stock`; see the [method](demo-handoff-feedback-stock-method.md), [tests](../../tests/test_embodiment_demo_handoff_feedback_stock.py) and complete archive. SHA-256: `5c2d98cb24a697ad84c9d93244719f6cb408528977be5675d8f7cb329eccbe81`.
+
+
+### Plant-step refinement for the repaired-base comparison
+
+The [refinement archive](embodiment-demo-handoff-feedback-refinement-v1.json) reuses the 400 Hz controls and recomputes the same four fixed-controller runs at 800 and 1600 Hz. The command clock, 20 Hz feedback gains, torque clamp, start states, references, payload and geometry remain unchanged; only explicit-midpoint plant substeps change.
+
+| Plant rate | Clone terminal-error change, repaired − original (µm) | Teacher terminal-error change, repaired − original (µm) |
+|---|---:|---:|
+| 400 Hz | +7.96824 | +7.96238 |
+| 800 Hz | +7.90633 | +7.90043 |
+| 1600 Hz | +7.89056 | +7.88464 |
+
+Between 800 and 1600 Hz the paired effect changes by less than 0.016 µm; individual terminal errors change by at most 0.159 µm. At matched command times the largest applied-torque change is 0.00000461 N·m. All 12 traces finish without clipping or joint stops. The error increase remains about 8 µm on the tested plant grids, but the fixed 20 Hz controller and finite-difference reference derivatives are not refined. This is numerical consistency for an unloaded synthetic model, not physical accuracy or a continuous-time bound. The 117.493 mm initial target error remains the largest recorded error. Reproduce with `python -m projects.manipulator.embodiment_demo_handoff_feedback_refinement`; see the [method](demo-handoff-feedback-refinement-method.md), [tests](../../tests/test_embodiment_demo_handoff_feedback_refinement.py) and complete archive. SHA-256: `ad5f882fc9e4b7201da7256fc4e0e79ef90967fbdc258fdcdda55bd15f2b9568`.

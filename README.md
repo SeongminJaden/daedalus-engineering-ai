@@ -59,6 +59,8 @@ A follow-up [fixed-controller plant replay](docs/physical_ai/embodiment.md#fixed
 
 The [dynamic-state stock check](docs/physical_ai/embodiment.md#stock-clearance-at-simulated-feedback-states) measures all 15 link pairs at the saved feedback knots. The 150 mm base clears every sampled nonadjacent pair on both branches; the 90 mm control intersects the forearm at 19/22 samples. Some local clearances shrink despite a higher global minimum. Between-knot motion and contact dynamics remain open.
 
+A [plant-step refinement](docs/physical_ai/embodiment.md#plant-step-refinement-for-the-repaired-base-comparison) preserves the 20 Hz controller while refining plant integration from 400 to 1600 Hz. The paired base effect remains about 7.9 µm, changing by less than 0.016 µm on the last refinement. This checks the tested numerical grid, not real-robot tracking or continuous-time error.
+
 A finite [IK seed sensitivity study](docs/physical_ai/embodiment.md#seed-sensitivity-of-independent-cartesian-ik) varies one joint at a time by ±0.05 rad across the same targets. All 39 reachable cases stay within the 1 mm screen, while every repeated outside-reach control remains refused. This measures solver-initialization sensitivity for one synthetic arm, not learned-policy or population robustness.
 
 Those accepted postures now carry a [matched gravity-only load screen](docs/physical_ai/embodiment.md#gravity-holding-demand-across-ik-seeds). The shoulder remains the peak joint, with up to 0.034692 N·m variation among seeds for a fixed target. No payload or actuator rating is included.
