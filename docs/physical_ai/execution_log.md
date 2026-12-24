@@ -20170,3 +20170,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The teacher reaches 12/12 goals in both conditions. All 12 preparations converge within 0.00537 mm. The clone abstains on all 24 requests. Per-request maximum signed facet violations range from 18.690 to 79.757 mm directly and 1.736 to 1.739 mm after preparation.
 - Task coordinates are authored independently of model geometry and training features. These are static synthetic development results, with no physical motion or held-out generalization claim. Three focused tests passed. Task SHA-256 `e355bd60c510c52ab506703400f57b3745eef650afc604a8c5dd9e5420ee082b`. Report SHA-256 `619e4e5cbfb7dffa1bb514c7d3d5ee0d33aabef0f6aa74582269a5d60a0aebbc`.
 - Official WEB and APP guidance was reviewed. Read-only WEB checks found the same drafts and 19 issue reports without a new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Bounded intermediate-goal supervisor
+
+- Added a deterministic supervisor that proposes a training displacement only when its predicted endpoint improves distance to the unchanged panel goal. All requests still pass through the original gate, and any issued command uses position IK.
+- At all twelve prepared panel states, the nearest recorded displacement predicts 6.995–7.000 mm of error versus 5.000–5.005 mm initially. No improving command is proposed. The teacher reached all twelve from these states in the parent study.
+- An isolated 16 mm software control exercises a gated intermediate action and IK. It is excluded from the panel results. No weights were fitted or changed. This finite development test does not establish impossibility for other supervisors.
+- Three focused tests passed. Rule SHA-256 `7790c7f7fd02595c8accdc684710fda21784e88d438dbdbf5640dd4d8912bb0c`. Report SHA-256 `d7d0afe6ba1a40b5f37233a488275eee1a78d1d4014c42b65b84474c4372d609`.
+- Official WEB and APP guidance was reviewed. Read-only WEB checks found the same drafts and 19 issue reports without a new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.

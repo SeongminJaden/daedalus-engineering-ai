@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [bounded subgoal supervisor](docs/physical_ai/panel-subgoal-adapter.md) found no improving recorded displacement at the twelve 5 mm panel standoffs. It issued no commands. A separate 16 mm software control exercises the gated clone and IK. The result applies to this candidate bank and rule.
+
 The [authored panel study](docs/physical_ai/authored-panel-standoff.md) tests four fixed inspection corners across three arms. A 5 mm IK-prepared standoff reduces the displacement support violation, but the frozen clone abstains on all 12 requests in both conditions. The teacher reaches 12/12 in each condition. This is static synthetic evidence.
 
 The [cross-anchor study](docs/physical_ai/station-anchor-transfer.md) repeats the station construction around each arm. Each arm completes 3/3 requests only at its own anchor, and abstains at the other anchors. No arm meets the example limits across all anchors. The teacher reaches 27/27. This is a development sensitivity study.
