@@ -5306,3 +5306,7 @@ The [decision consumer](site-timing-decision.md) verifies the source traces and 
 ### Transfer to a shelf target
 
 The [shelf transfer](site-fold-shelf-transfer.md) applies the fixed short-arm fold and 3 s schedule to one previously registered shelf target. It reaches 0.824 mm without clipping, versus 16.869 mm and 51 clips for the matched direct approach. The reference comes from IK and an authored fold.
+
+### Sequential shelf handoff
+
+The [two-site handoff](site-fold-shelf-handoff.md) carries the achieved joint state and velocity into the second shelf leg. The fold passes the first site at 3 s and misses the second by 1.567 mm at 6 s. Clipping, beam and sampled stock checks pass on the second leg.

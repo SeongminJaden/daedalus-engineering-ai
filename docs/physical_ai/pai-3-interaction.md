@@ -881,3 +881,7 @@ The [retiming replay](detour-site-fold-retime.md) preserves the wrist-fold geome
 ### Shelf-target transfer
 
 The [shelf transfer](site-fold-shelf-transfer.md) evaluates one target from a separate registered task family with the same start, load, controller and schedule. Both paths pass the sampled beam and stock checks. Only the fold meets the accuracy and no-clipping criteria. The full shelf route remains untested.
+
+### Sequential shelf checkpoints
+
+The [handoff experiment](site-fold-shelf-handoff.md) releases only a passing first branch and preserves achieved velocity and reference continuity. The second folded leg misses the 1 mm target by 0.567 mm. The direct branch remains blocked after its first failure.

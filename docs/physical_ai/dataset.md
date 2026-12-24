@@ -2154,3 +2154,7 @@ The [timing decision report](site-timing-decision.md) pins both source archives 
 ### Transfer evidence
 
 The [shelf transfer](site-fold-shelf-transfer.md) pins the registered task and prior schedule. The target is from a previously studied held-out family. The experiment uses direct IK and an authored fold, with no policy fitting or blind generalization claim.
+
+### Sequential handoff evidence
+
+The [shelf handoff](site-fold-shelf-handoff.md) pins the first-site transfer and registered task, preserving the blocked direct branch and the second-leg tracking failure. The reused synthetic held-out family supplies no learned-policy or hardware evidence.

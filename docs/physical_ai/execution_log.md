@@ -20671,3 +20671,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two focused tests passed, including FK, beam and CAD witnesses. Archive SHA-256 `51d16f81b9e33993d0ae1c8b75139db9bfb8cfa340c21bead0d2fe41ce7c1409`.
 - This is one reused shelf-family target, with IK and an authored fold. No learned policy, full shelf route or hardware was evaluated.
 - WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Sequential shelf handoff
+
+- Extended the fixed fold to the second registered shelf site, (480, 220, −40) mm, carrying achieved joint position and velocity from the first leg. Commanded reference continuity is preserved.
+- The first site passed at 0.824 mm at 3 s. The second finished at 1.567 mm at 6 s, exceeding the 1 mm limit by 0.567 mm. The direct branch was blocked by its first-site failure.
+- Second-leg clipping was zero, peak requested torque 3.403 N·m, stress 94.599 kPa and displacement 0.3114 µm. Minimum sampled nonadjacent gap was 51.150 mm. Squared applied torque integral was 37.907 N²·m²·s.
+- Two focused tests passed, including state continuity, independent command reconstruction, terminal FK and a CAD witness. Archive SHA-256 `860bd00e43f9a467d975ec1ca7ae054fb57c1f8f49d1b5b81180dd8e7104a964`.
+- No policy inference, complete shelf route, continuous clearance or hardware performance was assessed.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
