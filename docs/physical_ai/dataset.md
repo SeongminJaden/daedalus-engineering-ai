@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [paired evaluation export](length-noise-evaluation-dataset.md) is a versioned eight-row synthetic dataset with source and trace digests, matched clean and nominal controls, and a single task split group. It is evaluation-only. [Download JSON](embodiment-length-noise-evaluation-v1.json).
+
 The [signed noise study](short-length-noise.md) retains clean and perturbed fit observations and the separate check observation. Keep the two signs paired with each plant and goal.
 
 The [length estimator](short-length-estimation.md) keeps fitting poses, a held-out check pose and task trajectories separate. Preserve the synthetic observation provenance and estimated geometry identity.

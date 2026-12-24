@@ -20320,3 +20320,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The length bias was ±23.529 µm on both plants. The clean check residual was 23.529 µm and the perturbed check residual 72.561 µm. All eight 625 ms task runs passed tracking and sampled structural limits without clipping or stops.
 - Task-time observations and plant states remained exact. This single pattern and reversal do not establish statistical reliability or hardware performance. Six focused and related tests passed. Report SHA-256 `98fb9a23ed753f6482b483fb7a23931c863d3ee8adea1bff77bdb9504b2baba0`.
 - The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Paired evaluation dataset export
+
+- Added a versioned JSON export and source-reconstruction validator for eight synthetic plant/noise/goal rows. Each row preserves actual and estimated geometry, frozen policy and task identity, command, outcome and load summaries, trace digests, and clean and nominal comparison pointers.
+- All rows share the authoritative new-start task split group. Inherited older goal and split metadata are not used. The export is evaluation-only and does not treat repeated conditions as independent demonstrations.
+- Ten focused tests passed, including duplicate, provenance, split and trace tampering checks. Independent regeneration matched the packaged bytes. Dataset SHA-256 `8237b7ca89837f5a4b748d73e786ae6a4015377b9006e5665ba5067b3b48ab1f`.
+- No simulations were rerun. The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.

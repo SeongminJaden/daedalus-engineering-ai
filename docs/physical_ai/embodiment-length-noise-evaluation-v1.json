@@ -1,0 +1,787 @@
+{
+  "base_checkpoint": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+  "check_noise_m": [
+    -5e-05,
+    0.0,
+    0.0
+  ],
+  "clocks_and_limits": {
+    "cap_nm": 4.0,
+    "controller_hz": 32,
+    "goal_limit_m": 0.001,
+    "payload_kg": 0.0,
+    "plant_hz": 256,
+    "stress_limit_pa": 100000.0,
+    "tip_displacement_limit_m": 5e-07
+  },
+  "duration_s": 0.625,
+  "noise_vectors_m": [
+    [
+      5e-05,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      5e-05,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      5e-05
+    ]
+  ],
+  "rows": [
+    {
+      "actual_offset_m": -0.0005,
+      "actual_plant_sha256": "efb171e4d5765a6ffc9863daaae8f83db3268b9f8d09ad104b8d79f79556ddc7",
+      "calibration_fit": {
+        "centered_design_singular_value": 0.5042701776540737,
+        "delta_m": -0.0004764706321829913,
+        "differential_residual_m": 6.970809145307605e-05,
+        "rank": 1
+      },
+      "clean_check_residual_m": 2.352936781703877e-05,
+      "clean_control": {
+        "pointer": "/rows/0/cases/0",
+        "run_sha256": "000286e4500e4b9f50f691178ea1fbb1ca794592a30aab0b3177e7726b003d5c",
+        "source": "clean",
+        "status": "pass",
+        "terminal_error_m": 0.0007052192516528874
+      },
+      "command_m": [
+        0.49900000464512934,
+        0.15200000523975737,
+        0.0009999839988236673
+      ],
+      "estimated_model_sha256": "65b93919f6fc7a31606978ef43d9612839a1ecb08fae0aee28543926c65fd3ff",
+      "fit_observations_sha256": "7e565fe571fad94757c79b6a5799aad62fe94d49b475fcc30a6e5151f8ce718a",
+      "forearm": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.14496153846153847,
+        "mass_kg": 0.3506909538461539,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      },
+      "frozen_policy_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "gate": {
+        "command_m": [
+          0.49900000464512934,
+          0.15200000523975737,
+          0.0009999839988236673
+        ],
+        "distance_m": -0.0003990017698663889
+      },
+      "goal_id": "84585c6d61bece6b40d772ba17d64ae71249ac8186379a2d97f1eda0d755d107",
+      "goal_index": 0,
+      "goal_m": [
+        0.499,
+        0.152,
+        0.001
+      ],
+      "noise_sign": 1,
+      "noisy_check_residual_m": 7.256142651307608e-05,
+      "nominal_control": {
+        "pointer": "/rows/0/cases/0/nominal_control",
+        "run_sha256": "42c469efbd74da6ded4d8a3bcbe2aec5e5cc24d891fea6512ea78a1371719b81",
+        "source": "clean",
+        "status": "fail",
+        "terminal_error_m": 0.001877512499249906
+      },
+      "outcome": {
+        "run_sha256": "5c8be079a9305407d10a72676af05ffb7459fb8da6a64c38aab67d6d3a9358e5",
+        "status": "pass",
+        "summary": {
+          "beam_samples_sha256": "bffb00170a5ea34e164be39d96ba421ed121a8bb1ec00b1bf8dd317c9a893045",
+          "checks": {
+            "displacement_m": true,
+            "stress_pa": true,
+            "tracking": true
+          },
+          "clipped_updates": 0,
+          "completed": true,
+          "controller_trace_sha256": "c2b40c24d6533dd6b9fb54bbaba1e90a0171de036f183e0d3a64d571a68d58a7",
+          "peak_applied_nm": 2.9672881749088815,
+          "peak_stress_pa": 74760.81454247155,
+          "peak_tip_displacement_m": 2.2973331505461347e-07,
+          "stop": null,
+          "terminal_error_m": 0.0007494139972273806
+        }
+      },
+      "request_sha256": "47b9dd803830710b3cdd2f1612d654432352a2274ae071e5c1e2674b3c6a3e15",
+      "row_id": "2bc7f1e2674ce47c306f56ef9c8122159977c7d3949e3b3b49da6ef4acfb9fd0",
+      "source_pointer": "/rows/0/cases/0",
+      "split_group_sha256": "50acbef760ee731e33139f7e8fd283a78de4a658247924c384900c1e08b0172c"
+    },
+    {
+      "actual_offset_m": -0.0005,
+      "actual_plant_sha256": "efb171e4d5765a6ffc9863daaae8f83db3268b9f8d09ad104b8d79f79556ddc7",
+      "calibration_fit": {
+        "centered_design_singular_value": 0.5042701776540737,
+        "delta_m": -0.0004764706321829913,
+        "differential_residual_m": 6.970809145307605e-05,
+        "rank": 1
+      },
+      "clean_check_residual_m": 2.352936781703877e-05,
+      "clean_control": {
+        "pointer": "/rows/0/cases/1",
+        "run_sha256": "74b539bafe497b1c79c8a696e792afc279db7caf4795f4244832599c32e11937",
+        "source": "clean",
+        "status": "pass",
+        "terminal_error_m": 0.000491447061510381
+      },
+      "command_m": [
+        0.5070000035534843,
+        0.1590000022017204,
+        -0.003000010358648334
+      ],
+      "estimated_model_sha256": "65b93919f6fc7a31606978ef43d9612839a1ecb08fae0aee28543926c65fd3ff",
+      "fit_observations_sha256": "7e565fe571fad94757c79b6a5799aad62fe94d49b475fcc30a6e5151f8ce718a",
+      "forearm": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.14496153846153847,
+        "mass_kg": 0.3506909538461539,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      },
+      "frozen_policy_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "gate": {
+        "command_m": [
+          0.5070000035534843,
+          0.1590000022017204,
+          -0.003000010358648334
+        ],
+        "distance_m": -0.00439900176986639
+      },
+      "goal_id": "365b008d10098acd92a0bcf336db8e79cb7c1a087a9c0bc94043db07b54e9d5b",
+      "goal_index": 1,
+      "goal_m": [
+        0.507,
+        0.159,
+        -0.003
+      ],
+      "noise_sign": 1,
+      "noisy_check_residual_m": 7.256142651307608e-05,
+      "nominal_control": {
+        "pointer": "/rows/0/cases/1/nominal_control",
+        "run_sha256": "1c323c4626c747770561d67b14cb96bd28582a2280ffda460beb3a004624e583",
+        "source": "clean",
+        "status": "fail",
+        "terminal_error_m": 0.0017105804340274509
+      },
+      "outcome": {
+        "run_sha256": "05540d2032cf722733066c84a96a6e89a606cab5dedb2db1fb0c84950560314f",
+        "status": "pass",
+        "summary": {
+          "beam_samples_sha256": "763f8d4ca83b63f71bc602e32993a667d67f2f974b1561f3a2c8aaab4b616d1d",
+          "checks": {
+            "displacement_m": true,
+            "stress_pa": true,
+            "tracking": true
+          },
+          "clipped_updates": 0,
+          "completed": true,
+          "controller_trace_sha256": "b5e66036b6c82426358e22175047fffc0da77b9175df6357081be3ee77213980",
+          "peak_applied_nm": 2.9672881749088815,
+          "peak_stress_pa": 74553.17281771345,
+          "peak_tip_displacement_m": 2.2973331505461347e-07,
+          "stop": null,
+          "terminal_error_m": 0.0005391683822520223
+        }
+      },
+      "request_sha256": "29eb6af71cd74a624d762b84f9725b49a4989f88afe2304f9b56700763ad9bb1",
+      "row_id": "d1df0374aa3d9b834480bf50d74cd9a90efe6d33e68027607a4765d54ea5339b",
+      "source_pointer": "/rows/0/cases/1",
+      "split_group_sha256": "50acbef760ee731e33139f7e8fd283a78de4a658247924c384900c1e08b0172c"
+    },
+    {
+      "actual_offset_m": -0.0005,
+      "actual_plant_sha256": "efb171e4d5765a6ffc9863daaae8f83db3268b9f8d09ad104b8d79f79556ddc7",
+      "calibration_fit": {
+        "centered_design_singular_value": 0.5042701776540737,
+        "delta_m": -0.0005235293678169776,
+        "differential_residual_m": 6.970809145301182e-05,
+        "rank": 1
+      },
+      "clean_check_residual_m": 2.3529367816934423e-05,
+      "clean_control": {
+        "pointer": "/rows/0/cases/0",
+        "run_sha256": "000286e4500e4b9f50f691178ea1fbb1ca794592a30aab0b3177e7726b003d5c",
+        "source": "clean",
+        "status": "pass",
+        "terminal_error_m": 0.0007052192516528874
+      },
+      "command_m": [
+        0.49900000464512934,
+        0.15200000523975737,
+        0.0009999839988236673
+      ],
+      "estimated_model_sha256": "e81ac3250ad6b3c3a8c3ddae00c1cb864609676921761862f0235dcc4a76606f",
+      "fit_observations_sha256": "5e9ac071435fd0cdc84b2adbe29d071f9ba328fcd5da0c16d8677b3f11e1761e",
+      "forearm": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.14496153846153847,
+        "mass_kg": 0.3506909538461539,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      },
+      "frozen_policy_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "gate": {
+        "command_m": [
+          0.49900000464512934,
+          0.15200000523975737,
+          0.0009999839988236673
+        ],
+        "distance_m": -0.0003990017698663889
+      },
+      "goal_id": "84585c6d61bece6b40d772ba17d64ae71249ac8186379a2d97f1eda0d755d107",
+      "goal_index": 0,
+      "goal_m": [
+        0.499,
+        0.152,
+        0.001
+      ],
+      "noise_sign": -1,
+      "noisy_check_residual_m": 7.256142651296573e-05,
+      "nominal_control": {
+        "pointer": "/rows/0/cases/0/nominal_control",
+        "run_sha256": "42c469efbd74da6ded4d8a3bcbe2aec5e5cc24d891fea6512ea78a1371719b81",
+        "source": "clean",
+        "status": "fail",
+        "terminal_error_m": 0.001877512499249906
+      },
+      "outcome": {
+        "run_sha256": "bf0316dfc3ff99a0a1d937657637c36527d7cdf51b1a5a0afc638c8b593f8f8b",
+        "status": "pass",
+        "summary": {
+          "beam_samples_sha256": "5f00631e1a5432c48081f28c7fe22278300d2daf8ea475f510815d88bc7dcaac",
+          "checks": {
+            "displacement_m": true,
+            "stress_pa": true,
+            "tracking": true
+          },
+          "clipped_updates": 0,
+          "completed": true,
+          "controller_trace_sha256": "6567734fce69196743aaf7d2b66aecf1e03f8062afd6ffe37fc632512ad76bf2",
+          "peak_applied_nm": 2.966781752570585,
+          "peak_stress_pa": 74776.26819909873,
+          "peak_tip_displacement_m": 2.296757197132147e-07,
+          "stop": null,
+          "terminal_error_m": 0.000663964416724293
+        }
+      },
+      "request_sha256": "47b9dd803830710b3cdd2f1612d654432352a2274ae071e5c1e2674b3c6a3e15",
+      "row_id": "86f2afc33d4ef3dc7955489ff39fb749d03d28d0b1d761e0e5b727bbd9a2ec19",
+      "source_pointer": "/rows/1/cases/0",
+      "split_group_sha256": "50acbef760ee731e33139f7e8fd283a78de4a658247924c384900c1e08b0172c"
+    },
+    {
+      "actual_offset_m": -0.0005,
+      "actual_plant_sha256": "efb171e4d5765a6ffc9863daaae8f83db3268b9f8d09ad104b8d79f79556ddc7",
+      "calibration_fit": {
+        "centered_design_singular_value": 0.5042701776540737,
+        "delta_m": -0.0005235293678169776,
+        "differential_residual_m": 6.970809145301182e-05,
+        "rank": 1
+      },
+      "clean_check_residual_m": 2.3529367816934423e-05,
+      "clean_control": {
+        "pointer": "/rows/0/cases/1",
+        "run_sha256": "74b539bafe497b1c79c8a696e792afc279db7caf4795f4244832599c32e11937",
+        "source": "clean",
+        "status": "pass",
+        "terminal_error_m": 0.000491447061510381
+      },
+      "command_m": [
+        0.5070000035534843,
+        0.1590000022017204,
+        -0.003000010358648334
+      ],
+      "estimated_model_sha256": "e81ac3250ad6b3c3a8c3ddae00c1cb864609676921761862f0235dcc4a76606f",
+      "fit_observations_sha256": "5e9ac071435fd0cdc84b2adbe29d071f9ba328fcd5da0c16d8677b3f11e1761e",
+      "forearm": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.14496153846153847,
+        "mass_kg": 0.3506909538461539,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      },
+      "frozen_policy_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "gate": {
+        "command_m": [
+          0.5070000035534843,
+          0.1590000022017204,
+          -0.003000010358648334
+        ],
+        "distance_m": -0.00439900176986639
+      },
+      "goal_id": "365b008d10098acd92a0bcf336db8e79cb7c1a087a9c0bc94043db07b54e9d5b",
+      "goal_index": 1,
+      "goal_m": [
+        0.507,
+        0.159,
+        -0.003
+      ],
+      "noise_sign": -1,
+      "noisy_check_residual_m": 7.256142651296573e-05,
+      "nominal_control": {
+        "pointer": "/rows/0/cases/1/nominal_control",
+        "run_sha256": "1c323c4626c747770561d67b14cb96bd28582a2280ffda460beb3a004624e583",
+        "source": "clean",
+        "status": "fail",
+        "terminal_error_m": 0.0017105804340274509
+      },
+      "outcome": {
+        "run_sha256": "176cb0b3aa14ebc3f649d40ef75bc8a56fe0248bacac050063d69e6ea0249f2c",
+        "status": "pass",
+        "summary": {
+          "beam_samples_sha256": "a08f47666c21ff0ab0affc39f8c0b4683d1583354edf79ca1c624cd2f6b139ee",
+          "checks": {
+            "displacement_m": true,
+            "stress_pa": true,
+            "tracking": true
+          },
+          "clipped_updates": 0,
+          "completed": true,
+          "controller_trace_sha256": "4727cf48c7dc356c960b2c9932b2174c6d8d13052ba0b34e2007356769c47110",
+          "peak_applied_nm": 2.966781752570585,
+          "peak_stress_pa": 74550.86649790649,
+          "peak_tip_displacement_m": 2.296757197132147e-07,
+          "stop": null,
+          "terminal_error_m": 0.00044725188998965594
+        }
+      },
+      "request_sha256": "29eb6af71cd74a624d762b84f9725b49a4989f88afe2304f9b56700763ad9bb1",
+      "row_id": "c21c4132edac43e63eb9b1f18a9bb99dbd490141a58d6d0d70c43f1f68060155",
+      "source_pointer": "/rows/1/cases/1",
+      "split_group_sha256": "50acbef760ee731e33139f7e8fd283a78de4a658247924c384900c1e08b0172c"
+    },
+    {
+      "actual_offset_m": 0.0005,
+      "actual_plant_sha256": "7ab9f8b847ce7faddc915206ddb6daecc262c9b392616fc2bc16bc9e834dc74b",
+      "calibration_fit": {
+        "centered_design_singular_value": 0.5042701776540737,
+        "delta_m": 0.0005235293678170077,
+        "differential_residual_m": 6.970809145304908e-05,
+        "rank": 1
+      },
+      "clean_check_residual_m": 2.3529367817046973e-05,
+      "clean_control": {
+        "pointer": "/rows/1/cases/0",
+        "run_sha256": "18f4ae354020c7028aa8d80b2324a8d142381b4cb24280f2b3549c4fe48ae954",
+        "source": "clean",
+        "status": "pass",
+        "terminal_error_m": 0.0007250846542304967
+      },
+      "command_m": [
+        0.49900000476393097,
+        0.15200000535536495,
+        0.0009999839580499582
+      ],
+      "estimated_model_sha256": "80cc539d7c82a2de3163fa97e51b1ce232d2e80083e68b39b20d481e84754d0f",
+      "fit_observations_sha256": "b4190e187ad04e2f2bbc3f8d64e15cf5883c4007fdc56662b7ce6df6a275ce1b",
+      "forearm": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.14596153846153848,
+        "mass_kg": 0.3531101538461539,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      },
+      "frozen_policy_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "gate": {
+        "command_m": [
+          0.49900000476393097,
+          0.15200000535536495,
+          0.0009999839580499582
+        ],
+        "distance_m": -0.0003814512887152649
+      },
+      "goal_id": "84585c6d61bece6b40d772ba17d64ae71249ac8186379a2d97f1eda0d755d107",
+      "goal_index": 0,
+      "goal_m": [
+        0.499,
+        0.152,
+        0.001
+      ],
+      "noise_sign": 1,
+      "noisy_check_residual_m": 7.256142651307873e-05,
+      "nominal_control": {
+        "pointer": "/rows/1/cases/0/nominal_control",
+        "run_sha256": "bc01352efe620916ed115c8a9b2a39e099bef38910b2605a628ea4d826bf4483",
+        "source": "clean",
+        "status": "pass",
+        "terminal_error_m": 0.0009894722717112535
+      },
+      "outcome": {
+        "run_sha256": "ed3547a7b0d9c4667d0a865f583e70c010b99e9a8c8d2fcdf1cdfe57952ea1fd",
+        "status": "pass",
+        "summary": {
+          "beam_samples_sha256": "055d13bc613db92a8eb9babe9a52d3589d7fb95058ae5ac16bc3fd6557f29700",
+          "checks": {
+            "displacement_m": true,
+            "stress_pa": true,
+            "tracking": true
+          },
+          "clipped_updates": 0,
+          "completed": true,
+          "controller_trace_sha256": "25200db43a220f78a98a82d7410031db6567fd547d133a9ed64f105efb8692f9",
+          "peak_applied_nm": 2.978060569571908,
+          "peak_stress_pa": 75160.9875189419,
+          "peak_tip_displacement_m": 2.3392881096540766e-07,
+          "stop": null,
+          "terminal_error_m": 0.000769207980236328
+        }
+      },
+      "request_sha256": "74f58b620071c4c4cbd861a3d1c6ec09532eb1574ebec480734124c577e35099",
+      "row_id": "ae25de655ec2e86c08a551ec1863594e4689f1aa6e1fb2cda28091671794fe74",
+      "source_pointer": "/rows/2/cases/0",
+      "split_group_sha256": "50acbef760ee731e33139f7e8fd283a78de4a658247924c384900c1e08b0172c"
+    },
+    {
+      "actual_offset_m": 0.0005,
+      "actual_plant_sha256": "7ab9f8b847ce7faddc915206ddb6daecc262c9b392616fc2bc16bc9e834dc74b",
+      "calibration_fit": {
+        "centered_design_singular_value": 0.5042701776540737,
+        "delta_m": 0.0005235293678170077,
+        "differential_residual_m": 6.970809145304908e-05,
+        "rank": 1
+      },
+      "clean_check_residual_m": 2.3529367817046973e-05,
+      "clean_control": {
+        "pointer": "/rows/1/cases/1",
+        "run_sha256": "15baa8736c651612870e7041134cd43442d101b0d3ce71a58927503c9697ca43",
+        "source": "clean",
+        "status": "pass",
+        "terminal_error_m": 0.0005106806464175037
+      },
+      "command_m": [
+        0.507000003672286,
+        0.15900000231732797,
+        -0.0030000103994220423
+      ],
+      "estimated_model_sha256": "80cc539d7c82a2de3163fa97e51b1ce232d2e80083e68b39b20d481e84754d0f",
+      "fit_observations_sha256": "b4190e187ad04e2f2bbc3f8d64e15cf5883c4007fdc56662b7ce6df6a275ce1b",
+      "forearm": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.14596153846153848,
+        "mass_kg": 0.3531101538461539,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      },
+      "frozen_policy_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "gate": {
+        "command_m": [
+          0.507000003672286,
+          0.15900000231732797,
+          -0.0030000103994220423
+        ],
+        "distance_m": -0.004381451288715264
+      },
+      "goal_id": "365b008d10098acd92a0bcf336db8e79cb7c1a087a9c0bc94043db07b54e9d5b",
+      "goal_index": 1,
+      "goal_m": [
+        0.507,
+        0.159,
+        -0.003
+      ],
+      "noise_sign": 1,
+      "noisy_check_residual_m": 7.256142651307873e-05,
+      "nominal_control": {
+        "pointer": "/rows/1/cases/1/nominal_control",
+        "run_sha256": "1a160cc6e0964a5f450c54b8515d42d128f0c67bbeb01f070b504876edd3cde8",
+        "source": "clean",
+        "status": "fail",
+        "terminal_error_m": 0.0010055753208891138
+      },
+      "outcome": {
+        "run_sha256": "e43b95f0d99734a11a8b087150c929228489cc3f67a8531a6a3bce1a34476172",
+        "status": "pass",
+        "summary": {
+          "beam_samples_sha256": "168e298bdef34bfaa6994f4b7307c5422af921bc0f9b29e28b1981c4317ec8b6",
+          "checks": {
+            "displacement_m": true,
+            "stress_pa": true,
+            "tracking": true
+          },
+          "clipped_updates": 0,
+          "completed": true,
+          "controller_trace_sha256": "df90f3a00ee4764465f4d0af7e97b0401dee3ab7072e82a437f3051439fe1897",
+          "peak_applied_nm": 2.978060569571908,
+          "peak_stress_pa": 74960.5746896362,
+          "peak_tip_displacement_m": 2.3392881096540766e-07,
+          "stop": null,
+          "terminal_error_m": 0.0005581506572549605
+        }
+      },
+      "request_sha256": "a8ede7c295104757bd34403684d5d5f1d85d219e1c992f41e97c4321c0db5cce",
+      "row_id": "89361d1d2fa91b50116658cb41a2402e0e45358bdd9d667ccca131c3cd9cfedc",
+      "source_pointer": "/rows/2/cases/1",
+      "split_group_sha256": "50acbef760ee731e33139f7e8fd283a78de4a658247924c384900c1e08b0172c"
+    },
+    {
+      "actual_offset_m": 0.0005,
+      "actual_plant_sha256": "7ab9f8b847ce7faddc915206ddb6daecc262c9b392616fc2bc16bc9e834dc74b",
+      "calibration_fit": {
+        "centered_design_singular_value": 0.5042701776540737,
+        "delta_m": 0.00047647063218302126,
+        "differential_residual_m": 6.970809145303879e-05,
+        "rank": 1
+      },
+      "clean_check_residual_m": 2.3529367816934423e-05,
+      "clean_control": {
+        "pointer": "/rows/1/cases/0",
+        "run_sha256": "18f4ae354020c7028aa8d80b2324a8d142381b4cb24280f2b3549c4fe48ae954",
+        "source": "clean",
+        "status": "pass",
+        "terminal_error_m": 0.0007250846542304967
+      },
+      "command_m": [
+        0.49900000476393097,
+        0.15200000535536495,
+        0.0009999839580499582
+      ],
+      "estimated_model_sha256": "65f09d40d1ca8091dc00165f8f3a1235f1334c43c71966e4ae2d0206dfc4b791",
+      "fit_observations_sha256": "aedde713ae07c552355536c6350f6c33e4d06d6ce80fd46b656ff4965048f9b1",
+      "forearm": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.14596153846153848,
+        "mass_kg": 0.3531101538461539,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      },
+      "frozen_policy_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "gate": {
+        "command_m": [
+          0.49900000476393097,
+          0.15200000535536495,
+          0.0009999839580499582
+        ],
+        "distance_m": -0.0003814512887152649
+      },
+      "goal_id": "84585c6d61bece6b40d772ba17d64ae71249ac8186379a2d97f1eda0d755d107",
+      "goal_index": 0,
+      "goal_m": [
+        0.499,
+        0.152,
+        0.001
+      ],
+      "noise_sign": -1,
+      "noisy_check_residual_m": 7.256142651296573e-05,
+      "nominal_control": {
+        "pointer": "/rows/1/cases/0/nominal_control",
+        "run_sha256": "bc01352efe620916ed115c8a9b2a39e099bef38910b2605a628ea4d826bf4483",
+        "source": "clean",
+        "status": "pass",
+        "terminal_error_m": 0.0009894722717112535
+      },
+      "outcome": {
+        "run_sha256": "cc3acf1c798d3f3fb92128f70c178d7c2a36258b1573aec8b88312d0696e4dbb",
+        "status": "pass",
+        "summary": {
+          "beam_samples_sha256": "83cd97dbeefbc9fdea863aa502c01a53d3b40a0f4a723a92cc38493beea0cd60",
+          "checks": {
+            "displacement_m": true,
+            "stress_pa": true,
+            "tracking": true
+          },
+          "clipped_updates": 0,
+          "completed": true,
+          "controller_trace_sha256": "d3fb96610056df7f2dc85a325ddc00ac21d28fc1bca6c8e43158b7a15954e914",
+          "peak_applied_nm": 2.9775531674713918,
+          "peak_stress_pa": 75176.48772296292,
+          "peak_tip_displacement_m": 2.3387029722610754e-07,
+          "stop": null,
+          "terminal_error_m": 0.0006838042953324886
+        }
+      },
+      "request_sha256": "74f58b620071c4c4cbd861a3d1c6ec09532eb1574ebec480734124c577e35099",
+      "row_id": "c7312fedd0251a95c58bf329d7c4bc6b2fc3e7f33fab01848645c7e03350faf2",
+      "source_pointer": "/rows/3/cases/0",
+      "split_group_sha256": "50acbef760ee731e33139f7e8fd283a78de4a658247924c384900c1e08b0172c"
+    },
+    {
+      "actual_offset_m": 0.0005,
+      "actual_plant_sha256": "7ab9f8b847ce7faddc915206ddb6daecc262c9b392616fc2bc16bc9e834dc74b",
+      "calibration_fit": {
+        "centered_design_singular_value": 0.5042701776540737,
+        "delta_m": 0.00047647063218302126,
+        "differential_residual_m": 6.970809145303879e-05,
+        "rank": 1
+      },
+      "clean_check_residual_m": 2.3529367816934423e-05,
+      "clean_control": {
+        "pointer": "/rows/1/cases/1",
+        "run_sha256": "15baa8736c651612870e7041134cd43442d101b0d3ce71a58927503c9697ca43",
+        "source": "clean",
+        "status": "pass",
+        "terminal_error_m": 0.0005106806464175037
+      },
+      "command_m": [
+        0.507000003672286,
+        0.15900000231732797,
+        -0.0030000103994220423
+      ],
+      "estimated_model_sha256": "65f09d40d1ca8091dc00165f8f3a1235f1334c43c71966e4ae2d0206dfc4b791",
+      "fit_observations_sha256": "aedde713ae07c552355536c6350f6c33e4d06d6ce80fd46b656ff4965048f9b1",
+      "forearm": {
+        "ei_y_nm2": 24246.50666666667,
+        "ei_z_nm2": 41651.306666666685,
+        "length_m": 0.14596153846153848,
+        "mass_kg": 0.3531101538461539,
+        "material_id": "alsi10mg_slm",
+        "modulus_pa": 70000000000.0,
+        "section": {
+          "outer_height_m": 0.07,
+          "outer_width_m": 0.05,
+          "wall_thickness_m": 0.004
+        }
+      },
+      "frozen_policy_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "gate": {
+        "command_m": [
+          0.507000003672286,
+          0.15900000231732797,
+          -0.0030000103994220423
+        ],
+        "distance_m": -0.004381451288715264
+      },
+      "goal_id": "365b008d10098acd92a0bcf336db8e79cb7c1a087a9c0bc94043db07b54e9d5b",
+      "goal_index": 1,
+      "goal_m": [
+        0.507,
+        0.159,
+        -0.003
+      ],
+      "noise_sign": -1,
+      "noisy_check_residual_m": 7.256142651296573e-05,
+      "nominal_control": {
+        "pointer": "/rows/1/cases/1/nominal_control",
+        "run_sha256": "1a160cc6e0964a5f450c54b8515d42d128f0c67bbeb01f070b504876edd3cde8",
+        "source": "clean",
+        "status": "fail",
+        "terminal_error_m": 0.0010055753208891138
+      },
+      "outcome": {
+        "run_sha256": "ab464728ae3320bae3477fbd5bb1449e6fab96de51c715534e2550d2c5f7e00e",
+        "status": "pass",
+        "summary": {
+          "beam_samples_sha256": "4399a7388b860658ebe07e1b25583bfff0383f50235fea5a477b23af18b52c51",
+          "checks": {
+            "displacement_m": true,
+            "stress_pa": true,
+            "tracking": true
+          },
+          "clipped_updates": 0,
+          "completed": true,
+          "controller_trace_sha256": "bbd781607cb3ef915030b047c791f9a5bd4ba20588930f215100b7750d256677",
+          "peak_applied_nm": 2.9775531674713918,
+          "peak_stress_pa": 74942.1036283231,
+          "peak_tip_displacement_m": 2.3387029722610754e-07,
+          "stop": null,
+          "terminal_error_m": 0.00046660895246586494
+        }
+      },
+      "request_sha256": "a8ede7c295104757bd34403684d5d5f1d85d219e1c992f41e97c4321c0db5cce",
+      "row_id": "7dae356fd7de6c9dafc5a2f11ea741adb4af14cf28bab7e465b8132bbdd88a9b",
+      "source_pointer": "/rows/3/cases/1",
+      "split_group_sha256": "50acbef760ee731e33139f7e8fd283a78de4a658247924c384900c1e08b0172c"
+    }
+  ],
+  "schema": "daedalus.embodiment.length_noise_evaluation.v1",
+  "scope": {
+    "calibration_check": "separate_pose_excluded_from_fit",
+    "calibration_inputs": "three_distinct_calibration_poses_only",
+    "evidence": "synthetic_simulation",
+    "measured_data": false,
+    "policy_training_on_this_export": false,
+    "role": "evaluation_only",
+    "task_split": "pilot_new_start_test"
+  },
+  "sources": {
+    "clean": "9932df6e4b7c2bf6e54f8f19b531edb06e90fd2904ad0a8e44437d3aab0e15eb",
+    "lengths": "18adbc6e9d12328d7a7a7ddcc936626e45f9695ed68673e2fee7639ce3a8a8e0",
+    "noise": "98fb9a23ed753f6482b483fb7a23931c863d3ee8adea1bff77bdb9504b2baba0",
+    "task": "ed50227ecd664babb50134827ae7b5eeaf92bb7b744eec66404bbc11823099e6"
+  },
+  "task": {
+    "control_index": 2,
+    "frame": "arm_base",
+    "goals_m": [
+      [
+        0.499,
+        0.152,
+        0.001
+      ],
+      [
+        0.507,
+        0.159,
+        -0.003
+      ],
+      [
+        0.44,
+        0.26,
+        0.1
+      ]
+    ],
+    "provenance": "Authored synthetic start and goals, locked before inference for this transfer test.",
+    "required_indices": [
+      0,
+      1
+    ],
+    "schema": "daedalus.new_start_transfer_task.v1",
+    "seed_q_rad": [
+      0.02,
+      -0.48,
+      0.98,
+      0.0,
+      -0.5,
+      0.01
+    ],
+    "split": "pilot_new_start_test"
+  },
+  "task_sha256": "50acbef760ee731e33139f7e8fd283a78de4a658247924c384900c1e08b0172c",
+  "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+}
