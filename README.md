@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [timed replay](docs/physical_ai/detour-site-via-timed.md) reduces endpoint error from 53.437 to 2.106 mm with the wrist fold at a matched 2 s deadline. Both runs miss the 1 mm limit.
+
 A [single-waypoint comparison](docs/physical_ai/detour-site-via.md) finds three of four short-arm connections pass sampled static limits. The lowest peak holding demand is 3.889 N·m.
 
 A [connection screen](docs/physical_ai/detour-site-connection.md) finds that the direct joint path to the first independent site exceeds the holding-torque limit on both designs, despite positive sampled stock gaps.

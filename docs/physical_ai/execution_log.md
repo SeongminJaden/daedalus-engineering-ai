@@ -20638,3 +20638,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The 1 rad fold had peak stress 94.021 kPa and displacement 0.3048 µm. All four alternatives retained positive sampled stock gaps, minimum 11.8463 mm. No timing, feedback or swept clearance was assessed.
 - Two tests passed, including independent gravity and CAD checks. Archive SHA-256 `72b609b0ae042c02dc033b17d1cdb9eea19f2192ce9f42e43cb270c95faa6301`.
 - WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Timed wrist-fold replay
+
+- Compared the direct and one-radian wrist-fold references on the short arm at 125 g, using matched 2 s schedules, a 32 Hz controller, 256 Hz plant and ±4 N·m clamp.
+- Endpoint error fell from 53.437 to 2.106 mm. Both missed 1 mm. Clipped updates fell from 38 to 5 of 64, with peak requested torque 4.649 and 4.073 N·m.
+- Peak beam stress was 98.919 and 97.959 kPa, respectively. Sampled nonadjacent stock remained separated. These are synthetic finite checks with a point payload.
+- Two focused tests passed. Archive SHA-256 `35578c271625a0405f2f563053db3559e9aefba6e933535e4fa070e2e0987af5`.
+- WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

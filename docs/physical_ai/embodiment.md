@@ -5290,3 +5290,7 @@ The [direct connection screen](detour-site-connection.md) interpolates from the 
 ### Single-waypoint approach alternatives
 
 The [via comparison](detour-site-via.md) screens four authored intermediate joint postures on the short arm's first independent-site connection. Three pass all sampled static limits. A 1 rad wrist fold yields the lowest peak holding torque, 3.889 N·m, against 4.057 N·m direct. Timing and dynamic execution remain unassessed.
+
+### Timed wrist-fold replay
+
+The [paired simulation](detour-site-via-timed.md) tests the static wrist fold against the direct control with matched 2 s schedules and a 4 N·m torque cap. Endpoint error falls from 53.437 to 2.106 mm, but both miss the 1 mm limit and clip commands. This is a synthetic dynamic result.

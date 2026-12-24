@@ -869,3 +869,7 @@ The [connection screen](detour-site-connection.md) retains 33 joint-interpolated
 ### Single-waypoint comparison
 
 The [via screen](detour-site-via.md) retains the failed direct control and four fixed waypoint alternatives. Three satisfy the sampled joint, load and stock limits. The opposite shoulder/elbow change worsens the peak holding demand. No continuous or dynamic feasibility is established.
+
+### Timed approach comparison
+
+The [timed replay](detour-site-via-timed.md) uses matched rest-to-rest references and carries the simulated state through the intermediate knot. The wrist fold reduces clipping from 38 to 5 of 64 updates. Both paths still fail the deadline and unclipped-command criteria.
