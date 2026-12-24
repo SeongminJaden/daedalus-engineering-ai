@@ -27,3 +27,5 @@ Issued commands undergo the original position IK and zero-payload static screen.
 Report SHA-256 `18adbc6e9d12328d7a7a7ddcc936626e45f9695ed68673e2fee7639ce3a8a8e0`.
 
 Both commands remained inside the frozen policy's gate at every sampled length. All six static endpoints and all six dynamic structural screens passed, with zero clipped updates or stops. The nominal first-goal tracking margin of 2.177 µm became a miss of 11.161 µm at +0.5 mm. That single tracking failure removed the longer candidate from the two-goal eligible set.
+
+See the [seed metadata correction](protocol-seed-erratum.md) for the inherited protocol field and authoritative trial start.

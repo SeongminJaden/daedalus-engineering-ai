@@ -25,3 +25,5 @@ Eligibility requires a terminal error ≤1 mm, sampled root stress ≤100 kPa an
 | +0.5 | 2 | 0.717916 | 0.510681 | 74.951 | 0.2339 | 0 | pass |
 
 Selected duration among the two candidates: 625 ms. Input SHA-256 `18adbc6e9d12328d7a7a7ddcc936626e45f9695ed68673e2fee7639ce3a8a8e0`. Report SHA-256 `75279e83c7bb136b3ccda658683a7bca6123746f024caeb50c61109569a7ef67`.
+
+See the [seed metadata correction](protocol-seed-erratum.md) for the inherited protocol field and authoritative trial start.

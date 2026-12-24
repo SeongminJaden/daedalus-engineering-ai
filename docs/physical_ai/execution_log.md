@@ -20297,3 +20297,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All runs completed without clipping or stops and met the sampled structural limits. Changing both IK and controller calibration together leaves their separate effects unresolved. Exact actual FK observations are assumed.
 - Three focused tests passed. Report SHA-256 `976a58cc66d2d9dba399fb4fc59c6ff936d82a99fe8c1b9a865ec0801d1af58d`.
 - The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Separating planner and controller calibration
+
+- Crossed actual and nominal IK with actual and nominal inverse dynamics for both goals at ±0.5 mm. Reused the pinned matched and joint-mismatch controls and simulated eight mixed cases. The zero-offset cells agree.
+- At −0.5 mm nominal control alone missed both goals; nominal IK alone missed goal 1. At +0.5 mm either substitution alone passed both goals, while both together missed goal 2 at 1.005575 mm. All mixed runs completed without clipping or stops and met sampled structural limits.
+- The signed error-norm interaction depends on goal and offset. These finite synthetic results do not establish hardware safety. The report records the verified new-start seed and the stale inherited seed separately. Earlier numerical outcomes are unchanged; see the [seed erratum](protocol-seed-erratum.md).
+- Seven focused and related tests passed. Report SHA-256 `04406481004da32faaaca96105dd025df8580d00c15f32cdcf10474fcd995704`.
+- The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.

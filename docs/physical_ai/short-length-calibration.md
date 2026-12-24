@@ -4,7 +4,7 @@ The [geometry-aware retiming study](short-length-schedule.md) found that one 625
 
 | Quantity | Geometry in mismatch trial |
 |---|---|
-| Initial observed TCP | Actual arm FK at the original joint seed |
+| Initial observed TCP | Actual arm FK at the [new-start seed](design-support-new-start.md) |
 | Policy weights and support hull | Frozen nominal-trained model, exact source command reused |
 | IK and computed torque | Nominal short arm |
 | Joint feedback | Actual plant's evolving joint position and velocity |
@@ -36,3 +36,5 @@ This is an exploratory synthetic calibration mismatch. Actual FK as the policy i
 Report SHA-256 `976a58cc66d2d9dba399fb4fc59c6ff936d82a99fe8c1b9a865ec0801d1af58d`.
 
 The setting passed three of six cases with the nominal planner and controller, down from six of six with matched geometry. At −0.5 mm, both goals missed. At +0.5 mm only the first passed; the second missed by 5.575 µm on this grid. Only the zero-offset control retained a two-goal pass. All six completed without clipping or stops and remained within both sampled structural limits.
+
+See the [seed metadata correction](protocol-seed-erratum.md) for the inherited protocol field and authoritative trial start.

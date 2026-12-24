@@ -32,3 +32,5 @@ Cell order is original/original, original/new, new/original, new/new. Each count
 Report SHA-256 `4281f791d414754237a99bfb3d37f503cd13405073aed3f6e8b983c5537afed9`.
 
 Both matched diagonal cells passed both goals for the short arm. Crossing the new start with the original goals revealed a gate abstention at original goal 1 on every arm. At the original start, the short arm passed both new goals (0.8735 and 0.6027 mm). Across the 24 opportunities, seven passed, thirteen completed but failed the scenario and four abstained. The nine newly simulated paths completed without clipping and met both sampled structural limits. The short arm's two-goal decision therefore depends on the specific start/goal pairing even with its model and controller fixed.
+
+See the [seed metadata correction](protocol-seed-erratum.md) for the inherited protocol field and authoritative trial start.
