@@ -26,6 +26,12 @@ The [hash-pinned stock audit](joint-demo-servo-stock.md) uses the twelve achieve
 
 The [joint-linear interior follow-up](joint-demo-servo-stock-interiors.md) adds ten evenly spaced positions to each valid consecutive achieved-knot interval without rerunning the servo. Across 90 interior occurrences, all 900 nonadjacent pair checks have positive gaps. The wrist-roll/wrist-pitch pair overlaps throughout. Sixty occurrences are newly placed moving-interval states; ten stationary occurrences per arm reuse the exact first-knot measurement. This is finite interpolation evidence only: it does not recover intermediate plant states or establish continuous swept clearance.
 
+## Sequential position IK on paired goals
+
+The [sequential IK comparison](joint-demo-sequential-ik.md) uses a separately authored synthetic Cartesian task matched to the nominal servo goal occurrences. All four goals are outside the short arm's conservative reach bound. The long arm reaches 4/4 within 1 mm with position IK and 0/4 with copied commands. The nominal arm reaches 4/4 by both methods. The repeated final goal and rejected elbow control remain in the record.
+
+The first long-arm IK solution is 0.434 rad from the common starting joint vector. A timed comparison must account for that initial motion. The static result does not establish dynamic arrival, orientation tracking or collision clearance.
+
 ## Design selection with task and stock constraints
 
 The [paired design screen](joint-demo-servo-decision.md) joins the servo and CAD reports by design, source identity and achieved state. A strict all-stock separation requirement rejects all three designs because of wrist-stock overlap. An exploratory screen that excludes adjacent pairs retains the short and nominal arms on the task-versus-demand frontier under the example limits. Requiring two sampled goal passes leaves nominal alone in that scope. Hardware feasibility remains unassessed.

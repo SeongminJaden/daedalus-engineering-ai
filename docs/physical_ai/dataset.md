@@ -32,6 +32,8 @@ The [interior stock audit](joint-demo-servo-stock-interiors.md) adds ten determi
 
 The [design screen](joint-demo-servo-decision.md) aggregates these paired records into one row per design. It retains rejected controls, source hashes, demand extrema and separate adjacent and nonadjacent classifications. Caller limits and the scope of the clearance requirement accompany each decision. The three rows share a development trajectory and cannot be treated as independent test episodes.
 
+The [sequential position IK task](joint-demo-sequential-ik.md) declares its own synthetic task permission and preserves the command fixture's kinematic replay lineage. Each paired occurrence records its goal, seed, copied endpoint, solver endpoint or reach refusal. The final rejected elbow command has no goal. Repeated positions at different timestamps remain distinct occurrences in one development trajectory. These are static labels and do not establish timed execution.
+
 ## Daedalus-Embodiment
 
 The [research protocol](embodiment.md) specifies two data flows. Demonstrations and policy metadata constrain candidate designs. Paired evaluations produce new records for design selection, failure analysis and future learning. The [v1 sample](embodiment-pilot-v1.jsonl) contains five paired kinematic observations under a synthetic command sequence. Group observations by trajectory before splitting data. Keep the reference and every derived variant together.

@@ -20105,3 +20105,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - With illustrative limits of 4 N·m, 100 kPa, 0.5 µm and a 1 mm nonadjacent gap, strict separation rejects all three arms. The exploratory frontier contains short and nominal. Requiring two goal passes leaves nominal alone, including one initialized sample. The goals were constructed from nominal-arm FK. No hardware-qualified design is selected.
 - Three focused tests passed. Both source reports were regenerated once and their hashes and joined state identities verified for all three designs. The example output SHA-256 is `297818b3c8d402dc48ac9222d7060bbe9501d1578acfd431a53713ba635e791c`.
 - AeroPyle read-only review found 19 issue reports with no new replies. Jobs #771, #731 and #646 remain drafts. The official guides still require host approval for APP. No quote or new approval was verified, and no service or cloud run was started.
+
+## 2026-12-24 — Sequential IK on paired synthetic goals
+
+- Added a separately authored position task matching the four nominal servo goal occurrences, with explicit static IK permission. The source command fixture retains its kinematic replay permission and rejected elbow control. Each arm starts from the same source joint vector, then carries the last converged IK solution between goals.
+- Copied commands and sequential position IK pass 0/4 and 0/4 for short, 4/4 and 4/4 for nominal, and 0/4 and 4/4 for long at 1 mm. The short targets exceed the conservative reach bound by 17.900–17.946 mm. The largest long-arm IK residual is 0.065687 mm.
+- The first long-arm IK solution is 0.433709 rad from the shared initial joint vector. The existing servo runner initializes at its first reference, so it cannot assess that initial motion without a matched-start change. These are static endpoints, not timed tracking or hardware results.
+- Three focused tests passed, including direct FK rescoring and rejection of a changed goal. Task SHA-256 `36c05c63037fa6fb504686c8573219143d29bf716e0ba6ec0745245855e0837c`. Report SHA-256 `33a837b2c3c6273c41d77453adb82dee947a1311d62d6f8964896516bdfed8d1`.
+- AeroPyle read-only review found no new issue replies or APP approval mail. Jobs #771, #731 and #646 remain drafts. No new quote was verified and no service or cloud operation was started.
