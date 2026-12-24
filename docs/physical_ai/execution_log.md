@@ -20207,3 +20207,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The short teacher misses the deadline at both caps. At 4 N·m, nominal teacher and long frozen, calibrated and teacher errors are 0.8933, 0.3404, 0.3494 and 0.3523 mm. This tests one development goal and one integration grid. Achieved-state structural loads, collisions and hardware remain unassessed.
 - Four focused tests passed, including independent midpoint reconstruction and stopped-path handling. Report SHA-256 `7180b1d3861b84b4dca348f57e28980b59c8e379b0b83f554ae4dca05db5d411`.
 - The official tester guide and read-only WEB job and issue views were reviewed. The same drafts and 19 reports remain visible with no new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Structural loads at achieved tracking states
+
+- Added a hash-pinned beam screen for the closed-loop tracking traces. Forward dynamics uses the actual applied torque at each controller boundary, preserving left and right witnesses at command changes and only the left witness at the deadline.
+- Under the example 1 mm, 100 kPa and 0.5 µm limits, only the nominal teacher passes at ±4 N·m. Its terminal error is 0.8933 mm, peak stress 97.622 kPa and peak displacement 0.3602 µm. The three long-arm references meet tracking at that cap but exceed the stress limit. No path meets tracking at ±3 N·m.
+- Ten complete paths yield 160 boundary evaluations. Four upstream abstentions retain null results. The maximum elbow projection discrepancy is 9.61 × 10⁻¹² N·m. These are instantaneous beam estimates on one synthetic goal, with no substep peak, vibration or hardware qualification.
+- Three focused tests passed. Example report SHA-256 `f643b3335b837d8a9eee26d48ebd6c87e134732980f79489aefd082d58c82cb7`.
+- The official tester guide and read-only WEB job and issue views were reviewed. The same drafts and 19 reports remain visible with no new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.
