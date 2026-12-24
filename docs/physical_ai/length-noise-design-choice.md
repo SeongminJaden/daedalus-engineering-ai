@@ -22,3 +22,5 @@ The noiseless case assumes exact synthetic calibration observations. Both signs 
 ```
 
 Input SHA-256 `8237b7ca89837f5a4b748d73e786ae6a4015377b9006e5665ba5067b3b48ab1f`. Decision SHA-256 `5e0a7c24d8614e89ad9c7782a85d592eef10e55f0b26ad0603e1ac60a91cbfc7`.
+
+The [v2 control supplement](length-noise-controls-v2.md) supplies the missing numeric control peaks from the archived traces. The v1 decision above remains unchanged.

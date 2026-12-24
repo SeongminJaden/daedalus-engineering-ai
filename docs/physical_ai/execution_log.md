@@ -20335,3 +20335,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - A separate numeric-only check passes the signed-noise rows and fails nominal tracking. Clean controls lack numeric stress and displacement peaks in the export and remain unassessed under this check. No limits are changed.
 - Eight focused tests passed, including missing coverage, conflicting controls and threshold checks. Decision SHA-256 `5e0a7c24d8614e89ad9c7782a85d592eef10e55f0b26ad0603e1ac60a91cbfc7`.
 - No new simulations or training were run. The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Numeric control evidence for the paired dataset
+
+- Added a v2 supplement for the eight unique clean and nominal controls. It verifies source and run hashes, task and plant identities, actual initial states and saved beam peak witnesses. Peak applied torque is recovered from recorded commands. The original v1 dataset remains unchanged.
+- With the full numeric limits, clean calibration passed 4/4, signed-noise calibration 8/8 and nominal geometry 1/4. Worst tracking errors were 0.725085, 0.769208 and 1.877512 mm respectively. The signs remain paired conditions on one task.
+- Ten focused tests passed, including conflicting archived verdicts and missing evidence. Supplement regeneration matched byte for byte. Supplement SHA-256 `1f8c7b267fe6599550cf9c7c01d60b88b88417c77737be0f3742763060c8e0cf`; decision SHA-256 `83b3a89c87eec452cae7f37eb00d120055b47f229458ce24c5788a6613e0db07`.
+- No simulation or fitting was repeated. The WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
