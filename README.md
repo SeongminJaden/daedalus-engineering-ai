@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+Two additional [synthetic evaluation routes](docs/physical_ai/sequential-route-holdout.md) passed with the augmented policy (4/4 waypoints). The original policy abstained on both routes. Both routes share one arm and starting posture.
+
 The [portable frozen policy](docs/physical_ai/sequential-policy-bundle.md) reproduces both archived waypoint commands and support distances from a versioned JSON bundle. Inference needs only NumPy and Python.
 
 A [sequential training augmentation](docs/physical_ai/sequential-policy-augmentation.md) enabled the short-arm policy to complete a new two-waypoint task in simulation. Errors were 0.391 and 0.124 mm. The original policy abstained at waypoint one.

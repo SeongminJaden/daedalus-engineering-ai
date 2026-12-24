@@ -5146,3 +5146,7 @@ The [dimensional-bounds utility](../../projects/manipulator/embodiment_handoff_b
 ### Portable sequential policy
 
 The [versioned bundle](sequential-policy-bundle.md) exports the frozen short-arm weights, support planes, design identity and training provenance. Reload reproduces both saved requests exactly and refuses an outside-support command. This is an inference serialization check on one synthetic route.
+
+### Additional paired sequential routes
+
+The [two-route evaluation](sequential-route-holdout.md) compares the frozen original and augmented policies under identical starts and limits. The augmented policy passed four sampled waypoints; the original abstained at both starts. This is one arm and seed with authored synthetic goals.

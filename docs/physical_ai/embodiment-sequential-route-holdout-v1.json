@@ -1,0 +1,862 @@
+{
+  "augmentation_sha256": "2b2236a8eb66b160bb221da1ced9dd278a10256a3e6786b3290a28447ba02f12",
+  "bundle_sha256": "dee7d95cbb16bfcdd1031057280f7a8ffd77eae85d9240e6d72cdaa2ad19bc3c",
+  "cases": [
+    {
+      "method": "original",
+      "model_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "route": "raise_and_return",
+      "rows": [
+        {
+          "beam": null,
+          "deadline_s": 0.625,
+          "gate": {
+            "command_m": null,
+            "distance_m": 0.0003600749015578858
+          },
+          "goal_m": [
+            0.52,
+            0.165,
+            0.001
+          ],
+          "ik": null,
+          "index": 0,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.52,
+              0.165,
+              0.001
+            ],
+            "request_sha256": "6d2fe907f3e35246e41acc1e2133a2d339be7ccb927da0026fff6aee1ea92325",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.5304179398260667,
+              0.16919059066373035,
+              -0.010609773470709172
+            ]
+          },
+          "run": null,
+          "start_q_rad": [
+            0.02,
+            -0.48,
+            0.98,
+            0.0,
+            -0.5,
+            0.01
+          ],
+          "start_qd_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "status": "abstained"
+        },
+        {
+          "beam": null,
+          "deadline_s": 1.25,
+          "gate": null,
+          "goal_m": [
+            0.515,
+            0.17,
+            -0.003
+          ],
+          "ik": null,
+          "index": 1,
+          "request": null,
+          "run": null,
+          "status": "blocked_by_prior_waypoint"
+        }
+      ],
+      "task_pass": false
+    },
+    {
+      "method": "augmented",
+      "model_sha256": "453b8e4a478dc2b9f0af1c5634757ca5c6ebc0186112153a8af9434141102c3b",
+      "route": "raise_and_return",
+      "rows": [
+        {
+          "beam": {
+            "cap_nm": 4.0,
+            "checks": {
+              "displacement_m": true,
+              "stress_pa": true,
+              "tracking": true
+            },
+            "clipped_commands": 0,
+            "completed": true,
+            "peaks": {
+              "displacement_m": {
+                "acceleration_rad_s2": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "applied_nm": [
+                  0.0,
+                  2.9724183078691375,
+                  1.2011977157470368,
+                  -1.1758114795094172e-18,
+                  0.20452785132339008,
+                  -1.0648858682349442e-18
+                ],
+                "displacement_m": 2.3179549020839056e-07,
+                "elbow_projection_error_nm": 0.0,
+                "side": "right",
+                "stress_pa": 74747.48611264792,
+                "tick": 0,
+                "time_s": 0.0,
+                "torque_tick": 0
+              },
+              "stress_pa": {
+                "acceleration_rad_s2": [
+                  -0.3521564743638969,
+                  -1.0559317697806745,
+                  1.6276990582053712,
+                  -0.018694605661540693,
+                  -0.640047912623941,
+                  -0.028157172955973715
+                ],
+                "applied_nm": [
+                  -0.03632744404003601,
+                  2.9313528063033476,
+                  1.1975809967182862,
+                  -0.0017352831497557016,
+                  0.2029914628647215,
+                  -2.4335472880709327e-06
+                ],
+                "displacement_m": 2.3122756451907597e-07,
+                "elbow_projection_error_nm": 6.439293542825908e-15,
+                "side": "left",
+                "stress_pa": 75732.90956989533,
+                "tick": 5,
+                "time_s": 0.15625,
+                "torque_tick": 4
+              }
+            },
+            "status": "pass",
+            "stop": null,
+            "terminal_error_m": 0.0002379693146107221
+          },
+          "beam_samples_sha256": "7c204ba84bea7bc39b94b62df1e4587a7cb225bb006590e166c116d8e9dceae9",
+          "deadline_s": 0.625,
+          "end_q_rad": [
+            -0.0016782537607836253,
+            -0.5490790786565114,
+            1.0848362260233748,
+            -0.002848032549301591,
+            -0.534603349477167,
+            0.009736440923394013
+          ],
+          "end_qd_rad_s": [
+            0.004163526071072724,
+            0.010416187207823505,
+            -0.0177911555026527,
+            -0.00013261054094904317,
+            0.012475900669480126,
+            0.0006386878934154735
+          ],
+          "gate": {
+            "command_m": [
+              0.520000000000107,
+              0.16500000000026813,
+              0.0009999999976633197
+            ],
+            "distance_m": -0.01339022652929083
+          },
+          "goal_m": [
+            0.52,
+            0.165,
+            0.001
+          ],
+          "ik": {
+            "command_error_m": 2.3200254827659144e-06,
+            "goal_error_m": 2.320025131777672e-06,
+            "goal_pass": true,
+            "iterations": 3,
+            "outer_excess_m": -0.05978273769499465,
+            "q_rad": [
+              -0.0014350799420773171,
+              -0.5497375973268319,
+              1.0845976484674362,
+              -0.003117667237715793,
+              -0.5306477931812825,
+              0.01
+            ],
+            "status": "converged",
+            "tcp_m": [
+              0.5199977062131069,
+              0.1650002209466336,
+              0.0010002687766475283
+            ],
+            "within_limits": true
+          },
+          "index": 0,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.52,
+              0.165,
+              0.001
+            ],
+            "request_sha256": "6d2fe907f3e35246e41acc1e2133a2d339be7ccb927da0026fff6aee1ea92325",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.5304179398260667,
+              0.16919059066373035,
+              -0.010609773470709172
+            ]
+          },
+          "run": {
+            "cap_nm": 4.0,
+            "clipped_commands": 0,
+            "completed": true,
+            "goal_pass": true,
+            "stop": null,
+            "terminal_task_error_m": 0.0002379693146107221
+          },
+          "start_q_rad": [
+            0.02,
+            -0.48,
+            0.98,
+            0.0,
+            -0.5,
+            0.01
+          ],
+          "start_qd_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "status": "pass",
+          "trace_sha256": "87bed6dc721221d77ce06922e21b10d2d6613706519ac37f511dd535eb36475b"
+        },
+        {
+          "beam": {
+            "cap_nm": 4.0,
+            "checks": {
+              "displacement_m": true,
+              "stress_pa": true,
+              "tracking": true
+            },
+            "clipped_commands": 0,
+            "completed": true,
+            "peaks": {
+              "displacement_m": {
+                "acceleration_rad_s2": [
+                  0.10510049970732531,
+                  -0.3022907118869858,
+                  0.7657406453782319,
+                  0.013460251571727078,
+                  -0.25354757417882656,
+                  0.0021597337647297635
+                ],
+                "applied_nm": [
+                  0.01043182833309681,
+                  2.8874660894377238,
+                  1.1898642391123901,
+                  0.0002836201913259692,
+                  0.20584717996155866,
+                  8.107936931574885e-07
+                ],
+                "displacement_m": 2.299674251244727e-07,
+                "elbow_projection_error_nm": 8.881784197001252e-16,
+                "side": "left",
+                "stress_pa": 74709.29347220999,
+                "tick": 4,
+                "time_s": 0.125,
+                "torque_tick": 3
+              },
+              "stress_pa": {
+                "acceleration_rad_s2": [
+                  0.11638221711701797,
+                  -0.2944446368740591,
+                  0.7770784325239496,
+                  0.011507750856078757,
+                  -0.2808072094936005,
+                  0.0051855506897895195
+                ],
+                "applied_nm": [
+                  0.011503360977396158,
+                  2.8869968747895496,
+                  1.189768353192107,
+                  0.00034210579508518524,
+                  0.20593226850948035,
+                  8.996395833501868e-07
+                ],
+                "displacement_m": 2.2996136029632533e-07,
+                "elbow_projection_error_nm": 4.440892098500626e-16,
+                "side": "left",
+                "stress_pa": 74752.75354293027,
+                "tick": 5,
+                "time_s": 0.15625,
+                "torque_tick": 4
+              }
+            },
+            "status": "pass",
+            "stop": null,
+            "terminal_error_m": 0.0001018397304169976
+          },
+          "beam_samples_sha256": "d3dd55358055cb3da0f82b0fc41c63ea55eb46e12a96fb9520253c0d81ab6574",
+          "deadline_s": 1.25,
+          "end_q_rad": [
+            0.00622752924541441,
+            -0.5664890983022858,
+            1.1296034802384087,
+            -0.001760655726234734,
+            -0.5447591771036384,
+            0.009842581908715823
+          ],
+          "end_qd_rad_s": [
+            -0.0017022321008720962,
+            0.002248294320806989,
+            -0.008345977114912875,
+            1.2740159902012895e-05,
+            0.005689570091332142,
+            -0.0002277058952121288
+          ],
+          "gate": {
+            "command_m": [
+              0.5150000000000364,
+              0.1699999999996349,
+              -0.0029999999991425315
+            ],
+            "distance_m": -0.020893748720156383
+          },
+          "goal_m": [
+            0.515,
+            0.17,
+            -0.003
+          ],
+          "ik": {
+            "command_error_m": 9.927807962753192e-08,
+            "goal_error_m": 9.927789134670711e-08,
+            "goal_pass": true,
+            "iterations": 3,
+            "outer_excess_m": -0.06460306558923168,
+            "q_rad": [
+              0.006092487843217433,
+              -0.5667262961844267,
+              1.128940889805144,
+              -0.0016563252654836706,
+              -0.5424261297026225,
+              0.009736440923394013
+            ],
+            "status": "converged",
+            "tcp_m": [
+              0.514999903401774,
+              0.1700000212082964,
+              -0.003000008665483998
+            ],
+            "within_limits": true
+          },
+          "index": 1,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.515,
+              0.17,
+              -0.003
+            ],
+            "request_sha256": "1270e844b1a29b487ac06761f648a524fafa74750559f62aef27bf85470b3c72",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.5199618113370476,
+              0.16479052043954173,
+              0.0011062512798436213
+            ]
+          },
+          "run": {
+            "cap_nm": 4.0,
+            "clipped_commands": 0,
+            "completed": true,
+            "goal_pass": true,
+            "stop": null,
+            "terminal_task_error_m": 0.0001018397304169976
+          },
+          "start_q_rad": [
+            -0.0016782537607836253,
+            -0.5490790786565114,
+            1.0848362260233748,
+            -0.002848032549301591,
+            -0.534603349477167,
+            0.009736440923394013
+          ],
+          "start_qd_rad_s": [
+            0.004163526071072724,
+            0.010416187207823505,
+            -0.0177911555026527,
+            -0.00013261054094904317,
+            0.012475900669480126,
+            0.0006386878934154735
+          ],
+          "status": "pass",
+          "trace_sha256": "b5462b69185b28297eeb37ab3a292dd33e4d07cd2b1d89152dcec9eb430bf798"
+        }
+      ],
+      "task_pass": true
+    },
+    {
+      "method": "original",
+      "model_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "route": "lateral_approach",
+      "rows": [
+        {
+          "beam": null,
+          "deadline_s": 0.625,
+          "gate": {
+            "command_m": null,
+            "distance_m": 0.006609773470709172
+          },
+          "goal_m": [
+            0.495,
+            0.15,
+            0.008
+          ],
+          "ik": null,
+          "index": 0,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.495,
+              0.15,
+              0.008
+            ],
+            "request_sha256": "8829b68925058780c669023e140a2171f1d2f07303e4e7e9e5664426250ec743",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.5304179398260667,
+              0.16919059066373035,
+              -0.010609773470709172
+            ]
+          },
+          "run": null,
+          "start_q_rad": [
+            0.02,
+            -0.48,
+            0.98,
+            0.0,
+            -0.5,
+            0.01
+          ],
+          "start_qd_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "status": "abstained"
+        },
+        {
+          "beam": null,
+          "deadline_s": 1.25,
+          "gate": null,
+          "goal_m": [
+            0.503,
+            0.142,
+            0.011
+          ],
+          "ik": null,
+          "index": 1,
+          "request": null,
+          "run": null,
+          "status": "blocked_by_prior_waypoint"
+        }
+      ],
+      "task_pass": false
+    },
+    {
+      "method": "augmented",
+      "model_sha256": "453b8e4a478dc2b9f0af1c5634757ca5c6ebc0186112153a8af9434141102c3b",
+      "route": "lateral_approach",
+      "rows": [
+        {
+          "beam": {
+            "cap_nm": 4.0,
+            "checks": {
+              "displacement_m": true,
+              "stress_pa": true,
+              "tracking": true
+            },
+            "clipped_commands": 0,
+            "completed": true,
+            "peaks": {
+              "displacement_m": {
+                "acceleration_rad_s2": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.0
+                ],
+                "applied_nm": [
+                  0.0,
+                  2.9724183078691375,
+                  1.2011977157470368,
+                  -1.1758114795094172e-18,
+                  0.20452785132339008,
+                  -1.0648858682349442e-18
+                ],
+                "displacement_m": 2.3179549020839056e-07,
+                "elbow_projection_error_nm": 0.0,
+                "side": "right",
+                "stress_pa": 74747.48611264792,
+                "tick": 0,
+                "time_s": 0.0,
+                "torque_tick": 0
+              },
+              "stress_pa": {
+                "acceleration_rad_s2": [
+                  0.45963393952660303,
+                  3.0573051820868913,
+                  -3.91204783036732,
+                  0.013519542845429758,
+                  0.23864080403429597,
+                  0.05001290054377467
+                ],
+                "applied_nm": [
+                  0.0445341153159816,
+                  2.8341565035635714,
+                  1.1671978302265036,
+                  0.002198073101797353,
+                  0.20998208911632738,
+                  3.4397015272434267e-06
+                ],
+                "displacement_m": 2.2598881875265656e-07,
+                "elbow_projection_error_nm": 6.572520305780927e-14,
+                "side": "left",
+                "stress_pa": 75524.43477104562,
+                "tick": 14,
+                "time_s": 0.4375,
+                "torque_tick": 13
+              }
+            },
+            "status": "pass",
+            "stop": null,
+            "terminal_error_m": 0.0008174329229317709
+          },
+          "beam_samples_sha256": "7ae40a6e9827e94ec9ad3c2ee3cae8da6332fa8297c3f89203950ea240666e6a",
+          "deadline_s": 0.625,
+          "end_q_rad": [
+            -0.015484403700965538,
+            -0.7067747016062592,
+            1.3007767186364727,
+            -0.005334883966863347,
+            -0.6058897559058208,
+            0.009699880387707888
+          ],
+          "end_qd_rad_s": [
+            0.006931694334164328,
+            0.03291026559209863,
+            -0.05043837143828062,
+            -0.0004452096720408131,
+            0.03557234551383234,
+            0.0013531542930654422
+          ],
+          "gate": {
+            "command_m": [
+              0.495000000000209,
+              0.1500000000008101,
+              0.007999999996198319
+            ],
+            "distance_m": -0.006390226529290825
+          },
+          "goal_m": [
+            0.495,
+            0.15,
+            0.008
+          ],
+          "ik": {
+            "command_error_m": 5.67136531644605e-06,
+            "goal_error_m": 5.671366169080972e-06,
+            "goal_pass": true,
+            "iterations": 4,
+            "outer_excess_m": -0.08493535775603395,
+            "q_rad": [
+              -0.015137216624509477,
+              -0.7097068875236661,
+              1.3007447748156802,
+              -0.005626358397543745,
+              -0.5918103850446538,
+              0.01
+            ],
+            "status": "converged",
+            "tcp_m": [
+              0.4949947335155577,
+              0.15000173431280905,
+              0.00799880807092347
+            ],
+            "within_limits": true
+          },
+          "index": 0,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.495,
+              0.15,
+              0.008
+            ],
+            "request_sha256": "8829b68925058780c669023e140a2171f1d2f07303e4e7e9e5664426250ec743",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.5304179398260667,
+              0.16919059066373035,
+              -0.010609773470709172
+            ]
+          },
+          "run": {
+            "cap_nm": 4.0,
+            "clipped_commands": 0,
+            "completed": true,
+            "goal_pass": true,
+            "stop": null,
+            "terminal_task_error_m": 0.0008174329229317709
+          },
+          "start_q_rad": [
+            0.02,
+            -0.48,
+            0.98,
+            0.0,
+            -0.5,
+            0.01
+          ],
+          "start_qd_rad_s": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "status": "pass",
+          "trace_sha256": "d64880b88172bd1b86a65b3c06e5bf1eee7c9f3ba173e8ade679e4530d087218"
+        },
+        {
+          "beam": {
+            "cap_nm": 4.0,
+            "checks": {
+              "displacement_m": true,
+              "stress_pa": true,
+              "tracking": true
+            },
+            "clipped_commands": 0,
+            "completed": true,
+            "peaks": {
+              "displacement_m": {
+                "acceleration_rad_s2": [
+                  0.08580786990925945,
+                  -0.4437222366412231,
+                  1.0507010291054522,
+                  0.0130749174662826,
+                  -0.20231446284789992,
+                  0.00092904333728234
+                ],
+                "applied_nm": [
+                  0.0077930039835355635,
+                  2.727428046518023,
+                  1.183033245826208,
+                  -0.00013913579973566612,
+                  0.20626420213473545,
+                  5.975749573275918e-07
+                ],
+                "displacement_m": 2.2880680744491026e-07,
+                "elbow_projection_error_nm": 4.440892098500626e-16,
+                "side": "left",
+                "stress_pa": 74350.7565349691,
+                "tick": 17,
+                "time_s": 0.53125,
+                "torque_tick": 16
+              },
+              "stress_pa": {
+                "acceleration_rad_s2": [
+                  0.08644441787181385,
+                  -0.4110988362402759,
+                  1.0587443661914053,
+                  0.008853895805551733,
+                  -0.36169113161999294,
+                  0.004134488611352391
+                ],
+                "applied_nm": [
+                  0.0077930039835355635,
+                  2.727428046518023,
+                  1.183033245826208,
+                  -0.00013913579973566612,
+                  0.20626420213473545,
+                  5.975749573275918e-07
+                ],
+                "displacement_m": 2.2880640159816957e-07,
+                "elbow_projection_error_nm": 1.9984014443252818e-15,
+                "side": "right",
+                "stress_pa": 74362.39656189708,
+                "tick": 16,
+                "time_s": 0.5,
+                "torque_tick": 16
+              }
+            },
+            "status": "pass",
+            "stop": null,
+            "terminal_error_m": 0.00022907277716221515
+          },
+          "beam_samples_sha256": "81f2c040e69c361b8d43ec7cb3c715682e2310054cc33d8052e0b63018a7a811",
+          "deadline_s": 1.25,
+          "end_q_rad": [
+            -0.020744485995684722,
+            -0.6779356710711576,
+            1.232686903477607,
+            -0.006146082218725203,
+            -0.5910282105001659,
+            0.00965613231289796
+          ],
+          "end_qd_rad_s": [
+            0.0006881783427865763,
+            -0.0055220365747729065,
+            0.01586722249333949,
+            7.068133864821064e-05,
+            -0.012183549230467527,
+            2.8884216265863094e-05
+          ],
+          "gate": {
+            "command_m": [
+              0.5029999999999257,
+              0.14200000000047208,
+              0.010999999999379631
+            ],
+            "distance_m": -0.022154210176834586
+          },
+          "goal_m": [
+            0.503,
+            0.142,
+            0.011
+          ],
+          "ik": {
+            "command_error_m": 2.355321102790864e-07,
+            "goal_error_m": 2.3553240112064403e-07,
+            "goal_pass": true,
+            "iterations": 3,
+            "outer_excess_m": -0.07681613698380174,
+            "q_rad": [
+              -0.020751581671329886,
+              -0.6778712819712833,
+              1.23422658065217,
+              -0.006206310042148383,
+              -0.5953033086140753,
+              0.009699880387707888
+            ],
+            "status": "converged",
+            "tcp_m": [
+              0.5029997796995793,
+              0.1420000800518948,
+              0.010999976871429744
+            ],
+            "within_limits": true
+          },
+          "index": 1,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.503,
+              0.142,
+              0.011
+            ],
+            "request_sha256": "363e739de6fcaacaeb1b9bbf84b4d35e102d483a4454ca1b6f396bf9e431294a",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.49497507116554496,
+              0.14919763203075762,
+              0.00815421017683458
+            ]
+          },
+          "run": {
+            "cap_nm": 4.0,
+            "clipped_commands": 0,
+            "completed": true,
+            "goal_pass": true,
+            "stop": null,
+            "terminal_task_error_m": 0.00022907277716221515
+          },
+          "start_q_rad": [
+            -0.015484403700965538,
+            -0.7067747016062592,
+            1.3007767186364727,
+            -0.005334883966863347,
+            -0.6058897559058208,
+            0.009699880387707888
+          ],
+          "start_qd_rad_s": [
+            0.006931694334164328,
+            0.03291026559209863,
+            -0.05043837143828062,
+            -0.0004452096720408131,
+            0.03557234551383234,
+            0.0013531542930654422
+          ],
+          "status": "pass",
+          "trace_sha256": "f432abc13a2915b421eb074d8e2d03bbe3660ccf5e49980263171856cfa625b0"
+        }
+      ],
+      "task_pass": true
+    }
+  ],
+  "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+  "fit_sha256": "2a8726885979aa496b86b719d096fca6e5a0add2a398afd40817c2b895809975",
+  "protocol": {
+    "control_hz": 32,
+    "displacement_limit_m": 5e-07,
+    "duration_per_leg_s": 0.625,
+    "goal_limit_m": 0.001,
+    "payload_kg": 0,
+    "plant_hz": 256,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4
+  },
+  "routes": {
+    "lateral_approach": [
+      [
+        0.495,
+        0.15,
+        0.008
+      ],
+      [
+        0.503,
+        0.142,
+        0.011
+      ]
+    ],
+    "raise_and_return": [
+      [
+        0.52,
+        0.165,
+        0.001
+      ],
+      [
+        0.515,
+        0.17,
+        -0.003
+      ]
+    ]
+  },
+  "routes_sha256": "368acb358d6a3f6b022cbbb4746c5bcbc53d1fe0eb8ffa384aa2bc636af364bf",
+  "schema": "daedalus.sequential_route_holdout.v1",
+  "seed_q_rad": [
+    0.02,
+    -0.48,
+    0.98,
+    0.0,
+    -0.5,
+    0.01
+  ],
+  "split": "authored_synthetic_evaluation_only",
+  "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+}

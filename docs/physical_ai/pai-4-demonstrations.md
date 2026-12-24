@@ -2512,3 +2512,7 @@ A paired readiness audit compares 90 × 90 and 90 × 150 mm base sections on the
 ## Portable sequential policy artifact
 
 The [bundle](sequential-policy-bundle.md) packages the 28 synthetic training samples’ fitted model and support gate for standalone inference. Two archived requests reproduce exactly; invalid inputs, mismatched designs and altered artifacts are rejected. No new motion or training was run.
+
+## Additional frozen-policy route evaluation
+
+The [paired route study](sequential-route-holdout.md) evaluates two additional authored routes after freezing both policies. The augmented policy passed 4/4 waypoints; the original abstained twice before movement. The same arm and seed are used throughout.
