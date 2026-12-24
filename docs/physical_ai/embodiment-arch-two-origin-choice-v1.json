@@ -1,0 +1,386 @@
+{
+  "adapted_sha256": "6beb1fc2839403f5866c1de09f1b6b5009e212c60f7d7c11b394b382c55546c5",
+  "candidates": {
+    "nominal": {
+      "completed_goals": 4,
+      "costs": {
+        "forearm_mass_kg": 0.3533762076923077,
+        "worst_completion_s": null,
+        "worst_requested_nm": 3.6799501925811184,
+        "worst_stress_pa": 100649.04234181404
+      },
+      "design_sha256": "50d839e840d6f9ed1fb32be7d48580685d5819ed83835a05698c537cae29972e",
+      "eligible": false,
+      "origins": [
+        {
+          "completion_s": 4.0,
+          "eligible": true,
+          "measurements": [
+            {
+              "displacement_m": 3.1534710706771336e-07,
+              "gap_mm": 46.28501683,
+              "phase": "preparation",
+              "requested_nm": 3.6001827309960484,
+              "stress_pa": 93122.68932126554,
+              "trace_sha256": "abc6fef1680c4873ab387153ef4033688f930a3771f9db6b991a417616d3df13"
+            },
+            {
+              "displacement_m": 3.0811755066452333e-07,
+              "gap_mm": 45.94099577,
+              "phase": "hold",
+              "requested_nm": 3.5570381171829766,
+              "stress_pa": 91127.39151795092,
+              "trace_sha256": "22abf382d417cba829e98fef8fb8e61f5d042cfc7f54cb31bc198f5d222f63ef"
+            },
+            {
+              "displacement_m": 3.1154482159361304e-07,
+              "gap_mm": 45.93363976,
+              "phase": "site_1",
+              "requested_nm": 3.58316487832987,
+              "stress_pa": 93773.48679273337,
+              "trace_sha256": "8c3008538e7d20a803320d1eac0942c179dfdb6e97efe7ed55b35cfdd0adb51d"
+            },
+            {
+              "displacement_m": 3.1886162197455105e-07,
+              "gap_mm": 48.12138952,
+              "phase": "site_2",
+              "requested_nm": 3.601542488550826,
+              "stress_pa": 95637.78064279619,
+              "trace_sha256": "81715a596ecf239d072b26108dd9052d129ac7c2b2f7b71fefdc1a6a9d3c4b0d"
+            },
+            {
+              "displacement_m": 3.3046446172094737e-07,
+              "gap_mm": 50.20751871,
+              "phase": "site_3",
+              "requested_nm": 3.6714267624267944,
+              "stress_pa": 98153.16351715235,
+              "trace_sha256": "07815035f9067bdf7de6982775ef19fa0d2b021e2e42c24a4b121269cd99f1bb"
+            }
+          ],
+          "passed_goals": 3,
+          "reasons": [],
+          "sites": [
+            {
+              "observed": true,
+              "site": 1,
+              "status": "passed"
+            },
+            {
+              "observed": true,
+              "site": 2,
+              "status": "passed"
+            },
+            {
+              "observed": true,
+              "site": 3,
+              "status": "passed"
+            }
+          ],
+          "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338"
+        },
+        {
+          "completion_s": null,
+          "eligible": false,
+          "measurements": [
+            {
+              "displacement_m": 3.343819667650594e-07,
+              "gap_mm": 54.69103834,
+              "phase": "preparation",
+              "requested_nm": 3.662813752561553,
+              "stress_pa": 97671.40386736029,
+              "trace_sha256": "b4306bc4cdda1fa44bafa139d662449a040474a6cfc57ebdfc19661f48acb105"
+            },
+            {
+              "displacement_m": 3.2802335679543063e-07,
+              "gap_mm": 54.58715933,
+              "phase": "hold",
+              "requested_nm": 3.6219320172484197,
+              "stress_pa": 95486.24408787076,
+              "trace_sha256": "d08932b7ef5b272f468d99dc403711d53d8c9fc1a751cbaa11fe76767061825f"
+            },
+            {
+              "displacement_m": 3.316217038848453e-07,
+              "gap_mm": 54.58510442,
+              "phase": "site_1",
+              "requested_nm": 3.641488522896672,
+              "stress_pa": 98434.17635572396,
+              "trace_sha256": "e1ee4e8ef88c7c83ba4cb1adaeb78190dbd1f752900fb0282b1d371e9a76e9c7"
+            },
+            {
+              "displacement_m": 3.4140370304548584e-07,
+              "gap_mm": 55.50032847,
+              "phase": "site_2",
+              "requested_nm": 3.6799501925811184,
+              "stress_pa": 100649.04234181404,
+              "trace_sha256": "29849afd9599ececf23582c6a4bd2daa50ea3c5c58841c1aca715982dfce00c9"
+            }
+          ],
+          "passed_goals": 1,
+          "reasons": [
+            "site_2.failed",
+            "site_2.stress_pa",
+            "site_2.stress_pa_limit",
+            "site_3.blocked",
+            "incomplete_sequence"
+          ],
+          "sites": [
+            {
+              "observed": true,
+              "site": 1,
+              "status": "passed"
+            },
+            {
+              "observed": true,
+              "site": 2,
+              "status": "failed"
+            },
+            {
+              "observed": false,
+              "site": 3,
+              "status": "blocked"
+            }
+          ],
+          "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776"
+        }
+      ],
+      "required_goals": 6
+    },
+    "short": {
+      "completed_goals": 6,
+      "costs": {
+        "forearm_mass_kg": 0.31066220769230773,
+        "worst_completion_s": 4.0,
+        "worst_requested_nm": 3.585354456338606,
+        "worst_stress_pa": 97258.88349050625
+      },
+      "design_sha256": "0b409af7814e68f59c7ec9cba13fd8511a9a9c97236ec4a7d385c691c938ff09",
+      "eligible": true,
+      "origins": [
+        {
+          "completion_s": 4.0,
+          "eligible": true,
+          "measurements": [
+            {
+              "displacement_m": 2.3336467025126258e-07,
+              "gap_mm": 52.03803312,
+              "phase": "preparation",
+              "requested_nm": 3.423783665466676,
+              "stress_pa": 86880.4004789847,
+              "trace_sha256": "cd3fc92d591cf6b780717c1cd0eae7f0d8a7199c02b7b1c9970228fe426ba683"
+            },
+            {
+              "displacement_m": 2.2871236134854972e-07,
+              "gap_mm": 51.77288264,
+              "phase": "hold",
+              "requested_nm": 3.38701488305067,
+              "stress_pa": 85175.5373307125,
+              "trace_sha256": "c188a77c3d645e5db74a3004d8c90d3f49e895b234f632dfae9d123a928e0c11"
+            },
+            {
+              "displacement_m": 2.3110945609017573e-07,
+              "gap_mm": 51.76749769,
+              "phase": "site_1",
+              "requested_nm": 3.4088616248663466,
+              "stress_pa": 87559.04731478746,
+              "trace_sha256": "4e7f23498c5000f3e105d8498ad43dc7e84c369c8956f6b9747412e3591cc327"
+            },
+            {
+              "displacement_m": 2.3736348907910632e-07,
+              "gap_mm": 53.24077249,
+              "phase": "site_2",
+              "requested_nm": 3.4348643252757802,
+              "stress_pa": 89617.30817652582,
+              "trace_sha256": "6a12e152f9e403387a58d3b8219aaa3ccfa96bbee9afda251758b3f4331a1cee"
+            },
+            {
+              "displacement_m": 2.459847091375965e-07,
+              "gap_mm": 54.31555712,
+              "phase": "site_3",
+              "requested_nm": 3.501123743056696,
+              "stress_pa": 91982.90039367625,
+              "trace_sha256": "62bf44c915f019735e828e7969e3dea6653a8a98dc472094a8d6746c298c4538"
+            }
+          ],
+          "passed_goals": 3,
+          "reasons": [],
+          "sites": [
+            {
+              "observed": true,
+              "site": 1,
+              "status": "passed"
+            },
+            {
+              "observed": true,
+              "site": 2,
+              "status": "passed"
+            },
+            {
+              "observed": true,
+              "site": 3,
+              "status": "passed"
+            }
+          ],
+          "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338"
+        },
+        {
+          "completion_s": 4.0,
+          "eligible": true,
+          "measurements": [
+            {
+              "displacement_m": 2.491325395551232e-07,
+              "gap_mm": 55.58841531,
+              "phase": "preparation",
+              "requested_nm": 3.4934253396643955,
+              "stress_pa": 91725.77753160588,
+              "trace_sha256": "299c18282b04b60f79d4f4cb8d885acfd0b71c50a6d806dcc4e042d476bda4ea"
+            },
+            {
+              "displacement_m": 2.449054808632135e-07,
+              "gap_mm": 55.58017601,
+              "phase": "hold",
+              "requested_nm": 3.4580729888535364,
+              "stress_pa": 89822.73077831531,
+              "trace_sha256": "d856d27fbc5d05a6164e94a744bc473a8b68bb5ef1bb9c0fe6f7d95861cd77b2"
+            },
+            {
+              "displacement_m": 2.4806643452739056e-07,
+              "gap_mm": 55.58003187,
+              "phase": "site_1",
+              "requested_nm": 3.474104845295942,
+              "stress_pa": 92763.5237321868,
+              "trace_sha256": "256f4ffcf9ad2b76a7c4fec82eceade9e27c8c374998de6e90ec56c6c7cc699e"
+            },
+            {
+              "displacement_m": 2.556071855200926e-07,
+              "gap_mm": 55.71846985,
+              "phase": "site_2",
+              "requested_nm": 3.5194169042867873,
+              "stress_pa": 94909.0983744909,
+              "trace_sha256": "eb35d0e499bdf311ed8f4f699946f47f810bb203d31499747a2dbee23e9d7d42"
+            },
+            {
+              "displacement_m": 2.6444123135814683e-07,
+              "gap_mm": 55.90790438,
+              "phase": "site_3",
+              "requested_nm": 3.585354456338606,
+              "stress_pa": 97258.88349050625,
+              "trace_sha256": "88c8309566a9deefb7bf341b2ca37905ff9549f566eaa4a4a18e2e4151251f42"
+            }
+          ],
+          "passed_goals": 3,
+          "reasons": [],
+          "sites": [
+            {
+              "observed": true,
+              "site": 1,
+              "status": "passed"
+            },
+            {
+              "observed": true,
+              "site": 2,
+              "status": "passed"
+            },
+            {
+              "observed": true,
+              "site": 3,
+              "status": "passed"
+            }
+          ],
+          "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776"
+        }
+      ],
+      "required_goals": 6
+    }
+  },
+  "control_hz": 32,
+  "cost_order": [
+    "forearm_mass_kg",
+    "worst_requested_nm",
+    "worst_stress_pa",
+    "worst_completion_s"
+  ],
+  "decision": {
+    "eligible": [
+      "short"
+    ],
+    "frontier": [
+      "short"
+    ],
+    "selected": "short"
+  },
+  "joint_endpoint_limit_rad": 0.005,
+  "kd": 12,
+  "kp": 36,
+  "limits": {
+    "displacement_limit_m": 5e-07,
+    "goal_limit_m": 0.001,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4.0
+  },
+  "payload_kg": 0.125,
+  "plant_hz": 256,
+  "schema": "daedalus.arch_two_origin_choice.v1",
+  "sources": {
+    "embodiment-arch-commissioning-dynamics-v1.json": "1ecf80d5b7a9a1b46adbb4624447699d0af74cb783db78922d918086fb0bad5c",
+    "embodiment-arch-commissioning-rest-v1.json": "8efbab37e4f5982bb9a7ffd064fa6b310f5655217c6a48cc8de3c03a7346ef74",
+    "embodiment-arch-settled-handoff-v1.json": "20a6abc2b3a56a9b7f97b9b50a7c777fa7efc4b88ff404cbed4e33fb3fe1018c",
+    "embodiment-arch-settled-origin-transfer-v1.json": "ca3f1c91142fe0456543b38bf2f0f91459c852c47d918ca806d3dae9e70fe847"
+  },
+  "task_groups": [
+    {
+      "family": "arch",
+      "split": "held_out",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "xyz_m": [
+        [
+          0.45,
+          0.18,
+          0.02
+        ],
+        [
+          0.455,
+          0.186,
+          0.029
+        ],
+        [
+          0.46,
+          0.186,
+          0.036
+        ],
+        [
+          0.465,
+          0.18,
+          0.041
+        ]
+      ]
+    },
+    {
+      "family": "arch",
+      "split": "held_out",
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "xyz_m": [
+        [
+          0.475,
+          0.2,
+          0.04
+        ],
+        [
+          0.48,
+          0.206,
+          0.049
+        ],
+        [
+          0.485,
+          0.206,
+          0.056
+        ],
+        [
+          0.49,
+          0.2,
+          0.061
+        ]
+      ]
+    }
+  ],
+  "terminal_speed_limit_rad_s": 0.05
+}

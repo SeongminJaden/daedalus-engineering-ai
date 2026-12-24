@@ -1,0 +1,9 @@
+# One fixed forearm for two observed arch origins
+
+This offline decision uses each execution once. It pins the first settled sequence, the second-origin transfer, the first origin's moving preparation and its separate static commissioning record. It checks the model, policy, task identities and clocks, and verifies the transfer archive's pointer to the first-origin control. Both candidates use 40 × 80 × 3.5 mm hollow stock, a folded synthetic rest, the same frozen adapted policy and 125 g at the TCP.
+
+Both origins must pass static preparation, moving preparation physical checks, settled release and all three goal deadlines. The initial 2 s checkpoint is allowed to miss its position/velocity target under the fixed hold protocol. Release at 2.5 s requires the original terminal criteria. A missing measurement or a failed or blocked goal excludes the candidate. A failed execution contributes its measured demands; its unexecuted suffix contributes no measurements. Incomplete routes receive no completion time.
+
+The feasible frontier minimizes forearm mass (kg), largest observed requested torque (N·m), largest sampled root stress (Pa) and worst complete time from rest (s) across the two origins. Equal vectors retain all candidates on the frontier. Selection orders these costs lexicographically, then uses the design label for exact ties. Displacement and positive sampled gaps remain mandatory constraints. Per-origin records retain phase-specific measurements, failure reasons and trace digests.
+
+The two placements share a held-out task family and were reused to choose the design. The decision does not establish performance on independent trajectories, continuous clearance, physical commissioning or hardware qualification. No training or simulation is performed. Run `.venv/bin/python -m projects.manipulator.embodiment_arch_two_origin_choice` to reproduce the report.

@@ -20969,3 +20969,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Peak requested torque was 3.585 and 3.680 N·m; minimum sampled stock gaps were 55.580 and 54.585 mm. These cover executed task legs. Continuous clearance and hardware performance remain unassessed.
 - Three focused tests and byte-exact regeneration passed. Archive SHA-256: `ca3f1c91142fe0456543b38bf2f0f91459c852c47d918ca806d3dae9e70fe847`.
 - WEB authentication remains expired. Organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Two-origin design decision
+
+- Added an offline decision over the two pinned settled arch studies. Require complete preparation, release and all three goals at both origins under the original physical limits.
+- The short arm is the only eligible design, with 6/6 goals, 0.3107 kg forearm mass, 3.585 N·m peak requested torque, 97.259 kPa peak sampled stress and 4.0 s worst completion time.
+- The nominal arm has 4/6 passing goals and a failed second-origin stress screen. The final blocked goal has no measurement or completion time. Its 0.3534 kg forearm and observed demands remain in the record.
+- Selection uses two previously evaluated placements of one synthetic family. Independent validation and hardware qualification remain open. No simulation or training was run for the decision.
+- Three focused tests and byte-exact regeneration passed. Archive SHA-256: `30dce799fed1de5d9e74249c75a9c3b932365d3568cc41fb6c8cf13f18affb33`.
+- The workspace access check timed out. Live WEB balance, issue status and APP approval remain unverified. No upload, charge or cloud action was started.

@@ -681,3 +681,7 @@ The [settled handoff](arch-settled-handoff.md) adds a fixed 0.5 s hold after the
 ### Arch placement transfer
 
 The [second-origin transfer](arch-settled-origin-transfer.md) tests the same frozen policy and selected sections at (475, 200, 40) mm. The short arm passes all three goals. The nominal arm stops at goal two after modeled stress reaches 100.649 kPa. Both passed the settled handoff. The origins share one synthetic task family.
+
+### Two-origin design selection
+
+The [two-origin design decision](arch-two-origin-choice.md) selects the short forearm as the only candidate passing all observed preparation and task constraints at both placements. It completes six goals. The nominal candidate has four passes, one failure and one blocked goal. Selection reuses the evaluated synthetic family.
