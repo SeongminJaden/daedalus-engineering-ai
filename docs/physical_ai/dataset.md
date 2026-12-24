@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [static policy-design screen](clone-gain-static-choice.md) adds signed six-axis holding loads and forearm response to the exact source endpoints. Preserve task-anchor groups, null loads for abstentions and caller limits. These are static model estimates.
+
 The [scalar output calibration](clone-output-gain.md) fits only the 12 authorized training rows and records the gain, checkpoint, teacher and training hashes. Keep the original gate verdict and null endpoints for abstentions. The reused support-informed controls are not an independent holdout.
 
 The [subgoal supervisor study](panel-subgoal-adapter.md) preserves the original goal, actual FK state, candidate-bank identity and gate decisions. Keep the reused panel and its supervisor variants together. The separate positive software control is not a panel episode.
