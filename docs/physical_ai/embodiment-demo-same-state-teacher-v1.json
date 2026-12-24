@@ -1,0 +1,694 @@
+{
+  "demo_id": "inspection-stair-development-001",
+  "density_kg_m3": 2700.0,
+  "dt_s": 0.05,
+  "initial_q_rad": [
+    0.0,
+    -0.25,
+    0.5,
+    0.0,
+    -0.25,
+    0.0
+  ],
+  "payload_kg": 0.0,
+  "position_tolerance_m": 0.005,
+  "rows": [
+    {
+      "change_m": -0.02,
+      "clone": {
+        "actual_m": [
+          0.5310182154056197,
+          0.14221788575184766,
+          -0.04292883251122857
+        ],
+        "error_m": 0.10968292357273599,
+        "goal_pass": false,
+        "ik_status": "reached",
+        "q_rad": [
+          0.08087943906979987,
+          -0.6,
+          0.8500000000000003,
+          0.0199132417785374,
+          0.03530137982410453,
+          -1.6613308070097602e-18
+        ],
+        "speed_clipped": true,
+        "within_limits": true
+      },
+      "clone_command_m": [
+        0.45307853719518376,
+        0.21890856609745735,
+        -0.036017704734934625
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "goal_m": [
+        0.453,
+        0.219,
+        -0.036
+      ],
+      "outside_hull": true,
+      "q_before_rad": [
+        0.0867907758859719,
+        -0.5499999999999999,
+        0.8000000000000003,
+        0.019961364560834256,
+        -0.014698620175895474,
+        -5.929284708776824e-18
+      ],
+      "source_row_sha256": "98c344b3bc328163d0a826ae533340a6177830915204bfcd3bbcbb79d065abd9",
+      "teacher": {
+        "actual_m": [
+          0.5310192150282613,
+          0.1422178857000948,
+          -0.042916465823765744
+        ],
+        "error_m": 0.10968285412716566,
+        "goal_pass": false,
+        "ik_status": "reached",
+        "q_rad": [
+          0.08085615549236098,
+          -0.6,
+          0.8500000000000003,
+          0.019913713846040196,
+          0.03530137982410453,
+          -7.855835663825232e-18
+        ],
+        "speed_clipped": true,
+        "within_limits": true
+      },
+      "teacher_command_m": [
+        0.453,
+        0.219,
+        -0.036
+      ],
+      "teacher_minus_clone_error_m": -6.944557032206866e-08,
+      "tick": 7,
+      "time_s": 0.35,
+      "trace_sha256": "a7010156b148a78d940d4a7423f99e0283cbf0d55bdc9d3673e59bb27769592d"
+    },
+    {
+      "change_m": -0.02,
+      "clone": {
+        "actual_m": [
+          0.46895005713803994,
+          0.20698843994480243,
+          -0.01797605174239527
+        ],
+        "error_m": 5.658129884715958e-05,
+        "goal_pass": true,
+        "ik_status": "reached",
+        "q_rad": [
+          0.04070541577043715,
+          -0.7681432000478776,
+          1.1539657080806547,
+          0.021292580820076946,
+          0.3335808039267148,
+          7.482324583884867e-18
+        ],
+        "speed_clipped": false,
+        "within_limits": true
+      },
+      "clone_command_m": [
+        0.46899642725216034,
+        0.2070032743181731,
+        -0.018008727548182987
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "goal_m": [
+        0.469,
+        0.207,
+        -0.018
+      ],
+      "outside_hull": true,
+      "q_before_rad": [
+        0.049643768845970306,
+        -0.7762257820262668,
+        1.1692167009977776,
+        0.020210234182032365,
+        0.3441937348448045,
+        7.446100354983985e-18
+      ],
+      "source_row_sha256": "b61c9eae34a21761cd69b0c5414d9a04b1eeb7cb1e5beba6edb9a188039d6e78",
+      "teacher": {
+        "actual_m": [
+          0.4689534996123397,
+          0.2069851322387778,
+          -0.017967227313864464
+        ],
+        "error_m": 5.879953514149998e-05,
+        "goal_pass": true,
+        "ik_status": "reached",
+        "q_rad": [
+          0.04068652276136528,
+          -0.7681390624969585,
+          1.153952900395783,
+          0.021294818538076594,
+          0.33357242325945025,
+          7.482527749710614e-18
+        ],
+        "speed_clipped": false,
+        "within_limits": true
+      },
+      "teacher_command_m": [
+        0.469,
+        0.207,
+        -0.018
+      ],
+      "teacher_minus_clone_error_m": 2.2182362943403954e-06,
+      "tick": 16,
+      "time_s": 0.8,
+      "trace_sha256": "a7010156b148a78d940d4a7423f99e0283cbf0d55bdc9d3673e59bb27769592d"
+    },
+    {
+      "change_m": -0.02,
+      "clone": {
+        "actual_m": [
+          0.48201395249428425,
+          0.19716511972649275,
+          -0.00323995370859658
+        ],
+        "error_m": 0.004909330216056764,
+        "goal_pass": true,
+        "ik_status": "reached",
+        "q_rad": [
+          0.009136119509532463,
+          -0.7392870654361675,
+          1.097861963353748,
+          0.02483516400551573,
+          0.295382929393775,
+          7.002226861232765e-18
+        ],
+        "speed_clipped": false,
+        "within_limits": true
+      },
+      "clone_command_m": [
+        0.4849973010762823,
+        0.19500290967698936,
+        -7.07581205962966e-06
+      ],
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "goal_m": [
+        0.485,
+        0.195,
+        0.0
+      ],
+      "outside_hull": true,
+      "q_before_rad": [
+        0.009136119509532463,
+        -0.7392870654361675,
+        1.097861963353748,
+        0.02483516400551573,
+        0.295382929393775,
+        7.002226861232765e-18
+      ],
+      "source_row_sha256": "ea448b6b20f0d04028bc59a04b047b97b6cf2ec8adbc60ef5f5fb13f40f96d26",
+      "teacher": {
+        "actual_m": [
+          0.48201395249428425,
+          0.19716511972649275,
+          -0.00323995370859658
+        ],
+        "error_m": 0.004909330216056764,
+        "goal_pass": true,
+        "ik_status": "reached",
+        "q_rad": [
+          0.009136119509532463,
+          -0.7392870654361675,
+          1.097861963353748,
+          0.02483516400551573,
+          0.295382929393775,
+          7.002226861232765e-18
+        ],
+        "speed_clipped": false,
+        "within_limits": true
+      },
+      "teacher_command_m": [
+        0.485,
+        0.195,
+        0.0
+      ],
+      "teacher_minus_clone_error_m": 0.0,
+      "tick": 27,
+      "time_s": 1.35,
+      "trace_sha256": "a7010156b148a78d940d4a7423f99e0283cbf0d55bdc9d3673e59bb27769592d"
+    },
+    {
+      "change_m": 0.0,
+      "clone": {
+        "actual_m": [
+          0.5474319212645036,
+          0.046882287852039614,
+          -0.03951001122736765
+        ],
+        "error_m": 0.1963522721222492,
+        "goal_pass": false,
+        "ik_status": "reached",
+        "q_rad": [
+          0.059965215731375685,
+          -0.6,
+          0.8500000000000003,
+          0.07301591519834305,
+          -0.6,
+          3.4599815929033968e-18
+        ],
+        "speed_clipped": true,
+        "within_limits": true
+      },
+      "clone_command_m": [
+        0.453071065313852,
+        0.2187854840192306,
+        -0.03600128855158915
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "goal_m": [
+        0.453,
+        0.219,
+        -0.036
+      ],
+      "outside_hull": true,
+      "q_before_rad": [
+        0.07087777055996607,
+        -0.5499999999999999,
+        0.8000000000000003,
+        0.05683462590482427,
+        -0.5499999999999999,
+        1.4767000629389137e-18
+      ],
+      "source_row_sha256": "257101c72185bec7b014dc76f3d4962bb028fcc98b5cb0076e54b666b8060290",
+      "teacher": {
+        "actual_m": [
+          0.5474316469233905,
+          0.046882345600450945,
+          -0.039513744135074316
+        ],
+        "error_m": 0.1963521563276382,
+        "goal_pass": false,
+        "ik_status": "reached",
+        "q_rad": [
+          0.05997055060553277,
+          -0.6,
+          0.8500000000000003,
+          0.07302490184880472,
+          -0.6,
+          5.451146326138814e-18
+        ],
+        "speed_clipped": true,
+        "within_limits": true
+      },
+      "teacher_command_m": [
+        0.453,
+        0.21900000000000003,
+        -0.036
+      ],
+      "teacher_minus_clone_error_m": -1.1579461101085542e-07,
+      "tick": 7,
+      "time_s": 0.35,
+      "trace_sha256": "9845a82c65214aaf140782253d86c5e83aefb60ccd25153b76011bea9f17f1ce"
+    },
+    {
+      "change_m": 0.0,
+      "clone": {
+        "actual_m": [
+          0.4949448431046557,
+          0.15571478150121718,
+          -0.01491181253129107
+        ],
+        "error_m": 0.05755732292276099,
+        "goal_pass": false,
+        "ik_status": "reached",
+        "q_rad": [
+          -0.07170703779160378,
+          -0.5912967542945162,
+          1.3000000000000007,
+          0.3687151017774581,
+          -1.0500000000000003,
+          5.1329990088945154e-18
+        ],
+        "speed_clipped": true,
+        "within_limits": true
+      },
+      "clone_command_m": [
+        0.46901554088608083,
+        0.20689050182127428,
+        -0.017986075074765275
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "goal_m": [
+        0.469,
+        0.207,
+        -0.018
+      ],
+      "outside_hull": true,
+      "q_before_rad": [
+        -0.058079044390195046,
+        -0.6181817191319989,
+        1.2500000000000007,
+        0.33716359305147786,
+        -1.0000000000000002,
+        3.3034065792438455e-18
+      ],
+      "source_row_sha256": "b97dba39982fef19b00e66c833887a912510b8d313c71e770e3c0e61ef6cc023",
+      "teacher": {
+        "actual_m": [
+          0.4949432072494579,
+          0.15579403455409177,
+          -0.01492710236410437
+        ],
+        "error_m": 0.057485159819874954,
+        "goal_pass": false,
+        "ik_status": "reached",
+        "q_rad": [
+          -0.07167986104060402,
+          -0.5911369080177894,
+          1.3000000000000007,
+          0.36872850486085185,
+          -1.0500000000000003,
+          4.536163759943931e-18
+        ],
+        "speed_clipped": true,
+        "within_limits": true
+      },
+      "teacher_command_m": [
+        0.469,
+        0.207,
+        -0.018
+      ],
+      "teacher_minus_clone_error_m": -7.216310288603311e-05,
+      "tick": 16,
+      "time_s": 0.8,
+      "trace_sha256": "9845a82c65214aaf140782253d86c5e83aefb60ccd25153b76011bea9f17f1ce"
+    },
+    {
+      "change_m": 0.0,
+      "clone": {
+        "actual_m": [
+          0.4820207995887642,
+          0.19714495787067793,
+          -0.0032586665262733863
+        ],
+        "error_m": 0.004908705214895806,
+        "goal_pass": true,
+        "ik_status": "reached",
+        "q_rad": [
+          -0.10851545817913341,
+          -0.5375565790150585,
+          1.3670800586307015,
+          0.3968109063883455,
+          -1.0996424894794306,
+          9.250668245238926e-18
+        ],
+        "speed_clipped": false,
+        "within_limits": true
+      },
+      "clone_command_m": [
+        0.4849973036757253,
+        0.19500288244010808,
+        -7.113466078019926e-06
+      ],
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "goal_m": [
+        0.485,
+        0.195,
+        0.0
+      ],
+      "outside_hull": true,
+      "q_before_rad": [
+        -0.10851545817913341,
+        -0.5375565790150585,
+        1.3670800586307015,
+        0.3968109063883455,
+        -1.0996424894794306,
+        9.250668245238926e-18
+      ],
+      "source_row_sha256": "2350d430f715bdec535978c5e1bd3c6c62a30c0ba467679b886b1ecf260639d7",
+      "teacher": {
+        "actual_m": [
+          0.4820207995887642,
+          0.19714495787067793,
+          -0.0032586665262733863
+        ],
+        "error_m": 0.004908705214895806,
+        "goal_pass": true,
+        "ik_status": "reached",
+        "q_rad": [
+          -0.10851545817913341,
+          -0.5375565790150585,
+          1.3670800586307015,
+          0.3968109063883455,
+          -1.0996424894794306,
+          9.250668245238926e-18
+        ],
+        "speed_clipped": false,
+        "within_limits": true
+      },
+      "teacher_command_m": [
+        0.485,
+        0.195,
+        0.0
+      ],
+      "teacher_minus_clone_error_m": 0.0,
+      "tick": 27,
+      "time_s": 1.35,
+      "trace_sha256": "9845a82c65214aaf140782253d86c5e83aefb60ccd25153b76011bea9f17f1ce"
+    },
+    {
+      "change_m": 0.02,
+      "clone": {
+        "actual_m": [
+          0.5668961138762902,
+          0.05194677801391877,
+          -0.03879733547984028
+        ],
+        "error_m": 0.20220516516112683,
+        "goal_pass": false,
+        "ik_status": "reached",
+        "q_rad": [
+          0.05406069352991951,
+          -0.6,
+          0.8500000000000003,
+          0.08931695426321348,
+          -0.6,
+          1.636666495704632e-17
+        ],
+        "speed_clipped": true,
+        "within_limits": true
+      },
+      "clone_command_m": [
+        0.45309673523222554,
+        0.21880033661056558,
+        -0.03600311746927977
+      ],
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "goal_m": [
+        0.453,
+        0.219,
+        -0.036
+      ],
+      "outside_hull": true,
+      "q_before_rad": [
+        0.06662326027040961,
+        -0.5499999999999999,
+        0.8000000000000003,
+        0.06848762428839332,
+        -0.5499999999999999,
+        1.388166864973843e-17
+      ],
+      "source_row_sha256": "1a0f0bf20a11f53d1a30e88a058bb3d1df1db0678a5a7de9c4689ef2e8c49afd",
+      "teacher": {
+        "actual_m": [
+          0.5668959813706659,
+          0.05194687812933828,
+          -0.03879913835443304
+        ],
+        "error_m": 0.20220503276290747,
+        "goal_pass": false,
+        "ik_status": "reached",
+        "q_rad": [
+          0.05406184407150279,
+          -0.6,
+          0.8500000000000003,
+          0.0893296960347739,
+          -0.6,
+          1.5329679512570566e-17
+        ],
+        "speed_clipped": true,
+        "within_limits": true
+      },
+      "teacher_command_m": [
+        0.453,
+        0.21899999999999997,
+        -0.036
+      ],
+      "teacher_minus_clone_error_m": -1.323982193601747e-07,
+      "tick": 7,
+      "time_s": 0.35,
+      "trace_sha256": "4c367ebb5557b5595a8c5ec828e427fb7d89b387d951a43c6e50702582a551ba"
+    },
+    {
+      "change_m": 0.02,
+      "clone": {
+        "actual_m": [
+          0.50763031031108,
+          0.13147836212313221,
+          -0.00975834532360953
+        ],
+        "error_m": 0.0852275984299684,
+        "goal_pass": false,
+        "ik_status": "reached",
+        "q_rad": [
+          -0.11044875538810597,
+          -0.6758280664989871,
+          1.3000000000000007,
+          0.48940583064845194,
+          -1.0500000000000003,
+          1.3978255644978763e-17
+        ],
+        "speed_clipped": true,
+        "within_limits": true
+      },
+      "clone_command_m": [
+        0.4690246821444929,
+        0.206864121442192,
+        -0.017973380025529753
+      ],
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "goal_m": [
+        0.469,
+        0.207,
+        -0.018
+      ],
+      "outside_hull": true,
+      "q_before_rad": [
+        -0.09129440671229588,
+        -0.6859717893053695,
+        1.2500000000000007,
+        0.43940583064845196,
+        -1.0000000000000002,
+        1.4959062730679686e-17
+      ],
+      "source_row_sha256": "5a09bc103762d94a5f62abeb667b94c60a63ae46a277e30748b7f4c2ad5bd47a",
+      "teacher": {
+        "actual_m": [
+          0.5076328690565551,
+          0.13155995253612848,
+          -0.009779735301145023
+        ],
+        "error_m": 0.08515440144003929,
+        "goal_pass": false,
+        "ik_status": "reached",
+        "q_rad": [
+          -0.11040596838770944,
+          -0.6756660081138168,
+          1.3000000000000007,
+          0.48940583064845194,
+          -1.0500000000000003,
+          1.4074192411326774e-17
+        ],
+        "speed_clipped": true,
+        "within_limits": true
+      },
+      "teacher_command_m": [
+        0.469,
+        0.207,
+        -0.018
+      ],
+      "teacher_minus_clone_error_m": -7.31969899291085e-05,
+      "tick": 16,
+      "time_s": 0.8,
+      "trace_sha256": "4c367ebb5557b5595a8c5ec828e427fb7d89b387d951a43c6e50702582a551ba"
+    },
+    {
+      "change_m": 0.02,
+      "clone": {
+        "actual_m": [
+          0.4834799108949317,
+          0.19605527189616542,
+          -0.0016232515435765024
+        ],
+        "error_m": 0.0024615473255469545,
+        "goal_pass": true,
+        "ik_status": "reached",
+        "q_rad": [
+          -0.1612102509079902,
+          -0.6046112394169557,
+          1.4166112592066322,
+          0.5696489305718887,
+          -1.1485581029103469,
+          7.797163779557488e-18
+        ],
+        "speed_clipped": false,
+        "within_limits": true
+      },
+      "clone_command_m": [
+        0.4849986078772912,
+        0.19500140197462687,
+        -3.539106206059458e-06
+      ],
+      "design_sha256": "d8e1b55bca9b0f8886d520234204ddaf5c00febe7290bbaf184ca2203581e468",
+      "goal_m": [
+        0.485,
+        0.195,
+        0.0
+      ],
+      "outside_hull": true,
+      "q_before_rad": [
+        -0.1612102509079902,
+        -0.6046112394169557,
+        1.4166112592066322,
+        0.5696489305718887,
+        -1.1485581029103469,
+        7.797163779557488e-18
+      ],
+      "source_row_sha256": "4e5272e5497084bf4b5138e0bb710df5051f2a9f39a707a557dd9c55d277b9f3",
+      "teacher": {
+        "actual_m": [
+          0.4834799108949317,
+          0.19605527189616542,
+          -0.0016232515435765024
+        ],
+        "error_m": 0.0024615473255469545,
+        "goal_pass": true,
+        "ik_status": "reached",
+        "q_rad": [
+          -0.1612102509079902,
+          -0.6046112394169557,
+          1.4166112592066322,
+          0.5696489305718887,
+          -1.1485581029103469,
+          7.797163779557488e-18
+        ],
+        "speed_clipped": false,
+        "within_limits": true
+      },
+      "teacher_command_m": [
+        0.485,
+        0.195,
+        0.0
+      ],
+      "teacher_minus_clone_error_m": 0.0,
+      "tick": 27,
+      "time_s": 1.35,
+      "trace_sha256": "4c367ebb5557b5595a8c5ec828e427fb7d89b387d951a43c6e50702582a551ba"
+    }
+  ],
+  "schema": "daedalus.demo_same_state_teacher.v1",
+  "scope": "One-update teacher intervention at authored waypoints on clone-visited states.\n\nEach counterfactual starts at the archived ungated clone pre-update joints and\ndiscards its result before the next waypoint. Both actions use identical\nposition IK and joint-speed clipping. Positive error change means the teacher\nincreased endpoint error. Extrapolated clone commands remain explicitly flagged.\nOnly the synthetic inspection-stair development family is evaluated.\n",
+  "sources": {
+    "embodiment-behavior-clone-checkpoint-v1.json": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+    "embodiment-behavior-clone-train-v1.json": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093",
+    "embodiment-demo-clone-rollout-v1.json": "54a3d7ddba735cff3b1c0c7b96ec7560f1ba15c19837f43e5cc5992e12ce93f1",
+    "embodiment-demo-development-v1.json": "0cbea2f36b1b6123055970db473605ea24af762bc9423aa1aab9ca5491ec0259",
+    "embodiment-policy-v1.json": "7ac513461dff3a517b90a5e7df5cb0e864dd3f0120da57359f74da84b19dbf23"
+  },
+  "speed_cap_rad_s": 1.0,
+  "split": "development",
+  "static_torque_caps_nm": [
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0,
+    10.0
+  ],
+  "trajectory_group_id": "3c65def96e11fedacc95426c79cb84d37160f6fe2f7d51c5d951306e00de3c83"
+}

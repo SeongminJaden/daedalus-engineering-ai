@@ -39,6 +39,8 @@ Daedalus now also provides a reusable [independent Cartesian target retargeter](
 
 A reproducible [static demonstration batch receipt](docs/physical_ai/embodiment.md#complete-static-demonstration-batch-receipt) now binds every source waypoint to all three registered arm designs, the exact solver seed and settings, and each archived result. The held-out batch keeps eight reached outcomes and four outside-reach failures; the receipt checks completeness and identity, not the independent numerical truth of those results.
 
+A [same-state teacher substitution study](docs/physical_ai/embodiment.md#same-state-teacher-substitution-on-clone-visited-waypoints) compares one frozen-clone command with the gain-one teacher command from identical saved joint states on nine development updates. Both actions pass the 5 mm tolerance on four updates, with no changed verdict; all clone requests were outside the training hull, so this is an ungated counterfactual control rather than policy generalization.
+
 A finite [IK seed sensitivity study](docs/physical_ai/embodiment.md#seed-sensitivity-of-independent-cartesian-ik) varies one joint at a time by ±0.05 rad across the same targets. All 39 reachable cases stay within the 1 mm screen, while every repeated outside-reach control remains refused. This measures solver-initialization sensitivity for one synthetic arm, not learned-policy or population robustness.
 
 Those accepted postures now carry a [matched gravity-only load screen](docs/physical_ai/embodiment.md#gravity-holding-demand-across-ik-seeds). The shoulder remains the peak joint, with up to 0.034692 N·m variation among seeds for a fixed target. No payload or actuator rating is included.
