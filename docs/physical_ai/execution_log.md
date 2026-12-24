@@ -20994,3 +20994,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Peak requested torque was 3.817 N·m with no clipping; minimum sampled stock gap was 55.622 mm. The failed first leg blocked the second. No learned coverage, continuous clearance or hardware result is claimed.
 - Two focused tests and byte-exact regeneration passed. Archive SHA-256: `235278fbf28bdb64edf59af3160d000be469785dafbdb649bfd5285f9e32b408`.
 - No new organizer conversations were visible in the existing mail search. WEB authentication remains expired, and APP approval and live balance remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Fixed shelf teacher retiming
+
+- Extended only the first teacher-commanded leg from 16 to 20 ticks at 32 Hz. The handoff, design, IK endpoint, payload, gains and physical limits are unchanged.
+- At the revised deadline, peak modeled stress fell from 102.754 to 98.924 kPa and peak requested torque from 3.817 to 3.702 N·m. Tracking improved from 1.471 to 1.108 mm but still missed the 1 mm limit. At the original deadline the slower run was 2.414 mm away.
+- No clipping or travel stop occurred. Minimum sampled stock gap was 55.622 mm. The failed first leg blocked the second. This exploratory synthetic comparison adds no learned-policy or hardware evidence.
+- Two focused tests and byte-exact regeneration passed. Archive SHA-256: `450c88cbac98e319959e138231c303d9c6f9301de45aad03fe84aa64f879cdda`.
+- No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
