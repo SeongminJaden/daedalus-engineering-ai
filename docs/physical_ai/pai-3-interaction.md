@@ -853,3 +853,7 @@ Applied equal-radius Euclidean ball dilation to the base-column and forearm soli
 ### Quarter-point checks between archived joint states
 
 To examine the finite route gaps, sampled the joint-linear interpolation at 25%, 50% and 75% between consecutive recorded updates for both forearm designs and both controller modes. The screen adds 246 distinct design–pose combinations and checks all ten nonadjacent stock pairs at each (2,460 pair measurements); every sampled distance is positive. The narrowest interior gap is 1.59410199 mm at 75% through the third update on the first waypoint of a fresh-inference route. All 840 measurements at the original 84 poses reproduce exactly, so the combined sampled minimum remains 0.04976729 mm at an endpoint. This is a finite interpolation sample, not continuous collision detection or the controller's actual timed trajectory; smaller gaps or contact between fractions remain possible. Adjacent bodies and interfaces remain excluded. See the [interior archive](embodiment-arch-stock-interiors-v1.json) and [method](arch-stock-interiors-method.md).
+
+### Independent sites on the detour designs
+
+The [direct IK study](detour-independent-sites.md) evaluates the same four independent Cartesian targets on the nominal and short 125 g designs. Both reach three sites and reject the outside-reach control. All six reached poses pass static load bounds and fail stock separation. This is a reused target set, not a fresh holdout.

@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+An [independent-site retargeting study](docs/physical_ai/detour-independent-sites.md) reaches three of four Cartesian sites on both 125 g designs. Static loads pass at the reached sites, while base–forearm stock overlap rejects all six poses.
+
 A [constraint-based decision report](docs/physical_ai/detour-observed-choice.md) selects the observed nominal zero-load episode, rejects all 125 g candidates and leaves 250 g unassessed. It screens recorded evidence only.
 
 The [paired detour episode export](docs/physical_ai/detour-episodes.md) packages four synthetic episodes and twelve phase records in one task/seed group. A matched nominal 0/125 g pair isolates the payload change under the same clock and references.

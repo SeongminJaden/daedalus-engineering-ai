@@ -20606,3 +20606,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - At the documented 4.625 s deadline and bounds, the nominal zero-load episode passes at 4.000 s. All three 125 g episodes fail, and 250 g is unassessed. Only one synthetic task/seed group is represented.
 - Three focused tests passed. Decision report SHA-256 `e3c219a7fab8d577dedf9162c3b13eed363ab5c37a3acf25759c524b52895c90`. No new simulation, policy training or physical measurement was performed.
 - WEB session remained expired, public guidance was unchanged and the organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Independent Cartesian sites on detour designs
+
+- Evaluated three previously authored Cartesian sites and one unreachable control on both 125 g detour designs from a common seed. Both reached 3/4 sites.
+- Nominal versus short peak holding torque was 3.038 versus 3.003 N·m, root stress 91.421 versus 84.327 kPa and tip displacement 0.3684 versus 0.2681 µm. All six reached poses passed illustrative static load bounds.
+- Base–forearm stock overlap rejected all six poses. Overlap ranged from 1,087–1,281 mm³ nominal and 368–509 mm³ short. Alternate postures, trajectories, policy execution and hardware remain unassessed.
+- Three focused tests passed, including independent FK and gravity torque checks. Report SHA-256 `4db9b4012b36316735d37abaa0443c574dcd95af4724724028337af0263b9c98`.
+- WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

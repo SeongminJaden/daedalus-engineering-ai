@@ -5274,3 +5274,7 @@ The [episode exporter](detour-episodes.md) packages four source-pinned synthetic
 ### Observed candidate screening
 
 The [detour decision consumer](detour-observed-choice.md) screens exact task/seed and payload matches against explicit deadline, tracking, torque, stress, displacement and sampled clearance limits. At the documented bounds, only the observed zero-load nominal episode passes. All 125 g candidates fail and 250 g remains unassessed. The result is limited to recorded synthetic observations.
+
+### Independent Cartesian sites on detour designs
+
+The [independent-site study](detour-independent-sites.md) retargets both 125 g designs from the same registered seed to three previously authored sites and one unreachable control. Both reach the three sites and meet static load limits, but all six poses have base–forearm stock overlap. The study does not assess alternative postures, motion or policy execution.
