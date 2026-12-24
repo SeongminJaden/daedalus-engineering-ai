@@ -20259,3 +20259,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Errors changed from 0.989751 to 0.990275 mm and from 0.709553 to 0.709916 mm. The tighter margin shrank to 9.725 µm. Both runs completed without clipping and met the sampled structural limits.
 - Two grids do not bound numerical error or establish hardware feasibility. Three focused tests passed. Report SHA-256 `ba787bd582f77cc4e93e1796adab14e55a3c7ea7dcd723d2fbd3059ba756fb3d`.
 - Public tester guidance and approval mail were reviewed. The WEB session remains expired; authenticated jobs and issue replies could not be refreshed. No new APP approval, upload, charge or cloud operation was verified.
+
+## 2026-12-24 — Transfer to a new starting posture
+
+- Evaluated frozen design-specific adapters on three predeclared new Cartesian goals from a new common joint seed. The original checkpoint and all fitted weights and gates remain unchanged. Each issued command receives static and 500 ms closed-loop screens at 256 Hz.
+- The baseline abstained on all nine requests. The adapted policies issued five commands and retained four abstentions. All five issued paths met static and sampled structural limits without clipping or stops. Only the short arm passed both required goals, at 0.9978 and 0.7048 mm. Nominal missed both; long abstained on the first and missed the second.
+- The tighter short-arm margin is about 2.2 µm at 256 Hz. The new posture and goals changed together, so their effects are not isolated. No finer-grid, collision or hardware validation is available for this test.
+- Three focused tests passed. Report SHA-256 `ed50227ecd664babb50134827ae7b5eeaf92bb7b744eec66404bbc11823099e6`.
+- Public tester guidance and approval mail were reviewed. The WEB session remains expired; authenticated jobs and issue replies were not refreshed. No new APP approval, upload, charge or cloud operation was verified.
