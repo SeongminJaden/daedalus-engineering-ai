@@ -5250,3 +5250,7 @@ The [125 g TCP point-mass replay](detour-combined-payload.md) uses the same load
 ### Slower loaded schedule
 
 The [1.5× first-leg trial](detour-loaded-retime.md) keeps the 4.5 mm design and 125 g TCP point mass. Peak stress falls from 129.519 to 122.019 kPa and displacement to 0.5181 µm, both above limits. Peak requested torque is 5.152 N·m and 14 updates clip. Revised goals pass, but a sampled base–forearm overlap of 107.917 mm³ occurs at 0.5625 s. The full route remains ineligible.
+
+### Gravity-only feasibility at loaded poses
+
+The [stationary diagnostic](detour-loaded-gravity.md) evaluates the same 149 achieved poses with zero velocity and acceleration. With 125 g at the TCP, peak holding torque is 4.089 N·m and root stress 108.465 kPa, exceeding limits at 11 and 107 poses respectively. Removing the payload passes both screens at those poses. Static displacement stays below 0.5 µm. These counterfactuals do not establish the behavior of a different trajectory.

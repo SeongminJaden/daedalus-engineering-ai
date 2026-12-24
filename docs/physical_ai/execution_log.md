@@ -20552,3 +20552,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Goal errors at revised checkpoints were 0.545, 0.249 and 0.148 mm. The hold passed, but first and second legs exceeded stress limits. A sampled base–forearm overlap of 107.917 mm³ occurred at 0.5625 s. No travel stop occurred.
 - The route remains ineligible. At the earlier control deadlines, goal errors were 44.879, 12.327 and 11.624 mm. Three focused tests passed. Archive SHA-256 `adb4a8514b346acfc9f43bba92cb6fb94f108ba3d17401bbe84992eb99bb6ebf`.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Loaded gravity attribution
+
+- Evaluated stationary inverse dynamics and equivalent-static beam response at 149 distinct saved 1.5× loaded poses, with 0 and 125 g at the TCP. No new rollout was run.
+- Loaded gravity-only peaks were 4.08858 N·m and 108.465 kPa, exceeding the 4 N·m and 100 kPa limits at 11 and 107 poses. Peak displacement was 0.45445 µm. The zero-payload stationary peaks were 3.39746 N·m, 82.150 kPa and 0.32936 µm.
+- The archived dynamic peak request was 5.152 N·m at a pose requiring 3.750 N·m to hold. At the dynamic peak stress pose, stationary loaded stress was 107.865 kPa. These are pose-specific estimates, not proof that all routes are infeasible.
+- Three focused tests passed, including independent gravity torque, 296 dynamic witness joins and byte-exact regeneration. Archive SHA-256 `1bdfe34168a0e02d5b114a5e7f9b63b3119fd5813265b82dec114807e4269c31`.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

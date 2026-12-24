@@ -545,3 +545,7 @@ The [125 g loaded replay](detour-combined-payload.md) fails first-leg torque and
 ## Loaded time scaling
 
 The [1.5× loaded candidate](detour-loaded-retime.md) reaches the revised goals but fails stress, displacement, clipping and sampled stock clearance. Increasing duration alone did not qualify the 125 g route. The original deadlines remain separate.
+
+## Gravity-only load attribution
+
+[Stationary calculations](detour-loaded-gravity.md) on the saved loaded route exceed the torque cap at 11 poses and stress limit at 107. A timing change alone cannot remove gravity demand at the same pose. The result motivates testing alternate geometry or paths under the same load, without establishing global infeasibility.

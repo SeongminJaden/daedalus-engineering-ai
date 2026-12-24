@@ -2130,3 +2130,5 @@ The [combined candidate archive](detour-nominal-combined.md) joins fixed structu
 The [loaded replay](detour-combined-payload.md) pairs the same design, references and clocks at 0 and 125 g TCP point mass. It retains commanded and applied torque, beam witnesses, sampled stock gaps, release checks and the failed full-route verdict. The point mass has no collision geometry.
 
 The [loaded retiming archive](detour-loaded-retime.md) preserves the 1.25× loaded control, the single 1.5× candidate and errors at the earlier absolute clocks. It retains the sampled overlap, clipping and beam failures along with the revised goal results.
+
+The [gravity diagnostic](detour-loaded-gravity.md) joins stationary zero/125 g calculations to the saved dynamic commands and beam witnesses at each distinct controller instant. Left and right command observations remain separate from distinct-pose exceedance counts.
