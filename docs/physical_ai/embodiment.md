@@ -5182,3 +5182,7 @@ The [tick audit](sequential-tick-stock.md) checks 41 achieved states on the shor
 ### Midpoint detour screening
 
 The [detour screen](sequential-waypoint-detour.md) checks four shoulder or elbow midpoint offsets on the short lateral route. All retain sampled overlap. These joint-linear paths use saved IK endpoints and do not represent simulated motion.
+
+### Combined joint offsets
+
+The [combined detour screen](sequential-combined-detour.md) checks four paired shoulder and elbow offsets. All retain sampled overlap; none advances to dynamics.

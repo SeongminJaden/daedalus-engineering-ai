@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [combined detour screen](docs/physical_ai/sequential-combined-detour.md) rejects four shoulder–elbow offset combinations. Each retains sampled stock overlap.
+
 A [bounded waypoint detour screen](docs/physical_ai/sequential-waypoint-detour.md) rejects all four tested joint-space offsets. None advances to dynamics evaluation.
 
 A [controller-tick stock audit](docs/physical_ai/sequential-tick-stock.md) finds eight base–forearm overlaps on the short arm’s lateral route despite clear endpoints. The largest sampled overlap is 1,387 mm³.

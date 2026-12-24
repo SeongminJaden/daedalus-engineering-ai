@@ -20424,3 +20424,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Shoulder −0.25 rad reduced overlaps to two sampled poses. Elbow −0.25 rad had the smallest peak common volume, 432.35 mm³, with four overlaps. None advanced to dynamics.
 - Four focused tests passed. Archive SHA-256 `fc19a796757e4d7e9d603dea056a5c525013e32bf3373fd108a16d3fd69ee7b6`. Geometric path fractions differ from the earlier controller clock.
 - WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Combined shoulder–elbow detours
+
+- Tested four fixed paired midpoint offsets on the short-arm lateral route. All retained base–forearm overlap on the 33-pose grid.
+- The −0.25/−0.25 rad candidate had one overlapping sample. The −0.125/−0.25 rad candidate had the lowest peak volume, 326.55 mm³, across two overlapping samples. None advanced to dynamics.
+- Four focused tests passed. Archive SHA-256 `dee6bf1920a5f8c69a1e6b89b6512635a2c3cf49a0e26dd1aebe36b7492d0078`. These are geometric candidates without swept or dynamic validation.
+- WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.

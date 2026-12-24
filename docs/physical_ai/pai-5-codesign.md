@@ -477,3 +477,7 @@ The [controller-tick audit](sequential-tick-stock.md) finds base–forearm overl
 ## Bounded waypoint repair attempt
 
 The [midpoint screen](sequential-waypoint-detour.md) rejects four candidate offsets. Elbow −0.25 rad lowers peak sampled common volume to 432.35 mm³ but still overlaps. No candidate advances to dynamics.
+
+## Combined detour candidates
+
+The [combined offset screen](sequential-combined-detour.md) tests four shoulder–elbow midpoint combinations. All fail the sampled stock screen, so none receives a dynamics verdict.
