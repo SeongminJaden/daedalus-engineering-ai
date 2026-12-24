@@ -20327,3 +20327,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All rows share the authoritative new-start task split group. Inherited older goal and split metadata are not used. The export is evaluation-only and does not treat repeated conditions as independent demonstrations.
 - Ten focused tests passed, including duplicate, provenance, split and trace tampering checks. Independent regeneration matched the packaged bytes. Dataset SHA-256 `8237b7ca89837f5a4b748d73e786ae6a4015377b9006e5665ba5067b3b48ab1f`.
 - No simulations were rerun. The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Calibration selection from packaged evidence
+
+- Added a design-decision evaluator that consumes the pinned eight-row dataset without simulations or fitting. It checks task, policy and plant identities and deduplicates repeated control records.
+- At the registered 1 mm, 100 kPa and 0.5 µm criteria, nominal geometry passed 1/4, the clean fit 4/4 and the signed-noise fit 8/8. The noise signs are paired conditions, not independent tasks.
+- A separate numeric-only check passes the signed-noise rows and fails nominal tracking. Clean controls lack numeric stress and displacement peaks in the export and remain unassessed under this check. No limits are changed.
+- Eight focused tests passed, including missing coverage, conflicting controls and threshold checks. Decision SHA-256 `5e0a7c24d8614e89ad9c7782a85d592eef10e55f0b26ad0603e1ac60a91cbfc7`.
+- No new simulations or training were run. The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.

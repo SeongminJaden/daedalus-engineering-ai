@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [calibration decision](docs/physical_ai/length-noise-design-choice.md) consumes the packaged dataset. Clean and signed-noise fits pass the registered scenario; only the signed-noise fit has complete numeric load evidence in the export.
+
 The [paired evaluation dataset](docs/physical_ai/length-noise-evaluation-dataset.md) packages eight synthetic rows with geometry, policy, task, outcome and source lineage. All rows share one task split group. [Download JSON](docs/physical_ai/embodiment-length-noise-evaluation-v1.json).
 
 A [signed noise test](docs/physical_ai/short-length-noise.md) perturbs each calibration observation by 50 µm. Both signs passed all four tracking cases, with length estimates biased by ±23.529 µm. This covers one synthetic pattern.

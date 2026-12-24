@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [calibration decision](length-noise-design-choice.md) compares methods on the packaged scenarios. Clean and signed-noise fits meet the registered verdicts; the numeric-only screen leaves the clean fit unassessed.
+
 The [paired evaluation export](length-noise-evaluation-dataset.md) packages eight source-verified rows with frozen policy, geometry, task, outcome and control identities. The rows share one task split group.
 
 The [signed noise study](short-length-noise.md) passed all eight cases with 50 µm pose-indexed TCP perturbations and their reversal. It covers one deterministic pattern.
