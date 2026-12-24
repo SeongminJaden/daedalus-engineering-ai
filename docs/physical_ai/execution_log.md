@@ -20824,3 +20824,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three focused tests passed, including exact reproduction, threshold boundaries, missing evidence and lineage mismatch. Archive SHA-256 `e136607dee330c36ca44fbc1e433c92e1dc221d2b24984387382fd580537346e`.
 - The decision covers reused synthetic simulations from prescribed starts. Preparation, continuous clearance and hardware qualification remain unassessed.
 - WEB session remained expired, guide and organizer mail reviewed with no matching replies. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Frozen versus authored shelf commands
+
+- Compared the frozen rotated clone and authored goals with the same short-arm start, IK/fold controller, 125 g payload and 3 / 7.5 / 12 s deadlines.
+- Frozen goal errors were 0.820685, 0.654048 and 0.598892 mm. Authored errors were 0.823672, 0.651515 and 0.596239 mm. Both passed the sampled screens.
+- The nominal common-start clone abstained; the matched-TCP clone failed its first leg. Matching nominal authored evidence is absent. The table counts seven distinct executed legs.
+- Four focused tests passed, including exact regeneration and duplicate, timing and state-reset rejection. Archive SHA-256 `bdddb5fd55360e6e59ff5910a9a7a16ba384b23736a54956d11f193e68933f88`.
+- This reused synthetic task provides no general policy superiority or hardware evidence. WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

@@ -2226,3 +2226,7 @@ The [repair archive](shelf-preparation-local-repair.md) links new static/CAD sam
 ### Paired morphology decision evidence
 
 The [shelf decision](shelf-morphology-decision.md) links three archived executions to two designs and two initialization protocols. The short-arm execution is shared across protocols and counted once. No training data or new rollout is added.
+
+### Command-source comparison evidence
+
+The [comparison](shelf-command-comparison.md) pins source archives and checks state continuity and timing. Seven distinct executed legs are counted once. The nominal authored branch remains unassessed.

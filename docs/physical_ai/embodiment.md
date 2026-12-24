@@ -5378,3 +5378,7 @@ The [local repair](shelf-preparation-local-repair.md) inserts coupled shoulder/e
 ### Paired shelf morphology decision
 
 The [decision consumer](shelf-morphology-decision.md) screens the two forearms under common-joint and matched-TCP starts using archived frozen-policy simulations. Only the short arm passes all registered goals and physical screens. The nominal arm abstains or fails its first goal. Preparation and hardware remain unassessed.
+
+### Frozen versus authored shelf commands
+
+The [command comparison](shelf-command-comparison.md) matches the short-arm controller, payload, deadlines and initial state. Both branches pass all three sampled goals, with error differences below 3 µm. No matching nominal authored execution is available.

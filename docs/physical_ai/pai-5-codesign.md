@@ -629,3 +629,7 @@ The [local repair](shelf-preparation-local-repair.md) stops after two unsuccessf
 ### Paired morphology decision
 
 The [shelf decision](shelf-morphology-decision.md) combines task error, requested torque, beam limits, stock clearance and complete execution evidence. The short forearm alone qualifies under the specified screens. The nominal arm's alternative static posture does not establish a prepared or successful rollout.
+
+### Command-source control
+
+The [matched command comparison](shelf-command-comparison.md) finds both short-arm branches pass the three sampled goals. The nominal authored control is unavailable, so no nominal policy advantage is inferred.
