@@ -2076,3 +2076,5 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 
 
 [`embodiment-demo-handoff-difference-demand-v1.json`](embodiment-demo-handoff-difference-demand-v1.json) applies a local quadratic derivative convention to each clone/teacher branch's 22 joint knots and evaluates the resulting zero-payload inverse-dynamics demand on both base designs. The archive preserves each source row hash, q/q̇/q̈, signed six-axis torques and yaw deltas. It is a 50 ms sampled demand estimate, not a simulated or applied torque trajectory. See the [method and stencil rules](demo-handoff-difference-demand-method.md).
+
+The [portable sequential policy bundle](sequential-policy-bundle.md) records training provenance and frozen inference parameters. Evaluation requests remain in the separate parent study. Preserve the bundle digest and design identity when issuing commands.

@@ -20356,3 +20356,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The original policy abstained at waypoint one and produced no motion. The augmented policy completed both legs with 0.391241 and 0.124173 mm terminal errors, no clipping or stops, and sampled stress of 75.591 and 73.443 kPa. The actual joint position and velocity carry across the waypoint boundary.
 - Both weights and support changed. This single synthetic route does not establish generalization or hardware performance. Eleven focused and related tests passed. Task SHA-256 `48deb2979ea563a984935b828738d265770bbdbc2954fd9920bf583be9ebef57`, model SHA-256 `453b8e4a478dc2b9f0af1c5634757ca5c6ebc0186112153a8af9434141102c3b`, report SHA-256 `2b2236a8eb66b160bb221da1ced9dd278a10256a3e6786b3290a28447ba02f12`.
 - The WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Portable sequential policy artifact
+
+- Exported a versioned, digest-pinned NumPy inference bundle for the augmented short-arm policy. Both saved waypoint commands and signed support distances reproduce exactly. A separate outside-support request returns no command.
+- Seven focused tests passed, including tampering, invalid input and standalone execution. Bundle SHA-256 `dee7d95cbb16bfcdd1031057280f7a8ffd77eae85d9240e6d72cdaa2ad19bc3c`. This adds no training or simulation evidence.
+- The WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.

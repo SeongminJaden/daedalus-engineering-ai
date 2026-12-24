@@ -2508,3 +2508,7 @@ The [paired load sweep](embodiment-seed-payload-v1.json) holds each of the 39 ac
 ## Dynamic replay contract for the repaired base
 
 A paired readiness audit compares 90 × 90 and 90 × 150 mm base sections on the same saved clone/teacher handoff. Each branch records 21 Cartesian targets but no interval acceleration, requested torque or applied torque. Dynamic task error and clipping therefore remain unassessed. The modeled section change adds 0.243 kg and +0.002261925 kg·m² at the root yaw entry of the rigid joint mass matrix across 25 saved states. This does not imply plant behavior; the required servo-reference mapping, initial velocity and plant/controller settings are absent. The clone requests are outside training support and remain separate from the deterministic teacher branch. See the [replay-contract method](demo-handoff-replay-contract-method.md) and [archive](embodiment-demo-handoff-replay-contract-v1.json).
+
+## Portable sequential policy artifact
+
+The [bundle](sequential-policy-bundle.md) packages the 28 synthetic training samples’ fitted model and support gate for standalone inference. Two archived requests reproduce exactly; invalid inputs, mismatched designs and altered artifacts are rejected. No new motion or training was run.
