@@ -5410,3 +5410,7 @@ The [three-leg trial](arch-residual-sequence.md) carries achieved joint state an
 ### Paired arch morphology
 
 The [paired arch trial](arch-residual-morphology.md) passes three sampled goals for both short and nominal forearms under the same frozen policy and 125 g payload. Each uses its own statically screened posture at the matched Cartesian start. Preparation and continuous clearance remain unassessed.
+
+### Arch start preparation
+
+The [preparation screen](arch-residual-preparation.md) rejects the straight joint-space path for both forearms under static load limits. The earlier arch policy passes remain conditional on the prescribed starts. Alternative paths and dynamic preparation remain unassessed.

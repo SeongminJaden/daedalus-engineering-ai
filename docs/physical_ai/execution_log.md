@@ -20890,3 +20890,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Peak modeled stress was 87.035 and 93.197 kPa, and displacement was 0.266 and 0.358 µm. Neither arm clipped commands or reached a travel stop. The short control was reused from its pinned sequence.
 - Three focused tests passed and byte-exact regeneration was verified. Archive SHA-256: `1d294f2cec7c359b3375d522ac425b6b5b72c89b1afe244b0e20112da2fcc2b1`.
 - One reused synthetic origin was assessed. Start preparation, continuous clearance and hardware performance remain unassessed. WEB session and live balance remain unavailable; APP approval is unverified. No chargeable operation or cloud action was started.
+
+## 2026-12-25 — Arch start preparation
+
+- Sampled 33 stationary poses along the straight joint-space path from the documented synthetic rest posture to each selected arch start. Both paths failed static limits at the initial pose.
+- The short arm failed at 19/33 poses and the nominal arm at 25/33. Peak holding torque was 4.030 and 4.303 N·m; stress was 107.32 and 118.02 kPa. Peak displacement was 0.362 and 0.504 µm.
+- All 66 poses respected travel limits and all 660 nonadjacent stock-pair checks had positive gaps. Endpoints exactly matched archived load and stock evidence.
+- Two focused tests passed and byte-exact regeneration was verified. Archive SHA-256: `3b6a2faae88e64786c8d7780c1fcba40736467990de5e6d39d1843b805a52a68`.
+- The prior policy passes remain conditional on prescribed starts. Alternative preparation paths, dynamics and hardware remain unassessed.
+- WEB and issue reporting remain blocked by expired authentication. Organizer mail search returned no matches. APP approval and live balance remain unverified. No chargeable operation or cloud action was started.
