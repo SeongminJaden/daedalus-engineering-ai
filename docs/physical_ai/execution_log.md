@@ -20192,3 +20192,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - On the authored panel all teacher-driven arms meet the illustrative 4 N·m, 100 kPa and 0.5 µm limits. At 0.4 µm only short and nominal pass, with peak displacements of 0.227 and 0.315 µm versus 0.425 µm for long. Both clones abstain on every panel request.
 - The 57 assessed states include nine frozen, nine calibrated and 39 teacher endpoints. Compare designs only within identical absolute-goal groups. Zero payload and static gravity are assumed; hardware, dynamics and collision feasibility remain unassessed. Three focused tests passed. Example report SHA-256 `959686a5f2fa50ecab39a33ae58593745bc5471c22c68d42aec6f2be9ae59928`.
 - Official WEB and APP guidance was reviewed. Read-only WEB checks found the same drafts and 19 reports without a new reply. No new APP approval was verified. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Prescribed motion to policy endpoints
+
+- Added a hash-pinned 250 ms rest-to-rest quintic screen from the exact archived request seeds to policy or teacher endpoints. Nine samples per path provide inverse-dynamics torque and clamped-forearm stress and displacement. Terminal loads and FK reproduce the static screen.
+- The 57 available paths produce 513 sampled load evaluations. Sixty missing clone-method paths remain null. Under the example 4 N·m, 100 kPa and 0.5 µm limits, 13 of 18 static-eligible options remain eligible. Five long-arm options exceed the stress ceiling at 101.783–104.579 kPa.
+- The authored panel retains three teacher options and no clone paths. These are prescribed motions with zero payload, not controller tracking or hardware qualification. Intermediate peaks may be missed. Three focused tests passed; the full report hash was independently reproduced. SHA-256 `84bfe4fe300e6b821dd59d11043b32e29b18ce05d37b891654401d9c44aacf8a`.
+- Official WEB and APP guidance was reviewed. Read-only WEB checks found the same drafts and 19 reports without a new reply. No new APP approval was verified. No upload, charge or cloud operation was started.

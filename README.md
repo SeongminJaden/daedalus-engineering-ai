@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [prescribed-motion screen](docs/physical_ai/clone-gain-quintic.md) checks 57 archived start-to-end paths with inverse dynamics and beam loads. Five of 18 statically eligible options exceed the illustrative stress limit during a 250 ms move. Thirteen pass the sampled scenario. Tracking and hardware feasibility remain unassessed.
+
 A [static policy-design screen](docs/physical_ai/clone-gain-static-choice.md) checks gravity holding torque and forearm stress and deflection at the exact archived endpoints. Tightening the example deflection limit from 0.5 to 0.4 µm excludes the long teacher-driven arm on the authored panel. Both clones abstain on that panel. Hardware feasibility remains unassessed.
 
 A [training-only scalar adapter](docs/physical_ai/clone-output-gain.md) reduces mean static FK error from 33.024 to 26.288 µm on nine supported development requests. Both methods pass all nine at 1 mm. The original gate retains 30 abstentions, including all 12 authored-panel requests. These controls do not establish independent generalization.
