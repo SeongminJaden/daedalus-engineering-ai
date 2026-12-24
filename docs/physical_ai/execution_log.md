@@ -20544,3 +20544,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The hold gate passed at 0.369 mm and the final error was 0.148 mm, but second-leg stress reached 101.693 kPa. No travel stop occurred. Sampled nonadjacent stock gaps stayed positive, minimum 0.977 mm. The full route failed.
 - Three focused tests passed, including independent gravity-torque and loaded beam witnesses. Archive SHA-256 `394838d553040e05a3ac62bcea6a5bdcc21c9fb7a33eec12925b05f483a50b2f`. No payload capacity, swept clearance or hardware validation is claimed.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Loaded time scaling
+
+- Tested one 1.5× first leg with the same 4.5 mm arm, 125 g TCP mass and frozen references. Revised checkpoints were 3.750, 4.000 and 4.625 s.
+- First-leg peak request fell from 5.554 to 5.152 N·m, stress from 129.519 to 122.019 kPa and displacement from 0.5531 to 0.5181 µm. Clipped updates increased from 11 to 14.
+- Goal errors at revised checkpoints were 0.545, 0.249 and 0.148 mm. The hold passed, but first and second legs exceeded stress limits. A sampled base–forearm overlap of 107.917 mm³ occurred at 0.5625 s. No travel stop occurred.
+- The route remains ineligible. At the earlier control deadlines, goal errors were 44.879, 12.327 and 11.624 mm. Three focused tests passed. Archive SHA-256 `adb4a8514b346acfc9f43bba92cb6fb94f108ba3d17401bbe84992eb99bb6ebf`.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

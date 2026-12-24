@@ -541,3 +541,7 @@ The [4.5 mm / 1.25× candidate](detour-nominal-combined.md) passes sampled track
 ## Payload robustness
 
 The [125 g loaded replay](detour-combined-payload.md) fails first-leg torque and beam criteria despite reaching the revised goals. The zero-load candidate's pass does not establish payload feasibility. Further design and timing comparisons require explicit payload and deadline constraints.
+
+## Loaded time scaling
+
+The [1.5× loaded candidate](detour-loaded-retime.md) reaches the revised goals but fails stress, displacement, clipping and sampled stock clearance. Increasing duration alone did not qualify the 125 g route. The original deadlines remain separate.

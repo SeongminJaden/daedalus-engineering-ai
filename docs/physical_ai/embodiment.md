@@ -5246,3 +5246,7 @@ The [paired co-design trial](detour-nominal-combined.md) combines the 4.5 mm wal
 ### Known payload on the combined candidate
 
 The [125 g TCP point-mass replay](detour-combined-payload.md) uses the same load in controller, rigid plant and equivalent-static beam calculations. The fixed schedule reaches the goals, but first-leg stress rises to 129.519 kPa, displacement to 0.5531 µm and requested torque to 5.554 N·m. Eleven updates clip. The second leg reaches 0.148 mm error and exceeds the stress limit at 101.693 kPa. The route is ineligible; one synthetic load does not establish capacity.
+
+### Slower loaded schedule
+
+The [1.5× first-leg trial](detour-loaded-retime.md) keeps the 4.5 mm design and 125 g TCP point mass. Peak stress falls from 129.519 to 122.019 kPa and displacement to 0.5181 µm, both above limits. Peak requested torque is 5.152 N·m and 14 updates clip. Revised goals pass, but a sampled base–forearm overlap of 107.917 mm³ occurs at 0.5625 s. The full route remains ineligible.
