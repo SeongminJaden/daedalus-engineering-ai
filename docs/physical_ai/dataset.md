@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [length transfer](short-length-transfer.md) pairs nominal and perturbed assemblies with the same frozen policy and goals. Preserve both the training-design and execution-design hashes and the actual FK observation.
+
 The [factorial transfer study](design-support-factorial.md) preserves each start/goal pairing and marks missing outcomes as unassessed. Keep the four cells paired by design, model and corresponding goal index.
 
 The [new-start transfer test](design-support-new-start.md) retains a distinct seed and three new goals, with model and gate identities and all abstentions. Starting posture and goals change together, so their effects cannot be separated.

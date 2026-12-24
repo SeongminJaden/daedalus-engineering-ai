@@ -20275,3 +20275,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Across 24 opportunities, seven passed, thirteen completed and failed, and four abstained. All nine new runs met sampled structural limits without clipping or stops. Goal 1 error interactions remain unassessed; goal 2 interactions were +7.29, −16.53 and +24.68 µm for short, nominal and long.
 - These contrasts apply to two authored starts and goal pairs. Four focused tests passed. Report SHA-256 `4281f791d414754237a99bfb3d37f503cd13405073aed3f6e8b983c5537afed9`.
 - Public tester guidance and approval mail were reviewed. The WEB session remains expired; authenticated jobs and issue replies were not refreshed. No new APP approval, upload, charge or cloud operation was verified.
+
+## 2026-12-24 — Forearm length transfer
+
+- Evaluated the frozen nominal short-arm policy on actual assemblies at −0.5, 0 and +0.5 mm forearm offsets. The observed TCP, IK, inverse dynamics, plant and beam use each changed assembly; the gate retains the nominal training identity. Two nominal controls were reused after digest and request parity checks.
+- First-goal errors were 0.984503, 0.997823 and 1.011161 mm respectively. Second-goal errors were 0.691784, 0.704841 and 0.717916 mm. All six commands passed static and sampled structural checks without clipping or stops. The +0.5 mm case missed the first tracking limit.
+- The experiment assumes known geometry and evaluates three illustrative lengths at one start and 256 Hz. It provides no production tolerance, interval-wide or hardware guarantee. Three focused tests passed. Report SHA-256 `18adbc6e9d12328d7a7a7ddcc936626e45f9695ed68673e2fee7639ce3a8a8e0`.
+- Public tester guidance and approval mail were reviewed. The WEB session remains expired; authenticated jobs and issue replies were not refreshed. No new APP approval, upload, charge or cloud operation was verified.

@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [forearm-length transfer](docs/physical_ai/short-length-transfer.md) tests the frozen short-arm policy at ±0.5 mm. The +0.5 mm assembly misses the first goal at 1.0112 mm, removing it from the two-goal eligible set.
+
 The [crossed start/goal test](docs/physical_ai/design-support-factorial.md) shows that the short arm passes both goals in three of four cells. The new start with original goals loses one command to the support gate.
 
 A [new-start transfer test](docs/physical_ai/design-support-new-start.md) issued five of nine requests with frozen design-specific adapters. Only the short arm passed both required goals at 500 ms. Its tighter 0.9978 mm error leaves little margin at 256 Hz.
