@@ -37,6 +37,8 @@ The active embodiment pilot now carries registered wrist and tool-flange gravity
 
 Daedalus now also provides a reusable [independent Cartesian target retargeter](docs/physical_ai/embodiment.md#independent-cartesian-target-retargeting). It solves every site from the same joint seed, retains an unreachable-site record, and explicitly treats the results as static IK references rather than an ordered or collision-checked route.
 
+A reproducible [static demonstration batch receipt](docs/physical_ai/embodiment.md#complete-static-demonstration-batch-receipt) now binds every source waypoint to all three registered arm designs, the exact solver seed and settings, and each archived result. The held-out batch keeps eight reached outcomes and four outside-reach failures; the receipt checks completeness and identity, not the independent numerical truth of those results.
+
 A finite [IK seed sensitivity study](docs/physical_ai/embodiment.md#seed-sensitivity-of-independent-cartesian-ik) varies one joint at a time by ±0.05 rad across the same targets. All 39 reachable cases stay within the 1 mm screen, while every repeated outside-reach control remains refused. This measures solver-initialization sensitivity for one synthetic arm, not learned-policy or population robustness.
 
 Those accepted postures now carry a [matched gravity-only load screen](docs/physical_ai/embodiment.md#gravity-holding-demand-across-ik-seeds). The shoulder remains the peak joint, with up to 0.034692 N·m variation among seeds for a fixed target. No payload or actuator rating is included.
