@@ -1982,3 +1982,6 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 
 
 [`embodiment-demo-handoff-base-grid-v1.json`](embodiment-demo-handoff-base-grid-v1.json) stores all 15 base-column outer width/height combinations for the short handoff arm, including 25 unique states, 44 branch pose occurrences, all 15 pair records per state, derived masses and failure ticks. Only the 90 × 150 and 90 × 171.5625 mm sections pass the finite nonadjacent positive-gap check; 90 × 150 mm has the lower modeled mass. The grid uses existing modeled blank widths, not a manufacturing allowance or global search. See the [method](demo-handoff-base-grid-method.md).
+
+
+[`embodiment-demo-handoff-replay-contract-v1.json`](embodiment-demo-handoff-replay-contract-v1.json) joins the short-arm 90 × 90 and 90 × 150 mm base designs to the existing 50 ms clone/teacher handoff. It preserves source row hashes, 25 pose-specific mass matrices, complete spatial inertias and null dynamic fields. Each branch has 21 Cartesian targets but zero interval accelerations and zero requested/applied torques, so the archive is a replay-readiness record, not a dynamic dataset. See the [method and missing controller inputs](demo-handoff-replay-contract-method.md).

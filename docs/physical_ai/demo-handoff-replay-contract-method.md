@@ -1,0 +1,9 @@
+# Short-arm dynamic replay readiness
+
+Both handoff branches preserve 21 Cartesian target commands at 50 ms intervals and 22 kinematic state samples. The clone archive stores achieved incremental velocity estimates and the teacher archive stores the pre/post joints. Neither branch has requested torque, applied torque or a joint acceleration command. Recorded holding torque describes gravity at the pose. The clone's 21 short-arm requests were all outside the training displacement hull (62/63 across all lengths); teacher commands come from deterministic gain-one IK.
+
+The existing 20 Hz inspection controller takes joint position, velocity and interval acceleration references; its plant assumes a 250 g payload. The handoff has zero payload. Reproducing a dynamic trajectory requires an explicit mapping from Cartesian actions to timed torque-servo references, a dynamic initial velocity convention, matched zero-load controller and plant, gains, torque clamps, timestep and integrator. Per-tick dynamic tracking, torque and clipping remain null in the [receipt](embodiment-demo-handoff-replay-contract-v1.json).
+
+At the original episode density (2700 kg/m³) the 90 × 150 mm base mass is 0.9315 kg, up from 0.6885 kg at 90 × 90 mm. Both centers of mass are 75 mm along local X from the proximal face. The receipt gives complete six-dimensional spatial inertia matrices at that origin, angular velocity first: angular block in kg·m², coupling in kg·m and translational block in kg. For all 25 unique saved configurations, the sole change in the six-joint rigid mass matrix is +0.002261925 kg·m² at base yaw. These assembly effects do not predict the applied torques or transfer discrete stock clearance to a future dynamic trajectory. Physical drive or material qualification remains unassessed.
+
+Reproduce with `python -m projects.manipulator.embodiment_demo_handoff_replay_contract`.
