@@ -5314,3 +5314,7 @@ The [two-site handoff](site-fold-shelf-handoff.md) carries the achieved joint st
 ### Second-leg retiming
 
 The [retimed continuation](shelf-second-retime.md) preserves the achieved first-site state and changes only the second leg from 3 to 4.5 s. The second target passes at 7.5 s with 0.652 mm error. At the old 6 s deadline the error is 102.227 mm. This is an exploratory schedule change.
+
+### Third shelf checkpoint
+
+The [three-site replay](shelf-third-handoff.md) carries the achieved state into a fixed 3 s third leg. The first two sites pass, but the final error is 1.438 mm at 10.5 s. No commands clip, and sampled stock and beam limits pass.

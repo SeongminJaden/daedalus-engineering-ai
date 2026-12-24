@@ -20689,3 +20689,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Integrated squared torque increased from 37.907 to 56.871 N²·m²·s. No full route, continuous clearance, policy adaptation or hardware qualification was established.
 - Two tests passed, including FK and beam reconstruction. Archive SHA-256 `5d3e51757b2bf7d2771e99d2fcc58fef5a3a7e18643d0083ec9b7ad4e9a043de`.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Third shelf checkpoint
+
+- Extended the passing first site and retimed second leg to the third registered target, (510, 240, −20) mm, with a fixed 3 s leg and actual state handoff.
+- Errors at 3, 7.5 and 10.5 s were 0.824, 0.652 and 1.438 mm. The final site missed the 1 mm limit by 0.438 mm, so the sequence failed.
+- The third leg had no clipped commands. Peak requested torque was 3.488 N·m, stress 96.772 kPa, displacement 0.3199 µm and minimum sampled stock gap 53.057 mm.
+- Two tests passed, including reference continuity, independent command and FK checks and a CAD witness. Archive SHA-256 `58a52402d0e1857b63fb6e6f8a0bd119c27a156fc51abbe3c73ba24f983906ee`.
+- The direct branch remains blocked at site one. No learned policy, continuous clearance or hardware qualification was evaluated.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

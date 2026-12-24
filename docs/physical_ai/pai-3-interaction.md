@@ -889,3 +889,7 @@ The [handoff experiment](site-fold-shelf-handoff.md) releases only a passing fir
 ### Retimed shelf continuation
 
 The [second-leg trial](shelf-second-retime.md) retains the original handoff state, reference knots and failed 6 s control. The revised 7.5 s deadline passes sampled checks while increasing integrated squared torque. It does not establish a minimum duration or hardware feasibility.
+
+### Third-site handoff
+
+The [three-site replay](shelf-third-handoff.md) uses the retimed second leg and a fixed 3 s third leg. The final checkpoint misses the 1 mm limit by 0.438 mm. The complete simulated sequence remains ineligible.

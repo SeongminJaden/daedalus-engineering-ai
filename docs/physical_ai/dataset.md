@@ -2162,3 +2162,7 @@ The [shelf handoff](site-fold-shelf-handoff.md) pins the first-site transfer and
 ### Second-leg timing evidence
 
 The [retiming report](shelf-second-retime.md) preserves the prior failed handoff and a compact witness of the revised simulation. The same reused shelf task and design are evaluated. The duration was chosen after the prior failure.
+
+### Three-site sequence evidence
+
+The [third handoff](shelf-third-handoff.md) preserves the registered shelf order, inherited states and reference continuity. The final tracking failure is retained. This is a reused synthetic task with authored references.
