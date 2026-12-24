@@ -8,6 +8,12 @@ The [reader](../../projects/manipulator/embodiment_joint_demo.py) accepts one ha
 
 The original four-sample synthetic fixture produces nine valid forward-kinematic projections and three repeated elbow-limit controls. At accepted timestamps, the short/long TCP separation is 40 mm. Focused tests cover deterministic pairing, reordered columns, split grouping, digest mismatch, malformed provenance and invalid samples. This is authored discrete kinematic evidence only: no learned or frozen policy, physical trajectory, interpolation, dynamic response or hardware is involved. See the [fixture](embodiment-joint-demo-fixture-v1.json) and [method](joint-demo-method.md).
 
+## Paired Cartesian endpoint audit
+
+The [endpoint audit](../../projects/manipulator/embodiment_joint_demo_endpoints.py) consumes the verified replay receipt and pairs nominal, short and long TCP positions by trajectory and sample. It verifies design identity, row and pair hashes, shared timestamps and commands, then reports the signed base-frame displacement and Euclidean distance for each design pair. Reordered rows produce the same report; missing, duplicate or inconsistent groups fail closed.
+
+On the authored fixture, the nominal-to-short, nominal-to-long and short-to-long distances are 20, 20 and 40 mm at each of three accepted timestamps. Their vectors follow the forearm axis as the arm turns. The fourth timestamp preserves all three elbow-limit failures and returns null displacement. This is discrete modeled FK, not continuous tracking, policy performance, dynamics or hardware evidence. See the [method and reproduction command](joint-demo-endpoint-audit.md).
+
 ## Question
 
 Can a designer use demonstrations and a pretrained manipulation policy to choose a robot that meets the task requirements with less policy adaptation? The primary comparison is held-out task completion at a fixed adaptation budget among mechanically feasible designs. We will also measure how much adaptation is required to reach a prespecified success threshold.

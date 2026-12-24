@@ -20071,3 +20071,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The original authored four-sample synthetic fixture yields nine forward-kinematic projections and preserves three out-of-limit elbow controls as explicit paired failures. The valid short/long TCP projections differ by 40 mm at each accepted timestamp. The receipt does not claim a learned policy, physical demonstration, interpolated trajectory, dynamics or hardware result.
 - Ten focused regressions passed. The fixture SHA-256 is `79e1d17ef4cffde70a1f104652c4d5b13fc1166a4487d7e53b72f36fd7ccf1ac`; the deterministic CLI receipt SHA-256 is `d12a63b25b722d309ab432680a73b91874b60834116fa19f2a05dd4dbfdb64da`.
 - AeroPyle review: issue reports remain 19 with no new replies. Job #731 and the separate #646 draft remain unquoted; no run was started. APP eligibility/approval remains unverified. No service or cloud operation occurred.
+
+## 2026-12-24 — Paired Cartesian endpoint audit for joint demonstrations
+
+- Added a deterministic report that pairs nominal, −20 mm and +20 mm forearm FK results at each timestamp of the hash-pinned synthetic joint-command fixture. It validates row/pair identities, design hashes, commands and times; incomplete, duplicate or mismatched groups are rejected.
+- At each of three accepted timestamps, the nominal-to-short and nominal-to-long TCP distances are 20 mm and short-to-long is 40 mm. Signed vectors rotate with the modeled forearm axis. The fourth sample preserves three elbow-limit failures and null comparisons. This remains discrete FK evidence only.
+- Eighteen focused tests passed, including signed-vector checks, row-order invariance, malformed pair controls and split rejection. Reproduced report SHA-256 `199a94eda38d5f49cd97d7b7cec6ce15d2bbcd65aa40ed2adcbfc46a703834c9`; existing Pages output passes `scripts/build_project_site.py --check`. No AeroPyle operation or chargeable work was started.
