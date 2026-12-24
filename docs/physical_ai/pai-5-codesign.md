@@ -529,3 +529,7 @@ The [frozen joint-reference transfer](detour-morphology-transfer.md) fails on th
 ## Nominal inward-wall variant
 
 The [single 4.5 mm variant](detour-nominal-thick-wall.md) reduces first-leg stress to 102.056 kPa and displacement to 0.41314 µm, while adding 46.015 g and clipping two commands. It still exceeds the stress limit. The result exposes a structural mass and actuator tradeoff under fixed references.
+
+## Fixed time scaling
+
+A [single slower schedule](detour-nominal-retime.md) reduces first-leg stress to 101.489 kPa and eliminates clipping. It reaches the shifted goals but remains above the 100 kPa stress limit and misses the original deadline. The full route is ineligible.

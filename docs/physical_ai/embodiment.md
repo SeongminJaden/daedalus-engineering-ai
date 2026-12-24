@@ -5234,3 +5234,7 @@ The [single-candidate retarget](detour-nominal-retarget.md) solves both Cartesia
 ### Inward wall thickening under fixed retargeting
 
 The [4.5 mm variant](detour-nominal-thick-wall.md) increases the verified 4 mm forearm wall inward with unchanged outer geometry and reference timing. Mass rises by 46.015 g. Peak first-leg stress falls to 102.056 kPa, still above 100 kPa; two of 80 commands clip. The hold and second goal pass, and sampled nonadjacent gaps remain positive, minimum 2.51825 mm. The full route remains ineligible.
+
+### Time scaling on the original nominal wall
+
+The [single slower schedule](detour-nominal-retime.md) lengthens the first leg to 3.125 s on the original 4 mm arm. Peak stress falls to 101.489 kPa and peak requested torque to 3.677 N·m, without clipping. The hold and second goal pass at the shifted 3.375 and 4.0 s clocks. All sampled stock gaps are positive, minimum 1.34536 mm. The stress ceiling is still exceeded and the original 2.5 s deadline is missed.

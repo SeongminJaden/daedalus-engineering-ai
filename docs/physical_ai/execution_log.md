@@ -20520,3 +20520,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Hold and second-goal errors were 0.662 and 0.133 mm. All sampled nonadjacent stock gaps were positive, minimum 2.51825 mm. Full-route eligibility remains false.
 - Two focused tests passed, including independent peak-stress reconstruction. Archive SHA-256 `863ef8024c7c2456568a6e7f5d3376ce95e843711269e3bb8de4ae2a1d39ba1f`. No swept clearance or hardware test was performed.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Nominal first-leg time scaling
+
+- Tested one 1.25× first-leg schedule on the original 4 mm nominal arm, using 20/30/50 control periods and unchanged hold and second-leg clocks. The new deadlines are 3.125, 3.375 and 4.0 s.
+- Peak first-leg stress fell from 109.687 to 101.489 kPa, still above 100 kPa. Peak requested torque was 3.677 N·m with no clipping. First, hold-end and final errors were 0.908, 0.427 and 0.139 mm.
+- At the original 2.5 s clock the first-goal error was 68.343 mm. Sampled stock gaps were positive, minimum 1.34536 mm. The full route remains structurally ineligible.
+- Two focused tests passed. Archive SHA-256 `6986501127ffbefe1ec48dc5e3e5ec07d164d094767eeecdf40089cdb5232303`. No other duration, swept clearance or hardware was tested.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
