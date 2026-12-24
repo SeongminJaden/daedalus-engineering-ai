@@ -489,3 +489,7 @@ The [local repair screen](sequential-early-waypoint.md) tests three offsets near
 ## Automatic local waypoint repair
 
 The [bounded waypoint optimizer](sequential-waypoint-optimizer.md) finds a candidate passing all 570 sampled nonadjacent CAD checks. The route-wide minimum gap is 0.0586 mm. The solver reached its evaluation cap, and dynamics and swept clearance remain open.
+
+## Timed detour replay
+
+The [timed replay](sequential-detour-replay.md) fails tracking and beam limits under the original deadline. The sampled-clear geometric reference also intersects at twelve achieved controller ticks. Timing and dynamic feasibility require joint planning.

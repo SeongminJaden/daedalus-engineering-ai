@@ -5194,3 +5194,7 @@ The [early-waypoint screen](sequential-early-waypoint.md) adds a knot near the p
 ### Automatic local waypoint optimization
 
 The [bounded optimizer](sequential-waypoint-optimizer.md) adjusts the early shoulder and elbow waypoint using a separating-axis surrogate. Exact CAD checks pass 570 sampled nonadjacent pairs. The route minimum is 0.0586 mm at the final IK endpoint. Dynamics and swept clearance remain unassessed.
+
+### Dynamic replay of the optimized detour
+
+The [timed replay](sequential-detour-replay.md) allocates the original 625 ms to three segments. Tracking fails at 80.317 mm, six commands clip and sampled stress exceeds the limit. The geometric candidate also intersects at twelve achieved ticks.
