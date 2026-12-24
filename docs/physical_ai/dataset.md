@@ -1958,3 +1958,6 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 
 
 [`embodiment-arch-waypoint-gravity-work-v1.json`](embodiment-arch-waypoint-gravity-work-v1.json) pairs the straight sampled path that has two nonadjacent stock overlaps with a one-waypoint elbow detour between the same exact design, seed and target. It retains per-joint holding torque at each pose, fine/coarse positive and negative mechanical-work integrals, and an independent gravitational potential check. Zero-payload positive work rises 1.61% (5.613901 to 5.704389 J); the minimum detour gap is 0.315465 mm on discrete samples. This is a quasistatic model comparison, not electrical energy or collision-free continuous motion evidence.
+
+
+[`embodiment-arch-waypoint-dynamic-demand-v1.json`](embodiment-arch-waypoint-dynamic-demand-v1.json) stores paired 65-sample-per-leg rest-to-rest prescribed trajectories for the straight and elbow-offset paths, each with a midpoint stop and common total duration. It links joint position, velocity, acceleration, inverse-dynamics torque and equivalent-static forearm beam response. The caller may provide torque, stress and displacement limits; absent limits remain unassessed. These samples are not a tracking simulation or continuous-motion guarantee.

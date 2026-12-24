@@ -77,6 +77,20 @@ The [paired work archive](embodiment-arch-waypoint-gravity-work-v1.json) compare
 
 The straight path retains two sampled nonadjacent stock overlaps, while the detour's 514 sampled poses have a minimum nonadjacent gap of 0.315465 mm; adjacent overlaps and unresolved contacts remain. This pairs a clearance benefit with a small modeled gravity-work and holding-torque increase. It does not estimate electrical consumption, regeneration, friction, payload effects, dynamic motion or inter-sample clearance. Reproduce with `python -m projects.manipulator.embodiment_arch_waypoint_gravity_work` and `python -m pytest -q tests/test_embodiment_arch_waypoint_gravity_work.py`. Archive SHA-256: `62aeb05dc3639feb983d52cc8cb554bf686b002eec935fb7b9a6c092c4bd0626`.
 
+
+
+### Prescribed dynamic demand on the straight and elbow routes
+
+The [paired demand archive](embodiment-arch-waypoint-dynamic-demand-v1.json) applies the same rest-to-rest quintic schedule to the straight and elbow routes between identical joint endpoints. Each path pauses at its own midpoint. A shared 5.081155 s total duration is set by the slowest leg under explicit illustrative 1 rad/s and 8 rad/s² joint caps, with 65 time samples per leg. At zero payload, sampled inverse-dynamics and equivalent-static forearm-beam peaks are:
+
+| Peak modeled demand | Straight control | Elbow detour |
+|---|---:|---:|
+| Absolute joint torque | 3.427597 N·m | 3.507699 N·m |
+| Forearm root stress | 82.946 kPa | 85.835 kPa |
+| Transverse forearm-tip displacement | 0.323868 µm | 0.340955 µm |
+
+The straight control retains two sampled nonadjacent stock overlaps. The detour has 0.315465 mm minimum nonadjacent gap on its discrete stock samples, while adjacent overlaps and unresolved contacts remain. All three demands rise slightly on the detour; limit inputs are optional and archived as unassessed by default. This is prescribed motion with sampled inverse dynamics and an equivalent-static beam response, not tracking simulation or physical qualification. Vibration, flex-feedback, payload, contact, inter-sample clearance and actual actuator/material limits remain unassessed. Reproduce with `python -m projects.manipulator.embodiment_arch_waypoint_dynamic_demand` and `python -m pytest -q tests/test_embodiment_arch_waypoint_dynamic_demand.py`. Archive SHA-256: `09c975251c66d7552daf3dbb037afa1fdefe6e650f1b1e6eb046c168574b0740`.
+
 ## Dataset as input and output
 
 The input contains demonstrations and policy metadata. The output links each design to its control condition, engineering evidence, episode and outcome. Use immutable design, task, policy, adapter and run IDs. Preserve failed attempts, their reasons and parent-to-repair links. Store large CAD, simulator and trajectory files by digest. Publish only materials with redistribution rights. Keep third-party beta evidence separate from the public training corpus.
