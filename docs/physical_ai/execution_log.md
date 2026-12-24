@@ -20646,3 +20646,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Peak beam stress was 98.919 and 97.959 kPa, respectively. Sampled nonadjacent stock remained separated. These are synthetic finite checks with a point payload.
 - Two focused tests passed. Archive SHA-256 `35578c271625a0405f2f563053db3559e9aefba6e933535e4fa070e2e0987af5`.
 - WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Fixed retiming of the loaded wrist fold
+
+- Compared the archived 2 s wrist-fold control with one predeclared 3 s schedule, scaling both segment durations by 50%. Design, initial state, knots, controller and 125 g payload remain fixed.
+- Endpoint error at the respective deadlines fell from 2.106 to 0.750 mm. Clipped updates fell from 5/64 to 0/96 and peak requested torque from 4.073 to 3.964 N·m.
+- Peak stress fell from 97.959 to 95.168 kPa and displacement from 0.3175 to 0.3068 µm. The candidate was still 62.223 mm from the target at the original 2 s deadline.
+- Integrated squared applied torque rose from 32.073 to 48.049 N²·m²·s. This effort proxy is not energy. Sampled stock remained separated; continuous clearance and hardware remain unassessed.
+- Two focused tests passed. Archive SHA-256 `d7f1951cbf10c51e01eea5bc5c33255de3e84393036537df4f8082a084526564`.
+- WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

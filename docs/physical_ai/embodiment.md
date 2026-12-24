@@ -5294,3 +5294,7 @@ The [via comparison](detour-site-via.md) screens four authored intermediate join
 ### Timed wrist-fold replay
 
 The [paired simulation](detour-site-via-timed.md) tests the static wrist fold against the direct control with matched 2 s schedules and a 4 N·m torque cap. Endpoint error falls from 53.437 to 2.106 mm, but both miss the 1 mm limit and clip commands. This is a synthetic dynamic result.
+
+### Fixed retiming of the wrist fold
+
+The [3 s replay](detour-site-fold-retime.md) scales both segments of the same loaded wrist-fold reference. It reaches 0.750 mm endpoint error without clipping at the revised deadline. At 2 s the error is 62.223 mm. Integrated squared applied torque rises from 32.073 to 48.049 N²·m²·s. This is one synthetic schedule comparison.

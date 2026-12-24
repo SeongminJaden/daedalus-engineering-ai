@@ -873,3 +873,7 @@ The [via screen](detour-site-via.md) retains the failed direct control and four 
 ### Timed approach comparison
 
 The [timed replay](detour-site-via-timed.md) uses matched rest-to-rest references and carries the simulated state through the intermediate knot. The wrist fold reduces clipping from 38 to 5 of 64 updates. Both paths still fail the deadline and unclipped-command criteria.
+
+### Fixed retiming comparison
+
+The [retiming replay](detour-site-fold-retime.md) preserves the wrist-fold geometry and controller while increasing both durations by 50%. The 3 s candidate passes the stated sampled checks at its revised deadline. It misses the original deadline and accumulates more squared applied torque. No continuous clearance or hardware qualification is established.
