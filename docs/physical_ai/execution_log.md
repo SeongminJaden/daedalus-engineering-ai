@@ -19909,3 +19909,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - For every one of the 14 arm/target pairs, shoulder −0.25 and elbow −0.25 variants have positive sampled gaps for all ten nonadjacent stock pairs on both legs at each grid; both +0.25 variants fail. Thus 28/56 candidate routes pass the finite sampled screen. The smallest passing 65-grid gap is 0.586508 mm (nominal elbow detour to `x-6_z-6`, base-column/forearm at index 37/64 on leg one). Adjacent records remain separate.
 - Three focused tests passed, including exact control reuse and complete roster/pair checks. Archive SHA-256: `d8db5fa26b97d6395c34c53011a02cc3d5292f2ab92bd461a50bf141afb09a6b`. This does not certify inter-sample clearance, dynamics, policy fallback or hardware execution.
 - AeroPyle remains at 231 Monthly/0 Accumulated with 19 reports and no new replies; no job quote is displayed. APP approval remains unverified. No upload/job/cloud use or credit debit occurred; APP reserve100 intact.
+
+## 2026-12-24 — Local refinement of the tightest waypoint gap
+
+- Refined the nominal elbow −0.25 rad detour to `x-6_z-6`, first leg, within [36/64, 38/64]. The 17 local poses include three exact 65-grid controls and 14 newly computed B-rep states, with all 15 stock pairs retained.
+- The minimum nonadjacent base-column/forearm gap is 0.586508 mm at equivalent 65/129-point grids, then 0.318764 mm at 257/513-point grids, with the finer witness at 298/512. Immediate neighboring samples are 0.390295 and 0.518477 mm. Wrist-roll/tool-flange is next closest at 64.798116 mm in this local window. No nonadjacent overlap was observed in these 17 local samples.
+- Three focused tests passed, including byte-exact reproduction and reversed-order CAD checks at the witness, neighbors and runner-up pair. Archive SHA-256: `ad384932601df49ca74547f9594b0b42fd04e0c40fab6b2d5d6a5c4508ecbccc`. This is local sampled evidence, not a continuous bound.
+- AeroPyle remains at 231 Monthly/0 Accumulated and 19 reports without new replies; no quote is shown. APP approval remains unverified; no service or cloud use, APP reserve100 intact.
