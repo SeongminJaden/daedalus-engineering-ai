@@ -5394,3 +5394,7 @@ The [versioned export](shelf-episode-evidence.md) links six distinct synthetic s
 ### Training-only residual transfer
 
 The [arch transfer study](arch-clone-residual-transfer.md) fits a residual using rotated terrace and dogleg training transitions. The adapted support admits six registered arch requests versus two for the baseline. This is command-level evidence on a reused task family, with no plant tracking assessment.
+
+### Arch residual execution
+
+The [first-origin trial](arch-residual-execution.md) connects the frozen residual to the loaded rigid plant. The baseline abstains. The adapted first leg reaches 0.232 mm error but overlaps stock throughout. The invalid start blocks route qualification.

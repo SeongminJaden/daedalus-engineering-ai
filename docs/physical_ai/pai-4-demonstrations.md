@@ -2520,3 +2520,7 @@ The [paired route study](sequential-route-holdout.md) evaluates two additional a
 ### Training-only residual adaptation
 
 The [arch transfer](arch-clone-residual-transfer.md) fits a versioned residual to the frozen Cartesian checkpoint using only permitted synthetic training families. It admits all six registered arch requests. The baseline admits two. No dynamic rollout or hardware result is included.
+
+### Residual execution control
+
+The [loaded arch trial](arch-residual-execution.md) compares frozen and adapted policies from the same prescribed state. The baseline abstains and the adapted branch executes one diagnostic leg. Stock interference prevents route qualification.

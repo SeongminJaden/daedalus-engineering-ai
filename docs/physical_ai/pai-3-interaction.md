@@ -897,3 +897,7 @@ The [three-site replay](shelf-third-handoff.md) uses the retimed second leg and 
 ### Final shelf deadline comparison
 
 The [final retiming trial](shelf-third-retime.md) reaches the third site within 0.596 mm at 12 s. The original 10.5 s schedule missed by 1.438 mm. This exploratory change preserves the preceding state and checks sampled stock and beam demands.
+
+### Loaded arch residual trial
+
+The [first-origin trial](arch-residual-execution.md) evaluates the adapted command in the loaded rigid plant. Tracking passes the first 1 mm screen, but all 17 sampled states overlap stock. No contact response is modeled and later goals remain blocked.

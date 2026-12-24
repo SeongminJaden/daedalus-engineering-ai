@@ -20856,3 +20856,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two origins repeat three displacement vectors. The family was previously evaluated, so this is exploratory transfer evidence. No robot tracking or physical feasibility was assessed.
 - Three focused tests passed, including independent residual fitting, byte-exact regeneration and rejection of incomplete evaluation rosters. Archive SHA-256 `0a3b02603b99c8361b6b0f32fa783100b84bfb4669afb1016284bad8ff48cf8d`.
 - WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Arch residual execution
+
+- Loaded the pinned residual model without fitting and compared it with the frozen baseline at the first registered arch origin on the 20 mm shorter arm. Both branches used the same 125 g load, initialization and 0.5 s clock.
+- The baseline abstained. The adapted command reached 0.232 mm goal error with zero clips, 2.913 N·m peak requested torque, 98.664 kPa stress and 0.310 µm displacement.
+- The base column and forearm overlapped by 2,591.310 mm³ at initialization and at all 17 sampled controller states. The contact-free rigid plant makes this diagnostic only. Both later goals remain blocked.
+- Two focused tests passed, and byte-exact regeneration was verified. Archive SHA-256 `4f67244b266a8f8a5fd0356881ed2d17aceafb72dd5b0065176dd7b81063931c`.
+- This is one reused synthetic origin, without hardware qualification. WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

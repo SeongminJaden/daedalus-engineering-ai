@@ -2242,3 +2242,7 @@ The [episode evidence](shelf-episode-evidence.md) normalizes pinned design and c
 ### Training-only adaptation provenance
 
 The [residual transfer](arch-clone-residual-transfer.md) uses twelve permitted training transitions with 24 weighted rotations each. The held-out arch requests are loaded after fitting. Two origins repeat three displacement vectors, so the six requests are not independent tasks. Shelf examples remain excluded.
+
+### Arch execution evidence
+
+The [arch trial](arch-residual-execution.md) retains requests, model hashes, initial CAD overlap and blocked successors. It uses one reused held-out origin and adds no training records or hardware measurements.
