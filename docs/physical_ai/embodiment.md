@@ -5354,3 +5354,7 @@ The [matched-start study](shelf-clone-matched-start.md) uses nominal-arm IK to m
 ### Static start selection for the nominal arm
 
 The [four-seed screen](shelf-clone-start-roster.md) retains the original failed start and three registered alternatives. Only the negative wrist-pitch seed passes all static checks. Its 33.703 mm minimum stock gap and 0.0241 N·m holding margin apply to one pose under a 125 g point load. Preparation and policy execution remain unassessed.
+
+### Joint-linear preparation screen
+
+The [preparation study](shelf-clone-preparation.md) connects the first statically eligible archived detour pose to the selected shelf start by joint interpolation. Both endpoints pass, but 11 of 33 sampled poses overlap the base and forearm. The archived start was moving. No dynamic handoff or alternative path is qualified.

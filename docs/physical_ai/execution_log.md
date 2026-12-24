@@ -20776,3 +20776,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The chosen pose has 0.0241 N·m holding margin under the illustrative cap. No preparation path or subsequent policy rollout was assessed. The reused synthetic task is exploratory.
 - Three focused tests passed, including byte-exact regeneration and independent payload-torque reconstruction. Archive SHA-256 `a08d7f3b4f24bfcb57cf04946d9d18c6dfea6a89fc1af94990551608a746c3b3`.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Joint-linear preparation screen
+
+- Selected tick 107 of the separate archived nominal detour as the earliest statically eligible pose. Its recorded velocity was nonzero. Connected its position to the selected shelf posture with 32 joint-linear intervals.
+- Both endpoints passed, with stock gaps of 5.577 and 33.703 mm. Base–forearm overlap occurred at 11 of 33 samples, from 8/32 through 18/32. Maximum sampled common volume was 1,646.320 mm³ at 15/32.
+- Static peaks were 3.976 N·m holding torque, 99.761 kPa stress and 0.407 µm displacement. No time law, continuous clearance or dynamic handoff was evaluated.
+- Two focused tests passed, including byte-exact regeneration and an independent interior CAD check. Archive SHA-256 `81d578b2d7135826622673e342ab717df9d29139359785b72b15a1102489db6f`.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

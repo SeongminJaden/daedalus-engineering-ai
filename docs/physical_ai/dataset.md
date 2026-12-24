@@ -2202,3 +2202,7 @@ The [matched-start record](shelf-clone-matched-start.md) preserves the original 
 ### Static start roster evidence
 
 The [start roster](shelf-clone-start-roster.md) binds four solver seeds to the matched-start record and retains rejected criteria and pose hashes. It adds no training examples or rollout results. The selected posture is an exploratory choice on the reused task.
+
+### Preparation path evidence
+
+The [preparation record](shelf-clone-preparation.md) retains 107 earlier rejected start poses and all 33 interpolated static samples. It adds no policy training data or dynamic rollout. The moving archived start is used as a geometric endpoint only.

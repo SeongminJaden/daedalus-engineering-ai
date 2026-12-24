@@ -605,3 +605,7 @@ The [matched-start study](shelf-clone-matched-start.md) separates policy support
 ### Static start selection
 
 The [registered start roster](shelf-clone-start-roster.md) finds one nominal posture that satisfies the position, joint, holding, beam and stock criteria at rest. The 0.0241 N·m holding margin is narrow. A safe preparation path and subsequent policy tracking still require evaluation.
+
+### Preparation connection
+
+The [joint-linear screen](shelf-clone-preparation.md) rejects one connection between statically eligible poses due to sampled base–forearm overlap. Static load limits pass throughout the grid. A timed alternative and its handoff remain unassessed.

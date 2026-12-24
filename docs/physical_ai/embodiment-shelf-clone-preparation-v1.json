@@ -1,0 +1,2176 @@
+{
+  "all_samples_pass": false,
+  "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+  "dynamic_replay": null,
+  "end": {
+    "name": "wrist_pitch_minus",
+    "pose_sha256": "30dc3c9fa7b1dabe12a35c94d5f41a641fe9161a822ac74615bd94c4f0e83bd4"
+  },
+  "failed_indices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "intervals": 32,
+  "limits": {
+    "displacement_limit_m": 5e-07,
+    "goal_limit_m": 0.001,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4
+  },
+  "original_sequence_pass": false,
+  "payload_kg": 0.125,
+  "physical_start_at_rest_verified": false,
+  "policy_sha256": "e85c8ab1347ea770648c688595ef6e3cc77c60be2af76e0a280e5a96070c8b40",
+  "rows": [
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.0,
+      "index": 0,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.071691923213212e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.4196424269190198,
+          1.7609212636368812,
+          -0.0010945084241519585,
+          0.4009917434567113,
+          0.0
+        ],
+        "stress_pa": 99760.77854115017,
+        "torque_nm": 3.4196424269190198
+      },
+      "min_gap_mm": 5.57736409,
+      "passes": true,
+      "q_rad": [
+        -0.01380610359716137,
+        -0.8125702747624486,
+        1.3985188861937796,
+        -0.0053830800273001475,
+        -0.6525530070486389,
+        0.00977527875429815
+      ],
+      "stock_sha256": "29b7f234ac71ba5418d0a8fa71cf9c060939e7c5866f9f760e31a025c384fc1a"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.03125,
+      "index": 1,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.068453505769424e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.444443847610773,
+          1.7595116523526717,
+          -0.0010753724037438801,
+          0.40069480734003365,
+          -1.1967615431984769e-18
+        ],
+        "stress_pa": 99694.64579841906,
+        "torque_nm": 3.444443847610773
+      },
+      "min_gap_mm": 5.00177462,
+      "passes": true,
+      "q_rad": [
+        -0.012749662859750077,
+        -0.7974963837258975,
+        1.3846764095943662,
+        -0.005214858776447018,
+        -0.6640987349501786,
+        0.009782301293226332
+      ],
+      "stock_sha256": "c1b8f170a160e4ec31517ea0059b8d79df4fab79b3db1cffaf180626a93f07cc"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.0625,
+      "index": 2,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.065083203342257e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.4688177334033004,
+          1.7580573529049435,
+          -0.001055098830507673,
+          0.40035523169696857,
+          7.978410287989847e-19
+        ],
+        "stress_pa": 99626.05758774336,
+        "torque_nm": 3.4688177334033004
+      },
+      "min_gap_mm": 4.39006266,
+      "passes": true,
+      "q_rad": [
+        -0.011693222122338786,
+        -0.7824224926893465,
+        1.3708339329949526,
+        -0.005046637525593888,
+        -0.6756444628517182,
+        0.009789323832154516
+      ],
+      "stock_sha256": "601bdb2d3fb3f0566ee44b396aeedf4f99efd6b93cfdb6972229ecda5aa3c06d"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.09375,
+      "index": 3,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.0615811272048454e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.49275825329724,
+          1.756558402920049,
+          -0.001033702548489559,
+          0.3999730528156553,
+          -1.339341059065915e-19
+        ],
+        "stress_pa": 99555.01615270281,
+        "torque_nm": 3.49275825329724
+      },
+      "min_gap_mm": 3.74232656,
+      "passes": true,
+      "q_rad": [
+        -0.010636781384927492,
+        -0.7673486016527954,
+        1.356991456395539,
+        -0.004878416274740759,
+        -0.6871901907532576,
+        0.0097963463710827
+      ],
+      "stock_sha256": "55ac3bce3d84783b33e81cb73db7db0d9913ca085efa9c0e3c31dba2092433c4"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.125,
+      "index": 4,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.0579474022079346e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.5162596691511587,
+          1.7550148445591875,
+          -0.0010111986615391048,
+          0.3995483115219953,
+          7.974293426103729e-19
+        ],
+        "stress_pa": 99481.5239968209,
+        "torque_nm": 3.5162596691511587
+      },
+      "min_gap_mm": 3.05867166,
+      "passes": true,
+      "q_rad": [
+        -0.009580340647516198,
+        -0.7522747106162444,
+        1.3431489797961256,
+        -0.004710195023887629,
+        -0.6987359186547972,
+        0.009803368910010882
+      ],
+      "stock_sha256": "46f6d7ed1816ebb8703976b28c93260d1d717f9c238b037d5ff97ddb8eb82d95"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.15625,
+      "index": 5,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.054182166767056e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.5393163369907246,
+          1.753426724514184,
+          -0.0009876025290453322,
+          0.39908105317521925,
+          -7.310798189399947e-19
+        ],
+        "stress_pa": 99405.58388332179,
+        "torque_nm": 3.5393163369907246
+      },
+      "min_gap_mm": 2.3392102,
+      "passes": true,
+      "q_rad": [
+        -0.008523899910104906,
+        -0.7372008195796933,
+        1.329306503196712,
+        -0.0045419737730345,
+        -0.7102816465563369,
+        0.009810391448939063
+      ],
+      "stock_sha256": "5f55e5f9fa86a2c8d14b3b505c3fccbb0d8c5d0e089b55ac6fc634985614e965"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.1875,
+      "index": 6,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.050285572848254e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.5619227082970175,
+          1.7517940940027863,
+          -0.0009629297616249683,
+          0.3985713276629758,
+          6.67612098589899e-20
+        ],
+        "stress_pa": 99327.19883485722,
+        "torque_nm": 3.5619227082970175
+      },
+      "min_gap_mm": 1.58406134,
+      "passes": true,
+      "q_rad": [
+        -0.007467459172693614,
+        -0.7221269285431422,
+        1.3154640265972986,
+        -0.00437375252218137,
+        -0.7218273744578765,
+        0.009817413987867247
+      ],
+      "stock_sha256": "35a0387c92eac562401cbfc798812afdd22f69377e0b08e9e5390b5f4fe8745d"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.21875,
+      "index": 7,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.046257785952358e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.5840733312737103,
+          1.750117008763479,
+          -0.0009371962167639043,
+          0.3980191893959323,
+          3.3215930454050245e-19
+        ],
+        "stress_pa": 99246.3721332034,
+        "torque_nm": 3.5840733312737103
+      },
+      "min_gap_mm": 0.7933511,
+      "passes": true,
+      "q_rad": [
+        -0.00641101843528232,
+        -0.7070530375065911,
+        1.301621549997885,
+        -0.0042055312713282405,
+        -0.733373102359416,
+        0.009824436526795429
+      ],
+      "stock_sha256": "66354aa1d766dd2d77fefbba5b1b54190905390de745762a0cdbbcf47db1f79b"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 0.0578618,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.25,
+      "index": 8,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.042098985097801e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.605762852092813,
+          1.748395529049822,
+          -0.0009104179944128107,
+          0.39742469730189733,
+          5.9838077159923845e-19
+        ],
+        "stress_pa": 99163.1073189284,
+        "torque_nm": 3.605762852092813
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        -0.0053545776978710284,
+        -0.6919791464700401,
+        1.2877790733984713,
+        -0.004037310020475111,
+        -0.7449188302609555,
+        0.009831459065723613
+      ],
+      "stock_sha256": "2c3fb2be985d0a29de432502b243c36ea9f8d0226f532035d6b59b900d0856f5"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 42.99631226,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.28125,
+      "index": 9,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.037809362801985e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.626986016118707,
+          1.7466297196243046,
+          -0.0008826114325379212,
+          0.3967879148194592,
+          4.656817242584822e-19
+        ],
+        "stress_pa": 99077.40819102882,
+        "torque_nm": 3.626986016118707
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        -0.004298136960459735,
+        -0.676905255433489,
+        1.273936596799058,
+        -0.003869088769621981,
+        -0.7564645581624951,
+        0.009838481604651797
+      ],
+      "stock_sha256": "d6820da83ee00b772d921b6667be8243bf608b74af975f375ff37e4010d1f417"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 172.27107762,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.3125,
+      "index": 10,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.033389125061201e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.647737669110179,
+          1.7448196497517219,
+          -0.0008537931026280584,
+          0.396108909891143,
+          5.9838077159923845e-19
+        ],
+        "stress_pa": 98989.2788065372,
+        "torque_nm": 3.647737669110179
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        -0.0032416962230484413,
+        -0.6618313643969379,
+        1.2600941201996443,
+        -0.0037008675187688513,
+        -0.7680102860640348,
+        0.00984550414357998
+      ],
+      "stock_sha256": "f4b722b8d76d8a5a70fb8904d866c5339274febd9ea6ff0486dcdbdaad1015aa"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 397.73407112,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.34375,
+      "index": 11,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.0288384913291144e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.6680127584001987,
+          1.7429653931920743,
+          -0.0008239798051588242,
+          0.3953877549560913,
+          -3.658486741114562e-19
+        ],
+        "stress_pa": 98898.72348009955,
+        "torque_nm": 3.6680127584001987
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        -0.00218525548563715,
+        -0.6467574733603869,
+        1.2462516436002307,
+        -0.0035326462679157217,
+        -0.7795560139655743,
+        0.009852526682508161
+      ],
+      "stock_sha256": "0267dcad4bb24eeb1dd3e2e598235b55e18d7157fb313f65d38cce5f4815fd2c"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 729.53370998,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.375,
+      "index": 12,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.024157694493772e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.6878063340531515,
+          1.7410670281929836,
+          -0.0007931885650150611,
+          0.39462452694225936,
+          3.307184028803612e-20
+        ],
+        "stress_pa": 98805.74678352261,
+        "torque_nm": 3.6878063340531515
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        -0.0011288147482258568,
+        -0.6316835823238358,
+        1.2324091670008173,
+        -0.003364425017062592,
+        -0.7911017418671139,
+        0.009859549221436344
+      ],
+      "stock_sha256": "93865b886968955a8925e7489c655c8a7870888343a50174f93d4e9170ec9e0f"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 1159.20284987,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.40625,
+      "index": 13,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.0193469808532194e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.707113549999272,
+          1.739124637481639,
+          -0.0007614366268725973,
+          0.3938193072581361,
+          4.991652507351301e-20
+        ],
+        "stress_pa": 98710.35354529202,
+        "torque_nm": 3.707113549999272
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        -7.237401081456284e-05,
+        -0.6166096912872847,
+        1.2185666904014036,
+        -0.0031962037662094625,
+        -0.8026474697686534,
+        0.009866571760364528
+      ],
+      "stock_sha256": "baf3d8a02186b0fb49ec69d81f0b4d2512cc53fe73f4ff4b978ceb62e145db38"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 1549.96185796,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.4375,
+      "index": 14,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.0144066100896213e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.7259296651460225,
+          1.7371383082562588,
+          -0.0007287414505403042,
+          0.3929721817839864,
+          -7.479759644990481e-20
+        ],
+        "stress_pa": 98612.54885005995,
+        "torque_nm": 3.7259296651460225
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        0.0009840667265967294,
+        -0.6015358002507337,
+        1.20472421380199,
+        -0.003027982515356333,
+        -0.814193197670193,
+        0.00987359429929271
+      ],
+      "stock_sha256": "30505e83e514c02cc30debee8e1be8b10d446392e3ebe4af7d2ed44d96332426"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 1646.31957789,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.46875,
+      "index": 15,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.009336855241997e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.7442500444661606,
+          1.7351081321770863,
+          -0.0006951207062635353,
+          0.39208324086261725,
+          -2.80490986687143e-20
+        ],
+        "stress_pa": 98512.338038104,
+        "torque_nm": 3.7442500444661606
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        0.0020405074640080217,
+        -0.5864619092141826,
+        1.1908817372025766,
+        -0.0028597612645032034,
+        -0.8257389255717326,
+        0.009880616838220894
+      ],
+      "stock_sha256": "ffe3ced389fdaf8cb3c7828f3fcc1e08bbc7e6437dd5b05bbd64d1f8eeb51e2e"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 1055.96934297,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.5,
+      "index": 16,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 4.00413800267749e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.7620701600622395,
+          1.7330342053569037,
+          -0.0006605922699899924,
+          0.39115257928966474,
+          -2.0780540843211986e-19
+        ],
+        "stress_pa": 98409.72670475567,
+        "torque_nm": 3.7620701600622395
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        0.003096948201419315,
+        -0.5713880181776316,
+        1.1770392606031632,
+        -0.0026915400136500738,
+        -0.8372846534732722,
+        0.009887639377149076
+      ],
+      "stock_sha256": "385355a151911c52c6fdf74a06181822b883d4b2ea96e7bdbb577b7805066df6"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 291.64425908,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.53125,
+      "index": 17,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.9988103520612166e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.7793855922073076,
+          1.7309166283510722,
+          -0.0006251742185990883,
+          0.39018029630341167,
+          -1.828728762821516e-19
+        ],
+        "stress_pa": 98304.72069979955,
+        "torque_nm": 3.7793855922073076
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        0.004153388938830608,
+        -0.5563141271410805,
+        1.1631967840037496,
+        -0.0025233187627969446,
+        -0.8488303813748118,
+        0.009894661916077258
+      ],
+      "stock_sha256": "1619bf4b89f86097ae41680930cb0a0425c5089e516914663acebe60a9b7e35d"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": false,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [
+        {
+          "common_volume_mm3": 16.03110057,
+          "distance_mm": 0.0,
+          "pair": [
+            "base_column",
+            "forearm"
+          ],
+          "status": "positive_material_overlap"
+        }
+      ],
+      "fraction": 0.5625,
+      "index": 18,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.993354216324691e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.796192030361576,
+          1.728755506147107,
+          -0.0005888848250958632,
+          0.3891664955741281,
+          -2.6570685932297135e-19
+        ],
+        "stress_pa": 98197.32612684337,
+        "torque_nm": 3.796192030361576
+      },
+      "min_gap_mm": 0.0,
+      "passes": false,
+      "q_rad": [
+        0.0052098296762419,
+        -0.5412402361045294,
+        1.149354307404336,
+        -0.002355097511943815,
+        -0.8603761092763513,
+        0.009901684455005442
+      ],
+      "stock_sha256": "e038f8b002c14a7902b9152857baff14f8f2c6089419ca986eb6c7d25085cde2"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.59375,
+      "index": 19,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.98776992163283e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.812485274164788,
+          1.726550948153769,
+          -0.0005517425537705449,
+          0.3881112851929396,
+          -1.3311073352936802e-19
+        ],
+        "stress_pa": 98087.54934265808,
+        "torque_nm": 3.812485274164788
+      },
+      "min_gap_mm": 1.31961249,
+      "passes": true,
+      "q_rad": [
+        0.006266270413653193,
+        -0.5261663450679784,
+        1.1355118308049224,
+        -0.0021868762610906855,
+        -0.871921837177891,
+        0.009908706993933624
+      ],
+      "stock_sha256": "8319b90be946c8d1aa5812a4922623be33614e968e06850f672cff221707d27a"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.625,
+      "index": 20,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.982057807349519e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.82826123440412,
+          1.7243030681897005,
+          -0.0005137660553248154,
+          0.3870147776602266,
+          2.9919038579961922e-19
+        ],
+        "stress_pa": 97975.39695648882,
+        "torque_nm": 3.82826123440412
+      },
+      "min_gap_mm": 3.91620249,
+      "passes": true,
+      "q_rad": [
+        0.007322711151064486,
+        -0.5110924540314273,
+        1.121669354205509,
+        -0.002018655010237556,
+        -0.8834675650794305,
+        0.009915729532861808
+      ],
+      "stock_sha256": "2d6335fa4b0cea6d73703f5347b68eef957350db9d28c6c9e6ca6b0827a50c7d"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.65625,
+      "index": 21,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.9762182260017936e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.8435159339573386,
+          1.72201198447158,
+          -0.0004749741619658863,
+          0.3858770898735512,
+          -1.9925441410544029e-19
+        ],
+        "stress_pa": 97860.87582933673,
+        "torque_nm": 3.8435159339573386
+      },
+      "min_gap_mm": 6.49685408,
+      "passes": true,
+      "q_rad": [
+        0.008379151888475779,
+        -0.49601856299487623,
+        1.1078268776060956,
+        -0.0018504337593844259,
+        -0.8950132929809701,
+        0.00992275207178999
+      ],
+      "stock_sha256": "94b3ce8227ecbc5dfefb27a160218f269f82835365deba257cb78c2155f8159f"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.6875,
+      "index": 22,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.970251543242571e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.8582455087110197,
+          1.719677819601815,
+          -0.000435385882469462,
+          0.384698343115117,
+          1.3372826281228563e-19
+        ],
+        "stress_pa": 97743.99307321123,
+        "torque_nm": 3.8582455087110197
+      },
+      "min_gap_mm": 9.06110731,
+      "passes": true,
+      "q_rad": [
+        0.009435592625887071,
+        -0.4809446719583252,
+        1.093984401006682,
+        -0.0016822125085312963,
+        -0.9065590208825096,
+        0.009929774610718173
+      ],
+      "stock_sha256": "d507b1d063853190e51c8bdc1e5f3795344f1768975c4c6732520f4660c9a764"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.71875,
+      "index": 23,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.964158137812004e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.8724462084536393,
+          1.7173007005557648,
+          -0.00039502039721267946,
+          0.383478663038761,
+          -3.3195346144619653e-19
+        ],
+        "stress_pa": 97624.75605035335,
+        "torque_nm": 3.8724462084536393
+      },
+      "min_gap_mm": 11.6085054,
+      "passes": true,
+      "q_rad": [
+        0.010492033363298365,
+        -0.46587078092177414,
+        1.0801419244072683,
+        -0.0015139912576781667,
+        -0.9181047487840492,
+        0.009936797149646355
+      ],
+      "stock_sha256": "01cd096aad6922bf997a53f3178bf915eb02a1fc13930f5505bf5741980b4d89"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.75,
+      "index": 24,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.957938401497418e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.886114397743286,
+          1.7148807586685024,
+          -0.00035389705317813544,
+          0.38221817965648053,
+          -7.978410287989847e-19
+        ],
+        "stress_pa": 97503.17237243029,
+        "torque_nm": 3.886114397743286
+      },
+      "min_gap_mm": 14.13859481,
+      "passes": true,
+      "q_rad": [
+        0.011548474100709657,
+        -0.45079688988522304,
+        1.066299447807855,
+        -0.001345770006825037,
+        -0.9296504766855889,
+        0.009943819688574539
+      ],
+      "stock_sha256": "d412ad5b18584a7ea28ca3cbf6ea877ea756e6f64f734a5bb077002f1f7b7202"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.78125,
+      "index": 25,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.951592739091842e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.899246556749844,
+          1.7124181296211065,
+          -0.0003120353589301374,
+          0.3809170273244942,
+          -1.4623654809742954e-18
+        ],
+        "stress_pa": 97379.24989970018,
+        "torque_nm": 3.899246556749844
+      },
+      "min_gap_mm": 16.65092533,
+      "passes": true,
+      "q_rad": [
+        0.01260491483812095,
+        -0.435722998848672,
+        1.0524569712084415,
+        -0.0011775487559719077,
+        -0.9411962045871284,
+        0.009950842227502723
+      ],
+      "stock_sha256": "bdc858a6a9d371f1826921d850886ec4e9b6208a43427601258e81cf653f9e0b"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.8125,
+      "index": 26,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.945121568351165e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.911839282071424,
+          1.7099129534265018,
+          -0.0002694549795641942,
+          0.3795753447288427,
+          -3.3195346144619653e-19
+        ],
+        "stress_pa": 97252.99674014914,
+        "torque_nm": 3.911839282071424
+      },
+      "min_gap_mm": 19.14505021,
+      "passes": true,
+      "q_rad": [
+        0.013661355575532243,
+        -0.42064910781212095,
+        1.0386144946090279,
+        -0.0010093275051187782,
+        -0.952741932488668,
+        0.009957864766430905
+      ],
+      "stock_sha256": "af26e88a9a03ac66588834c3bad2c7a73ebf1d06f12353621178f5f16d693cee"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.84375,
+      "index": 27,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.938525319949875e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.923889287524855,
+          1.7073653744148214,
+          -0.00022617573163096467,
+          0.3781932748705248,
+          1.1967615431984769e-18
+        ],
+        "stress_pa": 97124.42124859848,
+        "torque_nm": 3.923889287524855
+      },
+      "min_gap_mm": 21.62052617,
+      "passes": true,
+      "q_rad": [
+        0.014717796312943537,
+        -0.40557521677556985,
+        1.0247720180096143,
+        -0.0008411062542656484,
+        -0.9642876603902075,
+        0.009964887305359087
+      ],
+      "stock_sha256": "448fe037cf146ba674706629243fd2eefaa40690cb782d03079950ff97d15539"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.875,
+      "index": 28,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.9318044374354357e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.9353934049100787,
+          1.704775541218326,
+          -0.00018221757803572284,
+          0.37677096505017726,
+          3.9892051439949233e-19
+        ],
+        "stress_pa": 96993.53202578388,
+        "torque_nm": 3.9353934049100787
+      },
+      "min_gap_mm": 24.07691355,
+      "passes": true,
+      "q_rad": [
+        0.01577423705035483,
+        -0.39050132573901886,
+        1.0109295414102006,
+        -0.0006728850034125188,
+        -0.9758333882917472,
+        0.00997190984428727
+      ],
+      "stock_sha256": "b2eba28998448f097bb21c25d5ac0d9ebbab777137e092ef5f932775b3d78010"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.90625,
+      "index": 29,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.9249593771812664e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.9463485847482462,
+          1.702143606755858,
+          -0.00013760062291444923,
+          0.37530856685229375,
+          1.3302839629164568e-18
+        ],
+        "stress_pa": 96860.33791740573,
+        "torque_nm": 3.9463485847482462
+      },
+      "min_gap_mm": 26.51377638,
+      "passes": true,
+      "q_rad": [
+        0.01683067778776612,
+        -0.37542743470246775,
+        0.9970870648107872,
+        -0.0005046637525593893,
+        -0.9873791161932868,
+        0.009978932383215452
+      ],
+      "stock_sha256": "3045febaaa445e8aef42cb017645209ca2fba2f3286b84a28455bd2491d9d52f"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.9375,
+      "index": 30,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.917990608338357e-07,
+        "elbow_residual_nm": 0.0,
+        "holding_nm": [
+          0.0,
+          3.956751896993351,
+          1.699469728216836,
+          -9.23451064877338e-05,
+          0.3738062361289893,
+          7.978410287989847e-19
+        ],
+        "stress_pa": 96724.84801315106,
+        "torque_nm": 3.956751896993351
+      },
+      "min_gap_mm": 28.93068243,
+      "passes": true,
+      "q_rad": [
+        0.017887118525177412,
+        -0.36035354366591665,
+        0.9832445882113736,
+        -0.0003364425017062596,
+        -0.9989248440948262,
+        0.009985954922143636
+      ],
+      "stock_sha256": "8749d5fc444ecbcf524f1f13eef96d012f44ebc9526ba3f0dc07be87e78370a3"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 0.96875,
+      "index": 31,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.910898612785504e-07,
+        "elbow_residual_nm": 4.440892098500626e-16,
+        "holding_nm": [
+          0.0,
+          3.966600531717262,
+          1.6967540670448045,
+          -4.647139989353448e-05,
+          0.3722641329833102,
+          3.972737696450452e-19
+        ],
+        "stress_pa": 96587.07164568728,
+        "torque_nm": 3.966600531717262
+      },
+      "min_gap_mm": 31.32720332,
+      "passes": true,
+      "q_rad": [
+        0.018943559262588706,
+        -0.3452796526293656,
+        0.9694021116119601,
+        -0.00016822125085313002,
+        -1.0104705719963658,
+        0.00999297746107182
+      ],
+      "stock_sha256": "79868afea6f30ea3570402169f3601ada13c184b9cdd524d30601b6452e0bc24"
+    },
+    {
+      "checks": {
+        "displacement": true,
+        "holding": true,
+        "stock": true,
+        "stress": true,
+        "travel": true
+      },
+      "failed_pairs": [],
+      "fraction": 1.0,
+      "index": 32,
+      "limiting_pair": [
+        "base_column",
+        "forearm"
+      ],
+      "load": {
+        "displacement_m": 3.903683885078187e-07,
+        "elbow_residual_nm": 2.220446049250313e-16,
+        "holding_nm": [
+          0.0,
+          3.9758917997679504,
+          1.6939967889205199,
+          2.7353417057264525e-18,
+          0.3706824217520893,
+          5.328546203060839e-19
+        ],
+        "stress_pa": 96447.01838962703,
+        "torque_nm": 3.9758917997679504
+      },
+      "min_gap_mm": 33.70291462,
+      "passes": true,
+      "q_rad": [
+        0.02,
+        -0.33020576159281456,
+        0.9555596350125466,
+        -4.31954923706905e-19,
+        -1.0220162998979054,
+        0.010000000000000002
+      ],
+      "stock_sha256": "35ae0d78f1bb6ea955862e2fe5be331c44c8ece73812968cebe7e8ade8ee2eb0"
+    }
+  ],
+  "schema": "daedalus.shelf_clone_preparation.v1",
+  "source_task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087",
+  "sources": {
+    "embodiment-detour-loaded-gravity-v1.json": "1bdfe34168a0e02d5b114a5e7f9b63b3119fd5813265b82dec114807e4269c31",
+    "embodiment-detour-loaded-retime-v1.json": "adb4a8514b346acfc9f43bba92cb6fb94f108ba3d17401bbe84992eb99bb6ebf",
+    "embodiment-shelf-clone-start-roster-v1.json": "a08d7f3b4f24bfcb57cf04946d9d18c6dfea6a89fc1af94990551608a746c3b3"
+  },
+  "start": {
+    "global_tick": 107,
+    "pose_sha256": "9a9ebb17ecb08eefad1d89a34a92f72535c35af3f1f8cbc1aaa0b99d0b2aa74d",
+    "recorded_qd_rad_s": [
+      -0.008001971509597746,
+      0.0410992852839308,
+      0.21207551420873375,
+      -0.0015656808048948997,
+      -0.02052984433535981,
+      0.00018615210919328034
+    ],
+    "rejected_earlier": [
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 0
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 1
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 2
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 3
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 4
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 5
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 6
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 7
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 8
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 9
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 10
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 11
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 12
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 13
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 14
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 15
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 16
+      },
+      {
+        "failed": [
+          "holding",
+          "stress"
+        ],
+        "tick": 17
+      },
+      {
+        "failed": [
+          "stress",
+          "stock"
+        ],
+        "tick": 18
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 19
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 20
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 21
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 22
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 23
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 24
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 25
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 26
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 27
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 28
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 29
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 30
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 31
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 32
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 33
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 34
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 35
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 36
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 37
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 38
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 39
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 40
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 41
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 42
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 43
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 44
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 45
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 46
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 47
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 48
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 49
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 50
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 51
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 52
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 53
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 54
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 55
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 56
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 57
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 58
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 59
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 60
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 61
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 62
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 63
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 64
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 65
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 66
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 67
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 68
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 69
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 70
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 71
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 72
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 73
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 74
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 75
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 76
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 77
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 78
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 79
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 80
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 81
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 82
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 83
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 84
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 85
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 86
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 87
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 88
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 89
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 90
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 91
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 92
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 93
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 94
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 95
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 96
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 97
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 98
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 99
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 100
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 101
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 102
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 103
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 104
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 105
+      },
+      {
+        "failed": [
+          "stress"
+        ],
+        "tick": 106
+      }
+    ],
+    "selection": "earliest archived detour posture satisfying all stationary and stock checks",
+    "stage": "first",
+    "tick": 107
+  }
+}
