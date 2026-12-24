@@ -20389,3 +20389,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Of 40 adjacent pairs, 24 overlap and 16 touch or remain unresolved. The nominal lateral miss has no saved terminal joint state; the blocked suffix has no motion. Neither is placed.
 - Five focused and related tests passed, including independent CAD common-volume verification. Archive SHA-256 `d440b567e500709c141842cd7fa2c51e456a214012b89c4db90c92836357bd09`. Finite knots do not establish swept clearance or manufacturing suitability.
 - WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Base-section repair at policy knots
+
+- Screened the registered 90 × 150 mm base at the eight recorded design-states. It clears both short-arm lateral overlaps but introduces two base–forearm overlaps on raise-and-return. Both nominal raise-and-return overlaps persist.
+- Both section sizes have four nonadjacent overlaps and 76 positive gaps. The candidate adds 0.243 kg and changes local inertia. Saved poses do not establish tracking or torque on the heavier design.
+- Four focused tests passed, including exact archive regeneration. SHA-256 `e44fc20be96cf781c88f9ec3d429b1f5aa119822698b996586972173aa5893d5`.
+- WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.

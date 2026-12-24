@@ -5162,3 +5162,7 @@ The [matched-budget comparison](sequential-matched-budget.md) adds eight nominal
 ### Stock clearance after matched-budget policy execution
 
 The [achieved-state audit](sequential-matched-stock.md) finds base-column/forearm interference at four distinct configurations across the short and nominal designs. Neither pair passes the nonadjacent-stock screen at every recorded knot. Missing terminal states remain unassessed; no swept clearance is established.
+
+### Base-section repair at saved policy poses
+
+The [90 × 150 mm candidate](sequential-base-repair.md) removes the short-arm lateral base–forearm overlaps but introduces two on the other route. Nominal overlaps persist. The section adds 0.243 kg; new dynamics and swept clearance remain unassessed.

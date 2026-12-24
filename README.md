@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [taller base candidate](docs/physical_ai/sequential-base-repair.md) clears the short arm’s lateral overlaps at saved poses but introduces overlaps on its other route. Neither arm clears all recorded knots. The heavier design needs new dynamics evaluation.
+
 The [achieved-state stock audit](docs/physical_ai/sequential-matched-stock.md) finds nonadjacent base–forearm interference on both designs. Neither policy-design pair clears every recorded knot, even though the short arm passes both task routes.
 
 At 28 records per design, the [matched-budget study](docs/physical_ai/sequential-matched-budget.md) finds that the short arm passes 2/2 reused routes and the nominal arm 1/2. The nominal lateral approach misses its first deadline by 0.222 mm.

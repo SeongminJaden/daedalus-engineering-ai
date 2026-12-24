@@ -2086,3 +2086,5 @@ The [sequential design choice](sequential-design-choice.md) joins policy and des
 The [matched-budget archive](sequential-matched-budget.md) preserves nominal-specific training lessons, model identity and the reused evaluation routes. Keep training records separate from all evaluation requests and retain the blocked suffix.
 
 The [matched-policy stock audit](sequential-matched-stock.md) links CAD pair measurements to design, achieved joint-state and source-row identities. Preserve missing terminal states and adjacent-pair classifications. These are derived finite-knot geometry labels.
+
+The [base repair audit](sequential-base-repair.md) preserves baseline state IDs, candidate design hashes and paired CAD results. These are saved-pose geometry comparisons; candidate dynamics require new simulation.

@@ -457,3 +457,7 @@ The [matched-budget study](sequential-matched-budget.md) fills the nominal 28-re
 ## Achieved-state stock constraint
 
 The [stock audit](sequential-matched-stock.md) checks the matched-budget policy results at recorded knots. Both arms exhibit base-column/forearm overlap in different routes. Neither qualifies under the all-recorded-knot nonadjacent screen. Missing states and swept motion remain unassessed.
+
+## Base-section repair screen
+
+The [base repair screen](sequential-base-repair.md) compares 90 × 90 and 90 × 150 mm sections at saved policy states. The taller base changes which short-arm route overlaps and does not clear all nominal states. Mass rises by 0.243 kg. Dynamics and swept clearance require revalidation.
