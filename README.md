@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [waypoint preparation screen](docs/physical_ai/shelf-clone-preparation-vias.md) rejects all three archived detour endpoints as single vias to the selected shelf posture. Each second segment has sampled base–forearm overlap. Dynamic handoff remains unassessed.
+
 A [joint-linear preparation screen](docs/physical_ai/shelf-clone-preparation.md) rejects the connection between two statically eligible nominal-arm poses. Base–forearm overlap occurs at 11 of 33 samples. Dynamic preparation remains unassessed.
 
 A [static start roster](docs/physical_ai/shelf-clone-start-roster.md) finds one of four registered nominal-arm IK seeds passes position, travel, holding torque, beam and stock checks. Its 33.703 mm minimum gap comes with only 0.0241 N·m holding margin. Preparation and subsequent policy execution remain unassessed.

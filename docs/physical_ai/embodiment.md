@@ -5358,3 +5358,7 @@ The [four-seed screen](shelf-clone-start-roster.md) retains the original failed 
 ### Joint-linear preparation screen
 
 The [preparation study](shelf-clone-preparation.md) connects the first statically eligible archived detour pose to the selected shelf start by joint interpolation. Both endpoints pass, but 11 of 33 sampled poses overlap the base and forearm. The archived start was moving. No dynamic handoff or alternative path is qualified.
+
+### Archived waypoint preparation screen
+
+The [three-waypoint study](shelf-clone-preparation-vias.md) connects archived phase endpoints to the selected nominal shelf posture. All three first segments pass static checks. The second segments have 12, 12 and 11 sampled base–forearm overlaps. Other paths and dynamic handoffs remain unassessed.

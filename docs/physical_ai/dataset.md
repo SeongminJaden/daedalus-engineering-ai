@@ -2206,3 +2206,7 @@ The [start roster](shelf-clone-start-roster.md) binds four solver seeds to the m
 ### Preparation path evidence
 
 The [preparation record](shelf-clone-preparation.md) retains 107 earlier rejected start poses and all 33 interpolated static samples. It adds no policy training data or dynamic rollout. The moving archived start is used as a geometric endpoint only.
+
+### Preparation waypoint evidence
+
+The [waypoint screen](shelf-clone-preparation-vias.md) preserves three archived phase endpoints, velocities, sampled static demands and collision witnesses. The 65-position paths are geometric interpolations, with no new policy training or dynamic rollout.

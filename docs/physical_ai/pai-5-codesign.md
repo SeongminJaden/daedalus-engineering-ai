@@ -609,3 +609,7 @@ The [registered start roster](shelf-clone-start-roster.md) finds one nominal pos
 ### Preparation connection
 
 The [joint-linear screen](shelf-clone-preparation.md) rejects one connection between statically eligible poses due to sampled base–forearm overlap. Static load limits pass throughout the grid. A timed alternative and its handoff remain unassessed.
+
+### Archived waypoint alternatives
+
+The [three registered vias](shelf-clone-preparation-vias.md) all fail the stock screen on the second connection despite passing static load and travel limits. This rejects the sampled paths. A timed, clearance-preserving preparation remains unverified.

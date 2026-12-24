@@ -20784,3 +20784,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Static peaks were 3.976 N·m holding torque, 99.761 kPa stress and 0.407 µm displacement. No time law, continuous clearance or dynamic handoff was evaluated.
 - Two focused tests passed, including byte-exact regeneration and an independent interior CAD check. Archive SHA-256 `81d578b2d7135826622673e342ab717df9d29139359785b72b15a1102489db6f`.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Archived waypoint preparation screen
+
+- Tested the first-motion, hold and second-motion archived phase endpoints as single vias between the two nominal-arm poses. Each path used 32 joint-linear intervals per segment and 125 g static loading.
+- All first segments passed. The second segments had 12, 12 and 11 overlapping base–forearm samples. Maximum sampled common volumes were 1,650.229, 1,652.324 and 1,616.167 mm³.
+- All travel and static load checks passed. Peak holding torque was 3.976 N·m, stress 99.949 kPa and displacement 0.408 µm. No candidate qualified. No dynamic handoff or continuous clearance was assessed.
+- Two focused tests passed, including source hash validation and an independent interior CAD and torque witness. Archive SHA-256 `ddbf171c4c7062ff2df9797041ff7bb8f03ebec14668f239244fda39f33831b7`.
+- WEB session remained expired, guide and organizer mail reviewed with no matching replies. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
