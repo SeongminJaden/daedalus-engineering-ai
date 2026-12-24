@@ -20342,3 +20342,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - With the full numeric limits, clean calibration passed 4/4, signed-noise calibration 8/8 and nominal geometry 1/4. Worst tracking errors were 0.725085, 0.769208 and 1.877512 mm respectively. The signs remain paired conditions on one task.
 - Ten focused tests passed, including conflicting archived verdicts and missing evidence. Supplement regeneration matched byte for byte. Supplement SHA-256 `1f8c7b267fe6599550cf9c7c01d60b88b88417c77737be0f3742763060c8e0cf`; decision SHA-256 `83b3a89c87eec452cae7f37eb00d120055b47f229458ce24c5788a6613e0db07`.
 - No simulation or fitting was repeated. The WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Sequential waypoint policy execution
+
+- Added a two-waypoint supervisor that reobserves achieved FK and carries joint position and velocity only after a successful leg. It blocks the suffix after abstention, failed tracking, structural failure, or a stop.
+- Both short and nominal policies abstained on the first predeclared request. Their maximum signed hull distances were +1.610 and +1.961 mm. No servo command or load result was produced for the authored route.
+- A separate test-only command oracle exercised two real simulated legs and verified nonzero velocity handoff. It is excluded from learned-policy results. Seven focused tests passed. Report SHA-256 `2a5ef9b824af3b4daaca97bf7762881658c05ba73d799457be2cb2bbb33f8405`.
+- The WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.

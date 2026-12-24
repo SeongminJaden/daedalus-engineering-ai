@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [sequential task](sequential-policy-task.md) keeps ordered waypoints and blocked suffixes in one episode. No policy command was issued on the authored route. Its separate oracle fixture is excluded from policy results.
+
 The [v2 control supplement](length-noise-controls-v2.md) links eight unique clean and nominal runs with numeric load and torque peaks. It preserves the original v1 dataset and task grouping. [Download supplement](embodiment-length-noise-controls-v2.json).
 
 The [calibration decision](length-noise-design-choice.md) consumes the packaged evaluation rows, deduplicates repeated controls and preserves missing numeric load evidence. It does not train on the evaluation split.

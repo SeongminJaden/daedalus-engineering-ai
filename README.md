@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [sequential policy task](docs/physical_ai/sequential-policy-task.md) tests two ordered waypoints. Both arms abstained at the first request, so neither executed the route. A separate software control verifies real simulated state handoff.
+
 The [v2 numeric controls](docs/physical_ai/length-noise-controls-v2.md) recover saved stress, displacement and torque evidence. Clean calibration passes 4/4 and signed-noise calibration 8/8 under the same numeric limits. Nominal geometry passes 1/4.
 
 The [calibration decision](docs/physical_ai/length-noise-design-choice.md) consumes the packaged dataset. Clean and signed-noise fits pass the registered scenario. The v1 export lacks numeric control loads; v2 supplies them.
