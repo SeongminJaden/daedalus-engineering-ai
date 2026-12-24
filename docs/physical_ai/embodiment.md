@@ -5386,3 +5386,7 @@ The [command comparison](shelf-command-comparison.md) matches the short-arm cont
 ### Nominal authored-command control
 
 The [nominal control](shelf-nominal-authored.md) adds the previously missing matched-TCP authored first leg. Its 68.009 mm error is within 0.245 µm of the frozen clone's error. Both start with stock overlap and fail torque and stress limits. The contact-free simulation remains diagnostic.
+
+### Paired episode evidence export
+
+The [versioned export](shelf-episode-evidence.md) links six distinct synthetic shelf episodes to eight executed legs. It retains the invalid nominal start, blocked successors and abstention. No hardware measurements or new training are included.

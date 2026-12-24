@@ -637,3 +637,7 @@ The [matched command comparison](shelf-command-comparison.md) finds both short-a
 ### Nominal command-source control
 
 The [authored control](shelf-nominal-authored.md) closes the first-leg evidence gap for the nominal matched-TCP start. Both command sources fail from an overlapping configuration, so this diagnostic does not qualify either route.
+
+### Paired episode export
+
+The [versioned evidence export](shelf-episode-evidence.md) binds the morphology decision and command controls to unique execution IDs. It preserves two invalid-start nominal diagnostics and the unassessed or blocked checkpoints. The validator regenerates the record from pinned sources.

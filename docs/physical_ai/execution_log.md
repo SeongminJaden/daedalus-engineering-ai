@@ -20840,3 +20840,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both later goals remain blocked. The rigid plant has no contact response, so the invalid initial state limits interpretation to a diagnostic comparison.
 - Three focused tests passed, including independent FK and CAD checks and initial-velocity mismatch rejection. Archive SHA-256 `4cee60043024f86c101b54b62a331b9895ffdfaddeacc1f4d517c19b09aad66b`.
 - WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Versioned paired episode evidence
+
+- Exported six distinct synthetic shelf episodes from the pinned design decision, command comparison and nominal authored diagnostic. Eight executed legs are linked once each; short-arm executions serve both initialization protocols.
+- The 18 checkpoints contain six observed short-arm executions, two invalid-start nominal diagnostics, one abstention, six blocked successors and three unassessed checkpoints.
+- The validator checks content and source lineage against a regenerated export. The held-out task split is retained, with no hardware measurements or training authorization.
+- Six focused tests passed, including byte-exact regeneration and rejection of duplicate, relabeled or fabricated evidence. Archive SHA-256 `7ab028c94892712ef26ba37ae8c1340bb96c76aa8a14f5953b866d8e17ae523c`.
+- WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

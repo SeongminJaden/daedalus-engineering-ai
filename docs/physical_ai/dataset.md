@@ -2234,3 +2234,7 @@ The [comparison](shelf-command-comparison.md) pins source archives and checks st
 ### Nominal command-control evidence
 
 The [authored nominal control](shelf-nominal-authored.md) preserves the matched initial state and one executed leg. The two later sites remain blocked. No policy retraining or hardware observation occurred.
+
+### Versioned shelf episode export
+
+The [episode evidence](shelf-episode-evidence.md) normalizes pinned design and command reports into six episodes. Two short-arm episodes serve both initialization protocols without duplicate execution counts. The held-out split and diagnostic labels are preserved. Training use and hardware measurements remain unset.

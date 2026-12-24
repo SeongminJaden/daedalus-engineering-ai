@@ -1,0 +1,525 @@
+{
+  "common_seed_rad": [
+    0.02,
+    -0.48,
+    0.98,
+    0.0,
+    -0.5,
+    0.01
+  ],
+  "content_sha256": "b92c45ae80643b5c473097d2d68bef1243765394f4574e37e0140b27218630cc",
+  "controller_hz": 32,
+  "deadlines_s": [
+    3.0,
+    7.5,
+    12.0
+  ],
+  "eligible_frozen_designs": [
+    "short"
+  ],
+  "episodes": [
+    {
+      "command_source": "frozen_clone",
+      "design": "short",
+      "design_sha256": "9a46f3f6acc490fc0c2fe29e647a7326fdcd4f18df759e3bb06df6e732d10409",
+      "group_id": "2bb352aae7329132279b108da02c8398fccfecb1af03f63a24b10998b259a8cf",
+      "id": "1467b2260fdd81c8a16dbb43651fb989576fbddb2425327104380766d030d686",
+      "initialization_protocols": [
+        "common_joint",
+        "matched_tcp"
+      ],
+      "model_sha256": "e85c8ab1347ea770648c688595ef6e3cc77c60be2af76e0a280e5a96070c8b40",
+      "split": "held_out",
+      "steps": [
+        {
+          "evidence": "observed",
+          "execution_id": "282baaf512651d431b889c8473d893ba1c247bbd7ea0023a20c100559608ceea",
+          "site": 0,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "short_control",
+            0
+          ],
+          "source_status": "passed"
+        },
+        {
+          "evidence": "observed",
+          "execution_id": "d48e7807cc2479fdbf5c525421455f32f980147072daf8df156d6381ceda4cf4",
+          "site": 1,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "short_control",
+            1
+          ],
+          "source_status": "passed"
+        },
+        {
+          "evidence": "observed",
+          "execution_id": "3ac126942edbc376a7b78352a27e82dc551bf98164a706ee0221407a4766264c",
+          "site": 2,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "short_control",
+            2
+          ],
+          "source_status": "passed"
+        }
+      ]
+    },
+    {
+      "command_source": "authored_goal",
+      "design": "short",
+      "design_sha256": "9a46f3f6acc490fc0c2fe29e647a7326fdcd4f18df759e3bb06df6e732d10409",
+      "group_id": "2bb352aae7329132279b108da02c8398fccfecb1af03f63a24b10998b259a8cf",
+      "id": "597df54bcd16197e1168c34ee4986fd8412689c1b1c9201b0dbf7fe9dca1247b",
+      "initialization_protocols": [
+        "common_joint",
+        "matched_tcp"
+      ],
+      "model_sha256": null,
+      "split": "held_out",
+      "steps": [
+        {
+          "evidence": "observed",
+          "execution_id": "daf6c0582662811e40b044130b9f4b78f8894b90db9f003f9a479ec955eba7c0",
+          "site": 0,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "short_authored",
+            0
+          ],
+          "source_status": "passed"
+        },
+        {
+          "evidence": "observed",
+          "execution_id": "ad92000b96732cde99ddcc88fc503edbee36dad9230b1f888e071a5c5b206821",
+          "site": 1,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "short_authored",
+            1
+          ],
+          "source_status": "passed"
+        },
+        {
+          "evidence": "observed",
+          "execution_id": "4fb3353ff7934f60d4b32621083c070513d8fe5a3a9f7de123a74b8700c6705f",
+          "site": 2,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "short_authored",
+            2
+          ],
+          "source_status": "passed"
+        }
+      ]
+    },
+    {
+      "command_source": "frozen_clone",
+      "design": "nominal",
+      "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+      "group_id": "2bb352aae7329132279b108da02c8398fccfecb1af03f63a24b10998b259a8cf",
+      "id": "3174acb96073c113c20958fe987b1aa849bbe8999c65f775d90d22b4862fb3a4",
+      "initialization_protocols": [
+        "common_joint"
+      ],
+      "model_sha256": "e85c8ab1347ea770648c688595ef6e3cc77c60be2af76e0a280e5a96070c8b40",
+      "split": "held_out",
+      "steps": [
+        {
+          "evidence": "abstained",
+          "execution_id": null,
+          "site": 0,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "nominal_joint_start",
+            0
+          ],
+          "source_status": "abstained"
+        },
+        {
+          "evidence": "blocked",
+          "execution_id": null,
+          "site": 1,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "nominal_joint_start",
+            1
+          ],
+          "source_status": "blocked_by_predecessor"
+        },
+        {
+          "evidence": "blocked",
+          "execution_id": null,
+          "site": 2,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "nominal_joint_start",
+            2
+          ],
+          "source_status": "blocked_by_predecessor"
+        }
+      ]
+    },
+    {
+      "command_source": "authored_goal",
+      "design": "nominal",
+      "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+      "group_id": "2bb352aae7329132279b108da02c8398fccfecb1af03f63a24b10998b259a8cf",
+      "id": "5f67c143e0cf22f39bb507d0fb2528eb4440136b1ab822bda786d75ede725b9e",
+      "initialization_protocols": [
+        "common_joint"
+      ],
+      "model_sha256": null,
+      "split": "held_out",
+      "steps": [
+        {
+          "evidence": "unassessed",
+          "execution_id": null,
+          "site": 0,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "comparisons",
+            2
+          ],
+          "source_status": "unassessed_no_matching_execution"
+        },
+        {
+          "evidence": "unassessed",
+          "execution_id": null,
+          "site": 1,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "comparisons",
+            2
+          ],
+          "source_status": "unassessed_no_matching_execution"
+        },
+        {
+          "evidence": "unassessed",
+          "execution_id": null,
+          "site": 2,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "comparisons",
+            2
+          ],
+          "source_status": "unassessed_no_matching_execution"
+        }
+      ]
+    },
+    {
+      "command_source": "frozen_clone",
+      "design": "nominal",
+      "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+      "group_id": "2bb352aae7329132279b108da02c8398fccfecb1af03f63a24b10998b259a8cf",
+      "id": "903a17e48a1f6bcd581f8b89c9840573a5915ae9b61076d68e6269e0f91a33e1",
+      "initialization_protocols": [
+        "matched_tcp"
+      ],
+      "model_sha256": "e85c8ab1347ea770648c688595ef6e3cc77c60be2af76e0a280e5a96070c8b40",
+      "split": "held_out",
+      "steps": [
+        {
+          "evidence": "diagnostic_invalid_start",
+          "execution_id": "f687bed8b8486ef633dcb280f49412f073aa2bd9e68dc3369ea428662563b3b3",
+          "site": 0,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "nominal_tcp_start",
+            0
+          ],
+          "source_status": "failed"
+        },
+        {
+          "evidence": "blocked",
+          "execution_id": null,
+          "site": 1,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "nominal_tcp_start",
+            1
+          ],
+          "source_status": "blocked_by_predecessor"
+        },
+        {
+          "evidence": "blocked",
+          "execution_id": null,
+          "site": 2,
+          "source_pointer": [
+            "embodiment-shelf-command-comparison-v1.json",
+            "evidence",
+            "nominal_tcp_start",
+            2
+          ],
+          "source_status": "blocked_by_predecessor"
+        }
+      ]
+    },
+    {
+      "command_source": "authored_goal",
+      "design": "nominal",
+      "design_sha256": "6fbd7a6f199c7c2390245a5796825c651c706c68a5890732f1dc3800167c1f67",
+      "group_id": "2bb352aae7329132279b108da02c8398fccfecb1af03f63a24b10998b259a8cf",
+      "id": "69e98a39e973949fc83fd132b02e3b740330da5a0bcad243e367b14b378e2407",
+      "initialization_protocols": [
+        "matched_tcp"
+      ],
+      "model_sha256": null,
+      "split": "held_out",
+      "steps": [
+        {
+          "evidence": "diagnostic_invalid_start",
+          "execution_id": "40315f0a1a2974b1bc2de0aa60dd08291751fbca2bc9d939fa102d60ec14ccd3",
+          "site": 0,
+          "source_pointer": [
+            "embodiment-shelf-nominal-authored-v1.json",
+            "rows",
+            0
+          ],
+          "source_status": "diagnostic_from_invalid_start"
+        },
+        {
+          "evidence": "blocked",
+          "execution_id": null,
+          "site": 1,
+          "source_pointer": [
+            "embodiment-shelf-nominal-authored-v1.json",
+            "rows",
+            1
+          ],
+          "source_status": "blocked_by_predecessor"
+        },
+        {
+          "evidence": "blocked",
+          "execution_id": null,
+          "site": 2,
+          "source_pointer": [
+            "embodiment-shelf-nominal-authored-v1.json",
+            "rows",
+            2
+          ],
+          "source_status": "blocked_by_predecessor"
+        }
+      ]
+    }
+  ],
+  "executions": {
+    "282baaf512651d431b889c8473d893ba1c247bbd7ea0023a20c100559608ceea": {
+      "episode_id": "1467b2260fdd81c8a16dbb43651fb989576fbddb2425327104380766d030d686",
+      "metrics": {
+        "min_gap_mm": 11.84630658,
+        "requested_torque_nm": 3.957449966957051,
+        "stress_pa": 95039.48330286505,
+        "task_error_m": 0.0008206847760404039,
+        "tip_displacement_m": 3.066706149095928e-07
+      },
+      "site": 0,
+      "source_pointer": [
+        "embodiment-shelf-command-comparison-v1.json",
+        "evidence",
+        "short_control",
+        0
+      ]
+    },
+    "3ac126942edbc376a7b78352a27e82dc551bf98164a706ee0221407a4766264c": {
+      "episode_id": "1467b2260fdd81c8a16dbb43651fb989576fbddb2425327104380766d030d686",
+      "metrics": {
+        "min_gap_mm": 52.68141178,
+        "requested_torque_nm": 3.4897859995576495,
+        "stress_pa": 96969.77655493846,
+        "task_error_m": 0.0005988919411418543,
+        "tip_displacement_m": 3.2069047646765057e-07
+      },
+      "site": 2,
+      "source_pointer": [
+        "embodiment-shelf-command-comparison-v1.json",
+        "evidence",
+        "short_control",
+        2
+      ]
+    },
+    "40315f0a1a2974b1bc2de0aa60dd08291751fbca2bc9d939fa102d60ec14ccd3": {
+      "episode_id": "69e98a39e973949fc83fd132b02e3b740330da5a0bcad243e367b14b378e2407",
+      "metrics": {
+        "min_gap_mm": 0.0,
+        "requested_torque_nm": 5.635090833442066,
+        "stress_pa": 104442.24638499548,
+        "task_error_m": 0.06800934715259178,
+        "tip_displacement_m": 4.284093661391738e-07
+      },
+      "site": 0,
+      "source_pointer": [
+        "embodiment-shelf-nominal-authored-v1.json",
+        "rows",
+        0
+      ]
+    },
+    "4fb3353ff7934f60d4b32621083c070513d8fe5a3a9f7de123a74b8700c6705f": {
+      "episode_id": "597df54bcd16197e1168c34ee4986fd8412689c1b1c9201b0dbf7fe9dca1247b",
+      "metrics": {
+        "min_gap_mm": 52.6815653,
+        "requested_torque_nm": 3.4898013517744104,
+        "stress_pa": 96969.9223271507,
+        "task_error_m": 0.0005962389537071394,
+        "tip_displacement_m": 3.2069102390708054e-07
+      },
+      "site": 2,
+      "source_pointer": [
+        "embodiment-shelf-command-comparison-v1.json",
+        "evidence",
+        "short_authored",
+        2
+      ]
+    },
+    "ad92000b96732cde99ddcc88fc503edbee36dad9230b1f888e071a5c5b206821": {
+      "episode_id": "597df54bcd16197e1168c34ee4986fd8412689c1b1c9201b0dbf7fe9dca1247b",
+      "metrics": {
+        "min_gap_mm": 50.42541518,
+        "requested_torque_nm": 3.402906449667739,
+        "stress_pa": 94818.08119167144,
+        "task_error_m": 0.0006515146810920712,
+        "tip_displacement_m": 3.1231082645250607e-07
+      },
+      "site": 1,
+      "source_pointer": [
+        "embodiment-shelf-command-comparison-v1.json",
+        "evidence",
+        "short_authored",
+        1
+      ]
+    },
+    "d48e7807cc2479fdbf5c525421455f32f980147072daf8df156d6381ceda4cf4": {
+      "episode_id": "1467b2260fdd81c8a16dbb43651fb989576fbddb2425327104380766d030d686",
+      "metrics": {
+        "min_gap_mm": 50.42593617,
+        "requested_torque_nm": 3.402930679813159,
+        "stress_pa": 94817.93980070064,
+        "task_error_m": 0.0006540479507559133,
+        "tip_displacement_m": 3.1231051144820883e-07
+      },
+      "site": 1,
+      "source_pointer": [
+        "embodiment-shelf-command-comparison-v1.json",
+        "evidence",
+        "short_control",
+        1
+      ]
+    },
+    "daf6c0582662811e40b044130b9f4b78f8894b90db9f003f9a479ec955eba7c0": {
+      "episode_id": "597df54bcd16197e1168c34ee4986fd8412689c1b1c9201b0dbf7fe9dca1247b",
+      "metrics": {
+        "min_gap_mm": 11.84630658,
+        "requested_torque_nm": 3.9574509126603408,
+        "stress_pa": 95039.51282819083,
+        "task_error_m": 0.0008236715543032567,
+        "tip_displacement_m": 3.066706419230259e-07
+      },
+      "site": 0,
+      "source_pointer": [
+        "embodiment-shelf-command-comparison-v1.json",
+        "evidence",
+        "short_authored",
+        0
+      ]
+    },
+    "f687bed8b8486ef633dcb280f49412f073aa2bd9e68dc3369ea428662563b3b3": {
+      "episode_id": "903a17e48a1f6bcd581f8b89c9840573a5915ae9b61076d68e6269e0f91a33e1",
+      "metrics": {
+        "min_gap_mm": 0.0,
+        "requested_torque_nm": 5.635075316978571,
+        "stress_pa": 104442.35426563518,
+        "task_error_m": 0.06800959263890888,
+        "tip_displacement_m": 4.284100502536949e-07
+      },
+      "site": 0,
+      "source_pointer": [
+        "embodiment-shelf-command-comparison-v1.json",
+        "evidence",
+        "nominal_tcp_start",
+        0
+      ]
+    }
+  },
+  "goals_m": [
+    [
+      0.48,
+      0.17,
+      -0.04
+    ],
+    [
+      0.48,
+      0.22,
+      -0.04
+    ],
+    [
+      0.51,
+      0.24,
+      -0.02
+    ]
+  ],
+  "group_id": "2bb352aae7329132279b108da02c8398fccfecb1af03f63a24b10998b259a8cf",
+  "initial_velocity_rad_s": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "invalid_matched_nominal_start_pairs": [
+    {
+      "common_volume_mm3": 1524.58622992,
+      "distance_mm": 0.0,
+      "pair": [
+        "base_column",
+        "forearm"
+      ],
+      "status": "positive_material_overlap"
+    }
+  ],
+  "kd": 12.0,
+  "kp": 36.0,
+  "matched_nominal_q_rad": [
+    0.02,
+    -0.595968527847444,
+    1.145386683537307,
+    9.400317591325194e-19,
+    -0.5549556021874421,
+    0.01
+  ],
+  "measured_hardware": null,
+  "payload_kg": 0.125,
+  "plant_hz": 256,
+  "policy_sha256": "e85c8ab1347ea770648c688595ef6e3cc77c60be2af76e0a280e5a96070c8b40",
+  "provenance": "synthetic_model_evaluation",
+  "schema": "daedalus.shelf_episode_evidence.v1",
+  "screen_limits": {
+    "min_gap_mm": 0.0,
+    "requested_torque_nm": 4.0,
+    "stress_pa": 100000.0,
+    "task_error_m": 0.001,
+    "tip_displacement_m": 5e-07
+  },
+  "source_record_id": "ddc6c0c4d36082f217ec9991e1540dc6532592c51d86c25fe74124af9db91c4b",
+  "source_task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087",
+  "sources": {
+    "embodiment-shelf-command-comparison-v1.json": "bdddb5fd55360e6e59ff5910a9a7a16ba384b23736a54956d11f193e68933f88",
+    "embodiment-shelf-morphology-decision-v1.json": "e136607dee330c36ca44fbc1e433c92e1dc221d2b24984387382fd580537346e",
+    "embodiment-shelf-nominal-authored-v1.json": "4cee60043024f86c101b54b62a331b9895ffdfaddeacc1f4d517c19b09aad66b"
+  },
+  "split": "held_out",
+  "task": "shelf_lift",
+  "training_use": null
+}
