@@ -20481,3 +20481,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - No commands clipped or hit travel stops. Peak requested torque was 2.667 N·m. Peak modeled stress and displacement were 72.549 kPa and 0.2230 µm. All 90 sampled nonadjacent stock checks had positive gaps, minimum 0.97827 mm.
 - The original deadline remains failed and the second leg remains blocked. No release rule, new policy inference or swept-clearance claim is included. Two focused tests passed. Archive SHA-256 `aefbd8916a780a57040ff9b613322ae708d4685b07ce62c6939d1eb6acb233e6`.
 - WEB remains signed out; public guidance is unchanged and the organizer mail search returned no new results. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Fixed-hold release
+
+- Released the frozen 20-tick second leg only at the end of the eight-tick hold, after verifying tracking, no clipping or stops, sampled beam limits and nonadjacent stock gaps. The release error at 2.75 s was 0.63858 mm.
+- The new 3.375 s protocol finished at 0.10492 mm error. Peak requested torque was 2.726 N·m, stress 74.319 kPa and displacement 0.22865 µm. No clipping or travel stop occurred.
+- All 210 second-leg sampled nonadjacent stock checks passed, with minimum gap 0.12243 mm at the final state. The original 2.5 s failure and blocked second leg remain in the source record. Intersample clearance and contact response remain unverified.
+- Two focused tests passed. Archive SHA-256 `200a134d5fd1d64c3c5a53bf15e236e6c931f3b97ffc2f62c6e827431f6d3a97`.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

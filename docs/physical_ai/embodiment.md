@@ -5214,3 +5214,7 @@ The [fixed-deadline diagnostic](detour-terminal-residual.md) resolves the 2.5 s 
 ### Fixed terminal hold
 
 The [eight-tick continuation](detour-terminal-hold.md) starts at the saved 2.5 s terminal state and holds the IK reference for 250 ms. Goal error first falls below 1 mm at 125 ms and reaches 0.639 mm at the last sample. All 90 sampled nonadjacent stock pairs have positive gaps, with no torque clipping or travel stop. Peak modeled stress and displacement are 72.549 kPa and 0.2230 µm. The original deadline still fails and the second leg remains blocked. Continuous clearance and behavior after the hold remain unverified.
+
+### Fixed-hold release of the second leg
+
+The [separate release protocol](detour-hold-release.md) checks the eight-tick hold once at 2.75 s. It passes the release gate and the frozen second leg reaches 0.10492 mm error at 3.375 s. Peak second-leg torque is 2.726 N·m, stress 74.319 kPa and displacement 0.22865 µm. All 210 sampled nonadjacent stock checks have positive gaps, minimum 0.12243 mm. The original 2.5 s deadline remains failed. Intersample clearance, contact response and hardware behavior remain unassessed.

@@ -509,3 +509,7 @@ The [fixed-deadline diagnostic](detour-terminal-residual.md) finds 1.28166 mm of
 ## Fixed terminal hold
 
 An [eight-tick continuation](detour-terminal-hold.md) reaches the 1 mm goal region 125 ms after the failed 2.5 s deadline. Sampled stock and beam screens pass without clipping. The original deadline verdict remains failed. A separately specified release rule and subsequent leg evaluation are needed before claiming task completion.
+
+## Fixed-hold release
+
+The [two-leg release experiment](detour-hold-release.md) passes the new 3.375 s protocol with 0.105 mm final error and passing sampled beam and stock checks. The original 2.5 s first deadline remains failed. This single synthetic route has no swept-clearance or hardware validation.
