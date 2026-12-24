@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [closed-loop study](clone-gain-quintic-tracking.md) tracks five archived references at a common goal. Four pass the 1 mm deadline at ±4 N·m and none at ±3 N·m. Four unavailable references remain unassessed.
+
 The [250 ms motion screen](clone-gain-quintic.md) evaluates 57 prescribed paths. Five of 18 static passes exceed the example stress ceiling during motion. Thirteen pass sampled limits, with no closed-loop or hardware result.
 
 The [static design screen](clone-gain-static-choice.md) checks 57 archived endpoints. On the authored panel all teacher-driven designs pass the 0.5 µm example limit, while the long arm fails at 0.4 µm. The clones abstain throughout the panel.

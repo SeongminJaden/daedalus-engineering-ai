@@ -20199,3 +20199,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The 57 available paths produce 513 sampled load evaluations. Sixty missing clone-method paths remain null. Under the example 4 N·m, 100 kPa and 0.5 µm limits, 13 of 18 static-eligible options remain eligible. Five long-arm options exceed the stress ceiling at 101.783–104.579 kPa.
 - The authored panel retains three teacher options and no clone paths. These are prescribed motions with zero payload, not controller tracking or hardware qualification. Intermediate peaks may be missed. Three focused tests passed; the full report hash was independently reproduced. SHA-256 `84bfe4fe300e6b821dd59d11043b32e29b18ce05d37b891654401d9c44aacf8a`.
 - Official WEB and APP guidance was reviewed. Read-only WEB checks found the same drafts and 19 reports without a new reply. No new APP approval was verified. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Closed-loop tracking at two torque caps
+
+- Added a bounded synthetic plant replay of five archived references for the first station of the long-anchored task. All three designs share the same Cartesian goal. Four upstream clone abstentions retain null paths.
+- The 32 Hz inverse-dynamics feedback controller drives a 256 Hz explicit-midpoint plant for 250 ms. Four of five paths reach 1 mm at ±4 N·m, and none at ±3 N·m. Clipping occurs on 1/40 and 33/40 updates respectively. All ten runs complete without a travel or numerical stop.
+- The short teacher misses the deadline at both caps. At 4 N·m, nominal teacher and long frozen, calibrated and teacher errors are 0.8933, 0.3404, 0.3494 and 0.3523 mm. This tests one development goal and one integration grid. Achieved-state structural loads, collisions and hardware remain unassessed.
+- Four focused tests passed, including independent midpoint reconstruction and stopped-path handling. Report SHA-256 `7180b1d3861b84b4dca348f57e28980b59c8e379b0b83f554ae4dca05db5d411`.
+- The official tester guide and read-only WEB job and issue views were reviewed. The same drafts and 19 reports remain visible with no new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.
