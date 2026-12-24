@@ -513,3 +513,7 @@ An [eight-tick continuation](detour-terminal-hold.md) reaches the 1 mm goal regi
 ## Fixed-hold release
 
 The [two-leg release experiment](detour-hold-release.md) passes the new 3.375 s protocol with 0.105 mm final error and passing sampled beam and stock checks. The original 2.5 s first deadline remains failed. This single synthetic route has no swept-clearance or hardware validation.
+
+## Local release clearance refinement
+
+The [two-interval grid](detour-release-gap-refinement.md) adds 300 positive nonadjacent stock-pair checks. The 0.12243 mm recorded endpoint remains the minimum. This finite joint-linear screen leaves the actual intersample plant path and continuous clearance open.

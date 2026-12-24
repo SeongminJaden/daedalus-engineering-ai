@@ -5218,3 +5218,7 @@ The [eight-tick continuation](detour-terminal-hold.md) starts at the saved 2.5 s
 ### Fixed-hold release of the second leg
 
 The [separate release protocol](detour-hold-release.md) checks the eight-tick hold once at 2.75 s. It passes the release gate and the frozen second leg reaches 0.10492 mm error at 3.375 s. Peak second-leg torque is 2.726 N·m, stress 74.319 kPa and displacement 0.22865 µm. All 210 sampled nonadjacent stock checks have positive gaps, minimum 0.12243 mm. The original 2.5 s deadline remains failed. Intersample clearance, contact response and hardware behavior remain unassessed.
+
+### Local release clearance refinement
+
+The [two-interval refinement](detour-release-gap-refinement.md) adds 300 joint-linear interior pair checks at 16 subdivisions of the two tightest controller intervals. All have positive gaps. The minimum remains 0.12243177 mm at the final recorded state; the smallest new interior gap is 0.12245573 mm. These interpolated configurations do not recover the integrated plant path or bound continuous clearance.

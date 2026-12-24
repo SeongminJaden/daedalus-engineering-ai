@@ -20489,3 +20489,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 210 second-leg sampled nonadjacent stock checks passed, with minimum gap 0.12243 mm at the final state. The original 2.5 s failure and blocked second leg remain in the source record. Intersample clearance and contact response remain unverified.
 - Two focused tests passed. Archive SHA-256 `200a134d5fd1d64c3c5a53bf15e236e6c931f3b97ffc2f62c6e827431f6d3a97`.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Local release clearance refinement
+
+- Ranked the 20 second-leg intervals by endpoint gaps and subdivided the two tightest, ticks 19–20 and 18–19, into 16 equal joint-linear fractions.
+- All 300 new nonadjacent pair checks were positive. The minimum interior gap was 0.12245573 mm at interpolated time 3.373046875 s. The 0.12243177 mm final recorded gap remains the overall minimum.
+- The archive retains 210 original measurements separately from interpolation. The remaining 18 intervals and actual intersample plant motion were not assessed. Two focused tests passed, including an independent CAD witness. Archive SHA-256 `b456a4b0cefa1e7967b95a064b1de400b70bf94a10f39acbf7b35d771e000871`.
+- WEB remains signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

@@ -2114,3 +2114,5 @@ The [terminal residual diagnostic](detour-terminal-residual.md) derives five ter
 The [fixed terminal hold](detour-terminal-hold.md) records nine states and eight commands from the pinned failed 2.5 s endpoint. Hold time is distinct from the original deadline. The continuation is simulated and does not issue a new policy request or release the blocked second leg.
 
 The [hold-release archive](detour-hold-release.md) pairs a fixed release gate with the original second-leg reference, carrying achieved position and velocity across the boundary. It retains the earlier failed deadline and blocked result separately from the new 3.375 s protocol.
+
+The [local clearance refinement](detour-release-gap-refinement.md) keeps all 210 recorded pair measurements separate from 300 interpolated pair measurements. Each interior row links its two source states and records its fixed subdivision fraction. The other 18 intervals have no new interior checks.
