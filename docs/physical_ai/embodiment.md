@@ -5286,3 +5286,7 @@ The [paired posture study](detour-site-postures.md) reflects the elbow component
 ### Connection to the first independent site
 
 The [direct connection screen](detour-site-connection.md) interpolates from the recorded start to each reflected-seed endpoint. Both designs exceed the 4 N·m stationary holding limit along the sampled connection, although all sampled stock gaps are positive. The short arm exceeds the limit at 10 of 33 samples.
+
+### Single-waypoint approach alternatives
+
+The [via comparison](detour-site-via.md) screens four authored intermediate joint postures on the short arm's first independent-site connection. Three pass all sampled static limits. A 1 rad wrist fold yields the lowest peak holding torque, 3.889 N·m, against 4.057 N·m direct. Timing and dynamic execution remain unassessed.

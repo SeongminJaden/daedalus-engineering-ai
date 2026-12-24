@@ -865,3 +865,7 @@ The [paired posture study](detour-site-postures.md) retains the original failed 
 ### Sampled connection feasibility
 
 The [connection screen](detour-site-connection.md) retains 33 joint-interpolated poses per design. Both designs pass sampled stock separation but exceed the holding-torque ceiling along the connection. The short design passes at the endpoint and fails at ten interior samples. This is a stationary screen, without a time law or swept clearance guarantee.
+
+### Single-waypoint comparison
+
+The [via screen](detour-site-via.md) retains the failed direct control and four fixed waypoint alternatives. Three satisfy the sampled joint, load and stock limits. The opposite shoulder/elbow change worsens the peak holding demand. No continuous or dynamic feasibility is established.

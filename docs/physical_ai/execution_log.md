@@ -20630,3 +20630,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 660 sampled nonadjacent stock pairs were separated, with minimum gap 11.8463 mm. Peak stress was 106.180 and 96.636 kPa respectively. Dynamic feasibility and inter-sample clearance remain unassessed.
 - Two focused tests passed, including independent CAD and gravity checks. Archive SHA-256 `7ca0eb12c439ceaa9f0636f2f63b95bf03c863a14a662c2f80a820ebf37d28e8`.
 - WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Single-waypoint alternatives for the short arm
+
+- Compared four fixed via postures on the first independent-site connection at 125 g. The original direct connection exceeded the 4 N·m holding limit at 10/33 samples.
+- Shoulder −0.35 / elbow +0.70 rad and wrist folds of −0.50 and −1.00 rad passed all sampled static checks. Peak holding demands were 3.984, 3.971 and 3.889 N·m. The opposite shoulder/elbow move failed at 7/33 samples, peaking at 4.095 N·m.
+- The 1 rad fold had peak stress 94.021 kPa and displacement 0.3048 µm. All four alternatives retained positive sampled stock gaps, minimum 11.8463 mm. No timing, feedback or swept clearance was assessed.
+- Two tests passed, including independent gravity and CAD checks. Archive SHA-256 `72b609b0ae042c02dc033b17d1cdb9eea19f2192ce9f42e43cb270c95faa6301`.
+- WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
