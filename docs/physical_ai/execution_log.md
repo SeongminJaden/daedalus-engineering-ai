@@ -20252,3 +20252,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Only the short adapted arm passed both required goals at 500 ms, with errors of 0.98975 and 0.70955 mm. Nominal errors were 1.521 and 1.202 mm; long errors were 2.060 and 1.766 mm. All extended runs completed without clipping and met sampled structural limits.
 - The tighter short-arm margin is about 0.01025 mm. This finite synthetic comparison does not establish a minimum duration or hardware feasibility. Three focused tests passed, including reference time scaling and original-period parity. Report SHA-256 `9f419030a7027257d89fb2c95b50d40ad18041d0ac14dc0289492474f96ad980`.
 - The WEB session remains expired, so no new authenticated issue or job status was verified. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Plant-step refinement of the short-arm decision
+
+- Replayed the two selected 500 ms short/adapted paths at 512 Hz with the same 32 Hz controller, saved references, ±4 N·m cap and zero payload. Other designs were not refined.
+- Errors changed from 0.989751 to 0.990275 mm and from 0.709553 to 0.709916 mm. The tighter margin shrank to 9.725 µm. Both runs completed without clipping and met the sampled structural limits.
+- Two grids do not bound numerical error or establish hardware feasibility. Three focused tests passed. Report SHA-256 `ba787bd582f77cc4e93e1796adab14e55a3c7ea7dcd723d2fbd3059ba756fb3d`.
+- Public tester guidance and approval mail were reviewed. The WEB session remains expired; authenticated jobs and issue replies could not be refreshed. No new APP approval, upload, charge or cloud operation was verified.

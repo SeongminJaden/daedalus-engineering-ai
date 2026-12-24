@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [short-arm refinement](short-duration-refinement.md) retains both passes at 512 Hz. The tighter margin is 9.725 µm. Two grids do not bound the numerical error.
+
 The [duration comparison](design-support-duration.md) recovers both required goals only for the short adapted arm at 500 ms. The 0.990 mm result has little margin against the 1 mm limit.
 
 The [closed-loop support study](design-support-tracking.md) finds 0/6 tracking passes at 4 N·m for the adapted commands. Static endpoint success does not establish timed feasibility.
