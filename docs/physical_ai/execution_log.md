@@ -20732,3 +20732,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The out-of-domain control still abstained. No robot trajectory, later shelf request, physical feasibility or achieved tracking was evaluated.
 - Three tests passed, including weighted-fit reconstruction and overlap rejection. Archive SHA-256 `922110b0646fd86e71a4259185e22c15bed18e3c39129772b860add17c34cf70`. The augmentation was chosen after earlier shelf failures.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Executing the clone's first shelf command
+
+- Connected the frozen rotation-augmented clone's issued XYZ target to deterministic IK and the authored wrist-fold planner. Compared it with the authored goal using the same short arm, 125 g load and 3 s schedule.
+- The command was 4.236 µm from the goal. At 3 s the simulated TCP was 0.821 mm from the goal and 0.824 mm from the command. The authored control goal error was 0.824 mm.
+- The trial had zero clips and travel stops, peak requested torque 3.957 N·m, stress 95.039 kPa and displacement 0.3067 µm. All 970 sampled nonadjacent stock checks passed, minimum 11.846 mm.
+- Three tests passed. Archive SHA-256 `d484a49c8262575ce0c23e3e782072f8bb2321078842ed44d616e33dcf5eea44`.
+- The baseline gates abstained. This single reused synthetic checkpoint does not establish a full policy route, swept clearance or hardware performance.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

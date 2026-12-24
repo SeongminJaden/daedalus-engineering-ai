@@ -2182,3 +2182,7 @@ The [augmentation trial](shelf-clone-training.md) verifies the historical eight-
 ### Rotation augmentation provenance
 
 The [rotation study](shelf-clone-rotations.md) applies all 24 proper cube rotations to eight historical synthetic lessons, weighting each rotation by 1/24. The 204 records retain total weight 20. Rotated labels have no corresponding robot poses or hardware evidence.
+
+### Policy-to-planner evidence
+
+The [first-leg experiment](shelf-clone-first-leg.md) pins the rotated policy decision and authored control. Command-to-goal error, achieved-to-command error and achieved-to-goal error are distinct fields. The result covers a single reused synthetic checkpoint.

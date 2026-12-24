@@ -1,0 +1,350 @@
+{
+  "baseline_decision": {
+    "clone_response": null,
+    "max_signed_facet_distance_m": 0.051807676335657644,
+    "request_sha256": "05439559bea667dff7a4ee37425965231ade561d88032a6b95e1c42420ff298d",
+    "schema": "daedalus.training_displacement_gate.v1",
+    "status": "abstained_outside_hull",
+    "tolerance_m": 1e-12,
+    "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+  },
+  "command_to_goal_m": 4.236396758543659e-06,
+  "control": {
+    "checks": {
+      "completed": true,
+      "displacement_m": true,
+      "sampled_stock_clear": true,
+      "stress_pa": true,
+      "tracking": true,
+      "unclipped": true
+    },
+    "effort": {
+      "clipped_commands": 0,
+      "commands": 96,
+      "per_joint_rms_applied_nm": [
+        0.008605206325676237,
+        3.7301609907706146,
+        1.6183487255558289,
+        0.0069980402436202425,
+        0.25128566862328866,
+        2.0996769730573846e-06
+      ],
+      "total_squared_applied_nm2_s": 49.78926337193403
+    },
+    "metrics": {
+      "checks": {
+        "displacement_m": true,
+        "stress_pa": true,
+        "tracking": true
+      },
+      "clips": 0,
+      "error_m": 0.0008236715543032567,
+      "peak_requested_nm": 3.9574509126603408,
+      "peaks": {
+        "displacement_m": {
+          "displacement_m": 3.066706419230259e-07,
+          "projection_error_nm": 1.0744738432322265e-12,
+          "side": "left",
+          "stress_pa": 94920.362633525,
+          "tick": 16
+        },
+        "stress_pa": {
+          "displacement_m": 3.0637442558317193e-07,
+          "projection_error_nm": 2.6001423236721166e-13,
+          "side": "right",
+          "stress_pa": 95039.51282819083,
+          "tick": 15
+        }
+      },
+      "stop": null
+    },
+    "min_stock_gap_mm": 11.84630658,
+    "passes": true,
+    "reference_sha256": "571e1cbdf18b582f42b12ba4aaf6aada4d354889940bb10cb76218dc2940aaf0"
+  },
+  "controller_hz": 32,
+  "deadline_s": 3.0,
+  "decision": {
+    "command_target_xyz_m": [
+      0.4800036334107437,
+      0.1699999843812211,
+      -0.0399978216657931
+    ],
+    "max_signed_facet_distance_m": -0.004582060173933367,
+    "status": "issued",
+    "tolerance_m": 1e-12
+  },
+  "design_sha256": "9a46f3f6acc490fc0c2fe29e647a7326fdcd4f18df759e3bb06df6e732d10409",
+  "further_sites_queried": 0,
+  "goal_m": [
+    0.48,
+    0.17,
+    -0.04
+  ],
+  "kd": 12.0,
+  "kp": 36.0,
+  "limits": {
+    "displacement_limit_m": 5e-07,
+    "goal_limit_m": 0.001,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4
+  },
+  "payload_kg": 0.125,
+  "periods": [
+    36,
+    60
+  ],
+  "plant_hz": 256,
+  "policy_sha256": "e85c8ab1347ea770648c688595ef6e3cc77c60be2af76e0a280e5a96070c8b40",
+  "request": {
+    "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+    "goal_xyz": [
+      0.48,
+      0.17,
+      -0.04
+    ],
+    "request_sha256": "05439559bea667dff7a4ee37425965231ade561d88032a6b95e1c42420ff298d",
+    "schema": "daedalus.clone_request.v1",
+    "tool_xyz": [
+      0.5304179398260667,
+      0.16919059066373035,
+      -0.010609773470709172
+    ]
+  },
+  "schema": "daedalus.shelf_clone_first_leg.v1",
+  "site_index": 0,
+  "source_record_id": "ddc6c0c4d36082f217ec9991e1540dc6532592c51d86c25fe74124af9db91c4b",
+  "source_task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087",
+  "sources": {
+    "embodiment-shelf-clone-rotations-v1.json": "922110b0646fd86e71a4259185e22c15bed18e3c39129772b860add17c34cf70",
+    "embodiment-site-fold-shelf-transfer-v1.json": "51d16f81b9e33993d0ae1c8b75139db9bfb8cfa340c21bead0d2fe41ce7c1409"
+  },
+  "split": "held_out",
+  "task": "shelf_lift",
+  "trial": {
+    "achieved_to_command_m": 0.0008236806423987059,
+    "achieved_to_goal_m": 0.0008206847760404039,
+    "beam_sha256": "06d46168d861f9187308b5941c4c67ae4cb25557290582f8725338fb2c85f7b9",
+    "checks": {
+      "completed": true,
+      "displacement_m": true,
+      "sampled_stock_clear": true,
+      "stress_pa": true,
+      "tracking": true,
+      "unclipped": true
+    },
+    "effort": {
+      "clipped_commands": 0,
+      "commands": 96,
+      "per_joint_rms_applied_nm": [
+        0.00860454650730518,
+        3.7301685338795276,
+        1.6183512955294084,
+        0.006997411557258608,
+        0.25128782873534455,
+        2.09950119268173e-06
+      ],
+      "total_squared_applied_nm2_s": 49.78946034525208
+    },
+    "final": {
+      "command": null,
+      "q_rad": [
+        0.07433388758603766,
+        0.7650235966274418,
+        -0.7747663169171042,
+        0.038055680618060486,
+        -0.7591020530620947,
+        0.009753463892683945
+      ],
+      "qd_rad_s": [
+        -0.0002393696021475135,
+        -0.03082563700723435,
+        0.05473278939243985,
+        -0.0009280315682820602,
+        -0.030754866473763007,
+        0.001056426774204027
+      ],
+      "reference_q_rad": [
+        0.0743780193038318,
+        0.7598735300184805,
+        -0.7649466154568966,
+        0.037905139338965416,
+        -0.7634272349162923,
+        0.01
+      ],
+      "task_error_m": 0.0008206847760404039,
+      "tick": 96,
+      "time_s": 3.0
+    },
+    "final_xyz_m": [
+      0.47927484991615266,
+      0.16962417109594063,
+      -0.03991979094568422
+    ],
+    "ik": {
+      "iterations_per_seed": 70,
+      "iterations_used": 13,
+      "outer_reach_excess_m": -0.09791773191624925,
+      "output_headroom_nm": [
+        4.0,
+        1.1853189138973392,
+        2.68841632396043,
+        3.9946411533808175,
+        3.8530600560811004,
+        4.0
+      ],
+      "output_limits_nm": [
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0,
+        4.0
+      ],
+      "position_status": "reached",
+      "position_tolerance_m": 0.0001,
+      "retarget_error_m": 9.999004093836043e-08,
+      "retarget_q_rad": [
+        0.0743780193038318,
+        0.7598735300184805,
+        -0.7649466154568966,
+        0.037905139338965416,
+        -0.7634272349162923,
+        0.01
+      ],
+      "static_holding_torque_nm": [
+        -0.0,
+        2.8146810861026608,
+        1.3115836760395698,
+        0.005358846619182459,
+        0.14693994391889956,
+        -0.0
+      ],
+      "success": true,
+      "torque_passes": true,
+      "within_joint_limits": true
+    },
+    "knots": [
+      [
+        0.02,
+        -0.48,
+        0.98,
+        0.0,
+        -0.5,
+        0.01
+      ],
+      [
+        0.040391757238936926,
+        -0.015047426243069817,
+        0.32564501920366373,
+        0.014214427252112031,
+        -1.5987852130936095,
+        0.01
+      ],
+      [
+        0.0743780193038318,
+        0.7598735300184805,
+        -0.7649466154568966,
+        0.037905139338965416,
+        -0.7634272349162923,
+        0.01
+      ]
+    ],
+    "metrics": {
+      "checks": {
+        "displacement_m": true,
+        "stress_pa": true,
+        "tracking": true
+      },
+      "clips": 0,
+      "error_m": 0.0008206847760404039,
+      "peak_requested_nm": 3.957449966957051,
+      "peaks": {
+        "displacement_m": {
+          "displacement_m": 3.066706149095928e-07,
+          "projection_error_nm": 7.573941473992818e-13,
+          "side": "left",
+          "stress_pa": 94920.33551787928,
+          "tick": 16
+        },
+        "stress_pa": {
+          "displacement_m": 3.0637440115583716e-07,
+          "projection_error_nm": 4.638511796883904e-13,
+          "side": "right",
+          "stress_pa": 95039.48330286505,
+          "tick": 15
+        }
+      },
+      "stop": null
+    },
+    "passes": true,
+    "reference_sha256": "2a6fd52e003a7d8cd792f3465dec95543f4d863d00543bebdbc73c0b7731027f",
+    "start": {
+      "command": {
+        "applied_nm": [
+          0.0,
+          3.715997783229411,
+          1.6669594858495558,
+          9.50666767451577e-19,
+          0.40188668257339,
+          2.641630361156772e-19
+        ],
+        "clipped_joints": [],
+        "requested_nm": [
+          0.0,
+          3.715997783229411,
+          1.6669594858495558,
+          9.50666767451577e-19,
+          0.40188668257339,
+          2.641630361156772e-19
+        ]
+      },
+      "q_rad": [
+        0.02,
+        -0.48,
+        0.98,
+        0.0,
+        -0.5,
+        0.01
+      ],
+      "qd_rad_s": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference_q_rad": [
+        0.02,
+        -0.48,
+        0.98,
+        0.0,
+        -0.5,
+        0.01
+      ],
+      "task_error_m": 0.05836445163985996,
+      "tick": 0,
+      "time_s": 0.0
+    },
+    "status": "completed",
+    "stock": {
+      "count": 970,
+      "digest": "0122c2930227a223ce23b4739e17630560afe64d621e98c1b2e8c322c7884371",
+      "failures": [],
+      "minimum_mm": 11.84630658,
+      "pair": [
+        "base_column",
+        "forearm"
+      ],
+      "tick": 0
+    },
+    "trace_sha256": "282baaf512651d431b889c8473d893ba1c247bbd7ea0023a20c100559608ceea"
+  },
+  "unrotated_decision": {
+    "command_target_xyz_m": null,
+    "max_signed_facet_distance_m": 0.00439022652929082,
+    "status": "abstained_outside_hull",
+    "tolerance_m": 1e-12
+  }
+}

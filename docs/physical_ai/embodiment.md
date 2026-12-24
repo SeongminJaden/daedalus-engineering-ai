@@ -5334,3 +5334,7 @@ The [augmentation trial](shelf-clone-training.md) adds eight historical syntheti
 ### Rotation-augmented policy entry
 
 The [rotation study](shelf-clone-rotations.md) augments synthetic Cartesian labels with proper cube rotations. The resulting gate admits the reused shelf entry and issues a command 4.236 µm from the goal. Joint feasibility and rollout remain unassessed.
+
+### Clone-command first-leg execution
+
+The [first-leg simulation](shelf-clone-first-leg.md) passes the rotation-augmented clone's Cartesian command to authored IK and a wrist-fold planner. At 3 s the achieved shelf-goal error is 0.821 mm. The run passes sampled load and stock checks without clipping. Later sites remain unassessed.

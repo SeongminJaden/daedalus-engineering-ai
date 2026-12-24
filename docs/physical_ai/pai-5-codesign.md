@@ -585,3 +585,7 @@ The [training-only trial](shelf-clone-training.md) fits a fresh generic XYZ ridg
 ### Rotated training lessons
 
 The [rotation study](shelf-clone-rotations.md) freezes a weighted fit before evaluating the reused shelf request. Its support hull admits the entry, while the out-of-domain control still abstains. The ideal Cartesian teacher is rotation-equivariant. No actuator or tracking result is implied.
+
+### Executing the clone command
+
+The [first-leg simulation](shelf-clone-first-leg.md) compares the clone-command and authored-goal references on the same short arm, 125 g load and 3 s controller schedule. The clone supplies a Cartesian target, while the planner supplies the joint path. Both pass the sampled first-checkpoint screen.

@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [first-leg simulation](docs/physical_ai/shelf-clone-first-leg.md) passes the issued clone command through authored IK and a wrist-fold planner. The achieved shelf-goal error is 0.821 mm with no clips.
+
 A [rotation-augmented Cartesian clone](docs/physical_ai/shelf-clone-rotations.md) issues a command at the reused shelf entry after two earlier gates abstained. Its 4.236 µm command error is not achieved tracking.
 
 A [training-only augmentation](docs/physical_ai/shelf-clone-training.md) expands support using eight historical lessons. The reused shelf entry remains outside the hull by 4.390 mm and the clone abstains.
