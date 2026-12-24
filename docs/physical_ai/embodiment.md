@@ -5158,3 +5158,7 @@ The [paired decision](sequential-design-choice.md) compares short and nominal ar
 ### Matched training budgets for sequential design
 
 The [matched-budget comparison](sequential-matched-budget.md) adds eight nominal-arm teacher lessons using the same training protocol. At 28 records the short arm passes both reused routes and nominal passes one. The nominal lateral first waypoint misses the deadline; its suffix remains blocked. This comparison includes design-specific learned weights and does not qualify hardware.
+
+### Stock clearance after matched-budget policy execution
+
+The [achieved-state audit](sequential-matched-stock.md) finds base-column/forearm interference at four distinct configurations across the short and nominal designs. Neither pair passes the nonadjacent-stock screen at every recorded knot. Missing terminal states remain unassessed; no swept clearance is established.

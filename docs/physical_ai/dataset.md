@@ -2084,3 +2084,5 @@ The [sequential route evaluation archive](sequential-route-holdout.md) preserves
 The [sequential design choice](sequential-design-choice.md) joins policy and design identities with paired route evidence. Preserve missing higher-budget nominal evidence and null loads for abstentions. The reused routes do not constitute new independent episodes.
 
 The [matched-budget archive](sequential-matched-budget.md) preserves nominal-specific training lessons, model identity and the reused evaluation routes. Keep training records separate from all evaluation requests and retain the blocked suffix.
+
+The [matched-policy stock audit](sequential-matched-stock.md) links CAD pair measurements to design, achieved joint-state and source-row identities. Preserve missing terminal states and adjacent-pair classifications. These are derived finite-knot geometry labels.

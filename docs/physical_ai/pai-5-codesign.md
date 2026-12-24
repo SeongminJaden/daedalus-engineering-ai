@@ -453,3 +453,7 @@ The [paired screen](sequential-design-choice.md) compares the short and nominal 
 ## Matched-budget sequential comparison
 
 The [matched-budget study](sequential-matched-budget.md) fills the nominal 28-record cell using the same eight additional training poses and displacement protocol. Both designs abstain at 20 records. At 28 records the short arm passes 2/2 reused routes and nominal 1/2. Collision and manufacturing remain unassessed.
+
+## Achieved-state stock constraint
+
+The [stock audit](sequential-matched-stock.md) checks the matched-budget policy results at recorded knots. Both arms exhibit base-column/forearm overlap in different routes. Neither qualifies under the all-recorded-knot nonadjacent screen. Missing states and swept motion remain unassessed.
