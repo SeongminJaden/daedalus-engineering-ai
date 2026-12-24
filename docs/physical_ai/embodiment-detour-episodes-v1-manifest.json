@@ -1,0 +1,26 @@
+{
+  "episode_count": 3,
+  "groups": [
+    {
+      "episodes": [
+        "detour-nominal-combined",
+        "detour-loaded-retime",
+        "detour-short-loaded"
+      ],
+      "group_id": "8643de4548b108dc4751e7c1f061626b068f4752fe49e1e4b7bc2b05982e7523",
+      "split": "reused_synthetic_evaluation"
+    }
+  ],
+  "jsonl_file": "embodiment-detour-episodes-v1.jsonl",
+  "jsonl_sha256": "40d5da8e815879065bb9a54b6345bb97e60f39380fd7c657eb4c423521ed6676",
+  "role": "one reused synthetic task and seed; evaluation only",
+  "schema": "daedalus.detour_episode_manifest.v1",
+  "sources": {
+    "embodiment-detour-loaded-retime-v1.json": "adb4a8514b346acfc9f43bba92cb6fb94f108ba3d17401bbe84992eb99bb6ebf",
+    "embodiment-detour-nominal-combined-v1.json": "ad57d6e15c68c74031e80e74926454294d41a35e9ec5859175d01f2fe05dd770",
+    "embodiment-detour-nominal-retarget-v1.json": "ffe4344869f7234cd301286870bb4a1f0dff2b78fab214e544ba995e800ad40f",
+    "embodiment-detour-short-loaded-v1.json": "ea8d32d0f41f074aed4a588db603045fcbc5d873349abaed9386e2ace29305da",
+    "embodiment-sequential-detour-quadruple-v1.json": "cbef4a18f91c448bd66fccb387da539e0fba15f2dd5cb26194925802a2f623e4",
+    "embodiment-sequential-matched-budget-v1.json": "71c88842121acfaa961a84111c200acb47a166d488f5081e0a9ff5a2b87ba9cf"
+  }
+}

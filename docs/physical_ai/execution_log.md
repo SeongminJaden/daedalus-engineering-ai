@@ -20584,3 +20584,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The final minimum nonadjacent gap was 27.849 mm. No tested posture passed all limits. The result applies to one position and does not establish global infeasibility or a dynamic route.
 - Three focused tests passed, including archive regeneration and independent torque, beam and CAD checks. Archive SHA-256 `e7e6bfc8eddd5abfdd367a51782fc80aa162e897576b54ae28a37ded8dd43775`.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Paired detour episode export
+
+- Exported three synthetic episodes and nine phase records from six hash-pinned archives. The package retains design/reference/policy identities, command provenance, initial state, goals, loads, clocks, per-phase metrics and failure labels.
+- Nominal 0 g passed at 3.125 s first-leg deadline. Nominal and short 125 g cases failed at 3.750 s, with 14 and nine clipped updates and one and three sampled overlap ticks respectively.
+- All episodes share one task/seed evaluation group. The nominal comparison changes payload and duration together. No new inference, training or simulation was performed.
+- Three focused tests passed, including source tamper, reference substitution, split relabeling and duplicate rejection. JSONL SHA-256 `40d5da8e815879065bb9a54b6345bb97e60f39380fd7c657eb4c423521ed6676`; manifest SHA-256 `cdf7719aabcb8239da162b1d7dc3a6c74d6605e3676bd5b4eed592f3f18700c5`.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

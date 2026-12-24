@@ -2138,3 +2138,7 @@ The [short-arm archive](detour-short-loaded.md) verifies donor lineage, goal end
 The [posture archive](detour-posture.md) retains the source pose roster, selected target, projected trials, signed holding torques, beam results and CAD witnesses. It records rejected trials and preserves the source route failure. No dynamic episode was generated.
 
 The [loaded nominal posture archive](nominal-loaded-posture.md) retains the ranked source poses, all 12 trials, static torque and beam witnesses, and CAD gaps. The search uses a fixed TCP position and does not generate a dynamic episode.
+
+### Detour episode package
+
+The [JSONL and manifest](detour-episodes.md) provide a deterministic three-episode, nine-phase export with six pinned source archives. All rows belong to one reused synthetic evaluation group. Keep the group together when merging data. The frozen clone supplied Cartesian commands, the planner supplied joint shaping, and feedback produced simulated states. This export adds no training data or new inference.

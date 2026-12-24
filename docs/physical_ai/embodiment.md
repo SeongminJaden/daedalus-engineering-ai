@@ -5266,3 +5266,7 @@ The [local posture study](detour-posture.md) selects the highest gravity-stress 
 ### Loaded nominal posture search
 
 The [nominal posture search](nominal-loaded-posture.md) selects the highest normalized static demand from 149 saved poses. At tick 34, eight accepted position-preserving adjustments reduce the maximum ratio from 1.08465 to 1.03068. Root stress falls to 103.068 kPa, while torque rises to 4.10763 N·m. Both remain over their limits. Positive stock gaps at the final posture do not establish a connecting route.
+
+### Paired detour episode export
+
+The [episode exporter](detour-episodes.md) packages three source-pinned synthetic episodes across nominal and short designs, with nine phase records. It preserves design and reference identities, frozen command provenance, payloads, clocks and failures. The three episodes share one task/seed evaluation group. The nominal rows change both payload and duration, so their difference cannot isolate payload alone.

@@ -561,3 +561,7 @@ A [bounded local posture adjustment](detour-posture.md) improves the worst short
 ## Loaded nominal posture search
 
 The [bounded static search](nominal-loaded-posture.md) lowers worst-pose demand from 1.08465 to 1.03068. None of 12 trials meets all limits. The best tested posture still exceeds stress and torque limits, and no transition was evaluated.
+
+## Paired episode export
+
+The [detour exporter](detour-episodes.md) packages one passing zero-load nominal episode and two failed 125 g episodes with distinct design references. All three share one evaluation group. The zero-load and loaded nominal cases also change duration.
