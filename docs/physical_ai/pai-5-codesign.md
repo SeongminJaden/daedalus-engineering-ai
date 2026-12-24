@@ -665,3 +665,7 @@ The [section comparison](arch-preparation-sections.md) screens equal-mass rectan
 ### Arch commissioning posture
 
 The [commissioning posture comparison](arch-commissioning-rest.md) finds four passing static preparation options among twelve candidates. The folded synthetic rest and 40 × 80 × 3.5 mm section were selected for both arms. Physical homing, continuous motion and policy execution on the revised sections remain unassessed.
+
+### Selected arch section replay
+
+The [selected-section replay](arch-selected-section-replay.md) passes three sequential goals on both 40 × 80 × 3.5 mm arms. Peak requested torque falls while modeled stress rises relative to the original sections. The nominal arm has 1.84 kPa of sampled stress margin. Dynamic preparation and hardware remain unassessed.

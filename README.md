@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [selected-section replay](docs/physical_ai/arch-selected-section-replay.md) passes three sequential goals for both redesigned arms. The nominal arm approaches the illustrative stress limit with 1.84 kPa margin. Dynamic preparation remains unassessed.
+
 The [commissioning posture comparison](docs/physical_ai/arch-commissioning-rest.md) selects a folded synthetic rest and lighter section for both arms. All 17 stationary samples pass. Homing and policy execution on the new geometry remain unassessed.
 
 The [section comparison](docs/physical_ai/arch-preparation-sections.md) finds a lower-demand 40 × 80 × 3.5 mm alternative at equal mass to a square tube. No tested section passes all preparation checks.

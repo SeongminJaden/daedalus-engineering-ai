@@ -20934,3 +20934,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The start is an assumed commissioning posture. Reaching it, continuous clearance, dynamic preparation and policy execution on revised geometry remain unassessed.
 - Two focused tests and byte-exact regeneration passed. Archive SHA-256: `8efbab37e4f5982bb9a7ffd064fa6b310f5655217c6a48cc8de3c03a7346ef74`.
 - WEB authentication remains expired. Organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Selected arch section policy replay
+
+- Replayed the unchanged frozen adapted policy on both selected 40 × 80 × 3.5 mm sections, using revised mass, inertia, beam and stock geometry. The exact archived policy starts match the endpoints of the static preparation screen.
+- Both arms passed all three 0.5 s deadlines without torque clips or travel stops. Final errors were 0.399 mm short and 0.382 mm nominal. Peak requested torques were 3.501 and 3.672 N·m.
+- Peak stress increased to 91.99 and 98.16 kPa respectively, leaving 1.84 kPa of nominal margin. Peak displacement fell to 0.246 and 0.330 µm. Minimum sampled stock gaps were 51.727 and 45.876 mm.
+- Initial TCP and first policy commands match the original-section controls. Achieved state and reference carry across passing legs. Dynamic preparation, continuous clearance and hardware performance remain unassessed.
+- Two focused tests and byte-exact regeneration passed. Archive SHA-256: `304e7fc2af7eeacbd3a77a0632696f1c36ecef4a717eac56d7850c6c25e7b47e`.
+- The official release notice remains v0.4.1-canary10. WEB and issue reporting require authentication. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
