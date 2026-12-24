@@ -47,6 +47,8 @@ A [paired design choice screen](docs/physical_ai/embodiment.md#forearm-choice-un
 
 A follow-up [sampled stock-clearance screen](docs/physical_ai/embodiment.md#sampled-stock-clearance-invalidates-the-current-design-choice) reverses that tracking-only selection: every forearm has base-column/forearm intersections on both recorded branches, so none passes even the finite-pose rigid-stock check. The nominal arm has the fewest affected samples but still fails. This points to a geometry or motion redesign before treating the preferred tracked design as feasible.
 
+A [base-section repair screen](docs/physical_ai/embodiment.md#base-section-repair-on-the-saved-handoff-poses) tests two previously modeled base heights on the same saved poses. Both larger sections clear the short arm at all sampled poses, adding 0.243 kg or 0.330 kg; nominal and long designs still intersect. These are finite bare-stock checks, not swept clearance or a qualified assembly.
+
 A finite [IK seed sensitivity study](docs/physical_ai/embodiment.md#seed-sensitivity-of-independent-cartesian-ik) varies one joint at a time by ±0.05 rad across the same targets. All 39 reachable cases stay within the 1 mm screen, while every repeated outside-reach control remains refused. This measures solver-initialization sensitivity for one synthetic arm, not learned-policy or population robustness.
 
 Those accepted postures now carry a [matched gravity-only load screen](docs/physical_ai/embodiment.md#gravity-holding-demand-across-ik-seeds). The shoulder remains the peak joint, with up to 0.034692 N·m variation among seeds for a fixed target. No payload or actuator rating is included.
