@@ -20960,3 +20960,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The original 2 s failures remain recorded. One reused synthetic route and an assumed folded rest were assessed. Continuous clearance, physical home access and hardware performance remain unassessed.
 - Three focused tests and byte-exact regeneration passed. Archive SHA-256: `20a6abc2b3a56a9b7f97b9b50a7c777fa7efc4b88ff404cbed4e33fb3fe1018c`.
 - WEB authentication remains expired; organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Settled arch placement transfer
+
+- Tested the second registered held-out arch origin (475, 200, 40) mm with unchanged frozen policy, section, load and limits. The first origin remains a pinned control. Both share waypoint offsets and a task family.
+- One of four IK seeds qualified per arm. Both passed static preparation and the 2 s motion plus 0.5 s settled handoff. Release TCP errors were 0.090 and 0.117 mm for short and nominal arms.
+- The short arm passed all three goals at 0.197, 0.300 and 0.417 mm. The nominal arm reached the first two goals at 0.206 and 0.290 mm but exceeded the 100 kPa stress limit at 100.649 kPa. Its third request was blocked.
+- Peak requested torque was 3.585 and 3.680 N·m; minimum sampled stock gaps were 55.580 and 54.585 mm. These cover executed task legs. Continuous clearance and hardware performance remain unassessed.
+- Three focused tests and byte-exact regeneration passed. Archive SHA-256: `ca3f1c91142fe0456543b38bf2f0f91459c852c47d918ca806d3dae9e70fe847`.
+- WEB authentication remains expired. Organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.

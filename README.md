@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [second-origin transfer](docs/physical_ai/arch-settled-origin-transfer.md) passes all three goals on the short arm. The nominal arm stops at goal two on a 100.649 kPa modeled stress peak. Both share the same synthetic task family.
+
 The [settled handoff](docs/physical_ai/arch-settled-handoff.md) adds a 0.5 s hold to the 2 s preparation. Both arms pass all three frozen-policy goals from achieved states without a reset. The nominal arm reaches 98.15 kPa against the 100 kPa illustrative limit.
 
 The [dynamic preparation trial](docs/physical_ai/arch-commissioning-dynamics.md) finds no qualifying handoff among six timed runs. The short arm at 2 s meets the Cartesian limit but misses the joint tolerance.

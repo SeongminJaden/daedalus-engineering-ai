@@ -1,0 +1,9 @@
+# Settled preparation and task at the second registered arch origin
+
+The second registered held-out arch starts at (475, 200, 40) mm. The first at (450, 180, 20) mm is retained as a hash-linked control. The two share the same waypoint offsets and task-family split. Neither constitutes an independent task family. The adapted model is loaded unchanged from the training-only fit; this is a transfer check on a previously used synthetic evaluation family.
+
+For each 40 × 80 × 3.5 mm arm, the same four documented IK seeds are tried against the new origin. Selection minimizes distance from the original seed among solutions satisfying position, travel, loaded holding, beam and nonadjacent stock checks. The joint-linear connection from the previously selected folded rest must pass 17 static samples before dynamic preparation. Preparation follows the fixed 2 s joint quintic with 125 g TCP load and then holds the terminal reference for 0.5 s. Clipping, stock, structural or travel failures in the moving phase forbid release. Terminal tracking and speed are scored again at the hold deadline with unchanged criteria.
+
+After release, the frozen model receives actual achieved TCP at each new goal. Gated command, IK, reference, velocity and plant state follow the first-origin protocol. Any rejection blocks later requests. The archive retains all four initialization attempts and the last stage actually assessed. The study covers controller-tick stock samples and one configured synthetic rest. Physical commissioning, continuous clearance and transfer beyond these two origin placements remain unassessed.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_arch_settled_origin_transfer`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_arch_settled_origin_transfer.py`.

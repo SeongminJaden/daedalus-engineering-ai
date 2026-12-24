@@ -2290,3 +2290,7 @@ The [dynamic preparation trial](arch-commissioning-dynamics.md) tests 0.5, 1 and
 ### Settled arch handoff
 
 The [settled handoff](arch-settled-handoff.md) adds a fixed 0.5 s hold after the 2 s preparation. Both arms then pass the three frozen-policy goals from achieved joint positions and velocities without resetting state. The result covers one reused synthetic route and an assumed folded rest.
+
+### Arch placement transfer
+
+The [second-origin transfer](arch-settled-origin-transfer.md) tests the same frozen policy and selected sections at (475, 200, 40) mm. The short arm passes all three goals. The nominal arm stops at goal two after modeled stress reaches 100.649 kPa. Both passed the settled handoff. The origins share one synthetic task family.
