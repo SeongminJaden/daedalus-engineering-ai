@@ -5174,3 +5174,7 @@ The [replay](sequential-base-dynamics.md) uses the changed base inertia in the c
 ### Clearance after the changed-base replay
 
 The [achieved-state audit](sequential-achieved-stock.md) places the taller-base design at its newly simulated starts and endpoints, including a missed deadline. Four nonadjacent overlaps remain. No swept clearance is established.
+
+### Interference at controller ticks
+
+The [tick audit](sequential-tick-stock.md) checks 41 achieved states on the short lateral route. Eight contain base–forearm overlap despite clear endpoints. Contact onset and release between ticks remain unknown.

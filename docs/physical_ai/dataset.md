@@ -2092,3 +2092,5 @@ The [base repair audit](sequential-base-repair.md) preserves baseline state IDs,
 The [base dynamics replay](sequential-base-dynamics.md) preserves donor and candidate identities, candidate achieved states, commands and blocked suffixes. Do not reuse the earlier saved-pose CAD results as clearance labels for the new trajectory.
 
 The [achieved-stock archive](sequential-achieved-stock.md) links the taller-base controller traces to finite-knot CAD measurements. The missed nominal deadline has a candidate state but no archived original-base counterpart. The blocked suffix remains unplaced.
+
+The [controller-tick CAD archive](sequential-tick-stock.md) pairs 410 nonadjacent measurements with source trace hashes. The shared waypoint is counted once. Preserve the route split and avoid treating ticks as independent episodes.

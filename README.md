@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [controller-tick stock audit](docs/physical_ai/sequential-tick-stock.md) finds eight base–forearm overlaps on the short arm’s lateral route despite clear endpoints. The largest sampled overlap is 1,387 mm³.
+
 The [new achieved-state CAD audit](docs/physical_ai/sequential-achieved-stock.md) confirms four base–forearm overlaps with the taller base. The short lateral route clears at both endpoints, with a minimum gap of 0.097 mm. Swept clearance remains unassessed.
 
 The [taller-base dynamics replay](docs/physical_ai/sequential-base-dynamics.md) preserves the sampled task verdicts of both designs. The short arm passes both routes, while nominal misses one. The achieved-state CAD audit checks the new knots.

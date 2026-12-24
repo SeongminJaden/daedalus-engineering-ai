@@ -469,3 +469,7 @@ The [taller-base replay](sequential-base-dynamics.md) uses candidate inertia in 
 ## Clearance of revalidated candidate states
 
 The [new achieved-state audit](sequential-achieved-stock.md) checks the taller base on its own simulated states. The short lateral route clears at endpoints, but both raise-and-return routes retain overlaps. Neither design passes every recorded knot.
+
+## Clearance between waypoints
+
+The [controller-tick audit](sequential-tick-stock.md) finds base–forearm overlap at eight saved ticks on the short lateral route. Both endpoints clear, but the intervening samples reject a route-level clearance claim. Continuous clearance remains unassessed.

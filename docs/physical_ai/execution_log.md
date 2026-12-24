@@ -20410,3 +20410,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both raise-and-return routes retained base–forearm overlap. The original-base archive lacks the nominal missed terminal state, and the successor remains blocked. Adjacent results comprise 27 overlaps and 18 touching or unresolved pairs.
 - Five focused tests passed, including independent CAD distance and exact archive regeneration. SHA-256 `c1b4c2d935173abb6373981519fca05c1ad63422e3925b82f64ef837b3952806`. This is finite-knot evidence only.
 - WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Controller-tick stock interference
+
+- Checked 410 nonadjacent stock pairs at 41 achieved states of the taller-base short-arm lateral route. 402 had positive gaps and eight had overlap, at ticks 8–15.
+- Peak sampled base–forearm common volume was 1,387.03415 mm³ at 0.31250 s. All 30 endpoint measurements reproduced the earlier audit. The shared waypoint was counted once.
+- Four focused tests passed, including independent CAD volume verification. Archive SHA-256 `7efcba0e42deee1044fae2152769fb96bd4fdc9964c2158345b836eff419ee48`. Contact onset and release between ticks remain unknown.
+- WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
