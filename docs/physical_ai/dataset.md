@@ -2214,3 +2214,7 @@ The [waypoint screen](shelf-clone-preparation-vias.md) preserves three archived 
 ### Midpoint search evidence
 
 The [midpoint search](shelf-clone-midpoint-search.md) preserves all six candidate paths, 65 samples each, with failed constraints and stock witnesses. The exploratory geometric paths add no policy training or hardware data.
+
+### Layered graph evidence
+
+The [preparation graph](shelf-preparation-graph.md) retains all edge samples, pose and CAD hashes, rejection witnesses and nine route decisions. The static graph adds no policy training or hardware evidence.

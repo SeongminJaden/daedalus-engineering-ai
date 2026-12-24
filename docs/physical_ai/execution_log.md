@@ -20800,3 +20800,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All travel, holding and displacement checks passed. No path qualified. This finite geometric search does not establish global infeasibility or dynamic handoff.
 - Three focused tests passed, including independent midpoint CAD and torque reconstruction and incomplete-candidate rejection. Archive SHA-256 `27ad3cf94fab73d41910aaab06871d2b259b7546aaec0b77c1b4ac85f40a8efb`.
 - WEB session remained expired, guide and organizer mail reviewed with no matching replies. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Layered preparation graph
+
+- Screened a fixed graph with two layers of coupled shoulder/elbow offsets between the archived nominal posture and selected shelf start. Each of 15 edges used 17 samples, with exact shared configurations cached.
+- Four edges passed, but none of nine full routes qualified. The reachable second-layer node had seven stock failures on its final edge. The neutral second-layer node had a passing final edge but was unreachable through passing edges.
+- Across 229 distinct configurations, 57 failed stock clearance and 29 exceeded holding torque, peaking at 4.064 N·m. Travel, stress and displacement passed. No dynamic handoff or continuous clearance was assessed.
+- Two focused tests passed, covering source hashes, graph connectivity, sample reconstruction and an independent CAD overlap check. Archive SHA-256 `bb79a3cd2c2b39f6312e1c4b96104c0f04bb4d41a82432d1ee42bf4d821c810d`.
+- WEB session remained expired, guide and organizer mail reviewed with no matching replies. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

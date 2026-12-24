@@ -5366,3 +5366,7 @@ The [three-waypoint study](shelf-clone-preparation-vias.md) connects archived ph
 ### Single-joint midpoint detours
 
 The [midpoint search](shelf-clone-midpoint-search.md) tests six ±0.25 rad offsets on base yaw, shoulder and elbow. Every path has sampled stock overlap. Negative shoulder and elbow offsets also exceed the static stress cap. No candidate is selected or dynamically qualified.
+
+### Layered preparation graph
+
+The [coupled-joint graph](shelf-preparation-graph.md) checks 15 edges across two waypoint layers. Four edges pass, but no complete route connects the archived posture and selected shelf start. The finite graph leaves other paths and dynamic handoffs unassessed.

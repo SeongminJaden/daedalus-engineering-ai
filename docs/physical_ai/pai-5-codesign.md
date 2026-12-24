@@ -617,3 +617,7 @@ The [three registered vias](shelf-clone-preparation-vias.md) all fail the stock 
 ### Bounded midpoint search
 
 The [six-offset search](shelf-clone-midpoint-search.md) rejects every candidate on sampled stock overlap. The negative shoulder offset has six stock failures and 52 stress failures. Other paths and dynamic handoff remain unassessed.
+
+### Layered preparation graph
+
+The [two-layer graph](shelf-preparation-graph.md) finds four passing edges among 15 and no complete passing route. A passing final edge is unreachable through passing edges from the start. The result applies only to sampled configurations.

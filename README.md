@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [layered preparation graph](docs/physical_ai/shelf-preparation-graph.md) evaluates 15 coupled-joint edges. Four pass, but none of nine full routes connects the nominal start and shelf posture. Dynamic preparation remains unassessed.
+
 A [midpoint detour search](docs/physical_ai/shelf-clone-midpoint-search.md) rejects six single-joint offsets on sampled stock clearance. Two also exceed the illustrative stress cap. No dynamic path is qualified.
 
 A [waypoint preparation screen](docs/physical_ai/shelf-clone-preparation-vias.md) rejects all three archived detour endpoints as single vias to the selected shelf posture. Each second segment has sampled base–forearm overlap. Dynamic handoff remains unassessed.
