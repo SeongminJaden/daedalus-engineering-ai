@@ -497,3 +497,7 @@ The [timed replay](sequential-detour-replay.md) fails tracking and beam limits u
 ## Retimed detour replay
 
 The [doubled first-leg schedule](sequential-detour-retime.md) clears sampled stock states, but misses the relaxed tracking limit and both beam limits. It cannot satisfy the original deadline.
+
+## Quadrupled-duration detour
+
+The [2.5 s first-leg trial](sequential-detour-quadruple.md) clears sampled stock and beam screens without clipping, but misses the 1 mm tracking threshold by 0.285 mm. The second leg remains blocked. Investigate terminal tracking residuals under a fixed deadline before considering a controller change.

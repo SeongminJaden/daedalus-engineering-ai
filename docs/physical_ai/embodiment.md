@@ -5202,3 +5202,7 @@ The [timed replay](sequential-detour-replay.md) allocates the original 625 ms to
 ### Retiming the optimized detour
 
 The [doubled-duration replay](sequential-detour-retime.md) removes overlap at 41 sampled controller states. The 5.079 mm terminal error and sampled beam peaks still exceed the scenario limits. The original 625 ms deadline is missed by design.
+
+### Quadrupled-duration first-leg trial
+
+The [2.5 s replay](sequential-detour-quadruple.md) holds the planner knots, frozen endpoints, plant and controller fixed. All 810 sampled nonadjacent stock checks have positive gaps (minimum 0.952 mm). Peak modeled stress is 96.871 kPa and displacement is 0.312 µm, with zero clipped commands. The 1.285 mm terminal error still exceeds the 1 mm limit, so the second leg is blocked. The original 625 ms deadline is missed. No swept clearance or hardware result follows.

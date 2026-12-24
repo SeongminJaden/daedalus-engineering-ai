@@ -2106,3 +2106,5 @@ The [waypoint optimizer archive](sequential-waypoint-optimizer.md) records bound
 The [detour replay archive](sequential-detour-replay.md) preserves frozen policy endpoints, planner knots, command timing, achieved states and blocked suffixes. Contact results are sampled rigid-stock checks without contact dynamics.
 
 The [retimed detour archive](sequential-detour-retime.md) retains the same frozen knots, changed segment clocks, achieved states, torque clipping and blocked suffix. Keep relaxed and original deadlines distinct.
+
+The [quadrupled detour archive](sequential-detour-quadruple.md) preserves the fixed source identities, new clock, achieved states, sampled stock gaps and blocked suffix. Its relaxed 2.5 s deadline remains distinct from the original 625 ms deadline. These are simulated states, not physical demonstrations.

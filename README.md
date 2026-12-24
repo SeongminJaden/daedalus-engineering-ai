@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [2.5-second detour trial](docs/physical_ai/sequential-detour-quadruple.md) passes sampled stock and beam screens with no torque clipping, but misses the 1 mm tracking limit by 0.285 mm. The second leg remains blocked.
+
 A [doubled-duration detour](docs/physical_ai/sequential-detour-retime.md) cleared all sampled controller states but missed the relaxed deadline by 5.079 mm and exceeded both beam limits. The original deadline was also missed.
 
 The [timed detour replay](docs/physical_ai/sequential-detour-replay.md) failed its first deadline by 80.3 mm and showed stock interference at 12 achieved ticks. The sampled-clear geometric path needs dynamic planning.
