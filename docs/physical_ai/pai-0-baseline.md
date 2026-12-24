@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [length estimator](short-length-estimation.md) restored 4/4 passes at ±0.5 mm with noiseless synthetic observations. The nominal model passed 1/4. No measured calibration data were evaluated.
+
 The [planner/controller factorial](short-length-factorial.md) finds that nominal IK and nominal control interact in the sampled +0.5 mm second-goal failure. Either change alone passes that goal.
 
 The [calibration study](short-length-calibration.md) finds 3/6 passes with nominal planning and control, versus 6/6 with matched geometry at 625 ms. The mismatch changes both planner and controller together.

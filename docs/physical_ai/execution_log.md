@@ -20305,3 +20305,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The signed error-norm interaction depends on goal and offset. These finite synthetic results do not establish hardware safety. The report records the verified new-start seed and the stale inherited seed separately. Earlier numerical outcomes are unchanged; see the [seed erratum](protocol-seed-erratum.md).
 - Seven focused and related tests passed. Report SHA-256 `04406481004da32faaaca96105dd025df8580d00c15f32cdcf10474fcd995704`.
 - The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Estimating the forearm correction
+
+- Added a scalar least-squares estimator using centered TCP differences at three known joint poses. The estimator receives nominal geometry and synthetic observations only. A separate pose checks the fitted geometry.
+- The fit recovered −0.500000 and +0.500000 mm. The centered design had rank one and singular value 0.504270. The held-out residual was at most 1.14e-16 m.
+- Estimated geometry for IK and inverse dynamics restored 4/4 passes at 625 ms, versus 1/4 with nominal geometry. The largest deadline-error difference from matched geometry was 1.35e-13 m. No run clipped or stopped.
+- This verifies an isolated parameter with noiseless model-generated observations and known joint states. Sensor noise, frame rotation, joint-zero errors and hardware metrology remain unassessed. Three focused tests passed. Report SHA-256 `9932df6e4b7c2bf6e54f8f19b531edb06e90fd2904ad0a8e44437d3aab0e15eb`.
+- The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
