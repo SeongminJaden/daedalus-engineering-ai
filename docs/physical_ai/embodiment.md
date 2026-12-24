@@ -5330,3 +5330,7 @@ The [clone entry audit](shelf-clone-entry.md) tests the versioned policy gate on
 ### Training-only support expansion
 
 The [augmentation trial](shelf-clone-training.md) adds eight historical synthetic lessons to the twelve original training transitions. The shelf request remains outside the expanded hull by 4.390 mm. Both gates abstain and no shelf rollout is scored.
+
+### Rotation-augmented policy entry
+
+The [rotation study](shelf-clone-rotations.md) augments synthetic Cartesian labels with proper cube rotations. The resulting gate admits the reused shelf entry and issues a command 4.236 µm from the goal. Joint feasibility and rollout remain unassessed.

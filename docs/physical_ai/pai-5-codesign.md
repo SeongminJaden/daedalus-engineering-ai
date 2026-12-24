@@ -581,3 +581,7 @@ The [shelf clone audit](shelf-clone-entry.md) separates the frozen policy's supp
 ### Frozen clone after training augmentation
 
 The [training-only trial](shelf-clone-training.md) fits a fresh generic XYZ ridge model before opening the reused shelf entry. Support expands on a training-domain control, but the shelf request remains unsupported. No policy execution or held-out success is claimed.
+
+### Rotated training lessons
+
+The [rotation study](shelf-clone-rotations.md) freezes a weighted fit before evaluating the reused shelf request. Its support hull admits the entry, while the out-of-domain control still abstains. The ideal Cartesian teacher is rotation-equivariant. No actuator or tracking result is implied.

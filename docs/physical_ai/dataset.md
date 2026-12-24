@@ -2178,3 +2178,7 @@ The [entry audit](shelf-clone-entry.md) pins the training data, checkpoint and h
 ### Training augmentation lineage
 
 The [augmentation trial](shelf-clone-training.md) verifies the historical eight-lesson digest and retains the original twelve training transitions. The reused shelf task is excluded from fitting. Both policies abstain at its first request.
+
+### Rotation augmentation provenance
+
+The [rotation study](shelf-clone-rotations.md) applies all 24 proper cube rotations to eight historical synthetic lessons, weighting each rotation by 1/24. The 204 records retain total weight 20. Rotated labels have no corresponding robot poses or hardware evidence.

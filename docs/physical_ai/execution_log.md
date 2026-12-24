@@ -20724,3 +20724,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both gates abstained. No shelf command, subsequent request or policy rollout was scored. This is an exploratory augmentation motivated by earlier abstention.
 - Three tests passed, including independent ridge reconstruction, training-only input access and changed-pose rejection. Archive SHA-256 `01e70e0d0354cda557f6c5708bb063f88fa93ccfe28380dbc13a7c60d3f39f41`.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Rotation-augmented Cartesian clone
+
+- Applied the 24 proper cube rotations to each of eight historical synthetic lessons, preserving total training weight and the original twelve transitions. The generic Cartesian teacher is rotation-equivariant.
+- Frozen fit admitted the reused shelf entry 4.582 mm inside the hull. Its issued Cartesian command was 4.236 µm from the goal. Previous gates abstained at +51.808 and +4.390 mm.
+- The out-of-domain control still abstained. No robot trajectory, later shelf request, physical feasibility or achieved tracking was evaluated.
+- Three tests passed, including weighted-fit reconstruction and overlap rejection. Archive SHA-256 `922110b0646fd86e71a4259185e22c15bed18e3c39129772b860add17c34cf70`. The augmentation was chosen after earlier shelf failures.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
