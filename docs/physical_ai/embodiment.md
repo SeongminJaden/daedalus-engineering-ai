@@ -5338,3 +5338,7 @@ The [rotation study](shelf-clone-rotations.md) augments synthetic Cartesian labe
 ### Clone-command first-leg execution
 
 The [first-leg simulation](shelf-clone-first-leg.md) passes the rotation-augmented clone's Cartesian command to authored IK and a wrist-fold planner. At 3 s the achieved shelf-goal error is 0.821 mm. The run passes sampled load and stock checks without clipping. Later sites remain unassessed.
+
+### Sequential clone-command execution
+
+The [sequential trial](shelf-clone-sequence.md) queries the frozen rotated clone from each achieved checkpoint state. All three commands were issued and the authored IK/fold planner met the sampled 1 mm goal limits at 3, 7.5 and 12 s. This is a reused synthetic route.

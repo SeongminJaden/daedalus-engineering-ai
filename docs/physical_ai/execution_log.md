@@ -20741,3 +20741,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three tests passed. Archive SHA-256 `d484a49c8262575ce0c23e3e782072f8bb2321078842ed44d616e33dcf5eea44`.
 - The baseline gates abstained. This single reused synthetic checkpoint does not establish a full policy route, swept clearance or hardware performance.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Sequential frozen-clone shelf execution
+
+- Queried the frozen rotation-augmented clone at each achieved shelf state. Authored IK and wrist-fold planning converted its Cartesian commands into joint references. The 125 g simulation carried state and velocity across legs.
+- All three requests issued. Command errors were 4.236, 3.689 and 3.069 µm. Achieved goal errors were 0.821, 0.654 and 0.599 mm at 3, 7.5 and 12 s.
+- Authored control errors were 0.824, 0.652 and 0.596 mm. Peak requested torque was 3.95745 N·m, stress 96.970 kPa and displacement 0.320690 µm. No commands clipped and no travel stops occurred.
+- All 3,870 sampled nonadjacent stock-pair checks passed, including duplicate handoff states. Minimum gap was 11.846307 mm. Three focused tests passed, including gate and failure propagation checks.
+- Archive SHA-256 `35c4d5539a5cc525221f529fd4f8cd0c02ae2faa07c3546284769bc165d3cbcc`. This reused synthetic route does not establish continuous clearance or hardware qualification.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

@@ -589,3 +589,7 @@ The [rotation study](shelf-clone-rotations.md) freezes a weighted fit before eva
 ### Executing the clone command
 
 The [first-leg simulation](shelf-clone-first-leg.md) compares the clone-command and authored-goal references on the same short arm, 125 g load and 3 s controller schedule. The clone supplies a Cartesian target, while the planner supplies the joint path. Both pass the sampled first-checkpoint screen.
+
+### Sequential policy-to-planner trial
+
+The [shelf sequence](shelf-clone-sequence.md) separates Cartesian policy commands from authored IK, wrist-fold planning and feedback. All three simulated checkpoints passed with zero clips or stops. The result does not establish blind generalization or hardware performance.

@@ -2186,3 +2186,7 @@ The [rotation study](shelf-clone-rotations.md) applies all 24 proper cube rotati
 ### Policy-to-planner evidence
 
 The [first-leg experiment](shelf-clone-first-leg.md) pins the rotated policy decision and authored control. Command-to-goal error, achieved-to-command error and achieved-to-goal error are distinct fields. The result covers a single reused synthetic checkpoint.
+
+### Sequential policy evidence
+
+The [sequential trial](shelf-clone-sequence.md) retains each observed TCP, gated command, achieved-to-command and achieved-to-goal distances. The reused shelf route and frozen model are pinned. Requests after a failed predecessor or abstention remain blocked.
