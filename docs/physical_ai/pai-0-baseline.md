@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [matched-start servo comparison](joint-demo-ik-servo.md) tests arrival from the common resting pose. Long-arm IK improves the last sampled error from 19.978 to 16.652 mm without passing the 1 mm threshold. The short-arm IK branch cannot issue its first command. Hardware and continuous collision feasibility remain unassessed.
+
 The [sequential IK comparison](joint-demo-sequential-ik.md) evaluates the same four synthetic goal occurrences with copied commands and per-design position retargeting. The long arm improves from 0/4 to 4/4 static passes. The short arm remains outside its reach bound. The first long-arm solution requires 0.434 rad of joint displacement from the common initial state, which a timed follow-up must account for.
 
 ## Existing implementation to reuse

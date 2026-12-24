@@ -37,6 +37,8 @@ A bounded follow-up samples ten joint-linear interior configurations on each val
 
 The [sequential position IK comparison](docs/physical_ai/joint-demo-sequential-ik.md) retargets the same four synthetic Cartesian goal occurrences to each forearm. The long arm improves from 0/4 with copied commands to 4/4 static IK passes. The short arm remains outside its reach bound. The long arm requires an initial joint displacement of 0.434 rad, so dynamic arrival at the first goal remains untested.
 
+The [matched-start IK servo comparison](docs/physical_ai/joint-demo-ik-servo.md) starts all arms at the same joint pose at rest. Long-arm IK reduces the final sampled error from 19.978 to 16.652 mm, but neither branch reaches the 1 mm threshold. Short-arm IK stops before issuing a command because the first target is unreachable. These are synthetic rigid-plant and beam-model results, with no hardware qualification.
+
 The [paired design screen](docs/physical_ai/joint-demo-servo-decision.md) combines sampled goal passes, torque, beam demand and stock clearance. Requiring separation of all stock pairs rejects every design. With adjacent interfaces explicitly excluded, short and nominal are nondominated under the example limits. Neither has verified hardware feasibility.
 
 A paired timed-pose study adds a 3.5 mm forearm wall between the 3 and 4 mm designs. At fixed forearm length and 0/250 g payload, it is nondominated among these three gauges: it lowers shoulder torque versus 4 mm and lowers sampled stress and tip deflection versus 3 mm. This is a discrete simulated trade-off, not structural qualification. See the [methods and archive](docs/physical_ai/embodiment.md#intermediate-forearm-wall-thickness-on-the-timed-task).

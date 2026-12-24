@@ -20113,3 +20113,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The first long-arm IK solution is 0.433709 rad from the shared initial joint vector. The existing servo runner initializes at its first reference, so it cannot assess that initial motion without a matched-start change. These are static endpoints, not timed tracking or hardware results.
 - Three focused tests passed, including direct FK rescoring and rejection of a changed goal. Task SHA-256 `36c05c63037fa6fb504686c8573219143d29bf716e0ba6ec0745245855e0837c`. Report SHA-256 `33a837b2c3c6273c41d77453adb82dee947a1311d62d6f8964896516bdfed8d1`.
 - AeroPyle read-only review found no new issue replies or APP approval mail. Jobs #771, #731 and #646 remain drafts. No new quote was verified and no service or cloud operation was started.
+
+## 2026-12-24 — Matched-start IK servo comparison
+
+- Added a permission-gated comparison of copied and sequential IK commands from the same resting joint pose. The copied branches reproduce the pinned servo traces. The controller runs at 20 Hz with a 400 Hz rigid plant and records beam demand at command starts.
+- Long-arm IK reduces the 150 ms error from 19.978 to 16.652 mm, but both branches pass 0/4 goals. Nominal passes 2/4 including initialization. Short-arm IK scores the initial 20 mm miss, then blocks all later scoring because its first target is outside reach. The rejected elbow control is retained.
+- No commands clipped or triggered a plant stop. The synthetic beam response is not a hardware or material qualification. Four focused regressions cover lineage, copied parity, independent interval reconstruction and stop handling. Report SHA-256 `d74c73aeecb2bb1f34b0dc87ac157f1def3271bb4b9d8ef3c6cc024408b8b02c`.
+- Read-only AeroPyle review found no new issue replies or APP approval mail. The inspected jobs remain drafts. No new quote, service run or cloud operation was verified.
