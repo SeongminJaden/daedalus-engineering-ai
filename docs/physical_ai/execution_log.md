@@ -20951,3 +20951,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - At 0.5 s both arms clipped commands and exceeded stress limits. All runs respected travel stops, displacement limits and sampled stock gaps. Achieved terminal state and reference are retained; the policy task was not started from failed handoffs.
 - Three focused tests and byte-exact regeneration passed. Archive SHA-256: `1ecf80d5b7a9a1b46adbb4624447699d0af74cb783db78922d918086fb0bad5c`.
 - Continuous clearance and hardware remain unassessed. WEB authentication remains expired; organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Settled arch handoff
+
+- Extended the failed 2 s preparations with a fixed 0.5 s hold. Both selected arms passed the original handoff gates at 2.5 s. TCP error fell from 0.879 to 0.143 mm on the short arm and from 1.056 to 0.177 mm on the nominal arm.
+- The achieved position, velocity and held reference continued into the frozen-policy task without reset. The three goal errors were 0.220, 0.286 and 0.398 mm for the short arm and 0.235, 0.281 and 0.382 mm for the nominal arm.
+- During hold and task, peak requested torque was 3.501 and 3.671 N·m, peak modeled stress 91.98 and 98.15 kPa, and minimum sampled stock gaps 51.77 and 45.93 mm. Neither arm clipped or hit a travel stop.
+- The original 2 s failures remain recorded. One reused synthetic route and an assumed folded rest were assessed. Continuous clearance, physical home access and hardware performance remain unassessed.
+- Three focused tests and byte-exact regeneration passed. Archive SHA-256: `20a6abc2b3a56a9b7f97b9b50a7c777fa7efc4b88ff404cbed4e33fb3fe1018c`.
+- WEB authentication remains expired; organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
