@@ -20848,3 +20848,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The validator checks content and source lineage against a regenerated export. The held-out task split is retained, with no hardware measurements or training authorization.
 - Six focused tests passed, including byte-exact regeneration and rejection of duplicate, relabeled or fabricated evidence. Archive SHA-256 `7ab028c94892712ef26ba37ae8c1340bb96c76aa8a14f5953b866d8e17ae523c`.
 - WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Training-only residual transfer
+
+- Fitted a 3×3 residual to the frozen Cartesian checkpoint using twelve terrace and dogleg transitions, with 24 proper rotations per transition and equal total parent weight. Rebuilt the support hull from training inputs only.
+- On the registered held-out arch family, the adapted model issued six requests versus two for the baseline. On the two shared requests, command error fell from 15.772 to 0.02362 µm. Maximum adapted error was 0.03308 µm.
+- Two origins repeat three displacement vectors. The family was previously evaluated, so this is exploratory transfer evidence. No robot tracking or physical feasibility was assessed.
+- Three focused tests passed, including independent residual fitting, byte-exact regeneration and rejection of incomplete evaluation rosters. Archive SHA-256 `0a3b02603b99c8361b6b0f32fa783100b84bfb4669afb1016284bad8ff48cf8d`.
+- WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

@@ -2238,3 +2238,7 @@ The [authored nominal control](shelf-nominal-authored.md) preserves the matched 
 ### Versioned shelf episode export
 
 The [episode evidence](shelf-episode-evidence.md) normalizes pinned design and command reports into six episodes. Two short-arm episodes serve both initialization protocols without duplicate execution counts. The held-out split and diagnostic labels are preserved. Training use and hardware measurements remain unset.
+
+### Training-only adaptation provenance
+
+The [residual transfer](arch-clone-residual-transfer.md) uses twelve permitted training transitions with 24 weighted rotations each. The held-out arch requests are loaded after fitting. Two origins repeat three displacement vectors, so the six requests are not independent tasks. Shelf examples remain excluded.

@@ -1,0 +1,495 @@
+{
+  "checkpoint_file_sha256": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+  "evaluation_file_sha256": "4d93743a00d9bc6a64049b1a864b30c552030d9326f1cd3a6658a5563be43809",
+  "family": "arch",
+  "model": {
+    "examples_sha256": "77e8548f87ebec466dbfeaed568fa45d812546ff413d67baa0fb09f7c4db9377",
+    "family_ids": [
+      "4f15a5ab137cb84ca0f86bc1a1452ea867718b812f956b69dde6dbe80de2b0b7",
+      "8eb28c8984a1d372036899489b552a5fc0dd276ee3362057fa49361fc2d3e1f7",
+      "b0ddebfeca2c06b6908439b3aef748f3b0ba95708aae67ee180ec779beb7bf44",
+      "da65c1a2484e5f677fa7cd78497827dd883770f6dd26ae68d803b65ce738c8e4"
+    ],
+    "parent_checkpoint_sha256": "b2993337b405b4e60817b80761884467a784035b2365f44dc3e02164b051ff50",
+    "parent_weights_sha256": "6a356da9db4785fd13b393342eec9f7b137718fc80bd8761ba54007fcbf6bc3d",
+    "ridge_m2": 1e-06,
+    "schema": "daedalus.arch_train_residual.v1",
+    "support": [
+      [
+        -0.01200000000000001,
+        0.01200000000000001,
+        0.0050000000000000044
+      ],
+      [
+        -0.01200000000000001,
+        -0.01200000000000001,
+        -0.0050000000000000044
+      ],
+      [
+        0.01200000000000001,
+        0.01200000000000001,
+        -0.0050000000000000044
+      ],
+      [
+        0.01200000000000001,
+        -0.01200000000000001,
+        0.0050000000000000044
+      ],
+      [
+        -0.01200000000000001,
+        -0.0050000000000000044,
+        0.01200000000000001
+      ],
+      [
+        -0.01200000000000001,
+        0.0050000000000000044,
+        -0.01200000000000001
+      ],
+      [
+        0.01200000000000001,
+        -0.0050000000000000044,
+        -0.01200000000000001
+      ],
+      [
+        0.01200000000000001,
+        0.0050000000000000044,
+        0.01200000000000001
+      ],
+      [
+        0.01200000000000001,
+        -0.01200000000000001,
+        -0.0050000000000000044
+      ],
+      [
+        0.01200000000000001,
+        0.01200000000000001,
+        0.0050000000000000044
+      ],
+      [
+        -0.01200000000000001,
+        -0.01200000000000001,
+        0.0050000000000000044
+      ],
+      [
+        -0.01200000000000001,
+        0.01200000000000001,
+        -0.0050000000000000044
+      ],
+      [
+        0.01200000000000001,
+        -0.0050000000000000044,
+        0.01200000000000001
+      ],
+      [
+        0.01200000000000001,
+        0.0050000000000000044,
+        -0.01200000000000001
+      ],
+      [
+        -0.01200000000000001,
+        -0.0050000000000000044,
+        -0.01200000000000001
+      ],
+      [
+        -0.01200000000000001,
+        0.0050000000000000044,
+        0.01200000000000001
+      ],
+      [
+        -0.0050000000000000044,
+        -0.01200000000000001,
+        -0.01200000000000001
+      ],
+      [
+        -0.0050000000000000044,
+        0.01200000000000001,
+        0.01200000000000001
+      ],
+      [
+        0.0050000000000000044,
+        -0.01200000000000001,
+        0.01200000000000001
+      ],
+      [
+        0.0050000000000000044,
+        0.01200000000000001,
+        -0.01200000000000001
+      ],
+      [
+        -0.0050000000000000044,
+        0.01200000000000001,
+        -0.01200000000000001
+      ],
+      [
+        -0.0050000000000000044,
+        -0.01200000000000001,
+        0.01200000000000001
+      ],
+      [
+        0.0050000000000000044,
+        0.01200000000000001,
+        0.01200000000000001
+      ],
+      [
+        0.0050000000000000044,
+        -0.01200000000000001,
+        -0.01200000000000001
+      ]
+    ],
+    "teacher_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+    "train_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093",
+    "train_sha256": "15b3c1224266850ba6ff0c93a5b7099259cb773426b272ce95bf480baff0e9d2",
+    "training_count": 288,
+    "training_families": [
+      "dogleg",
+      "terrace"
+    ],
+    "weight_per_example": 0.041666666666666664,
+    "weights": [
+      [
+        0.999998156932,
+        -5.25472e-07,
+        9.9833e-08
+      ],
+      [
+        -5.25472e-07,
+        0.999997593132,
+        2.20962e-07
+      ],
+      [
+        9.9833e-08,
+        2.20962e-07,
+        0.999996784671
+      ]
+    ]
+  },
+  "model_sha256": "6beb1fc2839403f5866c1de09f1b6b5009e212c60f7d7c11b394b382c55546c5",
+  "rollout": null,
+  "rows": [
+    {
+      "adapted": {
+        "command_m": [
+          0.45499998853032503,
+          0.18599998492009,
+          0.028999972886976
+        ],
+        "distance_m": -0.0030000000000000096,
+        "error_m": 3.3076777354151454e-08,
+        "status": "issued"
+      },
+      "baseline": {
+        "clone_response": null,
+        "max_signed_facet_distance_m": 0.0027303879784673635,
+        "request_sha256": "fc288d589d29d94d3d7b04ce7504bb3e80107d77035cc8d9b297fa614666edff",
+        "schema": "daedalus.training_displacement_gate.v1",
+        "status": "abstained_outside_hull",
+        "tolerance_m": 1e-12,
+        "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+      },
+      "baseline_error_m": null,
+      "displacement_m": [
+        0.0050000000000000044,
+        0.006000000000000005,
+        0.009000000000000001
+      ],
+      "origin_m": [
+        0.45,
+        0.18,
+        0.02
+      ],
+      "request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.455,
+          0.186,
+          0.029
+        ],
+        "request_sha256": "fc288d589d29d94d3d7b04ce7504bb3e80107d77035cc8d9b297fa614666edff",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.45,
+          0.18,
+          0.02
+        ]
+      },
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "transition": 0
+    },
+    {
+      "adapted": {
+        "command_m": [
+          0.459999991483491,
+          0.185999998919374,
+          0.035999977991862
+        ],
+        "distance_m": -0.005000000000000015,
+        "error_m": 2.3623226203944052e-08,
+        "status": "issued"
+      },
+      "baseline": {
+        "clone_response": {
+          "command_target_xyz_m": [
+            0.459994313812926,
+            0.18599927850207,
+            0.035985305898799995
+          ],
+          "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+          "request_sha256": "19953e38db844d003ab937a6841f2b1c56ff48c115261f8c3fe2f7781cf4a508",
+          "schema": "daedalus.clone_response.v1",
+          "tool_delta_xyz_m": [
+            0.0049943138129260045,
+            -7.214979300000021e-07,
+            0.006985305898799995
+          ]
+        },
+        "max_signed_facet_distance_m": -5.2371316475015306e-05,
+        "request_sha256": "19953e38db844d003ab937a6841f2b1c56ff48c115261f8c3fe2f7781cf4a508",
+        "schema": "daedalus.training_displacement_gate.v1",
+        "status": "issued",
+        "tolerance_m": 1e-12,
+        "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+      },
+      "baseline_error_m": 1.5772440926494596e-05,
+      "displacement_m": [
+        0.0050000000000000044,
+        0.0,
+        0.006999999999999996
+      ],
+      "origin_m": [
+        0.45,
+        0.18,
+        0.02
+      ],
+      "request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.46,
+          0.186,
+          0.036
+        ],
+        "request_sha256": "19953e38db844d003ab937a6841f2b1c56ff48c115261f8c3fe2f7781cf4a508",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.455,
+          0.186,
+          0.029
+        ]
+      },
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "transition": 1
+    },
+    {
+      "adapted": {
+        "command_m": [
+          0.464999994436657,
+          0.180000012918658,
+          0.040999983096748
+        ],
+        "distance_m": -0.006000000000000005,
+        "error_m": 2.1990053165569094e-08,
+        "status": "issued"
+      },
+      "baseline": {
+        "clone_response": null,
+        "max_signed_facet_distance_m": 0.0010688048596134568,
+        "request_sha256": "932a7af6e19d193c9fc35bbf6b242b6a32f7027db319fe0979c0c5df86f60460",
+        "schema": "daedalus.training_displacement_gate.v1",
+        "status": "abstained_outside_hull",
+        "tolerance_m": 1e-12,
+        "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+      },
+      "baseline_error_m": null,
+      "displacement_m": [
+        0.0050000000000000044,
+        -0.006000000000000005,
+        0.0050000000000000044
+      ],
+      "origin_m": [
+        0.45,
+        0.18,
+        0.02
+      ],
+      "request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.465,
+          0.18,
+          0.041
+        ],
+        "request_sha256": "932a7af6e19d193c9fc35bbf6b242b6a32f7027db319fe0979c0c5df86f60460",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.46,
+          0.186,
+          0.036
+        ]
+      },
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "transition": 2
+    },
+    {
+      "adapted": {
+        "command_m": [
+          0.479999988530325,
+          0.20599998492009,
+          0.048999972886976
+        ],
+        "distance_m": -0.0030000000000000096,
+        "error_m": 3.3076777351307554e-08,
+        "status": "issued"
+      },
+      "baseline": {
+        "clone_response": null,
+        "max_signed_facet_distance_m": 0.0027303879784673513,
+        "request_sha256": "bd208e4393d9618139a89764a07a874584a41af092c9bb21cb0e52ecac10ff38",
+        "schema": "daedalus.training_displacement_gate.v1",
+        "status": "abstained_outside_hull",
+        "tolerance_m": 1e-12,
+        "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+      },
+      "baseline_error_m": null,
+      "displacement_m": [
+        0.0050000000000000044,
+        0.005999999999999978,
+        0.009000000000000001
+      ],
+      "origin_m": [
+        0.475,
+        0.2,
+        0.04
+      ],
+      "request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.48,
+          0.206,
+          0.049
+        ],
+        "request_sha256": "bd208e4393d9618139a89764a07a874584a41af092c9bb21cb0e52ecac10ff38",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.475,
+          0.2,
+          0.04
+        ]
+      },
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "transition": 0
+    },
+    {
+      "adapted": {
+        "command_m": [
+          0.484999991483491,
+          0.20599999891937398,
+          0.055999977991862
+        ],
+        "distance_m": -0.005000000000000011,
+        "error_m": 2.3623226203944052e-08,
+        "status": "issued"
+      },
+      "baseline": {
+        "clone_response": {
+          "command_target_xyz_m": [
+            0.484994313812926,
+            0.20599927850206998,
+            0.0559853058988
+          ],
+          "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+          "request_sha256": "76fb5223587f60f07c5aa99e734a3a42941ec3354805aa44c0fe3f4b95b82167",
+          "schema": "daedalus.clone_response.v1",
+          "tool_delta_xyz_m": [
+            0.0049943138129260045,
+            -7.214979300000016e-07,
+            0.006985305898799999
+          ]
+        },
+        "max_signed_facet_distance_m": -5.2371316475011837e-05,
+        "request_sha256": "76fb5223587f60f07c5aa99e734a3a42941ec3354805aa44c0fe3f4b95b82167",
+        "schema": "daedalus.training_displacement_gate.v1",
+        "status": "issued",
+        "tolerance_m": 1e-12,
+        "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+      },
+      "baseline_error_m": 1.5772440926474586e-05,
+      "displacement_m": [
+        0.0050000000000000044,
+        0.0,
+        0.006999999999999999
+      ],
+      "origin_m": [
+        0.475,
+        0.2,
+        0.04
+      ],
+      "request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.485,
+          0.206,
+          0.056
+        ],
+        "request_sha256": "76fb5223587f60f07c5aa99e734a3a42941ec3354805aa44c0fe3f4b95b82167",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.48,
+          0.206,
+          0.049
+        ]
+      },
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "transition": 1
+    },
+    {
+      "adapted": {
+        "command_m": [
+          0.489999994436657,
+          0.20000001291865802,
+          0.060999983096748
+        ],
+        "distance_m": -0.006000000000000033,
+        "error_m": 2.1990053165569094e-08,
+        "status": "issued"
+      },
+      "baseline": {
+        "clone_response": null,
+        "max_signed_facet_distance_m": 0.0010688048596134469,
+        "request_sha256": "300951437dd5ac3b20dd265915510ca56b70ed9fc01897623c578dd2f664c66f",
+        "schema": "daedalus.training_displacement_gate.v1",
+        "status": "abstained_outside_hull",
+        "tolerance_m": 1e-12,
+        "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+      },
+      "baseline_error_m": null,
+      "displacement_m": [
+        0.0050000000000000044,
+        -0.005999999999999978,
+        0.0049999999999999975
+      ],
+      "origin_m": [
+        0.475,
+        0.2,
+        0.04
+      ],
+      "request": {
+        "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+        "goal_xyz": [
+          0.49,
+          0.2,
+          0.061
+        ],
+        "request_sha256": "300951437dd5ac3b20dd265915510ca56b70ed9fc01897623c578dd2f664c66f",
+        "schema": "daedalus.clone_request.v1",
+        "tool_xyz": [
+          0.485,
+          0.206,
+          0.056
+        ]
+      },
+      "task_id": "c16ba61e8dedd52d46ca19b9d67cd74074ac9ecbb34ef120f479c9bd03924776",
+      "transition": 2
+    }
+  ],
+  "schema": "daedalus.arch_clone_residual_transfer.v1",
+  "split": "held_out",
+  "support_tolerance_m": 1e-12
+}

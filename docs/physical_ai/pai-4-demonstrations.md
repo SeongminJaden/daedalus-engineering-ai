@@ -2516,3 +2516,7 @@ The [bundle](sequential-policy-bundle.md) packages the 28 synthetic training sam
 ## Additional frozen-policy route evaluation
 
 The [paired route study](sequential-route-holdout.md) evaluates two additional authored routes after freezing both policies. The augmented policy passed 4/4 waypoints; the original abstained twice before movement. The same arm and seed are used throughout.
+
+### Training-only residual adaptation
+
+The [arch transfer](arch-clone-residual-transfer.md) fits a versioned residual to the frozen Cartesian checkpoint using only permitted synthetic training families. It admits all six registered arch requests. The baseline admits two. No dynamic rollout or hardware result is included.

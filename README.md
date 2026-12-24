@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [training-only residual transfer](docs/physical_ai/arch-clone-residual-transfer.md) admits six registered arch requests versus two for the frozen baseline. On the two shared requests, command error falls from 15.772 to 0.02362 µm. Tracking remains unassessed.
+
 The [paired episode export](docs/physical_ai/shelf-episode-evidence.md) records six distinct synthetic episodes and eight unique executed legs, retaining abstentions, blocked checkpoints and invalid-start diagnostics. Its validator checks pinned provenance and prevents duplicate counts.
 
 A [nominal authored-command control](docs/physical_ai/shelf-nominal-authored.md) reproduces the failed first shelf leg under matched initialization. Both authored and frozen commands miss by 68.009 mm from an overlapping start. Later legs remain blocked.

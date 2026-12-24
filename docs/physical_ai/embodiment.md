@@ -5390,3 +5390,7 @@ The [nominal control](shelf-nominal-authored.md) adds the previously missing mat
 ### Paired episode evidence export
 
 The [versioned export](shelf-episode-evidence.md) links six distinct synthetic shelf episodes to eight executed legs. It retains the invalid nominal start, blocked successors and abstention. No hardware measurements or new training are included.
+
+### Training-only residual transfer
+
+The [arch transfer study](arch-clone-residual-transfer.md) fits a residual using rotated terrace and dogleg training transitions. The adapted support admits six registered arch requests versus two for the baseline. This is command-level evidence on a reused task family, with no plant tracking assessment.
