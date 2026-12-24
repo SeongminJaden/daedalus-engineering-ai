@@ -14,6 +14,8 @@ Reproduce the existing implementation and record the actual state of capabilitie
 
 A separately authorized synthetic development sequence is evaluated with a matched 50 ms computed-torque setpoint servo on the short, nominal and long forearms. Four valid joint commands share Cartesian goals generated from nominal-arm FK; the sequence then retains one rejected elbow command. At a 1 mm per-knot screen, the short/nominal/long designs pass 0/4, 2/4 and 0/4 samples. All miss the last valid deadline. Peak applied torque is 3.324/3.573/3.831 N·m; sampled beam-root stress is 79.370/88.698/98.587 kPa. No command clips or reaches a joint stop. This is a small setpoint-transfer baseline, not a learned-policy comparison, continuous path guarantee, material qualification or hardware rating. See the [method](joint-demo-servo.md).
 
+The [paired CAD follow-up](joint-demo-servo-stock.md) evaluates the twelve achieved knots without rerunning the servo. All 120 nonadjacent stock pairs have positive gaps (minimum 63.67635807 mm); wrist-roll and wrist-pitch stock overlap at every knot. The rejected elbow commands have no achieved geometry. Swept paths and attached hardware are not assessed.
+
 ## Existing implementation to reuse
 
 - [`core/part_dataset/engine.py`](../../core/part_dataset/engine.py)

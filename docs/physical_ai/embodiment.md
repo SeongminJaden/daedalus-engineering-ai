@@ -20,6 +20,10 @@ The [servo evaluator](../../projects/manipulator/embodiment_joint_demo_servo.py)
 
 At a 1 mm sampled-goal threshold, short/nominal/long designs pass 0/4, 2/4 and 0/4 knots; the nominal final valid error is 1.134 mm, so it misses the last deadline. Peak applied torques are 3.324/3.573/3.831 N·m. Sampled root stresses are 79.370/88.698/98.587 kPa and equivalent-static tip deflections are 0.257/0.363/0.496 µm. None of the nine held commands clips or reaches a joint stop. These are simulated finite-knot outcomes. No material allowable, rated actuator envelope, continuous peak load, collision check or hardware performance is established. See the [method and reproducible pilot](joint-demo-servo.md).
 
+## CAD stock interference at achieved servo knots
+
+The [hash-pinned stock audit](joint-demo-servo-stock.md) uses the twelve achieved states from that servo report and evaluates all fifteen pairings of six hollow stock solids at each state. All 120 nonadjacent checks have positive gaps; the smallest is 63.67635807 mm between base column and forearm. Wrist-roll and wrist-pitch stock intersect at all twelve states. The three rejected elbow commands retain null CAD outcomes. This finite-state screen does not certify swept motion, mounting hardware, cables, fixtures or physical assembly clearance.
+
 ## Question
 
 Can a designer use demonstrations and a pretrained manipulation policy to choose a robot that meets the task requirements with less policy adaptation? The primary comparison is held-out task completion at a fixed adaptation budget among mechanically feasible designs. We will also measure how much adaptation is required to reach a prespecified success threshold.

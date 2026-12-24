@@ -24,6 +24,10 @@ The [endpoint audit report](joint-demo-endpoint-audit.md) derives signed Cartesi
 
 The [servo method](joint-demo-servo.md) adds a separate synthetic sequence whose permitted-use metadata explicitly covers matched servo/beam simulation. Its unit is one design-by-command-knot observation, grouped by source trajectory and paired across nominal, short and long forearms. Preserve identical command and goal IDs, source/design hashes, initialized-state scoring, rejected controls, unexecuted suffixes, clipping and plant-stop status. These sampled outputs are simulation-derived labels, not physical demonstrations, learned-policy episodes, continuous success claims or material/actuator ratings. Keep every design from a trajectory in one split.
 
+## CAD interference at achieved servo states
+
+The [stock audit](joint-demo-servo-stock.md) derives pose-level geometry labels from the hash-pinned servo receipt. Each row is one design, achieved sample and unordered stock pair, with stable pair/row IDs, source/design hashes, commanded and achieved joint states, goal verdict, overlap volume and closest distance. Rejected commands retain null geometry results. This is derived simulation geometry, not a new episode or continuous collision label; keep every paired design and sample from the trajectory in one split. The current audit identifies 120 positive nonadjacent gaps and repeated adjacent wrist-stock overlap across twelve achieved states.
+
 ## Daedalus-Embodiment
 
 The [research protocol](embodiment.md) specifies two data flows. Demonstrations and policy metadata constrain candidate designs. Paired evaluations produce new records for design selection, failure analysis and future learning. The [v1 sample](embodiment-pilot-v1.jsonl) contains five paired kinematic observations under a synthetic command sequence. Group observations by trajectory before splitting data. Keep the reference and every derived variant together.
