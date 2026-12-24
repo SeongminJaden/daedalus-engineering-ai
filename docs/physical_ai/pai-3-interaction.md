@@ -861,3 +861,7 @@ The [direct IK study](detour-independent-sites.md) evaluates the same four indep
 ### Seed sensitivity at independent sites
 
 The [paired posture study](detour-site-postures.md) retains the original failed endpoints and tests a reflected elbow seed. Both designs clear the modeled stock at all three reachable sites. The short design passes the static screen; the nominal design narrowly fails stress. The solver seed is not a physical starting pose.
+
+### Sampled connection feasibility
+
+The [connection screen](detour-site-connection.md) retains 33 joint-interpolated poses per design. Both designs pass sampled stock separation but exceed the holding-torque ceiling along the connection. The short design passes at the endpoint and fails at ten interior samples. This is a stationary screen, without a time law or swept clearance guarantee.

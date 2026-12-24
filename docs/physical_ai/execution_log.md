@@ -20622,3 +20622,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The short arm passes all three static screens, peaking at 3.192 N·m, 91.358 kPa and 0.3002 µm. Nominal stress exceeds 100 kPa by 49–77 Pa at the three sites.
 - Two tests passed, including exact archive reproduction and independent FK, gravity and CAD checks. Archive SHA-256 `944b88e320eebec01be4df383271cfec482a5de307170122f0f572abbf57fc4c`. No transition, dynamic policy execution or hardware was assessed.
 - WEB session remained expired, public guidance was unchanged and the organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Direct connection to the first independent site
+
+- Connected each recorded joint start to its reflected-seed IK endpoint at (453, 182, 25) mm using 32 equal joint-space intervals.
+- Peak holding torque was 4.33134 N·m nominal and 4.05654 N·m short. The 4 N·m limit was exceeded at 22/33 and 10/33 samples. Both peaks occurred at fraction 12/32.
+- All 660 sampled nonadjacent stock pairs were separated, with minimum gap 11.8463 mm. Peak stress was 106.180 and 96.636 kPa respectively. Dynamic feasibility and inter-sample clearance remain unassessed.
+- Two focused tests passed, including independent CAD and gravity checks. Archive SHA-256 `7ca0eb12c439ceaa9f0636f2f63b95bf03c863a14a662c2f80a820ebf37d28e8`.
+- WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
