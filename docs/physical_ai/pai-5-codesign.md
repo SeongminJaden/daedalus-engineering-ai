@@ -501,3 +501,7 @@ The [doubled first-leg schedule](sequential-detour-retime.md) clears sampled sto
 ## Quadrupled-duration detour
 
 The [2.5 s first-leg trial](sequential-detour-quadruple.md) clears sampled stock and beam screens without clipping, but misses the 1 mm tracking threshold by 0.285 mm. The second leg remains blocked. Investigate terminal tracking residuals under a fixed deadline before considering a controller change.
+
+## Terminal residual attribution
+
+The [fixed-deadline diagnostic](detour-terminal-residual.md) finds 1.28166 mm of the 1.28470 mm projected miss in achieved-versus-reference tracking. The IK endpoint contributes 0.00304 mm. A controlled terminal feedback or hold experiment remains to be designed under explicit timing and feasibility constraints.

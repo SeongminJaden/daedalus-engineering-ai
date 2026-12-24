@@ -5206,3 +5206,7 @@ The [doubled-duration replay](sequential-detour-retime.md) removes overlap at 41
 ### Quadrupled-duration first-leg trial
 
 The [2.5 s replay](sequential-detour-quadruple.md) holds the planner knots, frozen endpoints, plant and controller fixed. All 810 sampled nonadjacent stock checks have positive gaps (minimum 0.952 mm). Peak modeled stress is 96.871 kPa and displacement is 0.312 µm, with zero clipped commands. The 1.285 mm terminal error still exceeds the 1 mm limit, so the second leg is blocked. The original 625 ms deadline is missed. No swept clearance or hardware result follows.
+
+### Terminal residual decomposition
+
+The [fixed-deadline diagnostic](detour-terminal-residual.md) resolves the 2.5 s miss into signed Cartesian terms. Achieved-minus-reference contributes 1.28166 mm along the total error direction; endpoint-minus-command contributes 0.00304 mm. The reference ends at rest, while the actual TCP error is decreasing at 1.59949 mm/s. This local derivative does not establish a future crossing or identify the cause of the lag.

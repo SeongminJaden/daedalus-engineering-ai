@@ -2108,3 +2108,5 @@ The [detour replay archive](sequential-detour-replay.md) preserves frozen policy
 The [retimed detour archive](sequential-detour-retime.md) retains the same frozen knots, changed segment clocks, achieved states, torque clipping and blocked suffix. Keep relaxed and original deadlines distinct.
 
 The [quadrupled detour archive](sequential-detour-quadruple.md) preserves the fixed source identities, new clock, achieved states, sampled stock gaps and blocked suffix. Its relaxed 2.5 s deadline remains distinct from the original 625 ms deadline. These are simulated states, not physical demonstrations.
+
+The [terminal residual diagnostic](detour-terminal-residual.md) derives five terminal samples from the pinned 2.5 s trace, retaining signed vector components, projected contributions and reconstructed commands. Its velocity check uses an independent finite difference. No new rollout or physical measurement was performed.
