@@ -5238,3 +5238,7 @@ The [4.5 mm variant](detour-nominal-thick-wall.md) increases the verified 4 mm f
 ### Time scaling on the original nominal wall
 
 The [single slower schedule](detour-nominal-retime.md) lengthens the first leg to 3.125 s on the original 4 mm arm. Peak stress falls to 101.489 kPa and peak requested torque to 3.677 N·m, without clipping. The hold and second goal pass at the shifted 3.375 and 4.0 s clocks. All sampled stock gaps are positive, minimum 1.34536 mm. The stress ceiling is still exceeded and the original 2.5 s deadline is missed.
+
+### Combined wall and timing candidate
+
+The [paired co-design trial](detour-nominal-combined.md) combines the 4.5 mm wall with the 1.25× first-leg schedule. It passes the revised 4 s sampled screen with 94.566 kPa peak stress, 0.38112 µm peak displacement, 3.797 N·m peak request and no clipping. Final error is 0.140 mm. All 129 distinct controller poses have positive nonadjacent gaps, minimum 1.34590 mm. The old 2.5 s deadline remains missed by 68.339 mm. Continuous clearance and hardware remain unverified.

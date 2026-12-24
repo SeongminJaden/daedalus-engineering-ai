@@ -533,3 +533,7 @@ The [single 4.5 mm variant](detour-nominal-thick-wall.md) reduces first-leg stre
 ## Fixed time scaling
 
 A [single slower schedule](detour-nominal-retime.md) reduces first-leg stress to 101.489 kPa and eliminates clipping. It reaches the shifted goals but remains above the 100 kPa stress limit and misses the original deadline. The full route is ineligible.
+
+## Combined structural and timing candidate
+
+The [4.5 mm / 1.25× candidate](detour-nominal-combined.md) passes sampled tracking, torque, beam and stock screens on a revised 4 s schedule. Peak first-leg stress is 94.566 kPa and final error 0.140 mm. The original 2.5 s deadline fails. Both individual controls failed the whole-route screen. This is one simulated task without continuous-clearance or hardware validation.

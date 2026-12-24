@@ -20528,3 +20528,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - At the original 2.5 s clock the first-goal error was 68.343 mm. Sampled stock gaps were positive, minimum 1.34536 mm. The full route remains structurally ineligible.
 - Two focused tests passed. Archive SHA-256 `6986501127ffbefe1ec48dc5e3e5ec07d164d094767eeecdf40089cdb5232303`. No other duration, swept clearance or hardware was tested.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Combined nominal wall and time scaling
+
+- Combined the verified 4.5 mm inward wall with the fixed 20/30/50-period first leg. Reused the same nominal IK references, gains, limits and zero payload. The revised deadlines are 3.125, 3.375 and 4.0 s.
+- The candidate passed sampled criteria: first error 0.912 mm, hold error 0.428 mm, final error 0.140 mm. Peak stress 94.566 kPa, displacement 0.38112 µm and requested torque 3.797 N·m; no clipping or stop.
+- All 129 distinct controller poses had positive nonadjacent gaps, minimum 1.34590 mm. The original 2.5 s deadline was missed by 68.339 mm. The 4 mm slow control failed stress at 101.489 kPa; the 4.5 mm original-clock control failed stress and clipped twice.
+- Two focused tests passed. Archive SHA-256 `ad57d6e15c68c74031e80e74926454294d41a35e9ec5859175d01f2fe05dd770`. No swept clearance, hardware test or search over further variants was performed.
+- WEB remains signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

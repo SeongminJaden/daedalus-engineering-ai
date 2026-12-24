@@ -2124,3 +2124,5 @@ The [nominal retarget archive](detour-nominal-retarget.md) retains ordered IK se
 The [wall variant archive](detour-nominal-thick-wall.md) retains both design hashes, section properties, mass and inertia, fixed reference identity, phase states and sampled stock gaps. The 4.5 mm candidate is rejected for first-leg stress and clipping.
 
 The [retimed nominal archive](detour-nominal-retime.md) retains original and shifted deadlines, phase traces, beam witnesses and sampled stock gaps for one fixed 1.25× first-leg schedule. The original structural failure remains recorded.
+
+The [combined candidate archive](detour-nominal-combined.md) joins fixed structural and timing variants with the two failed controls. It records design, policy and reference identities, achieved states, beam checks and sampled stock gaps. The revised schedule is distinct from the original deadline.
