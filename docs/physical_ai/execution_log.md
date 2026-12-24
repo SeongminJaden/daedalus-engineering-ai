@@ -20238,3 +20238,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The pilot shares one initial posture. Both the support gate and weights changed, so the effect of fitting alone is unresolved. No moving-load, collision, hardware or task-family generalization claim is made.
 - Three focused tests passed, including holdout-independent fitting and byte-exact regeneration. Report SHA-256 `2a8726885979aa496b86b719d096fca6e5a0add2a398afd40817c2b895809975`.
 - Read-only WEB jobs, issues and tester guidance were reviewed. The same drafts and 19 reports remain visible without a new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Closed-loop tracking of expanded policy support
+
+- Added a pinned replay of the six issued design-specific policy commands from the common seed, with a 250 ms reference, fixed joint controller and ±4 N·m clamp. The nine frozen and three adapted abstentions remain unassessed.
+- All six runs completed but missed the 1 mm terminal deadline. Short-arm errors were 1.886 and 1.402 mm; nominal errors were 2.727 and 2.274 mm; long-arm errors were 6.129 and 4.038 mm. Long-arm peak stresses of 114.043 and 110.986 kPa and displacements of 0.5424 and 0.5175 µm exceeded the example limits.
+- The fixed controller starts directly at the source posture. The finite equivalent-static screen omits collision and hardware qualification. Thirteen focused and related regression tests passed. Report SHA-256 `84cb4d4a0d662a816f9254d552491feee419c544ee74157840b364916e9755c1`.
+- The WEB jobs view reported an expired session. The issue view showed 19 reports without new reply text, and no new APP approval mail was found. No upload, charge or cloud operation was started.

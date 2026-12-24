@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [closed-loop support study](design-support-tracking.md) finds 0/6 tracking passes at 4 N·m for the adapted commands. Static endpoint success does not establish timed feasibility.
+
 The [design support expansion](design-support-expansion.md) issued six of nine point requests after training-only adaptation, versus zero for the frozen clone. All six passed the example static screen. Three extrapolation requests remained unassessed.
 
 The [cross-task decision](panel-support-decision.md) selects the nominal teacher at ±4 N·m under the example limits across three goals. At ±3 N·m no candidate passes. The clones lack panel coverage.
