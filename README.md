@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [4.5 mm inward-wall variant](docs/physical_ai/detour-nominal-thick-wall.md) lowers nominal first-leg stress from 109.687 to 102.056 kPa, but adds 46.015 g and clips two commands. It remains ineligible.
+
 [Nominal-arm IK retargeting](docs/physical_ai/detour-nominal-retarget.md) reduces hold-end error from 19.449 to 0.661 mm and reaches the second goal at 0.132 mm. First-leg stress still exceeds the 100 kPa limit, so the route fails the full feasibility screen.
 
 A [paired morphology transfer](docs/physical_ai/detour-morphology-transfer.md) finds that copying the successful short-arm joint schedule onto the nominal arm misses the first goal by 19.449 mm after the hold. Nominal-specific retargeting remains untested.

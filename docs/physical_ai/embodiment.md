@@ -5230,3 +5230,7 @@ The [paired morphology experiment](detour-morphology-transfer.md) copies the sho
 ### Nominal-specific Cartesian retargeting
 
 The [single-candidate retarget](detour-nominal-retarget.md) solves both Cartesian commands on the nominal arm and transfers two relative joint-space shaping offsets. Hold-end error falls from 19.449 mm for copied joints to 0.661 mm. The second goal reaches 0.132 mm, but first-leg stress reaches 109.687 kPa against a 100 kPa ceiling. All sampled nonadjacent stock gaps remain positive, minimum 2.409 mm, and no torque clips. The full route is ineligible. No continuous-clearance or hardware claim follows.
+
+### Inward wall thickening under fixed retargeting
+
+The [4.5 mm variant](detour-nominal-thick-wall.md) increases the verified 4 mm forearm wall inward with unchanged outer geometry and reference timing. Mass rises by 46.015 g. Peak first-leg stress falls to 102.056 kPa, still above 100 kPa; two of 80 commands clip. The hold and second goal pass, and sampled nonadjacent gaps remain positive, minimum 2.51825 mm. The full route remains ineligible.

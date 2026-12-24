@@ -2120,3 +2120,5 @@ The [local clearance refinement](detour-release-gap-refinement.md) keeps all 210
 The [morphology transfer archive](detour-morphology-transfer.md) pairs the saved short-arm run with a nominal-plant replay of the same joint references. Design hashes, clocks, common goals, failures and the blocked nominal suffix are retained. Equal joint starts can yield different Cartesian starts.
 
 The [nominal retarget archive](detour-nominal-retarget.md) retains ordered IK seeds and solutions, mapped shaping offsets, achieved states, phase-specific beam and stock measurements, and the full-route rejection. This is deterministic retargeting of frozen synthetic commands without policy training.
+
+The [wall variant archive](detour-nominal-thick-wall.md) retains both design hashes, section properties, mass and inertia, fixed reference identity, phase states and sampled stock gaps. The 4.5 mm candidate is rejected for first-leg stress and clipping.

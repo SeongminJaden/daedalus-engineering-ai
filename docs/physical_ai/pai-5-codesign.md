@@ -525,3 +525,7 @@ The [frozen joint-reference transfer](detour-morphology-transfer.md) fails on th
 ## Nominal-specific retargeting
 
 [Cartesian retargeting](detour-nominal-retarget.md) recovers both goals on the nominal arm, with 0.661 mm hold-end and 0.132 mm final error. First-leg stress exceeds the 100 kPa ceiling at 109.687 kPa. Positive sampled stock gaps and no clipping do not make the route structurally eligible.
+
+## Nominal inward-wall variant
+
+The [single 4.5 mm variant](detour-nominal-thick-wall.md) reduces first-leg stress to 102.056 kPa and displacement to 0.41314 µm, while adding 46.015 g and clipping two commands. It still exceeds the stress limit. The result exposes a structural mass and actuator tradeoff under fixed references.

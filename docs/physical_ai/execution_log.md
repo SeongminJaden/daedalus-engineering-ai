@@ -20512,3 +20512,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - No torque clipped. All ten nonadjacent stock pairs had positive gaps at 109 distinct controller states, minimum 2.409 mm. These are sampled rigid-stock checks without contact response or continuous clearance.
 - Two focused tests passed. Archive SHA-256 `ffe4344869f7234cd301286870bb4a1f0dff2b78fab214e544ba995e800ad40f`. Nominal structural feasibility remains open.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Nominal inward-wall variant
+
+- Verified the source forearm is 50 × 70 mm with a 4.0 mm wall. Tested one inward 4.5 mm variant with unchanged outer section, retargeted references, timing, gains and limits; the plant uses the new mass and inertia.
+- Mass increased from 400.285 to 446.299 g. First-leg stress fell from 109.687 to 102.056 kPa, still above 100 kPa. Peak requested torque rose from 3.892 to 4.020 N·m, clipping two commands.
+- Hold and second-goal errors were 0.662 and 0.133 mm. All sampled nonadjacent stock gaps were positive, minimum 2.51825 mm. Full-route eligibility remains false.
+- Two focused tests passed, including independent peak-stress reconstruction. Archive SHA-256 `863ef8024c7c2456568a6e7f5d3376ce95e843711269e3bb8de4ae2a1d39ba1f`. No swept clearance or hardware test was performed.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
