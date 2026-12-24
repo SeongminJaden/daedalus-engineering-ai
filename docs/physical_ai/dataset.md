@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [signed noise study](short-length-noise.md) retains clean and perturbed fit observations and the separate check observation. Keep the two signs paired with each plant and goal.
+
 The [length estimator](short-length-estimation.md) keeps fitting poses, a held-out check pose and task trajectories separate. Preserve the synthetic observation provenance and estimated geometry identity.
 
 The [planner/controller factorial](short-length-factorial.md) pairs four geometry combinations per goal and offset. Use the verified new start in the [seed erratum](protocol-seed-erratum.md) for length-study records.

@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [signed noise test](docs/physical_ai/short-length-noise.md) perturbs each calibration observation by 50 µm. Both signs passed all four tracking cases, with length estimates biased by ±23.529 µm. This covers one synthetic pattern.
+
 A [length estimator](docs/physical_ai/short-length-estimation.md) fits one forearm correction from three noiseless synthetic TCP observations. Estimated geometry restored 4/4 passes on the perturbed plants, versus 1/4 with nominal geometry.
 
 The [planner/controller factorial](docs/physical_ai/short-length-factorial.md) separates the two calibration effects. At +0.5 mm, either substitution alone passes both goals; substituting both misses goal 2. The [seed erratum](docs/physical_ai/protocol-seed-erratum.md) clarifies inherited metadata.

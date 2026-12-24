@@ -20313,3 +20313,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Estimated geometry for IK and inverse dynamics restored 4/4 passes at 625 ms, versus 1/4 with nominal geometry. The largest deadline-error difference from matched geometry was 1.35e-13 m. No run clipped or stopped.
 - This verifies an isolated parameter with noiseless model-generated observations and known joint states. Sensor noise, frame rotation, joint-zero errors and hardware metrology remain unassessed. Three focused tests passed. Report SHA-256 `9932df6e4b7c2bf6e54f8f19b531edb06e90fd2904ad0a8e44437d3aab0e15eb`.
 - The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Signed TCP observation perturbations
+
+- Applied a fixed 50 µm pose-indexed translation to the three calibration observations and reversed all vectors in a second condition. The check pose received a separate signed perturbation. The estimator did not use check or task data.
+- The length bias was ±23.529 µm on both plants. The clean check residual was 23.529 µm and the perturbed check residual 72.561 µm. All eight 625 ms task runs passed tracking and sampled structural limits without clipping or stops.
+- Task-time observations and plant states remained exact. This single pattern and reversal do not establish statistical reliability or hardware performance. Six focused and related tests passed. Report SHA-256 `98fb9a23ed753f6482b483fb7a23931c863d3ee8adea1bff77bdb9504b2baba0`.
+- The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
