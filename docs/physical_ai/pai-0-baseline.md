@@ -20,6 +20,8 @@ The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates
 
 The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
 
+The [panel tracking study](panel-tracking-beam.md) evaluates two authored corners. All three teacher-driven designs pass the example limits at both caps. Both clone variants abstain throughout.
+
 The [achieved-state beam screen](clone-gain-tracking-beam.md) leaves only the nominal teacher within the example tracking, stress and deflection limits at ±4 N·m. The long references exceed stress limits and the short teacher misses the deadline.
 
 The [closed-loop study](clone-gain-quintic-tracking.md) tracks five archived references at a common goal. Four pass the 1 mm deadline at ±4 N·m and none at ±3 N·m. Four unavailable references remain unassessed.

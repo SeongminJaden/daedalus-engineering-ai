@@ -4558,6 +4558,10 @@ A follow-up design-of-experiments screen scores all 35 three-pose subsets from s
 To separate readout effects without reselecting poses, the baseline and selected triples were frozen and evaluated with translation-only, local-rotation-only, 100 µm translation-grid-only, and combined perturbations. Means over eight slot-paired seeds for noisy cases (one deterministic pair for the grid case) show that the selected set lowers mean TCP offset error for translation noise (208.48 to 164.38 µm) and local rotation noise (99.59 to 44.61 µm), but raises it for grid-only quantization (49.56 to 86.52 µm) and combined perturbations (109.81 to 166.06 µm). The combined ranking therefore cannot be attributed to one component from these finite runs. Pairing is by acquisition slot, not candidate pose identity; shared poses in different slots get different noise draws. The [fixed-set archive](embodiment-tcp-pivot-fixed-sets-v1.json) records per-trial fits, noisy and clean holdout residuals, input/output hashes and this convention. It is not a hardware accuracy estimate. In this frozen comparison, mean fitting RMS is 30.77→28.01 µm for translation noise, 7.00→10.07 µm for rotation noise, 8.98→20.95 µm for grid-only, and 15.00→26.25 µm for combined perturbations. The selected set can therefore have a smaller held-out residual while carrying a larger offset error; retain all metrics rather than selecting by one score.
 
 
+### Tracking on authored panel corners
+
+The [panel study](panel-tracking-beam.md) evaluates two fixed corners with matched standoff starts. All teacher references pass the illustrative tracking and structural limits at both torque caps. The frozen and calibrated clones abstain on all twelve requests. This is synthetic development evidence.
+
 ### Structural loads at achieved tracking states
 
 The [achieved-state screen](clone-gain-tracking-beam.md) uses applied torque and forward dynamics to evaluate beam demand at both sides of controller updates. At ±4 N·m only the nominal teacher passes all example limits. At ±3 N·m none reaches the deadline. The 160 boundary estimates do not establish substep peaks or hardware strength.

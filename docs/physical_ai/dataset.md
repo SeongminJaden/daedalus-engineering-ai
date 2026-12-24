@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [panel tracking study](panel-tracking-beam.md) pairs both corners, designs and torque caps with their archived standoff states. Preserve the twelve unavailable clone paths and keep the panel in one development partition.
+
 The [achieved-state beam screen](clone-gain-tracking-beam.md) records left- and right-hand load witnesses at controller boundaries using applied torque. Keep these paired with the source tracking trace. No terminal command is invented for the final left-hand witness.
 
 The [tracking study](clone-gain-quintic-tracking.md) records simulated joint states, reference states, torque requests and applied commands at each controller tick. Keep both torque-cap scenarios paired with their source goal and preserve null trajectories for abstentions. These are synthetic plant observations.

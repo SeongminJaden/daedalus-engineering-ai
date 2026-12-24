@@ -20215,3 +20215,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Ten complete paths yield 160 boundary evaluations. Four upstream abstentions retain null results. The maximum elbow projection discrepancy is 9.61 × 10⁻¹² N·m. These are instantaneous beam estimates on one synthetic goal, with no substep peak, vibration or hardware qualification.
 - Three focused tests passed. Example report SHA-256 `f643b3335b837d8a9eee26d48ebd6c87e134732980f79489aefd082d58c82cb7`.
 - The official tester guide and read-only WEB job and issue views were reviewed. The same drafts and 19 reports remain visible with no new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Closed-loop tracking at authored panel corners
+
+- Added a paired screen of the first two fixed panel corners, at (500, 135, −20) and (500, 135, 20) mm. The controller starts from each archived achieved standoff and tracks the 250 ms reference at ±4 and ±3 N·m.
+- All twelve teacher runs completed without clipping or stops and passed the example 1 mm, 100 kPa and 0.5 µm limits. Short, nominal and long terminal errors were 0.1982, 0.2115 and 0.2245 mm. Peak stresses were 74.290, 82.014 and 90.143 kPa. Peak displacements were 0.2306, 0.3216 and 0.4348 µm at displayed precision.
+- The frozen and calibrated clones abstained on all twelve requests. The 192 one-sided achieved-state beam evaluations cover two synthetic development goals. Standoff preparation, substep peaks, collision and hardware performance remain unassessed.
+- Three focused tests passed. The combined ten-test regression also passed. Report SHA-256 `305378fe3b65bd2298acfd7076b863da3270dc847ddf6a6d3967dbd546c351c7`.
+- The official tester guide and read-only WEB job and issue views were reviewed. No new issue reply or APP approval mail was found. No upload, charge or cloud operation was started.
