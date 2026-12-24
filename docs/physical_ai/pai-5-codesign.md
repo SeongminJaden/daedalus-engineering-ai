@@ -685,3 +685,7 @@ The [second-origin transfer](arch-settled-origin-transfer.md) tests the same fro
 ### Two-origin design selection
 
 The [two-origin design decision](arch-two-origin-choice.md) selects the short forearm as the only candidate passing all observed preparation and task constraints at both placements. It completes six goals. The nominal candidate has four passes, one failure and one blocked goal. Selection reuses the evaluated synthetic family.
+
+### Arch-selected shelf transfer
+
+The [shelf transfer](arch-choice-shelf-validation.md) evaluates the fixed short-arm design on a different registered synthetic family. Preparation and settled release pass, but the frozen policy abstains at the first shelf transition outside its training support. The second transition remains blocked. Shelf was used in earlier project studies, so this is not a blind benchmark.

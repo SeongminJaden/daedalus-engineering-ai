@@ -20978,3 +20978,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Selection uses two previously evaluated placements of one synthetic family. Independent validation and hardware qualification remain open. No simulation or training was run for the decision.
 - Three focused tests and byte-exact regeneration passed. Archive SHA-256: `30dce799fed1de5d9e74249c75a9c3b932365d3568cc41fb6c8cf13f18affb33`.
 - The workspace access check timed out. Live WEB balance, issue status and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Fixed-design shelf transfer
+
+- Evaluated the selected short arm on the registered shelf family without fitting or design reselection. Shelf was excluded from the pinned policy training and arch selection, but appeared in earlier project studies.
+- One of four IK seeds qualified. The 2 s preparation and 0.5 s hold passed, with 0.108 mm release TCP error and 0.00288 rad/s maximum joint speed.
+- The frozen policy abstained at the first request, 37.93 mm outside its support. Neither of the two transitions passed and the second was blocked. No downstream dynamics or hardware result is inferred.
+- Three focused tests and byte-exact regeneration passed. Archive SHA-256: `7c5c88ac5694c61749a59bf2148084856405df9d31cbc1cd88463879ef58fbad`.
+- WEB authentication remains expired. Live balance and APP approval remain unverified. No upload, charge or cloud action was started.

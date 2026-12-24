@@ -1,0 +1,9 @@
+# Fixed arch-selected design on the registered shelf family
+
+The two-origin decision fixes the short arm, 40 × 80 × 3.5 mm section and frozen adapted displacement model. The original Cartesian path registry separately identifies shelf_lift as held out. Its three positions were authored in the base frame; none is changed for this check. Following the arch convention, the first registered point is the initialization target, leaving two policy transitions. Completion therefore means preparation to point zero plus two gated actions, a different protocol from older shelf studies that issued three actions from another starting posture.
+
+The four previously documented IK seeds, deterministic static selection, folded commissioning rest, 17 static samples, 2 s dynamic preparation and 0.5 s fixed terminal hold are unchanged. The achieved-position/velocity/reference handoff, 125 g TCP payload, physical screens and 0.5 s site deadlines are identical to the arch protocol. A rejected stage prevents downstream requests. The archive keeps all attempted initializations, measured stages, blocked goals and model and source identities.
+
+Shelf was excluded from the pinned residual model's terrace and dogleg training records and from the two arch placements used in this design decision. Shelf was previously used elsewhere in the project, including policy-support investigations. This result is not a blind benchmark or a new task family collected after method development. No fitting, design reselection or replacement validation family is allowed. Physical commissioning and hardware qualification remain unassessed.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_arch_choice_shelf_validation`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_arch_choice_shelf_validation.py`.
