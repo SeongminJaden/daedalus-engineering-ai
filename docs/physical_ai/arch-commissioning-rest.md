@@ -1,0 +1,9 @@
+# Configurable commissioning postures for arch preparation
+
+This comparison changes the assumed starting posture for the straight preparation path. Two synthetic alternatives are shared by both arms and both sections. In base-yaw, shoulder, elbow, wrist-roll, wrist-pitch and tool-roll order, the folded posture is (0, 0, 1.2, 0, −1.4, 0) rad. The raised folded posture changes only the shoulder to −0.8 rad. The original documented servo rest remains a control. All start velocities are zero by assumption. Availability of a physical home at any of these postures and how a mechanism gets there are unassessed.
+
+The two section choices are the original 50 × 70 × 4 mm stock and the lighter 40 × 80 × 3.5 mm member of the previous demand frontier. This bounds the comparison to 12 candidates across two arm lengths. The joint-space destination for each arm is its exact archived policy initialization. Every path is screened at 17 equally spaced fractions, including both endpoints, using its own mass, section stiffness, stock solids, 125 g TCP load and the unchanged torque, stress, displacement, travel and nonadjacent gap checks. Documented-rest controls reuse the even rows from the 33-pose study and separately preserve its full verdict.
+
+Selection is per arm length. It requires every sample to pass and then minimizes forearm mass, joint-space distance, and finally the option ID to resolve ties. Joint distance is a comparison of radian coordinates, without a timing assumption. The result only concerns stationary samples. It does not establish continuous clearance, dynamic preparation or execution of a policy on a changed design.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_arch_commissioning_rest`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_arch_commissioning_rest.py`.

@@ -20925,3 +20925,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All sampled stock gaps remained positive and travel limits passed. Packaging, manufacturing, dynamic preparation and policy execution on new designs remain unverified.
 - Two focused tests and exact regeneration passed. Archive SHA-256: `c084cb0fa76cbad05b476b93d59abdeaa48ade889714dcadb1dfb714e51e0b93`.
 - WEB authentication remains expired. Organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Configurable arch commissioning posture
+
+- Compared 12 arm, section and assumed rest combinations on 17 stationary preparation poses. Four qualified. The documented rest failed all controls and the raised folded rest had zero stock gap.
+- The selected 40 × 80 × 3.5 mm section starts from the synthetic folded posture (0, 0, 1.2, 0, −1.4, 0) rad and ends at each arm’s archived policy-start joints.
+- Short-arm peak holding torque, stress and displacement were 3.386 N·m, 85.13 kPa and 0.228 µm. Nominal values were 3.556 N·m, 91.07 kPa and 0.308 µm. Minimum sampled gaps were 51.727 and 45.876 mm.
+- The start is an assumed commissioning posture. Reaching it, continuous clearance, dynamic preparation and policy execution on revised geometry remain unassessed.
+- Two focused tests and byte-exact regeneration passed. Archive SHA-256: `8efbab37e4f5982bb9a7ffd064fa6b310f5655217c6a48cc8de3c03a7346ef74`.
+- WEB authentication remains expired. Organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.

@@ -2274,3 +2274,7 @@ The [inward wall redesign](arch-preparation-wall.md) compares 4 and 4.5 mm tube 
 ### Arch preparation section choice
 
 The [section comparison](arch-preparation-sections.md) screens equal-mass rectangular alternatives under an assumed packaging envelope. The 40 × 80 × 3.5 mm tube reduces modeled demand relative to 60 × 60 × 3.5 mm, but no candidate meets all preparation limits.
+
+### Arch commissioning posture
+
+The [commissioning posture comparison](arch-commissioning-rest.md) finds four passing static preparation options among twelve candidates. The folded synthetic rest and 40 × 80 × 3.5 mm section were selected for both arms. Physical homing, continuous motion and policy execution on the revised sections remain unassessed.
