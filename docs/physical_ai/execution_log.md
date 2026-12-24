@@ -20267,3 +20267,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The tighter short-arm margin is about 2.2 µm at 256 Hz. The new posture and goals changed together, so their effects are not isolated. No finer-grid, collision or hardware validation is available for this test.
 - Three focused tests passed. Report SHA-256 `ed50227ecd664babb50134827ae7b5eeaf92bb7b744eec66404bbc11823099e6`.
 - Public tester guidance and approval mail were reviewed. The WEB session remains expired; authenticated jobs and issue replies were not refreshed. No new APP approval, upload, charge or cloud operation was verified.
+
+## 2026-12-24 — Crossed start and goal transfer
+
+- Added a two-start by two-goal-set experiment with fixed per-design adapters and controller. Twelve diagonal rows are reused after identity checks. Nine off-diagonal simulations ran and three off-diagonal requests abstained.
+- In original/original, original/new, new/original, new/new order, the short arm passed 2/2, 2/2, 1/2 and 2/2. All arms abstained on original goal 1 at the new start. Nominal and long arms had no passing trajectories.
+- Across 24 opportunities, seven passed, thirteen completed and failed, and four abstained. All nine new runs met sampled structural limits without clipping or stops. Goal 1 error interactions remain unassessed; goal 2 interactions were +7.29, −16.53 and +24.68 µm for short, nominal and long.
+- These contrasts apply to two authored starts and goal pairs. Four focused tests passed. Report SHA-256 `4281f791d414754237a99bfb3d37f503cd13405073aed3f6e8b983c5537afed9`.
+- Public tester guidance and approval mail were reviewed. The WEB session remains expired; authenticated jobs and issue replies were not refreshed. No new APP approval, upload, charge or cloud operation was verified.
