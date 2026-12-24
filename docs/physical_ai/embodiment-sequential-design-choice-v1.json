@@ -1,0 +1,447 @@
+{
+  "cells": [
+    {
+      "design": "short",
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "eligible": false,
+      "method": "original",
+      "model_sha256": "642d526020d1168ce32e889b48716072e0b95c8711a838f1e242e2baaf5cec24",
+      "rows": [
+        {
+          "clipped_commands": null,
+          "displacement_m": null,
+          "error_m": null,
+          "evidence_sha256": "04ca2d0c27c0ffc77e32f04ba405cc84b983b25945c8592dee67738737fd175e",
+          "gate": {
+            "command_m": null,
+            "distance_m": 0.0003600749015578858
+          },
+          "goal_m": [
+            0.52,
+            0.165,
+            0.001
+          ],
+          "index": 0,
+          "passed": false,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.52,
+              0.165,
+              0.001
+            ],
+            "request_sha256": "6d2fe907f3e35246e41acc1e2133a2d339be7ccb927da0026fff6aee1ea92325",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.5304179398260667,
+              0.16919059066373035,
+              -0.010609773470709172
+            ]
+          },
+          "route": "raise_and_return",
+          "status": "abstained",
+          "stress_pa": null
+        },
+        {
+          "clipped_commands": null,
+          "displacement_m": null,
+          "error_m": null,
+          "evidence_sha256": "6e089eeebb6e8c741bc114101b958701a2fab9df844ec2363165b7fb013d3cd8",
+          "gate": null,
+          "goal_m": [
+            0.515,
+            0.17,
+            -0.003
+          ],
+          "index": 1,
+          "passed": false,
+          "request": null,
+          "route": "raise_and_return",
+          "status": "blocked_by_prior_waypoint",
+          "stress_pa": null
+        },
+        {
+          "clipped_commands": null,
+          "displacement_m": null,
+          "error_m": null,
+          "evidence_sha256": "93d7bcae5ea3c33684bc9c27c02ee616033b19a7b3315c7e9a9a4ed340a3d704",
+          "gate": {
+            "command_m": null,
+            "distance_m": 0.006609773470709172
+          },
+          "goal_m": [
+            0.495,
+            0.15,
+            0.008
+          ],
+          "index": 0,
+          "passed": false,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.495,
+              0.15,
+              0.008
+            ],
+            "request_sha256": "8829b68925058780c669023e140a2171f1d2f07303e4e7e9e5664426250ec743",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.5304179398260667,
+              0.16919059066373035,
+              -0.010609773470709172
+            ]
+          },
+          "route": "lateral_approach",
+          "status": "abstained",
+          "stress_pa": null
+        },
+        {
+          "clipped_commands": null,
+          "displacement_m": null,
+          "error_m": null,
+          "evidence_sha256": "3392c1a10ef90a04983eaedbf695fd820a15a8e6c87b7cbd016c45a72f724fbe",
+          "gate": null,
+          "goal_m": [
+            0.503,
+            0.142,
+            0.011
+          ],
+          "index": 1,
+          "passed": false,
+          "request": null,
+          "route": "lateral_approach",
+          "status": "blocked_by_prior_waypoint",
+          "stress_pa": null
+        }
+      ],
+      "status": "evaluated",
+      "training_samples": 20
+    },
+    {
+      "design": "short",
+      "design_sha256": "986df4fc219479683d608ea8c00b538948a5daf06a90ff2f83a6e4c633291a5e",
+      "eligible": true,
+      "method": "augmented",
+      "model_sha256": "453b8e4a478dc2b9f0af1c5634757ca5c6ebc0186112153a8af9434141102c3b",
+      "rows": [
+        {
+          "clipped_commands": 0,
+          "displacement_m": 2.3179549020839056e-07,
+          "error_m": 0.0002379693146107221,
+          "evidence_sha256": "af3f632f61ce8d95f2ab3b560140b594adeb259bca62062b50fe3c0a92f260cf",
+          "gate": {
+            "command_m": [
+              0.520000000000107,
+              0.16500000000026813,
+              0.0009999999976633197
+            ],
+            "distance_m": -0.01339022652929083
+          },
+          "goal_m": [
+            0.52,
+            0.165,
+            0.001
+          ],
+          "index": 0,
+          "passed": true,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.52,
+              0.165,
+              0.001
+            ],
+            "request_sha256": "6d2fe907f3e35246e41acc1e2133a2d339be7ccb927da0026fff6aee1ea92325",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.5304179398260667,
+              0.16919059066373035,
+              -0.010609773470709172
+            ]
+          },
+          "route": "raise_and_return",
+          "status": "pass",
+          "stress_pa": 75732.90956989533
+        },
+        {
+          "clipped_commands": 0,
+          "displacement_m": 2.299674251244727e-07,
+          "error_m": 0.0001018397304169976,
+          "evidence_sha256": "5f03d9c50bedeb96fcbf4dc338c62490e9c07e3a015835a8238b06dedd646721",
+          "gate": {
+            "command_m": [
+              0.5150000000000364,
+              0.1699999999996349,
+              -0.0029999999991425315
+            ],
+            "distance_m": -0.020893748720156383
+          },
+          "goal_m": [
+            0.515,
+            0.17,
+            -0.003
+          ],
+          "index": 1,
+          "passed": true,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.515,
+              0.17,
+              -0.003
+            ],
+            "request_sha256": "1270e844b1a29b487ac06761f648a524fafa74750559f62aef27bf85470b3c72",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.5199618113370476,
+              0.16479052043954173,
+              0.0011062512798436213
+            ]
+          },
+          "route": "raise_and_return",
+          "status": "pass",
+          "stress_pa": 74752.75354293027
+        },
+        {
+          "clipped_commands": 0,
+          "displacement_m": 2.3179549020839056e-07,
+          "error_m": 0.0008174329229317709,
+          "evidence_sha256": "5acb2f181b1ca6a1bd96be5968fb25cd88c4395e15a90329c316aaa19f917df2",
+          "gate": {
+            "command_m": [
+              0.495000000000209,
+              0.1500000000008101,
+              0.007999999996198319
+            ],
+            "distance_m": -0.006390226529290825
+          },
+          "goal_m": [
+            0.495,
+            0.15,
+            0.008
+          ],
+          "index": 0,
+          "passed": true,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.495,
+              0.15,
+              0.008
+            ],
+            "request_sha256": "8829b68925058780c669023e140a2171f1d2f07303e4e7e9e5664426250ec743",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.5304179398260667,
+              0.16919059066373035,
+              -0.010609773470709172
+            ]
+          },
+          "route": "lateral_approach",
+          "status": "pass",
+          "stress_pa": 75524.43477104562
+        },
+        {
+          "clipped_commands": 0,
+          "displacement_m": 2.2880680744491026e-07,
+          "error_m": 0.00022907277716221515,
+          "evidence_sha256": "bb21730b134be34db77d94df3829b1f4d91e2843216e93e9a9b6465ecd3f94f9",
+          "gate": {
+            "command_m": [
+              0.5029999999999257,
+              0.14200000000047208,
+              0.010999999999379631
+            ],
+            "distance_m": -0.022154210176834586
+          },
+          "goal_m": [
+            0.503,
+            0.142,
+            0.011
+          ],
+          "index": 1,
+          "passed": true,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.503,
+              0.142,
+              0.011
+            ],
+            "request_sha256": "363e739de6fcaacaeb1b9bbf84b4d35e102d483a4454ca1b6f396bf9e431294a",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.49497507116554496,
+              0.14919763203075762,
+              0.00815421017683458
+            ]
+          },
+          "route": "lateral_approach",
+          "status": "pass",
+          "stress_pa": 74362.39656189708
+        }
+      ],
+      "status": "evaluated",
+      "training_samples": 28
+    },
+    {
+      "design": "nominal",
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "eligible": false,
+      "method": "original",
+      "model_sha256": "e09272eeb4c5bfb9370337ebca2451ca4ea417934042c861bbff2af0ea392693",
+      "rows": [
+        {
+          "clipped_commands": null,
+          "displacement_m": null,
+          "error_m": null,
+          "evidence_sha256": "71bb5b4abeac30e955493c5ca599fa45146bef56fdb950e0fc3cfa0148e52f27",
+          "gate": {
+            "command_m": null,
+            "distance_m": 0.00032758636624738956
+          },
+          "goal_m": [
+            0.52,
+            0.165,
+            0.001
+          ],
+          "index": 0,
+          "passed": false,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.52,
+              0.165,
+              0.001
+            ],
+            "request_sha256": "746c038fba6a6d3430728947549cf977fa60c4f214e694b88f53f3ac146082fa",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.547966080850636,
+              0.1787791014358144,
+              -0.010960783093731712
+            ]
+          },
+          "route": "raise_and_return",
+          "status": "abstained",
+          "stress_pa": null
+        },
+        {
+          "clipped_commands": null,
+          "displacement_m": null,
+          "error_m": null,
+          "evidence_sha256": "6e089eeebb6e8c741bc114101b958701a2fab9df844ec2363165b7fb013d3cd8",
+          "gate": null,
+          "goal_m": [
+            0.515,
+            0.17,
+            -0.003
+          ],
+          "index": 1,
+          "passed": false,
+          "request": null,
+          "route": "raise_and_return",
+          "status": "blocked_by_prior_waypoint",
+          "stress_pa": null
+        },
+        {
+          "clipped_commands": null,
+          "displacement_m": null,
+          "error_m": null,
+          "evidence_sha256": "fd2f104750e821f7254437b0db7690abaa657db7a6e3454399a70216f44d48cf",
+          "gate": {
+            "command_m": null,
+            "distance_m": 0.0069607830937317115
+          },
+          "goal_m": [
+            0.495,
+            0.15,
+            0.008
+          ],
+          "index": 0,
+          "passed": false,
+          "request": {
+            "contract_sha256": "acedbbd6154ea5f0e4bfdab20bc5ec62a4016b2a9aab10c6441ec5f8b456ce76",
+            "goal_xyz": [
+              0.495,
+              0.15,
+              0.008
+            ],
+            "request_sha256": "8a87b5de2d865a48b12ee29cf2731a349b901b9fbc503c37cca9df1fe97f667d",
+            "schema": "daedalus.clone_request.v1",
+            "tool_xyz": [
+              0.547966080850636,
+              0.1787791014358144,
+              -0.010960783093731712
+            ]
+          },
+          "route": "lateral_approach",
+          "status": "abstained",
+          "stress_pa": null
+        },
+        {
+          "clipped_commands": null,
+          "displacement_m": null,
+          "error_m": null,
+          "evidence_sha256": "3392c1a10ef90a04983eaedbf695fd820a15a8e6c87b7cbd016c45a72f724fbe",
+          "gate": null,
+          "goal_m": [
+            0.503,
+            0.142,
+            0.011
+          ],
+          "index": 1,
+          "passed": false,
+          "request": null,
+          "route": "lateral_approach",
+          "status": "blocked_by_prior_waypoint",
+          "stress_pa": null
+        }
+      ],
+      "status": "evaluated",
+      "training_samples": 20
+    },
+    {
+      "design": "nominal",
+      "design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+      "eligible": null,
+      "method": "augmented",
+      "model_sha256": null,
+      "rows": [],
+      "status": "no_registered_nominal_augmented_policy",
+      "training_samples": null
+    }
+  ],
+  "collision_assessed": false,
+  "eligible_equal_budget_designs": [],
+  "eligible_pairs": [
+    [
+      "short",
+      "augmented"
+    ]
+  ],
+  "fit_sha256": "2a8726885979aa496b86b719d096fca6e5a0add2a398afd40817c2b895809975",
+  "manufacturing_assessed": false,
+  "protocol": {
+    "control_hz": 32,
+    "displacement_limit_m": 5e-07,
+    "duration_per_leg_s": 0.625,
+    "goal_limit_m": 0.001,
+    "payload_kg": 0,
+    "plant_hz": 256,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4
+  },
+  "routes_sha256": "368acb358d6a3f6b022cbbb4746c5bcbc53d1fe0eb8ffa384aa2bc636af364bf",
+  "schema": "daedalus.sequential_design_choice.v1",
+  "seed_q_rad": [
+    0.02,
+    -0.48,
+    0.98,
+    0.0,
+    -0.5,
+    0.01
+  ],
+  "short_report_sha256": "5ef820d86c16b4f8b809fa055ab1c8fca2f37eae26386169ae6531c67d8a39a2",
+  "split": "authored_synthetic_evaluation_only"
+}

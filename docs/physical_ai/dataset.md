@@ -2080,3 +2080,5 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 The [portable sequential policy bundle](sequential-policy-bundle.md) records training provenance and frozen inference parameters. Evaluation requests remain in the separate parent study. Preserve the bundle digest and design identity when issuing commands.
 
 The [sequential route evaluation archive](sequential-route-holdout.md) preserves paired policy decisions, blocked suffixes, state handoffs and trace digests for two additional evaluation-only routes. No evaluation rows are used to fit the policies.
+
+The [sequential design choice](sequential-design-choice.md) joins policy and design identities with paired route evidence. Preserve missing higher-budget nominal evidence and null loads for abstentions. The reused routes do not constitute new independent episodes.

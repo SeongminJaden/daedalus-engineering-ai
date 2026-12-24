@@ -445,3 +445,7 @@ The handoff short arm now has a finite 5 × 3 base-section screen. Across existi
 ### Inertial cost of the sampled base repair
 
 Applying a three-knot local quadratic to the paired 50 ms handoff states yields up to 0.00969 N·m additional modeled root-yaw demand for the 90 × 150 mm base versus 90 × 90 mm. Six-axis peak demand remains at the shoulder and changes by less than reported numerical precision. This fixed-trajectory, zero-payload inverse-dynamics estimate is not applied motor torque or an actuator pass; 50 ms sampling leaves faster peaks unresolved. See the [archive and stencil limitations](embodiment.md#finite-difference-inverse-dynamics-demand-on-the-handoff-knots).
+
+## Sequential policy-conditioned design choice
+
+The [paired screen](sequential-design-choice.md) compares the short and nominal designs at an equal 20-record budget. Both policies abstain. The 28-record short policy passes both routes, but the nominal counterpart is unassessed. The evidence does not isolate an arm-length advantage or qualify collision and manufacturing feasibility.

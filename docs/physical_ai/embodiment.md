@@ -5150,3 +5150,7 @@ The [versioned bundle](sequential-policy-bundle.md) exports the frozen short-arm
 ### Additional paired sequential routes
 
 The [two-route evaluation](sequential-route-holdout.md) compares the frozen original and augmented policies under identical starts and limits. The augmented policy passed four sampled waypoints; the original abstained at both starts. This is one arm and seed with authored synthetic goals.
+
+### Sequential arm-policy selection
+
+The [paired decision](sequential-design-choice.md) compares short and nominal arms at 20 synthetic training records. Both abstain on the two routes. The 28-record short policy passes both routes, while the nominal counterpart is unavailable. Collision and manufacturing qualification remain open.
