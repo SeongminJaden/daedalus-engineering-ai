@@ -20223,3 +20223,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The frozen and calibrated clones abstained on all twelve requests. The 192 one-sided achieved-state beam evaluations cover two synthetic development goals. Standoff preparation, substep peaks, collision and hardware performance remain unassessed.
 - Three focused tests passed. The combined ten-test regression also passed. Report SHA-256 `305378fe3b65bd2298acfd7076b863da3270dc847ddf6a6d3967dbd546c351c7`.
 - The official tester guide and read-only WEB job and issue views were reviewed. No new issue reply or APP approval mail was found. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Common design selection across task groups
+
+- Added an offline decision evaluator that requires a common design, command method and torque cap across both authored panel corners and the separate support-informed goal. It verifies parent report hashes and lineage and retains incomplete paths.
+- At ±4 N·m only the nominal teacher passes all three goals. Its worst error is 0.89334 mm, stress 97.6222 kPa and displacement 0.360167 µm. The short teacher misses tracking at 1.48429 mm and the long teacher exceeds stress at 101.489 kPa. At ±3 N·m no design passes all goals. Both clones lack panel coverage.
+- The decision uses synthetic development reports and illustrative limits. Three focused tests passed and report regeneration was byte-identical. Report SHA-256 `747a6eeb1251d3e94c786d6dd587ceea9db817f6da345e3e0289f3a00093835a`.
+- Read-only WEB job and issue views and the tester guide were reviewed. The same drafts and 19 issue reports remain visible without a new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.
