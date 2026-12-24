@@ -641,3 +641,7 @@ The [authored control](shelf-nominal-authored.md) closes the first-leg evidence 
 ### Paired episode export
 
 The [versioned evidence export](shelf-episode-evidence.md) binds the morphology decision and command controls to unique execution IDs. It preserves two invalid-start nominal diagnostics and the unassessed or blocked checkpoints. The validator regenerates the record from pinned sources.
+
+### Paired arch morphology
+
+The [paired arch trial](arch-residual-morphology.md) passes three sampled goals for both short and nominal forearms under the same frozen policy and 125 g payload. Each uses its own statically screened posture at the matched Cartesian start. Preparation and continuous clearance remain unassessed.

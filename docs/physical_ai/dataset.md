@@ -2254,3 +2254,7 @@ The [start roster](arch-residual-start-roster.md) retains all four IK seeds, loa
 ### Sequential arch evidence
 
 The [arch sequence](arch-residual-sequence.md) preserves achieved-state requests, model hashes, trace hashes and blocked baseline successors. This is one reused held-out synthetic origin, with no training or hardware observations.
+
+### Paired arch morphology
+
+The [paired arch trial](arch-residual-morphology.md) passes three sampled goals for both short and nominal forearms under the same frozen policy and 125 g payload. Each uses its own statically screened posture at the matched Cartesian start. Preparation and continuous clearance remain unassessed.

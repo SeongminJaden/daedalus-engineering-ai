@@ -909,3 +909,7 @@ The [start roster](arch-residual-start-roster.md) selects a statically clear pos
 ### Sequential arch stock checks
 
 The [arch sequence](arch-residual-sequence.md) passes 510 sampled nonadjacent stock-pair checks across three adapted legs. The minimum gap was 52.002 mm. The prescribed start and finite samples leave preparation and swept clearance unassessed.
+
+### Paired arch morphology
+
+The [paired arch trial](arch-residual-morphology.md) passes three sampled goals for both short and nominal forearms under the same frozen policy and 125 g payload. Each uses its own statically screened posture at the matched Cartesian start. Preparation and continuous clearance remain unassessed.

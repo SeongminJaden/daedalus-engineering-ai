@@ -20882,3 +20882,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two focused tests passed and byte-exact regeneration was verified. Archive SHA-256 `f2d64db49dd475beab96768ce1e3fc52932e77f50089e3b07831b9c9d8ca89bb`.
 - This covers one reused synthetic origin from a prescribed start. Preparation motion, continuous clearance and hardware remain unassessed.
 - WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Paired arch morphology
+
+- Compared short and nominal forearms at matched Cartesian start and three goals with the same frozen adapted policy, 125 g payload and 0.5 s deadlines. Each arm solved its own start posture. Two of four short starts and one of four nominal starts qualified.
+- Both sequences passed. Short goal errors were 0.235, 0.289 and 0.401 mm; nominal errors were 0.255, 0.285 and 0.385 mm. Peak requested torque was 3.602 and 3.790 N·m, respectively. Minimum sampled stock gaps were 52.002 and 47.075 mm.
+- Peak modeled stress was 87.035 and 93.197 kPa, and displacement was 0.266 and 0.358 µm. Neither arm clipped commands or reached a travel stop. The short control was reused from its pinned sequence.
+- Three focused tests passed and byte-exact regeneration was verified. Archive SHA-256: `1d294f2cec7c359b3375d522ac425b6b5b72c89b1afe244b0e20112da2fcc2b1`.
+- One reused synthetic origin was assessed. Start preparation, continuous clearance and hardware performance remain unassessed. WEB session and live balance remain unavailable; APP approval is unverified. No chargeable operation or cloud action was started.

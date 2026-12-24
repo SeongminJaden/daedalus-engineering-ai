@@ -5406,3 +5406,7 @@ The [four-seed start roster](arch-residual-start-roster.md) finds two statically
 ### Sequential adapted arch execution
 
 The [three-leg trial](arch-residual-sequence.md) carries achieved joint state and reference through the selected start. Adapted errors were 0.235, 0.289 and 0.401 mm, with no clips and all sampled stock checks passing. The baseline abstained. Preparation and continuous clearance remain unassessed.
+
+### Paired arch morphology
+
+The [paired arch trial](arch-residual-morphology.md) passes three sampled goals for both short and nominal forearms under the same frozen policy and 125 g payload. Each uses its own statically screened posture at the matched Cartesian start. Preparation and continuous clearance remain unassessed.

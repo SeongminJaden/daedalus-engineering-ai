@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [paired arch trial](docs/physical_ai/arch-residual-morphology.md) passes three sampled goals for both forearm lengths from individually screened starts. Peak requested torque was 3.602 N·m for the short arm and 3.790 N·m for the nominal arm. Preparation remains unassessed.
+
 The [sequential arch trial](docs/physical_ai/arch-residual-sequence.md) completes three sampled goals with the adapted policy from a collision-screened start. Errors were 0.235–0.401 mm. The baseline abstained; preparation remains unassessed.
 
 A [collision-aware arch start](docs/physical_ai/arch-residual-start-roster.md) selects a statically eligible posture. The adapted policy passes the first sampled leg at 0.235 mm; the baseline abstains. Preparation and later legs remain unassessed.
