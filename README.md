@@ -29,6 +29,8 @@ A versioned [joint-position demonstration reader](docs/physical_ai/joint-demo-me
 
 A paired [Cartesian endpoint audit](docs/physical_ai/joint-demo-endpoint-audit.md) now compares the same timestamped command across all three forearm designs. It reports signed TCP displacement vectors and retains null comparisons for the shared elbow-limit controls; the synthetic fixture measures discrete FK only.
 
+A separate [permission-gated servo study](docs/physical_ai/joint-demo-servo.md) compares the same four 50 ms joint setpoints on three forearm lengths against common nominal-arm Cartesian goals. The nominal design met the 1 mm sampled-goal screen at 2/4 knots; the shorter and longer designs met it at 0/4. Applied torque and sampled beam response are recorded, but this is a synthetic setpoint-transfer baseline, not a learned policy or hardware rating.
+
 A paired timed-pose study adds a 3.5 mm forearm wall between the 3 and 4 mm designs. At fixed forearm length and 0/250 g payload, it is nondominated among these three gauges: it lowers shoulder torque versus 4 mm and lowers sampled stress and tip deflection versus 3 mm. This is a discrete simulated trade-off, not structural qualification. See the [methods and archive](docs/physical_ai/embodiment.md#intermediate-forearm-wall-thickness-on-the-timed-task).
 
 An assumed ±0.10 mm wall variation around the 3.5 mm design keeps all three sampled gauges nondominated at fixed arm length and payload: thinner walls lower shoulder torque while thicker walls lower sampled stress and bending. The tolerance is a sensitivity assumption, not a measured manufacturing distribution. See the [wall tolerance study](docs/physical_ai/embodiment.md#assumed-forearm-wall-manufacturing-variation).

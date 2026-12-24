@@ -20,6 +20,10 @@ The [versioned reader and fixture](joint-demo-method.md) define `daedalus.joint_
 
 The [endpoint audit report](joint-demo-endpoint-audit.md) derives signed Cartesian differences from the joint-command replay receipt. Pair by trajectory and timestamp; retain every design variant, rejected command, source hash and null comparison. These rows are derived discrete FK measurements, not additional episodes or policy outcomes. Keep all variants from one trajectory in the same split.
 
+## Permission-gated servo and beam samples
+
+The [servo method](joint-demo-servo.md) adds a separate synthetic sequence whose permitted-use metadata explicitly covers matched servo/beam simulation. Its unit is one design-by-command-knot observation, grouped by source trajectory and paired across nominal, short and long forearms. Preserve identical command and goal IDs, source/design hashes, initialized-state scoring, rejected controls, unexecuted suffixes, clipping and plant-stop status. These sampled outputs are simulation-derived labels, not physical demonstrations, learned-policy episodes, continuous success claims or material/actuator ratings. Keep every design from a trajectory in one split.
+
 ## Daedalus-Embodiment
 
 The [research protocol](embodiment.md) specifies two data flows. Demonstrations and policy metadata constrain candidate designs. Paired evaluations produce new records for design selection, failure analysis and future learning. The [v1 sample](embodiment-pilot-v1.jsonl) contains five paired kinematic observations under a synthetic command sequence. Group observations by trajectory before splitting data. Keep the reference and every derived variant together.

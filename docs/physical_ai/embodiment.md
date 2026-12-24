@@ -14,6 +14,12 @@ The [endpoint audit](../../projects/manipulator/embodiment_joint_demo_endpoints.
 
 On the authored fixture, the nominal-to-short, nominal-to-long and short-to-long distances are 20, 20 and 40 mm at each of three accepted timestamps. Their vectors follow the forearm axis as the arm turns. The fourth timestamp preserves all three elbow-limit failures and returns null displacement. This is discrete modeled FK, not continuous tracking, policy performance, dynamics or hardware evidence. See the [method and reproduction command](joint-demo-endpoint-audit.md).
 
+## Permission-gated joint-setpoint servo study
+
+The [servo evaluator](../../projects/manipulator/embodiment_joint_demo_servo.py) accepts simulation only when a source explicitly declares `paired_servo_and_beam_simulation`; the earlier kinematic-only fixture abstains. The new synthetic development sequence contains four valid, uniformly spaced 50 ms commands and an elbow-limit control. All three designs use the same commanded joints and Cartesian goals derived from nominal-arm FK. A matched computed-torque setpoint servo runs on each design's own plant; the initial sample is scored before a command, and a later rejected command ends the valid prefix. No policy inference, retargeting or adaptation occurs.
+
+At a 1 mm sampled-goal threshold, short/nominal/long designs pass 0/4, 2/4 and 0/4 knots; the nominal final valid error is 1.134 mm, so it misses the last deadline. Peak applied torques are 3.324/3.573/3.831 N·m. Sampled root stresses are 79.370/88.698/98.587 kPa and equivalent-static tip deflections are 0.257/0.363/0.496 µm. None of the nine held commands clips or reaches a joint stop. These are simulated finite-knot outcomes. No material allowable, rated actuator envelope, continuous peak load, collision check or hardware performance is established. See the [method and reproducible pilot](joint-demo-servo.md).
+
 ## Question
 
 Can a designer use demonstrations and a pretrained manipulation policy to choose a robot that meets the task requirements with less policy adaptation? The primary comparison is held-out task completion at a fixed adaptation budget among mechanically feasible designs. We will also measure how much adaptation is required to reach a prespecified success threshold.

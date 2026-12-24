@@ -8,7 +8,7 @@
       "path": "pai-0-baseline.md",
       "status": "in_progress",
       "depends_on": [],
-      "summary": "Compare frozen joint commands with position-only inverse kinematics on three arm geometries. Record reach exclusions, joint limits and static torque before evaluating learned controllers."
+      "summary": "Compare frozen joint commands with position-only inverse kinematics on three arm geometries. Preserve reach exclusions and joint-limit controls. A permission-gated 50 ms synthetic servo baseline passes the 1 mm sampled-goal screen at 0/4, 2/4 and 0/4 knots across short, nominal and long forearms; learned-policy, continuous-motion, actuator-rating and material-allowable evidence remain open."
     },
     {
       "id": "PAI-1",
