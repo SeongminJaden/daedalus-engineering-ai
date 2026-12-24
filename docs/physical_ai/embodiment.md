@@ -91,6 +91,20 @@ The [paired demand archive](embodiment-arch-waypoint-dynamic-demand-v1.json) app
 
 The straight control retains two sampled nonadjacent stock overlaps. The detour has 0.315465 mm minimum nonadjacent gap on its discrete stock samples, while adjacent overlaps and unresolved contacts remain. All three demands rise slightly on the detour; limit inputs are optional and archived as unassessed by default. This is prescribed motion with sampled inverse dynamics and an equivalent-static beam response, not tracking simulation or physical qualification. Vibration, flex-feedback, payload, contact, inter-sample clearance and actual actuator/material limits remain unassessed. Reproduce with `python -m projects.manipulator.embodiment_arch_waypoint_dynamic_demand` and `python -m pytest -q tests/test_embodiment_arch_waypoint_dynamic_demand.py`. Archive SHA-256: `09c975251c66d7552daf3dbb037afa1fdefe6e650f1b1e6eb046c168574b0740`.
 
+
+
+### Wall-thickness effect on paired route demand
+
+The [wall-demand archive](embodiment-arch-waypoint-wall-demand-v1.json) replays the exact 5.081155 s prescribed straight and elbow routes at 2, 3 and 4 mm forearm walls. Endpoint joint states, waypoint, sample clock, density and zero-payload condition are paired; only the inward wall thickness changes.
+
+| Wall | Forearm mass | Peak torque, straight → detour | Root stress, straight → detour | Tip displacement, straight → detour |
+|---:|---:|---:|---:|---:|
+| 2 mm | 204.987 g | 2.9201 → 2.9884 N·m | 134.428 → 139.037 kPa | 0.54697 → 0.57445 µm |
+| 3 mm | 302.179 g | 3.1785 → 3.2528 N·m | 99.838 → 103.280 kPa | 0.39732 → 0.41782 µm |
+| 4 mm | 395.837 g | 3.4276 → 3.5077 N·m | 82.946 → 85.835 kPa | 0.32387 → 0.34096 µm |
+
+From 4 to 2 mm, forearm mass falls 48.2% and sampled peak torque falls about 14.8%; root stress rises about 62% and tip displacement about 69% on either route. The two sampled straight-path base-column/forearm overlaps and the 0.315465 mm sampled detour minimum remain unchanged at the three recomputed witness poses. The changed material is removed inward, preserving other positive gaps at the same poses; no continuous clearance follows. Stress allowables, actuator limits, vibration, payload and physical behavior remain unassessed. Reproduce with `python -m projects.manipulator.embodiment_arch_waypoint_wall_demand` and `python -m pytest -q tests/test_embodiment_arch_waypoint_wall_demand.py`. Archive SHA-256: `6d0f95307ee3abcd8971c7aed894ecb6d7125b83fbacc3d1b3de367745150f39`.
+
 ## Dataset as input and output
 
 The input contains demonstrations and policy metadata. The output links each design to its control condition, engineering evidence, episode and outcome. Use immutable design, task, policy, adapter and run IDs. Preserve failed attempts, their reasons and parent-to-repair links. Store large CAD, simulator and trajectory files by digest. Publish only materials with redistribution rights. Keep third-party beta evidence separate from the public training corpus.

@@ -1961,3 +1961,6 @@ Rebuild with `.venv/bin/python -m scripts.prepare_workcell_high_detail`. The [ma
 
 
 [`embodiment-arch-waypoint-dynamic-demand-v1.json`](embodiment-arch-waypoint-dynamic-demand-v1.json) stores paired 65-sample-per-leg rest-to-rest prescribed trajectories for the straight and elbow-offset paths, each with a midpoint stop and common total duration. It links joint position, velocity, acceleration, inverse-dynamics torque and equivalent-static forearm beam response. The caller may provide torque, stress and displacement limits; absent limits remain unassessed. These samples are not a tracking simulation or continuous-motion guarantee.
+
+
+[`embodiment-arch-waypoint-wall-demand-v1.json`](embodiment-arch-waypoint-wall-demand-v1.json) pairs straight and waypoint-detour dynamic samples across 2/3/4 mm inward forearm walls. It preserves the common 5.081155 s schedule and task/design lineage, then records each design's mass, inverse-dynamics torque and equivalent-static beam response. CAD witness checks retain the same two straight intersections and detour minimum at the tested configurations. The finite screen shows thinner stock reduces mass and torque while increasing stress and deflection; it does not qualify material strength or continuous clearance.
