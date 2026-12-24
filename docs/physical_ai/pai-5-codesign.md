@@ -601,3 +601,7 @@ The [paired morphology study](shelf-clone-morphology.md) holds joint start, poli
 ### Position-matched morphology comparison
 
 The [matched-start study](shelf-clone-matched-start.md) separates policy support from physical feasibility. Matching TCP position admits the nominal request, yet the contact-free rigid simulation fails multiple checks. The initial configuration already has base–forearm overlap. Preparation motion and orientation remain unassessed.
+
+### Static start selection
+
+The [registered start roster](shelf-clone-start-roster.md) finds one nominal posture that satisfies the position, joint, holding, beam and stock criteria at rest. The 0.0241 N·m holding margin is narrow. A safe preparation path and subsequent policy tracking still require evaluation.

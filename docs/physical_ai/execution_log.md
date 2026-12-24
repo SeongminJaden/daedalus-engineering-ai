@@ -20768,3 +20768,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The nominal sequence stopped after the failed first checkpoint. The short control passed all three. The earlier common-joint-start abstention remains recorded.
 - Three focused tests passed. Archive SHA-256 `6229e159501bc1b89eb1137ab791bc32c985db60831b2f3c4b79e340d5396c5d`. This is one reused synthetic task.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Static nominal start roster
+
+- Screened the original seed and three registered alternatives against the same matched TCP, 125 g load, travel, holding, beam and ten nonadjacent stock-pair checks.
+- Only the negative wrist-pitch seed passed. TCP residual was 0.312 µm, minimum stock gap 33.703 mm, holding peak 3.976 N·m, stress 96.447 kPa and tip displacement 0.390 µm. The original overlapped stock and exceeded stress. Both other alternatives exceeded stress.
+- The chosen pose has 0.0241 N·m holding margin under the illustrative cap. No preparation path or subsequent policy rollout was assessed. The reused synthetic task is exploratory.
+- Three focused tests passed, including byte-exact regeneration and independent payload-torque reconstruction. Archive SHA-256 `a08d7f3b4f24bfcb57cf04946d9d18c6dfea6a89fc1af94990551608a746c3b3`.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

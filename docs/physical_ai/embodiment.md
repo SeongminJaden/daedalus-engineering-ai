@@ -5350,3 +5350,7 @@ The [morphology study](shelf-clone-morphology.md) compares the 145.462 mm and 16
 ### Matched TCP start for the nominal arm
 
 The [matched-start study](shelf-clone-matched-start.md) uses nominal-arm IK to match the short arm's initial TCP position within 4.481 µm. The policy then issues a command, but the nominal trial fails tracking, torque, stress and stock checks. The prescribed start itself overlaps stock.
+
+### Static start selection for the nominal arm
+
+The [four-seed screen](shelf-clone-start-roster.md) retains the original failed start and three registered alternatives. Only the negative wrist-pitch seed passes all static checks. Its 33.703 mm minimum stock gap and 0.0241 N·m holding margin apply to one pose under a 125 g point load. Preparation and policy execution remain unassessed.

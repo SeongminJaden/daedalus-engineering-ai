@@ -2198,3 +2198,7 @@ The [paired study](shelf-clone-morphology.md) retains design hashes and each arm
 ### Matched-start evidence
 
 The [matched-start record](shelf-clone-matched-start.md) preserves the original common-joint-start abstention and the new position-only initialization. The nominal trial fails its first checkpoint and blocks the remaining sites. No held-out data enter fitting.
+
+### Static start roster evidence
+
+The [start roster](shelf-clone-start-roster.md) binds four solver seeds to the matched-start record and retains rejected criteria and pose hashes. It adds no training examples or rollout results. The selected posture is an exploratory choice on the reused task.
