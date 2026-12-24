@@ -564,4 +564,4 @@ The [bounded static search](nominal-loaded-posture.md) lowers worst-pose demand 
 
 ## Paired episode export
 
-The [detour exporter](detour-episodes.md) packages one passing zero-load nominal episode and two failed 125 g episodes with distinct design references. All three share one evaluation group. The zero-load and loaded nominal cases also change duration.
+The [detour exporter](detour-episodes.md) packages four episodes in one evaluation group. The matched nominal 0/125 g pair changes the route verdict from pass to fail at the same clock. The other comparisons also change timing or design and reference.

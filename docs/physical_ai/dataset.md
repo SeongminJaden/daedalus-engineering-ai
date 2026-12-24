@@ -2141,4 +2141,4 @@ The [loaded nominal posture archive](nominal-loaded-posture.md) retains the rank
 
 ### Detour episode package
 
-The [JSONL and manifest](detour-episodes.md) provide a deterministic three-episode, nine-phase export with six pinned source archives. All rows belong to one reused synthetic evaluation group. Keep the group together when merging data. The frozen clone supplied Cartesian commands, the planner supplied joint shaping, and feedback produced simulated states. This export adds no training data or new inference.
+The [JSONL and manifest](detour-episodes.md) provide a deterministic four-episode, twelve-phase export with seven pinned source archives. All rows belong to one reused synthetic evaluation group. Keep the group together when merging data. The manifest identifies matched and confounded comparisons. The frozen clone supplied Cartesian commands, the planner supplied joint shaping, and feedback produced simulated states. This export adds no training data or new inference.

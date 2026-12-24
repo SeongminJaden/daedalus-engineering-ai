@@ -1,9 +1,10 @@
 {
-  "episode_count": 3,
+  "episode_count": 4,
   "groups": [
     {
       "episodes": [
         "detour-nominal-combined",
+        "detour-combined-payload",
         "detour-loaded-retime",
         "detour-short-loaded"
       ],
@@ -12,10 +13,98 @@
     }
   ],
   "jsonl_file": "embodiment-detour-episodes-v1.jsonl",
-  "jsonl_sha256": "40d5da8e815879065bb9a54b6345bb97e60f39380fd7c657eb4c423521ed6676",
+  "jsonl_sha256": "40d3e3d3b61d6116b27c7a95f1bca237e24da791c05af10a13273d7b65ca56d9",
+  "matched_payload_pair": {
+    "episodes": [
+      "detour-nominal-combined",
+      "detour-combined-payload"
+    ],
+    "equal_fields": [
+      "group_id",
+      "task",
+      "goals_m",
+      "seed_q_rad",
+      "seed_qd_rad_s",
+      "design_sha256",
+      "reference_sha256",
+      "policy_sha256",
+      "command_sha256",
+      "control_hz",
+      "plant_hz",
+      "periods",
+      "deadlines_s",
+      "limits"
+    ],
+    "intervention": "known TCP point mass in controller, plant and beam",
+    "pair_id": "9a851a3996ab9b36ab0c6efcc8cee68751ccb0a774d5a03b497af3dcda07edc8",
+    "payloads_kg": [
+      0,
+      0.125
+    ],
+    "reference_clock_sha256": "4ce0b49a6726aa0d9d1bbd38c159c1cb2d6bb264db01f59223a09d0af0d0cc9e",
+    "source_sha256": [
+      "ad57d6e15c68c74031e80e74926454294d41a35e9ec5859175d01f2fe05dd770",
+      "394838d553040e05a3ac62bcea6a5bdcc21c9fb7a33eec12925b05f483a50b2f"
+    ]
+  },
+  "other_comparisons": [
+    {
+      "changes": [
+        "payload",
+        "first_leg_clock"
+      ],
+      "episodes": [
+        "detour-nominal-combined",
+        "detour-loaded-retime"
+      ]
+    },
+    {
+      "changes": [
+        "payload",
+        "first_leg_clock",
+        "design",
+        "joint_reference"
+      ],
+      "episodes": [
+        "detour-nominal-combined",
+        "detour-short-loaded"
+      ]
+    },
+    {
+      "changes": [
+        "first_leg_clock"
+      ],
+      "episodes": [
+        "detour-combined-payload",
+        "detour-loaded-retime"
+      ]
+    },
+    {
+      "changes": [
+        "first_leg_clock",
+        "design",
+        "joint_reference"
+      ],
+      "episodes": [
+        "detour-combined-payload",
+        "detour-short-loaded"
+      ]
+    },
+    {
+      "changes": [
+        "design",
+        "joint_reference"
+      ],
+      "episodes": [
+        "detour-loaded-retime",
+        "detour-short-loaded"
+      ]
+    }
+  ],
   "role": "one reused synthetic task and seed; evaluation only",
   "schema": "daedalus.detour_episode_manifest.v1",
   "sources": {
+    "embodiment-detour-combined-payload-v1.json": "394838d553040e05a3ac62bcea6a5bdcc21c9fb7a33eec12925b05f483a50b2f",
     "embodiment-detour-loaded-retime-v1.json": "adb4a8514b346acfc9f43bba92cb6fb94f108ba3d17401bbe84992eb99bb6ebf",
     "embodiment-detour-nominal-combined-v1.json": "ad57d6e15c68c74031e80e74926454294d41a35e9ec5859175d01f2fe05dd770",
     "embodiment-detour-nominal-retarget-v1.json": "ffe4344869f7234cd301286870bb4a1f0dff2b78fab214e544ba995e800ad40f",

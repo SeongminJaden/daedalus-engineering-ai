@@ -20592,3 +20592,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All episodes share one task/seed evaluation group. The nominal comparison changes payload and duration together. No new inference, training or simulation was performed.
 - Three focused tests passed, including source tamper, reference substitution, split relabeling and duplicate rejection. JSONL SHA-256 `40d5da8e815879065bb9a54b6345bb97e60f39380fd7c657eb4c423521ed6676`; manifest SHA-256 `cdf7719aabcb8239da162b1d7dc3a6c74d6605e3676bd5b4eed592f3f18700c5`.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Matched payload episode pair
+
+- Extended the source-pinned export to four episodes and twelve phase records from seven archives. The added nominal 125 g case matches the zero-load design, policy, reference, limits, goals, initial state and clock.
+- At the same 3.125 s first deadline, the loaded case failed with 11 clipped updates, 129.519 kPa peak stress and 0.5531 µm displacement. The zero-load case passed at 94.566 kPa and 0.3811 µm.
+- The manifest identifies changed factors for all six pairings. All rows remain in one reused task/seed evaluation group. Four tests and byte-exact validation passed. JSONL SHA-256 `40d3e3d3b61d6116b27c7a95f1bca237e24da791c05af10a13273d7b65ca56d9`; manifest SHA-256 `3506b884f8b26ed6c1aba09fc375434f62097310c274401d3848e0fdc4568980`.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
