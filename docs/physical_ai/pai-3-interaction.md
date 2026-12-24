@@ -905,3 +905,7 @@ The [first-origin trial](arch-residual-execution.md) evaluates the adapted comma
 ### Collision-aware arch start
 
 The [start roster](arch-residual-start-roster.md) selects a statically clear pose before first-leg execution. The adapted branch passes all 170 sampled stock-pair checks. The baseline abstains. Continuous clearance and preparation remain unassessed.
+
+### Sequential arch stock checks
+
+The [arch sequence](arch-residual-sequence.md) passes 510 sampled nonadjacent stock-pair checks across three adapted legs. The minimum gap was 52.002 mm. The prescribed start and finite samples leave preparation and swept clearance unassessed.

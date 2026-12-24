@@ -2250,3 +2250,7 @@ The [arch trial](arch-residual-execution.md) retains requests, model hashes, ini
 ### Arch start selection evidence
 
 The [start roster](arch-residual-start-roster.md) retains all four IK seeds, loaded static checks, CAD pairs and first-leg outcomes. The selection uses only static criteria. The reused held-out origin is not training data.
+
+### Sequential arch evidence
+
+The [arch sequence](arch-residual-sequence.md) preserves achieved-state requests, model hashes, trace hashes and blocked baseline successors. This is one reused held-out synthetic origin, with no training or hardware observations.

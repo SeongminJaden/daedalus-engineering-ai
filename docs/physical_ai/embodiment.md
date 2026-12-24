@@ -5402,3 +5402,7 @@ The [first-origin trial](arch-residual-execution.md) connects the frozen residua
 ### Collision-aware arch start
 
 The [four-seed start roster](arch-residual-start-roster.md) finds two statically eligible short-arm postures at the first arch origin. From the selected prescribed rest state, the adapted policy passes the first sampled leg at 0.235 mm. The baseline abstains. Preparation and later legs remain unassessed.
+
+### Sequential adapted arch execution
+
+The [three-leg trial](arch-residual-sequence.md) carries achieved joint state and reference through the selected start. Adapted errors were 0.235, 0.289 and 0.401 mm, with no clips and all sampled stock checks passing. The baseline abstained. Preparation and continuous clearance remain unassessed.

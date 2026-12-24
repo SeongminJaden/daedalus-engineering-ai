@@ -20873,3 +20873,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 170 sampled stock-pair checks passed. Preparation motion, continuous clearance and subsequent legs remain unassessed.
 - Two focused tests passed and byte-exact regeneration was verified. Archive SHA-256 `5fda28954f93742525e35a1b43ec065b27352a40e6a4f34644d39aae99b199ec`.
 - WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Sequential adapted arch execution
+
+- From the selected static wrist-pitch posture, ran the unchanged baseline and residual policies on all three arch goals with 125 g payload. The first leg exactly reproduced the pinned start-roster result.
+- The baseline abstained and its successors stayed blocked. The adapted branch passed at 0.5, 1.0 and 1.5 s with 0.235, 0.289 and 0.401 mm goal errors, carrying achieved joint position, velocity and reference state.
+- Peak requested torque was 3.602 N·m, stress 87.035 kPa and displacement 0.266 µm. No clips or travel stops occurred. All 510 sampled stock-pair checks passed, with 52.002 mm minimum gap.
+- Two focused tests passed and byte-exact regeneration was verified. Archive SHA-256 `f2d64db49dd475beab96768ce1e3fc52932e77f50089e3b07831b9c9d8ca89bb`.
+- This covers one reused synthetic origin from a prescribed start. Preparation motion, continuous clearance and hardware remain unassessed.
+- WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

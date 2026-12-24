@@ -2528,3 +2528,7 @@ The [loaded arch trial](arch-residual-execution.md) compares frozen and adapted 
 ### Adapted command from a static pass
 
 The [arch roster](arch-residual-start-roster.md) tests the frozen residual from a selected statically eligible start. It passes the first simulated leg under the loaded screens. The baseline abstains and later legs remain unassessed.
+
+### Sequential residual execution
+
+The [arch sequence](arch-residual-sequence.md) loads the frozen residual and carries actual state and reference across three goals. All adapted checkpoints pass sampled limits. The original baseline abstains at entry.
