@@ -535,3 +535,9 @@ WEB issue 12 (Job 388 open-surface volume) was marked Resolved on 2026-12-22. GR
 ## Read-only review — 24 December 2026
 
 The authenticated job list still shows #771, #731 and #646 as drafts. The issue list contains 19 reports, with the draft-restoration, 3DGS Editor and preflight reports still New. No new fix or quote was verified. Keep the existing reports open for a controlled retest after a relevant change. No upload or optimizer run was started.
+
+## Free converter and WebGL context check — 24 December 2026
+
+The Greneta OBJ converter displayed Free for the existing uploaded `complex-workcell-002` GLB. After Run, the page showed “Something went wrong” and the browser log recorded “Error creating WebGL context.” No converted output appeared. The local source reference is SHA-256 `e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032` and 3,344,668 bytes. The UI showed the matching name and rounded size, with no server-side hash exposed.
+
+After resetting the converter, selecting the smaller existing `workcell-reuse-001` GLB produced the same context error before Run. Its local reference hash is `ea5627500f0730ccdfc96921884e799edd52396a2098e110090acc2851062e75`. The control did not reach conversion. The error resembles the earlier free Analyze failure and may share a cause with the open 3DGS Editor report. No additional issue was filed pending evidence of a distinct mechanism. The displayed balance was unchanged and no new job was verified.

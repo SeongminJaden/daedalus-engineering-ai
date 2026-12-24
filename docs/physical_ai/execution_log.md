@@ -20141,3 +20141,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Five illustrative scenarios retain two nominal 300 ms options across all limits, reject eight and leave two short-arm IK options unassessed. Only nominal copied commands are nondominated. All scenarios reuse one synthetic development trajectory. Small differences in modeled demand have no established hardware significance.
 - Nine focused tests passed. The regenerated decision report matches SHA-256 `34d9a7b84946db857d5b8eeb4d44500ec5b2ed948bdcd3d55d38f8ae48b6b28b`. Duration source SHA-256 `f8c1f0a091d4143b0c612d739faf48193d95e23fbac4e4d66a39cd1bb3968c52`.
 - Read-only WEB review confirmed the same three draft jobs and 19 issue reports. No new fix or quote was verified. The Desktop download page still requires host approval, and the filtered approval-mail search had no new result. The public requirements table and summary differ on recommended hardware. No upload, optimizer run or cloud operation was started.
+
+## 2026-12-24 — Common-seed frozen-policy target coverage
+
+- Added a fixed three-station task across short, nominal and long forearms. All nine clone requests abstain at the unchanged displacement support gate. The paired gain-one teacher reaches six goals, with three outside the conservative reach bound.
+- The same initial joint angles and position-IK settings are used for both command sources. An isolated in-domain control verifies frozen inference and IK. No endpoint accuracy is assigned to abstentions. This is static development evidence.
+- Three focused tests passed. Task SHA-256 `c2ec966398f2afa2ae9087fa47243022d34887a5481c0c517c60927f777eeba4`. Report SHA-256 `694fdfda40c381d1b1f52d178c2e2b8e0b272f041d962c9ec0b947e116e9bbaa`.
+- The free WEB OBJ conversion on the existing high-detail workcell failed with a WebGL context error. A smaller existing control failed during selection before Run. No output appeared, and the credit display was unchanged. The same error was observed previously in free Analyze, so no duplicate issue was filed. See the [WEB evidence index](web-report-index.md).
+- No new APP approval mail or new job was verified. The Desktop guide still requires host approval. No cloud operation was started.

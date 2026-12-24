@@ -45,6 +45,8 @@ The [duration-aware decision screen](docs/physical_ai/joint-demo-duration-decisi
 
 A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenarios.md) requires the same design, command mode and duration to pass every declared limit scenario. In the example, two nominal 300 ms options pass, eight fail and two remain unassessed. Copied commands are the only nondominated option under the modeled objectives. The scenarios share one synthetic trajectory.
 
+The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
+
 The [paired design screen](docs/physical_ai/joint-demo-servo-decision.md) combines sampled goal passes, torque, beam demand and stock clearance. Requiring separation of all stock pairs rejects every design. With adjacent interfaces explicitly excluded, short and nominal are nondominated under the example limits. Neither has verified hardware feasibility.
 
 A paired timed-pose study adds a 3.5 mm forearm wall between the 3 and 4 mm designs. At fixed forearm length and 0/250 g payload, it is nondominated among these three gauges: it lowers shoulder torque versus 4 mm and lowers sampled stress and tip deflection versus 3 mm. This is a discrete simulated trade-off, not structural qualification. See the [methods and archive](docs/physical_ai/embodiment.md#intermediate-forearm-wall-thickness-on-the-timed-task).
