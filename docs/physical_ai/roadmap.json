@@ -8,7 +8,7 @@
       "path": "pai-0-baseline.md",
       "status": "in_progress",
       "depends_on": [],
-      "summary": "Compare frozen joint commands with position-only inverse kinematics on three arm geometries. Preserve reach exclusions and joint-limit controls. A permission-gated 50 ms synthetic servo baseline passes the 1 mm sampled-goal screen at 0/4, 2/4 and 0/4 knots across short, nominal and long forearms. A hash-pinned CAD audit finds positive gaps for all 120 nonadjacent stock pairs across the 12 achieved knots, alongside wrist-roll/wrist-pitch overlap at every knot. Learned-policy, swept-motion, hardware-clearance, actuator-rating and material-allowable evidence remain open."
+      "summary": "Compare frozen joint commands with position-only inverse kinematics on three arm geometries. Preserve reach exclusions and joint-limit controls. A permission-gated 50 ms synthetic servo baseline passes the 1 mm sampled-goal screen at 0/4, 2/4 and 0/4 knots across short, nominal and long forearms. Hash-pinned CAD checks report positive gaps for all 120 nonadjacent pairs at achieved knots and all 900 sampled joint-linear interior occurrences; the adjacent wrist-roll/wrist-pitch stock overlaps throughout. The interior grid is not continuous clearance or actual plant motion. Learned-policy, swept-motion, hardware-clearance, actuator-rating and material-allowable evidence remain open."
     },
     {
       "id": "PAI-1",

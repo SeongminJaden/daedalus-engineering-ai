@@ -24,6 +24,8 @@ At a 1 mm sampled-goal threshold, short/nominal/long designs pass 0/4, 2/4 and 0
 
 The [hash-pinned stock audit](joint-demo-servo-stock.md) uses the twelve achieved states from that servo report and evaluates all fifteen pairings of six hollow stock solids at each state. All 120 nonadjacent checks have positive gaps; the smallest is 63.67635807 mm between base column and forearm. Wrist-roll and wrist-pitch stock intersect at all twelve states. The three rejected elbow commands retain null CAD outcomes. This finite-state screen does not certify swept motion, mounting hardware, cables, fixtures or physical assembly clearance.
 
+The [joint-linear interior follow-up](joint-demo-servo-stock-interiors.md) adds ten evenly spaced positions to each valid consecutive achieved-knot interval without rerunning the servo. Across 90 interior occurrences, all 900 nonadjacent pair checks have positive gaps. The wrist-roll/wrist-pitch pair overlaps throughout. Sixty occurrences are newly placed moving-interval states; ten stationary occurrences per arm reuse the exact first-knot measurement. This is finite interpolation evidence only: it does not recover intermediate plant states or establish continuous swept clearance.
+
 ## Question
 
 Can a designer use demonstrations and a pretrained manipulation policy to choose a robot that meets the task requirements with less policy adaptation? The primary comparison is held-out task completion at a fixed adaptation budget among mechanically feasible designs. We will also measure how much adaptation is required to reach a prespecified success threshold.

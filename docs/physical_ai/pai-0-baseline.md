@@ -16,6 +16,8 @@ A separately authorized synthetic development sequence is evaluated with a match
 
 The [paired CAD follow-up](joint-demo-servo-stock.md) evaluates the twelve achieved knots without rerunning the servo. All 120 nonadjacent stock pairs have positive gaps (minimum 63.67635807 mm); wrist-roll and wrist-pitch stock overlap at every knot. The rejected elbow commands have no achieved geometry. Swept paths and attached hardware are not assessed.
 
+The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates ten configurations in each valid achieved-knot interval. All 900 nonadjacent interior-pair occurrences have positive gaps. This grid does not bound continuous motion or reconstruct the plant trajectory; adjacent wrist-stock overlap remains present.
+
 ## Existing implementation to reuse
 
 - [`core/part_dataset/engine.py`](../../core/part_dataset/engine.py)
