@@ -2150,3 +2150,7 @@ The [observed choice report](detour-observed-choice.md) verifies the source-pinn
 ### Schedule decision consumer
 
 The [timing decision report](site-timing-decision.md) pins both source archives and checks design, task, controller and reference parity before screening. The three runs share a single task. Unknown budgets and measurements remain unassessed.
+
+### Transfer evidence
+
+The [shelf transfer](site-fold-shelf-transfer.md) pins the registered task and prior schedule. The target is from a previously studied held-out family. The experiment uses direct IK and an authored fold, with no policy fitting or blind generalization claim.

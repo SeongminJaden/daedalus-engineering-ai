@@ -20662,3 +20662,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Only the 3 s fold qualifies at the 3 s / 50 N²·m²·s example bounds. No run qualifies at 2 s or at the 40 N²·m²·s effort bound. The 3 s route remains 62.223 mm from the goal at 2 s.
 - Three focused tests passed, including threshold equality, missing evidence and source tampering. Report SHA-256 `28c669c7cc9973ede6ae370ea0b855277fd0ecea23cb5eeb1c6eb5641140a331`. No new simulation was performed.
 - WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Fixed protocol on a shelf target
+
+- Selected the first registered shelf-lift target (480, 170, −40) mm before IK. Retained the short arm, 125 g point load, physical start, 3 s schedule and fixed wrist-fold rule.
+- Matched direct and folded simulations ended 16.869 and 0.824 mm from the target. The direct path clipped 51/96 updates; the fold clipped none.
+- Peak requested torque was 4.459 and 3.957 N·m. Peak root stress was 96.823 and 95.040 kPa. Both passed sampled stock and beam checks.
+- Two focused tests passed, including FK, beam and CAD witnesses. Archive SHA-256 `51d16f81b9e33993d0ae1c8b75139db9bfb8cfa340c21bead0d2fe41ce7c1409`.
+- This is one reused shelf-family target, with IK and an authored fold. No learned policy, full shelf route or hardware was evaluated.
+- WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

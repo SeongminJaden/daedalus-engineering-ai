@@ -877,3 +877,7 @@ The [timed replay](detour-site-via-timed.md) uses matched rest-to-rest reference
 ### Fixed retiming comparison
 
 The [retiming replay](detour-site-fold-retime.md) preserves the wrist-fold geometry and controller while increasing both durations by 50%. The 3 s candidate passes the stated sampled checks at its revised deadline. It misses the original deadline and accumulates more squared applied torque. No continuous clearance or hardware qualification is established.
+
+### Shelf-target transfer
+
+The [shelf transfer](site-fold-shelf-transfer.md) evaluates one target from a separate registered task family with the same start, load, controller and schedule. Both paths pass the sampled beam and stock checks. Only the fold meets the accuracy and no-clipping criteria. The full shelf route remains untested.

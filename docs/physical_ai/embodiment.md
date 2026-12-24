@@ -5302,3 +5302,7 @@ The [3 s replay](detour-site-fold-retime.md) scales both segments of the same lo
 ### Schedule decision from observed runs
 
 The [decision consumer](site-timing-decision.md) verifies the source traces and screens three recorded schedules against explicit deadline, effort and physical limits. The 3 s fold qualifies at the documented bounds. A 2 s deadline or tighter effort budget leaves no eligible schedule.
+
+### Transfer to a shelf target
+
+The [shelf transfer](site-fold-shelf-transfer.md) applies the fixed short-arm fold and 3 s schedule to one previously registered shelf target. It reaches 0.824 mm without clipping, versus 16.869 mm and 51 clips for the matched direct approach. The reference comes from IK and an authored fold.

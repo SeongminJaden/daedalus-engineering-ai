@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [shelf-target transfer](docs/physical_ai/site-fold-shelf-transfer.md) applies the fixed 3 s wrist fold to one registered target in a separate task family. It reaches 0.824 mm without clipping; the matched direct path misses by 16.869 mm.
+
 A [schedule decision consumer](docs/physical_ai/site-timing-decision.md) screens the three observed runs against explicit deadline, effort and feasibility bounds. Only the 3 s fold qualifies at 50 N²·m²·s; none qualify at 2 s or a 40 N²·m²·s budget.
 
 A [fixed retiming trial](docs/physical_ai/detour-site-fold-retime.md) meets the 1 mm target at a revised 3 s deadline without clipping. It misses the original 2 s deadline and increases integrated squared torque.
