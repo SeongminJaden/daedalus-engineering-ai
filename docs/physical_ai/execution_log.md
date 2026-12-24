@@ -20289,3 +20289,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All six runs passed at 625 ms, compared with five at 500 ms. The +0.5 mm first-goal error fell from 1.011161 to 0.725085 mm. Peak sampled stress and displacement were 75.169 kPa and 0.2339 µm. No run clipped or stopped.
 - The 625 ms schedule is the shortest passing choice among the two tested schedules. The mitigation was selected after observing the failure, and intermediate lengths and durations remain untested. Three focused tests passed. Report SHA-256 `75279e83c7bb136b3ccda658683a7bca6123746f024caeb50c61109569a7ef67`.
 - The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Nominal calibration on perturbed forearms
+
+- Compared matched planning and control with nominal-geometry IK and inverse dynamics on the same actual plants at −0.5, 0 and +0.5 mm. Policy observations and commands remain paired with actual geometry. The seed, 625 ms schedule, controller clock and limits are unchanged.
+- Matched calibration passed 6/6; nominal planning and control passed 3/6. At −0.5 mm, errors were 1.877512 and 1.710580 mm. At +0.5 mm they were 0.989472 and 1.005575 mm. The zero-offset controls passed.
+- All runs completed without clipping or stops and met the sampled structural limits. Changing both IK and controller calibration together leaves their separate effects unresolved. Exact actual FK observations are assumed.
+- Three focused tests passed. Report SHA-256 `976a58cc66d2d9dba399fb4fc59c6ff936d82a99fe8c1b9a865ec0801d1af58d`.
+- The WEB session remains expired. Public tester guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.

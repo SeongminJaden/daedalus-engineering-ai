@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+A [calibration mismatch study](docs/physical_ai/short-length-calibration.md) finds that nominal planning and control pass only three of six cases on perturbed arms, versus six with matched geometry. Both zero-offset controls pass.
+
 A [schedule mitigation](docs/physical_ai/short-length-schedule.md) extends execution to 625 ms. All six sampled length/goal cases pass, versus five at 500 ms. The mitigation was selected after observing the failure.
 
 The [forearm-length transfer](docs/physical_ai/short-length-transfer.md) tests the frozen short-arm policy at ±0.5 mm. The +0.5 mm assembly misses the first goal at 1.0112 mm, removing it from the two-goal eligible set.

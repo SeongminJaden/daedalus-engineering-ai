@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [calibration study](short-length-calibration.md) pairs matched and nominal-model planning on the same actual plant and policy observation. Preserve planner and plant identities separately.
+
 The [schedule mitigation](short-length-schedule.md) preserves paired 500/625 ms outcomes for each geometry and goal. Keep the post-failure schedule choice marked exploratory.
 
 The [length transfer](short-length-transfer.md) pairs nominal and perturbed assemblies with the same frozen policy and goals. Preserve both the training-design and execution-design hashes and the actual FK observation.
