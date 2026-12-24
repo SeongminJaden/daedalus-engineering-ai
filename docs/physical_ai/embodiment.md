@@ -5178,3 +5178,7 @@ The [achieved-state audit](sequential-achieved-stock.md) places the taller-base 
 ### Interference at controller ticks
 
 The [tick audit](sequential-tick-stock.md) checks 41 achieved states on the short lateral route. Eight contain base–forearm overlap despite clear endpoints. Contact onset and release between ticks remain unknown.
+
+### Midpoint detour screening
+
+The [detour screen](sequential-waypoint-detour.md) checks four shoulder or elbow midpoint offsets on the short lateral route. All retain sampled overlap. These joint-linear paths use saved IK endpoints and do not represent simulated motion.

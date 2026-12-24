@@ -473,3 +473,7 @@ The [new achieved-state audit](sequential-achieved-stock.md) checks the taller b
 ## Clearance between waypoints
 
 The [controller-tick audit](sequential-tick-stock.md) finds base–forearm overlap at eight saved ticks on the short lateral route. Both endpoints clear, but the intervening samples reject a route-level clearance claim. Continuous clearance remains unassessed.
+
+## Bounded waypoint repair attempt
+
+The [midpoint screen](sequential-waypoint-detour.md) rejects four candidate offsets. Elbow −0.25 rad lowers peak sampled common volume to 432.35 mm³ but still overlaps. No candidate advances to dynamics.

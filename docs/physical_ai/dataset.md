@@ -2094,3 +2094,5 @@ The [base dynamics replay](sequential-base-dynamics.md) preserves donor and cand
 The [achieved-stock archive](sequential-achieved-stock.md) links the taller-base controller traces to finite-knot CAD measurements. The missed nominal deadline has a candidate state but no archived original-base counterpart. The blocked suffix remains unplaced.
 
 The [controller-tick CAD archive](sequential-tick-stock.md) pairs 410 nonadjacent measurements with source trace hashes. The shared waypoint is counted once. Preserve the route split and avoid treating ticks as independent episodes.
+
+The [detour screen](sequential-waypoint-detour.md) records candidate joint-linear path fractions and CAD pair labels. These are geometric planning samples, not controller ticks or executed episodes.

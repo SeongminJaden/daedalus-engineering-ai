@@ -20417,3 +20417,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Peak sampled base–forearm common volume was 1,387.03415 mm³ at 0.31250 s. All 30 endpoint measurements reproduced the earlier audit. The shared waypoint was counted once.
 - Four focused tests passed, including independent CAD volume verification. Archive SHA-256 `7efcba0e42deee1044fae2152769fb96bd4fdc9964c2158345b836eff419ee48`. Contact onset and release between ticks remain unknown.
 - WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Joint-waypoint detour screen
+
+- Screened four fixed shoulder/elbow midpoint offsets with saved IK endpoints and 33 joint-linear poses per candidate. All four retain sampled nonadjacent overlap.
+- Shoulder −0.25 rad reduced overlaps to two sampled poses. Elbow −0.25 rad had the smallest peak common volume, 432.35 mm³, with four overlaps. None advanced to dynamics.
+- Four focused tests passed. Archive SHA-256 `fc19a796757e4d7e9d603dea056a5c525013e32bf3373fd108a16d3fd69ee7b6`. Geometric path fractions differ from the earlier controller clock.
+- WEB session remains expired. Public guidance and approval mail were reviewed without a new APP approval. No upload, charge or cloud operation was started.
