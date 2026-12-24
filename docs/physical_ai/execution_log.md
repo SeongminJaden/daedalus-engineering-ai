@@ -19923,3 +19923,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All 28 local neighborhoods retain positive gaps for all ten nonadjacent pairs. The smallest is 0.315465 mm on the nominal elbow detour to `x-6_z+0`, at 298/512 of leg one. Short-arm minimums are 1.961964 mm (shoulder) and 0.412433 mm (elbow); nominal minimums are 2.119473 mm and 0.315465 mm. These are local refinements only; other route regions remain at their 65-point source grid.
 - Three focused tests passed, including exact control reuse and independent B-rep checks for the new worst case on both arms. Archive SHA-256: `165dac3834ff5b1aaabe6e480ba11c63d6d355e1987b285c71eb4bd70fc023b1`. No continuous clearance or physical claim.
 - AeroPyle issue list remains at 19 with no new replies; balance 231 Monthly/0 Accumulated. No quote, upload or job. APP approval remains unverified; no service/cloud spend and 100-credit reserve intact.
+
+
+## 2026-12-24 — Route-wide sampling of the tightest waypoint detour
+
+- Extended the nominal elbow −0.25 rad detour to `x-6_z+0` across both legs at 257 uniform samples per leg. Reused 130 coarse and six local poses and evaluated 378 new CAD poses. All 5,140 nonadjacent stock-pair observations have positive gaps; the minimum is 0.31546486 mm between base-column and forearm at 149/256 of leg one. Leg two's minimum is 46.34855456 mm.
+- Adjacent outcomes are retained separately: 1,148 positive-volume overlaps, 1,028 touching/unresolved, and 394 positive gaps. Discrete rigid-stock samples do not establish inter-sample clearance, dynamic or policy feasibility, or physical behavior.
+- Three focused tests passed, including independent CAD checks inside and outside the earlier refinement window. Archive SHA-256: `34a6b13dc92da61dd6cedd9b0fb9a33c7be52c8125a3431df2a4d2a322bb26c0`.
+- AeroPyle remains at 231 Monthly/0 Accumulated. Existing jobs have no quote and issue reports have no new replies. APP approval remains unverified; no upload, job, debit or pending charge occurred. APP reserve 100, verified APP spend 0.
