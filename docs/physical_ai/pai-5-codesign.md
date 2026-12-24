@@ -465,3 +465,7 @@ The [base repair screen](sequential-base-repair.md) compares 90 × 90 and 90 × 
 ## Dynamics replay on the changed base
 
 The [taller-base replay](sequential-base-dynamics.md) uses candidate inertia in the matched controller and plant while retaining donor policy identity. The short arm passes both routes and nominal misses one. Clearance of the newly achieved states remains open.
+
+## Clearance of revalidated candidate states
+
+The [new achieved-state audit](sequential-achieved-stock.md) checks the taller base on its own simulated states. The short lateral route clears at endpoints, but both raise-and-return routes retain overlaps. Neither design passes every recorded knot.

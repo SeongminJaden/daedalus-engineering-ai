@@ -2090,3 +2090,5 @@ The [matched-policy stock audit](sequential-matched-stock.md) links CAD pair mea
 The [base repair audit](sequential-base-repair.md) preserves baseline state IDs, candidate design hashes and paired CAD results. These are saved-pose geometry comparisons; candidate dynamics require new simulation.
 
 The [base dynamics replay](sequential-base-dynamics.md) preserves donor and candidate identities, candidate achieved states, commands and blocked suffixes. Do not reuse the earlier saved-pose CAD results as clearance labels for the new trajectory.
+
+The [achieved-stock archive](sequential-achieved-stock.md) links the taller-base controller traces to finite-knot CAD measurements. The missed nominal deadline has a candidate state but no archived original-base counterpart. The blocked suffix remains unplaced.

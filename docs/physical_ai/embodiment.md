@@ -5170,3 +5170,7 @@ The [90 × 150 mm candidate](sequential-base-repair.md) removes the short-arm la
 ### Dynamics on the taller base
 
 The [replay](sequential-base-dynamics.md) uses the changed base inertia in the controller and plant with the original frozen donor policies. All task and sampled beam verdicts match the original base. New achieved-state clearance remains unassessed.
+
+### Clearance after the changed-base replay
+
+The [achieved-state audit](sequential-achieved-stock.md) places the taller-base design at its newly simulated starts and endpoints, including a missed deadline. Four nonadjacent overlaps remain. No swept clearance is established.
