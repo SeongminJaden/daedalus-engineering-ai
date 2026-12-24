@@ -25,6 +25,8 @@ structural analysis and CAD export. Simulation datasets support design
 comparisons and regression tests. The Engineering Brain records the evidence
 behind each result.
 
+A versioned [joint-position demonstration reader](docs/physical_ai/joint-demo-method.md) now verifies file and content hashes, provenance declarations, named joint ordering, units, timestamps and whole-trajectory split before projecting each authored sample onto paired forearm variants. The four-row synthetic fixture yields nine valid FK projections and retains three out-of-limit controls. It is a discrete kinematic replay, not a learned policy, physical demonstration or dynamic tracking result.
+
 A paired timed-pose study adds a 3.5 mm forearm wall between the 3 and 4 mm designs. At fixed forearm length and 0/250 g payload, it is nondominated among these three gauges: it lowers shoulder torque versus 4 mm and lowers sampled stress and tip deflection versus 3 mm. This is a discrete simulated trade-off, not structural qualification. See the [methods and archive](docs/physical_ai/embodiment.md#intermediate-forearm-wall-thickness-on-the-timed-task).
 
 An assumed ±0.10 mm wall variation around the 3.5 mm design keeps all three sampled gauges nondominated at fixed arm length and payload: thinner walls lower shoulder torque while thicker walls lower sampled stress and bending. The tolerance is a sensitivity assumption, not a measured manufacturing distribution. See the [wall tolerance study](docs/physical_ai/embodiment.md#assumed-forearm-wall-manufacturing-variation).

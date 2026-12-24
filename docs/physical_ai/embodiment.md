@@ -2,6 +2,12 @@
 
 Research protocol · 18 December 2026 · [Roadmap](README.md) · [Pilot records](embodiment-pilot-v1.jsonl)
 
+## Named-joint demonstration ingestion v1
+
+The [reader](../../projects/manipulator/embodiment_joint_demo.py) accepts one hash-pinned `daedalus.joint_trajectory_demo.v1` file and checks its content digest, declared provenance and permitted use, reference design, six named joint columns, radian/second units, expected whole-trajectory split and strictly increasing finite timestamps. It reorders columns by joint name, then applies each accepted position sample to the reference arm and forearm variants at −20/0/+20 mm. Every sample retains one pair ID across all design hashes. Out-of-range commands remain present with a null TCP and the offending joints; malformed input yields a rejection receipt with no projection rows.
+
+The original four-sample synthetic fixture produces nine valid forward-kinematic projections and three repeated elbow-limit controls. At accepted timestamps, the short/long TCP separation is 40 mm. Focused tests cover deterministic pairing, reordered columns, split grouping, digest mismatch, malformed provenance and invalid samples. This is authored discrete kinematic evidence only: no learned or frozen policy, physical trajectory, interpolation, dynamic response or hardware is involved. See the [fixture](embodiment-joint-demo-fixture-v1.json) and [method](joint-demo-method.md).
+
 ## Question
 
 Can a designer use demonstrations and a pretrained manipulation policy to choose a robot that meets the task requirements with less policy adaptation? The primary comparison is held-out task completion at a fixed adaptation budget among mechanically feasible designs. We will also measure how much adaptation is required to reach a prespecified success threshold.

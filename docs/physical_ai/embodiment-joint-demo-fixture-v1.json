@@ -1,0 +1,74 @@
+{
+  "schema": "daedalus.joint_trajectory_demo.v1",
+  "demo_id": "authored-joint-pair-001",
+  "split": "development",
+  "units": {
+    "position": "rad",
+    "time": "s"
+  },
+  "joint_names": [
+    "j1_base_yaw",
+    "j2_shoulder",
+    "j3_elbow",
+    "j4_wrist_roll",
+    "j5_wrist_pitch",
+    "j6_tool_roll"
+  ],
+  "reference_design_sha256": "d5a90e5189d456d7e64154b36f882157723ce2cc2e9d4a029ac625fdb7b3d1dd",
+  "provenance": {
+    "kind": "synthetic",
+    "creator": "Daedalus Engineering AI",
+    "source": "Original four-row numeric fixture authored for this test",
+    "permission_basis": "Project-authored fixture authorized for paired kinematic replay"
+  },
+  "permitted_use": [
+    "paired_kinematic_replay"
+  ],
+  "samples": [
+    {
+      "t": 0,
+      "q": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "t": 0.05,
+      "q": [
+        0.1,
+        -0.15,
+        0.2,
+        0,
+        0.05,
+        0
+      ]
+    },
+    {
+      "t": 0.1,
+      "q": [
+        0.15,
+        -0.2,
+        0.25,
+        -0.05,
+        0.1,
+        0.02
+      ]
+    },
+    {
+      "t": 0.15,
+      "q": [
+        0,
+        0,
+        4,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "content_sha256": "f9cdc583537fb13293b63fcb0bc768b790beff4b36b5edeb364089162dad71ff"
+}

@@ -20063,3 +20063,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added an offline utility that requires explicit lower and upper bounds for length, height, width and wall. It creates all-low, nominal and all-high STEP variants in a new output directory and reimports each through the CAD kernel to check frame bounds, cavity loops, four individual wall measures, volume and mass. The source blank is hash-pinned and kept read-only.
 - An asymmetric example interval (149–152 mm length, 149–151.5 mm height, 89.5–91 mm width, 4.8–5.3 mm wall) produced 0.884030/0.931500/1.008821 kg. The closed-cavity control is refused before output creation. These are caller-selected deterministic scenarios, not manufacturing tolerance claims or assembly-level predictions.
 - Eleven focused regressions passed in 4.32 s, including the preceding base-blank CAD checks. WEB/APP read-only review found no new issue replies or quoted drafts; the desktop guide still requires explicit APP access. No beta job, upload, cloud operation or credit debit occurred.
+
+
+## 2026-12-24 — Named-joint demonstration ingestion
+
+- Added `daedalus.joint_trajectory_demo.v1`, a single-file reader that checks independent source bytes and embedded content hashes, provenance/use declarations, reference-design identity, six named columns, radian/second units, finite increasing timestamps and the caller-specified trajectory split. It canonicalizes columns by joint name and pairs each accepted sample across three forearm lengths.
+- The original authored four-sample synthetic fixture yields nine forward-kinematic projections and preserves three out-of-limit elbow controls as explicit paired failures. The valid short/long TCP projections differ by 40 mm at each accepted timestamp. The receipt does not claim a learned policy, physical demonstration, interpolated trajectory, dynamics or hardware result.
+- Ten focused regressions passed. The fixture SHA-256 is `79e1d17ef4cffde70a1f104652c4d5b13fc1166a4487d7e53b72f36fd7ccf1ac`; the deterministic CLI receipt SHA-256 is `d12a63b25b722d309ab432680a73b91874b60834116fa19f2a05dd4dbfdb64da`.
+- AeroPyle review: issue reports remain 19 with no new replies. Job #731 and the separate #646 draft remain unquoted; no run was started. APP eligibility/approval remains unverified. No service or cloud operation occurred.

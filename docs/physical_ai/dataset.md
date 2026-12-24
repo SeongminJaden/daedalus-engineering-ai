@@ -12,6 +12,10 @@ The [route-stock archive](embodiment-pose-route-stock-v1.json) links the same po
 
 The [matched couple archive](embodiment-route-couple-drift-v1.json) pairs position-only and fixed-orientation IK postures at the same three accepted targets under one authored target-frame 1 N·m pure couple. The [wall-gauge design archive](embodiment-route-couple-wall-v1.json) derives six 2/3/4 mm section variants from those frozen arm designs and retains per-knot loads, response, stress and design hashes. These are paired static model observations, not new episodes or material-qualified labels; keep all gauges and both postures grouped with their source task when splitting.
 
+## Named-joint command demonstrations
+
+The [versioned reader and fixture](joint-demo-method.md) define `daedalus.joint_trajectory_demo.v1`: one ordered joint-position trajectory with radians, seconds, named columns, source and content digests, explicit provenance and permitted-use declaration, a reference-design digest and one trajectory-level split. All design variants share a pair identity for each timestamped sample. Invalid sources abstain without projection rows; joint-limit violations remain as paired negative controls. These records contain position commands only: they do not imply velocity, acceleration, policy provenance, a physical demonstration, continuous motion or success. Keep all variants and rows from a trajectory in the same data partition.
+
 ## Daedalus-Embodiment
 
 The [research protocol](embodiment.md) specifies two data flows. Demonstrations and policy metadata constrain candidate designs. Paired evaluations produce new records for design selection, failure analysis and future learning. The [v1 sample](embodiment-pilot-v1.jsonl) contains five paired kinematic observations under a synthetic command sequence. Group observations by trajectory before splitting data. Keep the reference and every derived variant together.
