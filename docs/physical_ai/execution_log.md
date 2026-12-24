@@ -20163,3 +20163,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All nine matched-anchor requests issue and pass within 1 mm. The 18 off-anchor requests abstain. The teacher reaches 27/27. No arm satisfies the example two-issued and two-passed limits across all anchors.
 - This result exposes sensitivity to task construction. It is static development evidence, with no independent holdout or hardware claim. Three focused tests passed and the nominal control reproduces the parent report. Task SHA-256 `3d83afabd3e89b9f0e355f10dcc340c2997a878ca54c0f45c9e9ef638ec60244`. Report SHA-256 `738ec8db38bd5bc7091616dc26e4521d335b81ff1759df1073f1b0e876d40891`.
 - The official notice and download guidance remain unchanged. Read-only WEB review found 19 issue reports and the same draft jobs. No new APP approval mail was found. No upload, charge or cloud operation was started.
+
+## 2026-12-24 — Authored panel and Cartesian standoff
+
+- Added four fixed virtual panel corners across three arm designs. Compare a common joint seed against a deterministic IK preparation 5 mm behind each corner, using actual prepared FK observations.
+- The teacher reaches 12/12 goals in both conditions. All 12 preparations converge within 0.00537 mm. The clone abstains on all 24 requests. Per-request maximum signed facet violations range from 18.690 to 79.757 mm directly and 1.736 to 1.739 mm after preparation.
+- Task coordinates are authored independently of model geometry and training features. These are static synthetic development results, with no physical motion or held-out generalization claim. Three focused tests passed. Task SHA-256 `e355bd60c510c52ab506703400f57b3745eef650afc604a8c5dd9e5420ee082b`. Report SHA-256 `619e4e5cbfb7dffa1bb514c7d3d5ee0d33aabef0f6aa74582269a5d60a0aebbc`.
+- Official WEB and APP guidance was reviewed. Read-only WEB checks found the same drafts and 19 issue reports without a new reply. No new APP approval mail was found. No upload, charge or cloud operation was started.
