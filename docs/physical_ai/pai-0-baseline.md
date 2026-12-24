@@ -18,6 +18,8 @@ The [paired CAD follow-up](joint-demo-servo-stock.md) evaluates the twelve achie
 
 The [joint-linear interior audit](joint-demo-servo-stock-interiors.md) evaluates ten configurations in each valid achieved-knot interval. All 900 nonadjacent interior-pair occurrences have positive gaps. This grid does not bound continuous motion or reconstruct the plant trajectory; adjacent wrist-stock overlap remains present.
 
+The [paired decision screen](joint-demo-servo-decision.md) applies explicit goal, torque, stress, deflection and clearance limits to the joined reports. Strict stock separation rejects all designs. Under the example nonadjacent-only scope, short and nominal remain nondominated, and a two-pass minimum leaves nominal. The limits are illustrative and no hardware-qualified design is selected.
+
 ## Existing implementation to reuse
 
 - [`core/part_dataset/engine.py`](../../core/part_dataset/engine.py)

@@ -26,6 +26,10 @@ The [hash-pinned stock audit](joint-demo-servo-stock.md) uses the twelve achieve
 
 The [joint-linear interior follow-up](joint-demo-servo-stock-interiors.md) adds ten evenly spaced positions to each valid consecutive achieved-knot interval without rerunning the servo. Across 90 interior occurrences, all 900 nonadjacent pair checks have positive gaps. The wrist-roll/wrist-pitch pair overlaps throughout. Sixty occurrences are newly placed moving-interval states; ten stationary occurrences per arm reuse the exact first-knot measurement. This is finite interpolation evidence only: it does not recover intermediate plant states or establish continuous swept clearance.
 
+## Design selection with task and stock constraints
+
+The [paired design screen](joint-demo-servo-decision.md) joins the servo and CAD reports by design, source identity and achieved state. A strict all-stock separation requirement rejects all three designs because of wrist-stock overlap. An exploratory screen that excludes adjacent pairs retains the short and nominal arms on the task-versus-demand frontier under the example limits. Requiring two sampled goal passes leaves nominal alone in that scope. Hardware feasibility remains unassessed.
+
 ## Question
 
 Can a designer use demonstrations and a pretrained manipulation policy to choose a robot that meets the task requirements with less policy adaptation? The primary comparison is held-out task completion at a fixed adaptation budget among mechanically feasible designs. We will also measure how much adaptation is required to reach a prespecified success threshold.

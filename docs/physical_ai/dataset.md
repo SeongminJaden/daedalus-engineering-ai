@@ -30,6 +30,8 @@ The [stock audit](joint-demo-servo-stock.md) derives pose-level geometry labels 
 
 The [interior stock audit](joint-demo-servo-stock-interiors.md) adds ten deterministic fractions per valid knot interval and preserves endpoint row identities, interval fractions, interpolated joint state and controller-clock time. It retains the source rejections without creating intervals and reuses measured CAD outcomes only for the exactly stationary first interval. Moving samples are derived joint-linear configurations, not acquired servo states or independent episodes; they carry the same trajectory split as their parent rows. Finite sample gaps must not be labeled as continuous collision clearance.
 
+The [design screen](joint-demo-servo-decision.md) aggregates these paired records into one row per design. It retains rejected controls, source hashes, demand extrema and separate adjacent and nonadjacent classifications. Caller limits and the scope of the clearance requirement accompany each decision. The three rows share a development trajectory and cannot be treated as independent test episodes.
+
 ## Daedalus-Embodiment
 
 The [research protocol](embodiment.md) specifies two data flows. Demonstrations and policy metadata constrain candidate designs. Paired evaluations produce new records for design selection, failure analysis and future learning. The [v1 sample](embodiment-pilot-v1.jsonl) contains five paired kinematic observations under a synthetic command sequence. Group observations by trajectory before splitting data. Keep the reference and every derived variant together.
