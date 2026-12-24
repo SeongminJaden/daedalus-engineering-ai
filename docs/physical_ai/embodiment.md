@@ -5298,3 +5298,7 @@ The [paired simulation](detour-site-via-timed.md) tests the static wrist fold ag
 ### Fixed retiming of the wrist fold
 
 The [3 s replay](detour-site-fold-retime.md) scales both segments of the same loaded wrist-fold reference. It reaches 0.750 mm endpoint error without clipping at the revised deadline. At 2 s the error is 62.223 mm. Integrated squared applied torque rises from 32.073 to 48.049 N²·m²·s. This is one synthetic schedule comparison.
+
+### Schedule decision from observed runs
+
+The [decision consumer](site-timing-decision.md) verifies the source traces and screens three recorded schedules against explicit deadline, effort and physical limits. The 3 s fold qualifies at the documented bounds. A 2 s deadline or tighter effort budget leaves no eligible schedule.

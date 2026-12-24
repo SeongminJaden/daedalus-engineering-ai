@@ -569,3 +569,7 @@ The [detour exporter](detour-episodes.md) packages four episodes in one evaluati
 ### Constraint-based selection from recorded episodes
 
 The [decision report](detour-observed-choice.md) ranks eligible observed design/reference pairs by completion time and then peak requested torque. The documented query selects the zero-load nominal episode. No 125 g candidate passes all constraints and 250 g has no observations. This is a decision over existing evidence, without new simulation or hardware validation.
+
+### Deadline and effort decision
+
+The [schedule consumer](site-timing-decision.md) evaluates recorded design/control outcomes against inclusive caller limits. It retains the 2 s deadline miss on the 3 s trajectory and the higher integrated squared torque. No new simulation or hardware evidence is generated.

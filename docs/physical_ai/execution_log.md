@@ -20655,3 +20655,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Integrated squared applied torque rose from 32.073 to 48.049 N²·m²·s. This effort proxy is not energy. Sampled stock remained separated; continuous clearance and hardware remain unassessed.
 - Two focused tests passed. Archive SHA-256 `d7f1951cbf10c51e01eea5bc5c33255de3e84393036537df4f8082a084526564`.
 - WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Observed schedule decision
+
+- Added a source-pinned consumer of the 2 s direct, 2 s fold and 3 s fold runs. It screens explicit deadline, endpoint error, requested torque, squared applied torque, beam, clipping and sampled stock constraints.
+- Only the 3 s fold qualifies at the 3 s / 50 N²·m²·s example bounds. No run qualifies at 2 s or at the 40 N²·m²·s effort bound. The 3 s route remains 62.223 mm from the goal at 2 s.
+- Three focused tests passed, including threshold equality, missing evidence and source tampering. Report SHA-256 `28c669c7cc9973ede6ae370ea0b855277fd0ecea23cb5eeb1c6eb5641140a331`. No new simulation was performed.
+- WEB session remained expired, public guidance unchanged and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

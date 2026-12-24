@@ -1,0 +1,203 @@
+{
+  "evidence": {
+    "candidates": [
+      {
+        "completed": true,
+        "goal_error_at_2s_m": 0.05343720822436626,
+        "name": "direct_2s",
+        "reference_sha256": "6fa1157cd8a18dd5af3be1e9fe7bb67998f73b434a7ae8134d53e636bdb41c03",
+        "scheduled_completion_s": 2.0,
+        "source_sha256": "35578c271625a0405f2f563053db3559e9aefba6e933535e4fa070e2e0987af5",
+        "stock_clear": true,
+        "values": {
+          "clipped_updates": 38,
+          "completion_s": 2.0,
+          "displacement_m": 3.207810632514591e-07,
+          "goal_error_m": 0.05343720822436626,
+          "requested_nm": 4.6489236601658925,
+          "squared_torque_nm2_s": 36.78730260438251,
+          "stress_pa": 98918.60633898055
+        }
+      },
+      {
+        "completed": true,
+        "goal_error_at_2s_m": 0.0021063123454993418,
+        "name": "fold_2s",
+        "reference_sha256": "f84667d1c1bf7e972019149be5e38bdffd7f7b5739888a9237878b21b9d48b7f",
+        "scheduled_completion_s": 2.0,
+        "source_sha256": "35578c271625a0405f2f563053db3559e9aefba6e933535e4fa070e2e0987af5",
+        "stock_clear": true,
+        "values": {
+          "clipped_updates": 5,
+          "completion_s": 2.0,
+          "displacement_m": 3.1745664425584497e-07,
+          "goal_error_m": 0.0021063123454993418,
+          "requested_nm": 4.073309540662262,
+          "squared_torque_nm2_s": 32.072556731241484,
+          "stress_pa": 97959.42746262549
+        }
+      },
+      {
+        "completed": true,
+        "goal_error_at_2s_m": 0.06222324786816494,
+        "name": "fold_3s",
+        "reference_sha256": "1ccc32de4dc2ec79f1ab5430862f85509ee8e733ebf18d0d1b481ced94ff8bda",
+        "scheduled_completion_s": 3.0,
+        "source_sha256": "d7f1951cbf10c51e01eea5bc5c33255de3e84393036537df4f8082a084526564",
+        "stock_clear": true,
+        "values": {
+          "clipped_updates": 0,
+          "completion_s": 3.0,
+          "displacement_m": 3.068013892058299e-07,
+          "goal_error_m": 0.000749979504705802,
+          "requested_nm": 3.963971499832972,
+          "squared_torque_nm2_s": 48.048974949502615,
+          "stress_pa": 95168.17170772498
+        }
+      }
+    ],
+    "continuous_clearance": null,
+    "design_sha256": "9a46f3f6acc490fc0c2fe29e647a7326fdcd4f18df759e3bb06df6e732d10409",
+    "goal_m": [
+      0.453,
+      0.182,
+      0.025
+    ],
+    "hardware_qualification": null,
+    "payload_kg": 0.125,
+    "target_id": "b30dd0be2e5933d2e5f148f964362b69110532d61bf08e411d7281f63befef07"
+  },
+  "scenarios": {
+    "original_deadline": {
+      "budgets": {
+        "clipped_updates": 0,
+        "completion_s": 2.0,
+        "displacement_m": 5e-07,
+        "goal_error_m": 0.001,
+        "requested_nm": 4.0,
+        "squared_torque_nm2_s": 50.0,
+        "stress_pa": 100000.0
+      },
+      "eligible": [],
+      "outcomes": [
+        {
+          "failed": [
+            "goal_error_m",
+            "requested_nm",
+            "clipped_updates"
+          ],
+          "name": "direct_2s",
+          "status": "rejected",
+          "unassessed": []
+        },
+        {
+          "failed": [
+            "goal_error_m",
+            "requested_nm",
+            "clipped_updates"
+          ],
+          "name": "fold_2s",
+          "status": "rejected",
+          "unassessed": []
+        },
+        {
+          "failed": [
+            "completion_s"
+          ],
+          "name": "fold_3s",
+          "status": "rejected",
+          "unassessed": []
+        }
+      ]
+    },
+    "relaxed_deadline": {
+      "budgets": {
+        "clipped_updates": 0,
+        "completion_s": 3.0,
+        "displacement_m": 5e-07,
+        "goal_error_m": 0.001,
+        "requested_nm": 4.0,
+        "squared_torque_nm2_s": 50.0,
+        "stress_pa": 100000.0
+      },
+      "eligible": [
+        "fold_3s"
+      ],
+      "outcomes": [
+        {
+          "failed": [
+            "goal_error_m",
+            "requested_nm",
+            "clipped_updates"
+          ],
+          "name": "direct_2s",
+          "status": "rejected",
+          "unassessed": []
+        },
+        {
+          "failed": [
+            "goal_error_m",
+            "requested_nm",
+            "clipped_updates"
+          ],
+          "name": "fold_2s",
+          "status": "rejected",
+          "unassessed": []
+        },
+        {
+          "failed": [],
+          "name": "fold_3s",
+          "status": "eligible",
+          "unassessed": []
+        }
+      ]
+    },
+    "relaxed_deadline_tighter_effort": {
+      "budgets": {
+        "clipped_updates": 0,
+        "completion_s": 3.0,
+        "displacement_m": 5e-07,
+        "goal_error_m": 0.001,
+        "requested_nm": 4.0,
+        "squared_torque_nm2_s": 40.0,
+        "stress_pa": 100000.0
+      },
+      "eligible": [],
+      "outcomes": [
+        {
+          "failed": [
+            "goal_error_m",
+            "requested_nm",
+            "clipped_updates"
+          ],
+          "name": "direct_2s",
+          "status": "rejected",
+          "unassessed": []
+        },
+        {
+          "failed": [
+            "goal_error_m",
+            "requested_nm",
+            "clipped_updates"
+          ],
+          "name": "fold_2s",
+          "status": "rejected",
+          "unassessed": []
+        },
+        {
+          "failed": [
+            "squared_torque_nm2_s"
+          ],
+          "name": "fold_3s",
+          "status": "rejected",
+          "unassessed": []
+        }
+      ]
+    }
+  },
+  "schema": "daedalus.site_timing_decision.v1",
+  "sources": {
+    "embodiment-detour-site-fold-retime-v1.json": "d7f1951cbf10c51e01eea5bc5c33255de3e84393036537df4f8082a084526564",
+    "embodiment-detour-site-via-timed-v1.json": "35578c271625a0405f2f563053db3559e9aefba6e933535e4fa070e2e0987af5"
+  }
+}

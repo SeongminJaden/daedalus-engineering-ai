@@ -2146,3 +2146,7 @@ The [JSONL and manifest](detour-episodes.md) provide a deterministic four-episod
 ### Decision consumer
 
 The [observed choice report](detour-observed-choice.md) verifies the source-pinned episode package before screening candidates. It preserves failure reasons and treats missing measurements or unmatched payloads as unassessed. One reused task/seed group cannot support held-out generalization.
+
+### Schedule decision consumer
+
+The [timing decision report](site-timing-decision.md) pins both source archives and checks design, task, controller and reference parity before screening. The three runs share a single task. Unknown budgets and measurements remain unassessed.
