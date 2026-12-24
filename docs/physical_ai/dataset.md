@@ -34,6 +34,8 @@ The [matched-start servo comparison](joint-demo-ik-servo.md) preserves the stati
 
 The [two-duration study](joint-demo-ik-duration.md) retains original goal IDs and separates scored deadlines from additional feedback ticks. Keep both clocks and both command branches in the same trajectory split. The doubled schedule has six command-start beam samples per executed branch, compared with three in the original. Unassessed short-arm IK suffixes remain null.
 
+The [duration decision archive](joint-demo-duration-decision.md) preserves all twelve options, their source-run hashes, timed goal errors, initial state verdict and rejected control. Store scenario limits and the feasible frontier with the source trajectory. The decision labels reflect sampled simulation demands and are not material or actuator qualifications.
+
 The [design screen](joint-demo-servo-decision.md) aggregates these paired records into one row per design. It retains rejected controls, source hashes, demand extrema and separate adjacent and nonadjacent classifications. Caller limits and the scope of the clearance requirement accompany each decision. The three rows share a development trajectory and cannot be treated as independent test episodes.
 
 The [sequential position IK task](joint-demo-sequential-ik.md) declares its own synthetic task permission and preserves the command fixture's kinematic replay lineage. Each paired occurrence records its goal, seed, copied endpoint, solver endpoint or reach refusal. The final rejected elbow command has no goal. Repeated positions at different timestamps remain distinct occurrences in one development trajectory. These are static labels and do not establish timed execution.
