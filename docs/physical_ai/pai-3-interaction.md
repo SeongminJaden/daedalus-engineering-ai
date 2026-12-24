@@ -921,3 +921,7 @@ The [preparation screen](arch-residual-preparation.md) rejects the straight join
 ### Arch preparation detours
 
 The [two-waypoint comparison](arch-preparation-waypoints.md) tests opposite shoulder/elbow offsets on both designs. Neither removes the static stress violations. The lower-torque detour still fails the interior stress screen.
+
+### Arch preparation wall design
+
+The [inward wall redesign](arch-preparation-wall.md) compares 4 and 4.5 mm tube walls at fixed outer dimensions. The thicker short arm clears the sampled stress limit but increases holding torque. Neither design passes all preparation checks. Policy execution on revised geometry remains unassessed.

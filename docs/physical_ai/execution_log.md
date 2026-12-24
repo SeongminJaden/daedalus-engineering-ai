@@ -20907,3 +20907,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - All sampled stock pairs have positive gaps and joint travel passes. The detours do not qualify. Static samples do not establish dynamic execution or continuous clearance.
 - Two focused tests and exact regeneration passed. Archive SHA-256: `6f7d0b8c369be4bde582152a80336474bd74271bd7924a63cefa7db2b826d170`.
 - WEB authentication remains expired. Organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Arch preparation wall redesign
+
+- Compared 4 and 4.5 mm inward forearm walls at fixed outer dimensions across the same 33 stationary poses per design. Recomputed mass, inertia, stiffness, holding load and CAD gaps.
+- Short-arm peak stress fell from 107.32 to 99.26 kPa, with stress failures falling from 19 to zero. Peak holding torque rose from 4.030 to 4.135 N·m, with torque failures rising from 8 to 16.
+- Nominal-arm peak stress fell from 118.02 to 109.46 kPa, while peak holding torque rose from 4.303 to 4.426 N·m. The displacement cap passed after redesign. Neither arm passed the full preparation screen.
+- All sampled nonadjacent stock gaps remained positive. Policy execution on the new designs, dynamic preparation and manufacturing qualification remain unassessed.
+- Two focused tests and exact regeneration passed. Archive SHA-256: `7fb401b95e42c5b7f3954daef242927a66489dad2c1370aec3257c3747b46edd`.
+- WEB authentication remains expired. Organizer mail search found no matches. APP approval and live balance remain unverified. No upload, charge or cloud action was started.

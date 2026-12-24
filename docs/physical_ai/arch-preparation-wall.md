@@ -1,0 +1,7 @@
+# Thicker forearm walls on the straight arch preparation path
+
+The paired straight-path archive supplies 33 poses for each arm, including the common documented rest posture and each selected arch initialization. The two failed waypoint detours remain archived controls. The only design change is the rectangular tube wall, increased inward from 4 to 4.5 mm at fixed outer width 50 mm and height 70 mm. The model derives forearm mass, centroidal inertia, and both bending stiffnesses separately for each wall and arm length. This geometry can be represented as hollow stock; commercial availability, joining, machining and tolerances have not been evaluated.
+
+Each sampled stationary posture carries the original 125 g TCP point mass. Holding torque includes the revised forearm weight. The beam uses the revised section and the same gravity and downstream load model. Ten nonadjacent hollow-solid gaps are recomputed with the revised cavity. The existing 4 N·m torque, 100 kPa stress and 0.5 µm displacement limits are illustrative task screens. The unchanged frozen policy was not executed on the revised designs. Preparation dynamics, intermediate clearance and physical material qualification remain unassessed.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_arch_preparation_wall`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_arch_preparation_wall.py`.
