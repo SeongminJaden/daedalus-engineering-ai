@@ -549,3 +549,7 @@ The [1.5× loaded candidate](detour-loaded-retime.md) reaches the revised goals 
 ## Gravity-only load attribution
 
 [Stationary calculations](detour-loaded-gravity.md) on the saved loaded route exceed the torque cap at 11 poses and stress limit at 107. A timing change alone cannot remove gravity demand at the same pose. The result motivates testing alternate geometry or paths under the same load, without establishing global infeasibility.
+
+## Shorter forearm under load
+
+A [20 mm shorter arm](detour-short-loaded.md) reduces first-leg stress and torque relative to the nominal loaded control. It still exceeds both limits and has three sampled stock overlaps. The release and final tracking pass without full-route eligibility.

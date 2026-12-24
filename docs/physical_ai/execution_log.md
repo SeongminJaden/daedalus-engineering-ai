@@ -20560,3 +20560,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The archived dynamic peak request was 5.152 N·m at a pose requiring 3.750 N·m to hold. At the dynamic peak stress pose, stationary loaded stress was 107.865 kPa. These are pose-specific estimates, not proof that all routes are infeasible.
 - Three focused tests passed, including independent gravity torque, 296 dynamic witness joins and byte-exact regeneration. Archive SHA-256 `1bdfe34168a0e02d5b114a5e7f9b63b3119fd5813265b82dec114807e4269c31`.
 - WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-24 — Shorter loaded embodiment
+
+- Compared a 145.462 mm forearm with the nominal arm, both at 4.5 mm wall, 125 g TCP load and 1.5× first-leg timing. Verified the short donor and its goal endpoints; each arm uses its own joint references.
+- First-leg peak request fell from 5.152 to 4.358 N·m, stress from 122.019 to 108.709 kPa and displacement from 0.5181 to 0.3639 µm. Clipped updates fell from 14 to 9.
+- The short arm reached the first, hold and final goals at 0.549, 0.247 and 0.122 mm error. Three sampled stock states overlapped, maximum 62.003 mm³. Both routes remain ineligible; no swept or hardware verification was performed.
+- Three focused tests passed. Archive SHA-256 `ea8d32d0f41f074aed4a588db603045fcbc5d873349abaed9386e2ace29305da`.
+- WEB remained signed out, public guidance unchanged and organizer mail search returned no new messages. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

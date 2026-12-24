@@ -5254,3 +5254,7 @@ The [1.5× first-leg trial](detour-loaded-retime.md) keeps the 4.5 mm design and
 ### Gravity-only feasibility at loaded poses
 
 The [stationary diagnostic](detour-loaded-gravity.md) evaluates the same 149 achieved poses with zero velocity and acceleration. With 125 g at the TCP, peak holding torque is 4.089 N·m and root stress 108.465 kPa, exceeding limits at 11 and 107 poses respectively. Removing the payload passes both screens at those poses. Static displacement stays below 0.5 µm. These counterfactuals do not establish the behavior of a different trajectory.
+
+### Shorter forearm under load
+
+The [short-arm loaded comparison](detour-short-loaded.md) pairs design-specific donor references for a forearm 20 mm shorter than nominal, with the same 4.5 mm wall, 125 g load and 1.5× clock. Peak first-leg stress falls from 122.019 to 108.709 kPa and requested torque from 5.152 to 4.358 N·m. Nine commands clip and three sampled states overlap. The hold and final goal pass, but the full route remains ineligible.

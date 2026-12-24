@@ -2132,3 +2132,5 @@ The [loaded replay](detour-combined-payload.md) pairs the same design, reference
 The [loaded retiming archive](detour-loaded-retime.md) preserves the 1.25× loaded control, the single 1.5× candidate and errors at the earlier absolute clocks. It retains the sampled overlap, clipping and beam failures along with the revised goal results.
 
 The [gravity diagnostic](detour-loaded-gravity.md) joins stationary zero/125 g calculations to the saved dynamic commands and beam witnesses at each distinct controller instant. Left and right command observations remain separate from distinct-pose exceedance counts.
+
+The [short-arm archive](detour-short-loaded.md) verifies donor lineage, goal endpoints, shared clocks and initial joints. It retains design-specific joint paths, loaded beam witnesses, clipping and stock overlap. The comparison changes both geometry and references.
