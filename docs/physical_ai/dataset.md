@@ -2174,3 +2174,7 @@ The [retimed third leg](shelf-third-retime.md) retains the original failed sched
 ### Frozen-policy support check
 
 The [entry audit](shelf-clone-entry.md) pins the training data, checkpoint and held-out shelf registry. Training uses terrace and dogleg families. The reused shelf request falls outside the training hull; later requests remain unqueried and policy performance unassessed.
+
+### Training augmentation lineage
+
+The [augmentation trial](shelf-clone-training.md) verifies the historical eight-lesson digest and retains the original twelve training transitions. The reused shelf task is excluded from fitting. Both policies abstain at its first request.

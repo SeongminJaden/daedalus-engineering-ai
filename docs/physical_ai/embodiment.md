@@ -5326,3 +5326,7 @@ The [final-leg trial](shelf-third-retime.md) holds both prior legs and the final
 ### Frozen policy entry on the shelf route
 
 The [clone entry audit](shelf-clone-entry.md) tests the versioned policy gate on the first shelf request from the short arm's recorded start. The request exceeds a training-hull facet by 51.808 mm, so inference and later requests are blocked. The authored fold's successful route supplies reference evidence only.
+
+### Training-only support expansion
+
+The [augmentation trial](shelf-clone-training.md) adds eight historical synthetic lessons to the twelve original training transitions. The shelf request remains outside the expanded hull by 4.390 mm. Both gates abstain and no shelf rollout is scored.

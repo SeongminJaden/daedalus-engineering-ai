@@ -20716,3 +20716,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two tests passed, including independent facet distance reconstruction, exact report regeneration and a no-inference guard. Archive SHA-256 `53461a754c602b0c7541b064d81bc24ae7beae9a04131112a1573528d0ff1e11`.
 - The shelf family is reused held-out data; no policy training or rollout occurred. Hardware performance remains unassessed.
 - WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Training-only augmentation and shelf support
+
+- Fitted a generic XYZ ridge clone on twelve original training transitions and eight hash-verified historical synthetic lessons. The fit occurs before loading the reused shelf entry.
+- A training-domain control gained support. The shelf entry remained outside the hull by 4.390 mm, versus 51.808 mm for the baseline. Its requested Z displacement is −29.390 mm; added training reaches −25 mm.
+- Both gates abstained. No shelf command, subsequent request or policy rollout was scored. This is an exploratory augmentation motivated by earlier abstention.
+- Three tests passed, including independent ridge reconstruction, training-only input access and changed-pose rejection. Archive SHA-256 `01e70e0d0354cda557f6c5708bb063f88fa93ccfe28380dbc13a7c60d3f39f41`.
+- WEB session remained expired, public guidance reviewed and organizer mail search returned no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.

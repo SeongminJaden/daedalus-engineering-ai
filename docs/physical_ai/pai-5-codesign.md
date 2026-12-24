@@ -577,3 +577,7 @@ The [schedule consumer](site-timing-decision.md) evaluates recorded design/contr
 ### Policy support at route entry
 
 The [shelf clone audit](shelf-clone-entry.md) separates the frozen policy's support gate from the successful authored IK/fold reference. The policy abstains before inference on the first request. No policy route error or physical outcome is assigned.
+
+### Frozen clone after training augmentation
+
+The [training-only trial](shelf-clone-training.md) fits a fresh generic XYZ ridge model before opening the reused shelf entry. Support expands on a training-domain control, but the shelf request remains unsupported. No policy execution or held-out success is claimed.
