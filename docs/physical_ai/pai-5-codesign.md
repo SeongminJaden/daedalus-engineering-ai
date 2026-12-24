@@ -633,3 +633,7 @@ The [shelf decision](shelf-morphology-decision.md) combines task error, requeste
 ### Command-source control
 
 The [matched command comparison](shelf-command-comparison.md) finds both short-arm branches pass the three sampled goals. The nominal authored control is unavailable, so no nominal policy advantage is inferred.
+
+### Nominal command-source control
+
+The [authored control](shelf-nominal-authored.md) closes the first-leg evidence gap for the nominal matched-TCP start. Both command sources fail from an overlapping configuration, so this diagnostic does not qualify either route.

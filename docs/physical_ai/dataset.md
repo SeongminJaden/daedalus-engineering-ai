@@ -2230,3 +2230,7 @@ The [shelf decision](shelf-morphology-decision.md) links three archived executio
 ### Command-source comparison evidence
 
 The [comparison](shelf-command-comparison.md) pins source archives and checks state continuity and timing. Seven distinct executed legs are counted once. The nominal authored branch remains unassessed.
+
+### Nominal command-control evidence
+
+The [authored nominal control](shelf-nominal-authored.md) preserves the matched initial state and one executed leg. The two later sites remain blocked. No policy retraining or hardware observation occurred.

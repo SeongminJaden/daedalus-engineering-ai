@@ -5382,3 +5382,7 @@ The [decision consumer](shelf-morphology-decision.md) screens the two forearms u
 ### Frozen versus authored shelf commands
 
 The [command comparison](shelf-command-comparison.md) matches the short-arm controller, payload, deadlines and initial state. Both branches pass all three sampled goals, with error differences below 3 µm. No matching nominal authored execution is available.
+
+### Nominal authored-command control
+
+The [nominal control](shelf-nominal-authored.md) adds the previously missing matched-TCP authored first leg. Its 68.009 mm error is within 0.245 µm of the frozen clone's error. Both start with stock overlap and fail torque and stress limits. The contact-free simulation remains diagnostic.

@@ -20832,3 +20832,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The nominal common-start clone abstained; the matched-TCP clone failed its first leg. Matching nominal authored evidence is absent. The table counts seven distinct executed legs.
 - Four focused tests passed, including exact regeneration and duplicate, timing and state-reset rejection. Archive SHA-256 `bdddb5fd55360e6e59ff5910a9a7a16ba384b23736a54956d11f193e68933f88`.
 - This reused synthetic task provides no general policy superiority or hardware evidence. WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Nominal authored-command control
+
+- Ran the missing authored-goal control with the archived nominal matched-TCP start, same planner seed, payload, controller and 3 s clock. The initial base–forearm overlap was 1,524.586 mm³.
+- Authored and frozen-clone goal errors were 68.009347 and 68.009593 mm. Both clipped 79/96 updates, requested approximately 5.635 N·m and reached 104.442 kPa. Each had nine sampled stock overlaps.
+- Both later goals remain blocked. The rigid plant has no contact response, so the invalid initial state limits interpretation to a diagnostic comparison.
+- Three focused tests passed, including independent FK and CAD checks and initial-velocity mismatch rejection. Archive SHA-256 `4cee60043024f86c101b54b62a331b9895ffdfaddeacc1f4d517c19b09aad66b`.
+- WEB session remained expired and organizer mail had no matches. APP approval and live credits remain unverified. No upload, charge or cloud action was started.
