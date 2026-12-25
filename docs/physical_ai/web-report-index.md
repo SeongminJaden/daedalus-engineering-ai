@@ -827,3 +827,5 @@ The [motion packet builder](web-workcell-motion-followup.md#single-file-preparat
 [Single-channel controls](web-single-pin-channel-control-v1.json) isolate loss of either synthetic pin translation. The dropped channel has 30 mm maximum error while the other remains exact. These are local controls, with no new WEB job or issue.
 
 [Camera loss controls](web-pin-visibility-loss-v1.json) compare the two local single-channel removals at 0.5 s. Each dropped pin loses 25/25 elevated-view target hits at the source-projected rays, while the retained pin stays visible. This is a local ray test, not a rendered or service result.
+
+[Pin proximity controls](web-pin-surface-proximity-v1.json) compare sampled vertex-to-fixed-surface distances at 0.5 s. Each source pin had a 4.000 mm minimum; the corresponding dropped-channel control had all 50 vertices within 0.1 mm of a fixed surface. This does not establish solid collision or service behavior.

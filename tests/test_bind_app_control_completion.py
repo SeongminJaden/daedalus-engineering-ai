@@ -132,3 +132,23 @@ def test_optional_registration_cannot_override_failed_spatial_screen():
                    dict(probes_above_rgb_tolerance=1), dict(max_height_delta_mm=.11),
                    dict(max_height_delta_mm=float("inf"), height_tolerance_mm=float("inf"))):
         assert registration_contradicted(dict(good, **change))
+
+
+def test_real_spatial_height_failure_blocks_manual_completion():
+    import io
+    import trimesh
+    from scripts.audit_app_stress_texture import reference
+    from scripts.audit_app_spatial_texture import compare
+    from scripts.bind_app_control_completion import registration_contradicted
+
+    name = "surface-128-512.glb"
+    blob = reference(name)
+    scene = trimesh.load_scene(io.BytesIO(blob), file_type="glb", process=False)
+    mesh = next(iter(scene.geometry.values()))
+    vertices = mesh.vertices.copy()
+    vertices[:, 2] += .001
+    mesh.vertices = vertices
+    registration = compare(name, scene.export(file_type="glb"), 2)
+    assert registration["status"] == "measured"
+    assert registration["max_height_delta_mm"] > registration["height_tolerance_mm"]
+    assert registration_contradicted(registration)

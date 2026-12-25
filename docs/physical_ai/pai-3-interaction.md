@@ -1333,3 +1333,7 @@ The [section study](rivet-aspect-choice.md) compares three 4 mm hollow sections 
 ### Faceplate task transfer
 
 The [faceplate study](faceplate-drive-transfer.md) fixes two Cartesian marks before querying the frozen policy on two commissioned drives. Both passed the mass screen and abstained at the first mark. The successors remain blocked, so task dynamics and design selection are unassessed. Starts are reused commissioning releases.
+
+### Calibration-cube policy adaptation
+
+The [cube adapter](cube-datum-adapter.md) fits eight synthetic training jogs and evaluates a separate sensor-carrier task. Both policies passed on both drives through the original branch. The adapter issued commands for two reused faceplate requests; their dynamics remain unassessed.

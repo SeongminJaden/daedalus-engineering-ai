@@ -78,6 +78,8 @@ The [final two legs](docs/physical_ai/radial-vertical-wall-after-hold.md) pass o
 The [interval clearance bound](docs/physical_ai/radial-vertical-wall-interval-clearance.md) certifies all 2,800 pair-intervals for joint-linear interpolation, with a 0.546 mm minimum lower bound. Actual plant clearance remains unassessed.
 The [section comparison](docs/physical_ai/rivet-aspect-choice.md) evaluates three forearm shapes at equal mass on matched stationary postures. The 40 × 80 mm section had the lowest peak stress. The reused loaded rivet route still exceeded the design budget.
 
+The [cube adapter study](docs/physical_ai/cube-datum-adapter.md) adds eight synthetic training demonstrations. Both policies completed the fresh sensor-carrier task. The adapter issued commands for two previously abstained faceplate requests, with motion unassessed.
+
 The [faceplate transfer study](docs/physical_ai/faceplate-drive-transfer.md) tests two commissioned drives on an authored two-mark task. The frozen policy abstained at the first mark for both drives. No task dynamics were observed.
 
 The [wall gauge decision](docs/physical_ai/rivet-gauge-choice.md) bounds the modeled wall at 4.099 mm under the mass cap. The next 4.5 mm blank exceeds it. No tested gauge met all task requirements.

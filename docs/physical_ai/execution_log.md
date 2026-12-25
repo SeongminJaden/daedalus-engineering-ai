@@ -21682,3 +21682,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both drives passed the 1.30 kg mass cap on the predeclared faceplate task. The frozen policy abstained at the first mark by 5.078595/5.078097 mm beyond its support gate. Zero of four required drive–mark pairs executed. Task dynamics remain unassessed. Three tests passed, including exact regeneration. Archive SHA-256 `19a930a61027c7c554012b21da613b9b715d06ba7d6ad1dfa5eb9aedd9eab23f`. The synthetic task shares previously used commissioning starts.
 - Local WEB single-channel removal lost 25/25 elevated-view source target hits for each removed pin at 0.5 s. The optimized audit reproduced the saved ray transitions and passed its regression. APP completion now rejects failed optional spatial registration; 18 APP tests passed. No service output was evaluated.
 - The guide retained its evidence rules and organizer search showed no matches. WEB authentication remains expired. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-25 — Cube adapter and pin proximity
+
+- Eight synthetic cube demonstrations fitted a sealed adapter. Both policies passed both marks on both drives in the fresh sensor-carrier task, using the original branch and four shared executions. No incremental task success was demonstrated. The reused faceplate requests changed from 0/2 to 2/2 issued commands without a motion rollout. Four tests passed, including exact regeneration. Archive SHA-256 `723f148c0416b0221ce3c7ea4c5423128bbeb717e1aa0eb312b287beb799bca4`. No hardware measurement.
+- Local WEB channel-loss controls at 0.5 s reduced minimum sampled vertex-to-fixed-surface distance from 4.000 to 0 mm for each dropped pin. Three tests passed, including exact evidence regeneration. This is not continuous collision detection.
+- APP spatial-screen regression now exercises a real 1 mm height-shift control. Eighteen focused APP tests passed. No service output was evaluated.
+- The guide retained its evidence rules and organizer search showed no matches. WEB authentication remains expired. No upload, charge, cloud action or APP run was initiated.
