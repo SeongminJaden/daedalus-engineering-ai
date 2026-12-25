@@ -21455,3 +21455,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Compared AK10 and AK80 after matched folded-rest commissioning and the same reused lateral task. Both passed the illustrative gates. AK80 saves 110 g and AK10 lowers peak shoulder demand by 0.223 N·m. Neither dominates the other. Report SHA-256 `a9cdb22a6e8b926ef26cf6438367ab399d3122d788086737b7cd4c1c2d8d4ab4`. Ideal rotor simulation only.
 - Added a local receipt binding check for WEB and APP packet hashes, run metadata and quoted versus posted credits. Five synthetic tests passed. Receipt authenticity and pending charges still require independent verification.
 - The current guide emphasizes distinct authorized cases and reproducible evidence. WEB displayed Sign In and the refreshed organizer search returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Commissioned drive transfer and spatial return audits
+
+- On one predeclared new lateral target, AK10 and AK80 reached 0.87691 and 0.87034 mm error from their own commissioned releases. Neither clipped torque and both passed sampled structural and stock screens. Peak task torque was 3.56204 and 3.80504 N·m. Both remain nondominated under the illustrative mass cap. This is a synthetic target in a familiar family, with hardware unassessed. Report SHA-256 `95d0cf37cee2b70369c9d6e0d1585ef8b429f2efe8a730dd6772ce8da56dfc8a`. Three focused tests passed.
+- Added WEB pin world-bound and APP stress-texture registration audits. Frozen animation and flipped UV controls detect local synthetic failures. Six focused tests passed including the integrated WEB packet. These screens do not establish surface clearance or rendered color. No service output was evaluated.
+- The guide still emphasizes distinct authorized cases. WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud operation was initiated.

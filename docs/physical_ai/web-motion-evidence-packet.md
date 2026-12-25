@@ -14,3 +14,7 @@ mid-bore geometry. Topology changes require interpretation because legitimate
 simplification changes triangle counts. The packet leaves service provenance,
 elapsed time and credit debit empty. Record these separately from the actual
 job receipt. No service result is implied.
+
+The packet also compares the moving pins' world bounding corners over the
+supported linear translation interval. See [spatial audits](beta-spatial-audits.md)
+for scope and unsupported transforms.

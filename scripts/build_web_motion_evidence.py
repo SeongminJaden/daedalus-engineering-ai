@@ -6,6 +6,7 @@ import math
 from pathlib import Path
 
 from scripts import audit_complex_workcell_motion_return as motion
+from scripts import audit_web_pin_envelopes as envelopes
 from scripts import audit_workcell_topology as topology
 from scripts import compare_workcell_bore_returns as bores
 
@@ -14,6 +15,7 @@ def packet(blob, motion_tolerance_mm, bore_tolerance_um):
     if motion_tolerance_mm < 0 or not math.isfinite(motion_tolerance_mm):
         raise ValueError("Expected finite nonnegative motion tolerance")
     m = motion.audit(blob)
+    e = envelopes.compare(blob, motion_tolerance_mm)
     b = bores.compare(blob, bore_tolerance_um)
     t = topology.compare(blob)
     tracks = {}
@@ -24,7 +26,7 @@ def packet(blob, motion_tolerance_mm, bore_tolerance_um):
                 supplied_sha256=hashlib.sha256(blob).hexdigest(), supplied_bytes=len(blob),
                 source_motion_sha256=m["source_sha256"], source_geometry_sha256=b["source_sha256"],
                 tolerances=dict(motion_mm=motion_tolerance_mm, bore_um=bore_tolerance_um),
-                tracks=tracks, bore_sections=b["rows"],
+                tracks=tracks, pin_envelopes=e["pins"], bore_sections=b["rows"],
                 topology=dict(source_nodes=t["source_nodes"], supplied_nodes=t["candidate_nodes"],
                               missing_nodes=t["missing_nodes"], added_nodes=t["added_nodes"],
                               changed_nodes=t["changed_nodes"], weld_grid_m=t["weld_grid_m"]),

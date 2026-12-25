@@ -641,3 +641,6 @@ service provenance and credit evidence unverified.
 
 The [receipt binding check](beta-evidence-binding.md) screens local packet
 hashes against a manually recorded receipt. It does not authenticate receipts.
+
+The [spatial audits](beta-spatial-audits.md) add a world-bound comparison for
+the animated pins. Frozen controls fail the local motion screen.
