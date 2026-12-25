@@ -21395,3 +21395,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The task fixes two world-frame targets before inference and checks training-goal exclusion. Canonical report SHA-256 `8d2ada5ba8786e284ef868ec75576f7194cb1cc6cb81c09a7194608546bcbda3`. Three simulation tests passed.
 - Added a non-writing APP receipt reconciler with explicit posted-balance semantics, unique transaction IDs, pending commitments and quote checks. Four synthetic tests passed. No live receipt was reconciled.
 - WEB still displayed Sign In and organizer correspondence showed no matches. The user was notified previously. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Lateral policy adaptation and APP return screen
+
+- A training-only lateral support extension passed one predeclared new target on both walls at 0.692 and 0.696 mm error. The frozen baseline abstained; both methods abstained on the second target. The reused seam-gauge requests are development checks only.
+- Canonical simulation report SHA-256 `03fd3a8d9202453a09039b66bc10c82acd9d0d819c8083756c817706e6c4ef84`. Three focused tests passed. No hardware outcome was measured.
+- Added a source-pinned conveyor return screen at three sections. Seven tests passed, including missing-roller and translation controls. No APP output was available.
+- WEB still displayed Sign In and the refreshed organizer search had no matches. No upload, charge or cloud action was started.

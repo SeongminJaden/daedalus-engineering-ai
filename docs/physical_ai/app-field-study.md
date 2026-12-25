@@ -1190,3 +1190,8 @@ cases do not count as completed tests.
 The [receipt reconciler](app-credit-reconciliation.md) checks posted balances,
 pending APP commitments and quote limits from a private local receipt. It does
 not write the budget ledger. No live APP charge has been reconciled.
+
+The [conveyor return audit](app-conveyor-return-audit.md) now compares
+three source-pinned sections and screens count, gap, height and registration.
+Synthetic removal and translation controls fail as expected. No APP result
+or credit debit has been verified.
