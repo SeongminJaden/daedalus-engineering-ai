@@ -1,0 +1,11 @@
+# Coupled six-joint bayonet contact
+
+This overload trial starts from the achieved AK10 hold pose and velocity used by the local contact study. The preceding joint-drift diagnostic found 37 commands whose remapped torque exceeded 3.50 N·m. Here the six joints evolve under the existing rigid-body plant, including the 125 g TCP point load, gravity, velocity effects and reflected shoulder inertia. AK80 remains blocked upstream.
+
+Every millisecond the controller measures signed plane depth and normal speed at the current FK pose. It recomputes loaded gravity, normal Jacobian and admissible signed thrust. It limits the 2 N request to the prior 1.2 N force-only ceiling and the current joint-feasible upper bound. Gravity plus Jacobian-transpose commanded thrust becomes motor torque, clamped per joint at ±3.50 N·m and held for one millisecond. At both integration stages the plant evaluates a distinct external reaction opposite the inward +Y normal, with magnitude 1,600 N/m times positive depth. The controller latches a trip at 1.5 N sensed force. There is no servo holding tangential position, orientation or a joint reference during contact.
+
+This bounded 300 ms trial uses one explicit midpoint step per controller update. The earlier scalar model used four; both geometry evolution and numerical integration therefore differ. The record retains all joint states, force, moving reference, actuator requests and applied torque. Force peak includes both integration stages and controller samples. The final 51 controller samples are scored separately against the raw request, original guarded target, and time-varying feasible target. Timestep convergence, stock/beam checks during contact, friction, insertion and hardware performance remain unassessed.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_bayonet_coupled_contact`; verify with `.venv/bin/python -m pytest -q tests/test_embodiment_bayonet_coupled_contact.py`.
+
+The overload completed all 300 commands. Peak sampled reaction was 1.074052 N and final reaction was 0.976938 N, against the last commanded target of 0.976981 N. The moving-target check passed, while both the original 2 N request and 1.2 N force-only target failed. Peak requested and applied torque both reached exactly 3.50 N·m, leaving zero simulated torque reserve.

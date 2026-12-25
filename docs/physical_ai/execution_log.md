@@ -22024,3 +22024,27 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Thirty-four focused tests passed in 52.00 s across contact reconstruction,
   cloud receipts, pin bounds and evidence binding. The generated site matches
   the roadmap.
+
+## 2026-12-26 KST — Coupled overload and full-scene clearance
+
+- The [coupled contact trial](bayonet-coupled-contact.md) evolves all six
+  AK10 joints from the achieved hold state. The final force is 0.976938 N
+  against an adaptive target of 0.976981 N, with peak force 1.074052 N.
+  The 2 N and 1.2 N targets fail. Requested and applied torque reach 3.50 N·m.
+  One midpoint step per millisecond was used. Convergence, structural response,
+  contact stock clearance and hardware remain unverified. Archive SHA-256
+  `01f8f080604a442118869d26056eede4fd6da456c874ab02f736c24c9c05bcf0`.
+- The [WEB static clearance control](web-workcell-static-clearance-v1.json)
+  checks both pins against 498,954 static triangles at three times. The
+  lifted pin has a 4.000 mm gap to rail-0; the unlifted pin has zero surface
+  distance. A frozen-channel control changes the sampled results.
+- The [APP texture pyramid](app-texture-pyramid-controls-v1.json) compares
+  synthetic source images at four scales. It reports edge loss and reversal
+  without treating the comparison as APP output or rendered perception.
+- Separate WEB and Desktop guides were reviewed and the refreshed organizer
+  search returned no matches. The WEB session was previously expired.
+  Live balance, job list and APP host approval remain unverified. No upload,
+  debit, cloud action or APP run was initiated.
+- Twenty-eight focused tests passed in 61.00 s, including archive
+  reproduction, triangle-tree checks, texture inversion and receipt binding.
+  The generated site matches the roadmap.

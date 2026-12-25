@@ -38,7 +38,7 @@ STRESS_SOURCES = {
 }
 
 
-def packet(case, blob, tolerance, texture_registration=False, surface_topology=False, resource_profile=False):
+def packet(case, blob, tolerance, texture_registration=False, surface_topology=False, resource_profile=False, texture_pyramid=False):
     if case not in CASES:
         raise ValueError("Unknown APP case")
     compare, unit = CASES[case]
@@ -51,6 +51,8 @@ def packet(case, blob, tolerance, texture_registration=False, surface_topology=F
         raise ValueError("Surface topology requires a stress case")
     if resource_profile and case not in STRESS_SOURCES:
         raise ValueError("Resource profile requires a stress case")
+    if texture_pyramid and case not in STRESS_SOURCES:
+        raise ValueError("Texture pyramid requires a stress case")
     result = compare(blob, tolerance)
     report = dict(schema="daedalus.app_return_evidence.v1", case_id=case,
                 tolerance_unit=unit, tolerance=tolerance,
@@ -72,6 +74,9 @@ def packet(case, blob, tolerance, texture_registration=False, surface_topology=F
     if resource_profile:
         from scripts.audit_app_return_resources import compare as compare_resources
         report["resource_profile"] = compare_resources(STRESS_SOURCES[case], blob)
+    if texture_pyramid:
+        from scripts.audit_app_texture_pyramid import compare as compare_pyramid
+        report["texture_pyramid"] = compare_pyramid(case, blob)
     return report
 
 
@@ -93,10 +98,11 @@ if __name__ == "__main__":
     p.add_argument("--surface-topology", action="store_true",
                    help="Add welded topology and spatial boundary screens for stress cases")
     p.add_argument("--resource-profile", action="store_true", help="Add local resource proxies for stress cases")
+    p.add_argument("--texture-pyramid", action="store_true", help="Include multi-scale image contrast evidence")
     args = p.parse_args()
     try:
         tol = cli_tolerance(args.case, args.tolerance)
     except ValueError as exc:
         p.error(str(exc))
     print(json.dumps(packet(args.case, args.candidate.read_bytes(), tol, args.texture_registration,
-                            args.surface_topology, args.resource_profile), indent=2, allow_nan=False))
+                            args.surface_topology, args.resource_profile, args.texture_pyramid), indent=2, allow_nan=False))

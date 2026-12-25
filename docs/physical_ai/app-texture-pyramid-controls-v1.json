@@ -1,0 +1,144 @@
+{
+  "identity": {
+    "edge_threshold_rgb_levels": 8.0,
+    "levels": [
+      {
+        "edge_cosine": 1.0,
+        "edge_energy_ratio": 1.0,
+        "lost_strong_edges": 0,
+        "max_absolute_rgb_error": 0.0,
+        "mean_absolute_edge_error": 0.0,
+        "mean_absolute_rgb_error": 0.0,
+        "reversed_strong_edges": 0,
+        "size": 64,
+        "source_edge_energy": 524490498.0,
+        "source_strong_edges": 8064,
+        "supplied_edge_energy": 524490498.0
+      },
+      {
+        "edge_cosine": 1.0,
+        "edge_energy_ratio": 1.0,
+        "lost_strong_edges": 0,
+        "max_absolute_rgb_error": 0.0,
+        "mean_absolute_edge_error": 0.0,
+        "mean_absolute_rgb_error": 0.0,
+        "reversed_strong_edges": 0,
+        "size": 128,
+        "source_edge_energy": 1048853008.0,
+        "source_strong_edges": 16128,
+        "supplied_edge_energy": 1048853008.0
+      },
+      {
+        "edge_cosine": 1.0,
+        "edge_energy_ratio": 1.0,
+        "lost_strong_edges": 0,
+        "max_absolute_rgb_error": 0.0,
+        "mean_absolute_edge_error": 0.0,
+        "mean_absolute_rgb_error": 0.0,
+        "reversed_strong_edges": 0,
+        "size": 256,
+        "source_edge_energy": 2097576576.0,
+        "source_strong_edges": 32256,
+        "supplied_edge_energy": 2097576576.0
+      },
+      {
+        "edge_cosine": 1.0,
+        "edge_energy_ratio": 1.0,
+        "lost_strong_edges": 0,
+        "max_absolute_rgb_error": 0.0,
+        "mean_absolute_edge_error": 0.0,
+        "mean_absolute_rgb_error": 0.0,
+        "reversed_strong_edges": 0,
+        "size": 512,
+        "source_edge_energy": 4195153920.0,
+        "source_strong_edges": 64512,
+        "supplied_edge_energy": 4195153920.0
+      }
+    ],
+    "schema": "daedalus.app_texture_pyramid.v1",
+    "scope": "Aligned encoded-RGB area averages and signed adjacent-pixel edges. No UV, rendered perception, GPU or APP result is established.",
+    "source_dimensions": [
+      512,
+      512
+    ],
+    "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "status": "measured",
+    "supplied_dimensions": [
+      512,
+      512
+    ],
+    "supplied_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f"
+  },
+  "lower_resolution_surface": {
+    "edge_threshold_rgb_levels": 8.0,
+    "levels": [
+      {
+        "edge_cosine": 0.015676379745631713,
+        "edge_energy_ratio": 4093.84897706803,
+        "lost_strong_edges": 0,
+        "max_absolute_rgb_error": 127.5,
+        "mean_absolute_edge_error": 85.00520833333333,
+        "mean_absolute_rgb_error": 42.65494918823242,
+        "reversed_strong_edges": 0,
+        "size": 64,
+        "source_edge_energy": 128116.71875,
+        "source_strong_edges": 0,
+        "supplied_edge_energy": 524490498.0
+      },
+      {
+        "edge_cosine": 0.011123891457957918,
+        "edge_energy_ratio": 8122.410874249549,
+        "lost_strong_edges": 0,
+        "max_absolute_rgb_error": 127.5,
+        "mean_absolute_edge_error": 42.168225065616795,
+        "mean_absolute_rgb_error": 42.65494918823242,
+        "reversed_strong_edges": 0,
+        "size": 128,
+        "source_edge_energy": 129130.75,
+        "source_strong_edges": 0,
+        "supplied_edge_energy": 1048853008.0
+      },
+      {
+        "edge_cosine": 0.007874025810387283,
+        "edge_energy_ratio": 16181.258782689192,
+        "lost_strong_edges": 0,
+        "max_absolute_rgb_error": 127.5,
+        "mean_absolute_edge_error": 21.00171568627451,
+        "mean_absolute_rgb_error": 42.65494918823242,
+        "reversed_strong_edges": 0,
+        "size": 256,
+        "source_edge_energy": 129630.0,
+        "source_strong_edges": 0,
+        "supplied_edge_energy": 2097576576.0
+      },
+      {
+        "edge_cosine": 1.165636741433033e-05,
+        "edge_energy_ratio": 0.1232947333456868,
+        "lost_strong_edges": 458752,
+        "max_absolute_rgb_error": 255.0,
+        "mean_absolute_edge_error": 85.1546803652968,
+        "mean_absolute_rgb_error": 42.65494918823242,
+        "reversed_strong_edges": 32256,
+        "size": 512,
+        "source_edge_energy": 34025410544.0,
+        "source_strong_edges": 523264,
+        "supplied_edge_energy": 4195153920.0
+      }
+    ],
+    "schema": "daedalus.app_texture_pyramid.v1",
+    "scope": "Aligned encoded-RGB area averages and signed adjacent-pixel edges. No UV, rendered perception, GPU or APP result is established.",
+    "source_dimensions": [
+      4096,
+      4096
+    ],
+    "source_sha256": "d162e8fc4bd8dca2871b8788fa33571d5db311603a0b7c22a51ea4eaa2c3879d",
+    "status": "measured",
+    "supplied_dimensions": [
+      512,
+      512
+    ],
+    "supplied_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f"
+  },
+  "schema": "daedalus.app_texture_pyramid_controls.v1",
+  "scope": "Synthetic cross-source comparison. The smaller fixture is not a returned APP result or a controlled resampling of the larger fixture."
+}

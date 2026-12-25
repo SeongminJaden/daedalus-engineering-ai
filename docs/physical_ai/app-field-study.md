@@ -1573,3 +1573,17 @@ spending. Keep actual receipts private and outside the repository.
 ```sh
 .venv/bin/python -m scripts.reconcile_app_cloud_sessions PRIVATE_SCHEDULE.json PRIVATE_RECEIPTS.json
 ```
+
+### Multi-scale texture contrast
+
+The [local pyramid control](app-texture-pyramid-controls-v1.json) compares
+aligned encoded-RGB area averages at 64, 128, 256 and 512 pixels. Signed edge
+energy, cosine, lost strong edges and reversals are reported at each scale.
+At 512 pixels the cross-source comparison loses 458,752 of 523,264 strong
+edges. The 512-pixel fixture is a separate synthetic source, not an APP return
+or a controlled resampling of the 4096-pixel source. No rendered or GPU result
+is implied. UV and geometry checks remain necessary.
+
+The optional `--texture-pyramid` APP evidence field is informational and
+hash-bound. It has no automatic acceptance threshold. Regenerate with
+`OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.check_app_texture_pyramid_control`.

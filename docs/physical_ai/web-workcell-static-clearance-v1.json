@@ -1,0 +1,213 @@
+{
+  "schema": "daedalus.web_workcell_static_clearance_comparison.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "status": "measured",
+  "rows": [
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "source_gap_mm": 3.9999764412641525,
+      "supplied_gap_mm": 3.9999764412641525,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "source_gap_mm": 0.0,
+      "supplied_gap_mm": 0.0,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "source_gap_mm": 3.9999764412641525,
+      "supplied_gap_mm": 3.9999764412641525,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "source_gap_mm": 3.9999764412641525,
+      "supplied_gap_mm": 3.9999764412641525,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-00-0",
+      "source_gap_mm": 0.0,
+      "supplied_gap_mm": 0.0,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-01-0",
+      "source_gap_mm": 3.9999764412641525,
+      "supplied_gap_mm": 3.9999764412641525,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    }
+  ],
+  "source": {
+    "schema": "daedalus.web_workcell_static_clearance.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "times_s": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "scope": "Exact triangle-surface distances at sampled poses only. The static scene excludes the two moving pins. Zero can indicate touching or crossing; solid containment and swept clearance are unassessed.",
+    "status": "measured",
+    "fixed_triangles": 498954,
+    "rows": [
+      {
+        "time_s": 0.25,
+        "node": "pin-00-0",
+        "status": "measured",
+        "gap_mm": 3.9999764412641525,
+        "moving_triangle": 0,
+        "fixed_triangle": 496412,
+        "tested_pairs": 65,
+        "fixed_node": "rail-0"
+      },
+      {
+        "time_s": 0.25,
+        "node": "pin-01-0",
+        "status": "measured",
+        "gap_mm": 0.0,
+        "moving_triangle": 0,
+        "fixed_triangle": 496415,
+        "tested_pairs": 8,
+        "fixed_node": "rail-0"
+      },
+      {
+        "time_s": 0.5,
+        "node": "pin-00-0",
+        "status": "measured",
+        "gap_mm": 3.9999764412641525,
+        "moving_triangle": 0,
+        "fixed_triangle": 496412,
+        "tested_pairs": 65,
+        "fixed_node": "rail-0"
+      },
+      {
+        "time_s": 0.5,
+        "node": "pin-01-0",
+        "status": "measured",
+        "gap_mm": 3.9999764412641525,
+        "moving_triangle": 0,
+        "fixed_triangle": 496412,
+        "tested_pairs": 62,
+        "fixed_node": "rail-0"
+      },
+      {
+        "time_s": 0.75,
+        "node": "pin-00-0",
+        "status": "measured",
+        "gap_mm": 0.0,
+        "moving_triangle": 0,
+        "fixed_triangle": 496415,
+        "tested_pairs": 8,
+        "fixed_node": "rail-0"
+      },
+      {
+        "time_s": 0.75,
+        "node": "pin-01-0",
+        "status": "measured",
+        "gap_mm": 3.9999764412641525,
+        "moving_triangle": 0,
+        "fixed_triangle": 496412,
+        "tested_pairs": 62,
+        "fixed_node": "rail-0"
+      }
+    ]
+  },
+  "supplied": {
+    "schema": "daedalus.web_workcell_static_clearance.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "times_s": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "scope": "Exact triangle-surface distances at sampled poses only. The static scene excludes the two moving pins. Zero can indicate touching or crossing; solid containment and swept clearance are unassessed.",
+    "status": "measured",
+    "fixed_triangles": 498954,
+    "rows": [
+      {
+        "time_s": 0.25,
+        "node": "pin-00-0",
+        "status": "measured",
+        "gap_mm": 3.9999764412641525,
+        "moving_triangle": 0,
+        "fixed_triangle": 496412,
+        "tested_pairs": 65,
+        "fixed_node": "rail-0"
+      },
+      {
+        "time_s": 0.25,
+        "node": "pin-01-0",
+        "status": "measured",
+        "gap_mm": 0.0,
+        "moving_triangle": 0,
+        "fixed_triangle": 496415,
+        "tested_pairs": 8,
+        "fixed_node": "rail-0"
+      },
+      {
+        "time_s": 0.5,
+        "node": "pin-00-0",
+        "status": "measured",
+        "gap_mm": 3.9999764412641525,
+        "moving_triangle": 0,
+        "fixed_triangle": 496412,
+        "tested_pairs": 65,
+        "fixed_node": "rail-0"
+      },
+      {
+        "time_s": 0.5,
+        "node": "pin-01-0",
+        "status": "measured",
+        "gap_mm": 3.9999764412641525,
+        "moving_triangle": 0,
+        "fixed_triangle": 496412,
+        "tested_pairs": 62,
+        "fixed_node": "rail-0"
+      },
+      {
+        "time_s": 0.75,
+        "node": "pin-00-0",
+        "status": "measured",
+        "gap_mm": 0.0,
+        "moving_triangle": 0,
+        "fixed_triangle": 496415,
+        "tested_pairs": 8,
+        "fixed_node": "rail-0"
+      },
+      {
+        "time_s": 0.75,
+        "node": "pin-01-0",
+        "status": "measured",
+        "gap_mm": 3.9999764412641525,
+        "moving_triangle": 0,
+        "fixed_triangle": 496412,
+        "tested_pairs": 62,
+        "fixed_node": "rail-0"
+      }
+    ]
+  },
+  "scope": "Sampled unsigned surface distances to static workcell meshes. No solid containment, continuous clearance or service result is established."
+}

@@ -964,3 +964,20 @@ containment and other object pairs remain unassessed.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_motion_evidence RETURNED.glb --motion-tolerance-mm 0.1 --bore-tolerance-um 1 --joint-visibility --pin-pair-sweep
 ```
+
+### Static workcell clearance
+
+The [static clearance control](web-workcell-static-clearance-v1.json) measures
+triangle-surface distance from each moving pin to all 498,954 static triangles
+at 0.25, 0.50 and 0.75 s. Both pins reach 4.000 mm separation from rail-0
+in the lifted samples. The unlifted samples have zero surface distance to
+rail-0. Zero does not distinguish contact from intersection. The source is a
+synthetic control, with no WEB output or continuous collision result.
+
+The optional `--static-clearance` packet screen uses an AABB hierarchy to
+prune triangle pairs before exact distance evaluation. It records the nearest
+static node and rejects unresolved or over-budget measurements for review.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_workcell_static_clearance RETURNED.glb
+```
