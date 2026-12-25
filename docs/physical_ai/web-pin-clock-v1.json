@@ -1,0 +1,38 @@
+{
+  "identity": {
+    "schema": "daedalus.web_pin_clock.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "source_span_s": 1.0,
+    "supplied_span_s": 1.0,
+    "tracks": {
+      "pin-00-0": {
+        "seconds_error_mm": 0.0,
+        "phase_error_mm": 0.0
+      },
+      "pin-01-0": {
+        "seconds_error_mm": 0.0,
+        "phase_error_mm": 0.0
+      }
+    },
+    "scope": "Span is the last registered pin key, not necessarily player duration. Seconds comparison holds endpoints after the last key. Looping is unassessed."
+  },
+  "half_duration": {
+    "schema": "daedalus.web_pin_clock.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "b9d8ac20a0432e758579b2bf3f0e95775a5962238923cc4ab244ae4117fa7f1d",
+    "source_span_s": 1.0,
+    "supplied_span_s": 0.5,
+    "tracks": {
+      "pin-00-0": {
+        "seconds_error_mm": 29.999999329447746,
+        "phase_error_mm": 0.0
+      },
+      "pin-01-0": {
+        "seconds_error_mm": 29.999999329447746,
+        "phase_error_mm": 0.0
+      }
+    },
+    "scope": "Span is the last registered pin key, not necessarily player duration. Seconds comparison holds endpoints after the last key. Looping is unassessed."
+  }
+}

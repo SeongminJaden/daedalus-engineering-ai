@@ -1,0 +1,12 @@
+{
+  "schema": "daedalus.app_metric_scale.v1",
+  "source_sha256": "e0bb1a9cab831925cb8ff47f9d03660b560e93861b862ffdf08838d5ca031a8c",
+  "calibration_sha256": "aa638fa183dc5047de854def8a435f21961064f520d743a40938a952feb630e3",
+  "imposed_scale": 1.1,
+  "fitted_scale": 0.9090909090909101,
+  "anchor_count": 4,
+  "heldout_count": 8,
+  "uncorrected_max_mm": 4.387482193696119,
+  "corrected_max_mm": 4.220906975022924e-13,
+  "scope": "Scale about the known world origin only. Translation, rotation, noise and APP execution are unassessed."
+}

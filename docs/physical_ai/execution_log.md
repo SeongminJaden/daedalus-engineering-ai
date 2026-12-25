@@ -22255,3 +22255,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three second-mark tests passed in 13.11 s, including byte reproduction,
   handoff tamper rejection and independent torque-clamp checks. Two
   interpolation and stereo tests passed.
+
+## 2026-12-26 KST — Second-mark duration grid
+
+- The [duration grid](bayonet-second-mark-duration.md) restores tracking
+  at 1.0, 1.5 and 2.0 s. Each trial clips, with peaks 3.521525, 3.520561
+  and 3.528444 N·m. No release is selected. Posture and contact remain
+  unassessed. Archive SHA-256
+  `53f53b48da87ffe3e8266004ea18a778c3db09ee95a7dc444e22e6885cd1030f`.
+- The [WEB clock control](web-pin-clock-v1.json) distinguishes 30 mm
+  seconds-based error from zero normalized-phase error. The [APP scale
+  control](app-metric-scale-v1.json) corrects a synthetic 1.1 scale factor
+  using independent anchors. No service output was measured.
+- WEB and Desktop guidance were reviewed. WEB showed Sign In Required.
+  Organizer mail search returned no matches. Live balance, jobs and APP
+  approval remain unverified. No upload, charge or cloud action.
+- Three duration tests passed in 154.24 s, including byte regeneration.
+  Two clock and scale tests passed.

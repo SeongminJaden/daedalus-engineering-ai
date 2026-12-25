@@ -2731,3 +2731,8 @@ The [second positioning mark](docs/physical_ai/bayonet-wall-second-mark.md) star
 selected 6.0 s handoff. At 6.5 s, TCP error is 1.07117 mm and 11 of 16
 commands clip. Both tracking and torque gates block release. Posture
 transfer and contact remain unassessed.
+
+The [second-mark duration choice](docs/physical_ai/bayonet-second-mark-duration.md) restores
+tracking on the 1.0, 1.5 and 2.0 s trials. All three still clip at 3.50 N·m.
+No positioning release is selected, and posture transfer and contact remain
+unassessed.

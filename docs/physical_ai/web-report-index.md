@@ -1102,3 +1102,14 @@ unverified.
 ```sh
 .venv/bin/python -m scripts.audit_web_interpolation RETURNED.glb
 ```
+
+### Clip clock versus normalized phase
+
+The [clock control](web-pin-clock-v1.json) halves the pin key times. The
+normalized-phase error is zero, while the seconds-based error reaches 30 mm
+for both pins. A phase-only comparison hides the changed timing. Endpoint
+holding is assumed after the last key, and looping is unassessed.
+
+```sh
+.venv/bin/python -m scripts.audit_web_clip_clock
+```

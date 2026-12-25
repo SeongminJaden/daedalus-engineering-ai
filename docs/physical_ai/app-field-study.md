@@ -1717,3 +1717,14 @@ on the authored camera geometry. No APP or real capture is verified.
 ```sh
 .venv/bin/python -m scripts.audit_app_stereo_baseline
 ```
+
+### Metric scale control
+
+The [scale control](app-metric-scale-v1.json) scales camera translations by
+1.1 around the world origin. Independent anchors recover the inverse scale
+and reduce the held-out error from 4.3875 mm to numerical precision.
+Translation, rotation, noise and APP behavior remain untested.
+
+```sh
+.venv/bin/python -m scripts.audit_app_metric_scale
+```
