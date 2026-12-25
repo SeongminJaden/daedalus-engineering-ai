@@ -1,0 +1,68 @@
+"""Compare interpolated texture coordinates on a fixed world-space height-field grid."""
+import argparse
+import json
+from pathlib import Path
+
+import numpy as np
+
+from scripts.audit_app_stress_texture import digest, reference, sample, surface
+from scripts.evaluate_app_surface import probe_hits
+
+
+def spatial_samples(blob):
+    mesh, uv, image = surface(blob)
+    if len(mesh.faces) > 2_000_000:
+        raise ValueError("Surface exceeds triangle budget")
+    rows = []
+    for x, y, hits in probe_hits(mesh):
+        if not hits:
+            rows.append(dict(x=x, y=y, status="missing_surface"))
+            continue
+        heights = np.array([hit[2] for hit in hits])
+        coords = np.array([np.asarray(hit[1]) @ uv[mesh.faces[hit[0]]] for hit in hits])
+        if np.ptp(heights) > 1e-9 or np.max(np.ptp(coords, axis=0)) > 1e-9:
+            rows.append(dict(x=x, y=y, status="ambiguous_surface_or_uv"))
+            continue
+        coord = coords.mean(axis=0)
+        rgb = sample(image, coord[None, :])[0]
+        rows.append(dict(x=x, y=y, status="measured", height_m=float(heights.mean()),
+                         uv=coord.tolist(), rgb=rgb.tolist()))
+    return rows
+
+
+def compare(name, candidate, tolerance):
+    if type(tolerance) is not int or not 0 <= tolerance <= 255:
+        raise ValueError("Expected integer RGB tolerance in 0–255")
+    source = reference(name)
+    left, right = spatial_samples(source), spatial_samples(candidate)
+    rows = []
+    for a,b in zip(left,right,strict=True):
+        row = dict(x=a["x"],y=a["y"],source_status=a["status"],supplied_status=b["status"])
+        if (a["x"],a["y"]) != (b["x"],b["y"]):
+            raise ValueError("Probe grids differ")
+        if a["status"] == b["status"] == "measured":
+            row.update(height_delta_mm=(b["height_m"]-a["height_m"])*1000,
+                       uv_error=float(np.linalg.norm(np.subtract(b["uv"],a["uv"]))),
+                       max_rgb_error=float(np.max(np.abs(np.subtract(b["rgb"],a["rgb"])))))
+        rows.append(row)
+    paired = [r for r in rows if "max_rgb_error" in r]
+    return dict(schema="daedalus.app_spatial_texture.v1",source_sha256=digest(source),
+                supplied_sha256=digest(candidate),requested_probes=len(rows),paired_probes=len(paired),
+                max_height_delta_mm=max((abs(r["height_delta_mm"]) for r in paired),default=None),
+                max_uv_error=max((r["uv_error"] for r in paired),default=None),
+                max_rgb_error=max((r["max_rgb_error"] for r in paired),default=None),
+                probes_above_rgb_tolerance=sum(r["max_rgb_error"]>tolerance for r in paired),
+                tolerance_rgb_levels=tolerance,rows=rows,
+                status="measured" if len(paired)==len(rows) else "review_incomplete",
+                scope="Barycentric UV and height on fixed XY probes, nearest encoded RGB texels. "
+                      "Ambiguous surfaces remain unresolved. No rendering or full-surface guarantee.")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("source_name")
+    p.add_argument("candidate", type=Path)
+    p.add_argument("--tolerance", type=int, required=True)
+    args = p.parse_args()
+    print(json.dumps(compare(args.source_name,args.candidate.read_bytes(),args.tolerance),
+                     indent=2,allow_nan=False))

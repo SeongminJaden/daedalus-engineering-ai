@@ -42,7 +42,7 @@ def test_stress_registration_is_optional_and_source_bound(monkeypatch):
                         (lambda blob, tol: dict(source_sha256=sha, supplied_sha256=sha), "encoded_rgb_levels"))
     result = packet("stress-base", blob, 2, texture_registration=True)
     assert result["texture_registration"]["max_rgb_error"] == 0
-    monkeypatch.setattr("scripts.audit_app_stress_texture.compare",
+    monkeypatch.setattr("scripts.audit_app_spatial_texture.compare",
                         lambda *args:dict(source_sha256="a"*64, supplied_sha256=sha))
     with pytest.raises(ValueError, match="does not match"):
         packet("stress-base", blob, 2, texture_registration=True)

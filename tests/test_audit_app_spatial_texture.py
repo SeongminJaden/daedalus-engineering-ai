@@ -1,0 +1,51 @@
+import numpy as np
+import pytest
+
+from scripts.audit_app_spatial_texture import compare, spatial_samples
+from scripts.audit_app_stress_texture import reference
+
+
+def test_identity_spatial_texture_and_geometry():
+    blob = reference("surface-128-512.glb")
+    result = compare("surface-128-512.glb",blob,0)
+    assert result["status"] == "measured" and result["paired_probes"] == 289
+    assert result["max_rgb_error"] == result["max_uv_error"] == result["max_height_delta_mm"] == 0
+    with pytest.raises(ValueError,match="tolerance"):
+        compare("surface-128-512.glb",blob,True)
+
+
+def test_spatial_interpolation_does_not_require_vertex_coincidence(monkeypatch):
+    import scripts.audit_app_spatial_texture as audit
+    class Mesh:
+        faces = np.array([[0,1,2]])
+    class Image:
+        size = (2,2)
+        width = height = 2
+        def getpixel(self, xy):
+            return (xy[0]*255,xy[1]*255,0)
+    uv = np.array([[0.,0.],[1.,0.],[0.,1.]])
+    monkeypatch.setattr(audit,"surface",lambda blob:(Mesh(),uv,Image()))
+    monkeypatch.setattr(audit,"probe_hits",lambda mesh:iter([
+        (.2,.3,[(0,(.5,.2,.3),0.)]),
+        (.4,.4,[(0,(.2,.4,.4),0.),(0,(.2,.4,.4),.01)]),
+        (.9,.9,[])]))
+    rows = spatial_samples(b"synthetic")
+    assert rows[0]["uv"] == pytest.approx([.2,.3])
+    assert rows[1]["status"] == "ambiguous_surface_or_uv"
+    assert rows[2]["status"] == "missing_surface"
+
+
+def test_texture_flip_detected_without_geometry_change():
+    import io
+    import trimesh
+    from PIL import Image
+
+    blob = reference("surface-128-512.glb")
+    scene = trimesh.load_scene(io.BytesIO(blob), file_type="glb", process=False)
+    material = next(iter(scene.geometry.values())).visual.material
+    material.baseColorTexture = material.baseColorTexture.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    result = compare("surface-128-512.glb",scene.export(file_type="glb"),2)
+    assert result["status"] == "measured"
+    assert result["max_height_delta_mm"] < .001
+    assert result["max_uv_error"] < 1e-6
+    assert result["probes_above_rgb_tolerance"] > 0

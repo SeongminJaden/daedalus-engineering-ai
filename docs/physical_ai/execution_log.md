@@ -21577,3 +21577,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added a conservative interval bound for the screened WEB source. The minimum bound over eight pin intervals is 32.633 mm under rigid linear translation and a fixed screen. A zero bound is inconclusive. The optional WEB packet binds the sweep to the same assets.
 - Added optional source-bound spatial texture diagnostics to APP stress packets. The identity and mismatched-hash controls passed. No APP return was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Delay-aware reference selection and spatial evidence
+
+- Across the two walls and 0/2/5 ms delays, 1.05 N was the largest tested ceiling passing the guarded task at every specified delay. Its worst overload peak was 1.351 N. All nominal cases passed and no overload met the original 2 N request. Three tests passed. SHA-256 `e4f33ac26a0471e4693084d3f9ad1ed171826762b7cf88c16da8a0a76e5f59da`.
+- Added a source-bound WEB per-node connectivity comparison and packet option. A screen-omission control distinguishes a missing node from changed connectivity.
+- APP stress packets now interpolate UV and height at fixed world probes. Identity and flipped-texture controls passed. This is a local diagnostic, with no APP return evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

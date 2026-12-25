@@ -1297,11 +1297,16 @@ manual review and never authorizes provisioning.
 
 The APP return packet converts integer-valued RGB tolerances to integers for every stress case. Fractional RGB tolerances are rejected. Section tolerances retain fractional millimetres. This corrects the local CLI contract and does not establish any APP result.
 
-Stress return packets can additionally include the [spatial texture screen](../../scripts/audit_app_stress_texture.py)
+Stress return packets can additionally include the [spatial texture screen](../../scripts/audit_app_spatial_texture.py)
 with `--texture-registration`. The packet checks source and return hashes.
-The nearest-vertex UV and RGB comparisons are approximate and do not certify
+The fixed-grid barycentric UV and RGB comparisons are approximate and do not certify
 rendered texture fidelity. This is a local option for supplied files.
 
 ```sh
 .venv/bin/python -m scripts.build_app_return_evidence stress-texture RETURNED.glb --tolerance 2 --texture-registration
 ```
+
+The spatial screen interpolates UVs and height on each surface at 289 fixed
+world XY probes. Missing or conflicting surface hits remain unresolved. This
+allows comparison after remeshing without requiring coincident vertices.
+Nearest encoded texels are sampled without a rendering filter.

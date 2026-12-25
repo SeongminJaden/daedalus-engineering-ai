@@ -746,3 +746,13 @@ for other pairs.
 .venv/bin/python -m scripts.bound_web_screen_sweep
 .venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --sweep
 ```
+
+The [connectivity screen](../../scripts/audit_web_screen_connectivity.py)
+compares per-node component, boundary, nonmanifold and degenerate-triangle
+counts against the screened source. It ignores triangle-count changes alone.
+Quantized local coordinates can join or separate nearby vertices. Review
+changed names and geometry before attributing a defect.
+
+```sh
+.venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --connectivity
+```

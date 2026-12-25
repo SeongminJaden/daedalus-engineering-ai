@@ -54,7 +54,7 @@ def packet(case, blob, tolerance, texture_registration=False):
                 measurement=result, service_provenance=None, elapsed_seconds=None, credit_debit=None,
                 scope="Local file measurements only. Host approval, build, preset and service receipt remain unverified.")
     if texture_registration:
-        from scripts.audit_app_stress_texture import compare as compare_registration
+        from scripts.audit_app_spatial_texture import compare as compare_registration
         registration = compare_registration(STRESS_SOURCES[case], blob, tolerance)
         if (registration["source_sha256"] != result["source_sha256"]
                 or registration["supplied_sha256"] != report["supplied_sha256"]):
