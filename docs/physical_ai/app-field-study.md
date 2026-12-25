@@ -1431,3 +1431,17 @@ Stress completion now requires a source-bound spatial texture screen. A local UV
 ### Host and quote binding for planned sessions
 
 `review_app_cloud_bundle.py` joins each planned session to the declared host, provider, storage and quote reference. Evidence must cover the entire session, and the existing schedule screen checks duration, overlap and total cost. Run `.venv/bin/python -m scripts.review_app_cloud_bundle PRIVATE_BUNDLE.json --as-of 2026-12-26T09:00:00+09:00` with a locally supplied bundle. It never provisions or authorizes spending.
+
+### Planned session receipt reconciliation
+
+The [receipt review](../../scripts/review_app_planned_receipt.py) binds a declared
+closed session to its previously reviewed session, host, provider, storage and
+quote reference. The planned `quote_max_usd` must cover the estimated cost and
+fit the session budget. The receipt must match that limit, stay within the
+scheduled shutdown window and include the planned storage in its cleanup
+inventory. Pending charges and incomplete cleanup block closure. This checks
+local declarations and cannot authenticate receipts or authorize spending.
+
+```sh
+.venv/bin/python -m scripts.review_app_planned_receipt PRIVATE_BUNDLE.json SESSION_ID PRIVATE_RECEIPT.json --plan-as-of 2026-12-25T15:00:00+09:00
+```

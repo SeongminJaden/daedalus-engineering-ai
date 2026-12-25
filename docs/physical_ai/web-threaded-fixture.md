@@ -40,3 +40,21 @@ These are transformed mesh sections, with no contact dynamics or service run.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_motion
 ```
+
+## Exported coupled animation
+
+The [animated fixture audit](web-thread-animation-v1.json) checks a GLB with one
+rigid screw and head driven by a shared parent. Translation advances one pitch
+per turn, and quaternion keys preserve the rotation direction through a full
+turn. The other three fasteners remain fixed. Initial world geometry matches the
+static fixture. Nine clip times and three interior sections retain at least
+0.119722 mm sampled radial clearance. No historical hash or archived scene match
+was found. Live job history and service playback remain unverified.
+
+```sh
+.venv/bin/python -m scripts.prepare_web_thread_animation --output /tmp/thread-drive-new.glb
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_animation
+```
+
+The generated file is a local candidate. Check the live job list, quote and
+balance before any single-file submission. No service result is recorded.

@@ -90,6 +90,8 @@ The [wall sensitivity study](docs/physical_ai/focus-ladder-wall-tolerance.md) sc
 
 The [thick-wall replay](docs/physical_ai/focus-ladder-thick-replay.md) commissions the 3.6 mm AK80 assembly on its own simulated plant. Both reused marks pass, with a peak of 3.473430 N·m and 88.250 kPa. The fixed-load estimate understated stress by 345.876 Pa.
 
+The [wall decision export](docs/physical_ai/focus-ladder-wall-decision.md) pairs both commissioned episodes under explicit mass, torque and stress caps. The lighter wall wins at registered limits; the thicker wall alone passes a retrospective 90 kPa cap.
+
 The [threaded workcell control](docs/physical_ai/web-threaded-fixture.md) provides a local four-fastener geometry test for a possible WEB evaluation.
 
 

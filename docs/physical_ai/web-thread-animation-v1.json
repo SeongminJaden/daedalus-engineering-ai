@@ -1,0 +1,213 @@
+{
+  "schema": "daedalus.web_thread_animation.v1",
+  "sha256": "c3f526c6044b090d411e089e17f886229d0fd17180e5e3aaa3f430428c3c2cd2",
+  "bytes": 5263196,
+  "base_sha256": "67ab9c59b432c1365fbc2ed7e5ac5c4ab772fffe3fff0a92603e2e60988051fa",
+  "indexed_jobs": 23,
+  "exact_matches": [],
+  "archived_scenes": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "rows": [
+    {
+      "time_s": 0.0,
+      "section_y_m": 0.75225,
+      "rays": 64,
+      "min_gap_mm": 0.11986363333597524,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.0,
+      "section_y_m": 0.7545,
+      "rays": 64,
+      "min_gap_mm": 0.11988976690676702,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.0,
+      "section_y_m": 0.75675,
+      "rays": 64,
+      "min_gap_mm": 0.11986362577199716,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.125,
+      "section_y_m": 0.75225,
+      "rays": 64,
+      "min_gap_mm": 0.1198330792105684,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.125,
+      "section_y_m": 0.7545,
+      "rays": 64,
+      "min_gap_mm": 0.11984056954589435,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.125,
+      "section_y_m": 0.75675,
+      "rays": 64,
+      "min_gap_mm": 0.11983057290917629,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.25,
+      "section_y_m": 0.75225,
+      "rays": 64,
+      "min_gap_mm": 0.11975025139042937,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.25,
+      "section_y_m": 0.7545,
+      "rays": 64,
+      "min_gap_mm": 0.11988465549238672,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.25,
+      "section_y_m": 0.75675,
+      "rays": 64,
+      "min_gap_mm": 0.11988111685936297,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.375,
+      "section_y_m": 0.75225,
+      "rays": 64,
+      "min_gap_mm": 0.11987635753187789,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.375,
+      "section_y_m": 0.7545,
+      "rays": 64,
+      "min_gap_mm": 0.11990918521030766,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.375,
+      "section_y_m": 0.75675,
+      "rays": 64,
+      "min_gap_mm": 0.11987633488219021,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.5,
+      "section_y_m": 0.75225,
+      "rays": 64,
+      "min_gap_mm": 0.11990956526863189,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.5,
+      "section_y_m": 0.7545,
+      "rays": 64,
+      "min_gap_mm": 0.1197815522099811,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.5,
+      "section_y_m": 0.75675,
+      "rays": 64,
+      "min_gap_mm": 0.11990954664447412,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.625,
+      "section_y_m": 0.75225,
+      "rays": 64,
+      "min_gap_mm": 0.11984712638702602,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.625,
+      "section_y_m": 0.7545,
+      "rays": 64,
+      "min_gap_mm": 0.11984965324854553,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.625,
+      "section_y_m": 0.75675,
+      "rays": 64,
+      "min_gap_mm": 0.11977216267144031,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.75,
+      "section_y_m": 0.75225,
+      "rays": 64,
+      "min_gap_mm": 0.11972153680615741,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.75,
+      "section_y_m": 0.7545,
+      "rays": 64,
+      "min_gap_mm": 0.11989314001091111,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.75,
+      "section_y_m": 0.75675,
+      "rays": 64,
+      "min_gap_mm": 0.11990278871058975,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.875,
+      "section_y_m": 0.75225,
+      "rays": 64,
+      "min_gap_mm": 0.1198829087070653,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.875,
+      "section_y_m": 0.7545,
+      "rays": 64,
+      "min_gap_mm": 0.11990281505197889,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 0.875,
+      "section_y_m": 0.75675,
+      "rays": 64,
+      "min_gap_mm": 0.11988289295191724,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 1.0,
+      "section_y_m": 0.75225,
+      "rays": 64,
+      "min_gap_mm": 0.11986363333597524,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 1.0,
+      "section_y_m": 0.7545,
+      "rays": 64,
+      "min_gap_mm": 0.1197882000949866,
+      "negative_samples": 0
+    },
+    {
+      "time_s": 1.0,
+      "section_y_m": 0.75675,
+      "rays": 64,
+      "min_gap_mm": 0.11986362577199716,
+      "negative_samples": 0
+    }
+  ],
+  "live_job_list_verified": false,
+  "submission_authorized": false,
+  "scope": "Synthetic rigid clip and sampled radial sections. No continuous collision, thread strength, service playback or optimizer result is established."
+}
