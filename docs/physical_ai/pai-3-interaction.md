@@ -1169,3 +1169,7 @@ The [shoulder sizing study](lateral-shoulder-sizing.md) compares two sourced dri
 ### Closed-loop rotor replay
 
 The [rotor replay](lateral-rotor-replay.md) changes only the shoulder plant inertia under the original controller. AK10-9 passes the 1 mm tracking gate at 0.701 mm; AK80-64 misses at 1.091 mm. This is one conditional simulation.
+
+### Rotor compensation
+
+The [rotor compensation study](lateral-rotor-compensation.md) adds model-based inertia feedforward and feedback to the controller. AK80 reaches 0.686 mm on the reused development target. Independent evaluation remains unknown.

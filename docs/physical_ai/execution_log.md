@@ -21429,3 +21429,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Source topology screening recorded 147 named nodes and 499,146 triangles. Only the open tag17 plane has boundary edges under the quantization screen. Three tests passed. No WEB output was evaluated.
 - Added signed inspection contrast comparisons with blurred, inverted and missing texture controls. Six tests passed. No APP output was evaluated.
 - The current WEB and APP guides were reviewed. WEB still displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Rotor compensation and registered return controls
+
+- Model-based rotor compensation reduced AK80 lateral terminal error from 1.091 to 0.686 mm under unchanged gains and limits. Peak requested torque was 3.719 N·m. This reused development task does not establish independent performance. Three tests passed. Report SHA-256 `4867d0d6c0f7662702d8fd2e4572066c0a3f949a857de45076a1670e6db8dd14`.
+- Added registered source-to-return bore comparisons for 36 workcell sites. Local shift and missing-section controls passed three tests. No WEB result was evaluated.
+- Added APP cable section comparisons at three planes. Missing-strand and translated controls passed two tests. No APP output was evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud operation was initiated.

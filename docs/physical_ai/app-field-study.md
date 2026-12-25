@@ -1208,3 +1208,7 @@ authorize submission or establish cloud eligibility.
 The [inspection contrast audit](app-inspection-contrast.md) compares signed
 RGB transitions at three registered pairs. Blurred and inverted synthetic
 controls fail. No APP output was evaluated.
+
+The [cable section audit](app-cable-section-audit.md) compares strand
+counts, projected gaps and section bounds at three planes. A removed strand
+and a translated bundle fail the local controls. No APP output was evaluated.

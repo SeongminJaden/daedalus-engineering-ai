@@ -76,6 +76,8 @@ The [56-tick fourth-leg replay](docs/physical_ai/radial-vertical-wall-fourth-ret
 The [fourth-leg terminal hold](docs/physical_ai/radial-vertical-wall-fourth-hold.md) passes all sampled gates at 6.25 s with 0.308 mm tracking error. Two successors remain unassessed.
 The [final two legs](docs/physical_ai/radial-vertical-wall-after-hold.md) pass on the 4 mm arm, reaching the final waypoint at 8.75 s with 0.154 mm error. The route uses prescribed initial rest and revised timing.
 The [interval clearance bound](docs/physical_ai/radial-vertical-wall-interval-clearance.md) certifies all 2,800 pair-intervals for joint-linear interpolation, with a 0.546 mm minimum lower bound. Actual plant clearance remains unassessed.
+The [rotor compensation study](docs/physical_ai/lateral-rotor-compensation.md) restores the AK80 tracking gate on the reused development target. Independent evaluation remains unassessed.
+
 The [rotor replay](docs/physical_ai/lateral-rotor-replay.md) tests the unchanged controller with ideal shoulder inertia. AK10-9 passes the 1 mm tracking screen; AK80-64 misses it in the 3.5 mm wall case.
 
 The [shoulder sizing study](docs/physical_ai/lateral-shoulder-sizing.md) compares sourced drives on six fixed wall motions. The AK80-64 meets the sampled scalar limits under the illustrative mass cap; installed performance remains unassessed.

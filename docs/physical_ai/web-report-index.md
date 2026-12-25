@@ -615,3 +615,9 @@ The [source topology audit](complex-workcell-topology.md) records 147 named
 nodes and 499,146 triangles. The open tag17 plane has four boundary edges.
 The local comparator can screen a supplied GLB for node and connectivity
 changes. No WEB output was evaluated.
+
+## Registered bore return audit — 25 December 2026
+
+The [bore comparator](workcell-bore-return-audit.md) uses the pinned 002
+mid-plane and axes for all 36 bushings. A local 30 µm shift fails the
+example screen. Missing sections remain unresolved. No WEB result was tested.
