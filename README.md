@@ -52,6 +52,7 @@ The [radial arch execution](docs/physical_ai/radial-arch-execution.md) carries a
 At the [second arch origin](docs/physical_ai/radial-origin-pair.md), the short arm passes three simulated goals. The nominal arm exceeds the stress limit at goal two, blocking the third. Both use the same frozen policy and goals with design-specific achieved starts.
 The [two-origin design decision](docs/physical_ai/radial-two-origin-choice.md) selects the short forearm after six simulated goals pass. Nominal lacks first-origin radial evidence and fails the second-origin stress gate.
 The [vertical-approach preflight](docs/physical_ai/radial-vertical-preflight.md) records abstention on both held-out placements. Their 50 mm entry exceeds the frozen policy’s supported radius by 32.308 mm. No dynamic execution is assessed.
+The [equal-subgoal adapter](docs/physical_ai/radial-vertical-subgoals.md) composes the four vertical segments from supported commands. All exact command endpoints match. Dynamic tracking and physical feasibility remain unassessed.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

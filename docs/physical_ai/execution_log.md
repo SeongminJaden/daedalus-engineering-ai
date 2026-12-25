@@ -21108,3 +21108,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both successors remain blocked. An achieved handoff within the assumed ball has not been demonstrated. Tracking, torque, beam response and clearance remain unassessed.
 - Three focused tests passed, including byte-exact regeneration, support boundaries and split-overlap rejection. Archive SHA-256 `938f4d94a270935aabaed4e55a8234f49c0f89697d78926f7c13f77d563f7f4d`.
 - The organizer mail review timed out and no new correspondence was verified. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Supported vertical subgoal composition
+
+- Added an authored adapter that partitions each segment into the smallest number of equal supported displacements, capped at 12. Each query uses the preceding emitted command and blocks the suffix after a refusal or endpoint mismatch.
+- All four 50 mm segments across two translated placements used three 16.666667 mm commands each. The commands remained 1.025139 mm inside the upper training support bound and reached the exact registered endpoints. Direct requests abstained.
+- The frozen policy was not refit and no teacher fallback was used. This is ideal command composition on one template. The reference timestamps do not align with the archived 32 Hz controller, and no achieved handoff, tracking, torque, structural response or clearance was assessed.
+- Three focused tests passed, covering byte-exact regeneration, support boundaries, small residuals and downstream blocking. Archive SHA-256 `3cc03615e171ff142468eee1c6579d4e03cb5fdbca3a86f624aeb185178895a7`.
+- The public desktop guide was reviewed and its lifecycle warnings recorded in the APP study. The existing WEB issue page displayed Sign In, so current replies and job statuses remain unverified. No login, upload, charge, installation or cloud action was started.

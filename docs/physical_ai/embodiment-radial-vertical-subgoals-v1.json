@@ -1,0 +1,529 @@
+{
+  "design_sha256": "0b409af7814e68f59c7ec9cba13fd8511a9a9c97236ec4a7d385c691c938ff09",
+  "max_steps_per_segment": 12,
+  "model_sha256": "09594b7efab7debd5130ffd92bbae1e10855768943b6ba860f753baac1911887",
+  "rows": [
+    {
+      "beam": null,
+      "segments": [
+        {
+          "direct_decision": {
+            "command_m": null,
+            "goal_error_m": null,
+            "radius_m": 0.05000000000000002,
+            "signed_radial_distance_m": 0.03230819398704587,
+            "status": "abstained_outside_radial_support"
+          },
+          "end": {
+            "t": 0.7,
+            "xyz": [
+              0.47,
+              0.22,
+              -0.04
+            ]
+          },
+          "partition_count": 3,
+          "start": {
+            "t": 0.0,
+            "xyz": [
+              0.47,
+              0.27,
+              -0.04
+            ]
+          },
+          "status": "composed_exact_endpoint",
+          "steps": [
+            {
+              "decision": {
+                "command_m": [
+                  0.47,
+                  0.25333333333333335,
+                  -0.04
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.016666666666666663,
+                "signed_radial_distance_m": -0.001025139346287486,
+                "status": "issued"
+              },
+              "index": 1,
+              "reference_time_s": 0.2333333333333333,
+              "request": {
+                "goal_xyz": [
+                  0.47,
+                  0.25333333333333335,
+                  -0.04
+                ],
+                "tool_xyz": [
+                  0.47,
+                  0.27,
+                  -0.04
+                ]
+              },
+              "request_sha256": "df55fb6c29e551f3d9ba47bebe5935ef50635e9b8e2ff36c946f6285ed4f888a"
+            },
+            {
+              "decision": {
+                "command_m": [
+                  0.47,
+                  0.2366666666666667,
+                  -0.04
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.016666666666666663,
+                "signed_radial_distance_m": -0.001025139346287486,
+                "status": "issued"
+              },
+              "index": 2,
+              "reference_time_s": 0.4666666666666666,
+              "request": {
+                "goal_xyz": [
+                  0.47,
+                  0.2366666666666667,
+                  -0.04
+                ],
+                "tool_xyz": [
+                  0.47,
+                  0.25333333333333335,
+                  -0.04
+                ]
+              },
+              "request_sha256": "4ac9ec579a22c090cd566392064d1f0420496d1bfa6bafa4906a3d919167ffc0"
+            },
+            {
+              "decision": {
+                "command_m": [
+                  0.47,
+                  0.22,
+                  -0.04
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.01666666666666669,
+                "signed_radial_distance_m": -0.0010251393462874583,
+                "status": "issued"
+              },
+              "index": 3,
+              "reference_time_s": 0.7,
+              "request": {
+                "goal_xyz": [
+                  0.47,
+                  0.22,
+                  -0.04
+                ],
+                "tool_xyz": [
+                  0.47,
+                  0.2366666666666667,
+                  -0.04
+                ]
+              },
+              "request_sha256": "f9169cdb05e9f4e61d4c38f2e4c98997dc50bfa10412df0717a59a6191b97eb2"
+            }
+          ],
+          "terminal_command_m": [
+            0.47,
+            0.22,
+            -0.04
+          ]
+        },
+        {
+          "direct_decision": {
+            "command_m": null,
+            "goal_error_m": null,
+            "radius_m": 0.04999999999999999,
+            "signed_radial_distance_m": 0.03230819398704584,
+            "status": "abstained_outside_radial_support"
+          },
+          "end": {
+            "t": 1.4,
+            "xyz": [
+              0.47,
+              0.17,
+              -0.04
+            ]
+          },
+          "partition_count": 3,
+          "start": {
+            "t": 0.7,
+            "xyz": [
+              0.47,
+              0.22,
+              -0.04
+            ]
+          },
+          "status": "composed_exact_endpoint",
+          "steps": [
+            {
+              "decision": {
+                "command_m": [
+                  0.47,
+                  0.20333333333333334,
+                  -0.04
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.016666666666666663,
+                "signed_radial_distance_m": -0.001025139346287486,
+                "status": "issued"
+              },
+              "index": 1,
+              "reference_time_s": 0.9333333333333332,
+              "request": {
+                "goal_xyz": [
+                  0.47,
+                  0.20333333333333334,
+                  -0.04
+                ],
+                "tool_xyz": [
+                  0.47,
+                  0.22,
+                  -0.04
+                ]
+              },
+              "request_sha256": "965801b17d85f74241a93769ba72d3ad47ec42ecc07b09544d6023dad58cb703"
+            },
+            {
+              "decision": {
+                "command_m": [
+                  0.47,
+                  0.18666666666666668,
+                  -0.04
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.016666666666666663,
+                "signed_radial_distance_m": -0.001025139346287486,
+                "status": "issued"
+              },
+              "index": 2,
+              "reference_time_s": 1.1666666666666665,
+              "request": {
+                "goal_xyz": [
+                  0.47,
+                  0.18666666666666668,
+                  -0.04
+                ],
+                "tool_xyz": [
+                  0.47,
+                  0.20333333333333334,
+                  -0.04
+                ]
+              },
+              "request_sha256": "25f359b3b9d3d045fd4cb075550c114ecd320ebead1aeb04e19d3ad52b362d40"
+            },
+            {
+              "decision": {
+                "command_m": [
+                  0.47,
+                  0.17,
+                  -0.04
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.016666666666666663,
+                "signed_radial_distance_m": -0.001025139346287486,
+                "status": "issued"
+              },
+              "index": 3,
+              "reference_time_s": 1.4,
+              "request": {
+                "goal_xyz": [
+                  0.47,
+                  0.17,
+                  -0.04
+                ],
+                "tool_xyz": [
+                  0.47,
+                  0.18666666666666668,
+                  -0.04
+                ]
+              },
+              "request_sha256": "06cea410703cf1a67510a9809a89129a2542cac5fb6e888914acb66066cbcbfd"
+            }
+          ],
+          "terminal_command_m": [
+            0.47,
+            0.17,
+            -0.04
+          ]
+        }
+      ],
+      "stock": null,
+      "task": {
+        "content_sha256": "4be42947657643dc986fbf6d59225a6ada5d3d29c7a0d57fa8f4074168a62f4a",
+        "demo_id": "vertical_approach-01",
+        "family": "vertical_approach",
+        "lineage": "vertical_approach-template-v1",
+        "split": "held_out",
+        "trajectory_group_id": "98c59066b0cd803591ce527dfe5a671ad248935f94c26decbdbe575cc5e0fe05"
+      },
+      "torque": null,
+      "tracking_error_m": null
+    },
+    {
+      "beam": null,
+      "segments": [
+        {
+          "direct_decision": {
+            "command_m": null,
+            "goal_error_m": null,
+            "radius_m": 0.05000000000000002,
+            "signed_radial_distance_m": 0.03230819398704587,
+            "status": "abstained_outside_radial_support"
+          },
+          "end": {
+            "t": 0.7,
+            "xyz": [
+              0.45,
+              0.21,
+              0.05
+            ]
+          },
+          "partition_count": 3,
+          "start": {
+            "t": 0.0,
+            "xyz": [
+              0.45,
+              0.26,
+              0.05
+            ]
+          },
+          "status": "composed_exact_endpoint",
+          "steps": [
+            {
+              "decision": {
+                "command_m": [
+                  0.45,
+                  0.24333333333333335,
+                  0.05
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.016666666666666663,
+                "signed_radial_distance_m": -0.001025139346287486,
+                "status": "issued"
+              },
+              "index": 1,
+              "reference_time_s": 0.2333333333333333,
+              "request": {
+                "goal_xyz": [
+                  0.45,
+                  0.24333333333333335,
+                  0.05
+                ],
+                "tool_xyz": [
+                  0.45,
+                  0.26,
+                  0.05
+                ]
+              },
+              "request_sha256": "a6db6313766c2e8b35d2c0dcb6e2d1b2de26db6963f573c9417a8be271b996aa"
+            },
+            {
+              "decision": {
+                "command_m": [
+                  0.45,
+                  0.22666666666666668,
+                  0.05
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.016666666666666663,
+                "signed_radial_distance_m": -0.001025139346287486,
+                "status": "issued"
+              },
+              "index": 2,
+              "reference_time_s": 0.4666666666666666,
+              "request": {
+                "goal_xyz": [
+                  0.45,
+                  0.22666666666666668,
+                  0.05
+                ],
+                "tool_xyz": [
+                  0.45,
+                  0.24333333333333335,
+                  0.05
+                ]
+              },
+              "request_sha256": "51cf2bc5e54c4d6a179b74bab07112ce5b3fcf1f2df28b3ca3e26dbf44b4b675"
+            },
+            {
+              "decision": {
+                "command_m": [
+                  0.45,
+                  0.21,
+                  0.05
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.01666666666666669,
+                "signed_radial_distance_m": -0.0010251393462874583,
+                "status": "issued"
+              },
+              "index": 3,
+              "reference_time_s": 0.7,
+              "request": {
+                "goal_xyz": [
+                  0.45,
+                  0.21,
+                  0.05
+                ],
+                "tool_xyz": [
+                  0.45,
+                  0.22666666666666668,
+                  0.05
+                ]
+              },
+              "request_sha256": "9ac5d0405dabf05d44b880657392e0d12a28457032c4e66c370c3687c589cef2"
+            }
+          ],
+          "terminal_command_m": [
+            0.45,
+            0.21,
+            0.05
+          ]
+        },
+        {
+          "direct_decision": {
+            "command_m": null,
+            "goal_error_m": null,
+            "radius_m": 0.04999999999999999,
+            "signed_radial_distance_m": 0.03230819398704584,
+            "status": "abstained_outside_radial_support"
+          },
+          "end": {
+            "t": 1.4,
+            "xyz": [
+              0.45,
+              0.16,
+              0.05
+            ]
+          },
+          "partition_count": 3,
+          "start": {
+            "t": 0.7,
+            "xyz": [
+              0.45,
+              0.21,
+              0.05
+            ]
+          },
+          "status": "composed_exact_endpoint",
+          "steps": [
+            {
+              "decision": {
+                "command_m": [
+                  0.45,
+                  0.19333333333333333,
+                  0.05
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.016666666666666663,
+                "signed_radial_distance_m": -0.001025139346287486,
+                "status": "issued"
+              },
+              "index": 1,
+              "reference_time_s": 0.9333333333333332,
+              "request": {
+                "goal_xyz": [
+                  0.45,
+                  0.19333333333333333,
+                  0.05
+                ],
+                "tool_xyz": [
+                  0.45,
+                  0.21,
+                  0.05
+                ]
+              },
+              "request_sha256": "71933018c7a12480a7211033e0fafaf5c4738c767c7419d44b86b25c269f1d67"
+            },
+            {
+              "decision": {
+                "command_m": [
+                  0.45,
+                  0.17666666666666667,
+                  0.05
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.016666666666666663,
+                "signed_radial_distance_m": -0.001025139346287486,
+                "status": "issued"
+              },
+              "index": 2,
+              "reference_time_s": 1.1666666666666665,
+              "request": {
+                "goal_xyz": [
+                  0.45,
+                  0.17666666666666667,
+                  0.05
+                ],
+                "tool_xyz": [
+                  0.45,
+                  0.19333333333333333,
+                  0.05
+                ]
+              },
+              "request_sha256": "9f687d664bdef92f0c089867c680a592855f54944f8810f2d7b550602fa1289e"
+            },
+            {
+              "decision": {
+                "command_m": [
+                  0.45,
+                  0.16,
+                  0.05
+                ],
+                "goal_error_m": 0.0,
+                "radius_m": 0.016666666666666663,
+                "signed_radial_distance_m": -0.001025139346287486,
+                "status": "issued"
+              },
+              "index": 3,
+              "reference_time_s": 1.4,
+              "request": {
+                "goal_xyz": [
+                  0.45,
+                  0.16,
+                  0.05
+                ],
+                "tool_xyz": [
+                  0.45,
+                  0.17666666666666667,
+                  0.05
+                ]
+              },
+              "request_sha256": "3969682d68492f9129b7a14e332e6742b7f1b854c4aca9db4fe0cc3d24b95b87"
+            }
+          ],
+          "terminal_command_m": [
+            0.45,
+            0.16,
+            0.05
+          ]
+        }
+      ],
+      "stock": null,
+      "task": {
+        "content_sha256": "ec22ddfd10fb6fe75fbbc657893b18ce5f8d5edce6cca1c2a6ca3ea892eb42da",
+        "demo_id": "vertical_approach-02",
+        "family": "vertical_approach",
+        "lineage": "vertical_approach-template-v1",
+        "split": "held_out",
+        "trajectory_group_id": "40eff528f5264edeee16221659a9168c413eccdea0561d465c854258fa9bd63c"
+      },
+      "torque": null,
+      "tracking_error_m": null
+    }
+  ],
+  "schema": "daedalus.radial_vertical_subgoals.v1",
+  "scope": "Ideal command propagation; interpolated reference times only",
+  "sources": {
+    "embodiment-radial-gain-transfer-v1.json": "789a3ae53e190b01ef31a5f321015b77e3c33a60b2fdf92058781e3756f37973",
+    "embodiment-radial-vertical-preflight-v1.json": "938f4d94a270935aabaed4e55a8234f49c0f89697d78926f7c13f77d563f7f4d"
+  },
+  "support_m": [
+    0.00799999999999998,
+    0.01769180601295415
+  ],
+  "task_sources": {
+    "embodiment-radial-gain-transfer-v1.json": "789a3ae53e190b01ef31a5f321015b77e3c33a60b2fdf92058781e3756f37973",
+    "embodiment-radial-two-origin-choice-v1.json": "0102e6dc610801c688830835b738fce769497bb07b52a2157b587ddeb6e65839",
+    "embodiment-tasks-v1/manifest.json": "14bc4722ba775f8c3e2f915096b74b2391e27daa848ecd6ecfee080dc6e39211",
+    "embodiment-tasks-v1/vertical_approach-01.json": "230c82801925eda892bc900a3e990f2d51eb3ea140b0e758075cd0f2de1922dd",
+    "embodiment-tasks-v1/vertical_approach-02.json": "645f7923183c33863bb3f128fa5c5a9352304e27e8b9d688a473ee652bd88ea4"
+  },
+  "train_content_sha256": "15b3c1224266850ba6ff0c93a5b7099259cb773426b272ce95bf480baff0e9d2"
+}

@@ -545,3 +545,7 @@ After resetting the converter, selecting the smaller existing `workcell-reuse-00
 ## 3D Editor context check — 24 December 2026
 
 The separate 3D Editor showed its file-open interface. Selecting the synthetic high-detail workcell left the viewport at Loading. The browser log recorded “Error creating WebGL context.” The local GLB was 3,344,668 bytes, SHA-256 `e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032`. The file was closed without saving. No new job or credit change was observed. The same context error occurred in the converter check; no distinct root cause or service-side defect is established. Retest only if a WebGL-capable environment or relevant service change becomes available.
+
+## Access check — 25 December 2026
+
+The existing issue-report tab displayed the GRENETA Sign In form. Current issue statuses, replies and the job list could not be verified. No login was attempted and no report or optimizer job was submitted. Resume the controlled retest only after an authenticated session, a relevant fix and a verified quote and balance.
