@@ -1159,3 +1159,9 @@ The page specifies fewer than 100 million polygons and 4,000 megapixels of combi
 The [input audit](app-input-limits-v1.json) verified the byte hashes, file sizes and scene triangle counts of all 18 bundled workcell GLBs and nine locally retained stress GLBs. The largest input contains 1,179,648 scene triangles and the largest texture contains 16,777,216 pixels. All 27 are below the public guide's reference limits of 100 million polygons and 4,000 megapixels.
 
 The audit counts instantiated triangle primitives in the default glTF scene and sums pixels per glTF texture entry. It screens source inputs only. It does not measure optimizer output, GPU memory, runtime, cloud compatibility or an APP result. The nine stress files are retained locally under `artifacts/beta/app_workcell_stress`; the committed manifest pins their identities. If those files are absent, the audit reports them unavailable. Run `.venv/bin/python scripts/audit_app_input_limits.py` or supply `--stress-dir` with the verified files.
+
+## Hypothetical input payload — 25 December 2026
+
+The [payload estimate](app-input-payload-v1.json) counts unique packed glTF accessor bytes and assumes one RGBA8 full mip chain per texture entry. The largest combined estimate is 115,461,480 bytes for `surface-768-4096.glb`. The estimate excludes driver allocations, expanded attributes, optimizer working memory, CPU copies and output buffers. It is a payload calculation, not a GPU-memory measurement or evidence that a particular cloud GPU can run the job.
+
+Regenerate with `.venv/bin/python -m scripts.estimate_app_input_payload`. The nine stress inputs must be available locally to reproduce their rows. No APP job was run.

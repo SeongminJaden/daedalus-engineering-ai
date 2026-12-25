@@ -21143,3 +21143,13 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Five successors remained blocked. The run covers one conditional synthetic leg, with no continuous clearance or hardware result.
 - Three focused tests passed, including byte-exact regeneration and independent FK/clipping checks. Archive SHA-256 `c2ff8172526f7ac1da123a803a5781868fdaeccc6712d93e578e3e05268fb931`.
 - The public release guidance was reviewed and the WEB evidence index updated. Current authenticated replies, quotes and balance remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Vertical retiming comparison
+
+- Reused the eight-tick control and replayed 16 and 24 ticks at 32 Hz with the same prescribed rest, frozen command, wrist_pitch_minus endpoint, payload and controller.
+- At 0.50 and 0.75 s, terminal errors were 4.094409 and 1.986281 mm, with peak stress 114.927462 and 102.741028 kPa. Both removed clipping. Peak requested torque was 3.885 and 3.601 N·m respectively.
+- All three retained a 7.852352 mm minimum sampled stock gap. At the original 0.25 s deadline the longer schedules were 33.437720 and 23.488855 mm away.
+- No tested duration passed all gates. The study covers one conditional synthetic restart, with no achieved commissioning handoff, successor execution or continuous clearance proof.
+- Three focused tests passed, including byte-exact regeneration. Archive SHA-256 `eeb6c2f8532a1640ec5bf25bb96d2ac4b81284314698a47ec910cdc421c29b8e`.
+- The offline APP payload estimate peaks at 115,461,480 hypothetical packed bytes, excluding runtime overhead. Three tests and byte-exact regeneration passed. Archive SHA-256 `d904388df6b74179a46a892355bc390228d81cb5c3f7d9c099149530ba0c05fc`. No GPU memory was measured.
+- WEB authentication remains expired and current replies, quote and balance unverified. APP approval and cloud eligibility remain unverified. No upload, charge, installation or cloud action was started.

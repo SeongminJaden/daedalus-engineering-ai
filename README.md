@@ -56,6 +56,7 @@ The [equal-subgoal adapter](docs/physical_ai/radial-vertical-subgoals.md) compos
 The [vertical commissioning preflight](docs/physical_ai/radial-vertical-commission.md) finds base/forearm stock overlap at the first supported subgoal despite successful IK. The remaining five requests are blocked.
 The [vertical seed-path search](docs/physical_ai/radial-vertical-seed-paths.md) selects wrist_pitch_minus after all 17 sampled connection checks pass. The nearer endpoint candidate exceeds the stress limit along its connection.
 The [timed vertical connection](docs/physical_ai/radial-vertical-timed-connection.md) misses the first goal by 23.498 mm in a 0.25 s prescribed-rest simulation. Torque clipping and stress failure block the remaining goals.
+The [vertical retiming study](docs/physical_ai/radial-vertical-retiming.md) eliminates clipping at 0.50 and 0.75 s. The longest trial still misses tracking and stress limits, leaving no passing duration.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

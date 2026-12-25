@@ -1,0 +1,249 @@
+{
+  "cases": [
+    {
+      "file": "conveyor-4.glb",
+      "hypothetical_payload_bytes": 3552,
+      "packed_accessor_bytes": 3552,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "1c017221c4f1e6c46242b1234097e3a99c0fc10d68e1a4f3a5595bacd325a011",
+      "unique_accessors": 5,
+      "unique_meshes": 4
+    },
+    {
+      "file": "conveyor-8.glb",
+      "hypothetical_payload_bytes": 5952,
+      "packed_accessor_bytes": 5952,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "92087092b75babef14d7ab4745a5dd9b4e58962be078c0b73af1c212fbd516d3",
+      "unique_accessors": 9,
+      "unique_meshes": 8
+    },
+    {
+      "file": "conveyor-16.glb",
+      "hypothetical_payload_bytes": 10752,
+      "packed_accessor_bytes": 10752,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "33e9b07c09d09ed9dca594266c3a4595bf0b48292b411b12744e66e927a18fea",
+      "unique_accessors": 17,
+      "unique_meshes": 16
+    },
+    {
+      "file": "louver-4.glb",
+      "hypothetical_payload_bytes": 528,
+      "packed_accessor_bytes": 528,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "5c8fde320f4b6d97e1d45bf0d949fbd9915b6722c4020784f96908d6b673ae86",
+      "unique_accessors": 5,
+      "unique_meshes": 4
+    },
+    {
+      "file": "louver-8.glb",
+      "hypothetical_payload_bytes": 912,
+      "packed_accessor_bytes": 912,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "c17d9c67f3128cda63bfd517eb8cbde3cb330c5d18d85557ce0c054466e6977b",
+      "unique_accessors": 9,
+      "unique_meshes": 8
+    },
+    {
+      "file": "louver-16.glb",
+      "hypothetical_payload_bytes": 1680,
+      "packed_accessor_bytes": 1680,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "799ecc7332f6184d5b2b90e01c69b729be62b6b7a58b9b635cf235a85c6cc7fb",
+      "unique_accessors": 17,
+      "unique_meshes": 16
+    },
+    {
+      "file": "bin-stack-4.glb",
+      "hypothetical_payload_bytes": 1680,
+      "packed_accessor_bytes": 1680,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "3f4ccd49d875658d760d83215677c428f6c51ffe52d78a91776ccf108cc22e44",
+      "unique_accessors": 17,
+      "unique_meshes": 16
+    },
+    {
+      "file": "bin-stack-8.glb",
+      "hypothetical_payload_bytes": 6288,
+      "packed_accessor_bytes": 6288,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "0445a7ff4d12d07fa359f5ecf4b8284246333ee996910836f96f99a3ffa8ee64",
+      "unique_accessors": 65,
+      "unique_meshes": 64
+    },
+    {
+      "file": "bin-stack-16.glb",
+      "hypothetical_payload_bytes": 24720,
+      "packed_accessor_bytes": 24720,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "e299b6ee8368a4aad9754e7a50eea3586de871466e16d871de40a248de1200a5",
+      "unique_accessors": 257,
+      "unique_meshes": 256
+    },
+    {
+      "file": "cable-bundle-4.glb",
+      "hypothetical_payload_bytes": 3552,
+      "packed_accessor_bytes": 3552,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "98b71cdb49e78c59a0c00d68a8c3a05bfdf304e071205c1efac6b77a29e039d9",
+      "unique_accessors": 5,
+      "unique_meshes": 4
+    },
+    {
+      "file": "cable-bundle-8.glb",
+      "hypothetical_payload_bytes": 5952,
+      "packed_accessor_bytes": 5952,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "4752905ef4f442e47ae724f3fadacbc426a1806419765d336578deef21d73690",
+      "unique_accessors": 9,
+      "unique_meshes": 8
+    },
+    {
+      "file": "cable-bundle-16.glb",
+      "hypothetical_payload_bytes": 10752,
+      "packed_accessor_bytes": 10752,
+      "rgba8_full_mip_bytes": 0,
+      "sha256": "bc38833809c9b202a01cc527378421a5e84fb7113bc6a3813a7aca85894a8539",
+      "unique_accessors": 17,
+      "unique_meshes": 16
+    },
+    {
+      "file": "inspection-grid-4.glb",
+      "hypothetical_payload_bytes": 87484,
+      "packed_accessor_bytes": 104,
+      "rgba8_full_mip_bytes": 87380,
+      "sha256": "e78f09a06ae1989bdbacdbaebee4fd6da7e7ecbbd1a6d0323d6a9b976bdc6953",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "inspection-grid-8.glb",
+      "hypothetical_payload_bytes": 349628,
+      "packed_accessor_bytes": 104,
+      "rgba8_full_mip_bytes": 349524,
+      "sha256": "71d73f2ed35960eb64e4bd637e0dab1a09a9a9cb2cc8d8ec535d5726513d67b7",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "inspection-grid-16.glb",
+      "hypothetical_payload_bytes": 1398204,
+      "packed_accessor_bytes": 104,
+      "rgba8_full_mip_bytes": 1398100,
+      "sha256": "7f1b96e47cd90ff65a19086a538db021b61ceb6b03b8163fd751ced1209cdd47",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "color-target-4.glb",
+      "hypothetical_payload_bytes": 87484,
+      "packed_accessor_bytes": 104,
+      "rgba8_full_mip_bytes": 87380,
+      "sha256": "da0ff168ff9c08696ba4ac0fe5d8d519a9489ac06de422f9edb86ab05316f7fc",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "color-target-8.glb",
+      "hypothetical_payload_bytes": 349628,
+      "packed_accessor_bytes": 104,
+      "rgba8_full_mip_bytes": 349524,
+      "sha256": "f55dfad99519b161a2d18118163eddc55c536b97669c86469fd16dbca91c9729",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "color-target-16.glb",
+      "hypothetical_payload_bytes": 1398204,
+      "packed_accessor_bytes": 104,
+      "rgba8_full_mip_bytes": 1398100,
+      "sha256": "5752b173c746b590ff1be56b04ee61f3ab328688995e7826b7657c7a8571f153",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "surface-128-512.glb",
+      "hypothetical_payload_bytes": 2124136,
+      "packed_accessor_bytes": 726036,
+      "rgba8_full_mip_bytes": 1398100,
+      "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "surface-128-2048.glb",
+      "hypothetical_payload_bytes": 23095656,
+      "packed_accessor_bytes": 726036,
+      "rgba8_full_mip_bytes": 22369620,
+      "sha256": "e8741cd872946d08dd6cf4863e0a6dc995f4874ce4f2f3714efed770c9485f7a",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "surface-128-4096.glb",
+      "hypothetical_payload_bytes": 90204520,
+      "packed_accessor_bytes": 726036,
+      "rgba8_full_mip_bytes": 89478484,
+      "sha256": "d162e8fc4bd8dca2871b8788fa33571d5db311603a0b7c22a51ea4eaa2c3879d",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "surface-384-512.glb",
+      "hypothetical_payload_bytes": 7901544,
+      "packed_accessor_bytes": 6503444,
+      "rgba8_full_mip_bytes": 1398100,
+      "sha256": "1ed83ab7d50785b9c35455dab556fa0d6f0fafb4d10afd99b455df26948a74ce",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "surface-384-2048.glb",
+      "hypothetical_payload_bytes": 28873064,
+      "packed_accessor_bytes": 6503444,
+      "rgba8_full_mip_bytes": 22369620,
+      "sha256": "b76b5b3b5810f197594051808109929fe0872450f3503dc5098c95b39b90d80f",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "surface-384-4096.glb",
+      "hypothetical_payload_bytes": 95981928,
+      "packed_accessor_bytes": 6503444,
+      "rgba8_full_mip_bytes": 89478484,
+      "sha256": "be3eb130d010bb1d02eaca17bf0a04a09daf548b8c417cd8d230b002f25762b0",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "surface-768-512.glb",
+      "hypothetical_payload_bytes": 27381096,
+      "packed_accessor_bytes": 25982996,
+      "rgba8_full_mip_bytes": 1398100,
+      "sha256": "3d7076efdd4061faa3574dd6fc5c9781fde7880e0ee75dcf01f7855eb2b628e6",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "surface-768-2048.glb",
+      "hypothetical_payload_bytes": 48352616,
+      "packed_accessor_bytes": 25982996,
+      "rgba8_full_mip_bytes": 22369620,
+      "sha256": "ca4ea2b7410a23fb272f5ed41ee9b889e28d8b05e51505a091a2af77d676c047",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    },
+    {
+      "file": "surface-768-4096.glb",
+      "hypothetical_payload_bytes": 115461480,
+      "packed_accessor_bytes": 25982996,
+      "rgba8_full_mip_bytes": 89478484,
+      "sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "unique_accessors": 3,
+      "unique_meshes": 1
+    }
+  ],
+  "schema": "daedalus.app_payload_estimate.v1",
+  "scope": "Hypothetical packed accessor payload plus RGBA8 full mip chains per texture entry; excludes runtime overhead"
+}
