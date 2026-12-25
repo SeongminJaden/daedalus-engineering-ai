@@ -1545,3 +1545,5 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.check_app_return_selection_co
 ```
 
 The selector also recomputes spatial error maxima and counts from the 289 registered probe rows. Inconsistent summaries, missing rows and nonfinite measurements fail the texture screen. This checks internal consistency and does not authenticate the source of a receipt.
+
+The manual completion binder also checks spatial probe rows against their summary before unlocking later controls. A matching receipt alone cannot override inconsistent local measurements.

@@ -55,7 +55,7 @@ def test_consistent_nonzero_spatial_errors_are_valid_measurements():
     import trimesh
     from PIL import Image
     from scripts.audit_app_spatial_texture import compare
-    from scripts.select_app_return_tradeoff import texture_rows_consistent
+    from scripts.validate_app_spatial_rows import texture_rows_consistent
 
     source = reference("surface-128-512.glb")
     scene = trimesh.load_scene(io.BytesIO(source), file_type="glb", process=False)
@@ -64,3 +64,21 @@ def test_consistent_nonzero_spatial_errors_are_valid_measurements():
     result = compare("surface-128-512.glb", scene.export(file_type="glb"), 2)
     assert result["probes_above_rgb_tolerance"] > 0
     assert texture_rows_consistent(result)
+
+
+def test_manual_completion_rejects_inconsistent_spatial_rows():
+    from scripts.bind_app_control_completion import completion
+
+    p = packet("stress-base", reference("surface-128-512.glb"), 2,
+               texture_registration=True, surface_topology=True, resource_profile=True)
+    a, b = p["measurement"]["source_sha256"], p["supplied_sha256"]
+    record = dict(manual_receipt_verified=True, billing_final_verified=True, control_pass_verified=True,
+                  verification_reference="synthetic", input_sha256=a, packet=p,
+                  receipt=dict(schema="daedalus.beta_run_receipt.v1", track="app", run_id="synthetic",
+                               input_sha256=a, output_sha256=b, status="completed", build="test",
+                               preset="test", receipt_reference="test", elapsed_seconds=1,
+                               quoted_credits=2, posted_debit=1))
+    assert completion(record) == a
+    p["texture_registration"]["rows"][0]["height_delta_mm"] = 1.
+    with pytest.raises(ValueError, match="rows disagree"):
+        completion(record)

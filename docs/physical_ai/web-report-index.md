@@ -914,3 +914,17 @@ rendered detection.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_target_sequence RETURNED.glb
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_target_sequence
 ```
+
+### Joint target visibility
+
+The [joint visibility control](web-joint-visibility-controls-v1.json) requires
+both pins to retain at least 80% of source target cells, at least 1,000
+cells each, and 10 mm of translation. At the three sampled times the source
+qualifies at 0.5 s in both views. Omitting the second pin removes that
+joint-ready time. The criteria are local opaque raster thresholds and do
+not establish camera detection or continuous visibility.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_joint_visibility RETURNED.glb
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_joint_visibility
+```

@@ -21941,3 +21941,24 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   or APP run was initiated.
 - Thirteen focused tests passed in 16.35 s, including the signed governor,
   sequence controls and APP consistency checks.
+
+## 2026-12-26 KST — Posture choice and joint visibility
+
+- The [posture choice](bayonet-posture-choice.md) evaluates nine predeclared
+  IK seeds at the reused AK10 TCP. One endpoint supports 0.75 N under the
+  signed 3.50 N·m limits. Its capacity is 0.97713 N and minimum modeled
+  nonadjacent gap is 7.640 mm. Orientation, transition and contact tracking
+  remain unassessed. Archive SHA-256
+  `28b3d63085024fee106710aca0f0390fffe82609025b094de91cc73f7ea6a32e`.
+- The [joint visibility control](web-joint-visibility-controls-v1.json)
+  requires both moving targets at once. The source qualifies at 0.5 s
+  in both views, and the missing-pin control does not.
+- The APP manual completion binder now checks the same spatial row
+  consistency as the local selector. Inconsistent evidence cannot unlock
+  a later control.
+- Separate WEB and Desktop guides were reviewed. The issue page required
+  sign-in and organizer search returned no matches. Live balance, job list
+  and APP host approval remain unverified. No upload, debit, cloud action
+  or APP run was initiated.
+- Twenty-six focused tests passed in 11.95 s. The generated site matches
+  the roadmap.

@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 
 from scripts.bind_beta_evidence_receipt import bind
+from scripts.validate_app_spatial_rows import texture_rows_consistent
 
 
 def contradicted(measurement):
@@ -131,6 +132,8 @@ def completion(record):
         raise ValueError("APP stress completion requires source-bound texture registration")
     if registration is not None and registration_contradicted(registration):
         raise ValueError("APP texture registration failed the local screen")
+    if registration is not None and not texture_rows_consistent(registration):
+        raise ValueError("APP texture registration rows disagree with the summary")
     topology = packet.get("surface_topology")
     if topology is not None and topology_contradicted(topology):
         raise ValueError("APP surface topology failed the local screen")
