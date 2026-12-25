@@ -21473,3 +21473,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - An octant support extension fitted from 16 synthetic teacher jogs yielded 48 distinct transformed training sites. Neither panel goals nor actual request displacements overlap training records. Both drives passed 3/3 on the reused development panel, including new offset errors of 0.5010 and 0.5019 mm. The offset runs passed sampled physical gates. Independent transfer remains unassessed. Three tests passed. Archive SHA-256 `356abffa587b097449bd7c3f3e06b9d29b46d445e7dbbe606790a3f867f74fed`.
 - Added exact linear pin lift timing and overlap checks to the WEB packet. Swapped and frozen controls detect different failures. APP texture audits now compare signed image edges at nine patches, with a blur control. Seven focused tests passed. No service output was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Held-out fixture edge and source-only stress benchmark
+
+- On three predeclared fixture-edge targets, baseline and octant policies each passed two near lugs and abstained at the far lug on both drives. The extension issued no additional commands. Four unique executions passed sampled gates. No complete-fixture candidate qualified. Three tests passed. SHA-256 `ba18775b0bedd10b64fe5f0eac21d6f89b1cfb0fc5c1cdebcd88f1e417a1b7f7`. This is one authored family, not a field reliability estimate.
+- Added a four-source APP factorial benchmark separating mesh detail and texture resolution. Higher mesh detail reduced sampled RMS height error from 0.0160814 to 0.000417685 mm; the combined hypothetical payload is 115,461,480 bytes. One benchmark regression passed. No GPU or APP result was measured.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

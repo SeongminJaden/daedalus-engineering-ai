@@ -52,3 +52,19 @@ checks are independent of UV registration and do not model renderer filtering.
 .venv/bin/python -m scripts.audit_web_pin_timing RETURNED.glb --threshold-mm 15
 .venv/bin/python -m pytest -q tests/test_audit_web_pin_timing.py tests/test_audit_app_stress_texture.py tests/test_build_web_motion_evidence.py
 ```
+
+## Source-only stress benchmark
+
+The [four-case benchmark](app-stress-source-benchmark-v1.json) separates 128
+and 768 mesh cells from 512 and 4096 texture pixels. At 289 probes, the higher
+mesh detail reduces RMS height error from 0.0160814 to 0.000417685 mm.
+Increasing texture resolution alone leaves the geometry error unchanged.
+The hypothetical combined payload is 115,461,480 bytes. This estimate excludes
+runtime overhead and does not establish device eligibility.
+
+Run `.venv/bin/python -m scripts.benchmark_app_stress_sources` with the
+locally generated GLBs in `artifacts/beta/app_workcell_stress`. Generate each
+missing file with `scripts.prepare_app_stress_surface` using the corresponding
+`--cells` and `--pixels` arguments. The evaluator checks the pinned byte hashes
+and rejects different outputs. The integration test skips when these local
+inputs are absent. No APP results or GPU timings are included.

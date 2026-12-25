@@ -2740,3 +2740,7 @@ The [commissioned drive panel](commissioned-drive-panel.md) tests three predecla
 ### Octant support extension
 
 The [octant support extension](panel-octant-adapter.md) fits only transformed synthetic training jogs. Both drives pass 3/3 on the reused development panel after the offset branch is added. Independent transfer remains unassessed.
+
+### Held-out fixture edge
+
+The [held-out fixture-edge family](octant-fixture-edge.md) found no added coverage from the octant extension. Both policies passed two near lugs and abstained at the far lug on both drives. No drive qualified for the full task.

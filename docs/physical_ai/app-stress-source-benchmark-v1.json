@@ -1,0 +1,86 @@
+{
+  "cases": [
+    {
+      "bytes": 729988,
+      "file": "surface-128-512.glb",
+      "geometry": {
+        "ambiguous": 0,
+        "max_abs_mm": 0.03617923952296039,
+        "measured": 289,
+        "missing": 0,
+        "probes": 289,
+        "rms_mm": 0.016081417260416137
+      },
+      "hypothetical_payload_bytes": 2124136,
+      "mean_patch_edge_strength": 5.844444444444444,
+      "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+      "texture_dimensions": [
+        512,
+        512
+      ],
+      "triangles": 32768
+    },
+    {
+      "bytes": 25986964,
+      "file": "surface-768-512.glb",
+      "geometry": {
+        "ambiguous": 0,
+        "max_abs_mm": 0.0010131028037943524,
+        "measured": 289,
+        "missing": 0,
+        "probes": 289,
+        "rms_mm": 0.0004176851759544636
+      },
+      "hypothetical_payload_bytes": 27381096,
+      "mean_patch_edge_strength": 5.844444444444444,
+      "sha256": "3d7076efdd4061faa3574dd6fc5c9781fde7880e0ee75dcf01f7855eb2b628e6",
+      "texture_dimensions": [
+        512,
+        512
+      ],
+      "triangles": 1179648
+    },
+    {
+      "bytes": 825808,
+      "file": "surface-128-4096.glb",
+      "geometry": {
+        "ambiguous": 0,
+        "max_abs_mm": 0.03617923952296039,
+        "measured": 289,
+        "missing": 0,
+        "probes": 289,
+        "rms_mm": 0.016081417260416137
+      },
+      "hypothetical_payload_bytes": 90204520,
+      "mean_patch_edge_strength": 5.68148148148148,
+      "sha256": "d162e8fc4bd8dca2871b8788fa33571d5db311603a0b7c22a51ea4eaa2c3879d",
+      "texture_dimensions": [
+        4096,
+        4096
+      ],
+      "triangles": 32768
+    },
+    {
+      "bytes": 26082788,
+      "file": "surface-768-4096.glb",
+      "geometry": {
+        "ambiguous": 0,
+        "max_abs_mm": 0.0010131028037943524,
+        "measured": 289,
+        "missing": 0,
+        "probes": 289,
+        "rms_mm": 0.0004176851759544636
+      },
+      "hypothetical_payload_bytes": 115461480,
+      "mean_patch_edge_strength": 5.68148148148148,
+      "sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "texture_dimensions": [
+        4096,
+        4096
+      ],
+      "triangles": 1179648
+    }
+  ],
+  "schema": "daedalus.app_stress_source_benchmark.v1",
+  "scope": "Local source-only 2\u00d72 geometry/texture controls. Height errors use the analytic field at discrete probes. Texture edge strength is encoded RGB mean difference per pixel and varies with source resolution. Payload is hypothetical, not GPU memory. No APP execution or service result is implied."
+}

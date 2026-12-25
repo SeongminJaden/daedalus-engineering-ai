@@ -1234,3 +1234,7 @@ and encoded color separately from mesh geometry. No APP output was evaluated.
 The [height-field probe index](beta-spatial-audits.md#height-field-probe-index)
 supports local mesh-detail controls. Both pinned source levels were measured
 at 289 probes. No APP output was evaluated.
+
+The [source-only stress benchmark](beta-spatial-audits.md#source-only-stress-benchmark)
+separates mesh and texture load across four pinned controls. The geometry
+error decreases with mesh detail in these sources. No APP execution is implied.

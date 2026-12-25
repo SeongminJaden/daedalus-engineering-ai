@@ -76,6 +76,8 @@ The [56-tick fourth-leg replay](docs/physical_ai/radial-vertical-wall-fourth-ret
 The [fourth-leg terminal hold](docs/physical_ai/radial-vertical-wall-fourth-hold.md) passes all sampled gates at 6.25 s with 0.308 mm tracking error. Two successors remain unassessed.
 The [final two legs](docs/physical_ai/radial-vertical-wall-after-hold.md) pass on the 4 mm arm, reaching the final waypoint at 8.75 s with 0.154 mm error. The route uses prescribed initial rest and revised timing.
 The [interval clearance bound](docs/physical_ai/radial-vertical-wall-interval-clearance.md) certifies all 2,800 pair-intervals for joint-linear interpolation, with a 0.546 mm minimum lower bound. Actual plant clearance remains unassessed.
+The [held-out fixture-edge family](docs/physical_ai/octant-fixture-edge.md) retained 2/3 coverage for both policies and drives. The far lug remains unassessed after abstention.
+
 The [octant support extension](docs/physical_ai/panel-octant-adapter.md) raises both drives from 2/3 to 3/3 on the reused development panel. Independent transfer remains unassessed.
 
 The [commissioned drive panel](docs/physical_ai/commissioned-drive-panel.md) evaluates three sites. Both drives pass the lateral subset and abstain on the offset site. Neither qualifies for the full panel.
