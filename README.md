@@ -50,6 +50,7 @@ The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-ta
 The [training-only radial adapter](docs/physical_ai/radial-gain-transfer.md) issues the arch control goal and abstains on the out-of-range shelf request. All fitted gains equal one on the synthetic labels.
 The [radial arch execution](docs/physical_ai/radial-arch-execution.md) carries achieved state through three simulated legs with all sampled gates passing. The original clone abstains at the first request. This reused synthetic origin provides no hardware or continuous-clearance evidence.
 At the [second arch origin](docs/physical_ai/radial-origin-pair.md), the short arm passes three simulated goals. The nominal arm exceeds the stress limit at goal two, blocking the third. Both use the same frozen policy and goals with design-specific achieved starts.
+The [two-origin design decision](docs/physical_ai/radial-two-origin-choice.md) selects the short forearm after six simulated goals pass. Nominal lacks first-origin radial evidence and fails the second-origin stress gate.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

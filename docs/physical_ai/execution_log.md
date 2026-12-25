@@ -21091,3 +21091,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both designs match prior residual-policy gate outcomes. The origin is held out from fitting but reused in the same task family. Length, inertia and achieved posture change together. Continuous clearance and hardware remain unassessed.
 - Three focused tests passed, including independent replay of the failed phase. Archive SHA-256 `f3c0b900dbcb88227a3ad600c913ee1830e9c71195880dae4f5991c5162ba18d`.
 - The refreshed organizer mail search showed no matching messages. The beta guide still prioritizes distinct, reproducible evidence. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Two-origin radial design selection
+
+- Compared two forearm designs under the frozen radial policy across the two registered arch origins. The short forearm passed preparation, hold and six goals. It is the sole eligible and nondominated candidate.
+- Short mass was 0.310662 kg, peak requested torque 3.585355 N·m, peak sampled stress 97.259 kPa and worst completed time 4.0 s. Nominal mass was 0.353376 kg.
+- The nominal first-origin radial execution remains unassessed. At origin two, goal two exceeded 100 kPa at 100.649 kPa, blocking goal three. Its observed peak torque was 3.679950 N·m. No completion time is assigned.
+- Both origins belong to one reused synthetic held-out family. The decision uses sampled evidence, with no hardware or continuous-clearance qualification.
+- Three focused tests passed, including byte-exact regeneration, policy mismatch rejection and Pareto checks. Archive SHA-256 `0102e6dc610801c688830835b738fce769497bb07b52a2157b587ddeb6e65839`.
+- The refreshed organizer mail search showed no matching messages. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
