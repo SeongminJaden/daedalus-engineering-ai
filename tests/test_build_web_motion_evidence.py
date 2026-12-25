@@ -49,3 +49,29 @@ def test_optional_capture_uses_supplied_blob(monkeypatch):
     assert "capture" not in packet(animated, .1, 1.)
     assert packet(animated, .1, 1., capture=True)["capture"]["status"] == "test"
     assert calls == [animated]
+
+
+def test_optional_joint_visibility_uses_supplied_blob(monkeypatch):
+    import scripts.audit_web_joint_visibility as joint
+
+    animated, _ = build()
+    calls = []
+
+    def stub(blob):
+        calls.append(blob)
+        return {"status": "test"}
+
+    monkeypatch.setattr(joint, "audit", stub)
+    assert "joint_visibility" not in packet(animated, .1, 1.)
+    assert packet(animated, .1, 1., joint_visibility=True)["joint_visibility"]["status"] == "test"
+    assert calls == [animated]
+
+
+def test_joint_visibility_identity_packet_binds_real_asset():
+    animated, _ = build()
+    evidence = packet(animated, .1, 1., joint_visibility=True)
+    joint = evidence["joint_visibility"]
+    assert joint["status"] == "measured"
+    assert joint["source_sha256"] == evidence["source_motion_sha256"]
+    assert joint["supplied_sha256"] == evidence["supplied_sha256"]
+    assert all(.5 in times["supplied"] for times in joint["joint_ready_times_s"].values())

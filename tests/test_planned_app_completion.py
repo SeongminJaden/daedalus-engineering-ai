@@ -75,3 +75,16 @@ def test_preparation_commands_reject_incomplete_prerequisite(tmp_path):
                              "--payload-limit-bytes", "134217728", "--verified-completion", str(receipt)],
                             capture_output=True, text=True, timeout=20)
     assert result.returncode != 0 and "measurement schema mismatch" in result.stderr
+
+
+def test_planned_stress_rejects_permissive_limits():
+    from scripts.audit_app_stress_texture import reference
+
+    evidence = record("stress-base", reference("surface-128-512.glb"), 2)
+    evidence["packet"] = packet("stress-base", reference("surface-128-512.glb"), 2,
+                                texture_registration=True, surface_topology=True)
+    assert planned_completion(evidence) == evidence["input_sha256"]
+    altered = deepcopy(evidence)
+    altered["packet"]["texture_registration"]["height_tolerance_mm"] = 10
+    with pytest.raises(ValueError, match="quality limits"):
+        planned_completion(altered)

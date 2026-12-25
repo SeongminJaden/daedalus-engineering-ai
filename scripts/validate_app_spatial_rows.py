@@ -49,3 +49,20 @@ def texture_rows_consistent(screen):
         return False
     return all(finite(screen.get(key)) and math.isclose(screen[key], value, abs_tol=1e-9)
                for key, value in maxima.items())
+
+
+def registered_stress_limits(packet):
+    """Check the fixed quality limits used for comparable planned stress returns."""
+    if not isinstance(packet, dict):
+        return False
+    case = packet.get("case_id")
+    m, texture = packet.get("measurement"), packet.get("texture_registration")
+    if not isinstance(m, dict) or not isinstance(texture, dict):
+        return False
+    texture_measure = m if case == "stress-texture" else m.get("texture")
+    geometry = m.get("geometry_screen")
+    return (type(packet.get("tolerance")) is int and packet["tolerance"] == 2
+            and packet.get("tolerance_unit") == "encoded_rgb_levels"
+            and isinstance(texture_measure, dict) and texture_measure.get("tolerance_rgb_levels") == 2
+            and texture.get("tolerance_rgb_levels") == 2 and texture.get("height_tolerance_mm") == 0.1
+            and (case == "stress-texture" or isinstance(geometry, dict) and geometry.get("tolerance_mm") == 0.1))

@@ -1,0 +1,9 @@
+# Guarded touch from the achieved alternate posture
+
+The AK10 begins contact only after the two-second movement and half-second hold pass their registered gates. The evaluator checks both trace digests and state continuity, takes the actual terminal joint positions and velocities, and recomputes normal effective mass, gravity holding torque and signed thrust bounds. The unchanged +Y plane lies at Y = 183 mm. At release the tip is 0.140697 mm outside the plane and moves toward it at 0.248154 mm/s. The reduced normal mass is 0.221403 kg. The AK80 remains blocked by positioning.
+
+The two alternative requests start from the same signed depth and velocity. The registered 1 kHz controller and 4 kHz unilateral-spring simulation run for 300 ms. At the original bayonet posture the 0.75 N request had been reduced to 0.200587 N. At this achieved alternate posture the nominal 0.75 N target is unchanged; force peaks at 0.828809 N and settles at 0.750000 N. The 2 N overload is first governed to 1.2 N then constrained to 0.976281 N. It peaks at 1.074468 N and settles at 0.976222 N. It meets only the final reduced target. Both trials remain under the 1.5 N contact cap and reach the inclusive 3.50 N·m shoulder bound with zero torque reserve.
+
+Contact uses fixed joint geometry and local normal mobility with the 125 g payload and shoulder rotor. The transition is an archived full-arm free-space simulation, while contact is a normal-direction model with joint torque mapping. Tool orientation, full joint motion in contact, insertion, friction, mounting tolerances and hardware behavior remain unassessed.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_bayonet_repostured_touch`; verify with `.venv/bin/python -m pytest -q tests/test_embodiment_bayonet_repostured_touch.py`. Tests check byte parity, the carried normal velocity by finite differences, gate failure, state substitution and all sampled command torques.

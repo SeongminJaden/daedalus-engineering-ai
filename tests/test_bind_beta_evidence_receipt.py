@@ -92,3 +92,12 @@ def test_nested_measurement_must_match_receipt_assets(schema, track):
     packet[field] = dict(source_sha256=a, supplied_sha256="c" * 64)
     with pytest.raises(ValueError, match=field):
         bind(packet, receipt, a, track)
+
+
+def test_joint_visibility_is_bound_and_unresolved_blocks():
+    p, r = fixture()
+    p["joint_visibility"] = dict(source_sha256="a" * 64, supplied_sha256="c" * 64, status="measured")
+    with pytest.raises(ValueError, match="Joint visibility"):
+        bind(p, r, "a" * 64, "web")
+    p["joint_visibility"].update(supplied_sha256="b" * 64, status="unresolved")
+    assert "local_joint_visibility_unresolved" in bind(p, r, "a" * 64, "web")["blockers"]

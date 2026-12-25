@@ -8,7 +8,7 @@ from scripts.bind_app_control_completion import (
 )
 from scripts.build_app_return_evidence import STRESS_SOURCES
 from scripts.plan_app_input_controls import read_pinned
-from scripts.validate_app_spatial_rows import texture_rows_consistent
+from scripts.validate_app_spatial_rows import registered_stress_limits, texture_rows_consistent
 
 
 
@@ -50,16 +50,7 @@ def select(packets, payload_limit_bytes):
             raise ValueError("Unexpected measurement schema")
         # Comparable returns must use the registered quality limits. A packet
         # generated with a permissive tolerance can otherwise appear to pass.
-        texture_measure = m if case == "stress-texture" else m.get("texture")
-        if (type(packet.get("tolerance")) is not int or packet["tolerance"] != 2
-                or packet.get("tolerance_unit") != "encoded_rgb_levels"
-                or not isinstance(texture_measure, dict)
-                or texture_measure.get("tolerance_rgb_levels") != 2
-                or texture.get("tolerance_rgb_levels") != 2
-                or texture.get("height_tolerance_mm") != 0.1
-                or (case != "stress-texture" and
-                    (not isinstance(m.get("geometry_screen"), dict)
-                     or m["geometry_screen"].get("tolerance_mm") != 0.1))):
+        if not registered_stress_limits(packet):
             raise ValueError("Return quality limits differ from registered limits")
         supplied = resource.get("supplied")
         if not isinstance(supplied, dict):

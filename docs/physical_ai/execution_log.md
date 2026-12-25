@@ -21982,3 +21982,22 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   and APP host approval remain unverified. No upload, debit, cloud action
   or APP run was initiated.
 - Eleven focused tests passed in 37.52 s, including byte-exact transition reproduction and local profile failure handling.
+
+## 2026-12-26 KST — Achieved-state touch and evidence limits
+
+- The [post-transition touch](bayonet-repostured-touch.md) carries the actual
+  AK10 hold state into a local normal-contact model. The 0.75 N request peaks
+  at 0.829 N and settles at 0.750 N. The 2 N request fails its original target
+  and is governed to 0.976 N. Both reach 3.50 N·m at the shoulder with zero
+  reserve. AK80 remains blocked by positioning. Contact uses fixed geometry;
+  full joint motion and hardware behavior remain unassessed. Archive SHA-256
+  `6e41472d23212b7417fd287fa714f42d58b081ee6f0e69c455a7bb34422d1bbc`.
+- WEB motion packets can include the joint visibility screen with hash-bound
+  receipt review. Planned APP stress completion now enforces the registered
+  quality limits used by the selector.
+- Separate WEB and Desktop guides were reviewed. The issue page required
+  sign-in and organizer search returned no matches. Live balance, job list
+  and APP host approval remain unverified. No upload, debit, cloud action
+  or APP run was initiated.
+- Forty-two focused tests passed in 21.58 s, including reproduction, handoff
+  continuity, torque witnesses and evidence rejection.

@@ -12,7 +12,7 @@ from scripts import audit_workcell_topology as topology
 from scripts import compare_workcell_bore_returns as bores
 
 
-def packet(blob, motion_tolerance_mm, bore_tolerance_um, lift_visibility=False, capture=False):
+def packet(blob, motion_tolerance_mm, bore_tolerance_um, lift_visibility=False, capture=False, joint_visibility=False):
     if motion_tolerance_mm < 0 or not math.isfinite(motion_tolerance_mm):
         raise ValueError("Expected finite nonnegative motion tolerance")
     m = motion.audit(blob)
@@ -40,6 +40,9 @@ def packet(blob, motion_tolerance_mm, bore_tolerance_um, lift_visibility=False, 
     if capture:
         from scripts.audit_web_capture_return import compare
         result["capture"] = compare(blob)
+    if joint_visibility:
+        from scripts.audit_web_joint_visibility import audit
+        result["joint_visibility"] = audit(blob)
     return result
 
 
@@ -51,6 +54,7 @@ if __name__ == "__main__":
     p.add_argument("--bore-tolerance-um", required=True, type=float)
     p.add_argument("--lift-visibility", action="store_true", help="Include slower sampled camera-ray audit")
     p.add_argument("--capture", action="store_true", help="Include the two-pin camera capture screen")
+    p.add_argument("--joint-visibility", action="store_true", help="Include simultaneous moving-target visibility")
     args = p.parse_args()
     print(json.dumps(packet(args.candidate.read_bytes(), args.motion_tolerance_mm,
-                            args.bore_tolerance_um, args.lift_visibility, args.capture), indent=2, allow_nan=False))
+                            args.bore_tolerance_um, args.lift_visibility, args.capture, args.joint_visibility), indent=2, allow_nan=False))

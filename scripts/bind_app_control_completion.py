@@ -5,7 +5,7 @@ import math
 from pathlib import Path
 
 from scripts.bind_beta_evidence_receipt import bind
-from scripts.validate_app_spatial_rows import texture_rows_consistent
+from scripts.validate_app_spatial_rows import registered_stress_limits, texture_rows_consistent
 
 
 def contradicted(measurement):
@@ -180,6 +180,8 @@ def planned_completion(record):
         sections = measurement.get("sections")
         passed = (isinstance(sections, list) and bool(sections)
                   and all(isinstance(s, dict) and s.get("status") == "within_screen" for s in sections))
+    elif case.startswith("stress-") and not registered_stress_limits(packet):
+        raise ValueError("Planned APP quality limits differ from registered limits")
     elif case in {"inspection", "color"}:
         passed = measurement.get("status") == "within_screen"
     else:

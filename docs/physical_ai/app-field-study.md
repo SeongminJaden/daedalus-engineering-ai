@@ -1555,3 +1555,8 @@ packet and selection check. One arm64 Darwin run took 0.88 s and reached
 136.8 MB peak process RSS. This is CPU verification cost only. APP runtime,
 GPU memory and billing remain unmeasured. Repeat locally with
 `.venv/bin/python -m scripts.profile_beta_local_checks`.
+
+Planned stress completion now enforces the same registered quality limits
+as the return selector: 2 encoded RGB levels, 0.1 mm height and, where
+applicable, 0.1 mm geometry. A permissive packet cannot unlock a successor
+even when its manual receipt and spatial summary otherwise match.

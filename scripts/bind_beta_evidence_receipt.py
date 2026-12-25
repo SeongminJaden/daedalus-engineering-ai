@@ -56,6 +56,13 @@ def bind(packet, receipt, expected_input_sha256, track):
             if (sha(capture.get("source_sha256")) != expected_input_sha256
                     or sha(capture.get("supplied_sha256")) != packet["supplied_sha256"]):
                 raise ValueError("Capture source or output hash mismatch")
+        joint = packet.get("joint_visibility")
+        if joint is not None:
+            if not isinstance(joint, dict):
+                raise ValueError("Invalid joint_visibility")
+            if (sha(joint.get("source_sha256")) != expected_input_sha256
+                    or sha(joint.get("supplied_sha256")) != packet["supplied_sha256"]):
+                raise ValueError("Joint visibility source or output hash mismatch")
         visibility = packet.get("lift_visibility")
         if visibility is not None:
             if not isinstance(visibility, dict):
@@ -85,7 +92,7 @@ def bind(packet, receipt, expected_input_sha256, track):
         blockers.append("local_measurement_unresolved")
     for field in ("screen_clearance", "screen_sweep", "connectivity", "temporal_visibility",
                   "scene_bounds", "texture_registration", "lift_visibility", "surface_topology",
-                  "boundary_registration", "resource_profile", "capture"):
+                  "boundary_registration", "resource_profile", "capture", "joint_visibility"):
         value = packet.get(field)
         if isinstance(value, dict) and value.get("status") in unresolved:
             blockers.append("local_" + field + "_unresolved")

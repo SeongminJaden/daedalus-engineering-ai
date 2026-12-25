@@ -940,3 +940,14 @@ loading. They do not estimate WEB service latency or credits.
 ```sh
 .venv/bin/python -m scripts.profile_beta_local_checks
 ```
+
+### Joint visibility in return evidence
+
+The motion packet can include the simultaneous target screen with
+`--joint-visibility`. The receipt binder checks its source and output hashes
+and requires review when correspondence is unresolved. This optional local
+screen does not establish service performance or camera detection.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_motion_evidence RETURNED.glb --motion-tolerance-mm 0.1 --bore-tolerance-um 1 --joint-visibility
+```
