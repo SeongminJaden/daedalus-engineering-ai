@@ -1864,3 +1864,10 @@ measurements and do not establish grasp stability.
 ```sh
 .venv/bin/python -m scripts.app_gripper_engagement RETURNED.glb
 ```
+
+### Local gripper qualification controls
+
+The [qualification controls](beta-qualification-controls-v1.json) distinguish
+projected aperture from jaw height overlap. A lifted jaw passes aperture and
+fails height. A missing tooth fails aperture and passes height. Resource
+deltas are local proxies. No APP result or grasp stability is established.

@@ -2869,3 +2869,12 @@ target with the sealed rotated fallback. The frozen cascade abstained; the
 fallback reached the target with 0.818 mm terminal error and passed sampled
 physical gates. The target was chosen using the earlier support diagnostic.
 This is one simulated success on a reused commissioning state.
+
+### Four-case fixture panel
+
+The [four-case fixture panel](offset-fixture-panel.md) crosses two support-informed
+targets with two nearby commissioned drive states. The frozen cascade abstains
+4/4; the sealed rotated fallback passes 4/4 sampled simulations. Terminal
+errors range from 0.711 to 0.903 mm, with no clipping. The targets probe the
+added support region and the starts are correlated. Arbitrary fixture transfer
+and hardware performance remain unassessed.

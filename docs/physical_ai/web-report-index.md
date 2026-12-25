@@ -1263,3 +1263,14 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_indexer_evidence RE
 ```
 
 No service output or continuous collision certification is established.
+
+### Local indexer deviation attribution
+
+The [qualification controls](beta-qualification-controls-v1.json) separate
+motion, clearance, topology and sampled camera changes. A shifted guard
+fails clearance only. An open guard triggers topology review while clearance
+and camera are unresolved. No service processing or defect is inferred.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.qualify_beta_controls
+```

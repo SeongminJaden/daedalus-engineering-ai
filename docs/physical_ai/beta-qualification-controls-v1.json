@@ -1,0 +1,90 @@
+{
+  "schema": "daedalus.beta_qualification_controls.v1",
+  "web": {
+    "identity": {
+      "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+      "supplied_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+      "findings": {
+        "motion": "within_screen",
+        "clearance": "within_screen",
+        "topology": "within_screen",
+        "camera": {
+          "status": "unchanged",
+          "samples": []
+        }
+      },
+      "scope": "Local screen deviations only; camera transitions are sampled."
+    },
+    "shifted_guard": {
+      "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+      "supplied_sha256": "b93f0aea1e2fe5c61ba8eb84245e6f55e3968b4ceb5b78e201cb99fc7154c831",
+      "findings": {
+        "motion": "within_screen",
+        "clearance": "outside_screen",
+        "topology": "within_screen",
+        "camera": {
+          "status": "unchanged",
+          "samples": []
+        }
+      },
+      "scope": "Local screen deviations only; camera transitions are sampled."
+    },
+    "open_guard": {
+      "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+      "supplied_sha256": "aaa42d79c7e95688fecde0e0f7c1797c6fad8b3a44f422a963d150224954d869",
+      "findings": {
+        "motion": "within_screen",
+        "clearance": "unresolved",
+        "topology": "review_topology",
+        "camera": {
+          "status": "unresolved"
+        }
+      },
+      "scope": "Local screen deviations only; camera transitions are sampled."
+    }
+  },
+  "app": {
+    "identity": {
+      "schema": "daedalus.app_gripper_qualification.v1",
+      "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "supplied_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "aperture": "within_screen",
+      "height": "within_screen",
+      "resource_delta": {
+        "bytes": 0,
+        "triangles": 0,
+        "scene_nodes": 0,
+        "hypothetical_payload_bytes": 0
+      },
+      "scope": "Local section and resource proxies only; no grasp stability or APP result."
+    },
+    "lifted_jaw": {
+      "schema": "daedalus.app_gripper_qualification.v1",
+      "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "supplied_sha256": "441580f3f017825576594bcbd7359f45070b5060e3c0ca7e529178f0a4bc1cbe",
+      "aperture": "within_screen",
+      "height": "outside_screen",
+      "resource_delta": {
+        "bytes": 28,
+        "triangles": 0,
+        "scene_nodes": 0,
+        "hypothetical_payload_bytes": 0
+      },
+      "scope": "Local section and resource proxies only; no grasp stability or APP result."
+    },
+    "missing_tooth": {
+      "schema": "daedalus.app_gripper_qualification.v1",
+      "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "supplied_sha256": "f24d946eaa18a9b54b079000f4a8cef0127aa3588e68072203c96e304f47f437",
+      "aperture": "outside_screen",
+      "height": "within_screen",
+      "resource_delta": {
+        "bytes": 900,
+        "triangles": -12,
+        "scene_nodes": 0,
+        "hypothetical_payload_bytes": 768
+      },
+      "scope": "Local section and resource proxies only; no grasp stability or APP result."
+    }
+  }
+}

@@ -22495,3 +22495,21 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   or cloud action.
 - Five focused tests passed, including exact research regeneration and
   independent failure controls.
+
+## 2026-12-26 KST — Fixture panel and beta qualification
+
+- The [four-case panel](offset-fixture-panel.md) crosses two support-informed
+  targets with two nearby commissioned states. Frozen policy abstained 4/4;
+  rotated fallback passed 4/4 with 0.711–0.903 mm terminal error, no clipping
+  and up to 95.0883 kPa modeled stress. Starts are correlated and targets
+  were informed by support diagnostics. Archive SHA-256
+  `b39aa2d498dde18d905e46dffc20a504c7d5c1210b2e24cbbf70287eab6b6b24`.
+- The [local qualification controls](beta-qualification-controls-v1.json)
+  separate indexer clearance and topology deviations and gripper aperture
+  and height deviations. Unresolved screens remain unresolved.
+- Official WEB and Desktop guidance was reviewed. Organizer mail search
+  returned no matches. The last verified WEB session expired. Live jobs,
+  balance and APP approval remain unverified. No upload, charge, APP run
+  or cloud action.
+- Five focused tests passed, including exact regeneration with fitting
+  disabled and missing named-jaw handling.
