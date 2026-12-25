@@ -55,14 +55,20 @@ def payload(doc, dimensions):
                 hypothetical_payload_bytes=packed + 4 * pixels)
 
 
-def inspect(case, blob):
+def inspect(case, blob, include_limits=False):
     verified = limits.check(case, blob, "input")
     size, kind = struct.unpack_from("<II", blob, 12)
     if kind != 0x4E4F534A:
         raise ValueError("Missing first JSON chunk")
     doc = json.loads(blob[20:20 + size])
-    return dict(file=case["file"], sha256=hashlib.sha256(blob).hexdigest(),
-                **payload(doc, verified["image_dimensions"]))
+    result = dict(file=case["file"], sha256=hashlib.sha256(blob).hexdigest(),
+                  **payload(doc, verified["image_dimensions"]))
+    if include_limits:
+        result["input_limits"] = dict(
+            triangles=verified["triangles"], texture_pixels=verified["texture_pixels"],
+            triangles_exclusive=limits.POLYGONS, texture_pixels_exclusive=limits.PIXELS,
+            below_reference_limits=verified["below_reference_limits"])
+    return result
 
 
 def audit():

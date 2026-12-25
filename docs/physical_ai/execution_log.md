@@ -21616,3 +21616,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Two authored shim-tab targets were evaluated on both walls with frozen policies. Both passed 2/2 from their own releases and matched releases. Six unique simulated episodes; own-release peak stress was 92.838/84.658 kPa and peak requested torque 3.540/3.642 N·m for 3.5/4.0 mm. The axis extension added no support. Archive SHA-256 `35b7413e38ac67608c2e849d5e381189dac9c73e7defe007a82791251829be43`. No hardware measurement.
 - APP and WEB occlusion receipt binding now rejects measurements from a different source or return. Unresolved measurements require review. WEB sign-in and live balance remain unverified; no upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Ordered shim-tab inspection and APP input limits
+
+- Both walls reached either tab independently. In both orders, the frozen policy abstained at the second stop from the achieved state. Each order passed 1/2 stops. Second-leg mechanical feasibility is unassessed. Three tests passed, including exact regeneration. Archive SHA-256 `f2622055183488016827bbfb1843fcf24334fd093ed655c93a611a60c760c8da`.
+- The official APP download page lists exclusive polygon and texture limits. Local preflight now records counts from the pinned input and rechecks those limits. The public page lists R580 in the recommendation card and R620 as ideal in the detailed table.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matching messages. No upload, charge, cloud action or APP run was initiated.

@@ -15,14 +15,17 @@ def preflight(case_id, blob, payload_limit_bytes, completed_sha256=(), attested_
     row = cases[0]
     limits = next(r for r in read_pinned("app-input-limits-v1.json")["cases"] if r["file"] == row["file"])
     payload = next(r for r in read_pinned("app-input-payload-v1.json")["cases"] if r["file"] == row["file"])
-    measured = inspect(limits, blob)
+    measured = inspect(limits, blob, include_limits=True)
+    input_limits = measured.pop("input_limits")
+    if not input_limits["below_reference_limits"]:
+        raise ValueError("Input exceeds the current desktop reference limits")
     for key in ("sha256", "unique_meshes", "unique_accessors", "packed_accessor_bytes",
                 "rgba8_full_mip_bytes", "hypothetical_payload_bytes"):
         if measured[key] != payload[key]:
             raise ValueError(f"Payload mismatch for {key}")
     return dict(schema="daedalus.app_case_preflight.v1", case_id=case_id, file=row["file"],
                 sha256=measured["sha256"], proposal_status=row["status"],
-                local_bytes_verified=True, payload=measured,
+                local_bytes_verified=True, payload=measured, input_limits=input_limits,
                 submission_authorized=False,
                 required_external_checks=["host approval", "current guide and device eligibility",
                                           "live quote and balance", "bounded cloud session"],

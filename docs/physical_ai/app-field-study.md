@@ -1336,3 +1336,19 @@ The example limit below is illustrative. No cloud resource is created.
 .venv/bin/python -m scripts.prepare_app_single_case --case smoke --payload-limit-bytes 100000000 --output-dir NEW_APP_DIRECTORY
 .venv/bin/python -m scripts.prepare_app_single_case --verify-dir NEW_APP_DIRECTORY
 ```
+
+## Desktop requirements recheck — 25 December 2026
+
+The [official download page](https://greneta.ai/download) lists Ubuntu 24.04,
+12 cores / 24 threads, 64 GB RAM, 16 GB VRAM and driver 570.26 or later
+as minimums. Its recommendation card lists R580 LTS, while the detailed
+table lists R620 LTS as ideal. Both list a 1 TB workspace. Confirm the
+actual workstation and license with GRENETA before provisioning.
+
+The page specifies fewer than 100 million polygons and fewer than 4,000 MP
+of combined texture maps on its reference system. Local preflight now
+recalculates the triangle and texture-pixel counts from the pinned GLB,
+checks the exclusive limits and records the counts in the single-case
+manifest. Texture pixels are counted per glTF texture entry. These counts
+do not establish GPU memory usage or host eligibility. No desktop job or
+cloud resource was started.

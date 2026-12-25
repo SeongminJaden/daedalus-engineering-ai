@@ -31,7 +31,7 @@ def record(case, limit, attested=()):
         raise ValueError("Candidate prerequisites changed")
     return blob, dict(schema="daedalus.app_single_case.v1",case_id=case,file=FILE,
                       source_file=matches[0]["file"],sha256=check["sha256"],bytes=len(blob),
-                      payload_limit_bytes=limit,payload=check["payload"],
+                      payload_limit_bytes=limit,payload=check["payload"],input_limits=check["input_limits"],
                       submission_authorized=False,host_verified=False,quote_credits=None,
                       required_external_checks=check["required_external_checks"])
 
