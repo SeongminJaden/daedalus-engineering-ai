@@ -1824,3 +1824,16 @@ anchors are required. Degenerate omission fits remain unresolved.
 
 The integration test uses synthetic correspondences and a stubbed case
 measurement. It establishes no APP output or license eligibility.
+
+### Gripper aperture control
+
+The independently authored [gripper control](app-gripper-aperture-control-v1.json)
+samples tooth and inter-tooth planes. The source has 38 mm tooth gaps and
+42 mm inter-tooth gaps. Moving each jaw inward by 0.5 mm changes both by
+1 mm. Missing jaws remain unresolved. This is a local functional geometry
+screen and no APP output or grasp stability was measured.
+
+```sh
+.venv/bin/python -m scripts.app_gripper_aperture --output NEW.glb
+.venv/bin/python -m scripts.app_gripper_aperture RETURNED.glb
+```

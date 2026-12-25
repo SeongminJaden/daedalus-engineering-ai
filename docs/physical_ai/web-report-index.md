@@ -1205,3 +1205,20 @@ provenance or continuous collision clearance.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_thread_evidence RETURNED.glb
 ```
+
+### Rotary indexing station candidate
+
+The [synthetic indexer control](web-indexer-control-v1.json) adds a rotary
+platform, pedestal and eccentric witness to the animated workcell. The
+original pin channels are preserved. Freezing the indexer produces a 60°
+angular difference and 50 mm witness error at the final sample. The source
+has no exact match in the checked local archive. Live novelty and service
+behavior remain unverified.
+
+```sh
+.venv/bin/python -m scripts.web_indexer_fixture --output NEW.glb
+.venv/bin/python -m scripts.web_indexer_fixture RETURNED.glb
+```
+
+The screen checks frame motion only. Mesh fidelity and collision need separate
+review. No upload was made.

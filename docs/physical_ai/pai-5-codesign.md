@@ -1228,3 +1228,10 @@ choice on a 15° fixture orientation. The 4 mm arm passes the sampled gates
 at 97.642 kPa peak modeled stress. The 3.5 mm arm tracks 0.75 N but exceeds
 the 100 kPa stress screen at 112.574 kPa. The fixture location and each
 arm's prior release are reused. This is a conditional simulation.
+
+The [ordered drive panel](ordered-drive-panel.md) evaluates two independently
+authored two-mark positioning tasks with carried achieved states. Both drives
+complete eight marks in total. The sealed AK80 choice meets the 1.20 kg mass
+budget at 1.161 kg, with a 3.637 N·m peak request. AK10 requires 3.505 N·m
+and has a 1.271 kg mass proxy. Three stricter development budgets remain
+abstentions. These are simulated free-space results.

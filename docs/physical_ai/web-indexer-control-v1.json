@@ -1,0 +1,95 @@
+{
+  "proposal": {
+    "schema": "daedalus.web_indexer_proposal.v1",
+    "source_sha256": "588d7b01ebad2a73524c900d9144021bf69a30944dc339a3a90c256bec619a95",
+    "bytes": 3366892,
+    "archived_jobs_checked": 23,
+    "exact_matches": [],
+    "archived_scene_check": {
+      "checked_jobs": [
+        402,
+        405,
+        407,
+        411,
+        413,
+        415
+      ],
+      "matching_jobs": []
+    },
+    "question": "Does optimization preserve a rotary indexer and its eccentric witness trajectory?",
+    "live_job_list_verified": false,
+    "submission_authorized": false
+  },
+  "identity": {
+    "schema": "daedalus.web_indexer_motion.v1",
+    "source_sha256": "588d7b01ebad2a73524c900d9144021bf69a30944dc339a3a90c256bec619a95",
+    "supplied_sha256": "588d7b01ebad2a73524c900d9144021bf69a30944dc339a3a90c256bec619a95",
+    "position_screen_mm": 0.01,
+    "angle_screen_deg": 0.01,
+    "scope": "Indexing frame and eccentric witness only. Mesh fidelity, collision and service provenance require separate checks.",
+    "samples": [
+      {
+        "time": 0.0,
+        "angle_deg": 0.0,
+        "witness_error_mm": 0.0
+      },
+      {
+        "time": 0.25,
+        "angle_deg": 1.38017743957328e-15,
+        "witness_error_mm": 0.0
+      },
+      {
+        "time": 0.5,
+        "angle_deg": 2.9982197486132335e-15,
+        "witness_error_mm": 0.0
+      },
+      {
+        "time": 0.75,
+        "angle_deg": 5.501036635128807e-16,
+        "witness_error_mm": 0.0
+      },
+      {
+        "time": 1.0,
+        "angle_deg": 1.002109546052587e-15,
+        "witness_error_mm": 0.0
+      }
+    ],
+    "status": "within_screen"
+  },
+  "frozen": {
+    "schema": "daedalus.web_indexer_motion.v1",
+    "source_sha256": "588d7b01ebad2a73524c900d9144021bf69a30944dc339a3a90c256bec619a95",
+    "supplied_sha256": "2a8f84641963c27dbe5daab05e7a77e7d4b48dd38fd1d3ac9aae9bed546cc4a8",
+    "position_screen_mm": 0.01,
+    "angle_screen_deg": 0.01,
+    "scope": "Indexing frame and eccentric witness only. Mesh fidelity, collision and service provenance require separate checks.",
+    "samples": [
+      {
+        "time": 0.0,
+        "angle_deg": 0.0,
+        "witness_error_mm": 0.0
+      },
+      {
+        "time": 0.25,
+        "angle_deg": 14.999998819466251,
+        "witness_error_mm": 13.052618200608702
+      },
+      {
+        "time": 0.5,
+        "angle_deg": 30.000000240111717,
+        "witness_error_mm": 25.88190471264927
+      },
+      {
+        "time": 0.75,
+        "angle_deg": 45.00000058248967,
+        "witness_error_mm": 38.26834370613371
+      },
+      {
+        "time": 1.0,
+        "angle_deg": 60.0000008905841,
+        "witness_error_mm": 50.000000673058636
+      }
+    ],
+    "status": "outside_screen"
+  }
+}

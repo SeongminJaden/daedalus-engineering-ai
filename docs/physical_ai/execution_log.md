@@ -22410,3 +22410,26 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   APP run or cloud action.
 - Eleven focused beta tests and three inclined-contact tests passed, including
   wrong-asset rejection and exact archive regeneration.
+
+## 2026-12-26 KST — Ordered drive panel and new local controls
+
+- The [ordered drive panel](ordered-drive-panel.md) uses a development-only
+  selection sealed before two new two-mark tasks. Both drives complete all
+  eight marks with four achieved handoffs. AK80 meets the 1.20 kg budget
+  at 1.161 kg and 3.637 N·m peak request. AK10 requires 3.505 N·m at
+  1.271 kg. Three stricter budgets remain abstentions. Archive SHA-256
+  `a4d0d21a85e1e3c35970a0b566b3eba78cf04d5590f6f75796fcdf69f9dee820`.
+  These are simulated free-space tasks.
+- The [WEB indexer](web-indexer-control-v1.json) preserves the original
+  pin animation and adds an eccentric rotary station. Its frozen control
+  differs by 60° and 50 mm at the final sample. The local archive has no
+  exact match. Live novelty is unverified.
+- The [APP gripper](app-gripper-aperture-control-v1.json) distinguishes
+  38 mm tooth gaps and 42 mm inter-tooth gaps from a 1 mm closure control.
+  These are synthetic controls, not service results.
+- Official WEB and Desktop guides were reviewed. Organizer mail search
+  returned no matches. The last verified WEB session expired. Live jobs,
+  balance and APP approval remain unverified. No upload, charge, APP run
+  or cloud action.
+- Eight WEB and APP control tests passed. Three ordered-panel tests cover
+  exact regeneration, selection separation and achieved-state continuity.
