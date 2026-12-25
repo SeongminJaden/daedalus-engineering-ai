@@ -1352,3 +1352,12 @@ checks the exclusive limits and records the counts in the single-case
 manifest. Texture pixels are counted per glTF texture entry. These counts
 do not establish GPU memory usage or host eligibility. No desktop job or
 cloud resource was started.
+
+### Control prerequisites
+
+The [offline control planner](../../scripts/plan_app_input_controls.py) requires
+verified completion evidence for each prerequisite before unlocking a
+successor. An attested mesh or texture control without the base control is
+marked for prerequisite review and cannot unlock the combined case. The
+planner checks the dependency chain. It does not establish the chronological
+order or authenticity of manually verified receipts.

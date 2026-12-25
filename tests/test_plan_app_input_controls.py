@@ -26,6 +26,18 @@ def test_payload_limit_and_invalid_digest():
         study.plan(0)
 
 
+def test_attested_descendants_cannot_bypass_missing_control():
+    initial = {r["case_id"]: r for r in study.plan(134217728)["rows"]}
+    partial = [initial[k]["sha256"] for k in ("stress-mesh", "stress-texture")]
+    rows = {r["case_id"]: r for r in study.plan(134217728, attested_sha256=partial)["rows"]}
+    assert rows["stress-mesh"]["status"] == "attested_missing_prerequisites"
+    assert rows["stress-texture"]["missing_prerequisites"] == ["stress-base"]
+    assert rows["stress-combined"]["status"] == "awaiting_prerequisites"
+    complete = partial + [initial["stress-base"]["sha256"]]
+    rows = {r["case_id"]: r for r in study.plan(134217728, attested_sha256=complete)["rows"]}
+    assert rows["stress-combined"]["status"] == "candidate"
+
+
 def test_mismatched_manifest_rejected(monkeypatch):
     original = study.read_pinned
     def altered(name):

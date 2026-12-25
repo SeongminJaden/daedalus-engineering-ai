@@ -21627,3 +21627,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Both walls and both policies passed the two ordered guide-plate marks. Second-mark errors were 0.982 and 0.988 mm. The 12 composed training examples were midpoints of existing vertices and added no support or issued commands. Three tests passed, including exact regeneration. Archive SHA-256 `5154fb5788e8262060e983145c620c0991391db42706fa61a0d39f5b7393fe04`. No hardware measurement.
 - WEB motion receipt binding now checks the animated source, pinned base geometry and optional visibility hashes. WEB displayed Sign In and the refreshed organizer search returned no matches. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-25 — Off-axis support and ordered tracking
+
+- Twelve training-only off-axis teacher demonstrations expanded support. Both designs issued the second keyway command, whereas the frozen policy abstained. Terminal errors of 1.247 and 1.254 mm exceeded the 1 mm limit. Sampled stress, displacement and stock checks passed without clipping. Completed marks remained 1/2 per design. Three tests passed, including exact regeneration. Archive SHA-256 `a3ed8225c585c0e762f74d6e94113a5310a5db9ae43038f34424e2448640b01b`. No hardware measurement.
+- APP planning now prevents attested descendants from unlocking the combined control when their base evidence is missing. Seventeen focused tests passed. WEB sign-in and live balance remain unverified; no upload, charge or cloud action was initiated.

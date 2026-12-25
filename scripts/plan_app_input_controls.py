@@ -50,17 +50,19 @@ def plan(payload_limit_bytes, completed_sha256=(), attested_sha256=()):
         if a["status"]!="verified" or a["sha256"]!=b["sha256"]:
             raise ValueError("Unverified or mismatched source")
         prerequisites = REQUIRES.get(key,())
-        status = ("already_attested_complete" if a["sha256"] in attested else
+        missing = [p for p in prerequisites if p not in eligible]
+        status = ("attested_missing_prerequisites" if a["sha256"] in attested and missing else
+                  "already_attested_complete" if a["sha256"] in attested else
                   "already_declared_complete" if a["sha256"] in completed else
                   "outside_reference_limits" if not a["below_reference_limits"] else
                   "outside_payload_screen" if b["hypothetical_payload_bytes"] > payload_limit_bytes else
                   "awaiting_prerequisites" if any(p not in eligible for p in prerequisites) else "candidate")
         # A candidate is only proposed. Only an explicitly declared prior completion unlocks a prerequisite.
-        if a["sha256"] in attested:
+        if a["sha256"] in attested and not missing:
             eligible.add(key)
         rows.append(dict(case_id=key,file=name,sha256=a["sha256"],question=question,
                          hypothetical_payload_bytes=b["hypothetical_payload_bytes"],status=status,
-                         prerequisites=prerequisites))
+                         prerequisites=prerequisites,missing_prerequisites=missing))
     return dict(schema="daedalus.app_input_control_plan.v1",source_manifests=PINS,
                 payload_limit_bytes=payload_limit_bytes,rows=rows,submission_authorized=False,
                 scope="Offline source proposals only. Completion declarations are not service receipts. "
