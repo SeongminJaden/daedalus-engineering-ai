@@ -1,0 +1,26 @@
+{
+  "schema": "daedalus.app_cloud_session_plan.v1",
+  "currency": "USD",
+  "quote_valid_from": "2026-12-25T00:00:00+09:00",
+  "quote_valid_until": "2026-12-26T00:00:00+09:00",
+  "session_minutes": 120,
+  "shutdown_minutes": 120,
+  "vm_usd_per_hour": "2.00",
+  "active_storage_usd_per_hour": "0.10",
+  "residual_storage_usd_per_hour": "0.10",
+  "residual_storage_hours": 2,
+  "other_usd": "1.00",
+  "tax_fraction": "0.10",
+  "contingency_fraction": "0.20",
+  "budget_usd": "10.00",
+  "evidence": {
+    "app_host_approved": false,
+    "desktop_license_eligible": false,
+    "gpu_driver_eligible": false,
+    "cpu_ram_eligible": false,
+    "quota_and_capacity_confirmed": false,
+    "shutdown_verified": false,
+    "residual_costs_quoted": false,
+    "live_quote_verified": false
+  }
+}

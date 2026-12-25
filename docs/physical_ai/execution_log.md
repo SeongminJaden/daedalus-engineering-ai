@@ -21353,3 +21353,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Placement 01 completed in 7.50 s. Placement 02 failed its third stress gate and retained three blocked successors. The 4 mm design is excluded from this comparison.
 - Three coverage tests passed, including design substitution, split leakage and duplicate placement checks. Output digest `b5f640f6996b344367af9bc85a092126b2a99f1109ee8e7d958ac48b9a11a6ac`.
 - Three motion-return audit tests passed against local synthetic controls. Refreshed organizer correspondence showed no matches. WEB sign-in, live quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Paired cross-task export and APP session screen
+
+- Exported seven design-input and outcome pairs covering five held-out task identities. The 9,350-byte canonical JSON round-trips exactly. SHA-256 `3fcc842f2fe9431778e0550f6ee569f310d9a3fd769b6c263c5d5b9777dbffa4`.
+- Export validation rejects altered lineage, split leakage, duplicate pairs and fabricated success. Three abstentions retain null outcomes and the failed route retains its blocked suffix.
+- Added a non-executing APP session screen for declared eligibility, quote expiry, bounded shutdown and full costs. Synthetic example remains blocked. Eighteen focused tests passed.
+- Organizer correspondence showed no matches. WEB sign-in, live quote and balance and APP approval remain unverified. No upload, charge, cloud application or provisioning was started.

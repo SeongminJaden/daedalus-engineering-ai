@@ -76,6 +76,8 @@ The [56-tick fourth-leg replay](docs/physical_ai/radial-vertical-wall-fourth-ret
 The [fourth-leg terminal hold](docs/physical_ai/radial-vertical-wall-fourth-hold.md) passes all sampled gates at 6.25 s with 0.308 mm tracking error. Two successors remain unassessed.
 The [final two legs](docs/physical_ai/radial-vertical-wall-after-hold.md) pass on the 4 mm arm, reaching the final waypoint at 8.75 s with 0.154 mm error. The route uses prescribed initial rest and revised timing.
 The [interval clearance bound](docs/physical_ai/radial-vertical-wall-interval-clearance.md) certifies all 2,800 pair-intervals for joint-linear interpolation, with a 0.546 mm minimum lower bound. Actual plant clearance remains unassessed.
+The [paired cross-task export](docs/physical_ai/radial-cross-task-export.md) publishes seven versioned design-input and outcome pairs with held-out split and source lineage.
+
 The [cross-task coverage audit](docs/physical_ai/radial-cross-task-coverage.md) tracks one frozen policy and design across five held-out task identities. It separates abstentions from executed outcomes and keeps protocol variants distinct.
 
 The [whole-route choice](docs/physical_ai/radial-vertical-wall-route-choice.md) requires six passing legs and an explicit deadline. The observed 4 mm design and revised schedule qualify at 8.75 s. The thinner design has three blocked successors.

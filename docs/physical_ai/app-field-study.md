@@ -1173,3 +1173,7 @@ The [English desktop guide](https://app.notion.com/p/Getting-started-with-AeroPy
 #### Runpod and Nebius offer conditions rechecked 25 December 2026
 
 The [Runpod Startup Program](https://www.runpod.io/startup-program) explicitly excludes existing customers from free Starter and Venture credits. Starter lists USD 1,000 for approved startups under USD 1M raised, expiring one year after issue. Confirm new-customer status and workstation suitability before any application. The [RTX PRO 6000 listing](https://www.runpod.io/gpu-models/rtx-pro-6000) does not establish host approval or desktop licensing. The [Nebius compute grants](https://dev.nebius.com/builders-compute-grants) target open projects and researchers in Europe. Geographic eligibility and a grant amount for Ruelle Labs remain unverified. The separate [Builder offer](https://dev.nebius.com/builders) advertises USD 25. No application or provisioning was performed.
+
+#### Bounded session screen
+
+The [offline session screen](app-cloud-session-plan.md) checks declared eligibility, quote validity, shutdown and residual costs. The example uses synthetic prices and remains blocked. It never authorizes spending or provisions resources.
