@@ -973,3 +973,7 @@ The [four-tick shelf hold](shelf-teacher-hold.md) releases the first checkpoint 
 ### Shelf wall design screen
 
 The [section screen](shelf-teacher-section-screen.md) evaluates a 4 mm inward wall on the failed second shelf leg’s prescribed motion. Peak modeled stress falls from 102.02 to 92.96 kPa at a cost of 41.24 g and higher torque demand. The revised closed-loop trajectory and tracking remain unassessed.
+
+### Matched-start shelf section replay
+
+The [matched-start section replay](shelf-teacher-section-replay.md) confirms 92.96 kPa peak stress with a 4 mm wall versus 102.02 kPa with 3.5 mm. Both miss the 1 mm tracking limit at about 1.040 mm. The revised arm inherits the original handoff state; its preparation and first leg remain unassessed.

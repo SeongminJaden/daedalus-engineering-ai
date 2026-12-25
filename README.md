@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [closed-loop shelf replay](docs/physical_ai/shelf-teacher-section-replay.md) confirms the 4 mm wall passes stress, while tracking still misses by 0.040 mm. Earlier motion on the revised arm remains unassessed.
+
 The [shelf wall screen](docs/physical_ai/shelf-teacher-section-screen.md) lowers prescribed-motion stress to 92.96 kPa with a 4 mm wall. The revised closed-loop task remains unassessed.
 
 The [shelf terminal hold](docs/physical_ai/shelf-teacher-hold.md) clears the first checkpoint after settling. The second leg still fails tracking and stress limits.

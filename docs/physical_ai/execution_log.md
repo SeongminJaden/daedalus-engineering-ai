@@ -21020,3 +21020,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The alternative uses the original trajectory as a prescribed input. Its closed-loop tracking, continuous clearance, procurement and hardware performance remain unassessed.
 - Two focused tests and byte-exact regeneration passed. Archive SHA-256: `e5b3c54af72d79df17994d489b86eb06a554647e28e53e1f26e44e75080d3119`.
 - No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Matched-start shelf section replay
+
+- Replayed the second teacher-commanded shelf leg on the 3.5 and 4 mm walls from the same original achieved joint state, velocity and held reference. Each plant used its own mass, inertia, stiffness and stock geometry.
+- The 3.5 mm run reproduced the archived trace, reference, beam and stock results. The 4 mm run reduced peak stress from 102.02 to 92.96 kPa and raised peak requested torque from 3.569 to 3.671 N·m.
+- Terminal error was 1.039 and 1.040 mm respectively, so both failed the 1 mm tracking gate. Both retained a 55.738 mm minimum sampled stock gap without clipping or travel stops.
+- The revised arm’s initial state was prescribed from the original arm. Revised commissioning, first-leg tracking, continuous clearance and hardware performance remain unassessed.
+- Two focused tests and byte-exact regeneration passed. Archive SHA-256: `265fd90133e7a9e9f8a486300b755691f0a948c0a3c9c7eb39f19cc33e4d6951`.
+- No new organizer conversations were visible in the existing mail search. WEB session expiry was confirmed. Live balance and APP approval remain unverified. No upload, charge or cloud action was started.
