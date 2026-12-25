@@ -21326,3 +21326,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both gauges passed all seven simulated gates at both placements. The 4 mm wall adds 41.238 g, reduces peak stress by 8.65–8.70 kPa and increases peak applied torque by 0.095–0.096 N·m. This is one synthetic family and one conditional leg per placement.
 - Three focused tests passed, including mismatched-reference and start rejection. Reproduced archive SHA-256 `db3562afd4af7c9ec0fb5c22458ebcdbcc7eea41f388ddbd8319a743a18ac40b`.
 - Refreshed organizer correspondence showed no matches. Reviewed the WEB and desktop guides. WEB remains at the sign-in boundary, so live quotes, balance and replies remain unverified. APP approval remains unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Paired wall decision and high-detail source control
+
+- The first-subgoal decision retains both walls on the feasible frontier at illustrative baseline caps. A 95 kPa stress cap selects 4 mm, a 3.5 N·m torque cap selects 3.5 mm, and both tighter caps leave no feasible design. Missing observations or caps remain unknown.
+- Four decision tests passed, including ties, dominance, incomplete evidence and tampering. The default scenario digest is `0569199d545ece5f24150ff2284ff1cdc1f297a1a0d721c3afb6b9e643e299db`.
+- The high-detail source audit measured all 36 matched mid-bore sections. Source radial clearance is 16.953–16.966 µm for 001 and 19.784–19.790 µm for 002 with a 19.96 mm pin. Two tests passed. This is not a new service result.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quotes and balance and APP approval remain unverified. No upload, charge or cloud action was started.
