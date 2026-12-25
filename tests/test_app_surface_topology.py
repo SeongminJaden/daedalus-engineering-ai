@@ -50,3 +50,19 @@ def test_topology_invariants_survive_subdivision():
     assert a["faces"] != b["faces"]
     for key in ("connected_components", "boundary_components", "nonmanifold_edges", "euler"):
         assert a[key] == b[key]
+
+
+def test_completion_recomputes_topology_invariants():
+    from copy import deepcopy
+    from scripts.bind_app_control_completion import topology_contradicted
+
+    source = reference(SOURCE)
+    screen = compare(SOURCE, source)
+    assert not topology_contradicted(screen)
+    for field in ("vertices", "faces", "edges", "euler", "nonmanifold_edges",
+                  "boundary_edges", "connected_components"):
+        corrupt = deepcopy(screen)
+        corrupt["supplied_topology"][field] += 1
+        assert topology_contradicted(corrupt), field
+    missing = dict(screen, supplied_topology={})
+    assert topology_contradicted(missing)

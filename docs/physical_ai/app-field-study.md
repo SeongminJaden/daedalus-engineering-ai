@@ -1459,3 +1459,11 @@ prove identical geometry or collision safety.
 .venv/bin/python -m scripts.audit_app_surface_topology
 .venv/bin/python -m scripts.build_app_return_evidence stress-base RETURNED.glb --tolerance 2 --texture-registration --surface-topology
 ```
+
+### Topology count consistency at completion
+
+The APP completion gate recomputes the Euler characteristic and triangle-edge
+incidence from the reported counts, checks the manifold screen and compares
+the source and supplied invariants. A declared pass with contradictory or
+missing counts is rejected. Tessellation density may change. This local
+consistency check cannot authenticate a receipt or prove geometric fidelity.

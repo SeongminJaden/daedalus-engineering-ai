@@ -69,6 +69,31 @@ def registration_contradicted(registration):
             or not 0 <= height <= limit)
 
 
+def topology_contradicted(screen):
+    """Validate the reported manifold counts and recompute invariant changes."""
+    if (not isinstance(screen, dict) or screen.get("schema") != "daedalus.app_surface_topology.v1"
+            or screen.get("status") != "within_screen" or screen.get("changed_invariants") != []):
+        return True
+    keys = ("connected_components", "boundary_components", "nonmanifold_edges", "euler")
+    records = [screen.get(name) for name in ("source_topology", "supplied_topology")]
+    for row in records:
+        if not isinstance(row, dict):
+            return True
+        counts = ("vertices", "faces", "edges", "connected_components", "boundary_edges",
+                  "boundary_components", "nonmanifold_edges", "euler")
+        if any(type(row.get(key)) is not int for key in counts):
+            return True
+        v, f, e = (row[key] for key in ("vertices", "faces", "edges"))
+        boundary = row["boundary_edges"]
+        if (min(v, f, e, row["connected_components"]) <= 0
+                or not 0 <= boundary <= e or not 0 <= row["boundary_components"] <= boundary
+                or (boundary == 0) != (row["boundary_components"] == 0)
+                or row["nonmanifold_edges"] != 0 or row["connected_components"] > v
+                or row["euler"] != v - e + f or 3*f != 2*e - boundary):
+            return True
+    return any(records[0][key] != records[1][key] for key in keys)
+
+
 def completion(record):
     if (record.get("manual_receipt_verified") is not True
             or record.get("billing_final_verified") is not True
@@ -95,8 +120,7 @@ def completion(record):
     if registration is not None and registration_contradicted(registration):
         raise ValueError("APP texture registration failed the local screen")
     topology = packet.get("surface_topology")
-    if topology is not None and (not isinstance(topology, dict) or topology.get("status") != "within_screen"
-            or topology.get("changed_invariants") != []):
+    if topology is not None and topology_contradicted(topology):
         raise ValueError("APP surface topology failed the local screen")
     result = bind(packet, receipt, record["input_sha256"], "app")
     if result["status"] != "fields_match":
@@ -143,8 +167,7 @@ def planned_completion(record):
     else:
         topology = packet.get("surface_topology")
         passed = (not stress_contradicted(measurement) and packet.get("texture_registration") is not None
-                  and isinstance(topology, dict) and topology.get("schema") == "daedalus.app_surface_topology.v1"
-                  and topology.get("status") == "within_screen" and topology.get("changed_invariants") == [])
+                  and not topology_contradicted(topology))
     if not passed:
         raise ValueError("Planned APP measurement lacks a passing local screen")
     return completion(record)

@@ -69,3 +69,22 @@ This hypothetical fiducial is not present in the exported mesh. The test isolate
 head symmetry and excludes scene occlusion, texture, lighting and detection.
 
 Regenerate with `.venv/bin/python -m scripts.audit_web_fastener_pose`.
+
+## Returned clip motion screen
+
+The [local motion controls](web-thread-clip-controls-v1.json) compare the exported
+screw drive against a candidate at nine times. Freezing rotation produces a
+180° maximum angular error while retaining translation. Freezing translation
+produces a 1.500 mm maximum position error while retaining rotation. The
+identity passes both 0.01 mm and 0.01° software screens.
+
+The comparator requires the original named driven components and their local
+frames. Unsupported channels, missing components or invalid clips remain
+unresolved. It compares local drive motion only, excluding mesh geometry,
+scene placement, collision and rendered playback. No service output has been
+measured.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_clip_return RETURNED.glb
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_clip_return
+```

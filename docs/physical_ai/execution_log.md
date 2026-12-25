@@ -21768,3 +21768,22 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [hex-head camera control](web-fastener-pose-v1.json) preserves the hit mask after 60° rotation in both views. The hypothetical asymmetric point moves 78.68 and 57.44 pixels. Head-only geometry excludes scene occlusion and rendered detection.
 - The [APP surface hole control](app-surface-topology-control-v1.json) removes one face. All 289 height probes still match, while boundary components change from one to two and Euler characteristic from 1 to 0. Planned stress completion now requires a source-bound topology screen alongside height and texture registration.
 - Forty-seven focused tests passed, including topology invariance under subdivision. The separate WEB and Desktop guides retained the quote and APP access requirements. The issue page displayed Sign In; organizer search returned no matches. Live balance and APP host approval remain unverified. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-26 KST — Locking-collar transfer and returned clip controls
+
+- The [locking-collar study](locking-collar-transfer.md) ran four simulated
+  legs from drive-specific achieved releases. Both drives passed the two
+  registered marks. AK10 exceeded its preselected 3.50 N·m budget at mark
+  two (3.515254 N·m); AK80 passed the registered and lighter-mass choices.
+  All commands used the frozen radial branch. No hardware or contact test
+  was performed. Three tests passed, including byte-exact replay without
+  fitting. Archive SHA-256 `2996ff237c02ea1c83774bb4e87fd50f8cf497d465cbef3b214c30af8d77f4f8`.
+- [WEB clip controls](web-thread-clip-controls-v1.json) distinguish frozen
+  rotation (180° error) from frozen translation (1.500 mm error). These
+  are local synthetic controls, not service output. APP completion now
+  recomputes topology count identities and rejects inconsistent reports.
+  Forty-six focused WEB and APP tests passed.
+- Separate WEB and Desktop guides were reviewed. The issue page displayed
+  Sign In and the organizer search returned no matches. Live balance and
+  APP host approval remain unverified. No upload, charge, cloud action or
+  APP run was initiated.
