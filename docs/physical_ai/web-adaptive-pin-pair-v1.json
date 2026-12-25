@@ -1,0 +1,46 @@
+{
+  "schema": "daedalus.web_adaptive_pin_pair.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "threshold_mm": 10.0,
+  "max_depth": 3,
+  "scope": "Surface separation of two rigid translating pins only. Bounds exclude solid containment, other bodies and physical contact.",
+  "status": "measured",
+  "evaluations": 5,
+  "intervals": [
+    {
+      "start_s": 0.0,
+      "end_s": 0.25,
+      "lower_mm": 27.155821436881155,
+      "upper_mm": 57.155841766328905,
+      "state": "above"
+    },
+    {
+      "start_s": 0.25,
+      "end_s": 0.5,
+      "lower_mm": 27.155821436881155,
+      "upper_mm": 57.155841766328905,
+      "state": "above"
+    },
+    {
+      "start_s": 0.5,
+      "end_s": 0.75,
+      "lower_mm": 27.155821436881155,
+      "upper_mm": 57.155841766328905,
+      "state": "above"
+    },
+    {
+      "start_s": 0.75,
+      "end_s": 1.0,
+      "lower_mm": 27.155821436881155,
+      "upper_mm": 57.155841766328905,
+      "state": "above"
+    }
+  ],
+  "duration_s": {
+    "above": 1.0,
+    "at_or_below": 0,
+    "unresolved": 0
+  },
+  "min_sample_gap_mm": 37.99999970942736
+}

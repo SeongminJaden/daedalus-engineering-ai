@@ -22272,3 +22272,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   approval remain unverified. No upload, charge or cloud action.
 - Three duration tests passed in 154.24 s, including byte regeneration.
   Two clock and scale tests passed.
+
+## 2026-12-26 KST — Second-mark static posture selection
+
+- The [posture screen](bayonet-second-mark-postures.md) finds four of nine
+  static endpoints feasible. The selected endpoint requires 3.442781 N·m
+  at the shoulder, leaving 0.057219 N·m under the cap. Position error is
+  0.001498 mm. Orientation is free. No dynamic release or contact is verified.
+  Archive SHA-256 `4586656133f5fc3b599d918a692c8c8a8c2c16c4a158ee6abd91edcb1e392520`.
+- The [WEB moving-pair control](web-adaptive-pin-pair-v1.json) certifies
+  1 s above the illustrative 10 mm surface screen on the source. The
+  [APP winding control](app-winding-controls-v1.json) distinguishes local
+  face reversal and global inversion. Both are local controls.
+- WEB and Desktop guidance were reviewed. WEB showed Sign In Required.
+  Organizer mail search returned no matches. Live balance, jobs and APP
+  approval remain unverified. No upload, charge or cloud action.
+- Three posture tests passed in 6.65 s, including independent gravity torque
+  checks and byte regeneration. Two pair and winding tests passed.

@@ -1728,3 +1728,14 @@ Translation, rotation, noise and APP behavior remain untested.
 ```sh
 .venv/bin/python -m scripts.audit_app_metric_scale
 ```
+
+### Closed-mesh winding control
+
+The [winding control](app-winding-controls-v1.json) distinguishes a single
+flipped face from a fully inverted closed box. The former has three
+inconsistent shared edges. The latter has consistent edges and negative
+signed volume. These synthetic GLB checks do not establish APP behavior.
+
+```sh
+.venv/bin/python -m scripts.audit_app_winding
+```

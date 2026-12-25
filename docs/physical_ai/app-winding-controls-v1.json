@@ -1,0 +1,32 @@
+{
+  "schema": "daedalus.app_winding_control.v1",
+  "hashes": {
+    "identity": "490d1ee0c4507710f51795cf3fc052fce26c303c991d8131cc4d20c2fba22e7f",
+    "one_face_flipped": "5910a3aa58fb1987a0029eb96c42899d457784808d723441fdbab37f8e034bce",
+    "all_faces_inverted": "6363e69ccb6735e60dd4838a513fa34e5da67c5f62500c557106acf5a0ba3edd"
+  },
+  "controls": {
+    "identity": {
+      "closed": true,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_shared_edges": 0,
+      "signed_volume_m3": 0.000191999987125397
+    },
+    "one_face_flipped": {
+      "closed": true,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_shared_edges": 3,
+      "signed_volume_m3": 9.59999935626985e-05
+    },
+    "all_faces_inverted": {
+      "closed": true,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_shared_edges": 0,
+      "signed_volume_m3": -0.000191999987125397
+    }
+  },
+  "scope": "Synthetic closed box GLB controls. Winding consistency and signed volume do not establish geometric fidelity or APP behavior."
+}

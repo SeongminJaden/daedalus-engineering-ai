@@ -1113,3 +1113,15 @@ holding is assumed after the last key, and looping is unassessed.
 ```sh
 .venv/bin/python -m scripts.audit_web_clip_clock
 ```
+
+### Adaptive moving-pin separation
+
+The [two-pin interval control](web-adaptive-pin-pair-v1.json) refines
+uncertain intervals for the 10 mm surface-distance screen. Five source
+samples certify the one-second clip above that screen. The minimum sampled
+gap is 38 mm. This excludes containment and other bodies and is not a WEB
+result.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_adaptive_pin_pair RETURNED.glb
+```

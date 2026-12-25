@@ -2736,3 +2736,8 @@ The [second-mark duration choice](docs/physical_ai/bayonet-second-mark-duration.
 tracking on the 1.0, 1.5 and 2.0 s trials. All three still clip at 3.50 N·m.
 No positioning release is selected, and posture transfer and contact remain
 unassessed.
+
+The [second-mark posture screen](docs/physical_ai/bayonet-second-mark-postures.md) finds four
+of nine static endpoints within the limits. The selected endpoint requires
+3.442781 N·m at the shoulder, versus 3.508196 N·m for the original posture.
+Orientation is free. The connecting motion and contact remain unassessed.
