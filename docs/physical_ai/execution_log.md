@@ -21319,3 +21319,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The certificate applies to joint-linear interpolation between numerical integration endpoints. It does not bound the continuous-time ODE, adjacent parts, fixtures, tooling or hardware.
 - Three focused tests passed, including byte-exact regeneration, altered-velocity rejection and independent CAD checks of the weakest interval. Archive SHA-256 `ee43c439263c213da2b791e8f8032b2d10177ba5ab0976b5db0be6fd2a6573be`.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Paired first-subgoal wall transfer
+
+- Added the missing 4 mm placement-01 replay after a static screen. Reused the three archived controls with matched commands, starts, IK references, payload and 1.25 s deadlines within each placement.
+- Both gauges passed all seven simulated gates at both placements. The 4 mm wall adds 41.238 g, reduces peak stress by 8.65–8.70 kPa and increases peak applied torque by 0.095–0.096 N·m. This is one synthetic family and one conditional leg per placement.
+- Three focused tests passed, including mismatched-reference and start rejection. Reproduced archive SHA-256 `db3562afd4af7c9ec0fb5c22458ebcdbcc7eea41f388ddbd8319a743a18ac40b`.
+- Refreshed organizer correspondence showed no matches. Reviewed the WEB and desktop guides. WEB remains at the sign-in boundary, so live quotes, balance and replies remain unverified. APP approval remains unverified. No upload, charge or cloud action was started.
