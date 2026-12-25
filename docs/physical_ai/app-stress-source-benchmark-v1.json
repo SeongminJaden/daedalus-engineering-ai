@@ -81,6 +81,14 @@
       "triangles": 1179648
     }
   ],
+  "downsample_control": {
+    "mean_rgb_mae": 42.72222222222222,
+    "mean_signed_edge_mae": 5.681481481481481,
+    "method": "Pillow BOX 4096 to 256, image-space control",
+    "reduced_edge_strength": 0.022222222222222168,
+    "source_edge_strength": 5.68148148148148,
+    "source_sha256": "d162e8fc4bd8dca2871b8788fa33571d5db311603a0b7c22a51ea4eaa2c3879d"
+  },
   "schema": "daedalus.app_stress_source_benchmark.v1",
   "scope": "Local source-only 2\u00d72 geometry/texture controls. Height errors use the analytic field at discrete probes. Texture edge strength is encoded RGB mean difference per pixel and varies with source resolution. Payload is hypothetical, not GPU memory. No APP execution or service result is implied."
 }

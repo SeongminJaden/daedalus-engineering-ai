@@ -68,3 +68,22 @@ missing file with `scripts.prepare_app_stress_surface` using the corresponding
 `--cells` and `--pixels` arguments. The evaluator checks the pinned byte hashes
 and rejects different outputs. The integration test skips when these local
 inputs are absent. No APP results or GPU timings are included.
+
+## Returned visibility
+
+The [WEB visibility return audit](../../scripts/audit_web_visibility_return.py)
+casts the same source-projected 5 × 5 rays against source and supplied
+geometry. It records transitions between visible, occluded, target miss and
+outside frame for two views and two times. Unsupported animation or unresolved
+named pins leaves the result unresolved. It does not evaluate rendered pixels.
+The frozen-motion control detects visible-to-miss transitions.
+
+```sh
+.venv/bin/python -m scripts.audit_web_visibility_return RETURNED.glb
+.venv/bin/python -m pytest -q tests/test_audit_web_visibility_return.py
+```
+
+The source benchmark also downsamples the same 4096-pixel texture to 256
+pixels with a BOX filter. This deliberately severe local control separates
+texture filtering from changes in the source geometry. It is a synthetic
+image operation and does not represent APP behavior.

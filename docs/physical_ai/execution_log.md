@@ -21479,3 +21479,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - On three predeclared fixture-edge targets, baseline and octant policies each passed two near lugs and abstained at the far lug on both drives. The extension issued no additional commands. Four unique executions passed sampled gates. No complete-fixture candidate qualified. Three tests passed. SHA-256 `ba18775b0bedd10b64fe5f0eac21d6f89b1cfb0fc5c1cdebcd88f1e417a1b7f7`. This is one authored family, not a field reliability estimate.
 - Added a four-source APP factorial benchmark separating mesh detail and texture resolution. Higher mesh detail reduced sampled RMS height error from 0.0160814 to 0.000417685 mm; the combined hypothetical payload is 115,461,480 bytes. One benchmark regression passed. No GPU or APP result was measured.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Deterministic fallback and visibility return audit
+
+- On the reused fixture family, the deterministic teacher fallback completed the two far-lug requests after frozen-policy abstention. AK10 and AK80 reached 0.67197 and 0.64459 mm at 500 ms and passed sampled physical gates. Supervisor coverage is 3/3, while frozen policy coverage remains 2/3. Independent supervisor performance is unassessed. Three tests passed. SHA-256 `3b8bf7460b71516233d297a3b790370611606dc4c80e9e264e73b5594c1997dc`.
+- Added WEB source-to-return visibility transitions on fixed camera rays. Three tests passed, including frozen-motion and blocker controls. No WEB return was evaluated.
+- Extended the APP source benchmark with a synthetic 4096-to-256 BOX texture reduction. Mean edge strength across the nine sampled patches fell from 5.6815 to 0.0222. This is an image control, not APP output. One benchmark regression passed.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

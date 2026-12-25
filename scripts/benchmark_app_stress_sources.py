@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from PIL import Image
+
 from scripts.audit_app_input_limits import check
 from scripts.audit_app_stress_texture import reference, surface, texture_patches
 from scripts.evaluate_app_surface import evaluate
@@ -34,7 +36,17 @@ def benchmark():
                                    ("probes", "measured", "missing", "ambiguous", "rms_mm", "max_abs_mm")},
                          mean_patch_edge_strength=sum(p["source_edge_strength"] for p in patches)/len(patches)))
         del image
-    return dict(schema="daedalus.app_stress_source_benchmark.v1", cases=rows,
+    high = reference("surface-128-4096.glb")
+    _, _, image = surface(high)
+    reduced = image.resize((256, 256), resample=Image.Resampling.BOX)
+    patches = texture_patches(image, reduced)
+    downsample = dict(source_sha256=hashlib.sha256(high).hexdigest(),
+                      method="Pillow BOX 4096 to 256, image-space control",
+                      mean_rgb_mae=sum(p["rgb_mae"] for p in patches)/len(patches),
+                      mean_signed_edge_mae=sum(p["signed_edge_mae"] for p in patches)/len(patches),
+                      source_edge_strength=sum(p["source_edge_strength"] for p in patches)/len(patches),
+                      reduced_edge_strength=sum(p["supplied_edge_strength"] for p in patches)/len(patches))
+    return dict(schema="daedalus.app_stress_source_benchmark.v1", cases=rows, downsample_control=downsample,
                 scope="Local source-only 2×2 geometry/texture controls. Height errors use the analytic "
                       "field at discrete probes. Texture edge strength is encoded RGB mean difference "
                       "per pixel and varies with source resolution. Payload is hypothetical, not GPU memory. "

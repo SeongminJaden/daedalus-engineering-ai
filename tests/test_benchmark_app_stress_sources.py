@@ -25,3 +25,9 @@ def test_source_factorial_preserves_independent_geometry_and_texture_controls():
     assert mesh["geometry"]["rms_mm"] < low["geometry"]["rms_mm"]
     assert texture["texture_dimensions"] == both["texture_dimensions"] == [4096, 4096]
     assert texture["hypothetical_payload_bytes"] > low["hypothetical_payload_bytes"]
+
+    control = report["downsample_control"]
+    assert control["source_sha256"] == texture["sha256"]
+    assert control["mean_signed_edge_mae"] > 0
+    assert control["reduced_edge_strength"] < control["source_edge_strength"]
+    assert control["mean_rgb_mae"] == pytest.approx(saved["downsample_control"]["mean_rgb_mae"])

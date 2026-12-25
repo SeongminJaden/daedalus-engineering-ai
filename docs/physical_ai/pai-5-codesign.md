@@ -937,3 +937,7 @@ The [octant support extension](panel-octant-adapter.md) fits only transformed sy
 ### Held-out fixture edge
 
 The [held-out fixture-edge family](octant-fixture-edge.md) found no added coverage from the octant extension. Both policies passed two near lugs and abstained at the far lug on both drives. No drive qualified for the full task.
+
+### Deterministic fallback
+
+The [fixture-edge fallback](fixture-edge-fallback.md) uses the registered deterministic teacher only after abstention. Both drives completed 3/3 in the reused development family. Frozen policy coverage remains 2/3 and independent supervisor validation remains open.

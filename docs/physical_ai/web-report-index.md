@@ -644,3 +644,6 @@ hashes against a manually recorded receipt. It does not authenticate receipts.
 
 The [spatial audits](beta-spatial-audits.md) add a world-bound comparison for
 the animated pins. Frozen controls fail the local motion screen.
+
+The [visibility return audit](beta-spatial-audits.md#returned-visibility) compares
+source-projected rays against a supplied workcell. No service return was evaluated.
