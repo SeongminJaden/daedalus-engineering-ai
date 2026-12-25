@@ -1,0 +1,50 @@
+{
+  "schema": "daedalus.web_bore_depth_control.v1",
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "control_sha256": "1ef606514339cb2bea64571ded334eeae6f74e58dc54af644dc963cab2da9b04",
+  "tolerance_um": 1.0,
+  "target": "bushing-0-0",
+  "target_sections": [
+    {
+      "node": "bushing-0-0",
+      "fraction": 0.25,
+      "y_m": 0.7562499940395355,
+      "center_xz_m": [
+        -0.009999999776482582,
+        -0.550000011920929
+      ],
+      "clearance_um": 19.785879966434383,
+      "supplied_clearance_um": 35.54307272266022,
+      "delta_um": 15.757192756225837,
+      "status": "outside_screen"
+    },
+    {
+      "node": "bushing-0-0",
+      "fraction": 0.5,
+      "y_m": 0.7664999961853027,
+      "center_xz_m": [
+        -0.009999999776482582,
+        -0.550000011920929
+      ],
+      "clearance_um": 19.78587996646214,
+      "supplied_clearance_um": 19.763832365817663,
+      "delta_um": -0.022047600644476972,
+      "status": "within_screen"
+    },
+    {
+      "node": "bushing-0-0",
+      "fraction": 0.75,
+      "y_m": 0.77674999833107,
+      "center_xz_m": [
+        -0.009999999776482582,
+        -0.550000011920929
+      ],
+      "clearance_um": 19.785879966434383,
+      "supplied_clearance_um": 4.00646966674384,
+      "delta_um": -15.779410299690543,
+      "status": "outside_screen"
+    }
+  ],
+  "other_sections_within_screen": 105,
+  "scope": "Synthetic opposite inner-ring radius changes. The mid-plane alone misses the depth-dependent change. No service output or physical fit is assessed."
+}

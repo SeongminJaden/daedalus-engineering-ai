@@ -21720,3 +21720,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [gasket datum study](gasket-datum-transfer.md) evaluates six simulated legs across two drives. Both passed 3/3 original gates. Selected AK80 failed the 3.50 N·m budget at 3.553528 N·m; AK10 passed at 3.463823 N·m. Both failed the 87 kPa budget. The 3.20 N·m scenario had no sealed choice. No incremental cube branch was used. Protocol SHA-256 `1217f3a87f1fa3c782b8f59fe476153e039fb068e10c84d0e3602f8c39bac953`; result `ce66c48f0050adfb15b04c3dbe808b7f1971087418d62fab70d99dc530a3001e`. No physical or contact validation.
 - WEB local projection estimates a 1 mm displacement at 0.123–0.936 px across registered views and resolutions. APP local louver control preserves normal aperture but reduces the ±5° fixed-ray radius from 0.623 to 0.187 mm. Six focused local tests passed. No service output was evaluated.
 - Live WEB balance, job list and APP host approval remain unverified. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-26 KST — Decision export and depth-sensitive beta controls
+
+- The [gasket decision dataset](gasket-decision-dataset.md) retains five decisions, two prospective episodes and six achieved marks with signed margins and shared commissioning lineage. SHA-256 `93bbcc8ed0f26948ff78deb4d31428e35ff1f853925296de99dbf3003058d6d5`. Three tests passed; no new simulation or fit.
+- The [WEB bore-depth control](web-bore-depth-control-v1.json) changes the quarter and three-quarter sections by +15.757 and −15.779 µm while the middle changes by −0.022 µm. This is a synthetic control, not a service defect.
+- APP stress completion now requires a sampled height limit. A 2 mm height shift with unchanged texture fails the 0.1 mm local screen. Thirty-two focused tests passed.
+- The visible guide retains evidence and non-duplication rules. Refreshed organizer search showed no new matches; the issue page displayed Sign In. Live balance and APP host approval remain unverified. No upload, charge, cloud action or APP run was initiated.

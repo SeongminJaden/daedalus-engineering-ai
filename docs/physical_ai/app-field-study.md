@@ -1419,3 +1419,7 @@ The local cable comparator now registers section bounds by center with a half-so
 ### Oblique louver access
 
 The [local aperture control](app-louver-aperture-v1.json) shifts one blade 5 mm in Z. Normal-view source-slot radius stays 5 mm, while at ±5° the fixed source ray radius falls from 0.623 to 0.187 mm. A 0.5 mm radius screen changes from pass to fail at all three sections. This does not measure airflow or APP output.
+
+### Stress surface height screening
+
+The APP completion gate now requires an explicit sampled height screen in addition to the texture screen. In a local control, translating the surface by 2 mm leaves encoded texture unchanged but exceeds the illustrative 0.1 mm height limit. This does not establish APP behavior.

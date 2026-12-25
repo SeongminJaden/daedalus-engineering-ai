@@ -96,9 +96,10 @@ def test_stress_nested_failures_cannot_unlock_successors():
 
     a, b = "a"*64, "b"*64
     measurement = dict(source_sha256=a, supplied_sha256=b,
+                       geometry_screen=dict(status="within_screen", tolerance_mm=.1, max_abs_mm=.01),
                        texture=dict(pixels_above_tolerance=0),
                        geometry=dict(sha256=b, probes=289, missing=0, ambiguous=0,
-                                     source_comparison=dict(source_sha256=a, paired=289)))
+                                     source_comparison=dict(source_sha256=a, paired=289, max_abs_mm=.01)))
     assert not stress_contradicted(measurement)
     for section, key, value in (("texture", "pixels_above_tolerance", 1),
                                 ("geometry", "missing", 1),
@@ -109,6 +110,13 @@ def test_stress_nested_failures_cannot_unlock_successors():
         assert stress_contradicted(changed)
     changed = deepcopy(measurement)
     changed["geometry"]["source_comparison"]["paired"] = 288
+    assert stress_contradicted(changed)
+    changed = deepcopy(measurement)
+    changed["geometry"]["source_comparison"]["max_abs_mm"] = 2.
+    changed["geometry_screen"]["max_abs_mm"] = 2.
+    assert stress_contradicted(changed)
+    changed = deepcopy(measurement)
+    del changed["geometry_screen"]
     assert stress_contradicted(changed)
 
 

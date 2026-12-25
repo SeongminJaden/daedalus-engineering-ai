@@ -40,6 +40,14 @@ def stress_contradicted(measurement):
     comparison = geometry.get("source_comparison")
     if not isinstance(comparison, dict):
         return True
+    screen = measurement.get("geometry_screen")
+    if not isinstance(screen, dict) or screen.get("status") != "within_screen":
+        return True
+    error, limit = comparison.get("max_abs_mm"), screen.get("tolerance_mm")
+    if (type(error) not in (int, float) or type(limit) not in (int, float)
+            or not math.isfinite(error) or not math.isfinite(limit)
+            or not 0 <= error <= limit or screen.get("max_abs_mm") != error):
+        return True
     paired = comparison.get("paired")
     return (type(probes) is not int or probes <= 0 or paired != probes
             or geometry.get("sha256") != measurement.get("supplied_sha256")
