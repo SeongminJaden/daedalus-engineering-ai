@@ -38,7 +38,7 @@ STRESS_SOURCES = {
 }
 
 
-def packet(case, blob, tolerance, texture_registration=False):
+def packet(case, blob, tolerance, texture_registration=False, surface_topology=False):
     if case not in CASES:
         raise ValueError("Unknown APP case")
     compare, unit = CASES[case]
@@ -47,6 +47,8 @@ def packet(case, blob, tolerance, texture_registration=False):
             raise ValueError("Color tolerance must be an integer RGB level in 0–255")
     if texture_registration and case not in STRESS_SOURCES:
         raise ValueError("Texture registration requires a stress case")
+    if surface_topology and case not in STRESS_SOURCES:
+        raise ValueError("Surface topology requires a stress case")
     result = compare(blob, tolerance)
     report = dict(schema="daedalus.app_return_evidence.v1", case_id=case,
                 tolerance_unit=unit, tolerance=tolerance,
@@ -60,6 +62,9 @@ def packet(case, blob, tolerance, texture_registration=False):
                 or registration["supplied_sha256"] != report["supplied_sha256"]):
             raise ValueError("Texture registration does not match packet assets")
         report["texture_registration"] = registration
+    if surface_topology:
+        from scripts.audit_app_surface_topology import compare as compare_topology
+        report["surface_topology"] = compare_topology(STRESS_SOURCES[case], blob)
     return report
 
 
@@ -78,9 +83,12 @@ if __name__ == "__main__":
     p.add_argument("--tolerance", required=True, type=float)
     p.add_argument("--texture-registration", action="store_true",
                    help="Add a spatial UV and RGB screen for stress cases")
+    p.add_argument("--surface-topology", action="store_true",
+                   help="Add welded topology invariants for stress cases")
     args = p.parse_args()
     try:
         tol = cli_tolerance(args.case, args.tolerance)
     except ValueError as exc:
         p.error(str(exc))
-    print(json.dumps(packet(args.case, args.candidate.read_bytes(), tol, args.texture_registration), indent=2, allow_nan=False))
+    print(json.dumps(packet(args.case, args.candidate.read_bytes(), tol, args.texture_registration,
+                            args.surface_topology), indent=2, allow_nan=False))

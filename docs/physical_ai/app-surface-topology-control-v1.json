@@ -1,0 +1,37 @@
+{
+  "schema": "daedalus.app_surface_topology_control.v1",
+  "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+  "control_sha256": "c6a6c782482e2fc7bc12a51cb1b9b3d117fd7308c306c029d5b6a755995f13fb",
+  "removed_face": 8514,
+  "removed_centroid_xy_m": [
+    0.5208333333333334,
+    0.5182291666666666
+  ],
+  "source_topology": {
+    "vertices": 16641,
+    "faces": 32768,
+    "edges": 49408,
+    "connected_components": 1,
+    "boundary_edges": 512,
+    "boundary_components": 1,
+    "nonmanifold_edges": 0,
+    "euler": 1
+  },
+  "control_topology": {
+    "vertices": 16641,
+    "faces": 32767,
+    "edges": 49408,
+    "connected_components": 1,
+    "boundary_edges": 515,
+    "boundary_components": 2,
+    "nonmanifold_edges": 0,
+    "euler": 0
+  },
+  "sampled_height": {
+    "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "paired": 289,
+    "rms_mm": 0.0,
+    "max_abs_mm": 0.0
+  },
+  "scope": "Local single-face omission on a synthetic open surface. Topology uses welded positions; sampled height and topology do not establish APP output or collision safety."
+}

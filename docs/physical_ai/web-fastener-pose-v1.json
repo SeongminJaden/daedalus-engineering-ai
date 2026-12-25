@@ -1,0 +1,24 @@
+{
+  "schema": "daedalus.web_fastener_pose.v1",
+  "source_sha256": "67ab9c59b432c1365fbc2ed7e5ac5c4ab772fffe3fff0a92603e2e60988051fa",
+  "rotation_degrees": 60,
+  "rows": [
+    {
+      "view": "top",
+      "rays": 961,
+      "paired_hits": 721,
+      "changed_hit_mask": 0,
+      "max_paired_depth_difference_m": 0.0,
+      "hypothetical_marker_shift_px": 78.677451
+    },
+    {
+      "view": "oblique",
+      "rays": 961,
+      "paired_hits": 715,
+      "changed_hit_mask": 0,
+      "max_paired_depth_difference_m": 3.11587e-07,
+      "hypothetical_marker_shift_px": 57.444864
+    }
+  ],
+  "scope": "Head-only opaque triangle rays with center fixed. An unrendered asymmetric point illustrates a possible fiducial. Scene occlusion, lighting, texture and detector performance remain unassessed."
+}

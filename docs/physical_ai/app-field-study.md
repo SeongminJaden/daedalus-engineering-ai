@@ -1445,3 +1445,17 @@ local declarations and cannot authenticate receipts or authorize spending.
 ```sh
 .venv/bin/python -m scripts.review_app_planned_receipt PRIVATE_BUNDLE.json SESSION_ID PRIVATE_RECEIPT.json --plan-as-of 2026-12-25T15:00:00+09:00
 ```
+
+### Surface topology and sparse height probes
+
+The [local hole control](app-surface-topology-control-v1.json) removes one face
+from the 128-segment stress surface. All 289 height probes remain paired with
+zero measured error. The welded boundary count changes from one component to
+two and Euler characteristic from 1 to 0. The planned APP stress completion gate
+now also requires a source-bound topology screen. Equal invariants do not
+prove identical geometry or collision safety.
+
+```sh
+.venv/bin/python -m scripts.audit_app_surface_topology
+.venv/bin/python -m scripts.build_app_return_evidence stress-base RETURNED.glb --tolerance 2 --texture-registration --surface-topology
+```

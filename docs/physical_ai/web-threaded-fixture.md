@@ -58,3 +58,14 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_animation
 
 The generated file is a local candidate. Check the live job list, quote and
 balance before any single-file submission. No service result is recorded.
+
+## Hex-head pose ambiguity
+
+The [head-only camera audit](web-fastener-pose-v1.json) compares a fixed-center
+hex head at 0° and 60°. Both views preserve the sampled hit mask across 961 rays.
+The oblique paired depth difference is at most 0.312 µm. An authored point on
+one vertex moves 78.68 px in the top view and 57.44 px in the oblique view.
+This hypothetical fiducial is not present in the exported mesh. The test isolates
+head symmetry and excludes scene occlusion, texture, lighting and detection.
+
+Regenerate with `.venv/bin/python -m scripts.audit_web_fastener_pose`.

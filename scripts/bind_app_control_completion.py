@@ -94,6 +94,10 @@ def completion(record):
         raise ValueError("APP stress completion requires source-bound texture registration")
     if registration is not None and registration_contradicted(registration):
         raise ValueError("APP texture registration failed the local screen")
+    topology = packet.get("surface_topology")
+    if topology is not None and (not isinstance(topology, dict) or topology.get("status") != "within_screen"
+            or topology.get("changed_invariants") != []):
+        raise ValueError("APP surface topology failed the local screen")
     result = bind(packet, receipt, record["input_sha256"], "app")
     if result["status"] != "fields_match":
         raise ValueError("APP evidence binding requires review")
@@ -137,7 +141,10 @@ def planned_completion(record):
     elif case in {"inspection", "color"}:
         passed = measurement.get("status") == "within_screen"
     else:
-        passed = not stress_contradicted(measurement) and packet.get("texture_registration") is not None
+        topology = packet.get("surface_topology")
+        passed = (not stress_contradicted(measurement) and packet.get("texture_registration") is not None
+                  and isinstance(topology, dict) and topology.get("schema") == "daedalus.app_surface_topology.v1"
+                  and topology.get("status") == "within_screen" and topology.get("changed_invariants") == [])
     if not passed:
         raise ValueError("Planned APP measurement lacks a passing local screen")
     return completion(record)

@@ -1117,3 +1117,7 @@ The [thick-wall replay](focus-ladder-thick-replay.md) commissions the 3.6 mm AK8
 ### Commissioned wall decision export
 
 The [wall decision export](focus-ladder-wall-decision.md) joins the two commissioned AK80 simulations with signed margins and a constrained Pareto decision. The 3.5 mm wall is lightest under registered limits. Only 3.6 mm passes the retrospective 90 kPa scenario. The paired task is reused.
+
+### Leave-one-family-out drive selection
+
+The [drive family folds](drive-family-folds.md) select from three recorded task families and score the fourth. The adapted AK80 passes all four held-out families at registered limits; the adapted AK10 passes at the 3.50 N·m cap. The comparison is retrospective and conditional on shared commissioning starts.

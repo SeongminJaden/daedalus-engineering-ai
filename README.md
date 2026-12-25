@@ -92,6 +92,8 @@ The [thick-wall replay](docs/physical_ai/focus-ladder-thick-replay.md) commissio
 
 The [wall decision export](docs/physical_ai/focus-ladder-wall-decision.md) pairs both commissioned episodes under explicit mass, torque and stress caps. The lighter wall wins at registered limits; the thicker wall alone passes a retrospective 90 kPa cap.
 
+The [drive family folds](docs/physical_ai/drive-family-folds.md) evaluate development-only selection across four recorded task families. The retrospective comparison retains missing outcomes and shared commissioning lineage.
+
 The [threaded workcell control](docs/physical_ai/web-threaded-fixture.md) provides a local four-fastener geometry test for a possible WEB evaluation.
 
 

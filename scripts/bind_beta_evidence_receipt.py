@@ -61,7 +61,7 @@ def bind(packet, receipt, expected_input_sha256, track):
         if not isinstance(measurement, dict):
             raise ValueError("Missing source-bound measurement")
         for field in ("measurement", "screen_clearance", "screen_sweep", "connectivity",
-                      "temporal_visibility", "scene_bounds", "texture_registration"):
+                      "temporal_visibility", "scene_bounds", "texture_registration", "surface_topology"):
             value = packet.get(field)
             if value is None:
                 continue
