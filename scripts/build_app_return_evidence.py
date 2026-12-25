@@ -38,14 +38,14 @@ STRESS_SOURCES = {
 }
 
 
-def packet(case, blob, tolerance, texture_registration=False, surface_topology=False, resource_profile=False, texture_pyramid=False):
+def packet(case, blob, tolerance, texture_registration=False, surface_topology=False, resource_profile=False, texture_pyramid=False, texture_attribution=False):
     if case not in CASES:
         raise ValueError("Unknown APP case")
     compare, unit = CASES[case]
     if unit == "encoded_rgb_levels":
         if type(tolerance) is not int or not 0 <= tolerance <= 255:
             raise ValueError("Color tolerance must be an integer RGB level in 0–255")
-    if texture_registration and case not in STRESS_SOURCES:
+    if (texture_registration or texture_attribution) and case not in STRESS_SOURCES:
         raise ValueError("Texture registration requires a stress case")
     if surface_topology and case not in STRESS_SOURCES:
         raise ValueError("Surface topology requires a stress case")
@@ -59,7 +59,7 @@ def packet(case, blob, tolerance, texture_registration=False, surface_topology=F
                 supplied_sha256=hashlib.sha256(blob).hexdigest(), supplied_bytes=len(blob),
                 measurement=result, service_provenance=None, elapsed_seconds=None, credit_debit=None,
                 scope="Local file measurements only. Host approval, build, preset and service receipt remain unverified.")
-    if texture_registration:
+    if texture_registration or texture_attribution:
         from scripts.audit_app_spatial_texture import compare as compare_registration
         registration = compare_registration(STRESS_SOURCES[case], blob, tolerance)
         if (registration["source_sha256"] != result["source_sha256"]
@@ -77,6 +77,9 @@ def packet(case, blob, tolerance, texture_registration=False, surface_topology=F
     if texture_pyramid:
         from scripts.audit_app_texture_pyramid import compare as compare_pyramid
         report["texture_pyramid"] = compare_pyramid(case, blob)
+    if texture_attribution:
+        from scripts.analyze_app_texture_attribution import analyze
+        report["texture_attribution"] = analyze(report["texture_registration"])
     return report
 
 
@@ -99,10 +102,11 @@ if __name__ == "__main__":
                    help="Add welded topology and spatial boundary screens for stress cases")
     p.add_argument("--resource-profile", action="store_true", help="Add local resource proxies for stress cases")
     p.add_argument("--texture-pyramid", action="store_true", help="Include multi-scale image contrast evidence")
+    p.add_argument("--texture-attribution", action="store_true", help="Include spatial image and UV attribution")
     args = p.parse_args()
     try:
         tol = cli_tolerance(args.case, args.tolerance)
     except ValueError as exc:
         p.error(str(exc))
     print(json.dumps(packet(args.case, args.candidate.read_bytes(), tol, args.texture_registration,
-                            args.surface_topology, args.resource_profile, args.texture_pyramid), indent=2, allow_nan=False))
+                            args.surface_topology, args.resource_profile, args.texture_pyramid, args.texture_attribution), indent=2, allow_nan=False))

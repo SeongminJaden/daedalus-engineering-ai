@@ -981,3 +981,16 @@ static node and rejects unresolved or over-budget measurements for review.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_workcell_static_clearance RETURNED.glb
 ```
+
+### Static clearance between keyframes
+
+The [full-scene sweep control](web-workcell-static-sweep-v1.json) bounds
+triangle-surface distance to the static scene for linearly translating pins.
+The coarse grid has two positive interval bounds out of eight, including the
+first pin's 0.25–0.50 s lifted plateau at more than 3.99 mm. Four subdivisions
+give eight positive bounds out of 32. The global minimum remains zero and is
+inconclusive. The bounds exclude solid containment and other moving pairs.
+
+The optional `--static-sweep` field binds the comparison to a motion packet.
+For a finer local check use
+`OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.bound_web_workcell_static_sweep RETURNED.glb --subdivisions 4`.

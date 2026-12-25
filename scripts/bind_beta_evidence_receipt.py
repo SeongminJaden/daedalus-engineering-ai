@@ -56,6 +56,13 @@ def bind(packet, receipt, expected_input_sha256, track):
             if (sha(capture.get("source_sha256")) != expected_input_sha256
                     or sha(capture.get("supplied_sha256")) != packet["supplied_sha256"]):
                 raise ValueError("Capture source or output hash mismatch")
+        static_sweep = packet.get("static_sweep")
+        if static_sweep is not None:
+            if not isinstance(static_sweep, dict):
+                raise ValueError("Invalid static_sweep")
+            if (sha(static_sweep.get("source_sha256")) != expected_input_sha256
+                    or sha(static_sweep.get("supplied_sha256")) != packet["supplied_sha256"]):
+                raise ValueError("Static sweep source or output hash mismatch")
         clearance = packet.get("static_clearance")
         if clearance is not None:
             if not isinstance(clearance, dict):
@@ -89,7 +96,7 @@ def bind(packet, receipt, expected_input_sha256, track):
         if not isinstance(measurement, dict):
             raise ValueError("Missing source-bound measurement")
         for field in ("measurement", "screen_clearance", "screen_sweep", "connectivity",
-                      "temporal_visibility", "scene_bounds", "texture_registration", "surface_topology", "boundary_registration", "resource_profile", "texture_pyramid"):
+                      "temporal_visibility", "scene_bounds", "texture_registration", "surface_topology", "boundary_registration", "resource_profile", "texture_pyramid", "texture_attribution"):
             value = packet.get(field)
             if value is None:
                 continue
@@ -106,7 +113,7 @@ def bind(packet, receipt, expected_input_sha256, track):
         blockers.append("local_measurement_unresolved")
     for field in ("screen_clearance", "screen_sweep", "connectivity", "temporal_visibility",
                   "scene_bounds", "texture_registration", "lift_visibility", "surface_topology",
-                  "boundary_registration", "resource_profile", "capture", "joint_visibility", "texture_pyramid"):
+                  "boundary_registration", "resource_profile", "capture", "joint_visibility", "texture_pyramid", "texture_attribution"):
         value = packet.get(field)
         if isinstance(value, dict) and value.get("status") in unresolved:
             blockers.append("local_" + field + "_unresolved")
@@ -114,6 +121,8 @@ def bind(packet, receipt, expected_input_sha256, track):
         blockers.append("local_pin_pair_sweep_unresolved")
     if isinstance(packet.get("static_clearance"), dict) and packet["static_clearance"].get("status") != "measured":
         blockers.append("local_static_clearance_unresolved")
+    if isinstance(packet.get("static_sweep"), dict) and packet["static_sweep"].get("status") != "bounded":
+        blockers.append("local_static_sweep_unresolved")
     if receipt.get("status") != "completed":
         blockers.append("completion_unverified")
     for field in ("build", "preset", "receipt_reference"):

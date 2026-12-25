@@ -1,0 +1,609 @@
+{
+  "schema": "daedalus.web_workcell_static_sweep_controls.v1",
+  "coarse": {
+    "schema": "daedalus.web_workcell_static_sweep.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "subdivisions": 1,
+    "scope": "Conservative surface-distance lower bounds for linear root translations against the static scene. Zero is inconclusive. No solid containment, other moving pairs, contact dynamics or service result.",
+    "status": "bounded",
+    "samples": [
+      {
+        "node": "pin-00-0",
+        "time_s": 0.0,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.0,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.25,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.25,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.5,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.5,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.75,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.75,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 1.0,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 1.0,
+        "gap_mm": 0.0
+      }
+    ],
+    "intervals": [
+      {
+        "node": "pin-00-0",
+        "start_s": 0.0,
+        "end_s": 0.25,
+        "travel_mm": 29.999999329447746,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.25,
+        "end_s": 0.5,
+        "travel_mm": 0.0,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 3.9999754412641524
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.5,
+        "end_s": 0.75,
+        "travel_mm": 29.999999329447746,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.75,
+        "end_s": 1.0,
+        "travel_mm": 0.0,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.0,
+        "end_s": 0.25,
+        "travel_mm": 0.0,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.25,
+        "end_s": 0.5,
+        "travel_mm": 29.999999329447746,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.5,
+        "end_s": 0.75,
+        "travel_mm": 0.0,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 3.9999754412641524
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.75,
+        "end_s": 1.0,
+        "travel_mm": 29.999999329447746,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      }
+    ],
+    "minimum_lower_bound_mm": 0.0
+  },
+  "refined": {
+    "schema": "daedalus.web_workcell_static_sweep.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "subdivisions": 4,
+    "scope": "Conservative surface-distance lower bounds for linear root translations against the static scene. Zero is inconclusive. No solid containment, other moving pairs, contact dynamics or service result.",
+    "status": "bounded",
+    "samples": [
+      {
+        "node": "pin-00-0",
+        "time_s": 0.0,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.0,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.0625,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.0625,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.125,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.125,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.1875,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.1875,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.25,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.25,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.3125,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.3125,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.375,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.375,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.4375,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.4375,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.5,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.5,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.5625,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.5625,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.625,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.625,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.6875,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.6875,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.75,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.75,
+        "gap_mm": 3.9999764412641525
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.8125,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.8125,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.875,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.875,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 0.9375,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 0.9375,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "time_s": 1.0,
+        "gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "time_s": 1.0,
+        "gap_mm": 0.0
+      }
+    ],
+    "intervals": [
+      {
+        "node": "pin-00-0",
+        "start_s": 0.0,
+        "end_s": 0.0625,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.0625,
+        "end_s": 0.125,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.125,
+        "end_s": 0.1875,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.1875,
+        "end_s": 0.25,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.25,
+        "end_s": 0.3125,
+        "travel_mm": 0.0,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 3.9999754412641524
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.3125,
+        "end_s": 0.375,
+        "travel_mm": 0.0,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 3.9999754412641524
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.375,
+        "end_s": 0.4375,
+        "travel_mm": 0.0,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 3.9999754412641524
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.4375,
+        "end_s": 0.5,
+        "travel_mm": 0.0,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 3.9999754412641524
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.5,
+        "end_s": 0.5625,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.5625,
+        "end_s": 0.625,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.625,
+        "end_s": 0.6875,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.6875,
+        "end_s": 0.75,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.75,
+        "end_s": 0.8125,
+        "travel_mm": 0.0,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.8125,
+        "end_s": 0.875,
+        "travel_mm": 0.0,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.875,
+        "end_s": 0.9375,
+        "travel_mm": 0.0,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.9375,
+        "end_s": 1.0,
+        "travel_mm": 0.0,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.0,
+        "end_s": 0.0625,
+        "travel_mm": 0.0,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.0625,
+        "end_s": 0.125,
+        "travel_mm": 0.0,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.125,
+        "end_s": 0.1875,
+        "travel_mm": 0.0,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.1875,
+        "end_s": 0.25,
+        "travel_mm": 0.0,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.25,
+        "end_s": 0.3125,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.3125,
+        "end_s": 0.375,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.375,
+        "end_s": 0.4375,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.4375,
+        "end_s": 0.5,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.5,
+        "end_s": 0.5625,
+        "travel_mm": 0.0,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 3.9999754412641524
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.5625,
+        "end_s": 0.625,
+        "travel_mm": 0.0,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 3.9999754412641524
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.625,
+        "end_s": 0.6875,
+        "travel_mm": 0.0,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 3.9999754412641524
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.6875,
+        "end_s": 0.75,
+        "travel_mm": 0.0,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 3.9999764412641525,
+        "lower_bound_mm": 3.9999754412641524
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.75,
+        "end_s": 0.8125,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 3.9999764412641525,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.8125,
+        "end_s": 0.875,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.875,
+        "end_s": 0.9375,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.9375,
+        "end_s": 1.0,
+        "travel_mm": 7.499999832361937,
+        "start_gap_mm": 0.0,
+        "end_gap_mm": 0.0,
+        "lower_bound_mm": 0.0
+      }
+    ],
+    "minimum_lower_bound_mm": 0.0
+  }
+}

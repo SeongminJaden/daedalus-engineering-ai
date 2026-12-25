@@ -22048,3 +22048,27 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Twenty-eight focused tests passed in 61.00 s, including archive
   reproduction, triangle-tree checks, texture inversion and receipt binding.
   The generated site matches the roadmap.
+
+## 2026-12-26 KST — Contact timestep and beta attribution
+
+- The [timestep comparison](bayonet-contact-timestep.md) reproduces the
+  original 1 ms plant trace and compares it with 0.5 ms integration at a fixed
+  1 kHz controller rate. Peak force changes from 1.074051709 to 1.073991677 N.
+  The largest aligned force difference is 0.00055843 N. Both trials reach
+  3.50 N·m and miss the original 2 N and 1.2 N targets. The two grids do not
+  establish a continuous error bound. Archive SHA-256
+  `c1d22cb23f0bd069f80592b2acbf9ec47c5457bb7323ecef7fde12f45e3dea01`.
+- The [WEB static sweep](web-workcell-static-sweep-v1.json) bounds the full
+  static-scene surface distance over linear pin translations. Two of eight
+  coarse intervals and eight of 32 refined intervals have positive bounds.
+  The global zero bound remains inconclusive.
+- The [APP attribution controls](app-texture-attribution-controls-v1.json)
+  distinguish image changes from UV changes at the registered probes and
+  retain cancellation. They are local synthetic controls, not APP output.
+- Separate WEB and Desktop guides were reviewed. The refreshed organizer
+  search returned no matches. The previously expired WEB session was not
+  retried. Live balance, job list and APP host approval remain unverified.
+  No upload, debit, cloud action or APP run was initiated.
+- Thirty-two focused tests passed in 62.68 s, including timestep reproduction,
+  static-sweep bounds, attribution controls and packet binding. The generated
+  site matches the roadmap.

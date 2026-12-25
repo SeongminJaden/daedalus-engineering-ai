@@ -1587,3 +1587,18 @@ is implied. UV and geometry checks remain necessary.
 The optional `--texture-pyramid` APP evidence field is informational and
 hash-bound. It has no automatic acceptance threshold. Regenerate with
 `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.check_app_texture_pyramid_control`.
+
+### Image and UV attribution
+
+The [attribution control](app-texture-attribution-controls-v1.json) separates
+the sequential image and mapping terms at the 289 registered probes. The
+identity has 289 clear probes. A separate image flip and UV flip each
+attribute 289 differences to their respective term. A synthetic cancellation
+example shows how large opposing terms can be hidden by a small total.
+Four-neighbor groups describe sampled regions only. Attribution depends on
+the candidate image and is not a unique physical cause.
+
+Use `--texture-attribution` with the APP return packet to include the
+underlying spatial registration and attribution. The report is informational.
+Regenerate the control with
+`OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.check_app_texture_attribution_control`.

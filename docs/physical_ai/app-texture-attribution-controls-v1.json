@@ -1,0 +1,80 @@
+{
+  "identity": {
+    "counts": {
+      "clear": 289
+    },
+    "groups": [],
+    "max_cancellation_levels": 0.0,
+    "schema": "daedalus.app_texture_attribution.v1",
+    "scope": "Sequential encoded-RGB image and mapping terms at registered XY probes. Categories depend on the supplied image and tolerance. They do not establish unique physical causes or rendered perception.",
+    "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "status": "measured",
+    "supplied_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "tolerance_rgb_levels": 2
+  },
+  "image_flip": {
+    "counts": {
+      "image": 289
+    },
+    "groups": [
+      {
+        "category": "image",
+        "peak_cancellation_levels": 0.0,
+        "peak_total_error": 255.0,
+        "probes": 289,
+        "x_range_m": [
+          0.02176470588235294,
+          0.9629411764705883
+        ],
+        "y_range_m": [
+          0.03588235294117647,
+          0.9770588235294118
+        ]
+      }
+    ],
+    "max_cancellation_levels": 0.0,
+    "schema": "daedalus.app_texture_attribution.v1",
+    "scope": "Sequential encoded-RGB image and mapping terms at registered XY probes. Categories depend on the supplied image and tolerance. They do not establish unique physical causes or rendered perception.",
+    "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "status": "measured",
+    "supplied_sha256": "147e7f1c74704a04022275a22ac530789518cdb6abf8d3b9457c5e72942ee259",
+    "tolerance_rgb_levels": 2
+  },
+  "schema": "daedalus.app_texture_attribution_controls.v1",
+  "scope": "Local synthetic controls only. Flips are separate interventions; the cancellation example is an algebraic test, not a service observation.",
+  "synthetic_cancellation": {
+    "cancellation_levels": 60.0,
+    "category": "masked",
+    "image_error": 30.0,
+    "mapping_error": 30.0,
+    "total_error": 0.0
+  },
+  "uv_flip": {
+    "counts": {
+      "mapping": 289
+    },
+    "groups": [
+      {
+        "category": "mapping",
+        "peak_cancellation_levels": 0.0,
+        "peak_total_error": 255.0,
+        "probes": 289,
+        "x_range_m": [
+          0.02176470588235294,
+          0.9629411764705883
+        ],
+        "y_range_m": [
+          0.03588235294117647,
+          0.9770588235294118
+        ]
+      }
+    ],
+    "max_cancellation_levels": 0.0,
+    "schema": "daedalus.app_texture_attribution.v1",
+    "scope": "Sequential encoded-RGB image and mapping terms at registered XY probes. Categories depend on the supplied image and tolerance. They do not establish unique physical causes or rendered perception.",
+    "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "status": "measured",
+    "supplied_sha256": "9a91bce5c0d5b5c5bc62bfd301de719bfd93f0984fdb701fbd7040d11b37c163",
+    "tolerance_rgb_levels": 2
+  }
+}

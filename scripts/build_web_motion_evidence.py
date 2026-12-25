@@ -12,7 +12,7 @@ from scripts import audit_workcell_topology as topology
 from scripts import compare_workcell_bore_returns as bores
 
 
-def packet(blob, motion_tolerance_mm, bore_tolerance_um, lift_visibility=False, capture=False, joint_visibility=False, pin_pair_sweep=False, static_clearance=False):
+def packet(blob, motion_tolerance_mm, bore_tolerance_um, lift_visibility=False, capture=False, joint_visibility=False, pin_pair_sweep=False, static_clearance=False, static_sweep=False):
     if motion_tolerance_mm < 0 or not math.isfinite(motion_tolerance_mm):
         raise ValueError("Expected finite nonnegative motion tolerance")
     m = motion.audit(blob)
@@ -49,6 +49,9 @@ def packet(blob, motion_tolerance_mm, bore_tolerance_um, lift_visibility=False, 
     if static_clearance:
         from scripts.audit_web_workcell_static_clearance import compare
         result["static_clearance"] = compare(blob)
+    if static_sweep:
+        from scripts.bound_web_workcell_static_sweep import compare
+        result["static_sweep"] = compare(blob)
     return result
 
 
@@ -63,6 +66,7 @@ if __name__ == "__main__":
     p.add_argument("--joint-visibility", action="store_true", help="Include simultaneous moving-target visibility")
     p.add_argument("--pin-pair-sweep", action="store_true", help="Include moving-pin surface bounds")
     p.add_argument("--static-clearance", action="store_true", help="Sample pin clearance against the full static scene")
+    p.add_argument("--static-sweep", action="store_true", help="Bound clearance between linear pin keyframes")
     args = p.parse_args()
     print(json.dumps(packet(args.candidate.read_bytes(), args.motion_tolerance_mm,
-                            args.bore_tolerance_um, args.lift_visibility, args.capture, args.joint_visibility, args.pin_pair_sweep, args.static_clearance), indent=2, allow_nan=False))
+                            args.bore_tolerance_um, args.lift_visibility, args.capture, args.joint_visibility, args.pin_pair_sweep, args.static_clearance, args.static_sweep), indent=2, allow_nan=False))
