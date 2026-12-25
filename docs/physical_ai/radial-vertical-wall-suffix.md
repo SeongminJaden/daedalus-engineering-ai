@@ -1,0 +1,7 @@
+# Attempted continuation of the 4 mm placement-02 prefix
+
+At 4.00 s the selected 4 mm candidate reached the first registered waypoint. Use its achieved joints, velocities and held reference exactly. The three remaining subgoals each have a fixed 40-tick budget (deadlines 5.25, 6.50 and 7.75 s). The unchanged radial model queries achieved FK. The only permitted IK seed in this trial is the carried state. For an issued command, check IK, travel, loaded static holding, beam and all ten nonadjacent stock pairs. Only after a passing endpoint and 17 passing stationary path samples may the existing 32 Hz controller and 256 Hz plant run. Stop on the first failure. The original prefix began from prescribed rest.
+
+At the fourth subgoal the radial model issued its command 1.013496 mm inside support. Carried-seed IK reached within 0.000193 mm of the requested coordinate. Holding torque (3.316076 N·m), root stress (91.410650 kPa), forearm-tip displacement (0.258657 µm) and travel passed their static checks. Exact stock geometry yielded 157.76218267 mm³ common material volume for base column and forearm. The nine other nonadjacent pairs had positive gaps. The fourth leg did not execute, so it has no achieved tracking or dynamic loads. The fifth and sixth subgoals were blocked before any policy call. This result is specific to the carried-seed solution; no alternate posture or continuous path was tested.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_radial_vertical_wall_suffix`.

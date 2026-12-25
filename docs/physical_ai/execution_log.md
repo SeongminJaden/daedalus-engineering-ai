@@ -21260,3 +21260,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Candidate achieved states and references passed between legs. The carried seed rule was fixed from the baseline; no alternate seed or timing search was run. Dynamic commissioning, continuous clearance, hardware and three successors remain unassessed.
 - Three focused tests passed, including FK, handoff continuity and byte-exact regeneration. Archive SHA-256 `0cdf696f4ddeaa2bb7cacfbfde8f380f7246d2942fc92396074810ad5a5c544a`.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — 4 mm continuation blocked by clearance
+
+- Continued the candidate's achieved 4.00 s handoff with the unchanged radial policy and fixed carried-state IK seed. The command was issued and IK reached within 0.000193 mm.
+- The endpoint has 157.762183 mm³ of base-column/forearm common material. The other nine stock pairs, travel, 3.316076 N·m static holding torque, 91.410650 kPa root stress and 0.258657 µm deflection passed.
+- Clearance alone blocked leg four before dynamic execution. Legs five and six were not queried. Alternate postures and continuous paths remain unassessed.
+- Three focused tests passed, including independent CAD reconstruction and byte-exact regeneration. Archive SHA-256 `210f20b295882eb36056c070444c393315c406cfc3f843254ae29b00b0db4bcb`.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.

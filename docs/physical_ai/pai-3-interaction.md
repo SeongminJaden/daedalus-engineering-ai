@@ -1081,3 +1081,7 @@ The [4 mm wall screen](radial-vertical-wall-response.md) reduces conditional pea
 ### Closed-loop 4 mm prefix at placement 02
 
 The [4 mm closed-loop prefix](radial-vertical-wall-prefix.md) passes three legs at placement 02. The first waypoint is reached at 4.00 s with 0.034 mm error and 91.221 kPa peak sampled stress. Three successors remain unassessed. The initial posture is prescribed and clearance is sampled.
+
+### 4 mm continuation clearance failure
+
+The [4 mm continuation](radial-vertical-wall-suffix.md) stops before leg four. The carried-seed IK reaches the target but base-column/forearm stock overlaps by 157.762 mm³. No fourth-leg dynamics ran; two later goals remain blocked.
