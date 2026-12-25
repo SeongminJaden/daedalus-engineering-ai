@@ -21047,3 +21047,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Every downstream deadline includes the extra second. No full-sequence pass, continuous clearance or hardware result is claimed.
 - Three focused tests and byte-exact regeneration passed. Archive SHA-256: `cc2acaf7a64843cb84522b51f9ac5b812c31f9b2e206076cffb906c0c68edb24`.
 - No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Paired shelf design–control export
+
+- Exported three synthetic episodes from pinned reports: 3.5 mm/2 s, 4 mm/2 s and 4 mm/3 s. The single held-out task group retains selected IK seeds, design lineage, timing, physical gates and source hashes.
+- Nine executed phases retain observed labels and execution digests. Six blocked phases retain null labels. All three issued task commands are deterministic teacher actions after frozen-policy abstention.
+- The 2 s designs selected different IK postures, so their outcomes cannot isolate wall thickness. The 4 mm variants differ in duration and downstream coverage. No 3.5 mm/3 s episode exists.
+- The validator rejects altered sources, split changes, duplicate episodes, fabricated blocked labels and misattributed commands. No new simulation, training or hardware measurement was performed.
+- Thirteen focused and historical tests, byte-exact regeneration and receipt validation passed. Archive SHA-256: `4cf6a4061b5f762ad0e5b0738c769d7eddd673371d2f1ab4687f5fbc9f2a071f`.
+- No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
