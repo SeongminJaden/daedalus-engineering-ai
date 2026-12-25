@@ -21,3 +21,15 @@ for scope and unsupported transforms.
 
 The packet includes the order and overlap of the two 15 mm pin lift intervals.
 A swapped-channel control reverses the order. See [spatial audits](beta-spatial-audits.md).
+
+The [lift visibility audit](../../scripts/audit_web_lift_visibility.py) combines
+the 15 mm lift threshold with fixed source-projected visibility rays at
+0.25, 0.50 and 0.75 s. At the elevated view the source has 25 visible raised
+rays for each of the four raised pin-time pairs. The frozen control has zero
+raised rays. These are discrete source/control observations, not a WEB result
+or a detector accuracy estimate.
+
+```sh
+.venv/bin/python -m scripts.audit_web_lift_visibility RETURNED.glb --threshold-mm 15
+.venv/bin/python -m pytest -q tests/test_audit_web_lift_visibility.py
+```

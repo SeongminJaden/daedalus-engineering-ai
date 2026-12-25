@@ -1,0 +1,147 @@
+{
+  "factor": 16,
+  "file": "surface-128-4096.glb",
+  "max_phase_range_rgb": 255.0,
+  "mean_phase_range_rgb": 85.6640625,
+  "output_dimensions": [
+    256,
+    256
+  ],
+  "phases": [
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.83203125,
+      "phase_xy": [
+        0,
+        0
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.76285934448242,
+      "phase_xy": [
+        5,
+        0
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.76285934448242,
+      "phase_xy": [
+        10,
+        0
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.83203125,
+      "phase_xy": [
+        15,
+        0
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.76285934448242,
+      "phase_xy": [
+        0,
+        5
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.69368362426758,
+      "phase_xy": [
+        5,
+        5
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.69368362426758,
+      "phase_xy": [
+        10,
+        5
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.76285934448242,
+      "phase_xy": [
+        15,
+        5
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.76285934448242,
+      "phase_xy": [
+        0,
+        10
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.69368362426758,
+      "phase_xy": [
+        5,
+        10
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.69368362426758,
+      "phase_xy": [
+        10,
+        10
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.76285934448242,
+      "phase_xy": [
+        15,
+        10
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.83203125,
+      "phase_xy": [
+        0,
+        15
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.76285934448242,
+      "phase_xy": [
+        5,
+        15
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.76285934448242,
+      "phase_xy": [
+        10,
+        15
+      ]
+    },
+    {
+      "max_absolute_rgb_error": 127.5,
+      "mean_absolute_rgb_error": 42.83203125,
+      "phase_xy": [
+        15,
+        15
+      ]
+    }
+  ],
+  "schema": "daedalus.app_texture_minification.v1",
+  "scope": "Nearest point samples at 16 fixed subpixel phases versus exact block means in encoded RGB. This is a source-only aliasing control, not a renderer, GPU measurement, perceptual score or APP result.",
+  "source_dimensions": [
+    4096,
+    4096
+  ],
+  "source_sha256": "d162e8fc4bd8dca2871b8788fa33571d5db311603a0b7c22a51ea4eaa2c3879d"
+}

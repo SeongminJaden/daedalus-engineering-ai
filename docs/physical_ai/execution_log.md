@@ -21511,3 +21511,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both drives qualify across separately commissioned 125 g and 150 g connector scenarios. AK10 has lower worst requested torque (3.619 N·m versus 3.743 N·m). AK80 has lower combined mass (1.161 kg versus 1.271 kg) and worst terminal error (0.903 mm versus 0.942 mm). Both remain on the frontier. A 95 kPa stress cap admits neither jointly. Three focused tests passed. Report SHA-256 `6a66d3235fd9728ed8e8423c34d8fb52624589c112ed8355505ab52fac9d546f`. Intermediate loads and hardware remain unassessed.
 - Rechecked public Azure Korea Central Linux consumption meters against the retail API. The two rates in the draft remain USD 1.947 and 8.613 per hour. Account pricing and APP approval remain unverified.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Ordered rail inspection and sampling controls
+
+- Both commissioned 125 g drives passed the two-mark sequence with achieved-state handoff. Teacher entry was followed by a frozen octant exit command. AK10/AK80 exit errors were 0.792/0.759 mm, peak requested torques 3.532/3.699 N·m, and peak stresses 92.994/92.982 kPa. Three tests passed, including exact regeneration and blocked suffix. SHA-256 `bf60ca9b3dcf40aa71d899d2dbd93fe69288eeec49207703b937a2e446e1e253`. This is one synthetic sequence without hardware or swept-clearance qualification.
+- Added a WEB raised-and-visible ray audit. The source had 25 visible rays at each of four raised pin-time pairs; the frozen control had none raised. Three tests passed. No service output was evaluated.
+- Added a source-only APP texture minification benchmark over 16 sampling phases. Mean RGB error was 42.69–42.83 levels against block means; mean phase range was 85.66 levels. No APP output or GPU timing was measured.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

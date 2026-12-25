@@ -1254,3 +1254,18 @@ desktop applications and virtual desktop environments. The guide suggests
 22.04 for affected applications, which would conflict with GRENETA's stated
 24.04 minimum. Keep G4 conditional until the actual application and remote
 display path are verified. No VM was created or program application submitted.
+
+## Texture minification control, 25 December 2026
+
+The [source-only minification benchmark](app-texture-minification-v1.json)
+compares 16 fixed point-sampling phases against exact 16 × 16 block means on
+the pinned 4096-pixel stress texture. At 256 × 256 output, mean absolute
+encoded RGB error ranges from 42.69 to 42.83 levels. Mean per-channel phase
+range is 85.66 levels. The flat and checkerboard controls distinguish stable
+sampling from aliasing. This is an image-space diagnostic, with no claim about
+AeroPyle's filter, rendered appearance or GPU performance.
+
+```sh
+.venv/bin/python -m scripts.audit_app_texture_minification
+.venv/bin/python -m pytest -q tests/test_audit_app_texture_minification.py
+```
