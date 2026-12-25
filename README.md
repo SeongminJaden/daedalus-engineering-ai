@@ -2726,3 +2726,8 @@ The [first-mark duration choice](docs/physical_ai/bayonet-mark-duration-choice.m
 6.0 s with 0.07492 mm error and zero clipped commands. Peak requested torque
 is 3.498420 N·m against a 3.50 N·m cap. The second mark and contact remain
 unassessed.
+
+The [second positioning mark](docs/physical_ai/bayonet-wall-second-mark.md) starts from the
+selected 6.0 s handoff. At 6.5 s, TCP error is 1.07117 mm and 11 of 16
+commands clip. Both tracking and torque gates block release. Posture
+transfer and contact remain unassessed.

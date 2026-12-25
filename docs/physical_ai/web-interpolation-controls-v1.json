@@ -1,0 +1,46 @@
+{
+  "identity": {
+    "schema": "daedalus.web_interpolation.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "tracks": {
+      "pin-00-0": {
+        "status": "measured",
+        "interpolation": "LINEAR",
+        "max_error_mm": 0.0,
+        "worst_time_s": 1.0,
+        "max_jump_mm": 0.0
+      },
+      "pin-01-0": {
+        "status": "measured",
+        "interpolation": "LINEAR",
+        "max_error_mm": 0.0,
+        "worst_time_s": 1.0,
+        "max_jump_mm": 0.0
+      }
+    },
+    "scope": "Root translations over the registered clip. One-sided key limits are included. No rendered playback or physical motion is measured."
+  },
+  "step": {
+    "schema": "daedalus.web_interpolation.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "cf874ec6412b50e94c8917d1d25dde331c840de8cb9dd48183f0925aaf1b7713",
+    "tracks": {
+      "pin-00-0": {
+        "status": "measured",
+        "interpolation": "LINEAR",
+        "max_error_mm": 0.0,
+        "worst_time_s": 1.0,
+        "max_jump_mm": 0.0
+      },
+      "pin-01-0": {
+        "status": "measured",
+        "interpolation": "STEP",
+        "max_error_mm": 29.999999329447746,
+        "worst_time_s": 1.0,
+        "max_jump_mm": 30.0
+      }
+    },
+    "scope": "Root translations over the registered clip. One-sided key limits are included. No rendered playback or physical motion is measured."
+  }
+}

@@ -1090,3 +1090,15 @@ single-channel time warps at 5, 15 and 25 mm. Delayed overlap loss ranges from
 ```sh
 .venv/bin/python -m scripts.audit_web_lift_thresholds
 ```
+
+### Interpolation discontinuities
+
+The [interpolation controls](web-interpolation-controls-v1.json) preserve
+keyframes and change one pin from linear to step interpolation. The step
+control has a 30 mm jump and up to 30 mm error against the continuous source.
+The audit includes one-sided key limits. Playback and WEB output remain
+unverified.
+
+```sh
+.venv/bin/python -m scripts.audit_web_interpolation RETURNED.glb
+```

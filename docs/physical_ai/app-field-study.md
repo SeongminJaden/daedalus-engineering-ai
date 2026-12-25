@@ -1706,3 +1706,14 @@ shift to numerical precision in this noiseless case. Residuals retain the
 ```sh
 .venv/bin/python -m scripts.audit_app_anchor_outliers
 ```
+
+### Stereo baseline sensitivity
+
+The [stereo control](app-stereo-baseline-v1.json) applies a 0.5 px horizontal
+offset to one view. Maximum synthetic position error is 8.20, 1.68 and
+0.919 mm at 0.05, 0.25 and 0.50 m baselines respectively. The result depends
+on the authored camera geometry. No APP or real capture is verified.
+
+```sh
+.venv/bin/python -m scripts.audit_app_stereo_baseline
+```

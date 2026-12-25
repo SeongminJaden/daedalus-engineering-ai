@@ -1,0 +1,62 @@
+{
+  "schema": "daedalus.app_stereo_baseline.v1",
+  "source_sha256": "bb822833fe93f695ebcd6ce910a72aa6a38cfd5a42f51b0efcbe226252e81d9f",
+  "point_count": 8,
+  "rows": [
+    {
+      "baseline_m": 0.05,
+      "second_view_x_offset_px": 0.0,
+      "max_error_mm": 2.448826119972714e-12,
+      "rms_error_mm": 1.4830158950943306e-12
+    },
+    {
+      "baseline_m": 0.05,
+      "second_view_x_offset_px": 0.5,
+      "max_error_mm": 8.200462744241655,
+      "rms_error_mm": 7.588628282347232
+    },
+    {
+      "baseline_m": 0.05,
+      "second_view_x_offset_px": -0.5,
+      "max_error_mm": 8.037040690091821,
+      "rms_error_mm": 7.4430882081313285
+    },
+    {
+      "baseline_m": 0.25,
+      "second_view_x_offset_px": 0.0,
+      "max_error_mm": 6.397438161048843e-13,
+      "rms_error_mm": 4.549613567529957e-13
+    },
+    {
+      "baseline_m": 0.25,
+      "second_view_x_offset_px": 0.5,
+      "max_error_mm": 1.6814120494062972,
+      "rms_error_mm": 1.5501950108368334
+    },
+    {
+      "baseline_m": 0.25,
+      "second_view_x_offset_px": -0.5,
+      "max_error_mm": 1.674894435329528,
+      "rms_error_mm": 1.5444911498424974
+    },
+    {
+      "baseline_m": 0.5,
+      "second_view_x_offset_px": 0.0,
+      "max_error_mm": 5.511617147374325e-13,
+      "rms_error_mm": 2.84937360698636e-13
+    },
+    {
+      "baseline_m": 0.5,
+      "second_view_x_offset_px": 0.5,
+      "max_error_mm": 0.9188382638594463,
+      "rms_error_mm": 0.8473212648521888
+    },
+    {
+      "baseline_m": 0.5,
+      "second_view_x_offset_px": -0.5,
+      "max_error_mm": 0.9172775620981002,
+      "rms_error_mm": 0.8459811664552274
+    }
+  ],
+  "scope": "Synthetic pinhole cameras with a deterministic horizontal pixel offset. No real capture, camera calibration or APP execution is assessed."
+}

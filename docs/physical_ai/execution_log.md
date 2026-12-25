@@ -22237,3 +22237,21 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   remain unverified. No upload, charge, cloud action or APP run was initiated.
 - Three duration-choice tests passed in 107.90 s, including byte-exact
   regeneration. Two threshold and outlier tests passed.
+
+## 2026-12-26 KST — Second mark and interpolation controls
+
+- The [second mark](bayonet-wall-second-mark.md) fails tracking and torque
+  after the achieved 6.0 s handoff. At 6.5 s the TCP error is 1.071168 mm,
+  and 11/16 commands clip with a 3.596369 N·m peak request. Posture transfer
+  and contact remain unassessed. Archive SHA-256
+  `c8a9ef59ecc3b4d914e7307c56d8d671906f4ab7aaff3c918c2e787055ece553`.
+- The [WEB interpolation control](web-interpolation-controls-v1.json) detects
+  a 30 mm step jump with identical keyframes. No service result is measured.
+- The [APP stereo control](app-stereo-baseline-v1.json) measures sensitivity
+  to a 0.5 px offset across three synthetic baselines. No APP run occurred.
+- WEB and Desktop guidance were reviewed. The WEB workspace showed Sign In
+  Required. Organizer mail search returned no matches. Live balance, jobs
+  and APP host approval remain unverified. No upload, charge or cloud action.
+- Three second-mark tests passed in 13.11 s, including byte reproduction,
+  handoff tamper rejection and independent torque-clamp checks. Two
+  interpolation and stereo tests passed.
