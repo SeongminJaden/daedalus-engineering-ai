@@ -42,3 +42,17 @@ remain unknown. This is not a current account quote or authorization.
 ```sh
 .venv/bin/python -m scripts.estimate_app_azure_list_cost --fractional-minutes 120 --full-minutes 120 120 120 120
 ```
+
+## Post-session receipt review
+
+The [receipt review](../../scripts/check_app_session_receipt.py) checks a
+manually supplied cloud session against its declared shutdown deadline,
+resource cleanup and uniquely identified USD charges. Pending charges, active
+residual resources, missing verification and quote overruns require review.
+Zero-cost sessions require explicit zero-cost evidence. Charges must match
+the run and host. This tool never stops resources or authenticates receipts.
+
+```sh
+.venv/bin/python -m scripts.check_app_session_receipt PRIVATE_RECEIPT.json
+.venv/bin/python -m pytest -q tests/test_check_app_session_receipt.py
+```

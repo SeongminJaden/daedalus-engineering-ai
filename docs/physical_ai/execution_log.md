@@ -21538,3 +21538,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Prepared a synthetic WEB occlusion control. At 0.5 s the elevated camera had 25 occluded source rays and 25 visible rays when the screen was omitted. Three tests passed. The new source matched none of 23 archived input hashes. Live novelty and quote remain unverified.
 - Added a host-specific APP evidence screen with four passing synthetic tests. No cloud host or license was verified.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Frozen dowel transfer and beta control review
+
+- Both frozen policies passed 2/2 ordered dowel marks for each drive from matched commissioning releases. AK10 errors were 0.523/0.699 mm and AK80 errors 0.520/0.662 mm. The original radial branch issued every command. The axial extension was not needed, so incremental transfer benefit remains untested. Three tests passed with fitting disabled. SHA-256 `5a41177793abec70cc67200d419cc5db92f546f12d5d37bf10abad2e38a2ebb6`.
+- Screened five synthetic WEB camera placements. The centered elevated view blocked all 25 rays; outer offsets exposed eight rays each. No WEB output was evaluated.
+- Added APP post-session receipt review for shutdown, residual resources and duplicate charges. Five synthetic tests passed. No cloud session was launched.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

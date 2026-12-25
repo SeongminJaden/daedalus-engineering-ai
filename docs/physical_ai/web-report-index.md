@@ -690,3 +690,10 @@ directory and compare a locally supplied return with the screened source.
 .venv/bin/python -m scripts.prepare_web_occlusion_workcell --output-dir NEW_DIRECTORY
 .venv/bin/python -m scripts.audit_web_occlusion_return RETURNED.glb
 ```
+
+The [camera placement screen](web-camera-placement-v1.json) varies the
+elevated camera's X coordinate by −200, −100, 0, 100 and 200 mm. At the center
+all 25 rays are blocked by the screen. At either outer placement, eight rays
+remain visible with the screen present, while eight miss the target. These
+five fixed views do not establish continuous visibility or camera mounting
+feasibility. Reproduce with `.venv/bin/python -m scripts.audit_web_camera_placement`.

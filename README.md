@@ -88,6 +88,8 @@ The [rail wall co-design study](docs/physical_ai/rail-wall-codesign.md) compares
 
 The [rail axis adapter](docs/physical_ai/rail-axis-adapter.md) adds training-only synthetic support. Both drives complete the reused rail task with policy-issued commands. Independent transfer remains untested.
 
+The [dowel transfer study](docs/physical_ai/dowel-axis-transfer.md) tests the frozen policies on a predeclared second placement. Both pass using the original radial branch, so the added support has no measured benefit on this task.
+
 The [connector payload study](docs/physical_ai/connector-payload.md) compares 125 g and 150 g from fixed commissioning releases. Both drives pass the three 150 g replays, with a minimum sampled stress margin of 2.45 kPa.
 
 The [connector supervisor evaluation](docs/physical_ai/connector-supervisor.md) covers a new synthetic family. Both drives achieved 3/3 with supervision, 2/3 with the octant policy and 1/3 with the baseline.

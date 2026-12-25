@@ -1,0 +1,73 @@
+{
+  "schema": "daedalus.web_camera_placement.v1",
+  "source_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "omission_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "time_s": 0.5,
+  "target": "pin-00-0",
+  "rows": [
+    {
+      "offset_x_m": -0.2,
+      "eye_m": [
+        -0.17500000000000002,
+        1.7,
+        0.3
+      ],
+      "transitions": {
+        "target_miss_to_target_miss": 8,
+        "occluded_to_visible": 9,
+        "visible_to_visible": 8
+      }
+    },
+    {
+      "offset_x_m": -0.1,
+      "eye_m": [
+        -0.07500000000000001,
+        1.7,
+        0.3
+      ],
+      "transitions": {
+        "target_miss_to_target_miss": 6,
+        "occluded_to_visible": 17,
+        "visible_to_visible": 2
+      }
+    },
+    {
+      "offset_x_m": 0.0,
+      "eye_m": [
+        0.025,
+        1.7,
+        0.3
+      ],
+      "transitions": {
+        "occluded_to_visible": 25
+      }
+    },
+    {
+      "offset_x_m": 0.1,
+      "eye_m": [
+        0.125,
+        1.7,
+        0.3
+      ],
+      "transitions": {
+        "target_miss_to_target_miss": 6,
+        "occluded_to_visible": 18,
+        "visible_to_visible": 1
+      }
+    },
+    {
+      "offset_x_m": 0.2,
+      "eye_m": [
+        0.225,
+        1.7,
+        0.3
+      ],
+      "transitions": {
+        "target_miss_to_target_miss": 8,
+        "occluded_to_visible": 9,
+        "visible_to_visible": 8
+      }
+    }
+  ],
+  "scope": "Five fixed elevated-camera X offsets and 25 source-projected rays per view. A synthetic visibility sensitivity screen, not rendered detection or mounting feasibility."
+}

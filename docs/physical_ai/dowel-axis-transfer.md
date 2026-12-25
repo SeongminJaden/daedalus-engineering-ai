@@ -1,0 +1,9 @@
+# Frozen policy transfer to two ordered dowel witness marks
+
+The two synthetic dowel marks were fixed in the base frame at (450.5, 196.5, 23.25) and (463.5, 190.5, 28.25) mm before either policy was queried. Each drive starts at its archived 125 g commissioning release. The second goal inherits achieved joint positions, velocities and reference positions only if every first-leg gate passes. Deadlines are 0.5 and 1.0 s from release. A rejected or failed leg leaves the successor unassessed.
+
+The evaluator loads the archived octant and rail-axis policies and their frozen predecessor models. It checks absolute goals and achieved-state displacements against the pinned training and development corpus, including axial training averages and the reused rail requests. It also checks the planned mark-to-mark displacement. The numerical overlap tolerance is 1e-12 m. Training is disabled. The 3.5 mm short arm and both shoulder-drive inertia models use the existing 32 Hz controller, 256 Hz plant, matching rotor compensation, 125 g payload and inherited tracking, torque, stress, displacement and sampled stock gates. When both policies issue the same command from precisely the same state on a drive, they share that execution.
+
+Both policies reached both goals on each drive. AK10 errors were 0.523 and 0.699 mm. AK80 errors were 0.520 and 0.662 mm. The largest sampled stress was 91.291 kPa, and the smallest sampled nonadjacent stock gap was 51.768 mm. All four distinct executions used the original radial policy branch. This route tests preservation of existing support. It supplies no evidence of a benefit from axial support expansion on a new task. Transfer evidence covers this one authored placement and the two reused synthetic commissioning releases.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_dowel_axis_transfer`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_dowel_axis_transfer.py`.

@@ -1237,3 +1237,7 @@ The [wall co-design study](rail-wall-codesign.md) re-commissions a 4 mm section 
 ### Rail policy adaptation
 
 The [axis adapter](rail-axis-adapter.md) adds 12 reflected synthetic training records to the 48 existing records. On the reused rail task, policy-only coverage rises from zero to two marks for both drives. Matching commands and states permit exact reuse of the supervised simulation traces. Independent transfer remains unassessed.
+
+### Frozen policy transfer to dowel marks
+
+The [dowel study](dowel-axis-transfer.md) evaluates two ordered marks without fitting. Both policies pass on both drives using the original radial branch. The axial extension is not exercised, so its incremental transfer benefit remains unverified.
