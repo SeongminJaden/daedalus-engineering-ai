@@ -21360,3 +21360,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Export validation rejects altered lineage, split leakage, duplicate pairs and fabricated success. Three abstentions retain null outcomes and the failed route retains its blocked suffix.
 - Added a non-executing APP session screen for declared eligibility, quote expiry, bounded shutdown and full costs. Synthetic example remains blocked. Eighteen focused tests passed.
 - Organizer correspondence showed no matches. WEB sign-in, live quote and balance and APP approval remain unverified. No upload, charge, cloud application or provisioning was started.
+
+## 2026-12-25 — Paired arch wall transfer and camera projection
+
+- Both walls passed three arch goals from the same prescribed handoff. The 4 mm wall reduced peak modeled stress from 91.983 to 83.852 kPa and raised peak requested torque from 3.501 to 3.602 N·m. The first joint reference matched; later references were retargeted. Independent commissioning remains unassessed.
+- Reproduced the candidate archive, SHA-256 `522ed7ca16cd9055bc0430a94b0cbc2a719e81e21464b9006fb478e65547ee48`.
+- The local workcell camera projection predicts 18.486 pixels maximum sampled displacement for each animated pin. Occlusion and rendered output remain unassessed.
+- The WEB issue page displayed Sign In. Organizer correspondence showed no matches. Live quotes, balance, replies and APP host approval remain unverified. No upload, charge or cloud action was started.

@@ -23,3 +23,7 @@ or actual playback.
 Tests compare the generated animation with itself and with the frozen source,
 then check a renamed node and multiple clips. The frozen control differs by
 30 mm on each track. No returned service asset has been evaluated.
+
+## Camera projection control
+
+The [projection record](complex-workcell-motion-projection-v1.json) projects the two pin bounding-box centers through a fixed 1280 × 720, 50° vertical-field-of-view pinhole camera. The maximum sampled displacement from the frozen control is 18.486 pixels for each pin. Staggered timing is retained. This is a geometric projection only. Occlusion, rendered pixels and service output remain unassessed. Run `.venv/bin/python -m scripts.project_complex_workcell_motion`.

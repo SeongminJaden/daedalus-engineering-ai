@@ -571,3 +571,5 @@ The [high-detail motion case](complex-workcell-motion.md) adds staggered transla
 ## Local motion return audit — 25 December 2026
 
 The [motion audit](complex-workcell-motion.md#local-return-audit) compares named root translations in a locally supplied GLB with the high-detail source. The frozen control differs by 30 mm on each track. Three tests passed. The audit rejects ambiguous clips and leaves renamed targets unresolved. No service return was evaluated.
+
+The [camera projection control](complex-workcell-motion.md#camera-projection-control) predicts a maximum sampled 18.486-pixel center displacement from the frozen control. No image visibility or service output was measured.
