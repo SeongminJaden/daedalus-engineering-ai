@@ -1,6 +1,7 @@
 """Validate manual APP completion evidence before unlocking offline control plans."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 from scripts.bind_beta_evidence_receipt import bind
@@ -45,6 +46,20 @@ def stress_contradicted(measurement):
             or geometry.get("missing") != 0 or geometry.get("ambiguous") != 0)
 
 
+def registration_contradicted(registration):
+    if not isinstance(registration, dict) or registration.get("status") != "measured":
+        return True
+    requested = registration.get("requested_probes")
+    height = registration.get("max_height_delta_mm")
+    limit = registration.get("height_tolerance_mm")
+    return (type(requested) is not int or requested <= 0
+            or registration.get("paired_probes") != requested
+            or registration.get("probes_above_rgb_tolerance") != 0
+            or type(height) not in (int, float) or type(limit) not in (int, float)
+            or not math.isfinite(height) or not math.isfinite(limit)
+            or not 0 <= height <= limit)
+
+
 def completion(record):
     if (record.get("manual_receipt_verified") is not True
             or record.get("billing_final_verified") is not True
@@ -65,6 +80,9 @@ def completion(record):
     if (str(packet.get("case_id", "")).startswith("stress-") or stress_schema):
         if stress_contradicted(measurement):
             raise ValueError("APP stress measurement failed or lacks local screen evidence")
+    registration = packet.get("texture_registration")
+    if registration is not None and registration_contradicted(registration):
+        raise ValueError("APP texture registration failed the local screen")
     result = bind(packet, receipt, record["input_sha256"], "app")
     if result["status"] != "fields_match":
         raise ValueError("APP evidence binding requires review")

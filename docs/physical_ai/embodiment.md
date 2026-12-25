@@ -5830,3 +5830,7 @@ The [gauge decision](rivet-gauge-choice.md) computes a 4.099 mm mass-only ceilin
 ### Equal-mass section comparison
 
 The [section study](rivet-aspect-choice.md) compares three 4 mm hollow sections at equal mass on matched stationary latch and clip postures. The 40 × 80 mm section minimizes peak stress. The reused 150 g rivet route remains above the design budget. Alternative sections have no dynamic qualification.
+
+### Faceplate task transfer
+
+The [faceplate study](faceplate-drive-transfer.md) fixes two Cartesian marks before querying the frozen policy on two commissioned drives. Both passed the mass screen and abstained at the first mark. The successors remain blocked, so task dynamics and design selection are unassessed. Starts are reused commissioning releases.

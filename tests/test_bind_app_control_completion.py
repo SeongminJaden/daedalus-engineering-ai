@@ -120,3 +120,15 @@ def test_stress_texture_requires_measured_complete_zero_exceedances():
     assert stress_contradicted(dict(m, pixels_above_tolerance=3))
     assert stress_contradicted(dict(m, status="unresolved"))
     assert stress_contradicted(dict(schema=m["schema"], status="measured"))
+
+
+def test_optional_registration_cannot_override_failed_spatial_screen():
+    from scripts.bind_app_control_completion import registration_contradicted
+
+    good = dict(status="measured", requested_probes=289, paired_probes=289,
+                probes_above_rgb_tolerance=0, max_height_delta_mm=.02, height_tolerance_mm=.1)
+    assert not registration_contradicted(good)
+    for change in (dict(status="review_incomplete"), dict(paired_probes=288),
+                   dict(probes_above_rgb_tolerance=1), dict(max_height_delta_mm=.11),
+                   dict(max_height_delta_mm=float("inf"), height_tolerance_mm=float("inf"))):
+        assert registration_contradicted(dict(good, **change))

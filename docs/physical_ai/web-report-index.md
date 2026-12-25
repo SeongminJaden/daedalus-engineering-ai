@@ -825,3 +825,5 @@ These are synthetic diagnostic controls, not WEB output. Regenerate with
 The [motion packet builder](web-workcell-motion-followup.md#single-file-preparation) verifies a single animated candidate against pinned source and available historical fingerprints. Live job novelty and service animation support remain unverified. No upload was made.
 
 [Single-channel controls](web-single-pin-channel-control-v1.json) isolate loss of either synthetic pin translation. The dropped channel has 30 mm maximum error while the other remains exact. These are local controls, with no new WEB job or issue.
+
+[Camera loss controls](web-pin-visibility-loss-v1.json) compare the two local single-channel removals at 0.5 s. Each dropped pin loses 25/25 elevated-view target hits at the source-projected rays, while the retained pin stays visible. This is a local ray test, not a rendered or service result.

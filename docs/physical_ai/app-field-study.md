@@ -1403,3 +1403,5 @@ No AeroPyle process or cloud resource was started.
 ### Stress control completion
 
 The [completion check](../../scripts/bind_app_control_completion.py) rejects stress controls with out-of-tolerance texture pixels, missing or ambiguous geometry probes, mismatched geometry lineage, or incomplete paired probes. The texture-only control must have a measured result. These checks protect prerequisite planning and do not establish APP output quality or GPU performance.
+
+Optional spatial registration now also blocks completion when paired probes are incomplete, RGB exceedances remain, or sampled height exceeds the declared tolerance. Receipt and provenance verification remain required.
