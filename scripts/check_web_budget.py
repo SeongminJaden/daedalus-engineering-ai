@@ -2,11 +2,21 @@
 import argparse
 from datetime import datetime, timedelta
 from decimal import Decimal, InvalidOperation
+import hashlib
 import json
 from pathlib import Path
+import re
 from zoneinfo import ZoneInfo
 
 KST = ZoneInfo("Asia/Seoul")
+
+
+def settings_fingerprint(settings):
+    """Hash the complete locally recorded settings, including individual options."""
+    if not isinstance(settings, dict) or not settings:
+        raise ValueError("Expected nonempty settings object")
+    raw = json.dumps(settings, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
 
 
 def amount(value):
@@ -51,6 +61,13 @@ def screen(record, as_of, max_age_seconds=300):
         blockers.append("missing_run_id")
     if record.get("quote_run_id") != run or not run:
         blockers.append("quote_run_mismatch")
+    for field in ("input_sha256", "settings_sha256"):
+        expected = record.get(field)
+        quoted = record.get("quote_" + field)
+        if not isinstance(expected, str) or not re.fullmatch(r"[0-9a-f]{64}", expected):
+            blockers.append("invalid_" + field)
+        if quoted != expected or expected is None:
+            blockers.append("quote_" + field + "_mismatch")
     mode = record.get("mode")
     if mode not in ("routine","critical"):
         raise ValueError("Unknown WEB category")

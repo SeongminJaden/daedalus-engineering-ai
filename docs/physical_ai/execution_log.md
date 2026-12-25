@@ -21632,3 +21632,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Twelve training-only off-axis teacher demonstrations expanded support. Both designs issued the second keyway command, whereas the frozen policy abstained. Terminal errors of 1.247 and 1.254 mm exceeded the 1 mm limit. Sampled stress, displacement and stock checks passed without clipping. Completed marks remained 1/2 per design. Three tests passed, including exact regeneration. Archive SHA-256 `a3ed8225c585c0e762f74d6e94113a5310a5db9ae43038f34424e2448640b01b`. No hardware measurement.
 - APP planning now prevents attested descendants from unlocking the combined control when their base evidence is missing. Seventeen focused tests passed. WEB sign-in and live balance remain unverified; no upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Fixed feedback on a new latch route
+
+- Fixed 64/16 gains passed both marks on both simulated walls. Matched baseline second-mark errors of 1.210/1.217 mm fell to 0.703/0.707 mm. Adapted peak requested torque was 3.621/3.725 N·m. Both passed sampled structural and stock gates. Three tests passed, including exact regeneration and torque reconstruction. Archive SHA-256 `89474bf16b849ad25c6b8422d4eba15ff1b2767e1e365b4baf570269d0278656`. No hardware validation.
+- WEB budget screening now binds quotes to input and full settings fingerprints. APP completion rejects explicit failed local screens. Twenty-five focused tests passed. WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge, cloud action or APP run was initiated.

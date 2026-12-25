@@ -1361,3 +1361,5 @@ successor. An attested mesh or texture control without the base control is
 marked for prerequisite review and cannot unlock the combined case. The
 planner checks the dependency chain. It does not establish the chronological
 order or authenticity of manually verified receipts.
+
+Manual APP completion declarations cannot override an explicit failed or incomplete local section screen. Stress metrics without a defined pass threshold still require separate manual review.

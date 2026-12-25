@@ -1,0 +1,9 @@
+# Fixed feedback gains for a new ordered latch inspection
+
+The development-side design rule sets a nominal critically damped error pole at −8/s, or four nominal time constants in a 0.5 s leg. This yields position and velocity feedback gains 64 s⁻² and 16 s⁻¹. The baseline uses 36 and 12. The nominal pole argument assumes an ideal compensated joint and supplies no settling guarantee for the sampled nonlinear arm. Gains were fixed once without fitting or sweeping either keyway or latch outcomes.
+
+Before inference the new latch marks were fixed at (440.3, 190.1, 25.8) and (459.8, 170.9, 27.0) mm. Both walls use their own commissioned AK10 release, the sealed off-axis Cartesian policy, 125 g TCP payload and original tracking/torque/beam/stock gates. The unchanged controller executes the first 0.5 s leg once per wall. If it passes, the second query and IK solve run once from the achieved state. Both second-leg controllers inherit identical joint positions, velocities, previous reference, Cartesian command, joint endpoint and 0.5 s deadline. The only changed term is feedback on joint position and velocity error. Force/torque clipping, rotor compensation, plant, integration and sample gates follow the parent protocol. Unsupported and failed cases retain their outcomes.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_latch_gain_transfer`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_latch_gain_transfer.py`.
+
+Both walls passed the common first mark and the off-axis policy issued both second commands. On the 3.5 mm wall the second terminal error decreased from 1.210 to 0.703 mm; on the 4.0 mm wall it decreased from 1.217 to 0.707 mm. Both baselines failed only the 1 mm tracking gate. Both fixed-gain runs passed every gate, with peak requested torques of 3.621 and 3.725 N·m respectively. This result covers two modeled arms on one predeclared ordered task. No hardware or wider stability claim follows.

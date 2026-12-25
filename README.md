@@ -108,6 +108,8 @@ The [prescribed motion study](docs/physical_ai/tcp-contact-motion.md) adds rigid
 
 The [duration decision](docs/physical_ai/tcp-contact-duration.md) selects 25 ms from three tested schedules. Both walls pass the sampled shoulder, force and travel screens. Other actuator ratings remain unassessed.
 
+The [latch gain transfer study](docs/physical_ai/latch-gain-transfer.md) tests fixed feedback gains on a new ordered task. Both simulated arms passed both marks. Second-mark errors fell from 1.210/1.217 mm to 0.703/0.707 mm. Hardware stability remains unassessed.
+
 The [off-axis handoff study](docs/physical_ai/off-axis-handoff.md) expands policy support with 12 training-only demonstrations. Both walls issued the second keyway command, but missed the 1 mm tracking limit. Completed marks remained 1/2 per design in simulation.
 
 The [handoff composition study](docs/physical_ai/handoff-composition.md) tests ordered guide-plate inspection. Both designs passed both marks in simulation. Twelve composed training examples added no policy support or successful commands.

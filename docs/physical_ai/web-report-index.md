@@ -660,7 +660,12 @@ unspent APP allocation and caller-supplied WEB limits. Pending APP credits
 are counted once. Routine spending also preserves the critical reserve and
 the KST daily cap. Pending routine charges count toward the current day until
 resolved. A quote must match the proposed run ID and be fresh. An existing
-pending or settled run blocks a duplicate.
+pending or settled run blocks a duplicate. The quote must also match the
+input SHA-256 and settings SHA-256 recorded for the proposed run. Use the
+same [settings fingerprint function](../../scripts/check_web_budget.py) for
+both fingerprints and retain the actual settings locally for review.
+Record the quote's visible input and options independently. These declarations do not establish
+that the service issued the quote.
 
 Run with a private local JSON record and an explicit timezone-aware review
 time. The screen never authorizes spending or changes the ledger. Do not

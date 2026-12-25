@@ -73,3 +73,17 @@ def test_failed_control_does_not_unlock_successors():
     record["control_pass_verified"] = False
     with pytest.raises(ValueError,match="control pass"):
         completion(record)
+
+
+@pytest.mark.parametrize("failure", [
+    {"passes_section_screen": False},
+    {"status": "outside_screen"},
+    {"sections": [{"status": "review_count"}]},
+    {"sections": [{"passes_section_screen": False}]},
+    {"sections": []},
+])
+def test_manual_pass_cannot_override_failed_local_measurement(failure):
+    record = fixture()
+    record["packet"]["measurement"].update(failure)
+    with pytest.raises(ValueError, match="local screen"):
+        completion(record)

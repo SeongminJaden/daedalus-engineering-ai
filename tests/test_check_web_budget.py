@@ -1,5 +1,5 @@
 import pytest
-from scripts.check_web_budget import screen
+from scripts.check_web_budget import screen, settings_fingerprint
 
 NOW = "2026-12-25T20:00:00+09:00"
 
@@ -7,6 +7,8 @@ NOW = "2026-12-25T20:00:00+09:00"
 def fixture():
     return dict(balance_verified=True, quote_verified=True, commitments_complete=True,
                 balance_at=NOW, quote_at=NOW, balance_basis="posted_excluding_holds",
+                input_sha256="a"*64, quote_input_sha256="a"*64,
+                settings_sha256="b"*64, quote_settings_sha256="b"*64,
                 run_id="synthetic-run", quote_run_id="synthetic-run", mode="routine", posted_balance="100",
                 quoted_max="3", app_allocation="40", app_settled_total="5",
                 web_critical_reserve="20", routine_daily_cap="5", transactions=[
@@ -56,3 +58,22 @@ def test_quote_binding_and_duplicate_run():
     record["quote_run_id"] = "different"
     record["transactions"][1]["run_id"] = record["run_id"]
     assert {"quote_run_mismatch", "run_already_committed"} <= set(screen(record, NOW)["blockers"])
+
+
+def test_quote_must_match_exact_input_and_settings():
+    record = fixture()
+    record.update(quote_input_sha256="c"*64, quote_settings_sha256="d"*64)
+    assert {"quote_input_sha256_mismatch", "quote_settings_sha256_mismatch"} <= set(
+        screen(record, NOW)["blockers"])
+    record.pop("input_sha256")
+    record.pop("quote_input_sha256")
+    assert "invalid_input_sha256" in screen(record, NOW)["blockers"]
+
+
+def test_settings_fingerprint_includes_options():
+    assert settings_fingerprint({"preset": "balanced", "ratio": 0.5}) == settings_fingerprint(
+        {"ratio": 0.5, "preset": "balanced"})
+    assert settings_fingerprint({"preset": "balanced", "ratio": 0.5}) != settings_fingerprint(
+        {"preset": "balanced", "ratio": 0.4})
+    with pytest.raises(ValueError):
+        settings_fingerprint({"ratio": float("nan")})
