@@ -1499,3 +1499,21 @@ APP runtime, GPU memory, cost or geometric fidelity.
 .venv/bin/python -m scripts.audit_app_return_resources --source surface-768-512.glb RETURNED.glb
 .venv/bin/python -m scripts.build_app_return_evidence stress-mesh RETURNED.glb --tolerance 2 --resource-profile
 ```
+
+### Selecting stress controls under quality and payload budgets
+
+The [local selection](app-stress-selection-v1.json) compares four authored
+sources using analytic height RMS, image-space maximum RGB error after
+256-square area reduction and hypothetical payload. The reference texture
+is the 4096-pixel source. A 0.02 mm height budget and 255-level image budget
+select the 128/512 control. Tightening height to 0.001 mm selects 768/512.
+Tightening only image error to 2 levels selects 128/4096. Tightening both
+selects 768/4096 at 115,461,480 payload bytes. A 100,000,000-byte cap leaves
+no eligible control.
+
+These are illustrative source-selection budgets. They do not measure APP
+output, runtime, GPU memory, UV registration or cloud cost.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.select_app_stress_controls
+```

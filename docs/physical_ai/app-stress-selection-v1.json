@@ -1,0 +1,142 @@
+{
+  "schema": "daedalus.app_stress_control_selection.v1",
+  "benchmark_sha256": "144f03451f279b720b3dca70c4af19a3c216920b48a4818a052514af39d7dee2",
+  "reference": "surface-768-4096.glb",
+  "rows": {
+    "surface-128-512.glb": {
+      "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+      "image_sha256": "10e9f2753aa32f4216175631506010d2e9d48fbf21fecd0f80e46e5b9abe9719",
+      "height_rms_mm": 0.016081417260416137,
+      "image_max_rgb": 127.5,
+      "payload_bytes": 2124136
+    },
+    "surface-768-512.glb": {
+      "source_sha256": "3d7076efdd4061faa3574dd6fc5c9781fde7880e0ee75dcf01f7855eb2b628e6",
+      "image_sha256": "10e9f2753aa32f4216175631506010d2e9d48fbf21fecd0f80e46e5b9abe9719",
+      "height_rms_mm": 0.0004176851759544636,
+      "image_max_rgb": 127.5,
+      "payload_bytes": 27381096
+    },
+    "surface-128-4096.glb": {
+      "source_sha256": "d162e8fc4bd8dca2871b8788fa33571d5db311603a0b7c22a51ea4eaa2c3879d",
+      "image_sha256": "c79d30daf3d73bb19db2ccf9d55b97ad21febebaa3fc79e04f77d473b0d42068",
+      "height_rms_mm": 0.016081417260416137,
+      "image_max_rgb": 0.0,
+      "payload_bytes": 90204520
+    },
+    "surface-768-4096.glb": {
+      "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "image_sha256": "c79d30daf3d73bb19db2ccf9d55b97ad21febebaa3fc79e04f77d473b0d42068",
+      "height_rms_mm": 0.0004176851759544636,
+      "image_max_rgb": 0.0,
+      "payload_bytes": 115461480
+    }
+  },
+  "budgets": {
+    "loose": {
+      "height_rms_mm": 0.02,
+      "image_max_rgb": 255,
+      "payload_bytes": 120000000
+    },
+    "geometry": {
+      "height_rms_mm": 0.001,
+      "image_max_rgb": 255,
+      "payload_bytes": 120000000
+    },
+    "texture": {
+      "height_rms_mm": 0.02,
+      "image_max_rgb": 2,
+      "payload_bytes": 120000000
+    },
+    "combined": {
+      "height_rms_mm": 0.001,
+      "image_max_rgb": 2,
+      "payload_bytes": 120000000
+    },
+    "combined_limited": {
+      "height_rms_mm": 0.001,
+      "image_max_rgb": 2,
+      "payload_bytes": 100000000
+    }
+  },
+  "decisions": {
+    "loose": {
+      "eligible": [
+        "surface-128-4096.glb",
+        "surface-128-512.glb",
+        "surface-768-4096.glb",
+        "surface-768-512.glb"
+      ],
+      "rejected": {},
+      "selected": "surface-128-512.glb"
+    },
+    "geometry": {
+      "eligible": [
+        "surface-768-4096.glb",
+        "surface-768-512.glb"
+      ],
+      "rejected": {
+        "surface-128-512.glb": [
+          "height_rms_mm"
+        ],
+        "surface-128-4096.glb": [
+          "height_rms_mm"
+        ]
+      },
+      "selected": "surface-768-512.glb"
+    },
+    "texture": {
+      "eligible": [
+        "surface-128-4096.glb",
+        "surface-768-4096.glb"
+      ],
+      "rejected": {
+        "surface-128-512.glb": [
+          "image_max_rgb"
+        ],
+        "surface-768-512.glb": [
+          "image_max_rgb"
+        ]
+      },
+      "selected": "surface-128-4096.glb"
+    },
+    "combined": {
+      "eligible": [
+        "surface-768-4096.glb"
+      ],
+      "rejected": {
+        "surface-128-512.glb": [
+          "height_rms_mm",
+          "image_max_rgb"
+        ],
+        "surface-768-512.glb": [
+          "image_max_rgb"
+        ],
+        "surface-128-4096.glb": [
+          "height_rms_mm"
+        ]
+      },
+      "selected": "surface-768-4096.glb"
+    },
+    "combined_limited": {
+      "eligible": [],
+      "rejected": {
+        "surface-128-512.glb": [
+          "height_rms_mm",
+          "image_max_rgb"
+        ],
+        "surface-768-512.glb": [
+          "image_max_rgb"
+        ],
+        "surface-128-4096.glb": [
+          "height_rms_mm"
+        ],
+        "surface-768-4096.glb": [
+          "payload_bytes"
+        ]
+      },
+      "selected": null
+    }
+  },
+  "scope": "Authored source alternatives. Height RMS against the analytic field at 289 probes, encoded image max error after 256-square area reduction against the high-resolution source, and hypothetical payload. No APP output or GPU cost."
+}

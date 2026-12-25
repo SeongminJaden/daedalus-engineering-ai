@@ -862,3 +862,18 @@ source and supplied key times and interval midpoints.
 the joint two-pin capture times in the high-detail workcell. Removing the
 second motion channel loses all five qualifying source times in the elevated
 view. The optional motion packet binds this local screen to the returned file.
+
+### Scene instance and depth raster
+
+The [static scene raster controls](web-scene-raster-controls-v1.json) sample
+48×32 cell centers over the source-projected workcell bounds in two views.
+Removing roller 02 changes 4 original-view and 22 elevated-view instance
+samples. Removing pin 00 changes none at this resolution, despite its missing
+node. Use the dedicated pin capture screen for small targets. The raster
+uses opaque triangles and perspective-correct depth, without shading or
+animation. It does not certify rendered detection.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_scene_raster RETURNED.glb
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_scene_raster
+```

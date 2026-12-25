@@ -21836,3 +21836,27 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Thirty-four focused tests passed. The generated site matches the roadmap.
   A synthetic identity motion packet also passed source/output binding with
   capture enabled. Receipt authenticity and service output remain unverified.
+
+## 2026-12-26 KST — Bayonet transfer and scene-level controls
+
+- The [bayonet socket transfer](bayonet-socket-transfer.md) evaluated two
+  ordered synthetic marks on both commissioned drives. AK80 passed the sealed
+  registered and 1.20 kg choices. AK10 reached 3.445 N·m on this task, but the
+  3.50 N·m development-only choice remains null. All four commands used
+  the radial branch. No contact or insertion was simulated. Three tests
+  passed, including byte-exact replay without fitting. Archive SHA-256
+  `57ed4bd0fc0fc5737c9eb2f5fa38c64ce052fa11315af3e09c286ec9392c16c1`.
+- The [WEB scene raster](web-scene-raster-controls-v1.json) detects roller
+  omission at 4 and 22 cells in the original and elevated views. The 48×32
+  grid misses pin omission entirely. This is an opaque, static depth screen.
+- The [APP source selection](app-stress-selection-v1.json) separates height,
+  image and hypothetical payload budgets. Combined tight quality limits
+  select the 115,461,480-byte control, while a 100,000,000-byte cap admits
+  none. Four focused WEB and APP tests passed.
+- Separate WEB and Desktop guides were reviewed. The issue page displayed
+  Sign In and organizer search returned no matches. Live balance and APP
+  host approval remain unverified. No upload, charge, cloud action or APP
+  run was initiated.
+- Fifteen focused tests passed, including byte-exact bayonet replay, raster
+  perspective depth and source-selection reproduction. The generated site
+  matches the roadmap.

@@ -2665,3 +2665,7 @@ The [paired export](docs/physical_ai/locking-collar-dataset.md) links five budge
 ### Five-family drive selection
 
 The [five-family evaluation](docs/physical_ai/five-family-drive-folds.md) adds locking collar to the retrospective family folds. AK80/adapted passes all five held-out families at registered and 1.20 kg limits. At 3.50 N·m, withholding collar selects AK10, which exceeds the cap at its second mark. The four folds including collar in development abstain. Shared commissioning history limits independence.
+
+### Bayonet socket positioning transfer
+
+The [prospective transfer](docs/physical_ai/bayonet-socket-transfer.md) evaluates sealed five-family drive choices on two ordered synthetic positioning marks. AK80 passed the registered and 1.20 kg choices. AK10 also passed the 3.50 N·m cap on this task, but the development-only choice for that cap was null. Contact and insertion remain unassessed.

@@ -1,0 +1,166 @@
+{
+  "schema": "daedalus.web_scene_raster_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_scene_raster.v1",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "supplied_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "grid": [
+      48,
+      32
+    ],
+    "scope": "Static opaque triangle depth and named instance samples in a source crop. No shading, animation, rendered detection or continuous coverage.",
+    "status": "measured",
+    "views": {
+      "original": {
+        "source_hits": 528,
+        "supplied_hits": 528,
+        "lost_hits": 0,
+        "added_hits": 0,
+        "changed_instances": 0,
+        "same_instances": 528,
+        "max_same_instance_depth_mm": 0.0,
+        "source_crop_px": [
+          [
+            512.952758663318,
+            163.825038731888
+          ],
+          [
+            1591.7398757090018,
+            796.3147041262596
+          ]
+        ]
+      },
+      "elevated": {
+        "source_hits": 1052,
+        "supplied_hits": 1052,
+        "lost_hits": 0,
+        "added_hits": 0,
+        "changed_instances": 0,
+        "same_instances": 1052,
+        "max_same_instance_depth_mm": 0.0,
+        "source_crop_px": [
+          [
+            503.69101435633263,
+            -152.24587339596147
+          ],
+          [
+            1661.1217157461194,
+            546.747379527486
+          ]
+        ]
+      }
+    },
+    "missing_nodes": [],
+    "added_nodes": []
+  },
+  "omitted_pin": {
+    "schema": "daedalus.web_scene_raster.v1",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "supplied_sha256": "5ef87ee1130b242727c1249973960b839a298380452727b787ad44d60de7b994",
+    "grid": [
+      48,
+      32
+    ],
+    "scope": "Static opaque triangle depth and named instance samples in a source crop. No shading, animation, rendered detection or continuous coverage.",
+    "status": "measured",
+    "views": {
+      "original": {
+        "source_hits": 528,
+        "supplied_hits": 528,
+        "lost_hits": 0,
+        "added_hits": 0,
+        "changed_instances": 0,
+        "same_instances": 528,
+        "max_same_instance_depth_mm": 0.0,
+        "source_crop_px": [
+          [
+            512.952758663318,
+            163.825038731888
+          ],
+          [
+            1591.7398757090018,
+            796.3147041262596
+          ]
+        ]
+      },
+      "elevated": {
+        "source_hits": 1052,
+        "supplied_hits": 1052,
+        "lost_hits": 0,
+        "added_hits": 0,
+        "changed_instances": 0,
+        "same_instances": 1052,
+        "max_same_instance_depth_mm": 0.0,
+        "source_crop_px": [
+          [
+            503.69101435633263,
+            -152.24587339596147
+          ],
+          [
+            1661.1217157461194,
+            546.747379527486
+          ]
+        ]
+      }
+    },
+    "missing_nodes": [
+      "pin-00-0"
+    ],
+    "added_nodes": []
+  },
+  "omitted_roller": {
+    "schema": "daedalus.web_scene_raster.v1",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "supplied_sha256": "1c1fdcb5cdfdae05ea77c28b27b41083cfb6c7e1e172a9a2b6bb4cdf797e0390",
+    "grid": [
+      48,
+      32
+    ],
+    "scope": "Static opaque triangle depth and named instance samples in a source crop. No shading, animation, rendered detection or continuous coverage.",
+    "status": "measured",
+    "views": {
+      "original": {
+        "source_hits": 528,
+        "supplied_hits": 528,
+        "lost_hits": 0,
+        "added_hits": 0,
+        "changed_instances": 4,
+        "same_instances": 524,
+        "max_same_instance_depth_mm": 0.0,
+        "source_crop_px": [
+          [
+            512.952758663318,
+            163.825038731888
+          ],
+          [
+            1591.7398757090018,
+            796.3147041262596
+          ]
+        ]
+      },
+      "elevated": {
+        "source_hits": 1052,
+        "supplied_hits": 1052,
+        "lost_hits": 0,
+        "added_hits": 0,
+        "changed_instances": 22,
+        "same_instances": 1030,
+        "max_same_instance_depth_mm": 0.0,
+        "source_crop_px": [
+          [
+            503.69101435633263,
+            -152.24587339596147
+          ],
+          [
+            1661.1217157461194,
+            546.747379527486
+          ]
+        ]
+      }
+    },
+    "missing_nodes": [
+      "roller-02"
+    ],
+    "added_nodes": []
+  }
+}
