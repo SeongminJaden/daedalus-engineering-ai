@@ -60,6 +60,37 @@ def sample(image, uv):
                      for u, v in uv], dtype=float)
 
 
+
+def texture_patches(reference_image, candidate_image):
+    """Compare encoded image patches at fixed normalized image coordinates."""
+    ref = np.asarray(reference_image.convert("RGB"))
+    cand = np.asarray(candidate_image.convert("RGB"))
+    h, w = ref.shape[:2]
+    ch, cw = cand.shape[:2]
+    if min(h, w, ch, cw) < 32:
+        raise ValueError("Texture patches require dimensions of at least 32")
+    patches = []
+    for fy in (.25, .5, .75):
+        for fx in (.25, .5, .75):
+            cx, cy = int(fx*w), int(fy*h)
+            xs = np.arange(cx-8, cx+8)
+            ys = np.arange(cy-8, cy+8)
+            # Match reference pixel centers in normalized image coordinates.
+            cxs = np.minimum(cw-1, ((xs+.5)*cw/w).astype(int))
+            cys = np.minimum(ch-1, ((ys+.5)*ch/h).astype(int))
+            a = ref[ys[:, None], xs[None, :]].astype(float)
+            b = cand[cys[:, None], cxs[None, :]].astype(float)
+            # Mean encoded RGB is a diagnostic scalar, not linear luminance.
+            ga, gb = a.mean(axis=2), b.mean(axis=2)
+            edges_a = np.concatenate((np.diff(ga, axis=0).ravel(), np.diff(ga, axis=1).ravel()))
+            edges_b = np.concatenate((np.diff(gb, axis=0).ravel(), np.diff(gb, axis=1).ravel()))
+            patches.append(dict(reference_center_px=[cx, cy],
+                                rgb_mae=float(np.abs(a-b).mean()),
+                                signed_edge_mae=float(np.abs(edges_a-edges_b).mean()),
+                                source_edge_strength=float(np.abs(edges_a).mean()),
+                                supplied_edge_strength=float(np.abs(edges_b).mean())))
+    return patches
+
 def compare(name, candidate, tolerance_levels):
     if not np.isfinite(tolerance_levels) or tolerance_levels < 0:
         raise ValueError("Expected nonnegative finite RGB tolerance")
@@ -82,9 +113,11 @@ def compare(name, candidate, tolerance_levels):
                 supplied_dimensions=list(image.size), probes=len(points),
                 max_xy_registration_mm=float(distance.max()*1000),
                 max_uv_error=float(uv_error.max()), max_rgb_error=float(delta.max()),
+                image_patches=texture_patches(ref_image, image),
                 probes_above_rgb_tolerance=int((delta>tolerance_levels).sum()),
                 tolerance_rgb_levels=tolerance_levels,
                 scope="Nearest-vertex spatial texture screen. Check geometry and UV registration separately. "
+                      "Image patches compare normalized image coordinates independently of UV mapping. "
                       "Encoded RGB samples do not certify rendering, mipmaps or surface accuracy.")
 
 

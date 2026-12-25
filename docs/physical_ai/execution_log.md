@@ -21467,3 +21467,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - On the predeclared three-site panel, both drives passed the two lateral sites and abstained at the offset site. Neither qualifies for the complete panel. The lateral subgroup retains both drives on the frontier. Worst lateral errors were 0.78623 mm for AK10 and 0.78122 mm for AK80. Two tests passed, including exact archive regeneration. SHA-256 `a98cb7e7ebbe427cab6ef7c96940549c410df079e1a140ef98b09286a02b6461`. No offset execution or hardware outcome was inferred.
 - Indexed projected triangles for APP height-field probes. An overlap and degenerate control matches exhaustive evaluation. The pinned 128- and 768-cell source meshes yielded 0.0160814 and 0.000417685 mm RMS error over 289 probes. These are source measurements.
 - WEB displayed Sign In and the refreshed organizer search returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Training-only support extension and beta detail screens
+
+- An octant support extension fitted from 16 synthetic teacher jogs yielded 48 distinct transformed training sites. Neither panel goals nor actual request displacements overlap training records. Both drives passed 3/3 on the reused development panel, including new offset errors of 0.5010 and 0.5019 mm. The offset runs passed sampled physical gates. Independent transfer remains unassessed. Three tests passed. Archive SHA-256 `356abffa587b097449bd7c3f3e06b9d29b46d445e7dbbe606790a3f867f74fed`.
+- Added exact linear pin lift timing and overlap checks to the WEB packet. Swapped and frozen controls detect different failures. APP texture audits now compare signed image edges at nine patches, with a blur control. Seven focused tests passed. No service output was evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

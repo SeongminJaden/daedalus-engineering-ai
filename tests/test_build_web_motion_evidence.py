@@ -8,7 +8,9 @@ def test_source_and_frozen_controls_separate_motion_from_geometry():
     assert all(t["within_screen"] for t in good["tracks"].values())
     assert all(r["status"] == "within_screen" for r in good["bore_sections"])
     assert not good["topology"]["missing_nodes"]
+    assert good["pin_timing"]["second_minus_first_start_s"] == .25
     bad = packet(frozen, .1, 1.)
+    assert bad["pin_timing"]["overlap_s"] == 0
     assert all(not t["within_screen"] for t in bad["tracks"].values())
     assert all(r["status"] == "within_screen" for r in bad["bore_sections"])
     assert bad["service_provenance"] is bad["credit_debit"] is None

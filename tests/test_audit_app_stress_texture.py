@@ -24,3 +24,19 @@ def test_invalid_reference_and_tolerance():
         reference("../other.glb")
     with pytest.raises(ValueError, match="tolerance"):
         compare("surface-128-512.glb", b"", float("nan"))
+
+
+def test_patch_edges_detect_blur_and_ignore_identical_image():
+    import numpy as np
+    from PIL import Image, ImageFilter
+    from scripts.audit_app_stress_texture import texture_patches
+
+    yy, xx = np.indices((128, 128))
+    checker = (((xx // 2 + yy // 2) % 2) * 255).astype("uint8")
+    image = Image.fromarray(checker).convert("RGB")
+    same = texture_patches(image, image)
+    blurred = texture_patches(image, image.filter(ImageFilter.GaussianBlur(2)))
+    assert len(same) == 9
+    assert all(p["rgb_mae"] == p["signed_edge_mae"] == 0 for p in same)
+    assert all(p["signed_edge_mae"] > 0 for p in blurred)
+    assert all(p["supplied_edge_strength"] < p["source_edge_strength"] for p in blurred)

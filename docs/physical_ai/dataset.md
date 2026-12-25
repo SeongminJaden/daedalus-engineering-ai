@@ -2542,3 +2542,7 @@ The [commissioned drive transfer](lateral-commissioned-drive-transfer.md) tests 
 ### Commissioned drive panel
 
 The [commissioned drive panel](commissioned-drive-panel.md) tests three predeclared sites from each drive’s release. Both drives pass the two lateral sites and abstain on the offset site. Neither qualifies for the full panel.
+
+### Octant support extension
+
+The [octant support extension](panel-octant-adapter.md) fits only transformed synthetic training jogs. Both drives pass 3/3 on the reused development panel after the offset branch is added. Independent transfer remains unassessed.

@@ -18,3 +18,6 @@ job receipt. No service result is implied.
 The packet also compares the moving pins' world bounding corners over the
 supported linear translation interval. See [spatial audits](beta-spatial-audits.md)
 for scope and unsupported transforms.
+
+The packet includes the order and overlap of the two 15 mm pin lift intervals.
+A swapped-channel control reverses the order. See [spatial audits](beta-spatial-audits.md).

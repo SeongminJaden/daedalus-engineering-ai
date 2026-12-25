@@ -34,3 +34,21 @@ On the pinned local 512-pixel source controls, 289 of 289 probes were measured
 for both meshes. RMS analytic height error was 0.0160814 mm at 128 cells and
 0.000417685 mm at 768 cells. Maximum errors were 0.0361792 and 0.00101310 mm.
 These are discrete source measurements, not APP output or continuous bounds.
+
+## Pin timing and texture detail
+
+The [pin timing audit](../../scripts/audit_web_pin_timing.py) computes exact
+crossing intervals for a chosen Y lift threshold under the supported linear
+root translations. At 15 mm the source's second lift starts 250 ms later and
+the intervals overlap for 250 ms. A swapped-channel control reverses the order
+and a frozen control has no lift. The WEB packet includes this timing screen.
+
+The APP texture audit also compares nine normalized image patches using
+encoded RGB error and signed edge differences. A synthetic blur control
+reduces edge strength and increases the signed-edge error. These image-space
+checks are independent of UV registration and do not model renderer filtering.
+
+```sh
+.venv/bin/python -m scripts.audit_web_pin_timing RETURNED.glb --threshold-mm 15
+.venv/bin/python -m pytest -q tests/test_audit_web_pin_timing.py tests/test_audit_app_stress_texture.py tests/test_build_web_motion_evidence.py
+```
