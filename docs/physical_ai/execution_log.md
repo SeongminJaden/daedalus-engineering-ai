@@ -21126,3 +21126,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three focused tests passed, including byte-exact regeneration and independent FK/CAD overlap reconstruction. Archive SHA-256 `d195adb35edfced7a4405d5506a948fbdae14a1758834db23fed40e5d65ba784`.
 - The local APP input audit verified 27 synthetic GLBs against byte hashes, scene triangles and reference limits. Three tests and byte-exact regeneration passed. Maximum input: 1,179,648 triangles and 16,777,216 texture pixels. Archive SHA-256 `2662711cba630704497fbdb26ac63403a0ae34a08a8ca5988837bf2dcde5e9e5`. These are source measurements, not APP results.
 - WEB access remains at the sign-in boundary. Current replies, quote and balance are unverified. APP approval and cloud eligibility remain unverified. No upload, charge, installation or cloud action was started.
+
+## 2026-12-25 — Vertical seed-path selection
+
+- Re-solved the fixed first vertical radial command with four registered IK seeds on the selected short design. Two passed endpoint checks. The original seed reproduced stock interference and the reflected elbow exceeded the stress limit.
+- The nearer wrist_pitch_plus passed at the endpoint but exceeded 100 kPa at seven interior samples, peaking at 100.678 kPa. The wrist_pitch_minus passed all 17 connection samples, with 1.463627 rad joint change, 0.082456 mm endpoint error, 7.852352 mm minimum gap and 94.528 kPa peak stress.
+- The sampled connection selector chooses wrist_pitch_minus. The carried-seed control retains its 23.76905846 mm³ overlap. No dynamic traversal, torque history or continuous clearance has been verified.
+- Three focused tests passed, including byte-exact regeneration and independent FK/CAD checks. Archive SHA-256 `2f225779b5a475f04644e2542134550ae9f980c35aa6a18c20da07691834bd5f`.
+- The refreshed organizer mail search showed no matching messages. WEB remains at the previously verified sign-in boundary; current replies and balance are unverified. APP approval and cloud eligibility remain unverified. No upload, charge or cloud action was started.

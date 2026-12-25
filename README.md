@@ -54,6 +54,7 @@ The [two-origin design decision](docs/physical_ai/radial-two-origin-choice.md) s
 The [vertical-approach preflight](docs/physical_ai/radial-vertical-preflight.md) records abstention on both held-out placements. Their 50 mm entry exceeds the frozen policy’s supported radius by 32.308 mm. No dynamic execution is assessed.
 The [equal-subgoal adapter](docs/physical_ai/radial-vertical-subgoals.md) composes the four vertical segments from supported commands. All exact command endpoints match. Dynamic tracking and physical feasibility remain unassessed.
 The [vertical commissioning preflight](docs/physical_ai/radial-vertical-commission.md) finds base/forearm stock overlap at the first supported subgoal despite successful IK. The remaining five requests are blocked.
+The [vertical seed-path search](docs/physical_ai/radial-vertical-seed-paths.md) selects wrist_pitch_minus after all 17 sampled connection checks pass. The nearer endpoint candidate exceeds the stress limit along its connection.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 
