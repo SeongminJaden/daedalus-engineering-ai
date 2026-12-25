@@ -1,0 +1,11 @@
+# Three-leg replay on the 4 mm short-arm forearm
+
+Use the inward-wall design selected for its conditional beam response at the second vertical placement. Pin the 3.5 mm baseline's prescribed starting joint pose and reference with zero joint velocity. Validate start FK, travel, static gravity/beam limits and ten nonadjacent stock pairs across the same 17 folded-rest preparation samples on the 4 mm geometry. These samples do not dynamically commission the arm.
+
+Use the unchanged radial model at each candidate-achieved TCP and the same registered goals. The carried-state IK seed was selected on all three baseline legs, so this experiment fixes that rule without searching for another posture. A supported command must produce an eligible static endpoint and a passing sampled connection before replay. For each executed leg the actual candidate mass and inertia enter the inverse-dynamics controller and plant; its tube section enters the beam and CAD checks. Preserve the terminal joint position, velocity and controller reference at leg boundaries. Timings are fixed to 40, 40 and 48 ticks at 32 Hz with a 256 Hz midpoint plant. The earlier 512 Hz comparison used baseline states and torques. It supplies the candidate design identity, not an achieved candidate trace.
+
+The first registered waypoint deadline is 4.00 s versus 0.70 s in the synthetic demonstration. All following subgoals remain outside this experiment. Continuous clearance, higher-rate candidate convergence and hardware qualification remain unassessed.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_radial_vertical_wall_prefix`.
+
+The fixed starting TCP was 0.011168 mm from its reference. All 17 stationary preparation samples passed. The 4 mm plant passed the three simulated deadlines with 0.024737, 0.032499 and 0.034407 mm errors. Peak requested torque per leg was 3.453162, 3.420366 and 3.387190 N·m. Peak stress was 90.143245, 90.796562 and 91.221151 kPa; deflection reached 0.250524, 0.253788 and 0.256497 µm. Minimum sampled gaps were 11.415858, 5.800847 and 0.601065 mm. No clipping or travel stops occurred. The 3.5 mm matched schedule's third leg had reached 100.000729 kPa at the same plant rate.

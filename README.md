@@ -69,6 +69,7 @@ The [third leg at placement 02](docs/physical_ai/radial-vertical-placement-two-t
 The [48-tick retiming](docs/physical_ai/radial-vertical-placement-two-third-retiming.md) still exceeds the stress limit by 0.729 Pa on the sampled grid. Three successors remain blocked.
 The [plant-rate refinement](docs/physical_ai/radial-vertical-stress-refinement.md) finds 100000.709 Pa at 512 Hz, still above the 100000 Pa gate. The two-rate comparison does not establish continuous stress.
 The [4 mm wall screen](docs/physical_ai/radial-vertical-wall-response.md) reduces conditional peak stress to 89.384 kPa for 41.238 g of added mass. Closed-loop performance remains unverified.
+The [4 mm closed-loop prefix](docs/physical_ai/radial-vertical-wall-prefix.md) passes three legs at placement 02, reaching the first waypoint at 4.00 s with 91.221 kPa sampled stress. Three successors remain unassessed.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

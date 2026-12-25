@@ -21251,3 +21251,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both designs pass all 490 sampled stock comparisons with 0.603160 mm minimum gap. The candidate passes conditional structural screens. Its integrated trajectory, closed-loop torque, tracking, interfaces and manufacturing qualification remain unverified.
 - Three focused tests passed, including baseline reproduction, mass and torque checks and byte-exact regeneration. Archive SHA-256 `5ac8dc6de5888ec9090e118ffc14153c291ccba835b6b75389de82219273e7a3`.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Closed-loop 4 mm prefix at placement 02
+
+- Replayed 40/40/48 ticks with the 4 mm forearm, 32 Hz control and 256 Hz plant. Rechecked 17 static preparation samples at the matched prescribed start. Candidate mass and inertia were used in feedback and integration.
+- All three legs passed. Errors were 0.024737, 0.032499 and 0.034407 mm. Peak stresses were 90.143245, 90.796562 and 91.221151 kPa, with peak requested torques 3.453162, 3.420366 and 3.387190 N·m.
+- The third leg reached the first waypoint at 4.00 s versus the source 0.70 s. Its minimum sampled stock gap was 0.601065 mm. No clips or stops occurred.
+- Candidate achieved states and references passed between legs. The carried seed rule was fixed from the baseline; no alternate seed or timing search was run. Dynamic commissioning, continuous clearance, hardware and three successors remain unassessed.
+- Three focused tests passed, including FK, handoff continuity and byte-exact regeneration. Archive SHA-256 `0cdf696f4ddeaa2bb7cacfbfde8f380f7246d2942fc92396074810ad5a5c544a`.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.

@@ -5578,3 +5578,7 @@ The [plant-rate refinement](radial-vertical-stress-refinement.md) repeats the 48
 ### Conditional wall response at placement 02
 
 The [4 mm wall screen](radial-vertical-wall-response.md) reduces conditional peak stress from 100.001 to 89.384 kPa under matched archived states and torques, adding 41.238 g. All sampled stock pairs remain separated. Closed-loop tracking and manufacturing feasibility remain unverified.
+
+### Closed-loop 4 mm prefix at placement 02
+
+The [4 mm closed-loop prefix](radial-vertical-wall-prefix.md) passes three legs at placement 02. The first waypoint is reached at 4.00 s with 0.034 mm error and 91.221 kPa peak sampled stress. Three successors remain unassessed. The initial posture is prescribed and clearance is sampled.
