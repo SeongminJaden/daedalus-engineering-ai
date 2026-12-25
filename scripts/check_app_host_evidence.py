@@ -55,6 +55,13 @@ def screen(record, as_of):
             blockers.append("below_or_unknown:" + key)
     if hw.get("gpu_vendor") != "nvidia":
         blockers.append("nvidia_gpu_unverified")
+    if hw.get("memory_overclock_disabled") is not True:
+        blockers.append("memory_overclock_disabled_unverified")
+    workflow = record.get("workflow", "desktop_optimizer")
+    if workflow not in ("desktop_optimizer", "3dgs"):
+        blockers.append("unsupported_workflow")
+    if workflow == "3dgs" and hw.get("vulkan_available") is not True:
+        blockers.append("vulkan_unverified")
     try:
         if version(hw.get("driver_version")) < version("570.26"):
             blockers.append("driver_below_minimum")

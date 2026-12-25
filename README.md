@@ -2691,3 +2691,8 @@ The [coupled contact trial](docs/physical_ai/bayonet-coupled-contact.md) advance
 The [plant timestep comparison](docs/physical_ai/bayonet-contact-timestep.md) holds feedback at 1 kHz and halves the integration step. Both trials retain the adaptive-target verdict and reach 3.50 N·m. The maximum aligned force difference is 0.000558 N. Two grids do not bound continuous error.
 
 The [contact structural screen](docs/physical_ai/bayonet-contact-structure.md) finds that the AK10 overload exceeds the 100 kPa forearm stress limit in 552 of 600 sampled load cases. Peak stress is 106.325 kPa despite successful adaptive force tracking. Deflection and sampled stock gaps pass their illustrative screens. These are equivalent-static and sampled CAD results.
+
+The [matched-motion wall comparison](docs/physical_ai/bayonet-wall-demand.md)
+finds that a 4 mm forearm reduces modeled contact stress to 96.464 kPa but
+requires 3.583857 N·m against a 3.50 N·m cap. Neither wall passes all gates.
+The changed assembly has not been run in closed loop.

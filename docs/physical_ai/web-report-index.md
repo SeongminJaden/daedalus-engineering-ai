@@ -1006,3 +1006,18 @@ not by itself a defect. The screen cannot establish solid containment.
 
 The optional `--adaptive-clearance` motion-packet field binds source and
 return hashes. No result is automatically submitted.
+
+### Time exposure bounds
+
+The adaptive interval counts do not measure time. The
+[exposure summarizer](../../scripts/summarize_web_clearance_exposure.py)
+uses the endpoint distance cones and linear translation speed to bound the
+time at or below the illustrative 0.5 mm screen. On the source control each
+pin has 0.483329–0.691667 s of exposure over the one-second path. The sum is
+0.966659–1.383334 pin-seconds and can exceed one second because the pins
+overlap in time. These are bounds on surface proximity, not penetration or a
+verified WEB finding.
+
+```sh
+.venv/bin/python -m scripts.summarize_web_clearance_exposure docs/physical_ai/web-adaptive-clearance-v1.json
+```

@@ -11,7 +11,7 @@ def fixture():
                 host_id="synthetic-host", evidence=evidence, hardware=dict(
                     os="ubuntu",os_version="24.04",arch="x86_64",physical_cpu_cores=12,cpu_threads=24,
                     ram_gib=64,exposed_vram_gib=16,workspace_bytes=10**12,
-                    gpu_vendor="nvidia",driver_version="570.26"))
+                    gpu_vendor="nvidia",driver_version="570.26",memory_overclock_disabled=True))
 
 
 def test_passing_declarations_never_authorize():
@@ -45,3 +45,12 @@ def test_local_and_unknown_evidence_block():
     record["evidence"].clear()
     b = screen(record, NOW)["blockers"]
     assert "cloud_gpu_required" in b and all("unverified:"+k in b for k in REQUIRED)
+
+
+def test_guide_installation_and_rendering_prerequisites():
+    record = fixture()
+    del record["hardware"]["memory_overclock_disabled"]
+    record["workflow"] = "3dgs"
+    assert {"memory_overclock_disabled_unverified", "vulkan_unverified"} <= set(screen(record, NOW)["blockers"])
+    record["hardware"].update(memory_overclock_disabled=True, vulkan_available=True)
+    assert screen(record, NOW)["status"] == "review_required"

@@ -1616,3 +1616,16 @@ a verified issue manually.
 ```sh
 .venv/bin/python -m scripts.draft_app_texture_issue PRIVATE_PACKET.json --mechanism mapping
 ```
+
+### Desktop installation and rendering prerequisites
+
+The official [Linux download guide](https://greneta.ai/download), reviewed
+26 December 2026 KST, instructs operators to disable XMP/EXPO before
+installation and requires Vulkan for 3DGS rendering. It also warns that
+quitting deletes unfinished running and queued jobs and that signing out
+returns the license before switching PCs. These are organizer statements.
+The local host screen now requires a declaration that memory overclocking is
+disabled and, for the 3DGS workflow, that Vulkan is available. Unknown values
+block review. The screen never changes BIOS settings, installs software or
+authorizes a cloud host. Host approval and license compatibility remain
+unverified.

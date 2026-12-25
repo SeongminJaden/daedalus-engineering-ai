@@ -22095,3 +22095,24 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Twenty-three focused tests passed in 21.99 s, including the structural
   archive, adaptive interval bounds, draft rejection and receipt binding.
   The generated site matches the roadmap.
+
+## 2026-12-26 KST — Matched-motion wall demand and time exposure
+
+- The [wall comparison](bayonet-wall-demand.md) evaluates the registered
+  3.5 and 4 mm forearms on 600 matched contact load cases. The 4 mm wall
+  lowers peak stress from 106.325 to 96.464 kPa, adds 41.24 g and requires
+  3.583857 N·m against the 3.50 N·m cap. Neither passes every gate.
+  Changed-plant tracking is unassessed. Archive SHA-256
+  `a1d535b3f3c3a580da71fa0dc4a136fd4806ae9c0829ff901a4f2c6e8610d848`.
+- The [WEB exposure method](web-report-index.md#time-exposure-bounds) bounds
+  source proximity at 0.483329–0.691667 s per pin. Summed pin-seconds are
+  not scene duration. No service output was measured.
+- The official Desktop guide specifies disabling memory overclocking and
+  checking Vulkan for 3DGS. The local host screen records these conditions.
+  Separate WEB and Desktop guidance was reviewed and the refreshed organizer
+  mail search returned no matches. The prior WEB session remains expired.
+  Live balance, job list and APP host approval remain unverified. No upload,
+  charge, cloud operation or APP run was initiated.
+- Nineteen focused wall, exposure, host and session tests passed in 26.65 s.
+  Fourteen adaptive, draft and receipt-binding tests passed in 5.79 s.
+  The generated site matches the roadmap.
