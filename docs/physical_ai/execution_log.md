@@ -21449,3 +21449,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added local WEB motion and APP return evidence packets. Three tests passed, including a frozen-animation control. Service provenance, elapsed time and credit debit remain empty.
 - Added a 256-bin aisle section comparator. Two tests passed with missing-bin and translation controls. No APP output was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Commissioned drive frontier and receipt binding
+
+- Compared AK10 and AK80 after matched folded-rest commissioning and the same reused lateral task. Both passed the illustrative gates. AK80 saves 110 g and AK10 lowers peak shoulder demand by 0.223 N·m. Neither dominates the other. Report SHA-256 `a9cdb22a6e8b926ef26cf6438367ab399d3122d788086737b7cd4c1c2d8d4ab4`. Ideal rotor simulation only.
+- Added a local receipt binding check for WEB and APP packet hashes, run metadata and quoted versus posted credits. Five synthetic tests passed. Receipt authenticity and pending charges still require independent verification.
+- The current guide emphasizes distinct authorized cases and reproducible evidence. WEB displayed Sign In and the refreshed organizer search returned no matches. No upload, charge or cloud action was initiated.

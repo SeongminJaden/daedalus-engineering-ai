@@ -1224,3 +1224,6 @@ layout fail the local controls. No APP result was evaluated.
 The [return evidence packet](app-return-evidence-packet.md) combines one
 case-specific local measurement with file hashes and explicit units. Service
 receipts and resource costs remain separate.
+
+The [receipt binding check](beta-evidence-binding.md) can link a local return
+packet to a separately recorded receipt. No live APP receipt was verified.

@@ -5682,3 +5682,7 @@ The [opposite-side rotor transfer](lateral-rotor-transfer.md) passes the 1 mm ga
 ### Rotor commissioning
 
 The [rotor commissioning study](lateral-rotor-commission.md) carries the AK80 model from folded rest through a settling hold and one lateral task. The task reaches 0.793 mm error. This is an idealized synthetic simulation.
+
+### Commissioned drive choice
+
+The [commissioned drive comparison](lateral-commissioned-drive-choice.md) retains both ideal rotor models on the frontier. AK80 saves 110 g, while AK10 requires 0.223 N·m less peak shoulder torque. The single reused task does not establish hardware performance.

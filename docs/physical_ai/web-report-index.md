@@ -638,3 +638,6 @@ remain unverified. No upload or charge was initiated.
 The [motion evidence packet](web-motion-evidence-packet.md) combines local
 track, bore and topology measurements for one supplied return. It leaves
 service provenance and credit evidence unverified.
+
+The [receipt binding check](beta-evidence-binding.md) screens local packet
+hashes against a manually recorded receipt. It does not authenticate receipts.

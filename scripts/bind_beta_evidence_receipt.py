@@ -1,0 +1,70 @@
+"""Check a private, manually transcribed receipt against a local evidence packet."""
+import argparse
+from decimal import Decimal, InvalidOperation
+import json
+from pathlib import Path
+import re
+
+
+def amount(value):
+    if value is None or isinstance(value, bool):
+        raise ValueError("Missing numeric amount")
+    try:
+        result = Decimal(str(value))
+    except InvalidOperation as exc:
+        raise ValueError("Invalid numeric amount") from exc
+    if not result.is_finite() or result < 0:
+        raise ValueError("Expected finite nonnegative amount")
+    return result
+
+
+def sha(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{64}", value):
+        raise ValueError("Expected lowercase SHA-256")
+    return value
+
+
+def bind(packet, receipt, expected_input_sha256, track):
+    schemas = {"web": "daedalus.web_motion_evidence.v1",
+               "app": "daedalus.app_return_evidence.v1"}
+    if track not in schemas or packet.get("schema") != schemas[track]:
+        raise ValueError("Packet track mismatch")
+    if receipt.get("schema") != "daedalus.beta_run_receipt.v1":
+        raise ValueError("Unsupported receipt schema")
+    if receipt.get("track") != track:
+        raise ValueError("Receipt track mismatch")
+    if not isinstance(receipt.get("run_id"), str) or not receipt["run_id"].strip():
+        raise ValueError("Missing run ID")
+    if sha(receipt.get("input_sha256")) != sha(expected_input_sha256):
+        raise ValueError("Input hash mismatch")
+    if sha(receipt.get("output_sha256")) != sha(packet.get("supplied_sha256")):
+        raise ValueError("Output hash mismatch")
+    blockers = []
+    if receipt.get("status") != "completed":
+        blockers.append("completion_unverified")
+    for field in ("build", "preset", "receipt_reference"):
+        if not isinstance(receipt.get(field), str) or not receipt[field].strip():
+            blockers.append("missing_" + field)
+    elapsed = amount(receipt.get("elapsed_seconds"))
+    quote = amount(receipt.get("quoted_credits"))
+    debit = amount(receipt.get("posted_debit"))
+    if debit > quote:
+        blockers.append("debit_exceeds_quote")
+    return dict(schema="daedalus.beta_evidence_binding.v1", track=track,
+                run_id=receipt["run_id"], input_sha256=expected_input_sha256,
+                output_sha256=packet["supplied_sha256"], elapsed_seconds=str(elapsed),
+                quoted_credits=str(quote), posted_debit=str(debit),
+                status="review_required" if blockers else "fields_match",
+                blockers=blockers, receipt_authenticity_verified=False,
+                spending_authorized=False)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("packet", type=Path)
+    parser.add_argument("receipt", type=Path, help="Private local receipt JSON")
+    parser.add_argument("--input-sha256", required=True)
+    parser.add_argument("--track", choices=("web", "app"), required=True)
+    args = parser.parse_args()
+    print(json.dumps(bind(json.loads(args.packet.read_text()), json.loads(args.receipt.read_text()),
+                          args.input_sha256, args.track), indent=2))
