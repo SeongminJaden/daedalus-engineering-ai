@@ -1,0 +1,9 @@
+# Plant-step refinement at the 48-tick stress threshold
+
+Fix the placement-02 third-leg handoff, selected IK endpoint, frozen command, 125 g payload, beam section and 4 N·m cap. Load the complete 256 Hz reference and result from the pinned archive. For the 512 Hz run, regenerate each of the 49 identical controller references, verify its position and time against the archive, then recompute feedback from the refined achieved state. Apply the same torque for 16 midpoint substeps per 32 Hz controller period instead of eight. The existing inverse dynamics, forward dynamics, midpoint update and load projection functions are unchanged.
+
+For both rates, sample beam response at command boundaries with the preceding and following applied torques where available, yielding 96 one-sided samples. The terminal state has no new command. Check all ten nonadjacent stock pairs at controller ticks. The focused test independently reconstructs the coarse peak stress and the following 256 Hz controller state from its stored inputs. Neither sampled peak is a continuous-time bound, and two plant rates cannot establish an asymptotic limit. The original handoff is inherited from the same 256 Hz predecessor in both trials. No successor is executed.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_radial_vertical_stress_refinement`.
+
+At 512 Hz the sampled peak was 100000.708973 Pa, 0.019626 Pa below the 256 Hz result of 100000.728600 Pa. Both peaks occurred on the right side of tick 39. Both exceed the exact limit: stress alone still fails. The 512 Hz terminal error was 0.035083 mm and minimum sampled gap 0.603160 mm, versus 0.035047 mm and 0.603095 mm at 256 Hz. The finite-step change is about 2.7% of the original excess. This comparison measures integration sensitivity for the final leg only and supplies no bound on structural-model or physical error.

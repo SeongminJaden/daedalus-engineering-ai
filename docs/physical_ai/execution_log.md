@@ -21235,3 +21235,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Error at 3.75 s was 0.555012 mm, and at the revised 4.00 s deadline 0.035047 mm. The minimum sampled gap was 0.603095 mm. No clipping or stops occurred.
 - Three focused tests passed, including independent FK at both deadlines and byte-exact regeneration. Archive SHA-256 `cb4f14bec61680625db02e217657e6c3f6e8f51727de652caddc86d801bcd42d`.
 - Refreshed organizer correspondence showed no matches. WEB access remains at the sign-in boundary; current replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Plant-rate refinement at placement 02
+
+- Replayed the 48-tick leg at 512 Hz with the same achieved handoff, command, IK endpoint and 32 Hz feedback. Both rates use 96 one-sided beam samples at controller boundaries.
+- Peak stress changed from 100000.728600 Pa to 100000.708973 Pa, a decrease of 0.019626 Pa. Both fail the unchanged 100000 Pa cap. Two rates do not establish an asymptotic or continuous-time bound.
+- At 512 Hz, deadline error was 0.035083 mm and the minimum sampled stock gap was 0.603160 mm. No successor was executed.
+- Three focused tests passed, including reconstruction of the coarse peak and one-step parity and byte-exact regeneration. Archive SHA-256 `aa1aeb42a1c8a16966575fbf44fac85c3dd3652440de987db4a086420fb711c4`.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
