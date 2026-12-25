@@ -21065,3 +21065,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The two 2 s options use different selected IK postures. The 4 mm options use different clocks. These data cannot isolate a wall-only effect.
 - Two decision tests and seven export tests passed, along with byte-exact regeneration. Archive SHA-256: `07bf3b3f29f80a0ce4ea36c8f8188d2a1ef9740e857254dbd042bef044957907`.
 - No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Training-only radial command transfer
+
+- Fit a scalar gain at each observed displacement radius using only 12 original terrace and dogleg training labels. The rule assumes rotation equivariance and interpolates within the observed radial interval.
+- All six fitted gains equal one. On the reused arch control the fitted rule issued the exact goal; on the shelf request it abstained 32.238 mm beyond support. The original clone abstained on both, and the prior residual issued only on arch.
+- No teacher substitution, plant tracking or physical feasibility assessment was performed. The isotropic assumption admits unobserved directions within the radius interval and does not establish learned generalization.
+- Three focused tests and byte-exact regeneration passed. Archive SHA-256: `789a3ae53e190b01ef31a5f321015b77e3c33a60b2fdf92058781e3756f37973`.
+- No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.

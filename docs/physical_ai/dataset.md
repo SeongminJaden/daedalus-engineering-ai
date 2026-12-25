@@ -2338,3 +2338,7 @@ The [paired shelf episode export](shelf-paired-episodes.md) packages three synth
 ### Shelf design decision
 
 The [shelf decision](shelf-episode-decision.md) evaluates the three observed design–control episodes against complete-route gates. None qualifies, so the feasible frontier and selection are empty. Partial demand peaks are retained without inventing successful-route costs.
+
+### Radial command transfer
+
+The [radial gain adapter](radial-gain-transfer.md) fits six gains from 12 training labels. All gains equal one. It issues the exact arch control goal and abstains on the shelf request, 32.238 mm beyond radial support. No teacher fallback or plant tracking is evaluated.

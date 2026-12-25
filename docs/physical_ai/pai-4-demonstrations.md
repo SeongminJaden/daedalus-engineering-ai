@@ -2532,3 +2532,7 @@ The [arch roster](arch-residual-start-roster.md) tests the frozen residual from 
 ### Sequential residual execution
 
 The [arch sequence](arch-residual-sequence.md) loads the frozen residual and carries actual state and reference across three goals. All adapted checkpoints pass sampled limits. The original baseline abstains at entry.
+
+### Radial command transfer
+
+The [radial gain adapter](radial-gain-transfer.md) fits six gains from 12 training labels. All gains equal one. It issues the exact arch control goal and abstains on the shelf request, 32.238 mm beyond radial support. No teacher fallback or plant tracking is evaluated.

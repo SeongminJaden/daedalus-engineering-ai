@@ -1,0 +1,212 @@
+{
+  "frozen_residual_model_sha256": "6beb1fc2839403f5866c1de09f1b6b5009e212c60f7d7c11b394b382c55546c5",
+  "model": {
+    "gains": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "knots_m": [
+      0.008,
+      0.01,
+      0.012,
+      0.013747727085,
+      0.013784048752,
+      0.017691806013
+    ],
+    "schema": "daedalus.radial_gain_policy.v1",
+    "support_m": [
+      0.00799999999999998,
+      0.01769180601295415
+    ],
+    "teacher_sha256": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+    "train_content_sha256": "15b3c1224266850ba6ff0c93a5b7099259cb773426b272ce95bf480baff0e9d2",
+    "training_rows": [
+      {
+        "family": "terrace",
+        "index": 0,
+        "sample_sha256": "b335dc6c70e1af189a5f4bc4f7f06fc108e34e217222b52ee6dfad5d407da247",
+        "task_id": "da65c1a2484e5f677fa7cd78497827dd883770f6dd26ae68d803b65ce738c8e4",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "terrace",
+        "index": 1,
+        "sample_sha256": "c2830226c0447960d81f74d93bec94b1b412a7d07c76bc0e83941d880d9be87a",
+        "task_id": "da65c1a2484e5f677fa7cd78497827dd883770f6dd26ae68d803b65ce738c8e4",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "terrace",
+        "index": 2,
+        "sample_sha256": "f736b9d80ab512f3810b8d560aa0d3fc8783a8d029ceae56b1844bf6a8f7814b",
+        "task_id": "da65c1a2484e5f677fa7cd78497827dd883770f6dd26ae68d803b65ce738c8e4",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "terrace",
+        "index": 0,
+        "sample_sha256": "f27cc30d2265966db10d5a1c123104a57099fd8a1f17a47a95bda32a3f6c24dc",
+        "task_id": "b0ddebfeca2c06b6908439b3aef748f3b0ba95708aae67ee180ec779beb7bf44",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "terrace",
+        "index": 1,
+        "sample_sha256": "a5f7a4367e4634bb637508c5ca75acc3f40efa455b947af0e3347d3ecfd1c76c",
+        "task_id": "b0ddebfeca2c06b6908439b3aef748f3b0ba95708aae67ee180ec779beb7bf44",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "terrace",
+        "index": 2,
+        "sample_sha256": "f3057fa642bd954b18c850c98e0ea5ad6bc554908e72637835afb921ca49cb27",
+        "task_id": "b0ddebfeca2c06b6908439b3aef748f3b0ba95708aae67ee180ec779beb7bf44",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "dogleg",
+        "index": 0,
+        "sample_sha256": "3540bf153472802c359b635ca221226cb19b8ef8d057b51ca1ffa41342b4184e",
+        "task_id": "4f15a5ab137cb84ca0f86bc1a1452ea867718b812f956b69dde6dbe80de2b0b7",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "dogleg",
+        "index": 1,
+        "sample_sha256": "01ecb69c3b92ccd788e407b325d4eef71569a68c6f7bea205786f5a37fdb9243",
+        "task_id": "4f15a5ab137cb84ca0f86bc1a1452ea867718b812f956b69dde6dbe80de2b0b7",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "dogleg",
+        "index": 2,
+        "sample_sha256": "e4c7238575e9c49c0259d4e7d69a437db5adbf013e8633a1abb8637125af42c9",
+        "task_id": "4f15a5ab137cb84ca0f86bc1a1452ea867718b812f956b69dde6dbe80de2b0b7",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "dogleg",
+        "index": 0,
+        "sample_sha256": "e9a89142f5972131d9658e1c2d957fa6cf6892433027e2e6c45989199c257e40",
+        "task_id": "8eb28c8984a1d372036899489b552a5fc0dd276ee3362057fa49361fc2d3e1f7",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "dogleg",
+        "index": 1,
+        "sample_sha256": "44caf31e20a43979dd990ecff934485fffeb87019b666d0466fd9a662f59ca2e",
+        "task_id": "8eb28c8984a1d372036899489b552a5fc0dd276ee3362057fa49361fc2d3e1f7",
+        "transverse_error_m": 0.0
+      },
+      {
+        "family": "dogleg",
+        "index": 2,
+        "sample_sha256": "a1ff5738289297b5c7fabf5babb5ef440dc2bdcb6aa8deba74258a0933128a81",
+        "task_id": "8eb28c8984a1d372036899489b552a5fc0dd276ee3362057fa49361fc2d3e1f7",
+        "transverse_error_m": 0.0
+      }
+    ]
+  },
+  "model_sha256": "09594b7efab7debd5130ffd92bbae1e10855768943b6ba860f753baac1911887",
+  "rows": [
+    {
+      "family": "arch",
+      "frozen_clone": {
+        "clone_response": null,
+        "max_signed_facet_distance_m": 0.0027303879784673635,
+        "request_sha256": "fc288d589d29d94d3d7b04ce7504bb3e80107d77035cc8d9b297fa614666edff",
+        "schema": "daedalus.training_displacement_gate.v1",
+        "status": "abstained_outside_hull",
+        "tolerance_m": 1e-12,
+        "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+      },
+      "frozen_residual": {
+        "command_m": [
+          0.45499998853032503,
+          0.18599998492009,
+          0.028999972886976
+        ],
+        "distance_m": -0.0030000000000000096,
+        "error_m": 3.3076777354151454e-08,
+        "status": "issued"
+      },
+      "goal_m": [
+        0.455,
+        0.186,
+        0.029
+      ],
+      "radial_policy": {
+        "command_m": [
+          0.455,
+          0.186,
+          0.029
+        ],
+        "goal_error_m": 0.0,
+        "radius_m": 0.01191637528781299,
+        "signed_radial_distance_m": -0.003916375287813011,
+        "status": "issued"
+      },
+      "request_sha256": "dd35cd1b9cbb8bd2d7036ab58c4d133ac4187fa1f29d017c8425d0d4d587875c",
+      "split": "held_out",
+      "task_id": "e23960cfb1f5b4d2cd17145b425b6e047aff1c5b99d3ffd9905ae9c43631d338",
+      "teacher_command": null,
+      "tool_m": [
+        0.45,
+        0.18,
+        0.02
+      ],
+      "tracking_error_m": null
+    },
+    {
+      "family": "shelf_lift",
+      "frozen_clone": {
+        "clone_response": null,
+        "max_signed_facet_distance_m": 0.040478621114565974,
+        "request_sha256": "07d5c98515159d168d296b39bf3caabdd05438ca349789e21ea02f7838212495",
+        "schema": "daedalus.training_displacement_gate.v1",
+        "status": "abstained_outside_hull",
+        "tolerance_m": 1e-12,
+        "training_file_sha256": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+      },
+      "frozen_residual": {
+        "command_m": null,
+        "distance_m": 0.03793020400609823,
+        "status": "abstained_outside_hull"
+      },
+      "goal_m": [
+        0.48,
+        0.22,
+        -0.04
+      ],
+      "radial_policy": {
+        "command_m": null,
+        "goal_error_m": null,
+        "radius_m": 0.04993027190732663,
+        "signed_radial_distance_m": 0.03223846589437248,
+        "status": "abstained_outside_radial_support"
+      },
+      "request_sha256": "8215c9d30d40ca2557004bd85a3e0b4f41ad0c1dcb10bd890f94ba4927577173",
+      "split": "held_out",
+      "task_id": "c1194cc2c72de9258a170cad7c37a88b5c46285f08413eb8fb23ccc83d342087",
+      "teacher_command": null,
+      "tool_m": [
+        0.48008175049475654,
+        0.17006979599390176,
+        -0.03999012550812999
+      ],
+      "tracking_error_m": null
+    }
+  ],
+  "schema": "daedalus.radial_gain_transfer.v1",
+  "scope": "Reused synthetic requests; command-only evaluation",
+  "sources": {
+    "embodiment-arch-choice-shelf-validation-v1.json": "7c5c88ac5694c61749a59bf2148084856405df9d31cbc1cd88463879ef58fbad",
+    "embodiment-arch-clone-residual-transfer-v1.json": "0a3b02603b99c8361b6b0f32fa783100b84bfb4669afb1016284bad8ff48cf8d",
+    "embodiment-behavior-clone-checkpoint-v1.json": "713d6737b22be002b5be3faa1cdd6d7592b7a3b17f5fc038917d16603b9e9c1e",
+    "embodiment-behavior-clone-train-v1.json": "3528aa17fb734df1f36b522756b179d69d43f53add5c5bef598bc07a3c57d093"
+  }
+}
