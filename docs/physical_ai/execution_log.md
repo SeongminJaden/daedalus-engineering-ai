@@ -21002,3 +21002,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - No clipping or travel stop occurred. Minimum sampled stock gap was 55.622 mm. The failed first leg blocked the second. This exploratory synthetic comparison adds no learned-policy or hardware evidence.
 - Two focused tests and byte-exact regeneration passed. Archive SHA-256: `450c88cbac98e319959e138231c303d9c6f9301de45aad03fe84aa64f879cdda`.
 - No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Shelf terminal settling hold
+
+- Continued the exact failed 20-tick movement with four ticks of held reference. At 3.25 s the first checkpoint reached 0.732 mm, down from 1.108 mm at 3.125 s. All hold checks passed.
+- Peak hold stress was 90.27 kPa and requested torque 3.471 N·m. The second leg started from achieved positions and velocities without resetting the plant.
+- The frozen policy abstained again. The teacher supplied the second command, which missed the 1 mm limit at 1.039 mm and exceeded the 100 kPa stress screen at 102.02 kPa. The full sequence failed.
+- The hold adds 0.125 s to the retimed schedule and 0.25 s to the original. Both commands were teacher-generated. No torque clipping or travel stop occurred; sampled stock gaps stayed above 55.7 mm. Continuous clearance and hardware remain unassessed.
+- Two focused tests and byte-exact regeneration passed. Archive SHA-256: `825a6ac1f044e33288d38da2e2e1442d852ff3b36d93a65421e74b7a08a6babb`.
+- No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.

@@ -2310,3 +2310,7 @@ The [shelf abstention supervisor](shelf-abstention-supervisor.md) substitutes a 
 ### Fixed shelf retiming
 
 The [fixed shelf retiming](shelf-teacher-retime.md) extends the teacher-commanded first leg from 0.5 to 0.625 s. Peak modeled stress falls to 98.924 kPa, but the 1.108 mm endpoint misses the 1 mm tracking limit. The next transition remains blocked.
+
+### Shelf terminal hold
+
+The [four-tick shelf hold](shelf-teacher-hold.md) releases the first checkpoint at 0.732 mm after the failed 0.625 s movement. The second teacher-commanded leg misses tracking at 1.039 mm and exceeds modeled stress at 102.02 kPa. The sequence remains infeasible.
