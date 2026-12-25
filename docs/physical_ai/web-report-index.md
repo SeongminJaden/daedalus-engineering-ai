@@ -821,3 +821,5 @@ the screen and sampled occlusion but changes one pin gap by 1.416 mm.
 These are synthetic diagnostic controls, not WEB output. Regenerate with
 `.venv/bin/python -m scripts.audit_web_screen_control_matrix` and verify with
 `.venv/bin/python -m pytest -q tests/test_audit_web_screen_control_matrix.py`.
+
+The [motion packet builder](web-workcell-motion-followup.md#single-file-preparation) verifies a single animated candidate against pinned source and available historical fingerprints. Live job novelty and service animation support remain unverified. No upload was made.

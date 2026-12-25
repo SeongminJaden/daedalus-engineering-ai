@@ -26,3 +26,19 @@ The offline card checks primary input receipts for jobs 346, 350, 356, 386,
 388, 390, 392, 398, 400, 402 and 405. Matching any of these hashes is rejected. This historical subset cannot
 establish novelty against the live job list. Check the authenticated list
 before any future submission.
+
+## Single-file preparation
+
+The [packet builder](../../scripts/prepare_web_motion_single_case.py) writes
+one animated GLB and its source-bound manifest to a new directory. It checks
+the historical exact hashes and available archived scene fingerprints, and
+records the two translation tracks at five source times. Its checks cannot
+establish novelty against the live job list or confirm animation support.
+
+```sh
+.venv/bin/python -m scripts.prepare_web_motion_single_case --output-dir NEW_DIRECTORY
+.venv/bin/python -m scripts.prepare_web_motion_single_case --verify-dir NEW_DIRECTORY
+```
+
+The manifest leaves the quote and live verification unresolved. No service
+submission is authorized by preparing the packet.

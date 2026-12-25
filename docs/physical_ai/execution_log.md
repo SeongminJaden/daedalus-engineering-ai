@@ -21658,3 +21658,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Both walls completed both marks at 125 and 150 g in simulation. The selected 4.0 mm wall rose from 85.775 to 89.914 kPa and exceeded the 87 kPa selection budget at 150 g. The 3.5 mm wall exceeded the budget at both loads. No wall qualified across both loads. The heavier case starts from the 125 g release; loaded commissioning remains unassessed. Three tests passed, including exact regeneration. Archive SHA-256 `4779216e176aed3a34d23703c5aa008a9be9efa97df6a5b724398c67db192eea`. No hardware measurement.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-25 — Loaded rivet commissioning and WEB packet
+
+- Both 150 g commissioned walls reached both marks. The 3.5/4.0 mm task peaks were 98.710836/89.913703 kPa, exceeding the 87 kPa selection budget. Loaded release reduced the conditional peaks by 0.149/0.132 Pa. Four focused tests passed, including exact regeneration. Archive SHA-256 `bcf0c8f6252d7bb415bfefca7333e676997febe7b5e7c3501c6cd9daab2813c2`. No hardware measurement.
+- A single animated WEB packet passed three tests and checks 23 historical input hashes plus available scene fingerprints. Live workspace showed Session Expired. The refreshed organizer search returned no matches. No upload or charge was initiated.
+- The APP smoke packet verified locally at 384 triangles and zero texture pixels against an illustrative limit. Host approval remains unverified. No cloud action or APP run was initiated.

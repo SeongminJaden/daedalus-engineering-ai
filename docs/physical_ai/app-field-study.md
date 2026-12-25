@@ -1377,3 +1377,8 @@ unresolved. Displacement preserves the count and produces a 2 mm edge error.
 These are local controls, with no APP result or cloud run. Regenerate with
 `.venv/bin/python -m scripts.audit_app_conveyor_control_matrix` and verify with
 `.venv/bin/python -m pytest -q tests/test_audit_app_conveyor_control_matrix.py`.
+
+The smoke packet was regenerated and verified locally on 25 December.
+It contains 384 triangles and no texture pixels. The 100 MB screen was an
+illustrative local limit, not a live quote or a measured GPU memory limit.
+Host approval, licensing and actual APP output remain unverified.
