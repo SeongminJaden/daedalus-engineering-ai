@@ -1,0 +1,130 @@
+{
+  "schema": "daedalus.app_input_control_plan.v1",
+  "source_manifests": {
+    "app-input-limits-v1.json": "2662711cba630704497fbdb26ac63403a0ae34a08a8ca5988837bf2dcde5e9e5",
+    "app-input-payload-v1.json": "d904388df6b74179a46a892355bc390228d81cb5c3f7d9c099149530ba0c05fc"
+  },
+  "payload_limit_bytes": 134217728,
+  "rows": [
+    {
+      "case_id": "smoke",
+      "file": "conveyor-4.glb",
+      "sha256": "1c017221c4f1e6c46242b1234097e3a99c0fc10d68e1a4f3a5595bacd325a011",
+      "question": "Check basic scene import and export",
+      "hypothetical_payload_bytes": 3552,
+      "status": "candidate",
+      "prerequisites": []
+    },
+    {
+      "case_id": "roller",
+      "file": "conveyor-16.glb",
+      "sha256": "33e9b07c09d09ed9dca594266c3a4595bf0b48292b411b12744e66e927a18fea",
+      "question": "Preserve roller spacing and height",
+      "hypothetical_payload_bytes": 10752,
+      "status": "awaiting_prerequisites",
+      "prerequisites": [
+        "smoke"
+      ]
+    },
+    {
+      "case_id": "thin-wall",
+      "file": "louver-16.glb",
+      "sha256": "799ecc7332f6184d5b2b90e01c69b729be62b6b7a58b9b635cf235a85c6cc7fb",
+      "question": "Preserve thin blade count and thickness",
+      "hypothetical_payload_bytes": 1680,
+      "status": "awaiting_prerequisites",
+      "prerequisites": [
+        "smoke"
+      ]
+    },
+    {
+      "case_id": "access",
+      "file": "bin-stack-16.glb",
+      "sha256": "e299b6ee8368a4aad9754e7a50eea3586de871466e16d871de40a248de1200a5",
+      "question": "Preserve openings and connected access",
+      "hypothetical_payload_bytes": 24720,
+      "status": "awaiting_prerequisites",
+      "prerequisites": [
+        "smoke"
+      ]
+    },
+    {
+      "case_id": "routing",
+      "file": "cable-bundle-16.glb",
+      "sha256": "bc38833809c9b202a01cc527378421a5e84fb7113bc6a3813a7aca85894a8539",
+      "question": "Preserve strand order and separation",
+      "hypothetical_payload_bytes": 10752,
+      "status": "awaiting_prerequisites",
+      "prerequisites": [
+        "smoke"
+      ]
+    },
+    {
+      "case_id": "inspection",
+      "file": "inspection-grid-16.glb",
+      "sha256": "7f1b96e47cd90ff65a19086a538db021b61ceb6b03b8163fd751ced1209cdd47",
+      "question": "Preserve inspection transitions",
+      "hypothetical_payload_bytes": 1398204,
+      "status": "awaiting_prerequisites",
+      "prerequisites": [
+        "smoke"
+      ]
+    },
+    {
+      "case_id": "color",
+      "file": "color-target-16.glb",
+      "sha256": "5752b173c746b590ff1be56b04ee61f3ab328688995e7826b7657c7a8571f153",
+      "question": "Preserve color ramp orientation",
+      "hypothetical_payload_bytes": 1398204,
+      "status": "awaiting_prerequisites",
+      "prerequisites": [
+        "smoke"
+      ]
+    },
+    {
+      "case_id": "stress-base",
+      "file": "surface-128-512.glb",
+      "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+      "question": "Establish low-load geometry and texture control",
+      "hypothetical_payload_bytes": 2124136,
+      "status": "candidate",
+      "prerequisites": []
+    },
+    {
+      "case_id": "stress-mesh",
+      "file": "surface-768-512.glb",
+      "sha256": "3d7076efdd4061faa3574dd6fc5c9781fde7880e0ee75dcf01f7855eb2b628e6",
+      "question": "Isolate increased mesh detail",
+      "hypothetical_payload_bytes": 27381096,
+      "status": "awaiting_prerequisites",
+      "prerequisites": [
+        "stress-base"
+      ]
+    },
+    {
+      "case_id": "stress-texture",
+      "file": "surface-128-4096.glb",
+      "sha256": "d162e8fc4bd8dca2871b8788fa33571d5db311603a0b7c22a51ea4eaa2c3879d",
+      "question": "Isolate increased texture resolution",
+      "hypothetical_payload_bytes": 90204520,
+      "status": "awaiting_prerequisites",
+      "prerequisites": [
+        "stress-base"
+      ]
+    },
+    {
+      "case_id": "stress-combined",
+      "file": "surface-768-4096.glb",
+      "sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "question": "Check combined load after both isolated controls",
+      "hypothetical_payload_bytes": 115461480,
+      "status": "awaiting_prerequisites",
+      "prerequisites": [
+        "stress-mesh",
+        "stress-texture"
+      ]
+    }
+  ],
+  "submission_authorized": false,
+  "scope": "Offline source proposals only. Completion declarations are not service receipts. Payload excludes runtime overhead and does not establish GPU eligibility."
+}

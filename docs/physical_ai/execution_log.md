@@ -21381,3 +21381,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The canonical archive reproduced with SHA-256 `8de9d8934fc7d532d30bd4dd1c592e36bec57a8947b85c34897b883370f5426b`. Three commissioning tests passed.
 - A three-origin source camera comparison found three clear center rays per pin at the elevated view versus two at the other views. The test ignores full image coverage and camera mounting. Three visibility tests passed.
 - WEB still displayed Sign In and organizer correspondence showed no matches. The user was notified previously. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Commissioned cross-task choice and APP controls
+
+- Under the illustrative mass, stress, torque and deadline caps, only the 4 mm arm has qualifying commissioned evidence for both tasks. The 3.5 mm vertical commissioned case remains unknown. A 99 kPa cap rejects the 4 mm vertical result.
+- Seven decision tests passed. Scenario output SHA-256 `624e76453797ec9c1b6f16f6d4feee1d21bc260cc59cd892ac5a0508be0ac68d`.
+- Added an offline APP source-control plan with separate mesh and texture stress prerequisites. Three tests passed. Proposed controls do not count as completed APP runs.
+- WEB still displayed Sign In and organizer correspondence showed no matches. The user was notified previously. No upload, charge or cloud action was started.

@@ -1181,3 +1181,8 @@ The [offline session screen](app-cloud-session-plan.md) checks declared eligibil
 The [multi-session screen](app-cloud-session-plan.md#multiple-sessions) checks
 the proposed sequence for overlap, quote coverage and total cost. The
 synthetic five-session example remains blocked. No cloud resources were started.
+
+The [APP input control plan](app-input-control-plan.md) proposes distinct
+mechanical, perception and load cases from the pinned source manifests.
+The mesh and texture stress controls precede the combined case. Proposed
+cases do not count as completed tests.
