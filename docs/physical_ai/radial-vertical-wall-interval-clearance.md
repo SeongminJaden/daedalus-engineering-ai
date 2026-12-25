@@ -1,0 +1,11 @@
+# Joint-linear stock clearance on placement 02
+
+The completed 4 mm short-arm route supplies 281 distinct controller states over 8.75 s. The evaluator checks all six trace hashes, joins on achieved joint position, velocity and reference, and tests all ten nonadjacent hollow-stock pairs across 280 intervals. Within each interval the diagnostic defines joint position by linear interpolation. The simulator's integration substeps may follow a different curve.
+
+Each hollow solid lies inside the box used to construct its CAD blank: local x ranges from zero to link length, y spans the section height and z spans the width. At the interval midpoint the solver obtains a guarded separating-axis projection gap for both boxes. In the proximal body's frame, shared joint motion cancels. For each remaining joint, the existing corner-radius helper bounds every distal stock point's distance from that axis throughout the interval. Summing its individual chord bounds for half the interval's joint changes bounds the largest displacement of any distal stock point relative to the midpoint. Subtracting that sum from the guarded gap gives a lower bound throughout the interval. A lower bound above one nanometre certifies separation under the modeled geometry.
+
+An inconclusive interval may subdivide at most three times. At unresolved leaves, at most 64 distinct midpoint CAD poses may be tested for material overlap; positive separation there alone leaves the interval unresolved. The two handoffs bordering the fourth leg and its interior get first access to this budget.
+
+All 2,800 pair-intervals certified on the first bound. The weakest guaranteed gap was 0.546074 mm between base column and forearm on fourth-leg tick interval 131–132 (4.09375 to 4.125 s). The third leg's weakest bound, 0.589758 mm, was at the immediately preceding handoff interval 127–128. No overlap or unresolved interval occurred. Focused tests independently check exact hollow-stock B-rep distances at five fractions in each of five intervals, including the weakest bound and both handoffs. This certificate covers the declared interpolant and stock pairs only. Adjacent joints, tooling, fixtures, manufacturing tolerances, commissioning and hardware are outside its scope.
+
+Regenerate with `python -m projects.manipulator.embodiment_radial_vertical_wall_interval_clearance`.

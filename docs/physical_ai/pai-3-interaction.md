@@ -1101,3 +1101,7 @@ The [fourth-leg terminal hold](radial-vertical-wall-fourth-hold.md) passes all s
 ### Final legs at placement 02
 
 The [final two legs](radial-vertical-wall-after-hold.md) pass all sampled gates on the 4 mm arm at placement 02. The final waypoint is reached at 8.75 s with 0.154 mm error. The complete conditional route starts from prescribed rest and uses revised timing.
+
+### Interpolated route clearance
+
+The [interval clearance bound](radial-vertical-wall-interval-clearance.md) certifies positive separation for all 2,800 nonadjacent pair-intervals along joint-linear interpolation of the archived 4 mm route. The weakest lower bound is 0.546074 mm. The actual plant path and hardware remain unassessed.

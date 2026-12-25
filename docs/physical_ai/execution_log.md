@@ -21303,3 +21303,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The source placement began from prescribed rest. The source final deadline was 1.40 s. Dynamic commissioning, continuous clearance and hardware qualification remain unassessed.
 - Three focused tests passed, including byte-exact regeneration, FK, handoff and failure propagation. Archive SHA-256 `c64bf5b841d760379eaa7b165c14f86fa5810671d7c56ef1a3ec831e0e35f6e7`.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Interpolated clearance for the completed 4 mm route
+
+- Reconstructed 281 archived controller states and verified trace hashes and joint position, velocity and reference continuity at all five joins.
+- For each of 2,800 nonadjacent pair-intervals, reduced midpoint separating-axis projection gaps by conservative relative joint-motion bounds. All certified positive without subdivision. The minimum lower bound was 0.546074 mm for base column/forearm over 4.09375–4.125 s.
+- Independent OpenCascade checks covered 25 poses around the limiting interval and adjacent joins. This certificate applies to the joint-linear interpolant of saved states. The actual plant substeps, adjacent links, fixtures, cables and hardware remain unassessed.
+- Three focused tests passed, including byte-exact regeneration and unresolved/overlap controls. Archive SHA-256 `ac0254101cfe9ba9d8e9be2b6ea9491b81bbf656a05e6c689db89f6520ce89d2`.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
