@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from scipy.spatial import cKDTree
 import trimesh
 
 
@@ -14,12 +15,18 @@ def probe_hits(mesh):
     lower = triangles[:, :, :2].min(axis=1)
     upper = triangles[:, :, :2].max(axis=1)
     # Different offsets avoid systematic sampling along the source diagonals.
+    # Every point in a triangle lies within the largest vertex-to-centroid
+    # distance. Querying this radius preserves all possible projected hits.
+    centers = triangles[:, :, :2].mean(axis=1)
+    radius = float(np.linalg.norm(triangles[:, :, :2] - centers[:, None, :], axis=2).max())
+    tree = cKDTree(centers)
     for x in (np.arange(17) + .37) / 17:
         for y in (np.arange(17) + .61) / 17:
-            mask = ((lower[:, 0] <= x) & (x <= upper[:, 0]) &
-                    (lower[:, 1] <= y) & (y <= upper[:, 1]))
+            nearby = np.asarray(sorted(tree.query_ball_point([x, y], radius + 1e-12)), dtype=int)
+            mask = ((lower[nearby, 0] <= x) & (x <= upper[nearby, 0]) &
+                    (lower[nearby, 1] <= y) & (y <= upper[nearby, 1]))
             hits = []
-            for index in np.flatnonzero(mask):
+            for index in nearby[mask]:
                 a, b, c = triangles[index]
                 basis = np.column_stack((b[:2] - a[:2], c[:2] - a[:2]))
                 if abs(np.linalg.det(basis)) < 1e-16:

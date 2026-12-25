@@ -925,3 +925,7 @@ The [commissioned drive comparison](lateral-commissioned-drive-choice.md) retain
 ### Commissioned drive transfer
 
 The [commissioned drive transfer](lateral-commissioned-drive-transfer.md) tests one predeclared new lateral target from each drive’s achieved release. AK10 and AK80 reach 0.877 and 0.870 mm error respectively. Both pass sampled gates; the mass–torque tradeoff remains. This is one synthetic target in a familiar family.
+
+### Commissioned drive panel
+
+The [commissioned drive panel](commissioned-drive-panel.md) tests three predeclared sites from each drive’s release. Both drives pass the two lateral sites and abstain on the offset site. Neither qualifies for the full panel.

@@ -1230,3 +1230,7 @@ packet to a separately recorded receipt. No live APP receipt was verified.
 
 The [spatial audits](beta-spatial-audits.md) screen stress-texture registration
 and encoded color separately from mesh geometry. No APP output was evaluated.
+
+The [height-field probe index](beta-spatial-audits.md#height-field-probe-index)
+supports local mesh-detail controls. Both pinned source levels were measured
+at 289 probes. No APP output was evaluated.

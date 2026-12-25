@@ -22,3 +22,15 @@ rendered color, mipmaps, geometry error or GPU performance.
 
 The frozen WEB and flipped APP controls are synthetic local tests. No service
 return was evaluated.
+
+## Height-field probe index
+
+The [height-field evaluator](../../scripts/evaluate_app_surface.py) indexes
+projected triangle centroids with a conservative maximum vertex radius.
+Exact barycentric tests still determine hits. A small overlap and degenerate
+triangle control matches exhaustive evaluation.
+
+On the pinned local 512-pixel source controls, 289 of 289 probes were measured
+for both meshes. RMS analytic height error was 0.0160814 mm at 128 cells and
+0.000417685 mm at 768 cells. Maximum errors were 0.0361792 and 0.00101310 mm.
+These are discrete source measurements, not APP output or continuous bounds.
