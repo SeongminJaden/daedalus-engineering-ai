@@ -21531,3 +21531,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added a fail-closed WEB quote screen for shared-pool commitments, daily limits and duplicate runs. Five synthetic tests passed. No live quote was verified.
 - Calibrated an APP compute-only estimator against dated public Azure list meters. Two tests passed. Storage, licensing, tax and network remain unknown. No account quote or provisioning was performed.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Rail policy adaptation and screened workcell
+
+- A training-only axial adapter adds 12 reflected examples to 48 synthetic records. On the reused rail task, both drives improved policy-only coverage from 0/2 to 2/2. Commands and start states exactly match the four archived supervised runs, so no new physics was inferred. Independent evaluation remains open. Three tests passed. SHA-256 `a9a34f021c6a582dadfd1c6fa855ab0d41d7dea557a8a1a3d4af346a388ba8a8`.
+- Prepared a synthetic WEB occlusion control. At 0.5 s the elevated camera had 25 occluded source rays and 25 visible rays when the screen was omitted. Three tests passed. The new source matched none of 23 archived input hashes. Live novelty and quote remain unverified.
+- Added a host-specific APP evidence screen with four passing synthetic tests. No cloud host or license was verified.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

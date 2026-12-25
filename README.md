@@ -86,6 +86,8 @@ The [rail start comparison](docs/physical_ai/rail-start-comparison.md) shows hig
 
 The [rail wall co-design study](docs/physical_ai/rail-wall-codesign.md) compares 3.5 and 4.0 mm walls under the ordered task. The thicker wall lowers simulated stress but exceeds the example mass cap.
 
+The [rail axis adapter](docs/physical_ai/rail-axis-adapter.md) adds training-only synthetic support. Both drives complete the reused rail task with policy-issued commands. Independent transfer remains untested.
+
 The [connector payload study](docs/physical_ai/connector-payload.md) compares 125 g and 150 g from fixed commissioning releases. Both drives pass the three 150 g replays, with a minimum sampled stress margin of 2.45 kPa.
 
 The [connector supervisor evaluation](docs/physical_ai/connector-supervisor.md) covers a new synthetic family. Both drives achieved 3/3 with supervision, 2/3 with the octant policy and 1/3 with the baseline.

@@ -670,3 +670,23 @@ commit account records or use an old balance as live evidence.
 .venv/bin/python -m scripts.check_web_budget PRIVATE_RECORD.json --as-of 2026-12-25T20:00:00+09:00
 .venv/bin/python -m pytest -q tests/test_check_web_budget.py
 ```
+
+## Screened workcell source control
+
+The [screened workcell](web-occlusion-control-v1.json) adds one opaque synthetic
+screen to the pinned animated workcell. At 0.5 s, all 25 source-projected
+rays to the raised first pin are occluded from the elevated view. Omitting the
+screen makes all 25 visible. The original view has 21 visible rays and four
+target misses in both controls. These are geometric ray tests, not rendered
+detections.
+
+The [offline proposal](../../scripts/prepare_web_occlusion_workcell.py)
+checks 23 archived input hashes. It does not establish the live job list,
+camera support, price or permission to submit. Generate the source in a new
+directory and compare a locally supplied return with the screened source.
+
+```sh
+.venv/bin/python -m scripts.prepare_web_occlusion_workcell --plan
+.venv/bin/python -m scripts.prepare_web_occlusion_workcell --output-dir NEW_DIRECTORY
+.venv/bin/python -m scripts.audit_web_occlusion_return RETURNED.glb
+```

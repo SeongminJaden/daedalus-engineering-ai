@@ -1278,3 +1278,19 @@ screen is independent of UV registration and requires dimensions divisible by
 ```sh
 .venv/bin/python -m scripts.build_app_return_evidence stress-texture RETURNED.glb --tolerance 2
 ```
+
+## Cloud host evidence screen
+
+The [host screen](../../scripts/check_app_host_evidence.py) checks manually
+supplied, time-bounded evidence for the same cloud host. It requires separate
+references for approval, desktop and graphics licensing, inventory, shutdown
+and billing. It screens the published Ubuntu 24.04 x86-64 minimums, NVIDIA
+driver 570.26, exposed VRAM and workspace. Its conservative RAM threshold is
+64 GiB. A vCPU count alone does not establish the required physical cores.
+No host evidence has been verified for this account. A passing screen requires
+manual review and never authorizes provisioning.
+
+```sh
+.venv/bin/python -m scripts.check_app_host_evidence PRIVATE_HOST_RECORD.json --as-of 2026-12-25T20:30:00+09:00
+.venv/bin/python -m pytest -q tests/test_check_app_host_evidence.py
+```

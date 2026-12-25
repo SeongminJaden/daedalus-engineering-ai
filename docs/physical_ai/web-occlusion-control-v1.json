@@ -1,0 +1,34 @@
+{
+  "schema": "daedalus.web_occlusion_control.v1",
+  "source_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "omission_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "source_bytes": 3346332,
+  "target": "pin-00-0",
+  "time_s": 0.5,
+  "screen_center_m": [
+    0.00125,
+    0.8545,
+    0.017375
+  ],
+  "screen_extents_m": [
+    0.018,
+    0.012,
+    0.018
+  ],
+  "rows": [
+    {
+      "view": "elevated",
+      "transitions": {
+        "occluded_to_visible": 25
+      }
+    },
+    {
+      "view": "original",
+      "transitions": {
+        "target_miss_to_target_miss": 4,
+        "visible_to_visible": 21
+      }
+    }
+  ],
+  "scope": "Fixed opaque box and 5\u00d75 source-projected rays. Synthetic camera occlusion control only; no service output, rendered detection or physical contact."
+}
