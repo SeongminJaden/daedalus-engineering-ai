@@ -2322,3 +2322,7 @@ The [section screen](shelf-teacher-section-screen.md) evaluates a 4 mm inward wa
 ### Matched-start shelf section replay
 
 The [matched-start section replay](shelf-teacher-section-replay.md) confirms 92.96 kPa peak stress with a 4 mm wall versus 102.02 kPa with 3.5 mm. Both miss the 1 mm tracking limit at about 1.040 mm. The revised arm inherits the original handoff state; its preparation and first leg remain unassessed.
+
+### Revised shelf preparation
+
+The [full-prefix replay](shelf-teacher-full-prefix.md) starts the 4 mm arm at the configured folded rest. Its moving preparation exceeds the 100 kPa stress limit at 100.639 kPa and misses terminal tracking and joint gates. The hold and both shelf requests remain blocked.

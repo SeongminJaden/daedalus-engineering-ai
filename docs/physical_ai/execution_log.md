@@ -21029,3 +21029,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The revised arm’s initial state was prescribed from the original arm. Revised commissioning, first-leg tracking, continuous clearance and hardware performance remain unassessed.
 - Two focused tests and byte-exact regeneration passed. Archive SHA-256: `265fd90133e7a9e9f8a486300b755691f0a948c0a3c9c7eb39f19cc33e4d6951`.
 - No new organizer conversations were visible in the existing mail search. WEB session expiry was confirmed. Live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Full-prefix shelf design replay
+
+- Recomputed the 4 mm arm’s static IK roster and folded-rest preparation with its own mass and inertia. Three of four seeds passed; the fixed rule selected wrist_pitch_plus. All 17 static preparation samples passed.
+- The 2 s dynamic preparation reached 100.639 kPa peak stress, above the 100 kPa limit. Terminal TCP error was 1.374 mm, maximum joint error 0.0271 rad and speed 0.1392 rad/s, all beyond their handoff limits.
+- Peak requested torque was 3.711 N·m and peak displacement 0.285 µm. No clipping or travel stop occurred. Minimum sampled stock gap was 2.785 mm.
+- The moving-preparation failure blocked the hold and both shelf requests. No teacher or frozen-policy commands were issued. The earlier successful stress screen on the matched-start second leg remains conditional on its prescribed state.
+- Three focused tests and byte-exact regeneration passed. Archive SHA-256: `1ca85cde01ca5e0b242a993464679796ada5b0a6c87534aaebb00af06f9c3184`.
+- No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
