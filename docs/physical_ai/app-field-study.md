@@ -1528,3 +1528,5 @@ Generate each packet from its returned GLB with all screens enabled, then compar
 .venv/bin/python -m scripts.build_app_return_evidence stress-base RETURNED.glb --tolerance 2 --texture-registration --surface-topology --resource-profile > PACKET1.json
 .venv/bin/python -m scripts.select_app_return_tradeoff --payload-limit-bytes 120000000 PACKET1.json PACKET2.json
 ```
+
+The selector requires the registered 2-level RGB and 0.1 mm height and boundary limits. It rejects packets generated with different thresholds, including otherwise passing permissive measurements.

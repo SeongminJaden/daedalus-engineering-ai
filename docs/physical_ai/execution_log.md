@@ -21882,3 +21882,21 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   run was initiated.
 - Ten focused tests passed in 44.80 s, covering cap replay, target raster,
   return selection, boundary registration and scene raster.
+
+## 2026-12-26 KST — Commissioning parity and comparable APP limits
+
+- [Commissioning parity](bayonet-commissioning-parity.md) verifies identical
+  applied torques for 160 six-axis commands at 3.50 and 4.00 N·m. Both
+  simulated releases match exactly. AK10 passes the reused bayonet route
+  from folded rest. AK80 fails the first clipping gate and blocks the
+  second mark. The earlier development-only selection remains null.
+  Archive SHA-256
+  `7e078ea5f47aa0b463ff1cc02d19ea3dc248943dab8f4dee46514f1f74005ccf`.
+- The APP return selector now rejects inconsistent quality thresholds.
+  A local texture-only source also passed the selector. No service result
+  or cost was measured.
+- Separate WEB and Desktop guides were reviewed. The issue page still
+  displayed Sign In and the organizer search returned no matches. Live
+  balance, job list and APP host approval remain unverified. No upload,
+  debit, cloud action or APP run was initiated.
+- Seven focused tests passed in 3.75 s. The generated site matches the roadmap.

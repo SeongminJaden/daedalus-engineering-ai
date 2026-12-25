@@ -45,6 +45,19 @@ def select(packets, payload_limit_bytes):
         if (m.get("schema") != expected_schema or texture.get("schema") != "daedalus.app_spatial_texture.v1"
                 or resource.get("schema") != "daedalus.app_return_resources.v1"):
             raise ValueError("Unexpected measurement schema")
+        # Comparable returns must use the registered quality limits. A packet
+        # generated with a permissive tolerance can otherwise appear to pass.
+        texture_measure = m if case == "stress-texture" else m.get("texture")
+        if (type(packet.get("tolerance")) is not int or packet["tolerance"] != 2
+                or packet.get("tolerance_unit") != "encoded_rgb_levels"
+                or not isinstance(texture_measure, dict)
+                or texture_measure.get("tolerance_rgb_levels") != 2
+                or texture.get("tolerance_rgb_levels") != 2
+                or texture.get("height_tolerance_mm") != 0.1
+                or (case != "stress-texture" and
+                    (not isinstance(m.get("geometry_screen"), dict)
+                     or m["geometry_screen"].get("tolerance_mm") != 0.1))):
+            raise ValueError("Return quality limits differ from registered limits")
         supplied = resource.get("supplied")
         if not isinstance(supplied, dict):
             raise ValueError("Invalid resource profile")
