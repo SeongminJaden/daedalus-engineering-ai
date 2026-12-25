@@ -1,0 +1,231 @@
+{
+  "schema": "daedalus.web_temporal_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_temporal_visibility.v1",
+    "source_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+    "supplied_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+    "rows": [
+      {
+        "time_s": 0.0,
+        "view": "elevated",
+        "node": "pin-00-0",
+        "transitions": {
+          "occluded_to_occluded": 25
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 0.0,
+        "view": "original",
+        "node": "pin-00-0",
+        "transitions": {
+          "target_miss_to_target_miss": 4,
+          "occluded_to_occluded": 21
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 0.25,
+        "view": "elevated",
+        "node": "pin-00-0",
+        "transitions": {
+          "occluded_to_occluded": 25
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 0.25,
+        "view": "original",
+        "node": "pin-00-0",
+        "transitions": {
+          "target_miss_to_target_miss": 4,
+          "visible_to_visible": 21
+        },
+        "source_visible": 21,
+        "supplied_visible": 21
+      },
+      {
+        "time_s": 0.5,
+        "view": "elevated",
+        "node": "pin-00-0",
+        "transitions": {
+          "occluded_to_occluded": 25
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 0.5,
+        "view": "original",
+        "node": "pin-00-0",
+        "transitions": {
+          "target_miss_to_target_miss": 4,
+          "visible_to_visible": 21
+        },
+        "source_visible": 21,
+        "supplied_visible": 21
+      },
+      {
+        "time_s": 0.75,
+        "view": "elevated",
+        "node": "pin-00-0",
+        "transitions": {
+          "occluded_to_occluded": 25
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 0.75,
+        "view": "original",
+        "node": "pin-00-0",
+        "transitions": {
+          "target_miss_to_target_miss": 4,
+          "occluded_to_occluded": 21
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 1.0,
+        "view": "elevated",
+        "node": "pin-00-0",
+        "transitions": {
+          "occluded_to_occluded": 25
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 1.0,
+        "view": "original",
+        "node": "pin-00-0",
+        "transitions": {
+          "target_miss_to_target_miss": 4,
+          "occluded_to_occluded": 21
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      }
+    ],
+    "scope": "Fixed source-projected 5x5 rays at listed times. Visibility between samples, rendered coverage and camera calibration remain unassessed.",
+    "status": "measured"
+  },
+  "omission": {
+    "schema": "daedalus.web_temporal_visibility.v1",
+    "source_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "rows": [
+      {
+        "time_s": 0.0,
+        "view": "elevated",
+        "node": "pin-00-0",
+        "transitions": {
+          "occluded_to_occluded": 25
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 0.0,
+        "view": "original",
+        "node": "pin-00-0",
+        "transitions": {
+          "target_miss_to_target_miss": 4,
+          "occluded_to_occluded": 21
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 0.25,
+        "view": "elevated",
+        "node": "pin-00-0",
+        "transitions": {
+          "occluded_to_visible": 25
+        },
+        "source_visible": 0,
+        "supplied_visible": 25
+      },
+      {
+        "time_s": 0.25,
+        "view": "original",
+        "node": "pin-00-0",
+        "transitions": {
+          "target_miss_to_target_miss": 4,
+          "visible_to_visible": 21
+        },
+        "source_visible": 21,
+        "supplied_visible": 21
+      },
+      {
+        "time_s": 0.5,
+        "view": "elevated",
+        "node": "pin-00-0",
+        "transitions": {
+          "occluded_to_visible": 25
+        },
+        "source_visible": 0,
+        "supplied_visible": 25
+      },
+      {
+        "time_s": 0.5,
+        "view": "original",
+        "node": "pin-00-0",
+        "transitions": {
+          "target_miss_to_target_miss": 4,
+          "visible_to_visible": 21
+        },
+        "source_visible": 21,
+        "supplied_visible": 21
+      },
+      {
+        "time_s": 0.75,
+        "view": "elevated",
+        "node": "pin-00-0",
+        "transitions": {
+          "occluded_to_occluded": 25
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 0.75,
+        "view": "original",
+        "node": "pin-00-0",
+        "transitions": {
+          "target_miss_to_target_miss": 4,
+          "occluded_to_occluded": 21
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 1.0,
+        "view": "elevated",
+        "node": "pin-00-0",
+        "transitions": {
+          "occluded_to_occluded": 25
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      },
+      {
+        "time_s": 1.0,
+        "view": "original",
+        "node": "pin-00-0",
+        "transitions": {
+          "target_miss_to_target_miss": 4,
+          "occluded_to_occluded": 21
+        },
+        "source_visible": 0,
+        "supplied_visible": 0
+      }
+    ],
+    "scope": "Fixed source-projected 5x5 rays at listed times. Visibility between samples, rendered coverage and camera calibration remain unassessed.",
+    "status": "measured"
+  }
+}

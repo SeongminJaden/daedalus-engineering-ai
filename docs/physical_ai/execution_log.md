@@ -21591,3 +21591,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added bounded keyframe subdivision for the WEB screen sweep. Refined source intervals preserve the original keys and tighten the lower bound.
 - APP spatial diagnostics now separate image changes from UV remapping. Synthetic flipped-image and remapped-UV controls passed. No service output was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Prescribed contact dynamics and temporal visibility
+
+- Evaluated a 100 ms prescribed shoulder motion into the spring with six-joint inverse dynamics, payload and rotor inertia. Sampled shoulder maxima were 3.8727 and 3.9719 N·m for the two walls. Both peaked at the stationary endpoint. The force maximum was 1.08128 N. Tracking and thermal duty remain unassessed. Three tests passed. SHA-256 `4fcce716e90dfe20e11ed1361d22810baeb0fa1ec2d082ba7dfd2884eaced065`.
+- Added a source-bound five-pose WEB visibility comparison. Omitting the screen exposed 25 elevated-view rays at 0.25 and 0.50 s. No additional rays were exposed at the other three samples.
+- APP spatial diagnostics now group failing grid probes into local regions for investigation. Synthetic controls were tested. No service return was evaluated.
+- WEB displayed Session Expired and Sign In. Refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

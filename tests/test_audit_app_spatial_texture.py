@@ -67,3 +67,14 @@ def test_uv_remap_is_separated_from_image_change():
     assert result["max_uv_error"] > .5
     for row in result["rows"]:
         assert np.isfinite(row["image_delta_rgb"]).all()
+
+
+def test_hotspots_use_four_neighbor_adjacency_and_ignore_missing():
+    from scripts.audit_app_spatial_texture import hotspots
+    rows = [dict(x=0,y=0,max_rgb_error=9),dict(x=1,y=0,max_rgb_error=7),
+            dict(x=1,y=1,max_rgb_error=6),dict(x=2,y=2,max_rgb_error=8),
+            dict(x=0,y=1),dict(x=2,y=0,max_rgb_error=1)]
+    groups = hotspots(rows,2)
+    assert [g["probes"] for g in groups] == [3,1]
+    assert groups[0]["x_range_m"] == [0,1]
+    assert groups[1]["max_rgb_error"] == 8

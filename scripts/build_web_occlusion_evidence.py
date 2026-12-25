@@ -56,7 +56,7 @@ def diagnose(blob, measurement):
                       "screen; matching bounds do not prove matching surfaces or identify cause.")
 
 
-def packet(blob, include_diagnostics=False, include_clearance=False, include_sweep=False, include_connectivity=False):
+def packet(blob, include_diagnostics=False, include_clearance=False, include_sweep=False, include_connectivity=False, include_temporal=False):
     result = compare(blob)
     report = dict(schema="daedalus.web_occlusion_evidence.v1",
                   input_sha256=result["source_sha256"], supplied_sha256=result["supplied_sha256"],
@@ -88,6 +88,13 @@ def packet(blob, include_diagnostics=False, include_clearance=False, include_swe
                 or connectivity["supplied_sha256"] != result["supplied_sha256"]):
             raise ValueError("Connectivity measurement does not match source or return")
         report["connectivity"] = connectivity
+    if include_temporal:
+        from scripts.audit_web_temporal_visibility import compare as compare_temporal
+        temporal = compare_temporal(blob)
+        if (temporal["source_sha256"] != result["source_sha256"]
+                or temporal["supplied_sha256"] != result["supplied_sha256"]):
+            raise ValueError("Temporal measurement does not match source or return")
+        report["temporal_visibility"] = temporal
     return report
 
 
@@ -98,5 +105,6 @@ if __name__ == "__main__":
     p.add_argument("--clearance", action="store_true", help="Measure sampled screen-to-pin surface gaps")
     p.add_argument("--sweep", action="store_true", help="Bound clearance between linear keyframes")
     p.add_argument("--connectivity", action="store_true", help="Compare per-node connectivity")
+    p.add_argument("--temporal", action="store_true", help="Compare visibility at sampled clip times")
     args = p.parse_args()
-    print(json.dumps(packet(args.candidate.read_bytes(), args.diagnose, args.clearance, args.sweep, args.connectivity), indent=2, allow_nan=False))
+    print(json.dumps(packet(args.candidate.read_bytes(), args.diagnose, args.clearance, args.sweep, args.connectivity, args.temporal), indent=2, allow_nan=False))

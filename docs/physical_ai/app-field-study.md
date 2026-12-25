@@ -1315,3 +1315,8 @@ The spatial screen separates signed RGB changes caused by the supplied image
 at the source UV from changes caused by the supplied UV mapping. The two
 terms can cancel. Compare both terms and the UV error before attributing a
 texture defect.
+
+The spatial report groups above-tolerance probes by four-neighbor adjacency
+and records each group's sampled XY bounds and maximum RGB error. These
+bounds describe grid observations and do not establish a continuous defect
+region. Use the signed image and mapping terms to investigate each group.

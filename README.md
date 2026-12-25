@@ -104,6 +104,8 @@ The [reference governor](docs/physical_ai/tcp-delay-governor.md) selects 1.05 N 
 
 The [holding screen](docs/physical_ai/tcp-contact-holding.md) maps contact forces to static joint demands. The selected 5 ms overload remains below the catalog shoulder rating on both walls. Dynamic and thermal qualification remain open.
 
+The [prescribed motion study](docs/physical_ai/tcp-contact-motion.md) adds rigid-body dynamics, payload and rotor inertia to a sampled 100 ms contact path. The shoulder stays below its catalog rating on both walls. Closed-loop tracking and thermal duty remain unassessed.
+
 The [connector payload study](docs/physical_ai/connector-payload.md) compares 125 g and 150 g from fixed commissioning releases. Both drives pass the three 150 g replays, with a minimum sampled stress margin of 2.45 kPa.
 
 The [connector supervisor evaluation](docs/physical_ai/connector-supervisor.md) covers a new synthetic family. Both drives achieved 3/3 with supervision, 2/3 with the octant policy and 1/3 with the baseline.

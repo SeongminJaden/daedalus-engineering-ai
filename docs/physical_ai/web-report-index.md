@@ -765,3 +765,14 @@ triangle-distance evaluations.
 ```sh
 .venv/bin/python -m scripts.bound_web_screen_sweep RETURNED.glb --subdivisions 2
 ```
+
+The [temporal visibility control](web-temporal-visibility-v1.json) compares
+five poses from two cameras. The screen-omission control exposes 25 additional
+elevated-view rays at 0.25 and 0.50 s. At the other sampled times it exposes
+none. These are source-projected geometric rays, with no continuous visibility
+or rendered detection claim.
+
+```sh
+.venv/bin/python -m scripts.audit_web_temporal_visibility --omission-control
+.venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --temporal
+```

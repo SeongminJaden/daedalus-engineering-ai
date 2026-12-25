@@ -30,6 +30,30 @@ def spatial_samples(blob, *, with_image=False):
     return (rows, image) if with_image else rows
 
 
+def hotspots(rows, tolerance):
+    """Group adjacent failing grid probes without inferring a continuous region."""
+    xs = sorted({r["x"] for r in rows})
+    ys = sorted({r["y"] for r in rows})
+    xi, yi = {x:i for i,x in enumerate(xs)}, {y:i for i,y in enumerate(ys)}
+    bad = {(xi[r["x"]],yi[r["y"]]):r for r in rows if r.get("max_rgb_error", -1) > tolerance}
+    groups = []
+    while bad:
+        stack = [min(bad)]
+        group = []
+        while stack:
+            key = stack.pop()
+            row = bad.pop(key, None)
+            if row is None:
+                continue
+            group.append(row)
+            x,y = key
+            stack.extend(((x-1,y),(x+1,y),(x,y-1),(x,y+1)))
+        groups.append(dict(probes=len(group), x_range_m=[min(r["x"] for r in group),max(r["x"] for r in group)],
+                           y_range_m=[min(r["y"] for r in group),max(r["y"] for r in group)],
+                           max_rgb_error=max(r["max_rgb_error"] for r in group)))
+    return sorted(groups, key=lambda r:(-r["probes"],-r["max_rgb_error"],r["x_range_m"],r["y_range_m"]))
+
+
 def compare(name, candidate, tolerance):
     if type(tolerance) is not int or not 0 <= tolerance <= 255:
         raise ValueError("Expected integer RGB tolerance in 0–255")
@@ -61,6 +85,7 @@ def compare(name, candidate, tolerance):
                 max_image_delta=max((float(np.max(np.abs(r["image_delta_rgb"]))) for r in paired),default=None),
                 max_mapping_delta=max((float(np.max(np.abs(r["mapping_delta_rgb"]))) for r in paired),default=None),
                 probes_above_rgb_tolerance=sum(r["max_rgb_error"]>tolerance for r in paired),
+                rgb_hotspots=hotspots(rows,tolerance),
                 tolerance_rgb_levels=tolerance,rows=rows,
                 status="measured" if len(paired)==len(rows) else "review_incomplete",
                 scope="Barycentric UV and height on fixed XY probes, nearest encoded RGB texels. "
