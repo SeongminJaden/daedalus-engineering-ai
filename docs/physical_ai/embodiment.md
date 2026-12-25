@@ -5494,3 +5494,7 @@ The [shelf decision](shelf-episode-decision.md) evaluates the three observed des
 ### Radial command transfer
 
 The [radial gain adapter](radial-gain-transfer.md) fits six gains from 12 training labels. All gains equal one. It issues the exact arch control goal and abstains on the shelf request, 32.238 mm beyond radial support. No teacher fallback or plant tracking is evaluated.
+
+### Frozen radial arch execution
+
+The frozen radial adapter now completes all three simulated arch legs from the achieved short-arm handoff, with zero torque clips and sampled structural and clearance gates passing. The original clone abstains on the first request. This is one reused synthetic origin, with no hardware or continuous-clearance validation. See [radial arch execution](radial-arch-execution.md).

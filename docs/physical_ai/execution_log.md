@@ -21073,3 +21073,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - No teacher substitution, plant tracking or physical feasibility assessment was performed. The isotropic assumption admits unobserved directions within the radius interval and does not establish learned generalization.
 - Three focused tests and byte-exact regeneration passed. Archive SHA-256: `789a3ae53e190b01ef31a5f321015b77e3c33a60b2fdf92058781e3756f37973`.
 - No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Frozen radial arch execution
+
+- Replayed the hash-pinned radial adapter from the achieved short-arm arch handoff. Each request uses achieved FK, and position IK plus the same 32 Hz controller carries state across three 0.5 s legs. Failed gates block successors without teacher fallback.
+- The radial branch passed at 3.0, 3.5 and 4.0 s with 0.219530, 0.285801 and 0.398372 mm terminal error. The archived residual passed at 0.219527, 0.285797 and 0.398355 mm. The original clone abstained at the first request.
+- Peak requested torque was 3.501124 N·m with zero clips. Maximum sampled stress and displacement were 91.983 kPa and 0.245985 µm. Minimum sampled nonadjacent stock gap was 51.767498 mm.
+- This is one reused synthetic origin with finite stock samples. Continuous clearance, independent generalization and hardware performance remain unverified.
+- Three focused tests passed, including byte-exact regeneration. Archive SHA-256 `2d0bc0551cb2a6c36594a530a388ab88a611d0af58a342ba76b13527a29e371b`.
+- No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
