@@ -2334,3 +2334,7 @@ The [three-second preparation](shelf-teacher-slow-prefix.md) clears the 4 mm arm
 ### Paired shelf episode export
 
 The [paired shelf episode export](shelf-paired-episodes.md) packages three synthetic design–control episodes from one held-out family. Nine executed phases retain measurements and six blocked phases retain null labels. Teacher commands remain distinct from frozen-policy abstentions. The variants share one evaluation group and cannot be used for training.
+
+### Shelf design decision
+
+The [shelf decision](shelf-episode-decision.md) evaluates the three observed design–control episodes against complete-route gates. None qualifies, so the feasible frontier and selection are empty. Partial demand peaks are retained without inventing successful-route costs.

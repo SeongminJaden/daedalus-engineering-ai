@@ -47,6 +47,8 @@ A [scenario-robust decision screen](docs/physical_ai/joint-demo-duration-scenari
 
 The [common-seed frozen-policy comparison](docs/physical_ai/common-seed-clone-targets.md) tests three independent Cartesian stations on three forearm lengths. The frozen clone abstains on all nine requests outside its training support. The deterministic teacher reaches six goals. Clone endpoint performance remains unassessed because no command was issued.
 
+The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
+
 The [paired shelf export](docs/physical_ai/shelf-paired-episodes.md) binds three synthetic design–control episodes to source hashes, retaining six blocked phases with null labels.
 
 The [slower preparation](docs/physical_ai/shelf-teacher-slow-prefix.md) clears the 4 mm arm’s handoff, but the first shelf movement exceeds the stress limit.

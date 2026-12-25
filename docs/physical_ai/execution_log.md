@@ -21056,3 +21056,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The validator rejects altered sources, split changes, duplicate episodes, fabricated blocked labels and misattributed commands. No new simulation, training or hardware measurement was performed.
 - Thirteen focused and historical tests, byte-exact regeneration and receipt validation passed. Archive SHA-256: `4cf6a4061b5f762ad0e5b0738c769d7eddd673371d2f1ab4687f5fbc9f2a071f`.
 - No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Constrained shelf design decision
+
+- Assessed the three verified paired episodes against static, moving, settling and final tracking gates. No complete route qualified, so the feasible frontier and selection remain empty.
+- The 3.5 mm/2 s route failed at the second site. The 4 mm/2 s route failed preparation, and the 4 mm/3 s route failed first-movement stress after release.
+- The observed windows ended at 3.75, 2.0 and 4.125 s respectively. Their demand peaks cover only executed phases. No successful-route time or objective vector is assigned.
+- The two 2 s options use different selected IK postures. The 4 mm options use different clocks. These data cannot isolate a wall-only effect.
+- Two decision tests and seven export tests passed, along with byte-exact regeneration. Archive SHA-256: `07bf3b3f29f80a0ce4ea36c8f8188d2a1ef9740e857254dbd042bef044957907`.
+- No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
