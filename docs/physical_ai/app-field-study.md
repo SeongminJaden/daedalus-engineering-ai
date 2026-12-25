@@ -1797,3 +1797,15 @@ frame declaration requires independent verification.
 ```sh
 .venv/bin/python -m scripts.compare_app_landmark_repeatability RUN_A.json RUN_B.json
 ```
+
+### Landmark influence
+
+The [synthetic omission control](app-landmark-influence-v1.json) measures
+how removing each anchor changes held-out rigid predictions. A 40 mm
+perturbation raises the full-fit held-out error from 1.225 to 8.930 mm.
+The largest prediction change need not identify the corrupted anchor.
+No anchor is automatically removed and no APP output was measured.
+
+```sh
+.venv/bin/python -m scripts.audit_app_landmark_influence LANDMARKS.json
+```

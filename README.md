@@ -2751,3 +2751,6 @@ The [achieved contact study](docs/physical_ai/bayonet-wall-achieved-contact.md) 
 The [achieved wall decision](docs/physical_ai/bayonet-achieved-wall-choice.md) selects the 4 mm forearm for nominal and governed-overload contact requirements. Neither tested design meets the raw 2 N request.
 
 The [prospective bracket datum](docs/physical_ai/bracket-datum-transfer.md) shows a task-dependent reversal: the selected 4 mm wall fails the torque-clipping gate, while 3.5 mm passes. This is one simulated free-space task.
+
+The [task-conditioned wall selector](cable-guide-wall-selection.md) learns a categorical choice from bayonet and bracket development evidence. On a predeclared cable-guide positioning datum it selects 3.5 mm, which passes with zero torque clips. A contact-only 4 mm choice clips 7/16 commands. This is one synthetic free-space task with design-specific releases; cable handling and hardware remain untested.
+Archive: [paired design evidence](docs/physical_ai/embodiment-cable-guide-wall-selection-v1.json).

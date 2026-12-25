@@ -1,0 +1,205 @@
+{
+  "schema": "daedalus.web_thread_return_clearance_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_thread_return_clearance.v1",
+    "source_sha256": "c3f526c6044b090d411e089e17f886229d0fd17180e5e3aaa3f430428c3c2cd2",
+    "supplied_sha256": "c3f526c6044b090d411e089e17f886229d0fd17180e5e3aaa3f430428c3c2cd2",
+    "gap_screen_mm": 0.01,
+    "scope": "Sampled radial section gaps on one synthetic fastener. No continuous collision, manufacturing qualification or service attribution.",
+    "samples": [
+      {
+        "time": 0.0,
+        "section_y_m": 0.75225,
+        "rays": 24,
+        "source_min_mm": 0.11987137094863609,
+        "supplied_min_mm": 0.11987137094863609,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 0.0,
+        "section_y_m": 0.75675,
+        "rays": 24,
+        "source_min_mm": 0.11987137094846868,
+        "supplied_min_mm": 0.11987137094846868,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 0.25,
+        "section_y_m": 0.75225,
+        "rays": 24,
+        "source_min_mm": 0.11980731291327384,
+        "supplied_min_mm": 0.11980731291327384,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 0.25,
+        "section_y_m": 0.75675,
+        "rays": 24,
+        "source_min_mm": 0.11989634350390195,
+        "supplied_min_mm": 0.11989634350390195,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 0.5,
+        "section_y_m": 0.75225,
+        "rays": 24,
+        "source_min_mm": 0.11990183307311088,
+        "supplied_min_mm": 0.11990183307311088,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 0.5,
+        "section_y_m": 0.75675,
+        "rays": 24,
+        "source_min_mm": 0.11990184916602087,
+        "supplied_min_mm": 0.11990184916602087,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 0.75,
+        "section_y_m": 0.75225,
+        "rays": 24,
+        "source_min_mm": 0.11976585951209255,
+        "supplied_min_mm": 0.11976585951209255,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 0.75,
+        "section_y_m": 0.75675,
+        "rays": 24,
+        "source_min_mm": 0.11990158328618362,
+        "supplied_min_mm": 0.11990158328618362,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 1.0,
+        "section_y_m": 0.75225,
+        "rays": 24,
+        "source_min_mm": 0.11987137094863609,
+        "supplied_min_mm": 0.11987137094863609,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 1.0,
+        "section_y_m": 0.75675,
+        "rays": 24,
+        "source_min_mm": 0.11987137094846868,
+        "supplied_min_mm": 0.11987137094846868,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      }
+    ],
+    "max_gap_error_mm": 0.0,
+    "status": "within_screen"
+  },
+  "frozen_translation": {
+    "schema": "daedalus.web_thread_return_clearance.v1",
+    "source_sha256": "c3f526c6044b090d411e089e17f886229d0fd17180e5e3aaa3f430428c3c2cd2",
+    "supplied_sha256": "f0fc5c016554769530e323767b021179965ab4fee1aed2d4e6b2112ba5dd6d4d",
+    "gap_screen_mm": 0.01,
+    "scope": "Sampled radial section gaps on one synthetic fastener. No continuous collision, manufacturing qualification or service attribution.",
+    "samples": [
+      {
+        "time": 0.0,
+        "section_y_m": 0.75225,
+        "rays": 24,
+        "source_min_mm": 0.11987137094863609,
+        "supplied_min_mm": 0.11987137094863609,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 0.0,
+        "section_y_m": 0.75675,
+        "rays": 24,
+        "source_min_mm": 0.11987137094846868,
+        "supplied_min_mm": 0.11987137094846868,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 0.25,
+        "section_y_m": 0.75225,
+        "rays": 24,
+        "source_min_mm": 0.11980731291327384,
+        "supplied_min_mm": -0.879792357431174,
+        "supplied_negative_samples": 10,
+        "max_gap_error_mm": 0.9996257166122978
+      },
+      {
+        "time": 0.25,
+        "section_y_m": 0.75675,
+        "rays": 24,
+        "source_min_mm": 0.11989634350390195,
+        "supplied_min_mm": -0.8798081270403151,
+        "supplied_negative_samples": 10,
+        "max_gap_error_mm": 0.9997205720648278
+      },
+      {
+        "time": 0.5,
+        "section_y_m": 0.75225,
+        "rays": 24,
+        "source_min_mm": 0.11990183307311088,
+        "supplied_min_mm": -0.8800087362344491,
+        "supplied_negative_samples": 12,
+        "max_gap_error_mm": 0.9999456361706547
+      },
+      {
+        "time": 0.5,
+        "section_y_m": 0.75675,
+        "rays": 24,
+        "source_min_mm": 0.11990184916602087,
+        "supplied_min_mm": -0.8800087362346087,
+        "supplied_negative_samples": 12,
+        "max_gap_error_mm": 0.9999456361706487
+      },
+      {
+        "time": 0.75,
+        "section_y_m": 0.75225,
+        "rays": 24,
+        "source_min_mm": 0.11976585951209255,
+        "supplied_min_mm": -0.8797183618832185,
+        "supplied_negative_samples": 9,
+        "max_gap_error_mm": 0.9997220934748249
+      },
+      {
+        "time": 0.75,
+        "section_y_m": 0.75675,
+        "rays": 24,
+        "source_min_mm": 0.11990158328618362,
+        "supplied_min_mm": -0.8797273277716877,
+        "supplied_negative_samples": 9,
+        "max_gap_error_mm": 0.999698680608203
+      },
+      {
+        "time": 1.0,
+        "section_y_m": 0.75225,
+        "rays": 24,
+        "source_min_mm": 0.11987137094863609,
+        "supplied_min_mm": 0.11987137094863609,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      },
+      {
+        "time": 1.0,
+        "section_y_m": 0.75675,
+        "rays": 24,
+        "source_min_mm": 0.11987137094846868,
+        "supplied_min_mm": 0.11987137094846868,
+        "supplied_negative_samples": 0,
+        "max_gap_error_mm": 0.0
+      }
+    ],
+    "max_gap_error_mm": 0.9999456361706547,
+    "status": "outside_screen"
+  }
+}

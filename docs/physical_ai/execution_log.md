@@ -22372,3 +22372,23 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   remain unverified. No upload, charge or cloud action.
 - Seventeen focused WEB and APP tests passed, followed by five candidate
   and repeatability tests. Three bracket tests passed, including byte reproduction.
+
+## 2026-12-26 KST — Task-conditioned selection and return diagnostics
+
+- The [cable-guide selection](cable-guide-wall-selection.md) fits only
+  bayonet and bracket development evidence. The predeclared positioning
+  datum passes with 3.5 mm, zero clips and 0.298659 mm terminal error.
+  The contact-only 4 mm choice clips 7/16 commands. Both use their own
+  commissioning releases and the frozen synthetic policy. Archive SHA-256
+  `1e56a4ac03c7466853be2dc0eaadb5f91a41abeae4fdd6ab22eb1d0886ddf61c`.
+  This is one simulated positioning datum; cable handling is unassessed.
+- The [WEB thread return control](web-thread-return-clearance-v1.json)
+  detects a 0.999946 mm maximum sampled radial-gap difference when axial
+  motion is frozen. The [APP influence control](app-landmark-influence-v1.json)
+  raises held-out error from 1.225 to 8.930 mm after a 40 mm anchor perturbation.
+  Neither is service output.
+- Official WEB and Desktop guides were reviewed. WEB showed Session Expired;
+  organizer mail search returned no matches. Live jobs, balance and APP
+  approval remain unverified. No upload, charge, APP run or cloud action.
+- Ten focused tests passed, including archive reproduction, missing geometry,
+  degenerate anchor omission and held-out separation.

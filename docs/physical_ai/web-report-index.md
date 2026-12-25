@@ -1182,3 +1182,15 @@ match; live jobs and the quote remain unverified. No submission occurred.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_open_screen_case --output NEW.glb
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compare_web_open_screen_case RETURNED.glb
 ```
+
+### Threaded return clearance
+
+The [local return screen](web-thread-return-clearance-v1.json) compares
+sampled radial gaps at five poses, two planes and 24 rays per plane. The
+identity control matches; freezing axial translation changes a sampled gap by
+up to 0.999946 mm. The screen does not establish continuous collision or
+service behavior. No upload was made.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_return_clearance RETURNED.glb
+```

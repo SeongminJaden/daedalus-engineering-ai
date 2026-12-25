@@ -1,0 +1,85 @@
+{
+  "schema": "daedalus.app_landmark_influence_controls.v1",
+  "identity": {
+    "schema": "daedalus.app_landmark_influence.v1",
+    "input_sha256": "552eaaa839c1d09a9097e4af6b362bba5c58aa857c3b1d410663540653a10b0f",
+    "provenance": {
+      "source_id": "authored-synthetic-registration-001",
+      "permitted_use": "Local evaluation and public examples"
+    },
+    "full_heldout_max_mm": 1.2247448713915916,
+    "omissions": [
+      {
+        "omitted_id": "point-0",
+        "status": "evaluated",
+        "heldout_max_shift_mm": 0.9860132971832797,
+        "heldout_max_error_mm": 0.8975274678557569,
+        "omitted_error_mm": 3.944053188733086
+      },
+      {
+        "omitted_id": "point-1",
+        "status": "evaluated",
+        "heldout_max_shift_mm": 2.5549516194593176,
+        "heldout_max_error_mm": 3.113590282044903,
+        "omitted_error_mm": 10.219806477837267
+      },
+      {
+        "omitted_id": "point-2",
+        "status": "evaluated",
+        "heldout_max_shift_mm": 1.7240134054647611,
+        "heldout_max_error_mm": 2.192157739660983,
+        "omitted_error_mm": 6.896053621859063
+      },
+      {
+        "omitted_id": "point-3",
+        "status": "evaluated",
+        "heldout_max_shift_mm": 1.0929064207170047,
+        "heldout_max_error_mm": 1.5365907428821504,
+        "omitted_error_mm": 4.3716256828680065
+      }
+    ],
+    "largest_shift_id": "point-1",
+    "scope": "Rigid fits omit one anchor at a time. Held-out points never fit the transform. Sensitivity is not proof of a bad correspondence. No anchor is automatically removed."
+  },
+  "shifted_anchor": {
+    "schema": "daedalus.app_landmark_influence.v1",
+    "input_sha256": "7ce167332dbd78572f7816b99a7d62067326b9cec18209b2fecae452defc2864",
+    "provenance": {
+      "source_id": "authored-synthetic-registration-001",
+      "permitted_use": "Local evaluation and public examples"
+    },
+    "full_heldout_max_mm": 8.930061136010343,
+    "omissions": [
+      {
+        "omitted_id": "point-0",
+        "status": "evaluated",
+        "heldout_max_shift_mm": 8.535649152865394,
+        "heldout_max_error_mm": 0.8975274678557569,
+        "omitted_error_mm": 36.88766069141995
+      },
+      {
+        "omitted_id": "point-1",
+        "status": "evaluated",
+        "heldout_max_shift_mm": 22.535216812032786,
+        "heldout_max_error_mm": 24.186651951081508,
+        "omitted_error_mm": 101.16589083824998
+      },
+      {
+        "omitted_id": "point-2",
+        "status": "evaluated",
+        "heldout_max_shift_mm": 5.863701832428389,
+        "heldout_max_error_mm": 13.57277352806661,
+        "omitted_error_mm": 22.024918219894133
+      },
+      {
+        "omitted_id": "point-3",
+        "status": "evaluated",
+        "heldout_max_shift_mm": 4.87619398261766,
+        "heldout_max_error_mm": 13.792271469427206,
+        "omitted_error_mm": 19.081382129196836
+      }
+    ],
+    "largest_shift_id": "point-1",
+    "scope": "Rigid fits omit one anchor at a time. Held-out points never fit the transform. Sensitivity is not proof of a bad correspondence. No anchor is automatically removed."
+  }
+}
