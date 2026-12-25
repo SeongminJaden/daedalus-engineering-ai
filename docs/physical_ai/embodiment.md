@@ -5554,3 +5554,7 @@ The [fifth vertical leg](radial-vertical-fifth-leg.md) passes at 6.25 s with 0.1
 ### Sixth vertical leg
 
 The [sixth vertical leg](radial-vertical-sixth-leg.md) reaches the final registered waypoint at 7.50 s with 0.148 mm error and no clips. Both waypoints pass on the revised clock for one placement. Initial rest was prescribed and clearance was sampled at controller ticks.
+
+### Second vertical placement
+
+The [second vertical placement](radial-vertical-placement-two.md) passes its first conditional leg at 1.25 s with 0.026 mm error and no clips. Static preparation passed 17 samples. The restart is prescribed and five successors remain unassessed. The placements share a template.

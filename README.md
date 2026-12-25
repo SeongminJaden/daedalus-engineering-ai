@@ -63,6 +63,7 @@ The [third vertical leg](docs/physical_ai/radial-vertical-third-leg.md) reaches 
 The [fourth vertical leg](docs/physical_ai/radial-vertical-fourth-leg.md) passes at 5.00 s with 0.151 mm error and no clips. Two subgoals remain unassessed.
 The [fifth vertical leg](docs/physical_ai/radial-vertical-fifth-leg.md) passes at 6.25 s with 0.150 mm error and no clips. One subgoal remains unassessed.
 The [sixth vertical leg](docs/physical_ai/radial-vertical-sixth-leg.md) reaches the final waypoint at 7.50 s with 0.148 mm error. Both waypoints pass for one placement on the revised clock.
+The [second vertical placement](docs/physical_ai/radial-vertical-placement-two.md) passes its first simulated leg at 1.25 s with 0.026 mm error. Five successors remain unassessed.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

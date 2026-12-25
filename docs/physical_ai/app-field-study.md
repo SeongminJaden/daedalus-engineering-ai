@@ -1165,3 +1165,7 @@ The audit counts instantiated triangle primitives in the default glTF scene and 
 The [payload estimate](app-input-payload-v1.json) counts unique packed glTF accessor bytes and assumes one RGBA8 full mip chain per texture entry. The largest combined estimate is 115,461,480 bytes for `surface-768-4096.glb`. The estimate excludes driver allocations, expanded attributes, optimizer working memory, CPU copies and output buffers. It is a payload calculation, not a GPU-memory measurement or evidence that a particular cloud GPU can run the job.
 
 Regenerate with `.venv/bin/python -m scripts.estimate_app_input_payload`. The nine stress inputs must be available locally to reproduce their rows. No APP job was run.
+
+## Guide access — 25 December 2026
+
+The [English desktop guide](https://app.notion.com/p/Getting-started-with-AeroPyle-Desktop-English-42adb5e2c21a814eb812d312ebe06951?pvs=24) specifies Ubuntu 24.04 x86-64, a supported NVIDIA GPU with at least 16 GB VRAM, and APP installation access on the beta account. It states that the installer includes CUDA 12.8. These requirements do not confirm cloud-device eligibility, billing or approval. No installation or APP run was started.

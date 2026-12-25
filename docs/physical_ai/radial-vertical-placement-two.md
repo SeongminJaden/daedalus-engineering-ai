@@ -1,0 +1,9 @@
+# Transfer to the second vertical placement
+
+Use the selected short arm, existing radial policy and fixed 40-tick schedule on the first subgoal of vertical_approach-02. The two placements translate the same template. The start is now (450, 260, 50) mm. The archived four seed vectors, start selector, folded rest, payload and all physical limits are unchanged. Endpoint IK and static gates are evaluated on the actual new task positions. If a start qualifies, screen 17 stationary positions along its preparation connection from folded rest. If that fails, block the task without calling the policy.
+
+Only a passing preparation can supply a prescribed synthetic restart with zero joint velocity and reference equal to the selected IK posture. The unchanged radial gate then uses its FK and the registered first subgoal. Use the same five-seed connection selector and 40-tick execution helper as for the previous placement. Task timing begins after the hypothetical commissioning. The 1.25 s budget differs from the source interpolated first-subgoal time of 0.233333 s. No refitting, fallback, timing search or achieved commissioning is included. Only one leg can run; the remaining five stay unobserved.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_radial_vertical_placement_two`.
+
+Two of four start seeds qualified. The original seed failed clearance and the elbow-reflected seed failed stress. The selector chose wrist_pitch_plus, whose 17 preparation samples passed. From the prescribed restart, the 16.666129 mm policy request lay 1.025677 mm inside support. The carried posture provided the selected first-leg IK seed. The simulated arm passed at 1.25 s with 0.025598 mm tracking error, 3.357707 N·m peak requested torque, 98.795985 kPa peak stress, 0.276417 µm peak displacement and 11.417100 mm minimum sampled nonadjacent gap. There were no clips or travel stops.

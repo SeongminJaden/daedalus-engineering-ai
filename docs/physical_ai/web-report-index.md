@@ -555,3 +555,7 @@ The existing issue-report tab displayed the GRENETA Sign In form. Current issue 
 The [18 December notice](https://greneta.ai/notice/8000000001) says GLB results retain rigs, morph targets and animations, CAD results retain assembly hierarchy, and USD collision-mesh optimization is opt-in. It describes the mesh time estimate as covering the reduction step only. These are vendor statements. The existing preflight and editor reports have no newly verified reply or fix.
 
 When authenticated access returns, check the Jobs step against the displayed reduction estimate and record total wall time separately. For a future USD collision test, record the switch state and compare collision geometry against the source. Avoid repeating completed GLB jobs solely to test the release note. No new submission or quote was verified.
+
+## Guide review — 25 December 2026
+
+The [English WEB guide](https://app.notion.com/p/Getting-started-with-AeroPyle-Web-English-42adb5e2c21a816fb8f3ff74d7171d88?pvs=24) is accessible from the beta guide. It instructs testers to check the Run credit quote, compare source and result counts, surface deviation and QA in Reports, and include environment, steps, expected/actual behavior and a screenshot or error in issue reports. Reports are described as available for server-processed Optimizer jobs. The issue page still displayed Sign In; no new service result or quote was verified.

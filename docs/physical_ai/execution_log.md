@@ -21203,3 +21203,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both registered waypoints were reached in this conditional six-leg simulation. The source final deadline was 1.40 s. Initial rest was prescribed; commissioning, continuous clearance, hardware and the second placement remain unverified.
 - Three focused tests passed, including handoff continuity and byte-exact regeneration. Archive SHA-256 `db3abad3530f0696cae8fa65474f854b66068058363ff90de8206aa6f0a217ad`.
 - The refreshed organizer mail search showed no matches and the issue page displayed Sign In. Current WEB replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Second vertical placement, first leg
+
+- Transferred the same short-arm design, frozen radial policy, payload and 40-tick schedule to vertical_approach-02, a translation of the same template. Two of four start seeds qualified. The selected wrist_pitch_plus passed 17 static preparation samples.
+- From prescribed rest the first leg passed at 1.25 s with 0.025598 mm error, 3.357707 N·m peak requested torque, 98.795985 kPa sampled stress, 0.276417 µm displacement and 11.417100 mm minimum sampled gap. No clips or stops occurred.
+- Five successors and dynamic commissioning remain unassessed. This does not establish independent task-family generalization, continuous clearance or hardware performance.
+- Three focused tests passed, including byte-exact regeneration. Archive SHA-256 `71ddc80a32b15a92ebbd006161eec79a5d4758eebafe8573c90e7792d1bcff5d`.
+- Reviewed the accessible English WEB and APP guides. The organizer mail search showed no matches and the issue page displayed Sign In. Current WEB replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
