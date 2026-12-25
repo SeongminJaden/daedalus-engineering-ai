@@ -18,8 +18,9 @@ def digest(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
-def source_bytes():
-    name = "conveyor-8.glb"
+def source_bytes(name="conveyor-8.glb"):
+    if name not in ("conveyor-4.glb", "conveyor-8.glb", "conveyor-16.glb"):
+        raise ValueError("Unknown conveyor source")
     row = next(r for r in read_pinned("app-input-limits-v1.json")["cases"] if r["file"] == name)
     with zipfile.ZipFile(ROOT / "app-workcell-001.zip") as archive:
         blob = archive.read(name)
@@ -35,10 +36,10 @@ def measure(blob, y):
                 gaps_m=[b[0] - a[1] for a, b in zip(spans, spans[1:])])
 
 
-def compare(output, tolerance_mm):
+def compare(output, tolerance_mm, source_name="conveyor-8.glb"):
     if not math.isfinite(tolerance_mm) or tolerance_mm <= 0:
         raise ValueError("Positive finite tolerance required")
-    source = source_bytes()
+    source = source_bytes(source_name)
     rows = []
     for y in SECTIONS:
         ref, got = measure(source, y), measure(output, y)

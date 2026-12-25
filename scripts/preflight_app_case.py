@@ -7,8 +7,8 @@ from scripts.estimate_app_input_payload import inspect
 from scripts.plan_app_input_controls import plan, read_pinned
 
 
-def preflight(case_id, blob, payload_limit_bytes, completed_sha256=()):
-    proposal = plan(payload_limit_bytes, completed_sha256)
+def preflight(case_id, blob, payload_limit_bytes, completed_sha256=(), attested_sha256=()):
+    proposal = plan(payload_limit_bytes, completed_sha256, attested_sha256)
     cases = [r for r in proposal["rows"] if r["case_id"] == case_id]
     if len(cases) != 1:
         raise ValueError("Unknown or ambiguous APP case")
@@ -35,6 +35,9 @@ if __name__ == "__main__":
     parser.add_argument("glb", type=Path)
     parser.add_argument("--payload-limit-bytes", type=int, required=True)
     parser.add_argument("--completed-sha256", action="append", default=[])
+    parser.add_argument("--verified-completion", type=Path, action="append", default=[])
     args = parser.parse_args()
+    from scripts.bind_app_control_completion import completion
+    attested = [completion(json.loads(path.read_text())) for path in args.verified_completion]
     print(json.dumps(preflight(args.case_id, args.glb.read_bytes(), args.payload_limit_bytes,
-                               args.completed_sha256), indent=2))
+                               args.completed_sha256, attested), indent=2))

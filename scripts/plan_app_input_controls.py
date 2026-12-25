@@ -33,26 +33,30 @@ def read_pinned(name):
     return json.loads(raw)
 
 
-def plan(payload_limit_bytes, completed_sha256=()):
+def plan(payload_limit_bytes, completed_sha256=(), attested_sha256=()):
     if type(payload_limit_bytes) is not int or payload_limit_bytes <= 0:
         raise ValueError("Positive integer payload limit required")
     limits = {r["file"]:r for r in read_pinned("app-input-limits-v1.json")["cases"]}
     payloads = {r["file"]:r for r in read_pinned("app-input-payload-v1.json")["cases"]}
-    completed = set(completed_sha256)
-    if any(not isinstance(s,str) or len(s)!=64 or any(c not in "0123456789abcdef" for c in s) for s in completed):
+    completed, attested = set(completed_sha256), set(attested_sha256)
+    if any(not isinstance(s,str) or len(s)!=64 or any(c not in "0123456789abcdef" for c in s) for s in completed | attested):
         raise ValueError("Expected lowercase SHA-256 digests")
+    known = {r["sha256"] for r in limits.values()}
+    if not attested <= known:
+        raise ValueError("Unknown attested input")
     rows, eligible = [], set()
     for key,name,question in CASES:
         a,b = limits[name],payloads[name]
         if a["status"]!="verified" or a["sha256"]!=b["sha256"]:
             raise ValueError("Unverified or mismatched source")
         prerequisites = REQUIRES.get(key,())
-        status = ("already_declared_complete" if a["sha256"] in completed else
+        status = ("already_attested_complete" if a["sha256"] in attested else
+                  "already_declared_complete" if a["sha256"] in completed else
                   "outside_reference_limits" if not a["below_reference_limits"] else
                   "outside_payload_screen" if b["hypothetical_payload_bytes"] > payload_limit_bytes else
                   "awaiting_prerequisites" if any(p not in eligible for p in prerequisites) else "candidate")
         # A candidate is only proposed. Only an explicitly declared prior completion unlocks a prerequisite.
-        if a["sha256"] in completed:
+        if a["sha256"] in attested:
             eligible.add(key)
         rows.append(dict(case_id=key,file=name,sha256=a["sha256"],question=question,
                          hypothetical_payload_bytes=b["hypothetical_payload_bytes"],status=status,
@@ -67,5 +71,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--payload-limit-bytes",required=True,type=int)
     parser.add_argument("--completed-sha256",action="append",default=[])
+    parser.add_argument("--verified-completion",type=Path,action="append",default=[],
+                        help="Private manually verified APP receipt binding")
     args = parser.parse_args()
-    print(json.dumps(plan(args.payload_limit_bytes,args.completed_sha256),indent=2))
+    from scripts.bind_app_control_completion import completion
+    attested = [completion(json.loads(path.read_text())) for path in args.verified_completion]
+    print(json.dumps(plan(args.payload_limit_bytes,args.completed_sha256,attested),indent=2))

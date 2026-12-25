@@ -21545,3 +21545,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Screened five synthetic WEB camera placements. The centered elevated view blocked all 25 rays; outer offsets exposed eight rays each. No WEB output was evaluated.
 - Added APP post-session receipt review for shutdown, residual resources and duplicate charges. Five synthetic tests passed. No cloud session was launched.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Joint wall and policy choice, evidence binding
+
+- The 3.5 mm wall with the axis adapter was the sole eligible combination on the reused rail task. The original policy abstained on both walls. The 4 mm adapted design passed both marks but exceeded the mass cap by 11.90 g. Each wall used its own commissioning release, with exact command/state matches to archived traces. Three tests passed. SHA-256 `f92f48579ea317e8356548e5104efe4570f35efb793f7416f4bf61379a1845df`.
+- Bound the WEB occlusion packet to its source and result hashes. Added APP source-specific smoke, roller and stress packet controls. Declared completion hashes no longer unlock successors without a manually verified, source-bound receipt and final billing evidence. Synthetic tests only.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

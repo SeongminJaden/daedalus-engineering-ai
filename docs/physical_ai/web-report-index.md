@@ -697,3 +697,14 @@ all 25 rays are blocked by the screen. At either outer placement, eight rays
 remain visible with the screen present, while eight miss the target. These
 five fixed views do not establish continuous visibility or camera mounting
 feasibility. Reproduce with `.venv/bin/python -m scripts.audit_web_camera_placement`.
+
+For a supplied screened-workcell return, the [evidence packet](../../scripts/build_web_occlusion_evidence.py)
+records source-bound ray transitions by view. A loss of visibility or
+occlusion is a local observation requiring review of geometry, animation and
+camera settings. It does not establish a product defect. The
+[receipt binding](../../scripts/bind_beta_evidence_receipt.py) checks the
+packet's input and output hashes against a manually recorded receipt.
+
+```sh
+.venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb
+```

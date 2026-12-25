@@ -9,7 +9,9 @@ def test_dependencies_do_not_treat_proposals_as_completed():
     assert {k for k,r in rows.items() if r["status"]=="candidate"} == {"smoke","stress-base"}
     assert rows["stress-combined"]["status"] == "awaiting_prerequisites"
     done = [rows[k]["sha256"] for k in ("smoke","stress-base")]
-    after = {r["case_id"]:r for r in study.plan(134217728,done)["rows"]}
+    declared = {r["case_id"]:r for r in study.plan(134217728,done)["rows"]}
+    assert declared["thin-wall"]["status"] == "awaiting_prerequisites"
+    after = {r["case_id"]:r for r in study.plan(134217728,attested_sha256=done)["rows"]}
     assert after["thin-wall"]["status"] == after["stress-mesh"]["status"] == "candidate"
     assert after["stress-combined"]["status"] == "awaiting_prerequisites"
     assert not plan["submission_authorized"]

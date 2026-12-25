@@ -2784,3 +2784,7 @@ The [axis adapter](rail-axis-adapter.md) adds 12 reflected synthetic training re
 ### Frozen policy transfer to dowel marks
 
 The [dowel study](dowel-axis-transfer.md) evaluates two ordered marks without fitting. Both policies pass on both drives using the original radial branch. The axial extension is not exercised, so its incremental transfer benefit remains unverified.
+
+### Wall and policy decision
+
+The [paired decision](rail-wall-axis-choice.md) joins each wall’s commissioned state to both frozen policies. The 3.5 mm wall with the axis adapter is the only eligible combination under the example mass cap. This is a reused synthetic task.

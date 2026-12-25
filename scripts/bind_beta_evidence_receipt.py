@@ -25,9 +25,9 @@ def sha(value):
 
 
 def bind(packet, receipt, expected_input_sha256, track):
-    schemas = {"web": "daedalus.web_motion_evidence.v1",
-               "app": "daedalus.app_return_evidence.v1"}
-    if track not in schemas or packet.get("schema") != schemas[track]:
+    schemas = {"web": {"daedalus.web_motion_evidence.v1", "daedalus.web_occlusion_evidence.v1"},
+               "app": {"daedalus.app_return_evidence.v1"}}
+    if track not in schemas or packet.get("schema") not in schemas[track]:
         raise ValueError("Packet track mismatch")
     if receipt.get("schema") != "daedalus.beta_run_receipt.v1":
         raise ValueError("Unsupported receipt schema")
@@ -37,9 +37,14 @@ def bind(packet, receipt, expected_input_sha256, track):
         raise ValueError("Missing run ID")
     if sha(receipt.get("input_sha256")) != sha(expected_input_sha256):
         raise ValueError("Input hash mismatch")
+    if packet.get("schema") == "daedalus.web_occlusion_evidence.v1":
+        if sha(packet.get("input_sha256")) != sha(expected_input_sha256):
+            raise ValueError("Packet input hash mismatch")
     if sha(receipt.get("output_sha256")) != sha(packet.get("supplied_sha256")):
         raise ValueError("Output hash mismatch")
     blockers = []
+    if isinstance(packet.get("measurement"), dict) and packet["measurement"].get("status") == "unresolved":
+        blockers.append("local_measurement_unresolved")
     if receipt.get("status") != "completed":
         blockers.append("completion_unverified")
     for field in ("build", "preset", "receipt_reference"):
