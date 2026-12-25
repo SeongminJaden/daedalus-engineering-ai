@@ -823,3 +823,5 @@ These are synthetic diagnostic controls, not WEB output. Regenerate with
 `.venv/bin/python -m pytest -q tests/test_audit_web_screen_control_matrix.py`.
 
 The [motion packet builder](web-workcell-motion-followup.md#single-file-preparation) verifies a single animated candidate against pinned source and available historical fingerprints. Live job novelty and service animation support remain unverified. No upload was made.
+
+[Single-channel controls](web-single-pin-channel-control-v1.json) isolate loss of either synthetic pin translation. The dropped channel has 30 mm maximum error while the other remains exact. These are local controls, with no new WEB job or issue.

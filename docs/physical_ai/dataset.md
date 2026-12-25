@@ -2674,3 +2674,7 @@ The [loaded commissioning study](rivet-loaded-commission.md) carries each wallâ€
 ### Wall gauge and mass feasibility
 
 The [gauge decision](rivet-gauge-choice.md) computes a 4.099 mm mass-only ceiling for the modeled section. The 4.5 mm blank exceeds 0.360 kg. The development-selected 4.0 mm wall still misses the reused rivet stress budget. A different section or mass distribution requires a new evaluation.
+
+### Equal-mass section comparison
+
+The [section study](rivet-aspect-choice.md) compares three 4 mm hollow sections at equal mass on matched stationary latch and clip postures. The 40 Ã— 80 mm section minimizes peak stress. The reused 150 g rivet route remains above the design budget. Alternative sections have no dynamic qualification.

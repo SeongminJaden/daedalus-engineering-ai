@@ -1,0 +1,97 @@
+{
+  "controls": {
+    "drop_pin-00-0": {
+      "sha256": "17ac30f8a2c679c2973b18ed695916bd8ffae002e03f95756cc8400e54b8d925",
+      "timing": {
+        "intervals_s": {
+          "pin-00-0": [],
+          "pin-01-0": [
+            [
+              0.3750000027939678,
+              0.8749999972060323
+            ]
+          ]
+        },
+        "overlap_s": 0,
+        "second_minus_first_start_s": null
+      },
+      "tracks": {
+        "pin-00-0": {
+          "max_error_mm": 29.999999329447746,
+          "status": "static_without_channel",
+          "worst_time_s": 0.25
+        },
+        "pin-01-0": {
+          "max_error_mm": 0.0,
+          "status": "channel_present",
+          "worst_time_s": 0.0
+        }
+      }
+    },
+    "drop_pin-01-0": {
+      "sha256": "6271f873d10e1ff3f836a4f6e7cfc9d07dd33025160218fc46182051b52397c1",
+      "timing": {
+        "intervals_s": {
+          "pin-00-0": [
+            [
+              0.12500000279396778,
+              0.6249999972060323
+            ]
+          ],
+          "pin-01-0": []
+        },
+        "overlap_s": 0,
+        "second_minus_first_start_s": null
+      },
+      "tracks": {
+        "pin-00-0": {
+          "max_error_mm": 0.0,
+          "status": "channel_present",
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "max_error_mm": 29.999999329447746,
+          "status": "static_without_channel",
+          "worst_time_s": 0.5
+        }
+      }
+    },
+    "identity": {
+      "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "timing": {
+        "intervals_s": {
+          "pin-00-0": [
+            [
+              0.12500000279396778,
+              0.6249999972060323
+            ]
+          ],
+          "pin-01-0": [
+            [
+              0.3750000027939678,
+              0.8749999972060323
+            ]
+          ]
+        },
+        "overlap_s": 0.2499999944120645,
+        "second_minus_first_start_s": 0.25
+      },
+      "tracks": {
+        "pin-00-0": {
+          "max_error_mm": 0.0,
+          "status": "channel_present",
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "max_error_mm": 0.0,
+          "status": "channel_present",
+          "worst_time_s": 0.0
+        }
+      }
+    }
+  },
+  "schema": "daedalus.web_single_pin_channel_control.v1",
+  "scope": "Local removal of one translation channel at a time. Geometry bytes and the other channel are retained. The lift threshold is illustrative. No service output, contact or rendered detection is assessed.",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "threshold_mm": 15
+}

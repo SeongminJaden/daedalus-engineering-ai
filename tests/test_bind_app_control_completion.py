@@ -87,3 +87,36 @@ def test_manual_pass_cannot_override_failed_local_measurement(failure):
     record["packet"]["measurement"].update(failure)
     with pytest.raises(ValueError, match="local screen"):
         completion(record)
+
+
+def test_stress_nested_failures_cannot_unlock_successors():
+    from copy import deepcopy
+    from scripts.bind_app_control_completion import stress_contradicted
+
+    a, b = "a"*64, "b"*64
+    measurement = dict(source_sha256=a, supplied_sha256=b,
+                       texture=dict(pixels_above_tolerance=0),
+                       geometry=dict(sha256=b, probes=289, missing=0, ambiguous=0,
+                                     source_comparison=dict(source_sha256=a, paired=289)))
+    assert not stress_contradicted(measurement)
+    for section, key, value in (("texture", "pixels_above_tolerance", 1),
+                                ("geometry", "missing", 1),
+                                ("geometry", "ambiguous", 1),
+                                ("geometry", "sha256", "c"*64)):
+        changed = deepcopy(measurement)
+        changed[section][key] = value
+        assert stress_contradicted(changed)
+    changed = deepcopy(measurement)
+    changed["geometry"]["source_comparison"]["paired"] = 288
+    assert stress_contradicted(changed)
+
+
+def test_stress_texture_requires_measured_complete_zero_exceedances():
+    from scripts.bind_app_control_completion import stress_contradicted
+
+    m = dict(schema="daedalus.app_texture_minification_return.v1", status="measured",
+             pixels_above_tolerance=0)
+    assert not stress_contradicted(m)
+    assert stress_contradicted(dict(m, pixels_above_tolerance=3))
+    assert stress_contradicted(dict(m, status="unresolved"))
+    assert stress_contradicted(dict(schema=m["schema"], status="measured"))

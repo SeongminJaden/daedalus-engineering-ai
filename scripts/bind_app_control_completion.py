@@ -20,6 +20,31 @@ def contradicted(measurement):
     return False
 
 
+def stress_contradicted(measurement):
+    """Require complete sampled geometry and no out-of-tolerance texture pixels."""
+    texture = measurement.get("texture", measurement)
+    geometry = measurement.get("geometry")
+    if not isinstance(texture, dict) or contradicted(texture):
+        return True
+    pixels = texture.get("pixels_above_tolerance")
+    if type(pixels) is not int or pixels != 0:
+        return True
+    # The texture-only comparator has no geometry screen.
+    if measurement.get("schema") == "daedalus.app_texture_minification_return.v1":
+        return texture.get("status") != "measured"
+    if not isinstance(geometry, dict):
+        return True
+    probes = geometry.get("probes")
+    comparison = geometry.get("source_comparison")
+    if not isinstance(comparison, dict):
+        return True
+    paired = comparison.get("paired")
+    return (type(probes) is not int or probes <= 0 or paired != probes
+            or geometry.get("sha256") != measurement.get("supplied_sha256")
+            or comparison.get("source_sha256") != measurement.get("source_sha256")
+            or geometry.get("missing") != 0 or geometry.get("ambiguous") != 0)
+
+
 def completion(record):
     if (record.get("manual_receipt_verified") is not True
             or record.get("billing_final_verified") is not True
@@ -35,6 +60,11 @@ def completion(record):
         raise ValueError("APP measurement source or output mismatch")
     if contradicted(measurement):
         raise ValueError("APP measurement failed the local screen")
+    stress_schema = measurement.get("schema") in {
+        "daedalus.app_stress_control.v1", "daedalus.app_texture_minification_return.v1"}
+    if (str(packet.get("case_id", "")).startswith("stress-") or stress_schema):
+        if stress_contradicted(measurement):
+            raise ValueError("APP stress measurement failed or lacks local screen evidence")
     result = bind(packet, receipt, record["input_sha256"], "app")
     if result["status"] != "fields_match":
         raise ValueError("APP evidence binding requires review")
