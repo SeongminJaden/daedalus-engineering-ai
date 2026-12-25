@@ -35,8 +35,8 @@ def packet(case, blob, tolerance):
         raise ValueError("Unknown APP case")
     compare, unit = CASES[case]
     if unit == "encoded_rgb_levels":
-        if type(tolerance) is not int:
-            raise ValueError("Color tolerance must be an integer RGB level")
+        if type(tolerance) is not int or not 0 <= tolerance <= 255:
+            raise ValueError("Color tolerance must be an integer RGB level in 0–255")
     result = compare(blob, tolerance)
     return dict(schema="daedalus.app_return_evidence.v1", case_id=case,
                 tolerance_unit=unit, tolerance=tolerance,
@@ -45,13 +45,22 @@ def packet(case, blob, tolerance):
                 scope="Local file measurements only. Host approval, build, preset and service receipt remain unverified.")
 
 
+def cli_tolerance(case, value):
+    if CASES[case][1] == "encoded_rgb_levels":
+        if not value.is_integer():
+            raise ValueError("Color tolerance must be an integer RGB level")
+        return int(value)
+    return value
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("case", choices=CASES)
     p.add_argument("candidate", type=Path)
     p.add_argument("--tolerance", required=True, type=float)
     args = p.parse_args()
-    tol = args.tolerance
-    if args.case in ("color", "stress-texture") and tol.is_integer():
-        tol = int(tol)
+    try:
+        tol = cli_tolerance(args.case, args.tolerance)
+    except ValueError as exc:
+        p.error(str(exc))
     print(json.dumps(packet(args.case, args.candidate.read_bytes(), tol), indent=2, allow_nan=False))

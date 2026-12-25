@@ -53,3 +53,16 @@ def test_real_omission_packet_keeps_geometry_and_motion_separate():
     assert dict(view="elevated",mechanism="source_occlusion_lost",rays=25) in report["observations"]
     assert report["diagnostics"]["screen_name_resolved"] is False
     assert all(v == 0 for v in report["diagnostics"]["pin_motion_error_mm"].values())
+
+
+def test_clearance_is_optional_and_bound_to_same_assets(monkeypatch):
+    a, b = "a"*64, "b"*64
+    monkeypatch.setattr("scripts.build_web_occlusion_evidence.compare",
+                        lambda blob:dict(source_sha256=a,supplied_sha256=b,status="measured",rows=[]))
+    clearance = dict(source_sha256=a, supplied_sha256=b, status="unresolved", rows=[])
+    monkeypatch.setattr("scripts.audit_web_screen_clearance.compare", lambda blob: clearance)
+    assert "screen_clearance" not in packet(b"synthetic")
+    assert packet(b"synthetic", include_clearance=True)["screen_clearance"]["status"] == "unresolved"
+    clearance["supplied_sha256"] = "c"*64
+    with pytest.raises(ValueError, match="Clearance measurement"):
+        packet(b"synthetic", include_clearance=True)

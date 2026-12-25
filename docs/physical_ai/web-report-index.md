@@ -728,3 +728,9 @@ containment.
 ```sh
 .venv/bin/python -m scripts.audit_web_screen_clearance RETURNED.glb
 ```
+
+The occlusion packet accepts `--clearance` to include the sampled screen-to-pin surface distances. The packet rejects measurements bound to different assets. Missing screen identity remains unresolved.
+
+```sh
+.venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --diagnose --clearance
+```

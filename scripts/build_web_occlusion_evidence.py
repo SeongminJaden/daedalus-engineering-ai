@@ -56,7 +56,7 @@ def diagnose(blob, measurement):
                       "screen; matching bounds do not prove matching surfaces or identify cause.")
 
 
-def packet(blob, include_diagnostics=False):
+def packet(blob, include_diagnostics=False, include_clearance=False):
     result = compare(blob)
     report = dict(schema="daedalus.web_occlusion_evidence.v1",
                   input_sha256=result["source_sha256"], supplied_sha256=result["supplied_sha256"],
@@ -66,6 +66,13 @@ def packet(blob, include_diagnostics=False):
                         "receipt before making a product issue claim.")
     if include_diagnostics:
         report["diagnostics"] = diagnose(blob, result)
+    if include_clearance:
+        from scripts.audit_web_screen_clearance import compare as compare_clearance
+        clearance = compare_clearance(blob)
+        if (clearance["source_sha256"] != result["source_sha256"]
+                or clearance["supplied_sha256"] != result["supplied_sha256"]):
+            raise ValueError("Clearance measurement does not match source or return")
+        report["screen_clearance"] = clearance
     return report
 
 
@@ -73,5 +80,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("candidate", type=Path)
     p.add_argument("--diagnose", action="store_true", help="Compare named screen bounds and pin motion")
+    p.add_argument("--clearance", action="store_true", help="Measure sampled screen-to-pin surface gaps")
     args = p.parse_args()
-    print(json.dumps(packet(args.candidate.read_bytes(), args.diagnose), indent=2, allow_nan=False))
+    print(json.dumps(packet(args.candidate.read_bytes(), args.diagnose, args.clearance), indent=2, allow_nan=False))

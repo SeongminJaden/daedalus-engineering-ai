@@ -1294,3 +1294,5 @@ manual review and never authorizes provisioning.
 .venv/bin/python -m scripts.check_app_host_evidence PRIVATE_HOST_RECORD.json --as-of 2026-12-25T20:30:00+09:00
 .venv/bin/python -m pytest -q tests/test_check_app_host_evidence.py
 ```
+
+The APP return packet converts integer-valued RGB tolerances to integers for every stress case. Fractional RGB tolerances are rejected. Section tolerances retain fractional millimetres. This corrects the local CLI contract and does not establish any APP result.

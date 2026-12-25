@@ -96,6 +96,8 @@ The [axial registration probe](docs/physical_ai/axial-registration-probe.md) fou
 
 The [TCP spring contact study](docs/physical_ai/tcp-spring-contact.md) compares two forearm designs in a passive, local impact model. Both remain below the illustrative force cap.
 
+The [contact control study](docs/physical_ai/tcp-contact-control.md) compares direct and guarded feedback for two walls. Both meet the nominal request in a scalar model. The guarded overload stays below the cap by reducing the target, and misses the original request. Joint-level and hardware validation remain open.
+
 The [connector payload study](docs/physical_ai/connector-payload.md) compares 125 g and 150 g from fixed commissioning releases. Both drives pass the three 150 g replays, with a minimum sampled stress margin of 2.45 kPa.
 
 The [connector supervisor evaluation](docs/physical_ai/connector-supervisor.md) covers a new synthetic family. Both drives achieved 3/3 with supervision, 2/3 with the octant policy and 1/3 with the baseline.

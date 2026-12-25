@@ -21564,3 +21564,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Compared 3.5 and 4.0 mm forearms at the same posture using a local frictionless spring impact model. Effective masses were 0.34681 and 0.34833 kg. Peak reactions were 0.70669 and 0.70824 N at 30 mm/s and 1600 N/m. Both passed the illustrative 1.5 N cap. The model freezes geometry and assumes gravity balance and free joints. Closed-loop contact remains unassessed. Three tests passed. SHA-256 `eda48a75bf19c55628eec41213acb2f30a356079fe537a3fbb6bfb8330275602`.
 - Added exact triangle-surface gap comparisons for the synthetic screened workcell at five poses. The minimum sampled source gap was 32.675 mm. Three tests passed. No WEB return or continuous clearance was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Force feedback and evidence packet checks
+
+- Compared direct and guarded force feedback at two wall masses. Both met the 0.75 N request. At 2 N, direct peaks were 2.3620 and 2.3640 N. Guarded peaks were 1.4380 and 1.4394 N, with the original requests unmet. A high-speed control still tripped. This is a fixed-posture scalar simulation. Three tests passed. SHA-256 `5496b66401982824866bc70a019e9f290b9cf65bd3476ba03972dfbdcfa5c63d`.
+- Added optional hash-bound screen clearance to the WEB occlusion packet and corrected integer RGB tolerance handling for all APP stress CLI cases. Nineteen focused tests passed across the three changes. No service return was evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

@@ -5754,3 +5754,7 @@ The [targeted probe](axial-registration-probe.md) fixes two marks from the AK10 
 ### Passive TCP spring contact
 
 The [contact model](tcp-spring-contact.md) computes normal effective mass and ideal spring impact at a shared posture for two designs. The 30 mm/s probe stays below the illustrative 1.5 N cap. Closed-loop contact and hardware remain unassessed.
+
+### Sampled force feedback
+
+The [contact control study](tcp-contact-control.md) compares direct and guarded normal-force feedback for two walls. Both meet the 0.75 N request in the scalar model. The guarded 2 N request stays below the force cap by limiting the target to 1.2 N, so the original request fails. Joint-level and hardware validation remain open.
