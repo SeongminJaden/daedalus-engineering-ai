@@ -21171,3 +21171,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Four successors remain unassessed. No achieved commissioning handoff, swept clearance or hardware evidence is available.
 - Three focused tests passed, including handoff continuity and byte-exact regeneration. Archive SHA-256 `21ac66f6fa4a211f8676b2bca194b681e494fddf572928d74041719117dd2963`.
 - The refreshed organizer mail search showed no matching messages. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — First vertical waypoint reached
+
+- Continued from the second leg's achieved positions, velocities and reference. The frozen policy issued the third subgoal 0.962452 mm inside its support boundary. Two of five candidate connections passed the sampled screen; the carried seed was selected.
+- The third 40-tick leg reached the first registered waypoint at 3.75 s with 0.149215 mm error. Peak requested torque was 3.423242 N·m, sampled stress 87.794559 kPa, displacement 0.238811 µm and minimum sampled stock gap 55.554998 mm. No clips or travel stops occurred.
+- The source waypoint time was 0.70 s. The initial rest was prescribed, and three successors remain unassessed. No commissioning handoff, continuous clearance or hardware evidence is established.
+- Three focused tests passed, including handoff continuity, abstention handling and byte-exact regeneration. Archive SHA-256 `b212c5d4ec6330733459f89e17fa9f2c28dcce62c058190dc654e6a256bf1692`.
+- The refreshed organizer mail search showed no matches. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.

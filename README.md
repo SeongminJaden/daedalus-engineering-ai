@@ -59,6 +59,7 @@ The [timed vertical connection](docs/physical_ai/radial-vertical-timed-connectio
 The [vertical retiming study](docs/physical_ai/radial-vertical-retiming.md) eliminates clipping at 0.50 and 0.75 s. The longest trial still misses tracking and stress limits, leaving no passing duration.
 The [extended timing study](docs/physical_ai/radial-vertical-extended.md) finds a passing first vertical leg at 1.25 s with 0.934 mm error and 97.003 kPa stress. It uses a prescribed rest state and leaves successors unassessed.
 The [second vertical leg](docs/physical_ai/radial-vertical-second-leg.md) passes from the first leg’s achieved state at 2.50 s, with 0.143 mm error and no torque clips. Four successors remain unassessed.
+The [third vertical leg](docs/physical_ai/radial-vertical-third-leg.md) reaches the first registered waypoint at 3.75 s with 0.149 mm error. Three successors remain unassessed.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

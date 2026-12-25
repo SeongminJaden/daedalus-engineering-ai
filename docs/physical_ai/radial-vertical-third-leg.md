@@ -1,0 +1,9 @@
+# Carrying the vertical route to its first registered waypoint
+
+The third subgoal completes the first 50 mm waypoint interval in the authored Cartesian reference. The evaluator reconstructs a frozen radial-policy request from FK of the previous achieved terminal joint state. Joint position, velocity, and the preceding terminal joint reference carry across the 2.50 s boundary. The initial leg of this simulated prefix began from prescribed synthetic rest.
+
+The carried posture and the four registered seeds are assessed by the same IK and static checks as leg two. A passing endpoint must have a passing 17-position joint-linear screen from the achieved start; select the smallest joint-vector change, then seed name. An issued and selected command receives one 40-tick budget, ending at 3.75 s from synthetic task start. The source waypoint time is 0.70 s; the original eight-tick-per-subgoal schedule used 0.75 s. The controller and midpoint plant remain at 32 and 256 Hz, with gains 36/12 and the 125 g payload. No fitting, teacher fallback, new seed or duration search occurs. The remaining three subgoals receive no execution. Stock checks apply at sampled controller ticks only.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_radial_vertical_third_leg`.
+
+The 16.729354 mm request lay 0.962452 mm inside the support boundary. Two of five candidates passed their endpoint and connection screens; the carried-state seed was selected. The simulated arm reached the waypoint with 0.149215 mm error, 3.423242 N·m peak requested torque, 87.794559 kPa peak stress and 0.238811 µm peak displacement. No clip or travel stop occurred. The minimum sampled gap was 55.554998 mm. The first registered waypoint therefore passed only at the revised deadline. The second waypoint remains unassessed.
