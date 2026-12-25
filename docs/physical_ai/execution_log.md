@@ -21809,3 +21809,30 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   Sign In and organizer search returned no matches. Live balance and APP
   host approval remain unverified. No upload, charge, cloud action or APP
   run was initiated.
+
+## 2026-12-26 KST — Five-family selection and capture/resource returns
+
+- The [five-family evaluation](five-family-drive-folds.md) adds locking collar
+  to the development/held-out folds. AK80/adapted passes five of five held-out
+  families at registered and 1.20 kg limits. At 3.50 N·m the collar-held-out
+  choice AK10 fails its second mark at 3.515254 N·m. The other four folds
+  abstain. The 87 kPa and 3.20 N·m scenarios abstain in all folds. Three
+  tests passed, including byte regeneration and held-out perturbation.
+  Archive SHA-256 `bb8fb67439aa3348f463905b5e664e00e063192b3a2f314a1cba2ebd44f4da3d`.
+  This retrospective analysis shares commissioning history and adds no
+  simulation or fitting.
+- The [WEB capture controls](web-capture-return-controls-v1.json) preserve
+  five qualifying two-pin times for identity and lose all five after dropping
+  the second channel. The optional packet binds the result to source and
+  output. This is a local opaque-ray test.
+- The [APP resource controls](app-return-resource-controls-v1.json) separate
+  triangle, texture, file and hypothetical payload ratios. The optional
+  packet records local proxies only. No GPU memory or service cost was
+  measured.
+- Separate WEB and Desktop guides were reviewed. The issue page displayed
+  Sign In and organizer search returned no matches. Live balance and APP
+  host approval remain unverified. No upload, charge, cloud action or APP
+  run was initiated.
+- Thirty-four focused tests passed. The generated site matches the roadmap.
+  A synthetic identity motion packet also passed source/output binding with
+  capture enabled. Receipt authenticity and service output remain unverified.

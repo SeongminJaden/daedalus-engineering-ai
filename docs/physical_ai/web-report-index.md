@@ -857,3 +857,8 @@ does not establish mesh fidelity or service playback.
 [Keyframe-aware clip controls](web-thread-keyframe-controls-v1.json) expose a
 30° transient missed by nine uniform samples. This local screen checks
 source and supplied key times and interval midpoints.
+
+[Capture readiness controls](web-capture-return-controls-v1.json) compare
+the joint two-pin capture times in the high-detail workcell. Removing the
+second motion channel loses all five qualifying source times in the elevated
+view. The optional motion packet binds this local screen to the returned file.

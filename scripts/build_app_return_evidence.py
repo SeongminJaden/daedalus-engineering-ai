@@ -38,7 +38,7 @@ STRESS_SOURCES = {
 }
 
 
-def packet(case, blob, tolerance, texture_registration=False, surface_topology=False):
+def packet(case, blob, tolerance, texture_registration=False, surface_topology=False, resource_profile=False):
     if case not in CASES:
         raise ValueError("Unknown APP case")
     compare, unit = CASES[case]
@@ -49,6 +49,8 @@ def packet(case, blob, tolerance, texture_registration=False, surface_topology=F
         raise ValueError("Texture registration requires a stress case")
     if surface_topology and case not in STRESS_SOURCES:
         raise ValueError("Surface topology requires a stress case")
+    if resource_profile and case not in STRESS_SOURCES:
+        raise ValueError("Resource profile requires a stress case")
     result = compare(blob, tolerance)
     report = dict(schema="daedalus.app_return_evidence.v1", case_id=case,
                 tolerance_unit=unit, tolerance=tolerance,
@@ -67,6 +69,9 @@ def packet(case, blob, tolerance, texture_registration=False, surface_topology=F
         from scripts.audit_app_boundary_registration import compare as compare_boundary
         report["surface_topology"] = compare_topology(STRESS_SOURCES[case], blob)
         report["boundary_registration"] = compare_boundary(STRESS_SOURCES[case], blob)
+    if resource_profile:
+        from scripts.audit_app_return_resources import compare as compare_resources
+        report["resource_profile"] = compare_resources(STRESS_SOURCES[case], blob)
     return report
 
 
@@ -87,10 +92,11 @@ if __name__ == "__main__":
                    help="Add a spatial UV and RGB screen for stress cases")
     p.add_argument("--surface-topology", action="store_true",
                    help="Add welded topology and spatial boundary screens for stress cases")
+    p.add_argument("--resource-profile", action="store_true", help="Add local resource proxies for stress cases")
     args = p.parse_args()
     try:
         tol = cli_tolerance(args.case, args.tolerance)
     except ValueError as exc:
         p.error(str(exc))
     print(json.dumps(packet(args.case, args.candidate.read_bytes(), tol, args.texture_registration,
-                            args.surface_topology), indent=2, allow_nan=False))
+                            args.surface_topology, args.resource_profile), indent=2, allow_nan=False))

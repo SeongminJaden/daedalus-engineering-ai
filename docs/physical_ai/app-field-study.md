@@ -1483,3 +1483,19 @@ establish continuous surface fidelity.
 .venv/bin/python -m scripts.audit_app_boundary_registration
 .venv/bin/python -m scripts.build_app_return_evidence stress-base RETURNED.glb --tolerance 2 --texture-registration --surface-topology
 ```
+
+### Return resource proxies
+
+The [resource controls](app-return-resource-controls-v1.json) separate file
+bytes, instantiated triangles, texture pixels and hypothetical packed
+accessor plus RGBA8 mip payload. Comparing the high-detail source with the
+low-detail control retains 2.78% of triangles. Comparing the high-texture
+source with the low-texture control retains 1.56% of texture pixels while
+keeping the triangle count. File-size ratios differ from payload ratios.
+These are local comparisons between authored inputs. They do not measure
+APP runtime, GPU memory, cost or geometric fidelity.
+
+```sh
+.venv/bin/python -m scripts.audit_app_return_resources --source surface-768-512.glb RETURNED.glb
+.venv/bin/python -m scripts.build_app_return_evidence stress-mesh RETURNED.glb --tolerance 2 --resource-profile
+```

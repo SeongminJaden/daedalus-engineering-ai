@@ -35,3 +35,17 @@ def test_optional_visibility_is_bound_to_supplied_blob(monkeypatch):
     assert not calls
     assert packet(animated, .1, 1., lift_visibility=True)["lift_visibility"]["status"] == "test"
     assert calls == [animated]
+
+
+def test_optional_capture_uses_supplied_blob(monkeypatch):
+    import scripts.audit_web_capture_return as capture
+
+    animated, _ = build()
+    calls = []
+    def stub(blob):
+        calls.append(blob)
+        return {"status": "test"}
+    monkeypatch.setattr(capture, "compare", stub)
+    assert "capture" not in packet(animated, .1, 1.)
+    assert packet(animated, .1, 1., capture=True)["capture"]["status"] == "test"
+    assert calls == [animated]

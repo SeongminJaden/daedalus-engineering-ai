@@ -1,0 +1,447 @@
+{
+  "schema": "daedalus.web_capture_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_capture_return.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "view": "elevated",
+    "times_s": [
+      0.25,
+      0.28125,
+      0.3125,
+      0.34375,
+      0.375,
+      0.40625,
+      0.4375,
+      0.46875,
+      0.5
+    ],
+    "criteria": {
+      "min_visible_rays": 15,
+      "grid_rays": 25,
+      "min_displacement_mm": 10
+    },
+    "scope": "Fixed source-projected rays and root displacement at discrete times. Opaque triangles only. No rendered detection, continuous exposure or service result.",
+    "status": "measured",
+    "rows": [
+      {
+        "time_s": 0.25,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.25,
+        "node": "pin-01-0",
+        "source_visible": 0,
+        "supplied_visible": 0,
+        "source_displacement_mm": 0.0,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": false,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.28125,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.28125,
+        "node": "pin-01-0",
+        "source_visible": 5,
+        "supplied_visible": 5,
+        "source_displacement_mm": 3.7499999161809683,
+        "supplied_displacement_mm": 3.7499999161809683,
+        "source_ready": false,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.3125,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.3125,
+        "node": "pin-01-0",
+        "source_visible": 10,
+        "supplied_visible": 10,
+        "source_displacement_mm": 7.499999832361937,
+        "supplied_displacement_mm": 7.499999832361937,
+        "source_ready": false,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.34375,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.34375,
+        "node": "pin-01-0",
+        "source_visible": 10,
+        "supplied_visible": 10,
+        "source_displacement_mm": 11.249999748542905,
+        "supplied_displacement_mm": 11.249999748542905,
+        "source_ready": false,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.375,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.375,
+        "node": "pin-01-0",
+        "source_visible": 15,
+        "supplied_visible": 15,
+        "source_displacement_mm": 14.999999664723873,
+        "supplied_displacement_mm": 14.999999664723873,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.40625,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.40625,
+        "node": "pin-01-0",
+        "source_visible": 20,
+        "supplied_visible": 20,
+        "source_displacement_mm": 18.74999958090484,
+        "supplied_displacement_mm": 18.74999958090484,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.4375,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.4375,
+        "node": "pin-01-0",
+        "source_visible": 20,
+        "supplied_visible": 20,
+        "source_displacement_mm": 22.49999949708581,
+        "supplied_displacement_mm": 22.49999949708581,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.46875,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.46875,
+        "node": "pin-01-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 26.249999413266778,
+        "supplied_displacement_mm": 26.249999413266778,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.5,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.5,
+        "node": "pin-01-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      }
+    ],
+    "source_ready_times_s": [
+      0.375,
+      0.40625,
+      0.4375,
+      0.46875,
+      0.5
+    ],
+    "supplied_ready_times_s": [
+      0.375,
+      0.40625,
+      0.4375,
+      0.46875,
+      0.5
+    ],
+    "lost_times_s": [],
+    "added_times_s": []
+  },
+  "dropped_second_pin": {
+    "schema": "daedalus.web_capture_return.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "6271f873d10e1ff3f836a4f6e7cfc9d07dd33025160218fc46182051b52397c1",
+    "view": "elevated",
+    "times_s": [
+      0.25,
+      0.28125,
+      0.3125,
+      0.34375,
+      0.375,
+      0.40625,
+      0.4375,
+      0.46875,
+      0.5
+    ],
+    "criteria": {
+      "min_visible_rays": 15,
+      "grid_rays": 25,
+      "min_displacement_mm": 10
+    },
+    "scope": "Fixed source-projected rays and root displacement at discrete times. Opaque triangles only. No rendered detection, continuous exposure or service result.",
+    "status": "measured",
+    "rows": [
+      {
+        "time_s": 0.25,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.25,
+        "node": "pin-01-0",
+        "source_visible": 0,
+        "supplied_visible": 0,
+        "source_displacement_mm": 0.0,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": false,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.28125,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.28125,
+        "node": "pin-01-0",
+        "source_visible": 5,
+        "supplied_visible": 0,
+        "source_displacement_mm": 3.7499999161809683,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": false,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.3125,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.3125,
+        "node": "pin-01-0",
+        "source_visible": 10,
+        "supplied_visible": 3,
+        "source_displacement_mm": 7.499999832361937,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": false,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.34375,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.34375,
+        "node": "pin-01-0",
+        "source_visible": 10,
+        "supplied_visible": 0,
+        "source_displacement_mm": 11.249999748542905,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": false,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.375,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.375,
+        "node": "pin-01-0",
+        "source_visible": 15,
+        "supplied_visible": 0,
+        "source_displacement_mm": 14.999999664723873,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": true,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.40625,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.40625,
+        "node": "pin-01-0",
+        "source_visible": 20,
+        "supplied_visible": 1,
+        "source_displacement_mm": 18.74999958090484,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": true,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.4375,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.4375,
+        "node": "pin-01-0",
+        "source_visible": 20,
+        "supplied_visible": 0,
+        "source_displacement_mm": 22.49999949708581,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": true,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.46875,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.46875,
+        "node": "pin-01-0",
+        "source_visible": 25,
+        "supplied_visible": 0,
+        "source_displacement_mm": 26.249999413266778,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": true,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.5,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.5,
+        "node": "pin-01-0",
+        "source_visible": 25,
+        "supplied_visible": 0,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": true,
+        "supplied_ready": false
+      }
+    ],
+    "source_ready_times_s": [
+      0.375,
+      0.40625,
+      0.4375,
+      0.46875,
+      0.5
+    ],
+    "supplied_ready_times_s": [],
+    "lost_times_s": [
+      0.375,
+      0.40625,
+      0.4375,
+      0.46875,
+      0.5
+    ],
+    "added_times_s": []
+  }
+}

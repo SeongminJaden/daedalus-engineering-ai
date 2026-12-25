@@ -17,3 +17,18 @@ using the [motion return audit](../../scripts/audit_complex_workcell_motion_retu
 .venv/bin/python -m scripts.screen_workcell_capture_times
 .venv/bin/python -m pytest -q tests/test_screen_workcell_capture_times.py
 ```
+
+## Returned capture readiness
+
+The [return screen](../../scripts/audit_web_capture_return.py) compares both
+pins at the nine registered times using the elevated camera. Each candidate
+is tested on the same source-projected rays. A sample qualifies when both
+pins have at least 15 visible rays and 10 mm displacement from their start.
+The [local controls](web-capture-return-controls-v1.json) retain five qualifying
+times for identity and lose all five when the second translation channel is
+removed. These are synthetic controls, with no WEB output or rendered detection.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_capture_return RETURNED.glb
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_motion_evidence RETURNED.glb --motion-tolerance-mm 0.1 --bore-tolerance-um 1 --capture
+```

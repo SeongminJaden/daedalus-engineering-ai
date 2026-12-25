@@ -49,6 +49,13 @@ def bind(packet, receipt, expected_input_sha256, track):
             raise ValueError("Motion source hash mismatch")
         if sha(packet.get("source_geometry_sha256")) != SHA:
             raise ValueError("Motion geometry hash mismatch")
+        capture = packet.get("capture")
+        if capture is not None:
+            if not isinstance(capture, dict):
+                raise ValueError("Invalid capture")
+            if (sha(capture.get("source_sha256")) != expected_input_sha256
+                    or sha(capture.get("supplied_sha256")) != packet["supplied_sha256"]):
+                raise ValueError("Capture source or output hash mismatch")
         visibility = packet.get("lift_visibility")
         if visibility is not None:
             if not isinstance(visibility, dict):
@@ -61,7 +68,7 @@ def bind(packet, receipt, expected_input_sha256, track):
         if not isinstance(measurement, dict):
             raise ValueError("Missing source-bound measurement")
         for field in ("measurement", "screen_clearance", "screen_sweep", "connectivity",
-                      "temporal_visibility", "scene_bounds", "texture_registration", "surface_topology", "boundary_registration"):
+                      "temporal_visibility", "scene_bounds", "texture_registration", "surface_topology", "boundary_registration", "resource_profile"):
             value = packet.get(field)
             if value is None:
                 continue
@@ -77,7 +84,8 @@ def bind(packet, receipt, expected_input_sha256, track):
     if isinstance(packet.get("measurement"), dict) and packet["measurement"].get("status") in unresolved:
         blockers.append("local_measurement_unresolved")
     for field in ("screen_clearance", "screen_sweep", "connectivity", "temporal_visibility",
-                  "scene_bounds", "texture_registration", "lift_visibility", "surface_topology", "boundary_registration"):
+                  "scene_bounds", "texture_registration", "lift_visibility", "surface_topology",
+                  "boundary_registration", "resource_profile", "capture"):
         value = packet.get(field)
         if isinstance(value, dict) and value.get("status") in unresolved:
             blockers.append("local_" + field + "_unresolved")

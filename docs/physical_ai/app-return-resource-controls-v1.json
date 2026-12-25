@@ -1,0 +1,231 @@
+{
+  "schema": "daedalus.app_return_resource_controls.v1",
+  "identity": {
+    "schema": "daedalus.app_return_resources.v1",
+    "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "supplied_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "scope": "GLB file size, instantiated triangle count and hypothetical packed accessor plus RGBA8 mip payload. Not runtime, VRAM, cost or fidelity.",
+    "status": "measured",
+    "source": {
+      "bytes": 729988,
+      "triangles": 32768,
+      "scene_nodes": 1,
+      "texture_count": 1,
+      "texture_pixels": 262144,
+      "image_dimensions": [
+        [
+          512,
+          512
+        ]
+      ],
+      "unique_meshes": 1,
+      "unique_accessors": 3,
+      "packed_accessor_bytes": 726036,
+      "rgba8_full_mip_bytes": 1398100,
+      "hypothetical_payload_bytes": 2124136
+    },
+    "supplied": {
+      "bytes": 729988,
+      "triangles": 32768,
+      "scene_nodes": 1,
+      "texture_count": 1,
+      "texture_pixels": 262144,
+      "image_dimensions": [
+        [
+          512,
+          512
+        ]
+      ],
+      "unique_meshes": 1,
+      "unique_accessors": 3,
+      "packed_accessor_bytes": 726036,
+      "rgba8_full_mip_bytes": 1398100,
+      "hypothetical_payload_bytes": 2124136
+    },
+    "supplied_minus_source": {
+      "bytes": 0,
+      "triangles": 0,
+      "scene_nodes": 0,
+      "texture_pixels": 0,
+      "hypothetical_payload_bytes": 0
+    },
+    "supplied_over_source": {
+      "bytes": 1.0,
+      "triangles": 1.0,
+      "scene_nodes": 1.0,
+      "texture_pixels": 1.0,
+      "hypothetical_payload_bytes": 1.0
+    }
+  },
+  "mesh_reduction": {
+    "schema": "daedalus.app_return_resources.v1",
+    "source_sha256": "3d7076efdd4061faa3574dd6fc5c9781fde7880e0ee75dcf01f7855eb2b628e6",
+    "supplied_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "scope": "GLB file size, instantiated triangle count and hypothetical packed accessor plus RGBA8 mip payload. Not runtime, VRAM, cost or fidelity.",
+    "status": "measured",
+    "source": {
+      "bytes": 25986964,
+      "triangles": 1179648,
+      "scene_nodes": 1,
+      "texture_count": 1,
+      "texture_pixels": 262144,
+      "image_dimensions": [
+        [
+          512,
+          512
+        ]
+      ],
+      "unique_meshes": 1,
+      "unique_accessors": 3,
+      "packed_accessor_bytes": 25982996,
+      "rgba8_full_mip_bytes": 1398100,
+      "hypothetical_payload_bytes": 27381096
+    },
+    "supplied": {
+      "bytes": 729988,
+      "triangles": 32768,
+      "scene_nodes": 1,
+      "texture_count": 1,
+      "texture_pixels": 262144,
+      "image_dimensions": [
+        [
+          512,
+          512
+        ]
+      ],
+      "unique_meshes": 1,
+      "unique_accessors": 3,
+      "packed_accessor_bytes": 726036,
+      "rgba8_full_mip_bytes": 1398100,
+      "hypothetical_payload_bytes": 2124136
+    },
+    "supplied_minus_source": {
+      "bytes": -25256976,
+      "triangles": -1146880,
+      "scene_nodes": 0,
+      "texture_pixels": 0,
+      "hypothetical_payload_bytes": -25256960
+    },
+    "supplied_over_source": {
+      "bytes": 0.028090545705916244,
+      "triangles": 0.027777777777777776,
+      "scene_nodes": 1.0,
+      "texture_pixels": 1.0,
+      "hypothetical_payload_bytes": 0.07757673396273107
+    }
+  },
+  "texture_reduction": {
+    "schema": "daedalus.app_return_resources.v1",
+    "source_sha256": "d162e8fc4bd8dca2871b8788fa33571d5db311603a0b7c22a51ea4eaa2c3879d",
+    "supplied_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "scope": "GLB file size, instantiated triangle count and hypothetical packed accessor plus RGBA8 mip payload. Not runtime, VRAM, cost or fidelity.",
+    "status": "measured",
+    "source": {
+      "bytes": 825808,
+      "triangles": 32768,
+      "scene_nodes": 1,
+      "texture_count": 1,
+      "texture_pixels": 16777216,
+      "image_dimensions": [
+        [
+          4096,
+          4096
+        ]
+      ],
+      "unique_meshes": 1,
+      "unique_accessors": 3,
+      "packed_accessor_bytes": 726036,
+      "rgba8_full_mip_bytes": 89478484,
+      "hypothetical_payload_bytes": 90204520
+    },
+    "supplied": {
+      "bytes": 729988,
+      "triangles": 32768,
+      "scene_nodes": 1,
+      "texture_count": 1,
+      "texture_pixels": 262144,
+      "image_dimensions": [
+        [
+          512,
+          512
+        ]
+      ],
+      "unique_meshes": 1,
+      "unique_accessors": 3,
+      "packed_accessor_bytes": 726036,
+      "rgba8_full_mip_bytes": 1398100,
+      "hypothetical_payload_bytes": 2124136
+    },
+    "supplied_minus_source": {
+      "bytes": -95820,
+      "triangles": 0,
+      "scene_nodes": 0,
+      "texture_pixels": -16515072,
+      "hypothetical_payload_bytes": -88080384
+    },
+    "supplied_over_source": {
+      "bytes": 0.8839681863096507,
+      "triangles": 1.0,
+      "scene_nodes": 1.0,
+      "texture_pixels": 0.015625,
+      "hypothetical_payload_bytes": 0.023547999590264435
+    }
+  },
+  "combined_reduction": {
+    "schema": "daedalus.app_return_resources.v1",
+    "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+    "supplied_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "scope": "GLB file size, instantiated triangle count and hypothetical packed accessor plus RGBA8 mip payload. Not runtime, VRAM, cost or fidelity.",
+    "status": "measured",
+    "source": {
+      "bytes": 26082788,
+      "triangles": 1179648,
+      "scene_nodes": 1,
+      "texture_count": 1,
+      "texture_pixels": 16777216,
+      "image_dimensions": [
+        [
+          4096,
+          4096
+        ]
+      ],
+      "unique_meshes": 1,
+      "unique_accessors": 3,
+      "packed_accessor_bytes": 25982996,
+      "rgba8_full_mip_bytes": 89478484,
+      "hypothetical_payload_bytes": 115461480
+    },
+    "supplied": {
+      "bytes": 729988,
+      "triangles": 32768,
+      "scene_nodes": 1,
+      "texture_count": 1,
+      "texture_pixels": 262144,
+      "image_dimensions": [
+        [
+          512,
+          512
+        ]
+      ],
+      "unique_meshes": 1,
+      "unique_accessors": 3,
+      "packed_accessor_bytes": 726036,
+      "rgba8_full_mip_bytes": 1398100,
+      "hypothetical_payload_bytes": 2124136
+    },
+    "supplied_minus_source": {
+      "bytes": -25352800,
+      "triangles": -1146880,
+      "scene_nodes": 0,
+      "texture_pixels": -16515072,
+      "hypothetical_payload_bytes": -113337344
+    },
+    "supplied_over_source": {
+      "bytes": 0.027987345524565856,
+      "triangles": 0.027777777777777776,
+      "scene_nodes": 1.0,
+      "texture_pixels": 0.015625,
+      "hypothetical_payload_bytes": 0.018396923372193046
+    }
+  }
+}
