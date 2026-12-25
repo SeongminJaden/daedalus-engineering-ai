@@ -1,0 +1,9 @@
+# Locking-collar paired decision dataset
+
+This archive exports one prospectively specified synthetic task, two drive episodes and four mark executions. Five budget decisions reference those episodes. The 1.30 kg and 1.20 kg choices reference the same AK80 episode. Counting them as separate trials would inflate the evidence. The prior four task-family folds identify the origin of each choice; none contributes a new locking-collar execution.
+
+Each episode carries the frozen policy digest, arm digest, drive inertia, mass and drive-specific commissioning release and trace hashes. Its ordered marks carry the actual query and decision, issued branch, deadline and initial/final state hashes. Per-execution records contain the trace and stock evidence hashes, tracking error, requested torque, stress, deflection, minimum sampled stock gap, clipping and physical check results. The full state histories remain in the pinned simulation source. A blocked mark has no policy query; marks without execution have no execution or final-state identifier.
+
+The four executed marks all passed the simulation checks and used the radial branch. AK10 exceeded the separate 3.50 N·m decision budget on mark 2. Two historical budgets had no selected candidate, so their evaluation episode and score remain null. The dataset is evaluation-only and contains no physical measurements.
+
+Generate with `.venv/bin/python -m projects.manipulator.embodiment_locking_collar_dataset`. Check an exported copy with the same command and `--validate PATH`. Validation reconstructs the dataset from both source digests, checks trace continuity, recomputes decision scores and compares the canonical content. The regression includes a constructed abstention and blocked suffix to exercise censoring absent from the actual successful episodes.

@@ -94,6 +94,18 @@ def topology_contradicted(screen):
     return any(records[0][key] != records[1][key] for key in keys)
 
 
+def boundary_contradicted(screen):
+    """Require a complete, internally consistent boundary distance screen."""
+    if (not isinstance(screen, dict) or screen.get("schema") != "daedalus.app_boundary_registration.v1"
+            or screen.get("status") != "within_screen" or screen.get("tolerance_mm") != 0.1):
+        return True
+    counts = [screen.get(key) for key in ("source_edges", "supplied_edges")]
+    distances = [screen.get(key) for key in ("source_to_supplied_mm", "supplied_to_source_mm", "max_distance_mm")]
+    return (any(type(n) is not int or not 0 < n <= 8192 for n in counts)
+            or any(type(d) not in (int, float) or not math.isfinite(d) or not 0 <= d <= 0.1 for d in distances)
+            or distances[2] != max(distances[:2]))
+
+
 def completion(record):
     if (record.get("manual_receipt_verified") is not True
             or record.get("billing_final_verified") is not True
@@ -122,6 +134,9 @@ def completion(record):
     topology = packet.get("surface_topology")
     if topology is not None and topology_contradicted(topology):
         raise ValueError("APP surface topology failed the local screen")
+    boundary = packet.get("boundary_registration")
+    if (str(packet.get("case_id", "")).startswith("stress-") or boundary is not None) and boundary_contradicted(boundary):
+        raise ValueError("APP boundary registration failed the local screen")
     result = bind(packet, receipt, record["input_sha256"], "app")
     if result["status"] != "fields_match":
         raise ValueError("APP evidence binding requires review")
@@ -167,7 +182,7 @@ def planned_completion(record):
     else:
         topology = packet.get("surface_topology")
         passed = (not stress_contradicted(measurement) and packet.get("texture_registration") is not None
-                  and not topology_contradicted(topology))
+                  and not topology_contradicted(topology) and not boundary_contradicted(packet.get("boundary_registration")))
     if not passed:
         raise ValueError("Planned APP measurement lacks a passing local screen")
     return completion(record)

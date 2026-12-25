@@ -21787,3 +21787,25 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   Sign In and the organizer search returned no matches. Live balance and
   APP host approval remain unverified. No upload, charge, cloud action or
   APP run was initiated.
+
+## 2026-12-26 KST — Locking-collar dataset and spatial boundary controls
+
+- The [locking-collar dataset](locking-collar-dataset.md) exports one task,
+  two drive episodes, four executed marks and five decisions. Two decisions
+  have no candidate. The AK10 second-mark torque failure remains explicit;
+  both successful AK80 choices reference the same episode. Five tests passed,
+  including canonical validation. Archive SHA-256
+  `7c5d490989ad5d97ad61ea8360b95d1637878cfeaa1b935c679c288d0e1bb2b0`.
+  No new simulation or fitting was performed.
+- The [WEB keyframe control](web-thread-keyframe-controls-v1.json) detects
+  a 30° transient missed by the nine uniform samples. This is a local clip
+  control, not a service result.
+- The [APP boundary control](app-boundary-control-v1.json) retains disk
+  topology after a perimeter notch but records 7.813 mm maximum boundary
+  displacement. Stress completion now requires a consistent source-bound
+  boundary screen. The 768-segment identity also passed with 3,072 edges.
+- Fifty focused tests passed before the final source-binding regression.
+  Separate WEB and Desktop guides were reviewed. The issue page displayed
+  Sign In and organizer search returned no matches. Live balance and APP
+  host approval remain unverified. No upload, charge, cloud action or APP
+  run was initiated.

@@ -853,3 +853,7 @@ The [visibility resolution control](web-visibility-resolution-v1.json) shifts th
 [Returned screw clip controls](web-thread-clip-controls-v1.json) distinguish
 frozen rotation from frozen translation at nine times. The local comparison
 does not establish mesh fidelity or service playback.
+
+[Keyframe-aware clip controls](web-thread-keyframe-controls-v1.json) expose a
+30° transient missed by nine uniform samples. This local screen checks
+source and supplied key times and interval midpoints.

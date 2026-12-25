@@ -88,3 +88,18 @@ measured.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_clip_return RETURNED.glb
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_clip_return
 ```
+
+## Keyframe-aware returned motion
+
+The [keyframe control](web-thread-keyframe-controls-v1.json) inserts a 30°
+off-axis rotation at 0.0625 s and returns to the source trajectory at 0.09375 s.
+The prior nine evenly spaced samples miss it. Sampling the union of source and
+supplied key times and their interval midpoints detects the 30° error. The
+screen accepts at most 128 distinct key times and requires the supported
+linear translation and quaternion channels. It measures local drive motion
+and does not establish continuous motion, mesh fidelity or service playback.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_keyframes RETURNED.glb
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_keyframes
+```

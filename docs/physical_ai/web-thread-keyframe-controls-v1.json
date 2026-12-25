@@ -1,0 +1,213 @@
+{
+  "schema": "daedalus.web_thread_keyframe_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_thread_keyframe_screen.v1",
+    "source_sha256": "c3f526c6044b090d411e089e17f886229d0fd17180e5e3aaa3f430428c3c2cd2",
+    "supplied_sha256": "c3f526c6044b090d411e089e17f886229d0fd17180e5e3aaa3f430428c3c2cd2",
+    "position_tolerance_mm": 0.01,
+    "angle_tolerance_deg": 0.01,
+    "scope": "Sampled local drive channels and child frames. Key and midpoint checks do not prove continuous motion, geometry or scene fidelity.",
+    "key_times": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "samples": [
+      {
+        "time": 0.0,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.125,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.25,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.375,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.5,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.625,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.75,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.875,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 1.0,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      }
+    ],
+    "max_position_mm": 0.0,
+    "max_angle_deg": 0.0,
+    "status": "within_screen"
+  },
+  "uniform_spike": {
+    "schema": "daedalus.web_thread_clip_return.v1",
+    "source_sha256": "c3f526c6044b090d411e089e17f886229d0fd17180e5e3aaa3f430428c3c2cd2",
+    "supplied_sha256": "15467f1e23b4169cb6684e7b9e168d49ed7cea2dca9bdda499b9c1584c88550a",
+    "position_tolerance_mm": 0.01,
+    "angle_tolerance_deg": 0.01,
+    "scope": "Local drive animation channels and child frames only. Mesh geometry, scene placement and service processing require separate checks.",
+    "samples": [
+      {
+        "time": 0.0,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.125,
+        "position_mm": 0.0,
+        "angle_deg": 1.6692934604281396e-06
+      },
+      {
+        "time": 0.25,
+        "position_mm": 0.0,
+        "angle_deg": 1.2722218725854067e-14
+      },
+      {
+        "time": 0.375,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.5,
+        "position_mm": 0.0,
+        "angle_deg": 1.5357076495716927e-14
+      },
+      {
+        "time": 0.625,
+        "position_mm": 0.0,
+        "angle_deg": 5.4295464646609885e-15
+      },
+      {
+        "time": 0.75,
+        "position_mm": 0.0,
+        "angle_deg": 1.2722218725854067e-14
+      },
+      {
+        "time": 0.875,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 1.0,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      }
+    ],
+    "max_position_mm": 0.0,
+    "max_angle_deg": 1.6692934604281396e-06,
+    "status": "within_screen"
+  },
+  "keyed_spike": {
+    "schema": "daedalus.web_thread_keyframe_screen.v1",
+    "source_sha256": "c3f526c6044b090d411e089e17f886229d0fd17180e5e3aaa3f430428c3c2cd2",
+    "supplied_sha256": "15467f1e23b4169cb6684e7b9e168d49ed7cea2dca9bdda499b9c1584c88550a",
+    "position_tolerance_mm": 0.01,
+    "angle_tolerance_deg": 0.01,
+    "scope": "Sampled local drive channels and child frames. Key and midpoint checks do not prove continuous motion, geometry or scene fidelity.",
+    "key_times": [
+      0.0,
+      0.0625,
+      0.09375,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "samples": [
+      {
+        "time": 0.0,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.03125,
+        "position_mm": 0.0,
+        "angle_deg": 15.072986471456236
+      },
+      {
+        "time": 0.0625,
+        "position_mm": 0.0,
+        "angle_deg": 29.999999329388483
+      },
+      {
+        "time": 0.078125,
+        "position_mm": 0.0,
+        "angle_deg": 15.018193062702384
+      },
+      {
+        "time": 0.09375,
+        "position_mm": 0.0,
+        "angle_deg": 2.0866168134628895e-06
+      },
+      {
+        "time": 0.171875,
+        "position_mm": 0.0,
+        "angle_deg": 1.0433084125811614e-06
+      },
+      {
+        "time": 0.25,
+        "position_mm": 0.0,
+        "angle_deg": 1.2722218725854067e-14
+      },
+      {
+        "time": 0.375,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 0.5,
+        "position_mm": 0.0,
+        "angle_deg": 1.5357076495716927e-14
+      },
+      {
+        "time": 0.625,
+        "position_mm": 0.0,
+        "angle_deg": 5.4295464646609885e-15
+      },
+      {
+        "time": 0.75,
+        "position_mm": 0.0,
+        "angle_deg": 1.2722218725854067e-14
+      },
+      {
+        "time": 0.875,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      },
+      {
+        "time": 1.0,
+        "position_mm": 0.0,
+        "angle_deg": 0.0
+      }
+    ],
+    "max_position_mm": 0.0,
+    "max_angle_deg": 29.999999329388483,
+    "status": "outside_screen"
+  }
+}

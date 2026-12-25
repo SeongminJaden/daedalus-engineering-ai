@@ -1467,3 +1467,19 @@ incidence from the reported counts, checks the manifold screen and compares
 the source and supplied invariants. A declared pass with contradictory or
 missing counts is rejected. Tessellation density may change. This local
 consistency check cannot authenticate a receipt or prove geometric fidelity.
+
+### Spatial boundary registration
+
+The [notch control](app-boundary-control-v1.json) removes one perimeter
+triangle. Connected components, boundary components and Euler characteristic
+remain unchanged. The sampled source-to-supplied boundary distance reaches
+2.773 mm and the reverse distance reaches 7.813 mm. The 0.1 mm local screen
+rejects the control. Stress completion requires this source-bound screen
+alongside topology and texture registration. The comparison samples boundary
+vertices and midpoints against line segments in both directions. It does not
+establish continuous surface fidelity.
+
+```sh
+.venv/bin/python -m scripts.audit_app_boundary_registration
+.venv/bin/python -m scripts.build_app_return_evidence stress-base RETURNED.glb --tolerance 2 --texture-registration --surface-topology
+```

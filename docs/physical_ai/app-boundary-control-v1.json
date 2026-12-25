@@ -1,0 +1,50 @@
+{
+  "schema": "daedalus.app_boundary_control.v1",
+  "removed_face": 63,
+  "source_topology": {
+    "vertices": 16641,
+    "faces": 32768,
+    "edges": 49408,
+    "connected_components": 1,
+    "boundary_edges": 512,
+    "boundary_components": 1,
+    "nonmanifold_edges": 0,
+    "euler": 1
+  },
+  "control_topology": {
+    "vertices": 16641,
+    "faces": 32767,
+    "edges": 49407,
+    "connected_components": 1,
+    "boundary_edges": 513,
+    "boundary_components": 1,
+    "nonmanifold_edges": 0,
+    "euler": 1
+  },
+  "identity": {
+    "schema": "daedalus.app_boundary_registration.v1",
+    "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "supplied_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "tolerance_mm": 0.1,
+    "scope": "Bidirectional vertex and midpoint distance to boundary segments. Finite samples do not establish continuous surface fidelity.",
+    "source_edges": 512,
+    "supplied_edges": 512,
+    "source_to_supplied_mm": 8.741117365843378e-16,
+    "supplied_to_source_mm": 8.741117365843378e-16,
+    "max_distance_mm": 8.741117365843378e-16,
+    "status": "within_screen"
+  },
+  "notch": {
+    "schema": "daedalus.app_boundary_registration.v1",
+    "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "supplied_sha256": "fc0ac5833b32707af18b3110d51f38ec06cc7dead12cf4f96f788d74b25e4207",
+    "tolerance_mm": 0.1,
+    "scope": "Bidirectional vertex and midpoint distance to boundary segments. Finite samples do not establish continuous surface fidelity.",
+    "source_edges": 512,
+    "supplied_edges": 513,
+    "source_to_supplied_mm": 2.7727970458147753,
+    "supplied_to_source_mm": 7.8125,
+    "max_distance_mm": 7.8125,
+    "status": "outside_screen"
+  }
+}

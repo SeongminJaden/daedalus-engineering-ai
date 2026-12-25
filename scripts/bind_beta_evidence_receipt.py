@@ -61,7 +61,7 @@ def bind(packet, receipt, expected_input_sha256, track):
         if not isinstance(measurement, dict):
             raise ValueError("Missing source-bound measurement")
         for field in ("measurement", "screen_clearance", "screen_sweep", "connectivity",
-                      "temporal_visibility", "scene_bounds", "texture_registration", "surface_topology"):
+                      "temporal_visibility", "scene_bounds", "texture_registration", "surface_topology", "boundary_registration"):
             value = packet.get(field)
             if value is None:
                 continue
@@ -77,7 +77,7 @@ def bind(packet, receipt, expected_input_sha256, track):
     if isinstance(packet.get("measurement"), dict) and packet["measurement"].get("status") in unresolved:
         blockers.append("local_measurement_unresolved")
     for field in ("screen_clearance", "screen_sweep", "connectivity", "temporal_visibility",
-                  "scene_bounds", "texture_registration", "lift_visibility"):
+                  "scene_bounds", "texture_registration", "lift_visibility", "surface_topology", "boundary_registration"):
         value = packet.get(field)
         if isinstance(value, dict) and value.get("status") in unresolved:
             blockers.append("local_" + field + "_unresolved")

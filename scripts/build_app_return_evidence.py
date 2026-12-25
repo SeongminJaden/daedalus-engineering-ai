@@ -64,7 +64,9 @@ def packet(case, blob, tolerance, texture_registration=False, surface_topology=F
         report["texture_registration"] = registration
     if surface_topology:
         from scripts.audit_app_surface_topology import compare as compare_topology
+        from scripts.audit_app_boundary_registration import compare as compare_boundary
         report["surface_topology"] = compare_topology(STRESS_SOURCES[case], blob)
+        report["boundary_registration"] = compare_boundary(STRESS_SOURCES[case], blob)
     return report
 
 
@@ -84,7 +86,7 @@ if __name__ == "__main__":
     p.add_argument("--texture-registration", action="store_true",
                    help="Add a spatial UV and RGB screen for stress cases")
     p.add_argument("--surface-topology", action="store_true",
-                   help="Add welded topology invariants for stress cases")
+                   help="Add welded topology and spatial boundary screens for stress cases")
     args = p.parse_args()
     try:
         tol = cli_tolerance(args.case, args.tolerance)
