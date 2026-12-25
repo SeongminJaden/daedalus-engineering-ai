@@ -1194,3 +1194,14 @@ service behavior. No upload was made.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_return_clearance RETURNED.glb
 ```
+
+### Thread evidence packet
+
+`scripts.build_web_thread_evidence` binds the motion and radial-gap screens
+to the same source and supplied GLB digests. The frozen-translation control
+fails both screens. The screens remain local and do not establish service
+provenance or continuous collision clearance.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_thread_evidence RETURNED.glb
+```

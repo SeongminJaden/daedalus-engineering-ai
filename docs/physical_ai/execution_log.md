@@ -22392,3 +22392,21 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   approval remain unverified. No upload, charge, APP run or cloud action.
 - Ten focused tests passed, including archive reproduction, missing geometry,
   degenerate anchor omission and held-out separation.
+
+## 2026-12-26 KST — Inclined contact transfer and evidence binding
+
+- The [inclined-face study](inclined-datum-contact.md) tests the frozen
+  contact choice on a 15° face at the reused witness point. The 4 mm arm
+  passes with 97.641907 kPa peak modeled stress. The 3.5 mm arm tracks
+  0.75 N but fails the 100 kPa stress gate at 112.573876 kPa. Both reach
+  the 3.50 N·m ceiling. Each uses its prior release. Archive SHA-256
+  `1e90a81bd673161f3db5452c3f8249a386b01ac59404a16b2fa52f3ccfd5a1ab`.
+- The WEB thread packet binds motion and radial-gap screens to the same
+  GLB hashes. The APP packet optionally binds landmark omission analysis
+  to explicitly matched assets. These are local controls, not service results.
+- The official beta, WEB and Desktop guides were reviewed. Organizer mail
+  search showed no matching results. The last verified WEB session expired;
+  live jobs, balance and APP approval remain unverified. No upload, charge,
+  APP run or cloud action.
+- Eleven focused beta tests and three inclined-contact tests passed, including
+  wrong-asset rejection and exact archive regeneration.

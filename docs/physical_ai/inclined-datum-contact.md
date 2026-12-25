@@ -1,0 +1,11 @@
+# Prospective transfer to an inclined inspection face
+
+The prior development rule chooses a short arm and release protocol by task class. The evaluator reconstructs that rule solely from bracket and bayonet development data and verifies it against the cable-guide seal. The nominal-contact choice is frozen before this fixture is screened. The new face passes through the registered witness point (457, 183, 26) mm with the inward world normal inclined 15 degrees from +Y toward +Z. The 0.75 N request, plane and duration are specified before either arm is tested. The new fixture reuses the location and archived free-space states; its orientation is the independent variable.
+
+For each wall, every controller sample from the final 2 s posture movement and 0.5 s hold must stay on the approach side of the inclined plane. A crossing blocks that branch. A clear branch must support the requested static thrust with gravity and the angularly transformed TCP Jacobian under the original ±3.50 N·m cap. Only then may the unchanged 1 kHz six-joint governor and 2 kHz midpoint plant run for 300 ms from the actual release. The raw request requires terminal-window force tracking, completion, torque, beam and sampled stock gates. No fallback, design reselection or tuning is used.
+
+This is a conditional fixture transfer: earlier commissioning and positioning are assumed to occur outside this fixture. Sampled checks do not certify continuous approach clearance. The face uses the original frictionless normal spring. The experiment does not simulate tangential surface inspection or physical sensing.
+
+Generate with `.venv/bin/python -m projects.manipulator.embodiment_inclined_datum_contact`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_inclined_datum_contact.py`.
+
+Both arms stayed on the approach side at every checked tick. The stationary thrust upper bounds were 1.011710 N for 3.5 mm and 0.822221 N for 4 mm. Both then tracked the 0.75 N raw request, with respective peak forces of 0.830596 and 0.829436 N. The 3.5 mm arm exceeded the 100 kPa stress limit at 112.573876 kPa; the selected 4 mm arm passed at 97.641907 kPa. Both reached the 3.50 N·m torque ceiling. Minimum sampled stock gaps were 7.591179 and 7.596355 mm, respectively.

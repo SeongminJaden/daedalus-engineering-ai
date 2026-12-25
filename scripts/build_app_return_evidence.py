@@ -38,7 +38,7 @@ STRESS_SOURCES = {
 }
 
 
-def packet(case, blob, tolerance, texture_registration=False, surface_topology=False, resource_profile=False, texture_pyramid=False, texture_attribution=False, landmarks=None):
+def packet(case, blob, tolerance, texture_registration=False, surface_topology=False, resource_profile=False, texture_pyramid=False, texture_attribution=False, landmarks=None, landmark_influence=False):
     if case not in CASES:
         raise ValueError("Unknown APP case")
     compare, unit = CASES[case]
@@ -53,6 +53,8 @@ def packet(case, blob, tolerance, texture_registration=False, surface_topology=F
         raise ValueError("Resource profile requires a stress case")
     if texture_pyramid and case not in STRESS_SOURCES:
         raise ValueError("Texture pyramid requires a stress case")
+    if landmark_influence and landmarks is None:
+        raise ValueError("Landmark influence requires asset-bound landmarks")
     result = compare(blob, tolerance)
     report = dict(schema="daedalus.app_return_evidence.v1", case_id=case,
                 tolerance_unit=unit, tolerance=tolerance,
@@ -62,6 +64,11 @@ def packet(case, blob, tolerance, texture_registration=False, surface_topology=F
     if landmarks is not None:
         from scripts.compare_app_landmark_registration import bind
         report["landmark_registration"] = bind(landmarks, result["source_sha256"], report["supplied_sha256"])
+        if landmark_influence:
+            from scripts.audit_app_landmark_influence import audit
+            report["landmark_influence"] = audit(landmarks)
+            if report["landmark_influence"]["input_sha256"] != report["landmark_registration"]["input_sha256"]:
+                raise ValueError("Landmark influence input mismatch")
     if texture_registration or texture_attribution:
         from scripts.audit_app_spatial_texture import compare as compare_registration
         registration = compare_registration(STRESS_SOURCES[case], blob, tolerance)
@@ -107,6 +114,7 @@ if __name__ == "__main__":
     p.add_argument("--texture-pyramid", action="store_true", help="Include multi-scale image contrast evidence")
     p.add_argument("--texture-attribution", action="store_true", help="Include spatial image and UV attribution")
     p.add_argument("--landmarks", type=Path, help="Explicit asset-bound metric landmark pairs")
+    p.add_argument("--landmark-influence", action="store_true", help="Screen omission sensitivity of bound landmarks")
     args = p.parse_args()
     try:
         tol = cli_tolerance(args.case, args.tolerance)
@@ -114,4 +122,4 @@ if __name__ == "__main__":
         p.error(str(exc))
     print(json.dumps(packet(args.case, args.candidate.read_bytes(), tol, args.texture_registration,
                             args.surface_topology, args.resource_profile, args.texture_pyramid, args.texture_attribution,
-                            args.landmarks.read_bytes() if args.landmarks else None), indent=2, allow_nan=False))
+                            args.landmarks.read_bytes() if args.landmarks else None, args.landmark_influence), indent=2, allow_nan=False))

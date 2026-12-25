@@ -1809,3 +1809,18 @@ No anchor is automatically removed and no APP output was measured.
 ```sh
 .venv/bin/python -m scripts.audit_app_landmark_influence LANDMARKS.json
 ```
+
+### Bound landmark influence
+
+The APP evidence packet accepts `--landmark-influence` with
+`--landmarks LANDMARKS.json`. The landmark asset digests must match the
+packet. The omission analysis shares the registration input digest, preserves
+held-out points and leaves all anchors in the full-fit result. At least four
+anchors are required. Degenerate omission fits remain unresolved.
+
+```sh
+.venv/bin/python -m scripts.build_app_return_evidence bin RETURNED.glb --tolerance 1 --landmarks LANDMARKS.json --landmark-influence
+```
+
+The integration test uses synthetic correspondences and a stubbed case
+measurement. It establishes no APP output or license eligibility.

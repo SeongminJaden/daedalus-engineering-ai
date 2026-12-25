@@ -3028,3 +3028,9 @@ The [achieved wall decision](bayonet-achieved-wall-choice.md) compares 3.5 and 4
 The [prospective bracket datum](bracket-datum-transfer.md) reverses the bayonet wall decision for one free-space task. The sealed 4 mm choice clips 7/16 commands and fails. The 3.5 mm comparator passes with zero clips and 0.357395 mm terminal error. Both use the same frozen synthetic policy and their own commissioning releases. Contact on the bracket task remains unassessed.
 
 The [task-conditioned wall selector](cable-guide-wall-selection.md) learns a categorical choice from bayonet and bracket development evidence. On a predeclared cable-guide positioning datum it selects 3.5 mm, which passes with zero torque clips. A contact-only 4 mm choice clips 7/16 commands. This is one synthetic free-space task with design-specific releases; cable handling and hardware remain untested.
+
+The [inclined-face transfer](inclined-datum-contact.md) tests the frozen contact
+choice on a 15° fixture orientation. The 4 mm arm passes the sampled gates
+at 97.642 kPa peak modeled stress. The 3.5 mm arm tracks 0.75 N but exceeds
+the 100 kPa stress screen at 112.574 kPa. The fixture location and each
+arm's prior release are reused. This is a conditional simulation.
