@@ -36,3 +36,31 @@ def test_rejects_permissive_or_inconsistent_quality_limits():
         target[field] = value
         with pytest.raises(ValueError, match="quality limits"):
             select([changed], 120_000_000)
+
+
+def test_rejects_inconsistent_probe_summary_and_nonfinite_rows():
+    p = packet("stress-base", reference("surface-128-512.glb"), 2,
+               texture_registration=True, surface_topology=True, resource_profile=True)
+    for field, value in (("height_delta_mm", 1.), ("max_rgb_error", 4.),
+                         ("uv_error", float("nan")), ("x", .9)):
+        altered = deepcopy(p)
+        altered["texture_registration"]["rows"][0][field] = value
+        result = select([altered], 120_000_000)
+        assert result["selected_sha256"] is None
+        assert "texture" in result["rows"][p["supplied_sha256"]]["failed_screens"]
+
+
+def test_consistent_nonzero_spatial_errors_are_valid_measurements():
+    import io
+    import trimesh
+    from PIL import Image
+    from scripts.audit_app_spatial_texture import compare
+    from scripts.select_app_return_tradeoff import texture_rows_consistent
+
+    source = reference("surface-128-512.glb")
+    scene = trimesh.load_scene(io.BytesIO(source), file_type="glb", process=False)
+    material = next(iter(scene.geometry.values())).visual.material
+    material.baseColorTexture = material.baseColorTexture.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+    result = compare("surface-128-512.glb", scene.export(file_type="glb"), 2)
+    assert result["probes_above_rgb_tolerance"] > 0
+    assert texture_rows_consistent(result)

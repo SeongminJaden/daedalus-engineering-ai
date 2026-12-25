@@ -1543,3 +1543,5 @@ No APP processing, service result or measured memory is implied.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.check_app_return_selection_control
 ```
+
+The selector also recomputes spatial error maxima and counts from the 289 registered probe rows. Inconsistent summaries, missing rows and nonfinite measurements fail the texture screen. This checks internal consistency and does not authenticate the source of a receipt.

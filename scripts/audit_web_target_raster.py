@@ -42,14 +42,14 @@ def pose_parts(blob, time):
     return parts
 
 
-def compare(candidate):
+def compare(candidate, time=TIME):
     source, _ = build()
     report = dict(schema="daedalus.web_target_raster.v1", source_sha256=digest(source),
-                  supplied_sha256=digest(candidate), target=TARGET, time_s=TIME,
+                  supplied_sha256=digest(candidate), target=TARGET, time_s=time,
                   scope="Opaque static pose raster in a source-target crop. Perspective depth and "
                         "instance ownership at grid centers only; no shading, tracking or service result.")
     try:
-        a, b = pose_parts(source, TIME), pose_parts(candidate, TIME)
+        a, b = pose_parts(source, time), pose_parts(candidate, time)
         names = sorted(a.keys() | b.keys())
         labels = {name: i for i, name in enumerate(names)}
         rows = {}

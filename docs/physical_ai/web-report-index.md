@@ -900,3 +900,17 @@ output or rendered perception.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.check_web_target_depth_control
 ```
+
+### Sampled target sequence
+
+The [sequence controls](web-target-sequence-controls-v1.json) compare five
+registered times in both views. Pin 00 is visible in two original-view
+samples and five elevated-view samples. Freezing its translation loses all
+source target cells at the worst sampled time in each view. This screen
+samples opaque ownership and depth, without continuous visibility or
+rendered detection.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_target_sequence RETURNED.glb
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_target_sequence
+```

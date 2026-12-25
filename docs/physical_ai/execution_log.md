@@ -21920,3 +21920,24 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   job list and APP host approval remain unverified. No upload, debit,
   cloud action or APP run was initiated.
 - Eleven focused tests passed in 7.20 s. The generated site matches the roadmap.
+
+## 2026-12-26 KST — Signed thrust constraints and sampled visibility
+
+- The [thrust governor](bayonet-thrust-governor.md) intersects signed joint
+  torque bounds at the achieved AK10 posture. Available inward thrust is
+  0.200587 N. Both requested forces settle near 0.200553 N, with zero
+  shoulder torque reserve and failure of the original force targets.
+  AK80 remains blocked. The model holds posture and effective mass fixed.
+  Archive SHA-256
+  `78c0b8e8e51b9dc5e186d5e753667342d3de967b69831abbf23c945b1f454668`.
+- The [WEB sequence](web-target-sequence-controls-v1.json) tests five times.
+  A frozen target loses all source cells at the worst sampled time. The
+  elevated view sees the target in five samples and the original in two.
+- The APP selector now recomputes spatial summaries from individual probe
+  rows and rejects inconsistent or nonfinite evidence.
+- Separate WEB and Desktop guides were reviewed. The issue page required
+  sign-in and organizer search returned no matches. Live balance, job list
+  and APP host approval remain unverified. No upload, debit, cloud action
+  or APP run was initiated.
+- Thirteen focused tests passed in 16.35 s, including the signed governor,
+  sequence controls and APP consistency checks.

@@ -1,6 +1,7 @@
 """Rank source-matched APP return packets under a local payload limit."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 from scripts.bind_app_control_completion import (
@@ -8,6 +9,51 @@ from scripts.bind_app_control_completion import (
 )
 from scripts.build_app_return_evidence import STRESS_SOURCES
 from scripts.plan_app_input_controls import read_pinned
+
+
+
+def texture_rows_consistent(screen):
+    """Recompute the registered spatial summary from its finite probe rows."""
+    rows = screen.get("rows")
+    if not isinstance(rows, list) or len(rows) != 17 * 17:
+        return False
+
+    def finite(value):
+        return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+    maxima = dict(max_height_delta_mm=0., max_uv_error=0., max_rgb_error=0.,
+                  max_image_delta=0., max_mapping_delta=0.)
+    failures = 0
+    for index, row in enumerate(rows):
+        if (not isinstance(row, dict) or row.get("source_status") != "measured"
+                or row.get("supplied_status") != "measured"):
+            return False
+        x, y = row.get("x"), row.get("y")
+        if (not finite(x) or not finite(y)
+                or not math.isclose(x, (index // 17 + .37) / 17, abs_tol=1e-12)
+                or not math.isclose(y, (index % 17 + .61) / 17, abs_tol=1e-12)):
+            return False
+        height, absolute, uv, rgb = (row.get(k) for k in
+                                      ("height_delta_mm", "height_abs_error_mm", "uv_error", "max_rgb_error"))
+        image, mapping = row.get("image_delta_rgb"), row.get("mapping_delta_rgb")
+        if (not all(finite(v) for v in (height, absolute, uv, rgb)) or uv < 0 or rgb < 0
+                or not isinstance(image, list) or not isinstance(mapping, list)
+                or len(image) != 3 or len(mapping) != 3
+                or not all(finite(v) for v in image + mapping)):
+            return False
+        actual_rgb = max(abs(a + b) for a, b in zip(image, mapping, strict=True))
+        if not math.isclose(absolute, abs(height), abs_tol=1e-9) or not math.isclose(rgb, actual_rgb, abs_tol=1e-9):
+            return False
+        for key, value in (("max_height_delta_mm", absolute), ("max_uv_error", uv),
+                           ("max_rgb_error", rgb), ("max_image_delta", max(map(abs, image))),
+                           ("max_mapping_delta", max(map(abs, mapping)))):
+            maxima[key] = max(maxima[key], value)
+        failures += rgb > 2
+    if (screen.get("requested_probes") != len(rows) or screen.get("paired_probes") != len(rows)
+            or screen.get("probes_above_rgb_tolerance") != failures):
+        return False
+    return all(finite(screen.get(key)) and math.isclose(screen[key], value, abs_tol=1e-9)
+               for key, value in maxima.items())
 
 
 def select(packets, payload_limit_bytes):
@@ -67,7 +113,7 @@ def select(packets, payload_limit_bytes):
             raise ValueError("Invalid resource profile")
         failures = []
         for name, failed in (("stress", stress_contradicted(m)),
-                             ("texture", registration_contradicted(texture)),
+                             ("texture", registration_contradicted(texture) or not texture_rows_consistent(texture)),
                              ("topology", topology_contradicted(topology)),
                              ("boundary", boundary_contradicted(boundary)),
                              ("payload", payload > payload_limit_bytes)):
