@@ -21285,3 +21285,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - At the original 5.25 s deadline the slower run was 40.894268 mm away. Peak applied torque was 3.760763 N·m, deflection 0.284812 µm and minimum sampled gap 0.59532207 mm. No clips or stops occurred.
 - Both successors remain unexecuted. Three focused tests passed, including independent FK at both deadlines and byte-exact regeneration. Archive SHA-256 `b81653bbb63fef1f74f1de994ab3e60a804aa7440ae3d30679e7b08594efdc00`.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Fourth-leg terminal hold
+
+- Added a fixed 16-tick terminal hold after the 56-tick movement, with the same achieved handoff, endpoint, design, gains and gates. The moving prefix matches the archived states and references exactly.
+- Tracking error was 40.894268 mm at 5.25 s, 1.416363 mm at 5.75 s and 0.307526 mm at the revised 6.25 s deadline. All seven sampled gates passed.
+- Peak stress was 99601.451 Pa, displacement 0.284812 µm and applied torque 3.760763 N·m. The minimum sampled stock gap was 0.59532207 mm. No clips or stops occurred.
+- Two successors remain unassessed. Initial rest was prescribed; continuous clearance and hardware performance remain unverified.
+- Three focused tests passed, including independent FK, boundary-reset rejection and byte-exact regeneration. Archive SHA-256 `26bda5236ef1e6e25a9704b25d48d641d07171ac416ead260ea8bdecdb746f52`.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.

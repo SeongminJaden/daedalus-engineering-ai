@@ -2442,3 +2442,7 @@ The [fourth-leg seed comparison](radial-vertical-wall-fourth-seeds.md) finds one
 ### Fourth-leg retiming
 
 The [56-tick fourth-leg replay](radial-vertical-wall-fourth-retiming.md) passes stress at 99.601 kPa but misses the 1 mm tracking gate at 1.416 mm. The revised deadline is 5.75 s. Both successors remain unexecuted.
+
+### Fourth-leg terminal hold
+
+The [fourth-leg terminal hold](radial-vertical-wall-fourth-hold.md) passes all sampled simulation gates at 6.25 s with 0.308 mm tracking error and 99.601 kPa peak stress. It adds 16 hold ticks to the 56-tick movement. Two successors remain unassessed.
