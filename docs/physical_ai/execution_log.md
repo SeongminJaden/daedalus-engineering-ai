@@ -22353,3 +22353,22 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   organizer mail search returned no matches. Live jobs, balance and APP
   approval remain unverified. No upload, charge or cloud action.
 - Three wall-choice tests passed, including byte-exact regeneration.
+
+## 2026-12-26 KST — Prospective bracket transfer and open-screen candidate
+
+- The [bracket datum](bracket-datum-transfer.md) was fixed before inference.
+  The selected 4 mm arm clips 7/16 commands at 3.548144 N·m and fails.
+  The 3.5 mm comparator passes with zero clips, 0.357395 mm error and
+  92.2039 kPa peak stress. The task uses a frozen synthetic policy and
+  each design's own release. Bracket contact is unassessed.
+  Archive SHA-256 `84fa45b8d48c9bd3c48dfbe19ff446048c17f756a0e0e20ee385542ccd9f6390`.
+- The [WEB proposal](web-open-screen-proposal-v1.json) has no match in the
+  checked local archive. The [local control](web-open-screen-return-control-v1.json)
+  detects 25 visible-to-occluded elevated rays when the screen is closed.
+  Live novelty remains unverified. The [APP repeatability control](app-landmark-repeatability-v1.json)
+  detects a 2 mm held-out difference in a declared common frame.
+- Official guides were reviewed. WEB showed Session Expired. Organizer
+  mail search returned no matches. Live jobs, balance and APP approval
+  remain unverified. No upload, charge or cloud action.
+- Seventeen focused WEB and APP tests passed, followed by five candidate
+  and repeatability tests. Three bracket tests passed, including byte reproduction.

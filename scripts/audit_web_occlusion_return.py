@@ -10,10 +10,11 @@ from scripts.audit_workcell_pin_image_samples import VIEWS, camera_rays
 from scripts.prepare_web_occlusion_workcell import TARGET, TIME, digest, prepare
 
 
-def compare(candidate, views=("elevated", "original")):
+def compare(candidate, views=("elevated", "original"), source=None):
     if not views or len(set(views)) != len(views) or any(v not in VIEWS for v in views):
         raise ValueError("Expected distinct registered camera views")
-    source, _ = prepare()
+    if source is None:
+        source, _ = prepare()
     reference = at_time(geometry(source), TIME)
     try:
         supplied = at_time(geometry(candidate), TIME)

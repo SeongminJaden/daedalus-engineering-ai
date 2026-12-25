@@ -1785,3 +1785,15 @@ asset binding and must not be presented as an APP measurement.
 ```sh
 .venv/bin/python -m scripts.build_app_return_evidence CASE RETURNED.glb --tolerance 1 --landmarks LANDMARKS.json
 ```
+
+### Repeated landmark observations
+
+The [repeatability control](app-landmark-repeatability-v1.json) compares
+held-out points across two synthetic runs in the same declared metric frame.
+It exposes a 2 mm change without aligning it away. Input runs require unique
+IDs, asset digests and identical reference landmarks and splits. The common
+frame declaration requires independent verification.
+
+```sh
+.venv/bin/python -m scripts.compare_app_landmark_repeatability RUN_A.json RUN_B.json
+```

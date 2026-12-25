@@ -1,0 +1,122 @@
+{
+  "identity": {
+    "schema": "daedalus.web_open_screen_return.v1",
+    "source_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+    "supplied_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+    "surface": {
+      "schema": "daedalus.web_screen_surface.v1",
+      "source_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+      "supplied_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+      "tolerance_mm": 0.1,
+      "scope": "Static world-frame screen only. Vertex and face-centroid distances are sampled, not a continuous surface bound or camera visibility result.",
+      "source_topology": {
+        "triangles": 8,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 8,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "supplied_topology": {
+        "triangles": 8,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 8,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "changed_topology": [],
+      "source_to_supplied_mm": 1.734723475976807e-15,
+      "supplied_to_source_mm": 1.734723475976807e-15,
+      "status": "within_screen"
+    },
+    "visibility": {
+      "schema": "daedalus.web_occlusion_return.v1",
+      "status": "measured",
+      "source_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+      "supplied_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+      "target": "pin-00-0",
+      "time_s": 0.5,
+      "rows": [
+        {
+          "view": "elevated",
+          "transitions": {
+            "visible_to_visible": 25
+          }
+        },
+        {
+          "view": "original",
+          "transitions": {
+            "target_miss_to_target_miss": 4,
+            "visible_to_visible": 21
+          }
+        }
+      ],
+      "scope": "25 fixed source-projected rays per view at one time. Opaque triangles only, not rendered detection or service provenance."
+    },
+    "service_provenance": null,
+    "credit_debit": null,
+    "scope": "Static screen and fixed-time source-projected rays. No service result, continuous visibility or physical contact is inferred."
+  },
+  "closed_screen": {
+    "schema": "daedalus.web_open_screen_return.v1",
+    "source_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+    "supplied_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+    "surface": {
+      "schema": "daedalus.web_screen_surface.v1",
+      "source_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+      "supplied_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+      "tolerance_mm": 0.1,
+      "scope": "Static world-frame screen only. Vertex and face-centroid distances are sampled, not a continuous surface bound or camera visibility result.",
+      "source_topology": {
+        "triangles": 8,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 8,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "supplied_topology": {
+        "triangles": 12,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "changed_topology": [
+        "boundary_edges"
+      ],
+      "source_to_supplied_mm": 1.734723475976807e-15,
+      "supplied_to_source_mm": 5.999999741713205,
+      "status": "review"
+    },
+    "visibility": {
+      "schema": "daedalus.web_occlusion_return.v1",
+      "status": "measured",
+      "source_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+      "supplied_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+      "target": "pin-00-0",
+      "time_s": 0.5,
+      "rows": [
+        {
+          "view": "elevated",
+          "transitions": {
+            "visible_to_occluded": 25
+          }
+        },
+        {
+          "view": "original",
+          "transitions": {
+            "target_miss_to_target_miss": 4,
+            "visible_to_visible": 21
+          }
+        }
+      ],
+      "scope": "25 fixed source-projected rays per view at one time. Opaque triangles only, not rendered detection or service provenance."
+    },
+    "service_provenance": null,
+    "credit_debit": null,
+    "scope": "Static screen and fixed-time source-projected rays. No service result, continuous visibility or physical contact is inferred."
+  }
+}

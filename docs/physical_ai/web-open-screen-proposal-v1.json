@@ -1,0 +1,28 @@
+{
+  "schema": "daedalus.web_open_screen_proposal.v1",
+  "source_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+  "canonical_sha256": "61667735e3446d063c0171d16a9ece2dab250e640b18e7c6552fd86d7bd71631",
+  "bytes": 3346512,
+  "archived_jobs_checked": 23,
+  "exact_matches": [],
+  "archived_scene_check": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "question": "Does optimization preserve the open inspection screen and its elevated camera visibility?",
+  "live_job_list_verified": false,
+  "submission_authorized": false,
+  "required_checks": [
+    "live job list and issue replies",
+    "quote and balance",
+    "manual confirmation"
+  ],
+  "scope": "Authored open-sided screen in a synthetic moving-pin workcell. Archive matching cannot establish live novelty or service behavior."
+}

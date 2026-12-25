@@ -38,10 +38,11 @@ def sampled_distance(source, target):
     return maximum * 1000
 
 
-def compare(candidate, tolerance_mm=.1):
+def compare(candidate, tolerance_mm=.1, source=None):
     if not np.isfinite(tolerance_mm) or tolerance_mm < 0:
         raise ValueError("Expected finite nonnegative tolerance")
-    source, _ = prepare()
+    if source is None:
+        source, _ = prepare()
     digest = lambda b: hashlib.sha256(b).hexdigest()
     result = dict(schema="daedalus.web_screen_surface.v1", source_sha256=digest(source),
                   supplied_sha256=digest(candidate), tolerance_mm=tolerance_mm,

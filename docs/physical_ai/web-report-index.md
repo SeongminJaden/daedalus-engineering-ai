@@ -1169,3 +1169,16 @@ provenance.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --surface
 ```
+
+### Open-screen workcell candidate
+
+The [proposal](web-open-screen-proposal-v1.json) authors an open-sided
+inspection screen in the moving-pin workcell. The [local return control](web-open-screen-return-control-v1.json)
+shows that closing the screen changes all 25 elevated rays from visible to
+occluded. The original view is unchanged. Archived fingerprints have no
+match; live jobs and the quote remain unverified. No submission occurred.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_open_screen_case --output NEW.glb
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compare_web_open_screen_case RETURNED.glb
+```

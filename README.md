@@ -2749,3 +2749,5 @@ The [4 mm contact-posture handoff](docs/physical_ai/bayonet-wall-posture-handoff
 The [achieved contact study](docs/physical_ai/bayonet-wall-achieved-contact.md) tests two force requests from the 4 mm arm’s achieved posture. The nominal 0.75 N request passes, while the 2 N request requires an adaptive target of approximately 0.794 N. This is simulated contact.
 
 The [achieved wall decision](docs/physical_ai/bayonet-achieved-wall-choice.md) selects the 4 mm forearm for nominal and governed-overload contact requirements. Neither tested design meets the raw 2 N request.
+
+The [prospective bracket datum](docs/physical_ai/bracket-datum-transfer.md) shows a task-dependent reversal: the selected 4 mm wall fails the torque-clipping gate, while 3.5 mm passes. This is one simulated free-space task.

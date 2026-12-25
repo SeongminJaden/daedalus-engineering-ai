@@ -1,0 +1,31 @@
+{
+  "schema": "daedalus.app_landmark_repeatability.v1",
+  "source_sha256": "f79162c374acc29deb90e33df4069d791074cb6b26fd38ee5b8f17775bea5942",
+  "frame_id": "authored-frame",
+  "runs": {
+    "synthetic-0": {
+      "input_sha256": "5271fc78e05d0515f624c2a30cc1fbd9808836306068355edd5dfc7aa6cade21",
+      "supplied_sha256": "ca0581763b818478cb734d23c7591f76648c28dbbd6b99fd6795be9c8c132d80",
+      "heldout_rigid_max_mm": 1.2247448713915916
+    },
+    "synthetic-1": {
+      "input_sha256": "085aaff5ce78720aa624d60b1a2218f382fca16897565b1f863a2464f908d527",
+      "supplied_sha256": "b3da06df9c0190195764e774b78bcfd91651c664def68f019900eb3a0b3eb42c",
+      "heldout_rigid_max_mm": 2.7121237348305844
+    }
+  },
+  "pairs": [
+    {
+      "runs": [
+        "synthetic-0",
+        "synthetic-1"
+      ],
+      "heldout_delta_mm": {
+        "point-4": 2.0000000000000018
+      },
+      "max_delta_mm": 2.0000000000000018,
+      "rms_delta_mm": 2.0000000000000018
+    }
+  ],
+  "scope": "Disjoint held-out observations in a declared common metric frame. No pairwise alignment is applied. Provenance is declared, not verified."
+}
