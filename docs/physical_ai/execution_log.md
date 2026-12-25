@@ -21486,3 +21486,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added WEB source-to-return visibility transitions on fixed camera rays. Three tests passed, including frozen-motion and blocker controls. No WEB return was evaluated.
 - Extended the APP source benchmark with a synthetic 4096-to-256 BOX texture reduction. Mean edge strength across the nine sampled patches fell from 5.6815 to 0.0222. This is an image control, not APP output. One benchmark regression passed.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Connector supervisor evaluation and source restoration
+
+- On a newly predeclared connector family, the baseline covered 1/3, octant 2/3 and deterministic supervisor 3/3 for both drives. Six unique simulations passed the original sampled gates. The outer-tab errors were 0.94215 mm for AK10 and 0.90338 mm for AK80, leaving a narrow margin against the 1 mm deadline. The targets and displacements were checked against 76 prior goals and 101 displacements. Three tests passed. Report SHA-256 `d53cfcd7cac345e04e8f6bfa004ed2e5952d475693d1fbe9174a851f877d708f`. One synthetic family does not establish field reliability.
+- Added non-overwriting restoration of the four pinned APP stress sources. Both tests passed and all four sources regenerated with matching hashes in a temporary directory. No APP run was performed.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

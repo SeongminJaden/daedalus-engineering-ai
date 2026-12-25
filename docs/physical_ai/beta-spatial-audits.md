@@ -87,3 +87,8 @@ The source benchmark also downsamples the same 4096-pixel texture to 256
 pixels with a BOX filter. This deliberately severe local control separates
 texture filtering from changes in the source geometry. It is a synthetic
 image operation and does not represent APP behavior.
+
+The four pinned stress sources can be recreated without replacing existing
+files with `.venv/bin/python -m scripts.restore_app_stress_controls --output-dir artifacts/beta/app_workcell_stress`.
+The generator verifies each output digest and refuses mismatched existing files.
+All four regenerated with matching hashes in a temporary directory.

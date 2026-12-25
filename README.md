@@ -76,6 +76,8 @@ The [56-tick fourth-leg replay](docs/physical_ai/radial-vertical-wall-fourth-ret
 The [fourth-leg terminal hold](docs/physical_ai/radial-vertical-wall-fourth-hold.md) passes all sampled gates at 6.25 s with 0.308 mm tracking error. Two successors remain unassessed.
 The [final two legs](docs/physical_ai/radial-vertical-wall-after-hold.md) pass on the 4 mm arm, reaching the final waypoint at 8.75 s with 0.154 mm error. The route uses prescribed initial rest and revised timing.
 The [interval clearance bound](docs/physical_ai/radial-vertical-wall-interval-clearance.md) certifies all 2,800 pair-intervals for joint-linear interpolation, with a 0.546 mm minimum lower bound. Actual plant clearance remains unassessed.
+The [connector supervisor evaluation](docs/physical_ai/connector-supervisor.md) covers a new synthetic family. Both drives achieved 3/3 with supervision, 2/3 with the octant policy and 1/3 with the baseline.
+
 The [deterministic fallback](docs/physical_ai/fixture-edge-fallback.md) completes the reused fixture family for both drives. The frozen policies still cover 2/3 and independent supervisor performance remains unassessed.
 
 The [held-out fixture-edge family](docs/physical_ai/octant-fixture-edge.md) retained 2/3 coverage for both policies and drives. The far lug remains unassessed after abstention.
