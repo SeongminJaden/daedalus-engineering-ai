@@ -21333,3 +21333,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Four decision tests passed, including ties, dominance, incomplete evidence and tampering. The default scenario digest is `0569199d545ece5f24150ff2284ff1cdc1f297a1a0d721c3afb6b9e643e299db`.
 - The high-detail source audit measured all 36 matched mid-bore sections. Source radial clearance is 16.953–16.966 µm for 001 and 19.784–19.790 µm for 002 with a 19.96 mm pin. Two tests passed. This is not a new service result.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quotes and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Whole-route choice and staggered workcell motion
+
+- The 4 mm wall with revised schedule passed all six legs at 8.75 s. The 3.5 mm wall failed the third stress gate at 4 s and its final three legs remain blocked. Only the first joint reference matches; the result does not isolate wall thickness.
+- Three route-choice tests passed. Output digest `6da483e156831af0fa165efa71afc2647c9153aa8056543030163ae65db0c0a0`. Neither design met the original 1.40 s deadline.
+- Prepared a high-detail workcell with two staggered pin translation tracks. Three source tests passed. No service output or independent Blender playback was obtained.
+- Reviewed public cloud offer conditions. No promotion application, billing activation or provisioning was performed. WEB remains at the sign-in boundary and no new organizer correspondence was found. No upload or charge was started.

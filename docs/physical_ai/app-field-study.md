@@ -1169,3 +1169,7 @@ Regenerate with `.venv/bin/python -m scripts.estimate_app_input_payload`. The ni
 ## Guide access — 25 December 2026
 
 The [English desktop guide](https://app.notion.com/p/Getting-started-with-AeroPyle-Desktop-English-42adb5e2c21a814eb812d312ebe06951?pvs=24) specifies Ubuntu 24.04 x86-64, a supported NVIDIA GPU with at least 16 GB VRAM, and APP installation access on the beta account. It states that the installer includes CUDA 12.8. These requirements do not confirm cloud-device eligibility, billing or approval. No installation or APP run was started.
+
+#### Runpod and Nebius offer conditions rechecked 25 December 2026
+
+The [Runpod Startup Program](https://www.runpod.io/startup-program) explicitly excludes existing customers from free Starter and Venture credits. Starter lists USD 1,000 for approved startups under USD 1M raised, expiring one year after issue. Confirm new-customer status and workstation suitability before any application. The [RTX PRO 6000 listing](https://www.runpod.io/gpu-models/rtx-pro-6000) does not establish host approval or desktop licensing. The [Nebius compute grants](https://dev.nebius.com/builders-compute-grants) target open projects and researchers in Europe. Geographic eligibility and a grant amount for Ruelle Labs remain unverified. The separate [Builder offer](https://dev.nebius.com/builders) advertises USD 25. No application or provisioning was performed.

@@ -563,3 +563,7 @@ The [English WEB guide](https://app.notion.com/p/Getting-started-with-AeroPyle-W
 ## High-detail source control — 25 December 2026
 
 The [paired bore source audit](complex-workcell-bore-resolution.md) measures all 36 registered axes at mid-height. The 19.96 mm pin has 16.953–16.966 µm radial clearance in 001 and 19.784–19.790 µm in 002. This is offline source evidence only. No new service result, upload or issue was produced. If a quoted 002 optimizer run becomes available, compare each returned section to its own source before attributing a clearance change to optimization.
+
+## Staggered motion source control — 25 December 2026
+
+The [high-detail motion case](complex-workcell-motion.md) adds staggered translations to two pins in the registered 002 scene. The source manifest records the hashes and sampled tracks. Three local tests passed. No WEB job was submitted. Check the operation contract and live quote before any future run.
