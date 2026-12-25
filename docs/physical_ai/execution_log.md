@@ -21653,3 +21653,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The development-only joint search selected 4.0 mm / 64–16 gains. Restricted searches found no eligible candidate. The frozen choice passed the separate retaining-ring route at 84.811 kPa and 0.686 mm. Three tests passed, including exact regeneration. Archive SHA-256 `2a824e3964e7e11c8591a46c5671260ecd472f5667564cde1d793d154078f380`. No hardware measurement.
 - WEB local controls distinguish omission (25/25 elevated rays exposed) from a 2 mm displacement (1.416 mm pin-gap change, unchanged sampled occlusion). APP local controls distinguish a missing strip (4→3) from a 2 mm displacement (4→4). No service output evaluated. Three control-matrix tests passed.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-25 — Conditional rivet payload robustness
+
+- Both walls completed both marks at 125 and 150 g in simulation. The selected 4.0 mm wall rose from 85.775 to 89.914 kPa and exceeded the 87 kPa selection budget at 150 g. The 3.5 mm wall exceeded the budget at both loads. No wall qualified across both loads. The heavier case starts from the 125 g release; loaded commissioning remains unassessed. Three tests passed, including exact regeneration. Archive SHA-256 `4779216e176aed3a34d23703c5aa008a9be9efa97df6a5b724398c67db192eea`. No hardware measurement.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge, cloud action or APP run was initiated.

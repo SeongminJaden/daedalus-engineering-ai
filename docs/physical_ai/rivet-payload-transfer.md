@@ -1,0 +1,9 @@
+# Two-payload robustness of the selected ordered-inspection design
+
+Before querying the frozen off-axis policy, the ordered rivet-land centers were fixed at (441.7, 189.8, 24.4) and (460.8, 170.1, 26.1) mm. The ring development search had already selected the 4 mm wall. The 3.5 mm wall serves as a predeclared comparator. Both use the AK10 rotor model, 36/12 first-leg gains, 64/16 second-leg gains and a deadline of 0.5 s per leg. No model is fitted on this task.
+
+The 125 g and 150 g conditions begin at exactly the same joint positions, velocities and controller reference within each wall. The release was achieved with 125 g. The 150 g case therefore represents a known rigid point payload at that prescribed state; independent commissioning with 150 g is unassessed. Each load is included in inverse dynamics, midpoint forward dynamics and the structural beam estimate. The policy observes that run's own achieved state at the next mark. Distinct walls retain their own releases. Original tracking, stock, clipping and beam gates govern handoff; the stricter 87 kPa stress budget applies to selection across the observed route. Robust eligibility additionally requires forearm mass ≤0.36 kg and complete success for both loads.
+
+Regenerate using `.venv/bin/python -m projects.manipulator.embodiment_rivet_payload_transfer`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_rivet_payload_transfer.py`.
+
+Every route completed both marks without clipping and passed the original 1 mm, 4 N·m, 100 kPa, 0.5 µm and sampled stock gates. The thin wall exceeded the 87 kPa selection budget at both loads (94.086 and 98.711 kPa). The previously selected 4 mm wall passed at 125 g (85.775 kPa) and failed only that budget at 150 g (89.914 kPa). Its maximum requested torque rose from 3.732 to 3.851 N·m. Neither candidate met the complete two-load requirement, and no replacement was selected.

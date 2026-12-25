@@ -108,6 +108,8 @@ The [prescribed motion study](docs/physical_ai/tcp-contact-motion.md) adds rigid
 
 The [duration decision](docs/physical_ai/tcp-contact-duration.md) selects 25 ms from three tested schedules. Both walls pass the sampled shoulder, force and travel screens. Other actuator ratings remain unassessed.
 
+The [rivet payload transfer](docs/physical_ai/rivet-payload-transfer.md) tested the selected wall at 125 and 150 g. Neither wall met the 87 kPa stress budget at both loads. The heavier case used the 125 g commissioning release.
+
 The [retaining-ring co-design study](docs/physical_ai/ring-codesign.md) selected a 4.0 mm wall and fixed 64/16 gains using development routes. The frozen choice passed the separate simulated route. Restricted searches found no eligible candidate.
 
 The [bracket wall choice](docs/physical_ai/bracket-wall-choice.md) compares two designs on an ordered inspection. Both passed in simulation. A mass-limited budget selected the 3.5 mm wall; a tighter stress budget selected 4.0 mm.
