@@ -5574,3 +5574,7 @@ The [48-tick retiming](radial-vertical-placement-two-third-retiming.md) reduces 
 ### Plant-rate refinement at placement 02
 
 The [plant-rate refinement](radial-vertical-stress-refinement.md) repeats the 48-tick placement-02 leg at 512 Hz. Peak sampled stress is 100000.709 Pa versus 100000.729 Pa at 256 Hz. Both fail the unchanged gate. Two rates do not bound continuous stress.
+
+### Conditional wall response at placement 02
+
+The [4 mm wall screen](radial-vertical-wall-response.md) reduces conditional peak stress from 100.001 to 89.384 kPa under matched archived states and torques, adding 41.238 g. All sampled stock pairs remain separated. Closed-loop tracking and manufacturing feasibility remain unverified.

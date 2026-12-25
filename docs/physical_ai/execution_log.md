@@ -21243,3 +21243,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - At 512 Hz, deadline error was 0.035083 mm and the minimum sampled stock gap was 0.603160 mm. No successor was executed.
 - Three focused tests passed, including reconstruction of the coarse peak and one-step parity and byte-exact regeneration. Archive SHA-256 `aa1aeb42a1c8a16966575fbf44fac85c3dd3652440de987db4a086420fb711c4`.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Conditional wall response at placement 02
+
+- Compared the 3.5 mm forearm wall against one 4 mm inward-wall candidate at identical archived 512 Hz q, velocity, applied torque and payload. Recomputed each design's instantaneous acceleration and equivalent beam loads independently.
+- The candidate adds 41.238 g of modeled forearm mass (0.310662 to 0.351901 kg). Peak sampled stress falls from 100.000709 to 89.383970 kPa and deflection from 0.283036 to 0.252004 µm.
+- Both designs pass all 490 sampled stock comparisons with 0.603160 mm minimum gap. The candidate passes conditional structural screens. Its integrated trajectory, closed-loop torque, tracking, interfaces and manufacturing qualification remain unverified.
+- Three focused tests passed, including baseline reproduction, mass and torque checks and byte-exact regeneration. Archive SHA-256 `5ac8dc6de5888ec9090e118ffc14153c291ccba835b6b75389de82219273e7a3`.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
