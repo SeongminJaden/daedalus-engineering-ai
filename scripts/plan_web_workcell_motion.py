@@ -12,22 +12,37 @@ def digest(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
+def known_completed():
+    workcell = json.loads((ROOT / "workcell-web-400.json").read_text())
+    marker = json.loads((ROOT / "marker-web-402.json").read_text())
+    roller = json.loads((ROOT / "roller-web-405.json").read_text())
+    if (workcell["job"], marker["job"], roller["job"]) != (400, 402, 405):
+        raise ValueError("Unexpected historical receipts")
+    marker_hash = digest((ROOT / "workcell-marker-402-source.glb").read_bytes())
+    roller_hash = digest((ROOT / "workcell-roller-405-source.glb").read_bytes())
+    if marker_hash != marker["mixed"]["audit"]["sha256"] or roller_hash != roller["source_sha256"]:
+        raise ValueError("Historical input differs from receipt")
+    return [dict(job=400, source_sha256=workcell["geometry"]["source"]["sha256"]),
+            dict(job=402, source_sha256=marker_hash), dict(job=405, source_sha256=roller_hash)]
+
+
+def reject_completed(candidate_sha256, receipts):
+    if any(row["source_sha256"] == candidate_sha256 for row in receipts):
+        raise ValueError("Already completed source")
+
+
 def plan():
-    record = json.loads((ROOT / "workcell-web-400.json").read_text())
-    if record["job"] != 400:
-        raise ValueError("Unexpected historical receipt")
-    completed = record["geometry"]["source"]["sha256"]
+    completed = known_completed()
     manifest = json.loads((ROOT / "complex-workcell-motion-source-v1.json").read_text())
     animated, static = build()
     if (digest(static) != SHA or manifest["source_sha256"] != SHA
             or digest(animated) != manifest["animated_sha256"]):
         raise ValueError("Changed workcell source or animation")
-    if digest(animated) == completed:
-        raise ValueError("Already completed source")
+    reject_completed(digest(animated), completed)
     return dict(schema="daedalus.web_workcell_followup.v1",
                 candidate=dict(file="workcell-motion.glb", sha256=digest(animated), bytes=len(animated)),
                 source=dict(file=SOURCE.name, sha256=SHA),
-                known_completed=[dict(job=400, source_sha256=completed)],
+                known_completed=completed,
                 proposed_workflow="Modeled Asset / Real-time Render",
                 question="Do both staggered pin translations survive optimization?",
                 required_live_checks=["authenticated job list and duplicate search", "relevant fix or distinct case",

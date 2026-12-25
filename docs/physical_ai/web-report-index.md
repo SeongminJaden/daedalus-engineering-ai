@@ -647,3 +647,7 @@ the animated pins. Frozen controls fail the local motion screen.
 
 The [visibility return audit](beta-spatial-audits.md#returned-visibility) compares
 source-projected rays against a supplied workcell. No service return was evaluated.
+
+The [workcell follow-up card](web-workcell-motion-followup.md) rejects the
+pinned inputs of jobs 400, 402 and 405. The live job list and quote remain
+unverified.

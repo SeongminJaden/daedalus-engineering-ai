@@ -21492,3 +21492,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - On a newly predeclared connector family, the baseline covered 1/3, octant 2/3 and deterministic supervisor 3/3 for both drives. Six unique simulations passed the original sampled gates. The outer-tab errors were 0.94215 mm for AK10 and 0.90338 mm for AK80, leaving a narrow margin against the 1 mm deadline. The targets and displacements were checked against 76 prior goals and 101 displacements. Three tests passed. Report SHA-256 `d53cfcd7cac345e04e8f6bfa004ed2e5952d475693d1fbe9174a851f877d708f`. One synthetic family does not establish field reliability.
 - Added non-overwriting restoration of the four pinned APP stress sources. Both tests passed and all four sources regenerated with matching hashes in a temporary directory. No APP run was performed.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Connector payload sensitivity and historical duplicate guard
+
+- Six 150 g connector replays passed from the archived 125 g release states. Worst task errors were 0.91336 mm for AK10 and 0.87668 mm for AK80. Peak stresses reached 97.542 and 97.547 kPa. The plant, controller and beam used the changed load. Loaded commissioning and attachment transients remain unassessed. Three tests passed, including exact 125 g control parity. Report SHA-256 `75605d1470a21950f8f1ed32fa980be85897a58b5822feef36b7e60afc435acc`.
+- The WEB follow-up card now rejects the verified historical input hashes for jobs 400, 402 and 405. Three tests passed. The live job list remains unverified.
+- Official cloud documentation lists Azure NCv6 GRID 20.2 on Ubuntu 24.04 and Google G4 vWS support. Google's Ubuntu 24.04 DRI3 limitation remains a graphics-path risk. No cloud action or APP run was initiated.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload or charge was initiated.

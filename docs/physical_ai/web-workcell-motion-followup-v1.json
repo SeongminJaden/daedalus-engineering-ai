@@ -13,6 +13,14 @@
     {
       "job": 400,
       "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
+    },
+    {
+      "job": 402,
+      "source_sha256": "05b8e52932819fa8b2e8b4e015b0ba92016deee332eadb25583fb25deb95f82b"
+    },
+    {
+      "job": 405,
+      "source_sha256": "4f8a07c2ae0656a8a4ebd7315a0e7b05f18fa99ae37313571ad0cccb05a3f556"
     }
   ],
   "proposed_workflow": "Modeled Asset / Real-time Render",

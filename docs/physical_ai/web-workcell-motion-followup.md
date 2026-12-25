@@ -21,3 +21,8 @@ or job is authorized by this card.
 .venv/bin/python -m scripts.plan_web_workcell_motion
 .venv/bin/python -m pytest -q tests/test_plan_web_workcell_motion.py
 ```
+
+The offline card now checks the pinned inputs for jobs 400, 402 and 405.
+Matching any of these hashes is rejected. This historical subset cannot
+establish novelty against the live job list. Check the authenticated list
+before any future submission.

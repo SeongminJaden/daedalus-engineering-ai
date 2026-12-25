@@ -1238,3 +1238,19 @@ at 289 probes. No APP output was evaluated.
 The [source-only stress benchmark](beta-spatial-audits.md#source-only-stress-benchmark)
 separates mesh and texture load across four pinned controls. The geometry
 error decreases with mesh detail in these sources. No APP execution is implied.
+
+#### Graphics driver qualification recheck — 25 December 2026
+
+[Microsoft's Linux driver matrix](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/n-series-driver-setup)
+lists NCv6 RTX PRO 6000 BSE with GRID vGPU 20.2 on Ubuntu 24.04 LTS.
+Microsoft states that these GRID drivers include Azure vGPU licensing.
+This establishes a documented driver path, not GRENETA approval, quota,
+license-cost coverage or an account-specific credit balance.
+
+[Google's vWS guide](https://docs.cloud.google.com/compute/docs/gpus/install-grid-drivers)
+lists G4 RTX PRO 6000 support when virtual workstation licensing is enabled.
+It warns that Ubuntu 24.04 GRID may lack full DRI3 support, affecting some
+desktop applications and virtual desktop environments. The guide suggests
+22.04 for affected applications, which would conflict with GRENETA's stated
+24.04 minimum. Keep G4 conditional until the actual application and remote
+display path are verified. No VM was created or program application submitted.
