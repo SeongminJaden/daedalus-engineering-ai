@@ -21116,3 +21116,13 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The frozen policy was not refit and no teacher fallback was used. This is ideal command composition on one template. The reference timestamps do not align with the archived 32 Hz controller, and no achieved handoff, tracking, torque, structural response or clearance was assessed.
 - Three focused tests passed, covering byte-exact regeneration, support boundaries, small residuals and downstream blocking. Archive SHA-256 `3cc03615e171ff142468eee1c6579d4e03cb5fdbca3a86f624aeb185178895a7`.
 - The public desktop guide was reviewed and its lifecycle warnings recorded in the APP study. The existing WEB issue page displayed Sign In, so current replies and job statuses remain unverified. No login, upload, charge, installation or cloud action was started.
+
+## 2026-12-25 — Vertical commissioning and stock clearance
+
+- Screened the registered IK seed roster for the selected short design at vertical placement 01. Three of four seeds passed; the reflected elbow exceeded 100 kPa. The selected original seed passed 17 joint-linear preparation samples.
+- The authored schedule uses eight 32 Hz ticks per subgoal, with waypoint deadlines 0.75 and 1.50 s versus the source's 0.70 and 1.40 s. These are proposed deadlines only.
+- The first radial command reached its IK target within 0.000285 mm. Static demands were 3.146969 N·m, 95.583 kPa and 0.267389 µm. Exact stock comparison found 23.76905846 mm³ of base-column/forearm overlap, blocking the five successors.
+- No dynamic handoff, tracking or physical replay was established. The result covers one prescribed posture and one placement; alternate postures and continuous clearance remain open.
+- Three focused tests passed, including byte-exact regeneration and independent FK/CAD overlap reconstruction. Archive SHA-256 `d195adb35edfced7a4405d5506a948fbdae14a1758834db23fed40e5d65ba784`.
+- The local APP input audit verified 27 synthetic GLBs against byte hashes, scene triangles and reference limits. Three tests and byte-exact regeneration passed. Maximum input: 1,179,648 triangles and 16,777,216 texture pixels. Archive SHA-256 `2662711cba630704497fbdb26ac63403a0ae34a08a8ca5988837bf2dcde5e9e5`. These are source measurements, not APP results.
+- WEB access remains at the sign-in boundary. Current replies, quote and balance are unverified. APP approval and cloud eligibility remain unverified. No upload, charge, installation or cloud action was started.

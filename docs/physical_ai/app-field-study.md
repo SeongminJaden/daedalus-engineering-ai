@@ -1153,3 +1153,9 @@ The page also lists fewer than 100 million polygons and 4,000 megapixels of comb
 The [public download guide](https://greneta.ai/download) instructs operators to sign out on the current PC before switching machines. It warns that Quit deletes running and queued unfinished jobs and returns the license. Minimise to Tray keeps jobs and the license active when supported. Capture completed results before quitting and sign out before removing the application. No installer was run and no license was activated.
 
 The page specifies fewer than 100 million polygons and 4,000 megapixels of combined textures on its stated reference system. These are screening limits, not a cloud capacity guarantee. It also instructs operators to disable XMP/EXPO before installation because the installer may refuse overclocked memory. Cloud eligibility, host approval and billing remain unverified. Do not change host settings or provision a machine for this check.
+
+## Local input limit audit — 25 December 2026
+
+The [input audit](app-input-limits-v1.json) verified the byte hashes, file sizes and scene triangle counts of all 18 bundled workcell GLBs and nine locally retained stress GLBs. The largest input contains 1,179,648 scene triangles and the largest texture contains 16,777,216 pixels. All 27 are below the public guide's reference limits of 100 million polygons and 4,000 megapixels.
+
+The audit counts instantiated triangle primitives in the default glTF scene and sums pixels per glTF texture entry. It screens source inputs only. It does not measure optimizer output, GPU memory, runtime, cloud compatibility or an APP result. The nine stress files are retained locally under `artifacts/beta/app_workcell_stress`; the committed manifest pins their identities. If those files are absent, the audit reports them unavailable. Run `.venv/bin/python scripts/audit_app_input_limits.py` or supply `--stress-dir` with the verified files.

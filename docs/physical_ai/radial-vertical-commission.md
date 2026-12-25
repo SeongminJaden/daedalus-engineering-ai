@@ -1,0 +1,9 @@
+# Commissioning and endpoint preflight for vertical placement 01
+
+This static preflight fixes the arch-selected short 40 × 80 × 3.5 mm arm, 125 g TCP point load, registered seed roster and folded rest. Only the first registered held-out vertical placement is tested. Three of four seeds qualified. The elbow-reflected seed exceeded the 100 kPa stress screen at 108.621 kPa. The existing deterministic selector selected the original seed. Seventeen joint-linear samples from folded rest to that IK solution passed the joint, gravity torque, stress, deflection and nonadjacent stock screens.
+
+The authored schedule allocates eight whole 32 Hz ticks per subgoal. Its two waypoint deadlines are 0.75 and 1.50 s after hypothetical commissioning, compared with the demonstration's original 0.70 and 1.40 s. The timestamps are reference deadlines. No speed, dynamic tracking or completion is inferred from them.
+
+The first radial request uses FK at the selected IK start. The model issued its 16.675452 mm command, and position IK ended 0.000285 mm from its target. Sampled stationary demands were 3.146969 N·m, 95.583 kPa and 0.267389 µm. Exact solid comparison at that endpoint found 23.76905846 mm³ common material volume between base column and forearm, the sole failing nonadjacent pair among ten. The preflight blocked the remaining five requests and skipped physical replay. This failure applies to the prescribed IK posture and selected initialization. Other postures and between-sample clearance remain unassessed. No teacher fallback or policy refitting was used.
+
+The demonstration permits static evaluation and kinematic rollout. The archive distinguishes FK of solved virtual joints from a settled dynamic handoff. No achieved physical deadlines, velocities, dynamic loads or hardware results are available. Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_radial_vertical_commission`.
