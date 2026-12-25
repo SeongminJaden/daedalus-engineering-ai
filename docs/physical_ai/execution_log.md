@@ -21311,3 +21311,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Independent OpenCascade checks covered 25 poses around the limiting interval and adjacent joins. This certificate applies to the joint-linear interpolant of saved states. The actual plant substeps, adjacent links, fixtures, cables and hardware remain unassessed.
 - Three focused tests passed, including byte-exact regeneration and unresolved/overlap controls. Archive SHA-256 `ac0254101cfe9ba9d8e9be2b6ea9491b81bbf656a05e6c689db89f6520ce89d2`.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Numerical plant-substep clearance
+
+- Reconstructed 2,240 midpoint steps from the archived applied torques, matching q and qd at all 280 controller endpoints exactly. No policy or controller was rerun.
+- Conservative separating-axis and relative-motion bounds certified all 22,400 nonadjacent pair-substep intervals. The weakest bound was 0.593316 mm for base column/forearm at 4.0390625–4.04296875 s.
+- The certificate applies to joint-linear interpolation between numerical integration endpoints. It does not bound the continuous-time ODE, adjacent parts, fixtures, tooling or hardware.
+- Three focused tests passed, including byte-exact regeneration, altered-velocity rejection and independent CAD checks of the weakest interval. Archive SHA-256 `ee43c439263c213da2b791e8f8032b2d10177ba5ab0976b5db0be6fd2a6573be`.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.

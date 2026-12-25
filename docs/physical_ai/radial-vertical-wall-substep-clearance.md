@@ -1,0 +1,11 @@
+# Placement 02 numerical plant-substep clearance
+
+The six pinned route traces identify the achieved initial position and velocity, all 280 applied six-joint torque vectors, and each reached controller boundary. The evaluator runs the existing midpoint integrator eight times at 1/256 s per saved command. It holds that torque through all eight steps and carries the reconstructed position and velocity across every boundary, including leg handoffs. The plant uses the archived short 40 × 80 × 4 mm arm and 125 g TCP point mass. Any inequality with the saved position or velocity at a controller boundary aborts the report. No policy query, controller update or new command is generated.
+
+The clearance calculation examines each joint-linear segment between consecutive reconstructed integration endpoints. For each of ten nonadjacent solid pairs, it places their enclosing boxes at the joint-space midpoint, takes a guarded separating-axis projection gap, and subtracts the maximum relative stock motion within the half interval. Relative motion uses the existing joint-radius and angular chord bounds in the proximal link's frame. A lower bound greater than one nanometre certifies the pair on that segment. Smaller bounds stay unresolved. The compact matrix stores millimetres, with rows in chronological plant-step order and columns in the archived pair order. The weakest segment includes both joint endpoints for independent CAD checks.
+
+All 280 endpoint comparisons matched exactly in both position and velocity. All 22,400 pair-substep bounds certified positive. The weakest bound was 0.593315720 mm for base column versus forearm, step 1034 at 4.0390625–4.04296875 s. The controller-tick interpolant had a 0.546074027 mm lower bound; both numbers describe conservative bounds on their respective interpolants.
+
+This is a geometric result for an explicitly defined interpolation of numerical states. The midpoint integrator's internal evaluation stage, the continuous-time differential equation and hardware are distinct from this interpolant. Adjacent parts, mounts, tooling and commissioning are outside the model.
+
+Regenerate with `python -m projects.manipulator.embodiment_radial_vertical_wall_substep_clearance`.
