@@ -65,6 +65,7 @@ The [fifth vertical leg](docs/physical_ai/radial-vertical-fifth-leg.md) passes a
 The [sixth vertical leg](docs/physical_ai/radial-vertical-sixth-leg.md) reaches the final waypoint at 7.50 s with 0.148 mm error. Both waypoints pass for one placement on the revised clock.
 The [second vertical placement](docs/physical_ai/radial-vertical-placement-two.md) passes its first simulated leg at 1.25 s with 0.026 mm error. Five successors remain unassessed.
 The [second leg at placement 02](docs/physical_ai/radial-vertical-placement-two-second-leg.md) passes at 2.50 s with 0.033 mm error. Sampled stress is 99.523 kPa; four successors remain unassessed.
+The [third leg at placement 02](docs/physical_ai/radial-vertical-placement-two-third-leg.md) fails the 100 kPa stress gate at 100.175 kPa despite 0.043 mm tracking error. Three successors are blocked.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

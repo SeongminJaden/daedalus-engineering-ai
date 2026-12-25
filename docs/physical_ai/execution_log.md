@@ -21219,3 +21219,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Stress margin was 0.476625 kPa. Four successors, dynamic commissioning and continuous clearance remain unassessed. The first leg began from prescribed rest.
 - Three focused tests passed, including handoff continuity and byte-exact regeneration. Archive SHA-256 `6a2a055c808e3d8f3af564777e574ab2cefbf32520551b96cabd2b0ea3c889f3`.
 - Refreshed organizer correspondence showed no matches; the issue page still displayed Sign In. Current WEB replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Placement 02 first waypoint fails stress
+
+- Carried the second leg's achieved joint positions, velocities and reference into the third leg. The frozen request was 1.018247 mm inside support. The carried seed passed sampled planning checks.
+- At 3.75 s the tool was 0.043478 mm from the first waypoint. Peak sampled stress reached 100.175153 kPa at local tick 32, exceeding the 100 kPa cap by 0.175153 kPa. Stress was the only failed gate.
+- Peak requested torque was 3.294813 N·m, displacement 0.283529 µm and minimum sampled stock gap 0.630608 mm. No clips or stops occurred. The three remaining subgoals are blocked.
+- Three focused tests passed, including failure propagation and byte-exact regeneration. Archive SHA-256 `b9f8c64a0cf44571dbb5715019b70d5fd4af7802df5309ff010544c3ebe2f113`.
+- Refreshed organizer correspondence showed no matches; the issue page still displayed Sign In. Current WEB replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
