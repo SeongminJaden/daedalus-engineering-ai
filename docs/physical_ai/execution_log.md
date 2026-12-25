@@ -21727,3 +21727,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [WEB bore-depth control](web-bore-depth-control-v1.json) changes the quarter and three-quarter sections by +15.757 and −15.779 µm while the middle changes by −0.022 µm. This is a synthetic control, not a service defect.
 - APP stress completion now requires a sampled height limit. A 2 mm height shift with unchanged texture fails the 0.1 mm local screen. Thirty-two focused tests passed.
 - The visible guide retains evidence and non-duplication rules. Refreshed organizer search showed no new matches; the issue page displayed Sign In. Live balance and APP host approval remain unverified. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-26 KST — Multi-task choice and tilted bore screen
+
+- The [multi-task choice](multitask-drive-choice.md) joins three task groups. Both adapted drives pass seven marks at registered limits; only AK10 passes the 3.50 N·m cap across tasks. The pooled choice uses gasket outcomes and remains retrospective. Frozen-only modes have 2/7 observed marks. Report SHA-256 `5992d5eb8132b423854f6f4e4c807c49aee69035380157c6df6f971b414e7838`. No new simulation or fit.
+- The [WEB tilt screen](web-tilted-bore-screen-v1.json) has a 1.905 µm minimum conservative bound at 0.10° and −7.058 µm at 0.15° across sampled sections. Nonpositive bounds are inconclusive. The APP local UV flip changes 289/289 spatial probes despite unchanged image pixels; stress completion now requires registration. Twenty-four focused tests passed.
+- The refreshed guide retained evidence and non-duplication rules. Organizer search showed no matches and the issue page displayed Sign In. Live WEB balance and APP host approval remain unverified. No upload, charge, cloud action or APP run was initiated.

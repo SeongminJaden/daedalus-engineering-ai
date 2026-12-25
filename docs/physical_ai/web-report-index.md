@@ -837,3 +837,5 @@ The [moving-pin pair sweep](web-pin-pair-sweep-v1.json) bounds triangle-surface 
 The [pixel scale study](web-pin-pixel-scale-v1.json) projects a 1 mm pin displacement at 360, 720 and 1080 pixels of image height. The sampled 50° cameras produce 0.123–0.936 px displacement. This is geometric sensitivity, not visibility or detection.
 
 The [bore depth control](web-bore-depth-control-v1.json) changes the two inner end rings in opposite directions. The middle section changes by only −0.022 µm, while the quarter and three-quarter sections change by +15.757 and −15.779 µm. Three sampled depths reveal a change that a mid-plane check misses. No service output or continuous fit is assessed.
+
+The [tilted bore screen](web-tilted-bore-screen-v1.json) evaluates three fixed depth planes and four tilt azimuths around a mid-depth pivot. At 0.10° the minimum sampled conservative clearance is 1.905 µm; at 0.15° some bounds are nonpositive. A nonpositive bound is inconclusive, and no continuous fit or service result is certified.

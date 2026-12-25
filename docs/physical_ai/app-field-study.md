@@ -1423,3 +1423,7 @@ The [local aperture control](app-louver-aperture-v1.json) shifts one blade 5 mm 
 ### Stress surface height screening
 
 The APP completion gate now requires an explicit sampled height screen in addition to the texture screen. In a local control, translating the surface by 2 mm leaves encoded texture unchanged but exceeds the illustrative 0.1 mm height limit. This does not establish APP behavior.
+
+### Stress texture registration requirement
+
+Stress completion now requires a source-bound spatial texture screen. A local UV flip preserves the encoded image and height yet changes all 289 sampled world-space colors. This is a local control, not APP output.

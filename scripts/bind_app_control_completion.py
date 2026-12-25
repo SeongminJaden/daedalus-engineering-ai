@@ -90,6 +90,8 @@ def completion(record):
         if stress_contradicted(measurement):
             raise ValueError("APP stress measurement failed or lacks local screen evidence")
     registration = packet.get("texture_registration")
+    if str(packet.get("case_id", "")).startswith("stress-") and registration is None:
+        raise ValueError("APP stress completion requires source-bound texture registration")
     if registration is not None and registration_contradicted(registration):
         raise ValueError("APP texture registration failed the local screen")
     result = bind(packet, receipt, record["input_sha256"], "app")

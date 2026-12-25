@@ -2710,3 +2710,7 @@ The [gasket datum transfer](gasket-datum-transfer.md) evaluates sealed faceplate
 ### Prospective decision dataset
 
 The [gasket decision dataset](gasket-decision-dataset.md) exports five sealed choices and two prospective episodes with signed margins, six achieved marks and shared commissioning lineage. Reused scenarios do not count as independent runs. No new simulation or fitting was performed.
+
+### Retrospective multi-task drive choice
+
+The [three-task selection](multitask-drive-choice.md) compares complete drive–policy evidence across faceplate, tooling balls and gasket datums. At 3.50 N·m only AK10 adapted passes all three tasks. This pooled choice is retrospective because gasket evidence was used to select it. Frozen-only modes lack five required observations.
