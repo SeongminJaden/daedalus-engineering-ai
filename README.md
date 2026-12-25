@@ -80,6 +80,7 @@ The [section comparison](docs/physical_ai/rivet-aspect-choice.md) evaluates thre
 
 The [drive selection study](docs/physical_ai/cube-drive-selection.md) selects the lighter AK80 with the adapted policy on reused faceplate evidence. It passes the recorded tooling-ball task under the registered limits and fails tighter torque or stress budgets.
 The [paired drive dataset](docs/physical_ai/cube-drive-dataset.md) preserves eight synthetic episodes, five budget decisions and blocked marks with source lineage. The evaluation task was previously observed.
+The [hindsight audit](docs/physical_ai/cube-drive-regret.md) distinguishes zero mass regret from constraint violations and incomplete evidence on the previously observed evaluation task.
 
 
 The [cube execution study](docs/physical_ai/cube-faceplate-execution.md) completed four reused faceplate marks with the adapter, versus zero with the frozen baseline. Both policies passed the fresh tooling-ball task using identical commands.

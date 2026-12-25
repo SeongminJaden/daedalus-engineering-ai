@@ -831,3 +831,5 @@ The [motion packet builder](web-workcell-motion-followup.md#single-file-preparat
 [Pin proximity controls](web-pin-surface-proximity-v1.json) compare sampled vertex-to-fixed-surface distances at 0.5 s. Each source pin had a 4.000 mm minimum; the corresponding dropped-channel control had all 50 vertices within 0.1 mm of a fixed surface. This does not establish solid collision or service behavior.
 
 The [proximity timeline](web-pin-proximity-timeline-v1.json) samples nine times. Each source pin reaches a 4 mm minimum vertex-to-fixed-surface distance during its fully lifted samples. The held-at-initial control remains at zero. Half-lift samples also have a zero minimum. These are unsigned vertex distances, not continuous collision or service evidence.
+
+The [moving-pin pair sweep](web-pin-pair-sweep-v1.json) bounds triangle-surface separation using relative linear translation. The source lower bound is 27.156 mm with keyframes alone and 31.604 mm with one subdivision. This excludes other pairs, containment and service output.

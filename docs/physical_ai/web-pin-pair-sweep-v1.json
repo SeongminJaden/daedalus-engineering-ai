@@ -1,0 +1,46 @@
+{
+  "schema": "daedalus.web_pin_pair_sweep.v1",
+  "status": "bounded",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "nodes": [
+    "pin-00-0",
+    "pin-01-0"
+  ],
+  "intervals": [
+    {
+      "start_s": 0.0,
+      "end_s": 0.25,
+      "relative_travel_mm": 29.999999329447746,
+      "start_gap_mm": 37.99999970942736,
+      "end_gap_mm": 46.31166449378271,
+      "lower_bound_mm": 27.155831436881154
+    },
+    {
+      "start_s": 0.25,
+      "end_s": 0.5,
+      "relative_travel_mm": 29.999999329447746,
+      "start_gap_mm": 46.31166449378271,
+      "end_gap_mm": 37.99999970942736,
+      "lower_bound_mm": 27.155831436881154
+    },
+    {
+      "start_s": 0.5,
+      "end_s": 0.75,
+      "relative_travel_mm": 29.999999329447746,
+      "start_gap_mm": 37.99999970942736,
+      "end_gap_mm": 46.31166449378271,
+      "lower_bound_mm": 27.155831436881154
+    },
+    {
+      "start_s": 0.75,
+      "end_s": 1.0,
+      "relative_travel_mm": 29.999999329447746,
+      "start_gap_mm": 46.31166449378271,
+      "end_gap_mm": 37.99999970942736,
+      "lower_bound_mm": 27.155831436881154
+    }
+  ],
+  "minimum_lower_bound_mm": 27.155831436881154,
+  "scope": "Triangle-surface separation of the two named rigid pins only. Relative linear translation gives a conservative interval bound. Zero is inconclusive; solid containment, other pairs and service output remain unassessed."
+}
