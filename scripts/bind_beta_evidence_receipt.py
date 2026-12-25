@@ -56,6 +56,13 @@ def bind(packet, receipt, expected_input_sha256, track):
             if (sha(capture.get("source_sha256")) != expected_input_sha256
                     or sha(capture.get("supplied_sha256")) != packet["supplied_sha256"]):
                 raise ValueError("Capture source or output hash mismatch")
+        sweep = packet.get("pin_pair_sweep")
+        if sweep is not None:
+            if not isinstance(sweep, dict):
+                raise ValueError("Invalid pin_pair_sweep")
+            if (sha(sweep.get("source_sha256")) != expected_input_sha256
+                    or sha(sweep.get("supplied_sha256")) != packet["supplied_sha256"]):
+                raise ValueError("Pin pair sweep source or output hash mismatch")
         joint = packet.get("joint_visibility")
         if joint is not None:
             if not isinstance(joint, dict):
@@ -96,6 +103,8 @@ def bind(packet, receipt, expected_input_sha256, track):
         value = packet.get(field)
         if isinstance(value, dict) and value.get("status") in unresolved:
             blockers.append("local_" + field + "_unresolved")
+    if isinstance(packet.get("pin_pair_sweep"), dict) and packet["pin_pair_sweep"].get("status") != "bounded":
+        blockers.append("local_pin_pair_sweep_unresolved")
     if receipt.get("status") != "completed":
         blockers.append("completion_unverified")
     for field in ("build", "preset", "receipt_reference"):

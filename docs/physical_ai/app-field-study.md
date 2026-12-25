@@ -1560,3 +1560,16 @@ Planned stress completion now enforces the same registered quality limits
 as the return selector: 2 encoded RGB levels, 0.1 mm height and, where
 applicable, 0.1 mm geometry. A permissive packet cannot unlock a successor
 even when its manual receipt and spatial summary otherwise match.
+
+### Cross-session cloud receipt reconciliation
+
+`scripts.reconcile_app_cloud_sessions` compares manually supplied receipts
+with the declared session windows, host, storage, quote and shutdown limits.
+It checks duplicate runs and charges, cleanup evidence, pending costs and both
+planned and posted budget totals. Missing receipts or pending billing require
+review. The tool does not authenticate evidence, create resources or authorize
+spending. Keep actual receipts private and outside the repository.
+
+```sh
+.venv/bin/python -m scripts.reconcile_app_cloud_sessions PRIVATE_SCHEDULE.json PRIVATE_RECEIPTS.json
+```

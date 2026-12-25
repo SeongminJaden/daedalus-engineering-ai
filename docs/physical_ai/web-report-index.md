@@ -951,3 +951,16 @@ screen does not establish service performance or camera detection.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_motion_evidence RETURNED.glb --motion-tolerance-mm 0.1 --bore-tolerance-um 1 --joint-visibility
 ```
+
+### Moving-pin separation in return evidence
+
+The optional `--pin-pair-sweep` screen binds the source and returned
+two-pin surface bounds to the motion packet. The identity and a locally
+frozen-channel control both have a 27.156 mm minimum lower bound. Separation
+alone therefore cannot establish successful motion. Review the motion tracks
+and joint visibility alongside the bound. Zero is inconclusive, and solid
+containment and other object pairs remain unassessed.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_motion_evidence RETURNED.glb --motion-tolerance-mm 0.1 --bore-tolerance-um 1 --joint-visibility --pin-pair-sweep
+```

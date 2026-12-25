@@ -22001,3 +22001,26 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   or APP run was initiated.
 - Forty-two focused tests passed in 21.58 s, including reproduction, handoff
   continuity, torque witnesses and evidence rejection.
+
+## 2026-12-26 KST — Conditional contact drift and paired beta bounds
+
+- The [joint-motion reconstruction](bayonet-contact-joint-drift.md) carries
+  the achieved velocity through an assumed local joint path. Nominal touch
+  stays within 3.50 N·m with zero reserve. The overload exceeds the cap on
+  37 of 300 commands, peaking at 3.500093 N·m at 43 ms. The result depends
+  on the reconstructed path and does not establish coupled contact dynamics.
+  Archive SHA-256
+  `fd531e347df0b995f43f25890fca1a1fb97ad9b645bc309e8fb5a9a04bd5ecc0`.
+- WEB motion packets can include source-bound moving-pin surface bounds.
+  Identity and a frozen-channel control both give a 27.156 mm lower bound,
+  so motion and visibility must be checked separately.
+- APP cloud receipt reconciliation now checks session identities, time windows,
+  shutdown, cleanup, duplicate charges and budget totals on local declarations.
+  No cloud action is authorized by a passing result.
+- Separate WEB and Desktop guides were reviewed. The WEB workspace showed
+  session expiry, and a refreshed organizer email search returned no matches.
+  Live balance, job list and APP host approval remain unverified. No upload,
+  debit, cloud action or APP run was initiated.
+- Thirty-four focused tests passed in 52.00 s across contact reconstruction,
+  cloud receipts, pin bounds and evidence binding. The generated site matches
+  the roadmap.
