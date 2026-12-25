@@ -66,6 +66,7 @@ The [sixth vertical leg](docs/physical_ai/radial-vertical-sixth-leg.md) reaches 
 The [second vertical placement](docs/physical_ai/radial-vertical-placement-two.md) passes its first simulated leg at 1.25 s with 0.026 mm error. Five successors remain unassessed.
 The [second leg at placement 02](docs/physical_ai/radial-vertical-placement-two-second-leg.md) passes at 2.50 s with 0.033 mm error. Sampled stress is 99.523 kPa; four successors remain unassessed.
 The [third leg at placement 02](docs/physical_ai/radial-vertical-placement-two-third-leg.md) fails the 100 kPa stress gate at 100.175 kPa despite 0.043 mm tracking error. Three successors are blocked.
+The [48-tick retiming](docs/physical_ai/radial-vertical-placement-two-third-retiming.md) still exceeds the stress limit by 0.729 Pa on the sampled grid. Three successors remain blocked.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

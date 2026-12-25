@@ -2608,3 +2608,7 @@ The [second leg at placement 02](radial-vertical-placement-two-second-leg.md) pa
 ### Third leg at placement 02
 
 The [third leg at placement 02](radial-vertical-placement-two-third-leg.md) fails the stress gate at 100.175 kPa against a 100 kPa limit despite 0.043 mm tracking error. The minimum sampled gap is 0.631 mm. Three successors are blocked.
+
+### Third-leg retiming at placement 02
+
+The [48-tick retiming](radial-vertical-placement-two-third-retiming.md) reduces the third-leg peak stress from 100175.153 Pa to 100000.729 Pa. It still fails the unchanged 100000 Pa gate by 0.729 Pa. Numerical convergence remains untested and three successors remain blocked.

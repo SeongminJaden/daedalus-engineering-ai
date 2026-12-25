@@ -1,0 +1,9 @@
+# One 48-tick intervention at the first waypoint of placement 02
+
+The 40-tick third leg previously failed its 100 kPa stress limit despite passing tracking and clearance. This experiment predeclares one 48-tick leg from exactly the same second-leg achieved position, velocity and terminal reference. The frozen issued command, IK endpoint, 125 g short-arm model, controller gains, 32 Hz control updates, 256 Hz midpoint plant and all seven execution gates remain fixed. Read the original run directly from the pinned archive and compute only the intervention. No policy query, fitting, teacher or seed selection is repeated.
+
+Task-relative time starts the leg at 2.50 s. The original deadline was 3.75 s, and the revised deadline is 4.00 s. Both exceed the source demonstration time of 0.70 s. The artifact records the intervention’s achieved error at both simulated deadlines. The three subsequent goals receive no simulation. This exploratory test concerns one previously observed failure with an initial prescribed rest and finite tick samples; continuous clearance and hardware remain unassessed.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_radial_vertical_placement_two_third_retiming`.
+
+Peak sampled stress fell from 100175.152905 Pa to 100000.728600 Pa. The 48-tick run therefore still failed by 0.728600 Pa on this numerical grid; the unrounded limit was applied directly. Error was 0.555012 mm at 3.75 s and 0.035047 mm at 4.00 s, versus 0.043478 mm for the baseline at 3.75 s. The intervention’s minimum sampled gap was 0.603095 mm (baseline 0.630608 mm), peak requested torque 3.294813 N·m, and peak displacement 0.283036 µm. No clipping or travel stop occurred. Stress was the only failed gate and the three successors remain blocked. Numerical convergence of this sub-pascal margin has not been evaluated.

@@ -21227,3 +21227,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Peak requested torque was 3.294813 N·m, displacement 0.283529 µm and minimum sampled stock gap 0.630608 mm. No clips or stops occurred. The three remaining subgoals are blocked.
 - Three focused tests passed, including failure propagation and byte-exact regeneration. Archive SHA-256 `b9f8c64a0cf44571dbb5715019b70d5fd4af7802df5309ff010544c3ebe2f113`.
 - Refreshed organizer correspondence showed no matches; the issue page still displayed Sign In. Current WEB replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Placement 02 third-leg retiming
+
+- Compared the archived 40-tick run to one 48-tick intervention with identical achieved handoff, frozen command, IK endpoint, controller and limits. Peak sampled stress fell from 100175.152905 Pa to 100000.728600 Pa.
+- The intervention still failed the unrounded 100000 Pa stress gate by 0.728600 Pa. Numerical convergence at this margin remains untested. The three successors remain blocked.
+- Error at 3.75 s was 0.555012 mm, and at the revised 4.00 s deadline 0.035047 mm. The minimum sampled gap was 0.603095 mm. No clipping or stops occurred.
+- Three focused tests passed, including independent FK at both deadlines and byte-exact regeneration. Archive SHA-256 `cb4f14bec61680625db02e217657e6c3f6e8f51727de652caddc86d801bcd42d`.
+- Refreshed organizer correspondence showed no matches. WEB access remains at the sign-in boundary; current replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
