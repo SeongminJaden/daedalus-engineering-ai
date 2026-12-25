@@ -21211,3 +21211,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Five successors and dynamic commissioning remain unassessed. This does not establish independent task-family generalization, continuous clearance or hardware performance.
 - Three focused tests passed, including byte-exact regeneration. Archive SHA-256 `71ddc80a32b15a92ebbd006161eec79a5d4758eebafe8573c90e7792d1bcff5d`.
 - Reviewed the accessible English WEB and APP guides. The organizer mail search showed no matches and the issue page displayed Sign In. Current WEB replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Second leg at vertical placement 02
+
+- Carried the first leg's achieved joint positions, velocities and reference. The frozen request was 1.017120 mm inside support. Two connections passed sampled screens, and the carried seed was selected.
+- The second leg passed at 2.50 s with 0.033228 mm error, 3.326430 N·m peak requested torque, 99.523375 kPa sampled stress, 0.280031 µm displacement and 5.802646 mm minimum sampled gap. No clips or stops occurred.
+- Stress margin was 0.476625 kPa. Four successors, dynamic commissioning and continuous clearance remain unassessed. The first leg began from prescribed rest.
+- Three focused tests passed, including handoff continuity and byte-exact regeneration. Archive SHA-256 `6a2a055c808e3d8f3af564777e574ab2cefbf32520551b96cabd2b0ea3c889f3`.
+- Refreshed organizer correspondence showed no matches; the issue page still displayed Sign In. Current WEB replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.

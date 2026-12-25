@@ -2406,3 +2406,7 @@ The [sixth vertical leg](radial-vertical-sixth-leg.md) reaches the final registe
 ### Second vertical placement
 
 The [second vertical placement](radial-vertical-placement-two.md) passes its first conditional leg at 1.25 s with 0.026 mm error and no clips. Static preparation passed 17 samples. The restart is prescribed and five successors remain unassessed. The placements share a template.
+
+### Second leg at placement 02
+
+The [second leg at placement 02](radial-vertical-placement-two-second-leg.md) passes from achieved state at 2.50 s with 0.033 mm error. Sampled stress reaches 99.523 kPa, only 0.477 kPa below the illustrative limit. Four successors remain unassessed.
