@@ -2768,3 +2768,7 @@ The [robust choice study](connector-robust-choice.md) binds independently commis
 ### Ordered rail inspection
 
 The [rail sequence](rail-sequence.md) carries achieved position, velocity and reference across two marks. Both drives pass in simulation with teacher entry and frozen-policy exit. Physical contact and continuous clearance remain unassessed.
+
+### Rail inspection start-state comparison
+
+The [paired comparison](rail-start-comparison.md) evaluates the same exit from release and from the achieved entry state. Ordered execution increases exit error on both drives. Independent return motion remains unassessed.

@@ -82,6 +82,8 @@ The [robust drive choice](docs/physical_ai/connector-robust-choice.md) compares 
 
 The [ordered rail inspection](docs/physical_ai/rail-sequence.md) carries achieved state between two marks. Both drives pass the simulated sequence with teacher entry and frozen-policy exit.
 
+The [rail start comparison](docs/physical_ai/rail-start-comparison.md) shows higher exit error and torque after the achieved entry than from commissioning release on both drives. Both protocols pass their sampled gates.
+
 The [connector payload study](docs/physical_ai/connector-payload.md) compares 125 g and 150 g from fixed commissioning releases. Both drives pass the three 150 g replays, with a minimum sampled stress margin of 2.45 kPa.
 
 The [connector supervisor evaluation](docs/physical_ai/connector-supervisor.md) covers a new synthetic family. Both drives achieved 3/3 with supervision, 2/3 with the octant policy and 1/3 with the baseline.

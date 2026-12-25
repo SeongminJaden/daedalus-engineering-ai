@@ -1,6 +1,8 @@
 """Measure sampling-phase sensitivity of a pinned synthetic APP texture."""
+import argparse
 import hashlib
 import json
+from pathlib import Path
 
 import numpy as np
 
@@ -43,5 +45,49 @@ def audit():
                       "GPU measurement, perceptual score or APP result.")
 
 
+def area_image(image, size):
+    rgb = np.asarray(image.convert("RGB"))
+    h, w, _ = rgb.shape
+    if type(size) is not int or size < 2 or h % size or w % size or min(h, w) < size:
+        raise ValueError("Expected dimensions divisible by the output size")
+    return rgb.reshape(size, h//size, size, w//size, 3).mean(axis=(1, 3), dtype=np.float32)
+
+
+def compare_images(source, candidate, size=256, tolerance=2):
+    if type(tolerance) is not int or not 0 <= tolerance <= 255:
+        raise ValueError("Expected an integer RGB tolerance in 0–255")
+    a, b = area_image(source, size), area_image(candidate, size)
+    delta = np.abs(a-b)
+    edges = [np.abs(np.diff(a, axis=i)-np.diff(b, axis=i)) for i in (0, 1)]
+    return dict(output_dimensions=[size,size], source_dimensions=list(source.size),
+                supplied_dimensions=list(candidate.size), mean_absolute_rgb_error=float(delta.mean()),
+                max_absolute_rgb_error=float(delta.max()),
+                pixels_above_tolerance=int(np.any(delta > tolerance, axis=2).sum()),
+                mean_signed_edge_error=float(sum(e.sum() for e in edges)/sum(e.size for e in edges)),
+                tolerance_rgb_levels=tolerance)
+
+
+def compare(candidate, tolerance):
+    blob = reference(CASE)
+    _, _, expected = surface(blob)
+    _, _, supplied = surface(candidate)
+    try:
+        result = compare_images(expected, supplied, tolerance=tolerance)
+    except ValueError as exc:
+        return dict(status="unresolved", reason=str(exc),
+                    source_sha256=hashlib.sha256(blob).hexdigest(),
+                    supplied_sha256=hashlib.sha256(candidate).hexdigest())
+    return dict(schema="daedalus.app_texture_minification_return.v1", status="measured",
+                source_sha256=hashlib.sha256(blob).hexdigest(),
+                supplied_sha256=hashlib.sha256(candidate).hexdigest(), **result,
+                scope="Encoded image-space area means and signed RGB edges at 256 pixels. "
+                      "UV registration, rendering and GPU performance require separate checks.")
+
+
 if __name__ == "__main__":
-    print(json.dumps(audit(), sort_keys=True, indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--candidate", type=Path)
+    parser.add_argument("--tolerance", type=int, default=2)
+    args = parser.parse_args()
+    result = compare(args.candidate.read_bytes(), args.tolerance) if args.candidate else audit()
+    print(json.dumps(result, sort_keys=True, indent=2, allow_nan=False))

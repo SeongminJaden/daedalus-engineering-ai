@@ -10,6 +10,7 @@ from scripts import compare_app_color_target as color
 from scripts import compare_app_conveyor_sections as conveyor
 from scripts import compare_app_inspection_contrast as inspection
 from scripts import compare_app_louver_sections as louver
+from scripts import audit_app_texture_minification as minification
 
 CASES = {
     "bin": (bins.compare, "section_bounds_mm"),
@@ -18,6 +19,7 @@ CASES = {
     "conveyor": (conveyor.compare, "section_bounds_mm"),
     "inspection": (inspection.compare, "encoded_contrast_levels"),
     "louver": (louver.compare, "section_bounds_mm"),
+    "stress-texture": (minification.compare, "encoded_rgb_levels"),
 }
 
 
@@ -43,6 +45,6 @@ if __name__ == "__main__":
     p.add_argument("--tolerance", required=True, type=float)
     args = p.parse_args()
     tol = args.tolerance
-    if args.case == "color" and tol.is_integer():
+    if args.case in ("color", "stress-texture") and tol.is_integer():
         tol = int(tol)
     print(json.dumps(packet(args.case, args.candidate.read_bytes(), tol), indent=2, allow_nan=False))

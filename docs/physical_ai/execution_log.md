@@ -21518,3 +21518,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added a WEB raised-and-visible ray audit. The source had 25 visible rays at each of four raised pin-time pairs; the frozen control had none raised. Three tests passed. No service output was evaluated.
 - Added a source-only APP texture minification benchmark over 16 sampling phases. Mean RGB error was 42.69–42.83 levels against block means; mean phase range was 85.66 levels. No APP output or GPU timing was measured.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Rail start-state comparison and return packet extensions
+
+- The same exit mark passed from commissioning release and after the achieved entry. AK10/AK80 exit errors rose from 0.382/0.364 mm to 0.792/0.759 mm. Peak shoulder requests rose from 3.411/3.411 to 3.532/3.699 N·m. The independent exit used the frozen radial branch and the ordered exit used the octant extension. Both drives remain on each protocol frontier. Two tests passed. SHA-256 `052e69b41b2c64bf02ee34b3511facd07e7dc5fea66e6f3ea09dc7b572b40`. Independent return motion is unassessed.
+- The WEB evidence packet can optionally include raised-pin visibility. The APP packet now measures stress-texture area and signed-edge differences at 256 pixels. Nine focused tests passed across packet and texture controls. No service output was evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

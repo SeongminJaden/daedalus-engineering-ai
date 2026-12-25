@@ -33,3 +33,7 @@ or a detector accuracy estimate.
 .venv/bin/python -m scripts.audit_web_lift_visibility RETURNED.glb --threshold-mm 15
 .venv/bin/python -m pytest -q tests/test_audit_web_lift_visibility.py
 ```
+
+For a slower camera-ray screen, add `--lift-visibility` to the packet
+command. The optional section binds the same supplied bytes to the raised-pin
+visibility audit.

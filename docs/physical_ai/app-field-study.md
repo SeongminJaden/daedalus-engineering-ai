@@ -1269,3 +1269,12 @@ AeroPyle's filter, rendered appearance or GPU performance.
 .venv/bin/python -m scripts.audit_app_texture_minification
 .venv/bin/python -m pytest -q tests/test_audit_app_texture_minification.py
 ```
+
+For a supplied stress-texture return, the APP packet also compares area means
+and signed RGB edges at 256 × 256 against the pinned 4096-pixel source. Its
+screen is independent of UV registration and requires dimensions divisible by
+256. Record the actual build, preset and receipt separately.
+
+```sh
+.venv/bin/python -m scripts.build_app_return_evidence stress-texture RETURNED.glb --tolerance 2
+```

@@ -12,7 +12,7 @@ from scripts import audit_workcell_topology as topology
 from scripts import compare_workcell_bore_returns as bores
 
 
-def packet(blob, motion_tolerance_mm, bore_tolerance_um):
+def packet(blob, motion_tolerance_mm, bore_tolerance_um, lift_visibility=False):
     if motion_tolerance_mm < 0 or not math.isfinite(motion_tolerance_mm):
         raise ValueError("Expected finite nonnegative motion tolerance")
     m = motion.audit(blob)
@@ -23,7 +23,7 @@ def packet(blob, motion_tolerance_mm, bore_tolerance_um):
     for name, row in m["tracks"].items():
         error = row["max_error_mm"]
         tracks[name] = dict(**row, within_screen=error is not None and error <= motion_tolerance_mm)
-    return dict(schema="daedalus.web_motion_evidence.v1",
+    result = dict(schema="daedalus.web_motion_evidence.v1",
                 supplied_sha256=hashlib.sha256(blob).hexdigest(), supplied_bytes=len(blob),
                 source_motion_sha256=m["source_sha256"], source_geometry_sha256=b["source_sha256"],
                 tolerances=dict(motion_mm=motion_tolerance_mm, bore_um=bore_tolerance_um),
@@ -34,6 +34,11 @@ def packet(blob, motion_tolerance_mm, bore_tolerance_um):
                 service_provenance=None, elapsed_seconds=None, credit_debit=None,
                 scope="Local supplied-file measurements only. Verify job receipt, settings and runtime separately. "
                       "Topology changes require review; no continuous clearance or rendered visibility certification.")
+    if lift_visibility:
+        from scripts.audit_web_lift_visibility import compare
+        result["lift_visibility"] = compare(blob)
+    return result
+
 
 
 if __name__ == "__main__":
@@ -41,6 +46,7 @@ if __name__ == "__main__":
     p.add_argument("candidate", type=Path)
     p.add_argument("--motion-tolerance-mm", required=True, type=float)
     p.add_argument("--bore-tolerance-um", required=True, type=float)
+    p.add_argument("--lift-visibility", action="store_true", help="Include slower sampled camera-ray audit")
     args = p.parse_args()
     print(json.dumps(packet(args.candidate.read_bytes(), args.motion_tolerance_mm,
-                            args.bore_tolerance_um), indent=2, allow_nan=False))
+                            args.bore_tolerance_um, args.lift_visibility), indent=2, allow_nan=False))

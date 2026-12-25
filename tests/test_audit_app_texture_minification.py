@@ -31,3 +31,31 @@ def test_pinned_source_report():
 
     path = Path(__file__).resolve().parents[1] / "docs/physical_ai/app-texture-minification-v1.json"
     assert json.loads(path.read_text()) == audit()
+
+
+def test_return_area_and_edge_controls():
+    from scripts.audit_app_texture_minification import compare_images, area_image
+
+    grid = np.zeros((16, 16, 3), dtype=np.uint8)
+    grid[:, 8:] = 255
+    source = Image.fromarray(grid)
+    same = compare_images(source, source, size=4, tolerance=0)
+    flipped = compare_images(source, Image.fromarray(grid[:, ::-1].copy()), size=4, tolerance=0)
+    assert same["mean_absolute_rgb_error"] == same["mean_signed_edge_error"] == 0
+    assert flipped["pixels_above_tolerance"] == 16
+    assert flipped["mean_signed_edge_error"] > 0
+    with pytest.raises(ValueError):
+        area_image(Image.new("RGB",(15,16)), 4)
+
+
+def test_pinned_return_packet():
+    from scripts.audit_app_stress_texture import reference
+    from scripts.build_app_return_evidence import packet
+
+    source = reference("surface-128-4096.glb")
+    reduced = reference("surface-128-512.glb")
+    same = packet("stress-texture", source, 2)
+    other = packet("stress-texture", reduced, 2)
+    assert same["measurement"]["mean_absolute_rgb_error"] == 0
+    assert other["measurement"]["mean_absolute_rgb_error"] > 0
+    assert same["credit_debit"] is None
