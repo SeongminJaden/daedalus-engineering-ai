@@ -1,0 +1,188 @@
+{
+  "schema": "daedalus.workcell_motion_views.v1",
+  "views": {
+    "original": {
+      "eye_m": [
+        0.025,
+        1.3,
+        1.0
+      ],
+      "clear_samples_by_pin": {
+        "pin-00-0": 2,
+        "pin-01-0": 2
+      },
+      "occluded_samples": [
+        {
+          "time_s": 0,
+          "node": "pin-00-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0,
+          "node": "pin-01-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0.125,
+          "node": "pin-00-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0.125,
+          "node": "pin-01-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0.25,
+          "node": "pin-01-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0.75,
+          "node": "pin-00-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0.875,
+          "node": "pin-00-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0.875,
+          "node": "pin-01-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 1,
+          "node": "pin-00-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 1,
+          "node": "pin-01-0",
+          "surface": "rail-0"
+        }
+      ]
+    },
+    "elevated": {
+      "eye_m": [
+        0.025,
+        1.7,
+        0.3
+      ],
+      "clear_samples_by_pin": {
+        "pin-00-0": 3,
+        "pin-01-0": 3
+      },
+      "occluded_samples": [
+        {
+          "time_s": 0,
+          "node": "pin-00-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0,
+          "node": "pin-01-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0.125,
+          "node": "pin-01-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0.25,
+          "node": "pin-01-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0.75,
+          "node": "pin-00-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 0.875,
+          "node": "pin-00-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 1,
+          "node": "pin-00-0",
+          "surface": "rail-0"
+        },
+        {
+          "time_s": 1,
+          "node": "pin-01-0",
+          "surface": "rail-0"
+        }
+      ]
+    },
+    "reverse": {
+      "eye_m": [
+        0.025,
+        1.3,
+        -1.0
+      ],
+      "clear_samples_by_pin": {
+        "pin-00-0": 2,
+        "pin-01-0": 2
+      },
+      "occluded_samples": [
+        {
+          "time_s": 0,
+          "node": "pin-00-0",
+          "surface": "roller-00"
+        },
+        {
+          "time_s": 0,
+          "node": "pin-01-0",
+          "surface": "roller-01"
+        },
+        {
+          "time_s": 0.125,
+          "node": "pin-00-0",
+          "surface": "roller-00"
+        },
+        {
+          "time_s": 0.125,
+          "node": "pin-01-0",
+          "surface": "roller-01"
+        },
+        {
+          "time_s": 0.25,
+          "node": "pin-01-0",
+          "surface": "roller-01"
+        },
+        {
+          "time_s": 0.75,
+          "node": "pin-00-0",
+          "surface": "roller-00"
+        },
+        {
+          "time_s": 0.875,
+          "node": "pin-00-0",
+          "surface": "roller-00"
+        },
+        {
+          "time_s": 0.875,
+          "node": "pin-01-0",
+          "surface": "roller-01"
+        },
+        {
+          "time_s": 1,
+          "node": "pin-00-0",
+          "surface": "roller-00"
+        },
+        {
+          "time_s": 1,
+          "node": "pin-01-0",
+          "surface": "roller-01"
+        }
+      ]
+    }
+  },
+  "best_minimum_clear_sample_views": [
+    "elevated"
+  ],
+  "scope": "Three prescribed camera origins, seven center rays per pin. No field of view or camera mounting checks."
+}

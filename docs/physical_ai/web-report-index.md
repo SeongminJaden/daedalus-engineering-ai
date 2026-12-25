@@ -573,3 +573,12 @@ The [high-detail motion case](complex-workcell-motion.md) adds staggered transla
 The [motion audit](complex-workcell-motion.md#local-return-audit) compares named root translations in a locally supplied GLB with the high-detail source. The frozen control differs by 30 mm on each track. Three tests passed. The audit rejects ambiguous clips and leaves renamed targets unresolved. No service return was evaluated.
 
 The [camera projection control](complex-workcell-motion.md#camera-projection-control) predicts a maximum sampled 18.486-pixel center displacement from the frozen control. No image visibility or service output was measured.
+
+The [source visibility control](complex-workcell-motion.md#center-ray-visibility)
+finds rail-0 in front of the center ray at five of seven samples for each
+pin. At 0.25 s only the first center ray is clear. This is a geometric source
+control, with no rendered or service result.
+
+The [three-origin comparison](complex-workcell-motion.md#three-camera-origins)
+finds three clear center rays per pin at the elevated origin versus two at
+the original and reverse origins. It does not establish rendered visibility.

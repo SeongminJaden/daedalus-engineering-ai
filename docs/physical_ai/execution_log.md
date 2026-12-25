@@ -21374,3 +21374,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The first policy input differed from the prescribed comparison by 0.000394 mm. Peak task stress was 83.852 kPa and requested torque 3.602263 N·m. Archive SHA-256 `4e0c5b1bce417560af670cf8821b36f59424e0f69801d72bfed0e50564f7d387`.
 - Added a non-executing multi-session APP budget screen. Its five-session synthetic example totals USD 99.01 and remains blocked. Overlap, unknown costs and expired quotes are checked.
 - Organizer correspondence showed no matches. WEB still displays Sign In. The user was notified in the prior cycle. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Design-specific vertical commissioning and camera visibility
+
+- The 4 mm arm passed release after the 2.5 s commissioning sequence and all six placement-02 goals by 11.25 s. Peak stress was 99.602 kPa, peak applied torque 3.761 N·m and minimum sampled gap 0.662 mm. The earlier clearance certificate does not cover this trajectory.
+- The canonical archive reproduced with SHA-256 `8de9d8934fc7d532d30bd4dd1c592e36bec57a8947b85c34897b883370f5426b`. Three commissioning tests passed.
+- A three-origin source camera comparison found three clear center rays per pin at the elevated view versus two at the other views. The test ignores full image coverage and camera mounting. Three visibility tests passed.
+- WEB still displayed Sign In and organizer correspondence showed no matches. The user was notified previously. No upload, charge or cloud action was started.

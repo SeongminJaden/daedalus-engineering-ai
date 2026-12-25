@@ -1,0 +1,124 @@
+{
+  "schema": "daedalus.workcell_motion_visibility.v1",
+  "animated_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "camera_eye_m": [
+    0.025,
+    1.3,
+    1.0
+  ],
+  "rows": [
+    {
+      "time_s": 0,
+      "node": "pin-00-0",
+      "target_hit_m": 1.1223605392758538,
+      "nearest_other_hit_m": 1.0998005278923952,
+      "other_surface": "rail-0",
+      "center_ray_occluded": true
+    },
+    {
+      "time_s": 0,
+      "node": "pin-01-0",
+      "target_hit_m": 1.1223605392923663,
+      "nearest_other_hit_m": 1.0998005279085759,
+      "other_surface": "rail-0",
+      "center_ray_occluded": true
+    },
+    {
+      "time_s": 0.125,
+      "node": "pin-00-0",
+      "target_hit_m": 1.1155246082393369,
+      "nearest_other_hit_m": 1.107254860455091,
+      "other_surface": "rail-0",
+      "center_ray_occluded": true
+    },
+    {
+      "time_s": 0.125,
+      "node": "pin-01-0",
+      "target_hit_m": 1.1223605392923663,
+      "nearest_other_hit_m": 1.0998005279085759,
+      "other_surface": "rail-0",
+      "center_ray_occluded": true
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "target_hit_m": 1.1088484433045933,
+      "nearest_other_hit_m": 1.1344743093614171,
+      "other_surface": "roller-00",
+      "center_ray_occluded": false
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "target_hit_m": 1.1223605392923663,
+      "nearest_other_hit_m": 1.0998005279085759,
+      "other_surface": "rail-0",
+      "center_ray_occluded": true
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "target_hit_m": 1.1088484433045933,
+      "nearest_other_hit_m": 1.1344743093614171,
+      "other_surface": "roller-00",
+      "center_ray_occluded": false
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "target_hit_m": 1.1088484433213077,
+      "nearest_other_hit_m": 1.134474309397016,
+      "other_surface": "roller-01",
+      "center_ray_occluded": false
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-00-0",
+      "target_hit_m": 1.1223605392758538,
+      "nearest_other_hit_m": 1.0998005278923952,
+      "other_surface": "rail-0",
+      "center_ray_occluded": true
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-01-0",
+      "target_hit_m": 1.1088484433213077,
+      "nearest_other_hit_m": 1.134474309397016,
+      "other_surface": "roller-01",
+      "center_ray_occluded": false
+    },
+    {
+      "time_s": 0.875,
+      "node": "pin-00-0",
+      "target_hit_m": 1.1223605392758538,
+      "nearest_other_hit_m": 1.0998005278923952,
+      "other_surface": "rail-0",
+      "center_ray_occluded": true
+    },
+    {
+      "time_s": 0.875,
+      "node": "pin-01-0",
+      "target_hit_m": 1.1155246082559511,
+      "nearest_other_hit_m": 1.107254860471582,
+      "other_surface": "rail-0",
+      "center_ray_occluded": true
+    },
+    {
+      "time_s": 1,
+      "node": "pin-00-0",
+      "target_hit_m": 1.1223605392758538,
+      "nearest_other_hit_m": 1.0998005278923952,
+      "other_surface": "rail-0",
+      "center_ray_occluded": true
+    },
+    {
+      "time_s": 1,
+      "node": "pin-01-0",
+      "target_hit_m": 1.1223605392923663,
+      "nearest_other_hit_m": 1.0998005279085759,
+      "other_surface": "rail-0",
+      "center_ray_occluded": true
+    }
+  ],
+  "scope": "Opaque double-sided source triangles and center rays only. No rendered visibility or service output."
+}
