@@ -42,6 +42,22 @@ def bind(packet, receipt, expected_input_sha256, track):
             raise ValueError("Packet input hash mismatch")
     if sha(receipt.get("output_sha256")) != sha(packet.get("supplied_sha256")):
         raise ValueError("Output hash mismatch")
+    if packet["schema"] in {"daedalus.app_return_evidence.v1", "daedalus.web_occlusion_evidence.v1"}:
+        measurement = packet.get("measurement")
+        if not isinstance(measurement, dict):
+            raise ValueError("Missing source-bound measurement")
+        for field in ("measurement", "screen_clearance", "screen_sweep", "connectivity",
+                      "temporal_visibility", "scene_bounds", "texture_registration"):
+            value = packet.get(field)
+            if value is None:
+                continue
+            if not isinstance(value, dict):
+                raise ValueError("Invalid " + field)
+            if value.get("status") in {"unresolved", "review_incomplete"}:
+                continue
+            if (sha(value.get("source_sha256")) != expected_input_sha256
+                    or sha(value.get("supplied_sha256")) != packet["supplied_sha256"]):
+                raise ValueError(field + " source or output hash mismatch")
     blockers = []
     unresolved = {"unresolved", "review_incomplete"}
     if isinstance(packet.get("measurement"), dict) and packet["measurement"].get("status") in unresolved:

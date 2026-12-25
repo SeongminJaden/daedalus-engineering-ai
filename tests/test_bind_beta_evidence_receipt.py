@@ -44,10 +44,32 @@ def test_optional_unresolved_measurements_block_field_match():
 
     a,b = "a"*64,"b"*64
     packet = dict(schema="daedalus.web_occlusion_evidence.v1",input_sha256=a,supplied_sha256=b,
-                  measurement=dict(status="measured"),screen_sweep=dict(status="unresolved"))
+                  measurement=dict(status="measured",source_sha256=a,supplied_sha256=b),
+                  screen_sweep=dict(status="unresolved"))
     receipt = dict(schema="daedalus.beta_run_receipt.v1",track="web",run_id="test",
                    input_sha256=a,output_sha256=b,status="completed",build="test",preset="test",
                    receipt_reference="test",elapsed_seconds=1,quoted_credits=0,posted_debit=0)
     result = bind(packet,receipt,a,"web")
     assert result["status"] == "review_required"
     assert "local_screen_sweep_unresolved" in result["blockers"]
+
+
+@pytest.mark.parametrize("schema,track", [
+    ("daedalus.app_return_evidence.v1", "app"),
+    ("daedalus.web_occlusion_evidence.v1", "web"),
+])
+def test_nested_measurement_must_match_receipt_assets(schema, track):
+    a, b = "a" * 64, "b" * 64
+    _, receipt = fixture()
+    receipt.update(track=track)
+    packet = dict(schema=schema, input_sha256=a, supplied_sha256=b,
+                  measurement=dict(source_sha256=a, supplied_sha256=b))
+    assert bind(packet, receipt, a, track)["status"] == "fields_match"
+    packet["measurement"]["source_sha256"] = "c" * 64
+    with pytest.raises(ValueError, match="measurement source or output"):
+        bind(packet, receipt, a, track)
+    packet["measurement"]["source_sha256"] = a
+    field = "texture_registration" if track == "app" else "screen_clearance"
+    packet[field] = dict(source_sha256=a, supplied_sha256="c" * 64)
+    with pytest.raises(ValueError, match=field):
+        bind(packet, receipt, a, track)

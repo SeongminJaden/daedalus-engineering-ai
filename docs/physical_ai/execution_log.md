@@ -21611,3 +21611,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Joined six wall/duration candidates to pinned forearm mass. The 0.35 kg / 18 N·m budget selected 3.5 mm at 25 ms. The 0.36 kg / 4 N·m budget selected 3.5 mm at 50 ms. Both use the 1.5 N sampled force cap. Three tests passed. SHA-256 `686c73efe4280a6bc31c20657cc1e0af850020017a05264f2bf0c971ea1054ed`.
 - Added local single-GLB preparation and verification for WEB and APP. WEB rejects exact archived duplicates. APP blocks successors without verified prerequisites. Tamper and overwrite controls passed.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. Live quote and balance remain unverified. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Independent shim-tab transfer and receipt integrity
+
+- Two authored shim-tab targets were evaluated on both walls with frozen policies. Both passed 2/2 from their own releases and matched releases. Six unique simulated episodes; own-release peak stress was 92.838/84.658 kPa and peak requested torque 3.540/3.642 N·m for 3.5/4.0 mm. The axis extension added no support. Archive SHA-256 `35b7413e38ac67608c2e849d5e381189dac9c73e7defe007a82791251829be43`. No hardware measurement.
+- APP and WEB occlusion receipt binding now rejects measurements from a different source or return. Unresolved measurements require review. WEB sign-in and live balance remain unverified; no upload, charge or cloud action was initiated.

@@ -108,6 +108,8 @@ The [prescribed motion study](docs/physical_ai/tcp-contact-motion.md) adds rigid
 
 The [duration decision](docs/physical_ai/tcp-contact-duration.md) selects 25 ms from three tested schedules. Both walls pass the sampled shoulder, force and travel screens. Other actuator ratings remain unassessed.
 
+The [shim-tab transfer study](docs/physical_ai/shim-tab-transfer.md) evaluates two independently authored targets with frozen policies on both wall designs. Both reached both targets within 1 mm in simulation. The thicker wall reduced sampled stress while increasing requested torque.
+
 The [contact choice](docs/physical_ai/tcp-contact-choice.md) jointly selects wall and duration. A 4 N·m illustrative shoulder budget shifts the 3.5 mm wall from 25 to 50 ms.
 
 The [connector payload study](docs/physical_ai/connector-payload.md) compares 125 g and 150 g from fixed commissioning releases. Both drives pass the three 150 g replays, with a minimum sampled stress margin of 2.45 kPa.

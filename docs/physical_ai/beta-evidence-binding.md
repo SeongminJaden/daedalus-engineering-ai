@@ -27,3 +27,9 @@ included in this example.
 Optional packet measurements with unresolved or incomplete status prevent a
 field match. A matching receipt still does not authenticate the receipt or
 establish a successful product test.
+
+For APP return and WEB occlusion packets, the binding also checks the source
+and return hashes inside the primary measurement and resolved optional
+measurements. This prevents a measurement from a different pair of assets
+being attached to an otherwise matching receipt. WEB motion packets use a
+different measurement layout and do not receive this nested hash check.
