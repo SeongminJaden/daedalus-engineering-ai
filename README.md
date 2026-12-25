@@ -61,6 +61,7 @@ The [extended timing study](docs/physical_ai/radial-vertical-extended.md) finds 
 The [second vertical leg](docs/physical_ai/radial-vertical-second-leg.md) passes from the first leg’s achieved state at 2.50 s, with 0.143 mm error and no torque clips. Four successors remain unassessed.
 The [third vertical leg](docs/physical_ai/radial-vertical-third-leg.md) reaches the first registered waypoint at 3.75 s with 0.149 mm error. Three successors remain unassessed.
 The [fourth vertical leg](docs/physical_ai/radial-vertical-fourth-leg.md) passes at 5.00 s with 0.151 mm error and no clips. Two subgoals remain unassessed.
+The [fifth vertical leg](docs/physical_ai/radial-vertical-fifth-leg.md) passes at 6.25 s with 0.150 mm error and no clips. One subgoal remains unassessed.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

@@ -21187,3 +21187,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two successors remain unassessed. Initial synthetic rest was prescribed and clearance was checked at controller ticks. Commissioning and hardware remain unverified.
 - Three focused tests passed, including handoff continuity and byte-exact regeneration. Archive SHA-256 `bf3a141a52d6b88e2459e0b6599148a58a714bcf27ab103f6f8c63dd01b6598c`.
 - WEB authentication remains expired and current replies, quote and balance unverified. APP approval and cloud eligibility remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Fifth vertical leg with achieved handoff
+
+- Carried the fourth leg's achieved positions, velocities and reference. The frozen radial policy issued the request 0.981123 mm inside support. Two of five sampled connections passed; the carried seed was selected.
+- The fifth 40-tick leg passed at 6.25 s with 0.150125 mm error, 3.466552 N·m peak requested torque, 89.821094 kPa sampled stress, 0.244161 µm displacement and 55.512381 mm minimum sampled gap. No clips or stops occurred.
+- One successor remains unassessed. Initial rest was prescribed and clearance was checked at controller ticks. No commissioning or hardware evidence is established.
+- Three focused tests passed, including handoff continuity and byte-exact regeneration. Archive SHA-256 `3b3ccba29c7c5f437df23beef178cc8b9e850fbf10172695ae71db15e084bec9`.
+- The refreshed organizer mail search showed no matches. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
