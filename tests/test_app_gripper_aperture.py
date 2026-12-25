@@ -32,3 +32,11 @@ def test_missing_jaw_is_unresolved():
     scene.delete_geometry("jaw-left")
     result = gripper.compare(scene.export(file_type="glb"))
     assert all(r["status"] == "unresolved" for r in result["sections"])
+
+
+def test_missing_tooth_is_localized():
+    rows = gripper.controls()["missing_tooth"]["sections"]
+    failed = [r for r in rows if r["status"] == "outside_screen"]
+    assert len(failed) == 1
+    assert failed[0]["y_m"] == gripper.TEETH[2]
+    assert np.isclose(failed[0]["error_mm"], 2)

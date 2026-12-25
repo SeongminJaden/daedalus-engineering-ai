@@ -1222,3 +1222,19 @@ behavior remain unverified.
 
 The screen checks frame motion only. Mesh fidelity and collision need separate
 review. No upload was made.
+
+### Guarded indexer clearance
+
+The [guarded indexer](web-indexer-guard-clearance-v1.json) adds a fixed box
+near the eccentric witness. At the final sampled pose the nominal cylindrical
+envelope has a 1.199 mm radial gap. Moving the guard 2 mm inward changes this
+to −0.801 mm with vertical overlap. The local archive has no exact or canonical
+match for the guarded input. Live novelty and pricing remain unverified.
+
+```sh
+.venv/bin/python -m scripts.web_indexer_guard_clearance --output NEW.glb
+.venv/bin/python -m scripts.web_indexer_guard_clearance RETURNED.glb
+```
+
+The calculation uses a nominal upright cylinder and an axis-aligned box at
+five poses. It does not verify the returned witness mesh or continuous clearance.

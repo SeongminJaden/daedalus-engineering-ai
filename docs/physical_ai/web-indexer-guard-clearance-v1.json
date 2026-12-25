@@ -1,0 +1,125 @@
+{
+  "proposal": {
+    "schema": "daedalus.web_indexer_guard_proposal.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "bytes": 3367708,
+    "archived_jobs_checked": 23,
+    "exact_matches": [],
+    "archived_scene_check": {
+      "checked_jobs": [
+        402,
+        405,
+        407,
+        411,
+        413,
+        415
+      ],
+      "matching_jobs": []
+    },
+    "question": "Does optimization preserve the guarded rotary witness clearance?",
+    "live_job_list_verified": false,
+    "submission_authorized": false,
+    "scope": "Synthetic workcell. Verify live jobs, quote and balance before any submission."
+  },
+  "schema": "daedalus.web_indexer_guard_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_indexer_guard_clearance.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "supplied_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "screen_mm": 0.1,
+    "scope": "Five sampled nominal upright witness-cylinder envelopes against a fixed box. No mesh fidelity, continuous clearance or service result is established.",
+    "samples": [
+      {
+        "time": 0.0,
+        "source_gap_mm": 48.544230227950706,
+        "supplied_gap_mm": 48.544230227950706,
+        "error_mm": 0.0,
+        "source_vertical_overlap": true,
+        "supplied_vertical_overlap": true
+      },
+      {
+        "time": 0.25,
+        "source_gap_mm": 36.014374738610265,
+        "supplied_gap_mm": 36.014374738610265,
+        "error_mm": 0.0,
+        "source_vertical_overlap": true,
+        "supplied_vertical_overlap": true
+      },
+      {
+        "time": 0.5,
+        "source_gap_mm": 22.996391728140072,
+        "supplied_gap_mm": 22.996391728140072,
+        "error_mm": 0.0,
+        "source_vertical_overlap": true,
+        "supplied_vertical_overlap": true
+      },
+      {
+        "time": 0.75,
+        "source_gap_mm": 10.28468505352666,
+        "supplied_gap_mm": 10.28468505352666,
+        "error_mm": 0.0,
+        "source_vertical_overlap": true,
+        "supplied_vertical_overlap": true
+      },
+      {
+        "time": 1.0,
+        "source_gap_mm": 1.1987292321976664,
+        "supplied_gap_mm": 1.1987292321976664,
+        "error_mm": 0.0,
+        "source_vertical_overlap": true,
+        "supplied_vertical_overlap": true
+      }
+    ],
+    "status": "within_screen"
+  },
+  "shifted_guard": {
+    "schema": "daedalus.web_indexer_guard_clearance.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "supplied_sha256": "b93f0aea1e2fe5c61ba8eb84245e6f55e3968b4ceb5b78e201cb99fc7154c831",
+    "screen_mm": 0.1,
+    "scope": "Five sampled nominal upright witness-cylinder envelopes against a fixed box. No mesh fidelity, continuous clearance or service result is established.",
+    "samples": [
+      {
+        "time": 0.0,
+        "source_gap_mm": 48.544230227950706,
+        "supplied_gap_mm": 46.692320967677475,
+        "error_mm": 1.8519092602732314,
+        "source_vertical_overlap": true,
+        "supplied_vertical_overlap": true
+      },
+      {
+        "time": 0.25,
+        "source_gap_mm": 36.014374738610265,
+        "supplied_gap_mm": 34.22592792859442,
+        "error_mm": 1.7884468100158415,
+        "source_vertical_overlap": true,
+        "supplied_vertical_overlap": true
+      },
+      {
+        "time": 0.5,
+        "source_gap_mm": 22.996391728140072,
+        "supplied_gap_mm": 21.236557623121893,
+        "error_mm": 1.7598341050181787,
+        "source_vertical_overlap": true,
+        "supplied_vertical_overlap": true
+      },
+      {
+        "time": 0.75,
+        "source_gap_mm": 10.28468505352666,
+        "supplied_gap_mm": 8.424100156223801,
+        "error_mm": 1.860584897302859,
+        "source_vertical_overlap": true,
+        "supplied_vertical_overlap": true
+      },
+      {
+        "time": 1.0,
+        "source_gap_mm": 1.1987292321976664,
+        "supplied_gap_mm": -0.8012707678023354,
+        "error_mm": 2.0000000000000018,
+        "source_vertical_overlap": true,
+        "supplied_vertical_overlap": true
+      }
+    ],
+    "status": "outside_screen"
+  }
+}

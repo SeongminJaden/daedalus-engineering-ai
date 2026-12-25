@@ -1837,3 +1837,7 @@ screen and no APP output or grasp stability was measured.
 .venv/bin/python -m scripts.app_gripper_aperture --output NEW.glb
 .venv/bin/python -m scripts.app_gripper_aperture RETURNED.glb
 ```
+
+The [gripper control](app-gripper-aperture-control-v1.json) also omits one
+left-jaw tooth. Only its sampled plane changes, by 2 mm. This distinguishes
+local tooth loss from a uniform 1 mm closure. Both are synthetic controls.

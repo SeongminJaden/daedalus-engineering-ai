@@ -19,7 +19,7 @@ OFFSET = [.05, .012, 0.]
 TIMES = (0., .25, .5, .75, 1.)
 
 
-def fixture():
+def fixture(guarded=False):
     base, _ = build()
     doc, data = parse(base)
     if len(doc["buffers"]) != 1 or len(data) % 4:
@@ -73,6 +73,9 @@ def fixture():
     doc["nodes"].append(dict(name=WITNESS, mesh=mesh(WITNESS, cylinder(.008, .018)),
                              translation=OFFSET.copy()))
     doc["nodes"][drive]["children"] = [witness]
+    if guarded:
+        root("indexer-guard", trimesh.creation.box(extents=[.008, .02, .008]),
+             [1.445, .762, -.4165])
     times = append(np.array(TIMES, dtype="<f4")[:, None], 5126, "SCALAR", bounds=True)
     angles = np.deg2rad(np.arange(5)*15)
     quats = np.column_stack((np.zeros(5), np.sin(angles/2), np.zeros(5), np.cos(angles/2)))

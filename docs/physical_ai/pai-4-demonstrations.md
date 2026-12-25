@@ -3041,3 +3041,10 @@ complete eight marks in total. The sealed AK80 choice meets the 1.20 kg mass
 budget at 1.161 kg, with a 3.637 N·m peak request. AK10 requires 3.505 N·m
 and has a 1.271 kg mass proxy. Three stricter development budgets remain
 abstentions. These are simulated free-space results.
+
+The [keyed-plate co-design](keyed-plate-codesign.md) jointly selects a drive
+and controller duration using clip-seat development evidence. On a separate
+two-mark task, AK80 at 16 ticks per mark passed in 1.0 s with 3.528 N·m peak
+requested torque. AK10 at 24 ticks passed in 1.5 s with 3.425 N·m. The
+combined 1.20 kg and 3.50 N·m budget produced no selection. These are
+simulated free-space results with a 4 N·m clamp.

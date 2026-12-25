@@ -22433,3 +22433,25 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   or cloud action.
 - Eight WEB and APP control tests passed. Three ordered-panel tests cover
   exact regeneration, selection separation and achieved-state continuity.
+
+## 2026-12-26 KST — Joint drive and timing selection
+
+- The [keyed-plate study](keyed-plate-codesign.md) selects drive and clock
+  from clip-seat development evidence before evaluating a separate two-mark
+  task. AK80 at 16 ticks passed in 1.0 s at 3.528412 N·m peak requested
+  torque. AK10 at 24 ticks passed in 1.5 s at 3.425045 N·m. No development
+  choice met the combined 1.20 kg and 3.50 N·m budget. The simulated clamp
+  remained 4 N·m. Archive SHA-256
+  `b59540680903dd24b3e1ed6ff956df7c6170e18ad39819497db99c1da814664d`.
+- The [guarded WEB indexer](web-indexer-guard-clearance-v1.json) has a
+  1.199 mm nominal radial gap at the last sampled pose. A 2 mm guard shift
+  produces −0.801 mm. The local archive has no exact or canonical match.
+- The [APP gripper control](app-gripper-aperture-control-v1.json) localizes
+  a missing tooth to one sampled plane with 2 mm aperture change. These
+  controls do not measure service output or continuous clearance.
+- Official WEB and Desktop guidance was reviewed. Organizer mail search
+  returned no matches. The last verified WEB session expired. Live jobs,
+  balance and APP approval remain unverified. No upload, charge, APP run
+  or cloud action.
+- Eleven beta-control tests and three keyed-plate tests passed, including
+  exact regeneration and achieved-state continuity.

@@ -13,9 +13,11 @@ PLANES = tuple(sorted((*TEETH, *((a+b)/2 for a,b in zip(TEETH, TEETH[1:])))))
 TOLERANCE_MM = .1
 
 
-def fixture(close_m=0.):
+def fixture(close_m=0., omit_left_tooth=None):
     if not np.isfinite(close_m) or not 0 <= close_m <= .004:
         raise ValueError("Invalid synthetic jaw displacement")
+    if omit_left_tooth is not None and (type(omit_left_tooth) is not int or not 0 <= omit_left_tooth < len(TEETH)):
+        raise ValueError("Invalid tooth index")
     scene = trimesh.Scene()
     def box(extents, center):
         m = trimesh.creation.box(extents=extents)
@@ -25,7 +27,9 @@ def fixture(close_m=0.):
     for side in (-1, 1):
         x = side * (.025 - close_m)
         parts = [box((.008, .14, .018), (x, .07, 0))]
-        for y in TEETH:
+        for index, y in enumerate(TEETH):
+            if side < 0 and index == omit_left_tooth:
+                continue
             parts.append(box((.003, .008, .014), (x-side*.0045, y, 0)))
         shape = trimesh.util.concatenate(parts)
         name = "jaw-left" if side < 0 else "jaw-right"
@@ -85,7 +89,8 @@ def compare(candidate, source=None):
 def controls():
     source = fixture()
     return dict(schema="daedalus.app_gripper_aperture_controls.v1",
-                identity=compare(source, source), closed=compare(fixture(.0005), source))
+                identity=compare(source, source), closed=compare(fixture(.0005), source),
+                missing_tooth=compare(fixture(omit_left_tooth=2), source))
 
 
 if __name__ == "__main__":
