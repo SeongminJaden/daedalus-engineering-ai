@@ -8,7 +8,7 @@ from scripts.plan_web_workcell_motion import plan, reject_completed
 
 def test_offline_card_preserves_unknown_live_state():
     card = plan()
-    assert card["known_completed"][0]["job"] == 400
+    assert {400, 402, 405} <= {r["job"] for r in card["known_completed"]}
     assert card["candidate"]["sha256"] != card["source"]["sha256"]
     assert card["candidate"]["sha256"] != card["known_completed"][0]["source_sha256"]
     assert not card["live_verified"] and not card["submission_authorized"]
@@ -16,7 +16,7 @@ def test_offline_card_preserves_unknown_live_state():
 
 def test_historical_inputs_cannot_be_resubmitted():
     card = plan()
-    assert [r["job"] for r in card["known_completed"]] == [400, 402, 405]
+    assert {346, 350, 356, 386, 388, 390, 392, 398, 400, 402, 405} == {r["job"] for r in card["known_completed"]}
     for row in card["known_completed"]:
         with pytest.raises(ValueError, match="Already completed"):
             reject_completed(row["source_sha256"], card["known_completed"])

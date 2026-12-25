@@ -21499,3 +21499,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The WEB follow-up card now rejects the verified historical input hashes for jobs 400, 402 and 405. Three tests passed. The live job list remains unverified.
 - Official cloud documentation lists Azure NCv6 GRID 20.2 on Ubuntu 24.04 and Google G4 vWS support. Google's Ubuntu 24.04 DRI3 limitation remains a graphics-path risk. No cloud action or APP run was initiated.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload or charge was initiated.
+
+## 2026-12-25 — Loaded connector commissioning and historical input coverage
+
+- Both drives commissioned from folded rest with 150 g in the plant, controller and beam model. The scheduled 0.5 s hold reduced joint error from 0.00609/0.00616 rad to 0.000893/0.000895 rad. Both then passed all three connector sites. Worst task errors were 0.913656/0.877016 mm. Peak sampled stress was 97.542/97.547 kPa. No clips occurred. Three tests passed. SHA-256 `e6fefc8134eeb6bcc4799e10e97531e064109a77b2a57fb4460a961a1a260fcd`. Payload attachment transients and hardware remain unassessed.
+- Expanded the WEB follow-up's historical duplicate guard to 11 primary receipts, including jobs 400, 402 and 405. Three tests passed. The current live job list and quote remain unverified.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

@@ -22,8 +22,22 @@ def known_completed():
     roller_hash = digest((ROOT / "workcell-roller-405-source.glb").read_bytes())
     if marker_hash != marker["mixed"]["audit"]["sha256"] or roller_hash != roller["source_sha256"]:
         raise ValueError("Historical input differs from receipt")
-    return [dict(job=400, source_sha256=workcell["geometry"]["source"]["sha256"]),
+    rows = [dict(job=400, source_sha256=workcell["geometry"]["source"]["sha256"]),
             dict(job=402, source_sha256=marker_hash), dict(job=405, source_sha256=roller_hash)]
+    # Only primary receipt files with an explicit source digest belong here.
+    # Derived analyses often use "source" for exported geometry instead.
+    primary = {346: "helical-sleeve-web-346.json", 350: "louver-web-350.json",
+               356: "gripper-web-356.json", 386: "hollow-block-web-386.json",
+               388: "surface-web-388.json", 390: "alpha-web-390.json",
+               392: "labels-web-392.json", 398: "fiducial-web-398.json"}
+    for job, filename in primary.items():
+        receipt = json.loads((ROOT / filename).read_text())
+        source_hash = receipt["source"]["sha256"]
+        if (receipt["job"] != job or not isinstance(source_hash, str)
+                or len(source_hash) != 64 or any(c not in "0123456789abcdef" for c in source_hash)):
+            raise ValueError("Invalid primary source receipt")
+        rows.append(dict(job=job, source_sha256=source_hash))
+    return sorted(rows, key=lambda row: row["job"])
 
 
 def reject_completed(candidate_sha256, receipts):

@@ -11,6 +11,38 @@
   },
   "known_completed": [
     {
+      "job": 346,
+      "source_sha256": "fcf7143dd1d56630937d8f46350b811df15cda13586733396ede07c204f84c14"
+    },
+    {
+      "job": 350,
+      "source_sha256": "c17d9c67f3128cda63bfd517eb8cbde3cb330c5d18d85557ce0c054466e6977b"
+    },
+    {
+      "job": 356,
+      "source_sha256": "3d19da497a6431362b9705cf33eb73acae4c71826cf68c3c1da950e64c3ea3f3"
+    },
+    {
+      "job": 386,
+      "source_sha256": "e4647bc773ee6b212c438d28bff9bb13b283615eff7c176f31fa8256dcc0d701"
+    },
+    {
+      "job": 388,
+      "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f"
+    },
+    {
+      "job": 390,
+      "source_sha256": "8c2f63488aadb1bf978d68057e1dee81f76e3b313630e0f13ff8532b0dcc3c6f"
+    },
+    {
+      "job": 392,
+      "source_sha256": "751ae81741918fbb0b6d9f40206c800a8dd2f41f80415bea01cb3f0a48549a54"
+    },
+    {
+      "job": 398,
+      "source_sha256": "6084c4ea23ca84a1d11ac0215089c8dc3cd2e753d30f61390939a678596ddba9"
+    },
+    {
       "job": 400,
       "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
     },
