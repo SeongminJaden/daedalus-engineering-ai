@@ -21038,3 +21038,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The moving-preparation failure blocked the hold and both shelf requests. No teacher or frozen-policy commands were issued. The earlier successful stress screen on the matched-start second leg remains conditional on its prescribed state.
 - Three focused tests and byte-exact regeneration passed. Archive SHA-256: `1ca85cde01ca5e0b242a993464679796ada5b0a6c87534aaebb00af06f9c3184`.
 - No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Slower shelf commissioning
+
+- Replayed the 4 mm design with a single fixed 3 s preparation, retaining the failed 2 s control. Peak moving stress fell from 100.639 to 98.414 kPa and requested torque from 3.711 to 3.677 N·m.
+- Preparation TCP error fell from 1.374 to 0.433 mm. The 0.5 s hold released at 3.5 s with 0.037 mm TCP error, 0.000675 rad joint error and 0.00304 rad/s peak speed. Minimum sampled preparation stock gap was 2.235 mm.
+- The frozen policy abstained. The teacher-commanded first movement reached 0.744 mm but exceeded the 100 kPa stress limit at 101.200 kPa. The settling hold and second request were blocked.
+- Every downstream deadline includes the extra second. No full-sequence pass, continuous clearance or hardware result is claimed.
+- Three focused tests and byte-exact regeneration passed. Archive SHA-256: `cc2acaf7a64843cb84522b51f9ac5b812c31f9b2e206076cffb906c0c68edb24`.
+- No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.

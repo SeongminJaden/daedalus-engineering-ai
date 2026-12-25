@@ -981,3 +981,7 @@ The [matched-start section replay](shelf-teacher-section-replay.md) confirms 92.
 ### Revised shelf preparation
 
 The [full-prefix replay](shelf-teacher-full-prefix.md) starts the 4 mm arm at the configured folded rest. Its moving preparation exceeds the 100 kPa stress limit at 100.639 kPa and misses terminal tracking and joint gates. The hold and both shelf requests remain blocked.
+
+### Slower shelf commissioning
+
+The [three-second preparation](shelf-teacher-slow-prefix.md) clears the 4 mm arm’s moving and settled handoff checks. The first teacher-commanded shelf movement reaches 0.744 mm but exceeds 100 kPa at 101.200 kPa. The hold and second request remain blocked.
