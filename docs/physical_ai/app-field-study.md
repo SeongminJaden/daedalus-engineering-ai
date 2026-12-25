@@ -1195,3 +1195,8 @@ The [conveyor return audit](app-conveyor-return-audit.md) now compares
 three source-pinned sections and screens count, gap, height and registration.
 Synthetic removal and translation controls fail as expected. No APP result
 or credit debit has been verified.
+
+The [color-target return audit](app-color-return-audit.md) checks four
+registered RGB probes. A flipped texture fails the synthetic control.
+Missing texture or registration leaves the result incomplete. No APP output
+was evaluated.

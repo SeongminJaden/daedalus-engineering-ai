@@ -40,7 +40,10 @@ def nearby(triangles, eye, vertices):
     return triangles[mask]
 
 
-def audit():
+def audit(times=(.25, .5)):
+    times = tuple(times)
+    if not times or any(not np.isfinite(t) or not 0 <= t <= 1 for t in times):
+        raise ValueError("Expected finite clip times in [0, 1]")
     animated, _ = build()
     scene = trimesh.load_scene(SOURCE, process=False)
     moving, fixed = {}, []
@@ -58,7 +61,7 @@ def audit():
     rows = []
     for view, eye in VIEWS.items():
         eye = np.asarray(eye)
-        for time in (.25, .5):
+        for time in times:
             offsets = sample(animated, time)
             for name in TRACKS:
                 vertices = moving[name].vertices + offsets[name]

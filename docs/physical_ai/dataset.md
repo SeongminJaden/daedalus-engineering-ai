@@ -2506,3 +2506,7 @@ A [lateral adaptation study](radial-lateral-adaptation.md) fits a support gate o
 ### Wall and policy selection
 
 The [wall and policy choice](lateral-policy-design-choice.md) retains abstentions as coverage failures. Neither design covers both requests. On the lateral request alone, the 85 kPa cap selects the 4 mm wall and the 3.6 N·m cap selects the 3.5 mm wall.
+
+### Sampled wall tolerances
+
+The [wall tolerance study](lateral-wall-tolerance.md) replays four illustrative thickness endpoints from transferred nominal states. Only the 3.5 mm nominal wall meets the base caps at all three samples. Continuous intervals and independent commissioning remain unassessed.

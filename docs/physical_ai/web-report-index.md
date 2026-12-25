@@ -595,3 +595,10 @@ The [image-ray screen](complex-workcell-pin-image-samples.md) checks three
 views at two times. All three views leave the second pin fully occluded on
 the sampled grid at 0.25 s. Both pins have visible samples at 0.5 s. These
 are source-only geometric observations. No WEB output was evaluated.
+
+## Capture timing screen — 25 December 2026
+
+The [source capture screen](complex-workcell-capture-screen.md) combines
+sparse image rays and translation magnitude at nine times. The elevated
+view qualifies at five sampled times, versus three for each other view.
+This is a source-only timing proposal. No WEB return was evaluated.
