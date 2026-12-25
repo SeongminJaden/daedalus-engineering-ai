@@ -1363,3 +1363,7 @@ planner checks the dependency chain. It does not establish the chronological
 order or authenticity of manually verified receipts.
 
 Manual APP completion declarations cannot override an explicit failed or incomplete local section screen. Stress metrics without a defined pass threshold still require separate manual review.
+
+The [credit reconciliation](../../scripts/reconcile_app_credit_receipt.py)
+requires the reserved allocation to remain 100 credits. A receipt cannot
+increase that allocation.

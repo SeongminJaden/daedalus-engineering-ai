@@ -1,0 +1,9 @@
+# Feedback transfer to a reverse-direction clip-plate inspection
+
+The inspection marks were fixed at (457.6, 168.4, 24.1) and (439.4, 188.8, 25.3) mm in the arm-base frame before querying the policy. The second displacement reverses the previous latch task's principal lateral directions. The audit rejects overlap of absolute goals and actual request displacements with prior training and evaluation records, including both latch handoffs. Existing training weights, gains and limits are pinned.
+
+Each wall uses its own achieved AK10 commissioning release and the same 125 g payload. The original off-axis policy queries the actual TCP. The first 0.5 s uses the previous 36/12 controller; a successful first leg supplies the exact achieved angles, velocity and controller reference for the paired second legs. The 1.0 s final deadline, frozen policy command, inverse-kinematic result, plant, applied torque cap and sampled physical gates are common. The gain-64/16 replay reuses the exact controller implementation from the latch study. There is no teacher fallback. Missing commands, failed gates or blocked phases remain in the report.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_clip_gain_transfer`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_clip_gain_transfer.py`.
+
+Both walls passed the common first leg. The frozen off-axis policy issued both second commands. With the baseline gains, the second mark missed the 1 mm tracking threshold at 1.144 and 1.152 mm (3.5 and 4.0 mm walls). The unchanged 64/16 gains passed at 0.664 and 0.668 mm, with peak requested torques of 3.618 and 3.722 N·m. Both controllers passed the clipping, sampled stock, stress and displacement checks. This second simulated route extends the earlier result to one reverse-direction handoff. It does not establish hardware performance or stability across other routes.

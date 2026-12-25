@@ -9,6 +9,9 @@ import re
 from zoneinfo import ZoneInfo
 
 KST = ZoneInfo("Asia/Seoul")
+APP_ALLOCATION = Decimal(100)
+WEB_CRITICAL_RESERVE = Decimal(60)
+WEB_ROUTINE_DAILY_CAP = Decimal(6)
 
 
 def settings_fingerprint(settings):
@@ -77,6 +80,12 @@ def screen(record, as_of, max_age_seconds=300):
     spent = amount(record.get("app_settled_total"))
     reserve = amount(record.get("web_critical_reserve"))
     cap = amount(record.get("routine_daily_cap"))
+    if allocation != APP_ALLOCATION:
+        blockers.append("app_allocation_policy_mismatch")
+    if reserve < WEB_CRITICAL_RESERVE:
+        blockers.append("critical_reserve_below_policy")
+    if cap > WEB_ROUTINE_DAILY_CAP:
+        blockers.append("routine_cap_above_policy")
     entries = record.get("transactions")
     if not isinstance(entries,list):
         raise ValueError("Complete transaction list required")

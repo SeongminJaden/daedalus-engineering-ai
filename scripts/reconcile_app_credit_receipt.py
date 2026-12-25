@@ -4,6 +4,8 @@ from decimal import Decimal, InvalidOperation
 import json
 from pathlib import Path
 
+from scripts.check_web_budget import APP_ALLOCATION
+
 
 def credit(value):
     if isinstance(value,bool) or value is None:
@@ -64,6 +66,8 @@ def reconcile(receipt):
     if settled+pending > quote:
         blockers.append("quote_exceeded")
     allocation = credit(receipt.get("app_allocation"))
+    if allocation != APP_ALLOCATION:
+        blockers.append("app_allocation_policy_mismatch")
     prior = credit(receipt.get("prior_app_spent"))
     other_pending = credit(receipt.get("other_app_pending"))
     remaining = allocation-prior-other_pending-settled-pending

@@ -21637,3 +21637,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Fixed 64/16 gains passed both marks on both simulated walls. Matched baseline second-mark errors of 1.210/1.217 mm fell to 0.703/0.707 mm. Adapted peak requested torque was 3.621/3.725 N·m. Both passed sampled structural and stock gates. Three tests passed, including exact regeneration and torque reconstruction. Archive SHA-256 `89474bf16b849ad25c6b8422d4eba15ff1b2767e1e365b4baf570269d0278656`. No hardware validation.
 - WEB budget screening now binds quotes to input and full settings fingerprints. APP completion rejects explicit failed local screens. Twenty-five focused tests passed. WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-25 — Reverse-direction gain transfer and budget policy
+
+- Unchanged 64/16 gains passed the reverse-direction clip-plate task on both walls. Second-mark errors fell from 1.144/1.152 to 0.664/0.668 mm. Peak requested torque was 3.618/3.722 N·m. Both baselines missed tracking only. Three tests passed, including exact regeneration. Archive SHA-256 `51466539cb3d2ccdf116c515fd7631cb7ffb93c4efe2ad16d76d07d68727e66b`. No hardware measurement.
+- WEB and APP budget checks now reject declarations that weaken the reserved allocation or WEB limits. Thirteen focused tests passed. WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge, cloud action or APP run was initiated.

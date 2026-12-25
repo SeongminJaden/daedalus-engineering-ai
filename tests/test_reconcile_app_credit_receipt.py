@@ -46,3 +46,9 @@ def test_no_charge_evidence_does_not_imply_free():
     assert "app_charge_evidence_missing" in reconcile(p)["blockers"]
     p["zero_cost_verified"] = True
     assert reconcile(p)["status"] == "reconciled"
+
+
+def test_allocation_cannot_be_increased_by_receipt():
+    p = sample()
+    p["app_allocation"] = 200
+    assert "app_allocation_policy_mismatch" in reconcile(p)["blockers"]

@@ -667,6 +667,11 @@ both fingerprints and retain the actual settings locally for review.
 Record the quote's visible input and options independently. These declarations do not establish
 that the service issued the quote.
 
+The screen rejects a declared APP allocation other than 100 credits, a
+critical reserve below 60, or a routine daily cap above 6. Stricter WEB
+limits are permitted. Changes to the user's budget policy require explicit
+authorization.
+
 Run with a private local JSON record and an explicit timezone-aware review
 time. The screen never authorizes spending or changes the ledger. Do not
 commit account records or use an old balance as live evidence.
