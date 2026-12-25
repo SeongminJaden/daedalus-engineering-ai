@@ -17,8 +17,10 @@ establish GPU eligibility. A `--completed-sha256` declaration prevents a
 duplicate proposal but cannot unlock a successor. Supply
 `--verified-completion PRIVATE_RECORD.json` for each manually verified
 completion. The record binds the source, local measurement, returned file and
-APP receipt, and requires explicit verification of final billing. The tool
-cannot authenticate the receipt. Proposed controls never unlock successors.
+APP receipt, and requires explicit verification of the control pass and final
+billing. A failed control can be marked with `--completed-sha256` to avoid a
+duplicate without unlocking its successors. The tool cannot authenticate the
+receipt. Proposed controls never unlock successors.
 
 Before any authorized APP run, verify the local GLB's bytes against the
 recorded hash, the current guide, host approval, cloud eligibility, quote

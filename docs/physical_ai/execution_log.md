@@ -21551,3 +21551,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The 3.5 mm wall with the axis adapter was the sole eligible combination on the reused rail task. The original policy abstained on both walls. The 4 mm adapted design passed both marks but exceeded the mass cap by 11.90 g. Each wall used its own commissioning release, with exact command/state matches to archived traces. Three tests passed. SHA-256 `f92f48579ea317e8356548e5104efe4570f35efb793f7416f4bf61379a1845df`.
 - Bound the WEB occlusion packet to its source and result hashes. Added APP source-specific smoke, roller and stress packet controls. Declared completion hashes no longer unlock successors without a manually verified, source-bound receipt and final billing evidence. Synthetic tests only.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Axial support probe and beta diagnostics
+
+- On a fixed release-relative two-mark probe, both policies passed 2/2 for both drives. AK10 errors were 0.780/0.654 mm and AK80 errors 0.774/0.625 mm. The inherited lateral and radial branches supplied every command. The axis extension added zero commands or passes. Targets were retained after evaluation. This targeted probe does not establish independent generalization. Three tests passed with fitting disabled. SHA-256 `134eb8403ca0973acabdd046f3f9ad65655715b6c9d7bc543140a9008dd15bab`.
+- WEB occlusion diagnostics now separate named screen bounds from pin motion. A synthetic omission control retained pin motion while losing screen identity. No service result was evaluated.
+- APP successor planning now requires a verified control pass as well as source-bound receipt and final billing evidence. Failed controls can be marked complete to avoid duplicate proposals. Synthetic tests passed.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

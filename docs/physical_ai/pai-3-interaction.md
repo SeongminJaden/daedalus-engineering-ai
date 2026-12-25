@@ -1245,3 +1245,7 @@ The [dowel study](dowel-axis-transfer.md) evaluates two ordered marks without fi
 ### Wall and policy decision
 
 The [paired decision](rail-wall-axis-choice.md) joins each wall’s commissioned state to both frozen policies. The 3.5 mm wall with the axis adapter is the only eligible combination under the example mass cap. This is a reused synthetic task.
+
+### Axial registration support probe
+
+The [targeted probe](axial-registration-probe.md) fixes two marks from the AK10 release before inference. Both policies pass with the inherited branches on both drives. The added axial branch supplies no measured benefit in this scenario. This is a targeted support probe.

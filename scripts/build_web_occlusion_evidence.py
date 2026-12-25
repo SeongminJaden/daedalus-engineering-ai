@@ -1,9 +1,15 @@
 """Build a local, source-bound occlusion evidence packet for one supplied GLB."""
 import argparse
+import io
 import json
 from pathlib import Path
 
+import numpy as np
+import trimesh
+
+from scripts.audit_complex_workcell_motion_return import audit as motion
 from scripts.audit_web_occlusion_return import compare
+from scripts.prepare_web_occlusion_workcell import SCREEN, digest, prepare
 
 
 def observations(rows):
@@ -20,18 +26,52 @@ def observations(rows):
     return out
 
 
-def packet(blob):
+def screen_bounds(blob):
+    scene = trimesh.load_scene(io.BytesIO(blob), file_type="glb", process=False)
+    if SCREEN not in scene.graph.nodes_geometry:
+        return None
+    transform, geom = scene.graph[SCREEN]
+    mesh = scene.geometry[geom].copy()
+    mesh.apply_transform(transform)
+    bounds = np.asarray(mesh.bounds, dtype=float)
+    if bounds.shape != (2, 3) or not np.isfinite(bounds).all():
+        return None
+    return bounds
+
+
+def diagnose(blob, measurement):
+    source, _ = prepare()
+    if (measurement.get("source_sha256") != digest(source)
+            or measurement.get("supplied_sha256") != digest(blob)):
+        raise ValueError("Occlusion measurement does not match source or return")
+    if measurement.get("status") != "measured":
+        return dict(status="unresolved", reason="visibility_unresolved")
+    tracks = motion(blob)["tracks"]
+    motion_errors = {name: row["max_error_mm"] for name, row in tracks.items()}
+    a, b = screen_bounds(source), screen_bounds(blob)
+    error = float(np.linalg.norm(a-b, axis=1).max()*1000) if a is not None and b is not None else None
+    return dict(status="measured", screen_name_resolved=b is not None,
+                screen_bound_error_mm=error, pin_motion_error_mm=motion_errors,
+                scope="Named screen bounds and pin translations only. Renaming can hide a "
+                      "screen; matching bounds do not prove matching surfaces or identify cause.")
+
+
+def packet(blob, include_diagnostics=False):
     result = compare(blob)
-    return dict(schema="daedalus.web_occlusion_evidence.v1",
-                input_sha256=result["source_sha256"], supplied_sha256=result["supplied_sha256"],
-                measurement=result, observations=observations(result["rows"]),
-                service_provenance=None, elapsed_seconds=None, credit_debit=None,
-                scope="Local ray evidence only. Review geometry, camera, animation and service "
-                      "receipt before making a product issue claim.")
+    report = dict(schema="daedalus.web_occlusion_evidence.v1",
+                  input_sha256=result["source_sha256"], supplied_sha256=result["supplied_sha256"],
+                  measurement=result, observations=observations(result["rows"]),
+                  service_provenance=None, elapsed_seconds=None, credit_debit=None,
+                  scope="Local ray evidence only. Review geometry, camera, animation and service "
+                        "receipt before making a product issue claim.")
+    if include_diagnostics:
+        report["diagnostics"] = diagnose(blob, result)
+    return report
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("candidate", type=Path)
+    p.add_argument("--diagnose", action="store_true", help="Compare named screen bounds and pin motion")
     args = p.parse_args()
-    print(json.dumps(packet(args.candidate.read_bytes()), indent=2, allow_nan=False))
+    print(json.dumps(packet(args.candidate.read_bytes(), args.diagnose), indent=2, allow_nan=False))

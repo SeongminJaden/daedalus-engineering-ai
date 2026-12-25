@@ -708,3 +708,12 @@ packet's input and output hashes against a manually recorded receipt.
 ```sh
 .venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb
 ```
+
+Add `--diagnose` to the occlusion packet command to compare the named screen's
+world bounds and the two pin translation tracks. The omission control retains
+the source pin motion while the screen name is absent. A missing name can also
+mean a renamed node, so review the geometry before attributing a defect.
+
+```sh
+.venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --diagnose
+```

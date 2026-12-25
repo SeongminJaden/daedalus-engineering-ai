@@ -9,9 +9,10 @@ from scripts.bind_beta_evidence_receipt import bind
 def completion(record):
     if (record.get("manual_receipt_verified") is not True
             or record.get("billing_final_verified") is not True
+            or record.get("control_pass_verified") is not True
             or not isinstance(record.get("verification_reference"), str)
             or not record["verification_reference"].strip()):
-        raise ValueError("Manual receipt and final billing verification required")
+        raise ValueError("Manual receipt, control pass and final billing verification required")
     packet, receipt = record["packet"], record["receipt"]
     measurement = packet.get("measurement", {})
     if (measurement.get("source_sha256") != record.get("input_sha256")

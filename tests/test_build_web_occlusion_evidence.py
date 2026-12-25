@@ -27,3 +27,29 @@ def test_packet_is_bound_to_source_and_never_claims_service(monkeypatch):
     assert "local_measurement_unresolved" in bind(unresolved,receipt,a,"web")["blockers"]
     with pytest.raises(ValueError,match="Packet input"):
         bind(p,dict(receipt,input_sha256="c"*64),"c"*64,"web")
+
+
+def test_diagnostics_separate_missing_screen_from_pin_motion():
+    from scripts.build_web_occlusion_evidence import diagnose
+    from scripts.prepare_web_occlusion_workcell import prepare, digest
+
+    source, omitted = prepare()
+    def measure(blob):
+        return dict(status="measured",source_sha256=digest(source),supplied_sha256=digest(blob))
+    same = diagnose(source,measure(source))
+    missing = diagnose(omitted,measure(omitted))
+    assert same["screen_bound_error_mm"] == 0
+    assert not missing["screen_name_resolved"] and missing["screen_bound_error_mm"] is None
+    assert all(v == 0 for v in missing["pin_motion_error_mm"].values())
+    with pytest.raises(ValueError,match="does not match"):
+        diagnose(source,measure(omitted))
+
+
+def test_real_omission_packet_keeps_geometry_and_motion_separate():
+    from scripts.prepare_web_occlusion_workcell import prepare
+
+    _, omitted = prepare()
+    report = packet(omitted, include_diagnostics=True)
+    assert dict(view="elevated",mechanism="source_occlusion_lost",rays=25) in report["observations"]
+    assert report["diagnostics"]["screen_name_resolved"] is False
+    assert all(v == 0 for v in report["diagnostics"]["pin_motion_error_mm"].values())

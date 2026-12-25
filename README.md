@@ -92,6 +92,8 @@ The [dowel transfer study](docs/physical_ai/dowel-axis-transfer.md) tests the fr
 
 The [rail wall and policy decision](docs/physical_ai/rail-wall-axis-choice.md) compares two commissioned designs with both policies. Only the 3.5 mm wall with the axis adapter meets the task and mass cap.
 
+The [axial registration probe](docs/physical_ai/axial-registration-probe.md) found no incremental command coverage from the adapter on its fixed two-mark task. Both policies passed using inherited branches.
+
 The [connector payload study](docs/physical_ai/connector-payload.md) compares 125 g and 150 g from fixed commissioning releases. Both drives pass the three 150 g replays, with a minimum sampled stress margin of 2.45 kPa.
 
 The [connector supervisor evaluation](docs/physical_ai/connector-supervisor.md) covers a new synthetic family. Both drives achieved 3/3 with supervision, 2/3 with the octant policy and 1/3 with the baseline.

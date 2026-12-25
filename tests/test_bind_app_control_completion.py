@@ -5,7 +5,7 @@ from scripts.bind_app_control_completion import completion
 
 def fixture():
     a,b = "a"*64,"b"*64
-    return dict(manual_receipt_verified=True,billing_final_verified=True,verification_reference="synthetic",
+    return dict(manual_receipt_verified=True,billing_final_verified=True,control_pass_verified=True,verification_reference="synthetic",
                 input_sha256=a,packet=dict(schema="daedalus.app_return_evidence.v1",supplied_sha256=b,
                     measurement=dict(source_sha256=a,supplied_sha256=b)),
                 receipt=dict(schema="daedalus.beta_run_receipt.v1",track="app",run_id="synthetic",
@@ -58,7 +58,7 @@ def test_bound_smoke_unlocks_planning_only():
     source = source_bytes("conveyor-4.glb")
     p = packet("smoke",source,0.1)
     a,b = digest(source),p["supplied_sha256"]
-    record = dict(manual_receipt_verified=True,billing_final_verified=True,verification_reference="synthetic",
+    record = dict(manual_receipt_verified=True,billing_final_verified=True,control_pass_verified=True,verification_reference="synthetic",
                   input_sha256=a,packet=p,receipt=dict(schema="daedalus.beta_run_receipt.v1",
                   track="app",run_id="synthetic",input_sha256=a,output_sha256=b,status="completed",
                   build="test",preset="test",receipt_reference="test",elapsed_seconds=1,
@@ -67,3 +67,9 @@ def test_bound_smoke_unlocks_planning_only():
     rows = {r["case_id"]:r for r in plan(134217728,attested_sha256=[attested])["rows"]}
     assert rows["smoke"]["status"] == "already_attested_complete"
     assert rows["roller"]["status"] == "candidate"
+
+def test_failed_control_does_not_unlock_successors():
+    record = fixture()
+    record["control_pass_verified"] = False
+    with pytest.raises(ValueError,match="control pass"):
+        completion(record)

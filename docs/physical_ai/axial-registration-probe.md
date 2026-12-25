@@ -1,0 +1,9 @@
+# Ordered axial registration probe
+
+Before inference we fixed the entry at +24 mm along base Y from the archived AK10 commissioning release TCP. From that mark the second displacement was (+11, −7, +5) mm. Both drives share the resulting base-frame goals. AK80 uses its own archived 125 g release. The task deliberately probes the adapter's axial support. Its placement depends on an existing commissioned arm, so it is unsuitable as an independent generalization test.
+
+The frozen original and extended policies see achieved TCP at each queried mark. They run the source 3.5 mm wall, 32 Hz controller, 256 Hz plant and existing physical gates. The deadlines are 0.5 and 1.0 s after release. Each passing leg carries achieved joint angles, velocities and last reference to the next. An abstention or gate failure blocks the suffix. The evaluator checks both absolute goals and requested displacements against the hash-pinned policy training and earlier lateral, panel, connector, rail, fixture and dowel records. The overlap bank contains 95 distinct goals and 138 distinct displacements. Tolerance is 1e-12 m. Identical state, command and goal within the same drive share a deterministic physical execution.
+
+Both policies passed both marks on AK10 and AK80. The inherited lateral fit issued each entry, with signed gate margin −2.0000 mm on AK10 and −1.9984 mm on AK80. The inherited radial branch issued each second command. Errors were 0.780 and 0.654 mm on AK10 and 0.774 and 0.625 mm on AK80. The extension added zero issued commands and zero passes in this targeted scenario. We retained the original goals after observing this result. Tracking and physical gates apply to these simulated states.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_axial_registration_probe`. Run `.venv/bin/python -m pytest -q tests/test_embodiment_axial_registration_probe.py` for byte parity, achieved handoff, overlap rejection and blocked-suffix checks.
