@@ -1,0 +1,271 @@
+{
+  "distinct_vertex_sets": 6,
+  "rows": [
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-00-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "time_s": 0.0
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-01-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "time_s": 0.0
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-00-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 48
+      },
+      "time_s": 0.125
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-01-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "time_s": 0.125
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-00-0",
+      "source": {
+        "min_mm": 3.9999764412641525,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 0
+      },
+      "time_s": 0.25
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-01-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "time_s": 0.25
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-00-0",
+      "source": {
+        "min_mm": 3.9999764412641525,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 0
+      },
+      "time_s": 0.375
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-01-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 48
+      },
+      "time_s": 0.375
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-00-0",
+      "source": {
+        "min_mm": 3.9999764412641525,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 0
+      },
+      "time_s": 0.5
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-01-0",
+      "source": {
+        "min_mm": 3.9999764412641525,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 0
+      },
+      "time_s": 0.5
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-00-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 48
+      },
+      "time_s": 0.625
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-01-0",
+      "source": {
+        "min_mm": 3.9999764412641525,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 0
+      },
+      "time_s": 0.625
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-00-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "time_s": 0.75
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-01-0",
+      "source": {
+        "min_mm": 3.9999764412641525,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 0
+      },
+      "time_s": 0.75
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-00-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "time_s": 0.875
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-01-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 48
+      },
+      "time_s": 0.875
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-00-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "time_s": 1.0
+    },
+    {
+      "held_at_initial": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "node": "pin-01-0",
+      "source": {
+        "min_mm": 0.0,
+        "nearest_node": "rail-0",
+        "vertices_within_1mm": 50
+      },
+      "time_s": 1.0
+    }
+  ],
+  "schema": "daedalus.web_pin_proximity_timeline.v1",
+  "scope": "Unsigned vertex-to-fixed-triangle distances at discrete times. The held-at-initial control removes motion locally. No continuous collision, solid containment or service result is established.",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ]
+}

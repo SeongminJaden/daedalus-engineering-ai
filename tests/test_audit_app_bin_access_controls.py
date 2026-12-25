@@ -13,6 +13,11 @@ def test_bin_controls_distinguish_loss_and_displacement():
                for r in controls["missing"]["sections"])
     assert all(r["status"] == "outside_screen" and abs(r["max_bounds_error_mm"]-2) < .001
                for r in controls["shifted_2mm"]["sections"])
+    assert controls["identity"]["corridor"]["passes_radius_screen"]
+    assert controls["identity"]["corridor"]["minimum_envelope_distance_mm"] == pytest.approx(5)
+    assert controls["shifted_2mm"]["corridor"]["minimum_envelope_distance_mm"] == pytest.approx(3)
+    assert not controls["shifted_2mm"]["corridor"]["passes_radius_screen"]
+    assert controls["missing"]["corridor"]["status"] == "review_missing_bins"
     path = Path(__file__).resolve().parents[1] / "docs/physical_ai/app-bin-access-controls-v1.json"
     assert result == json.loads(path.read_text())
 

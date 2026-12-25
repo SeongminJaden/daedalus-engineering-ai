@@ -32,8 +32,7 @@ def nearest(points, triangles):
     return np.array(distances), np.array(indices)
 
 
-def audit():
-    source, _ = build()
+def fixed_surfaces():
     scene = trimesh.load_scene(SOURCE, process=False)
     fixed, owners = [], []
     for name in sorted(scene.graph.nodes_geometry):
@@ -44,8 +43,12 @@ def audit():
         mesh.apply_transform(transform)
         fixed.append(mesh.triangles)
         owners.extend([name]*len(mesh.faces))
-    triangles = np.concatenate(fixed)
-    owners = np.asarray(owners)
+    return np.concatenate(fixed), np.asarray(owners)
+
+
+def audit():
+    source, _ = build()
+    triangles, owners = fixed_surfaces()
     baseline = at_time(geometry(source), .5)
     rows = {}
     for name in TRACKS:

@@ -1,6 +1,20 @@
 {
   "controls": {
     "identity": {
+      "corridor": {
+        "minimum_envelope_distance_mm": 4.999998956918716,
+        "nearest_node": "bin-stack-0002",
+        "neighbor": "bin-stack-0018",
+        "passes_radius_screen": true,
+        "path_x_m": 0.09999999776482582,
+        "status": "measured",
+        "target": "bin-stack-0002",
+        "tool_radius_mm": 4.5,
+        "y_interval_m": [
+          0.3050000071525574,
+          0.4950000047683716
+        ]
+      },
       "sections": [
         {
           "max_bounds_error_mm": 0.0,
@@ -39,6 +53,14 @@
       "sha256": "e299b6ee8368a4aad9754e7a50eea3586de871466e16d871de40a248de1200a5"
     },
     "missing": {
+      "corridor": {
+        "path_x_m": 0.09999999776482582,
+        "status": "review_missing_bins",
+        "y_interval_m": [
+          0.3050000071525574,
+          0.4950000047683716
+        ]
+      },
       "sections": [
         {
           "max_bounds_error_mm": null,
@@ -77,6 +99,20 @@
       "sha256": "924b39133b6a3627c36c9475e966f5a4e4130344dfb718fb82fd187ee2a1801c"
     },
     "shifted_2mm": {
+      "corridor": {
+        "minimum_envelope_distance_mm": 2.9999989569187147,
+        "nearest_node": "bin-stack-0002",
+        "neighbor": "bin-stack-0018",
+        "passes_radius_screen": false,
+        "path_x_m": 0.09999999776482582,
+        "status": "measured",
+        "target": "bin-stack-0002",
+        "tool_radius_mm": 4.5,
+        "y_interval_m": [
+          0.3050000071525574,
+          0.4950000047683716
+        ]
+      },
       "sections": [
         {
           "max_bounds_error_mm": 2.0000000000000018,
