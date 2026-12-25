@@ -1,0 +1,122 @@
+{
+  "controls": {
+    "identity": {
+      "sections": [
+        {
+          "max_bounds_error_mm": 0.0,
+          "minimum_projected_gap_mm": [
+            9.999999999999787,
+            9.999999999999787
+          ],
+          "source_count": 256,
+          "status": "within_screen",
+          "supplied_count": 256,
+          "z_m": 0.025
+        },
+        {
+          "max_bounds_error_mm": 0.0,
+          "minimum_projected_gap_mm": [
+            9.999999999999787,
+            9.999999999999787
+          ],
+          "source_count": 256,
+          "status": "within_screen",
+          "supplied_count": 256,
+          "z_m": 0.05
+        },
+        {
+          "max_bounds_error_mm": 0.0,
+          "minimum_projected_gap_mm": [
+            9.999999999999787,
+            9.999999999999787
+          ],
+          "source_count": 256,
+          "status": "within_screen",
+          "supplied_count": 256,
+          "z_m": 0.075
+        }
+      ],
+      "sha256": "e299b6ee8368a4aad9754e7a50eea3586de871466e16d871de40a248de1200a5"
+    },
+    "missing": {
+      "sections": [
+        {
+          "max_bounds_error_mm": null,
+          "minimum_projected_gap_mm": [
+            9.999999999999787,
+            9.999999999999787
+          ],
+          "source_count": 256,
+          "status": "review_count",
+          "supplied_count": 255,
+          "z_m": 0.025
+        },
+        {
+          "max_bounds_error_mm": null,
+          "minimum_projected_gap_mm": [
+            9.999999999999787,
+            9.999999999999787
+          ],
+          "source_count": 256,
+          "status": "review_count",
+          "supplied_count": 255,
+          "z_m": 0.05
+        },
+        {
+          "max_bounds_error_mm": null,
+          "minimum_projected_gap_mm": [
+            9.999999999999787,
+            9.999999999999787
+          ],
+          "source_count": 256,
+          "status": "review_count",
+          "supplied_count": 255,
+          "z_m": 0.075
+        }
+      ],
+      "sha256": "924b39133b6a3627c36c9475e966f5a4e4130344dfb718fb82fd187ee2a1801c"
+    },
+    "shifted_2mm": {
+      "sections": [
+        {
+          "max_bounds_error_mm": 2.0000000000000018,
+          "minimum_projected_gap_mm": [
+            7.999999999999993,
+            9.999999999999787
+          ],
+          "source_count": 256,
+          "status": "outside_screen",
+          "supplied_count": 256,
+          "z_m": 0.025
+        },
+        {
+          "max_bounds_error_mm": 2.0000000000000018,
+          "minimum_projected_gap_mm": [
+            7.999999999999993,
+            9.999999999999787
+          ],
+          "source_count": 256,
+          "status": "outside_screen",
+          "supplied_count": 256,
+          "z_m": 0.05
+        },
+        {
+          "max_bounds_error_mm": 2.0000000000000018,
+          "minimum_projected_gap_mm": [
+            7.999999999999993,
+            9.999999999999787
+          ],
+          "source_count": 256,
+          "status": "outside_screen",
+          "supplied_count": 256,
+          "z_m": 0.075
+        }
+      ],
+      "sha256": "8e512a4b9734fc4fcfbcae28f36915c066032d6051a3f894111f2822d6b6c852"
+    }
+  },
+  "schema": "daedalus.app_bin_access_controls.v1",
+  "scope": "Local synthetic section bounds and projected axis gaps. A missing bin invalidates ordered correspondence. No path planning or APP output is tested.",
+  "source_sha256": "e299b6ee8368a4aad9754e7a50eea3586de871466e16d871de40a248de1200a5",
+  "tolerance_mm": 0.1
+}

@@ -1337,3 +1337,7 @@ The [faceplate study](faceplate-drive-transfer.md) fixes two Cartesian marks bef
 ### Calibration-cube policy adaptation
 
 The [cube adapter](cube-datum-adapter.md) fits eight synthetic training jogs and evaluates a separate sensor-carrier task. Both policies passed on both drives through the original branch. The adapter issued commands for two reused faceplate requests; their dynamics remain unassessed.
+
+### Cube adapter execution
+
+The [paired execution study](cube-faceplate-execution.md) tests the sealed adapter on the reused faceplate and a fresh tooling-ball task. It completed 4/4 reused marks versus 0/4 for the baseline. Both policies passed the fresh task through identical commands. All results are simulated.

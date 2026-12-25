@@ -21689,3 +21689,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Local WEB channel-loss controls at 0.5 s reduced minimum sampled vertex-to-fixed-surface distance from 4.000 to 0 mm for each dropped pin. Three tests passed, including exact evidence regeneration. This is not continuous collision detection.
 - APP spatial-screen regression now exercises a real 1 mm height-shift control. Eighteen focused APP tests passed. No service output was evaluated.
 - The guide retained its evidence rules and organizer search showed no matches. WEB authentication remains expired. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-26 KST — Cube policy execution and APP bin correspondence
+
+- The sealed adapter completed 4/4 reused faceplate marks versus 0/4 for the frozen baseline. Worst endpoint error was 0.239 mm, peak requested torque 3.405 N·m and peak sampled stress 86.174 kPa. Both modes passed 4/4 fresh tooling-ball marks with identical commands. Eight unique simulated legs ran without clipping. Three tests passed, including byte-exact regeneration with fitting disabled. Archive SHA-256 `5b1a2e5148e71a11dde48b7b5cb42d43fa72b276c76f48853230e249374296f1`. Reused-task gains do not establish independent improvement or hardware performance.
+- APP local bin controls distinguished 256→255 bins from a 2 mm displacement with a 10→8 mm projected gap. One-to-one geometric registration prevents a 2,600 mm mispairing caused by sorting. Focused APP suites passed; no APP output was evaluated.
+- Organizer search showed no matches before refresh. The guide refresh timed out, so its current revision is unverified. WEB authentication remains expired. No upload, charge or cloud action was initiated.

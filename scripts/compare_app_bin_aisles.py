@@ -8,6 +8,9 @@ import zipfile
 
 import numpy as np
 import trimesh
+from scipy.optimize import linear_sum_assignment
+from scipy.spatial import cKDTree
+from scipy.spatial.distance import cdist
 
 from scripts.plan_app_input_controls import ROOT, read_pinned
 
@@ -64,6 +67,24 @@ def sections(blob):
     return result
 
 
+def registered_bounds(source, supplied):
+    """Pair section boxes by center, refusing shifts across the source spacing."""
+    a, b = np.asarray(source, dtype=float), np.asarray(supplied, dtype=float)
+    if a.shape != b.shape or a.ndim != 3 or a.shape[1:] != (2, 2) or not len(a):
+        return None
+    ac, bc = a.mean(axis=1), b.mean(axis=1)
+    if len(ac) == 1:
+        return b
+    spacing = cKDTree(ac).query(ac, k=2)[0][:, 1].min()
+    if not np.isfinite(spacing) or spacing <= 1e-12:
+        return None
+    cost = cdist(ac, bc)
+    rows, columns = linear_sum_assignment(cost)
+    if not np.array_equal(rows, np.arange(len(ac))) or np.any(cost[rows, columns] >= spacing / 2):
+        return None
+    return b[columns]
+
+
 def compare(output, tolerance_mm):
     if not np.isfinite(tolerance_mm) or tolerance_mm < 0:
         raise ValueError("Expected finite nonnegative tolerance")
@@ -71,11 +92,11 @@ def compare(output, tolerance_mm):
     rows = []
     for a,b in zip(sections(source), sections(output), strict=True):
         paired = a["count"] == b["count"] and a["count"] > 0
-        error = None
-        if paired:
-            error = float(1000 * np.max(np.abs(np.asarray(a["bounds_xy_m"])-b["bounds_xy_m"])))
+        aligned = registered_bounds(a["bounds_xy_m"], b["bounds_xy_m"]) if paired else None
+        error = None if aligned is None else float(1000 * np.max(np.abs(np.asarray(a["bounds_xy_m"])-aligned)))
         rows.append(dict(z_m=a["z_m"], source=a, supplied=b, max_bounds_error_mm=error,
                          status="review_count" if not paired else
+                                "review_correspondence" if aligned is None else
                                 "within_screen" if error <= tolerance_mm else "outside_screen"))
     return dict(schema="daedalus.app_bin_aisles.v1", source_sha256=digest(source),
                 supplied_sha256=digest(output), tolerance_mm=tolerance_mm, sections=rows,

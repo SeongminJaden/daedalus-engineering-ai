@@ -78,6 +78,7 @@ def test_failed_control_does_not_unlock_successors():
 @pytest.mark.parametrize("failure", [
     {"passes_section_screen": False},
     {"status": "outside_screen"},
+    {"sections": [{"status": "review_correspondence"}]},
     {"sections": [{"status": "review_count"}]},
     {"sections": [{"passes_section_screen": False}]},
     {"sections": []},

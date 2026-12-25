@@ -11,7 +11,8 @@ def contradicted(measurement):
     """Reject explicit local screen failures despite a manual pass declaration."""
     if measurement.get("passes_section_screen") is False:
         return True
-    if measurement.get("status") in {"unresolved", "review_incomplete", "review_count", "outside_screen"}:
+    if measurement.get("status") in {"unresolved", "review_incomplete", "review_count",
+                                     "review_correspondence", "outside_screen"}:
         return True
     sections = measurement.get("sections")
     if sections is not None:
