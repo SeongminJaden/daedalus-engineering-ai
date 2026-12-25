@@ -1694,3 +1694,15 @@ This does not test rotation, noise, real capture or APP behavior.
 ```sh
 .venv/bin/python -m scripts.audit_app_metric_anchors
 ```
+
+### Incorrect metric anchor control
+
+The [outlier control](app-anchor-outliers-v1.json) introduces one 40 mm
+correspondence error among four anchors. Mean translation fitting leaves
+10 mm maximum held-out error. Coordinate-median fitting removes the common
+shift to numerical precision in this noiseless case. Residuals retain the
+40 mm bad anchor. Rotation and real measurement noise remain untested.
+
+```sh
+.venv/bin/python -m scripts.audit_app_anchor_outliers
+```

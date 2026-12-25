@@ -1,0 +1,74 @@
+{
+  "schema": "daedalus.app_anchor_outliers.v1",
+  "source_sha256": "d35b365b7e0347b608bf4fb189ed400a59dc1deecc8496a298e2b3a2cae1ade5",
+  "calibration_sha256": "8e229b6de10f9941d2dbd18ea22744249d1307bccfe5c10b644abf23848411bf",
+  "bad_anchor_index": 0,
+  "corruption_mm": [
+    40,
+    0,
+    0
+  ],
+  "results": {
+    "clean": {
+      "mean": {
+        "correction_mm": [
+          -10.000000000000028,
+          -5.204170427930421e-14,
+          6.43853063089112e-14
+        ],
+        "anchor_residuals_mm": [
+          4.2737455745827786e-13,
+          1.636610137717316e-13,
+          3.848927342266646e-13,
+          1.5337021280855574e-13
+        ],
+        "heldout_max_mm": 5.049803577358454e-13
+      },
+      "coordinate_median": {
+        "correction_mm": [
+          -10.000000000000027,
+          -6.765421556309548e-14,
+          2.5826196124787993e-14
+        ],
+        "anchor_residuals_mm": [
+          4.5366638737919524e-13,
+          1.5097742486419774e-13,
+          3.7015762473853166e-13,
+          1.5097742486419774e-13
+        ],
+        "heldout_max_mm": 5.045153280873418e-13
+      }
+    },
+    "one_bad_anchor": {
+      "mean": {
+        "correction_mm": [
+          -20.00000000000003,
+          -5.204170427930421e-14,
+          6.43853063089112e-14
+        ],
+        "anchor_residuals_mm": [
+          30.00000000000007,
+          9.99999999999998,
+          10.000000000000064,
+          10.000000000000023
+        ],
+        "heldout_max_mm": 10.000000000000082
+      },
+      "coordinate_median": {
+        "correction_mm": [
+          -10.000000000000027,
+          -6.765421556309548e-14,
+          2.5826196124787993e-14
+        ],
+        "anchor_residuals_mm": [
+          40.00000000000008,
+          1.5097742486419774e-13,
+          3.7015762473853166e-13,
+          1.5097742486419774e-13
+        ],
+        "heldout_max_mm": 5.045153280873418e-13
+      }
+    }
+  },
+  "scope": "Synthetic translation-only alignment with one incorrect anchor. Coordinate median is not a rotation estimator or a guarantee under arbitrary outliers."
+}

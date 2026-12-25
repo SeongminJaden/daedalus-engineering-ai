@@ -1079,3 +1079,14 @@ local GLB interventions and do not establish a WEB defect.
 ```sh
 .venv/bin/python -m scripts.audit_web_timewarp_control
 ```
+
+### Lift threshold sensitivity
+
+The [threshold sweep](web-lift-thresholds-v1.json) evaluates the same
+single-channel time warps at 5, 15 and 25 mm. Delayed overlap loss ranges from
+0.08333 to 0.24285 s. Advanced spurious overlap ranges from 0.19792 to
+0.23958 s. The thresholds are illustrative and are not safety limits.
+
+```sh
+.venv/bin/python -m scripts.audit_web_lift_thresholds
+```

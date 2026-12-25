@@ -22220,3 +22220,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three retiming tests passed in 24.25 s, including byte-exact regeneration.
   Two timing and anchor tests passed. All results are local simulations or
   synthetic controls.
+
+## 2026-12-26 KST — First-mark duration selected
+
+- The [duration choice](bayonet-mark-duration-choice.md) passes at 1.50 s,
+  the shortest tested feasible duration. It releases at 6.0 s with 0.07492 mm
+  terminal error and zero clipped commands. The 1.25 s trial clips 8/40.
+  Second mark and contact remain unassessed. Archive SHA-256
+  `0a84e4e3fb631575e45f91cc76c8ac7be222f3b91661dbe32973fdce0c1b5067`.
+- The [WEB threshold sweep](web-lift-thresholds-v1.json) measures timing
+  distortion at three lift thresholds. The [APP anchor control](app-anchor-outliers-v1.json)
+  detects a bad correspondence and compares mean and median translation fits.
+  Both are local controls.
+- WEB and Desktop guidance were reviewed. Organizer mail search returned no
+  matches. WEB session remains expired; live balance, jobs and APP approval
+  remain unverified. No upload, charge, cloud action or APP run was initiated.
+- Three duration-choice tests passed in 107.90 s, including byte-exact
+  regeneration. Two threshold and outlier tests passed.

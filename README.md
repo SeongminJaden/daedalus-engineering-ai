@@ -2720,3 +2720,9 @@ The [first-mark retiming](docs/physical_ai/bayonet-wall-mark-retime.md) reduces 
 arm's peak request to 3.515490 N·m at 1.0 s. It still clips 12 of 32 commands
 against the 3.50 N·m cap. The 0.2453 mm endpoint error does not clear the
 handoff gate. The second mark and contact remain unassessed.
+
+The [first-mark duration choice](docs/physical_ai/bayonet-mark-duration-choice.md) selects
+1.50 s from the registered grid. The 4 mm arm reaches the first mark at
+6.0 s with 0.07492 mm error and zero clipped commands. Peak requested torque
+is 3.498420 N·m against a 3.50 N·m cap. The second mark and contact remain
+unassessed.
