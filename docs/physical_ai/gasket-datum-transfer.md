@@ -1,0 +1,13 @@
+# Prospective transfer to triangular gasket-seat datums
+
+The separate protocol file fixes the three ordered base-frame positions, deadlines, drives, policy and original development decision digest before inference. It defines a synthetic triangular seat with a raised middle datum. The task scores TCP positioning at three distinct heights; gasket installation, contact and sensing are outside the model. The evaluator rejects any change to the protocol bytes. Selection was sealed on faceplate, and the tooling-ball retrospective was already known when this task was authored. The gasket positions were never used to fit or select.
+
+Both drives keep the 3.5 mm short forearm, 125 g TCP point load, sealed cube-augmented policy, known ideal shoulder rotor inertia, and their previously verified commissioning releases. The 32 Hz controller and 256 Hz plant give each position 0.5 s. Each query uses achieved FK, rejects a target or displacement overlapping the pinned prior bank, and enforces 4 mm spacing from newly added training examples. Issued commands require successful position IK. The successor inherits actual position, velocity and reference only after a passing move; all remaining positions are retained as blocked after a failure or abstention. No policy fitting, drive reselection, reference fallback or timing adjustment is performed.
+
+Each scenario evaluates its original faceplate choice unchanged under the same mass, requested torque and stress budgets and all original task gates. AK10 is a matched comparator only; a comparator pass cannot substitute for a failed or absent choice. The results concern this single procedural task and finite simulated states. They do not establish physical performance or a continuous clearance bound.
+
+Run `.venv/bin/python -m projects.manipulator.embodiment_gasket_datum_transfer`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_gasket_datum_transfer.py`.
+
+Both drives reached all three positions under the original physical gates, with zero clipping. The selected AK80 reached 3.554 N·m, 90.959 kPa and 0.395 mm worst terminal error. AK10 reached 3.464 N·m, 90.967 kPa and 0.398 mm. The smallest sampled nonadjacent gap was 50.339 mm across both drives. The original radial branch issued all six commands, so this evaluation did not exercise the cube extension.
+
+The selected AK80 passed the registered and 1.20 kg scenarios. Under 3.50 N·m it exceeded the budget by 0.053528 N·m at the third position, while the heavier AK10 comparator passed. Both drives exceeded the 87 kPa budget at positions one and three. The 3.20 N·m scenario retained its null development choice. No outcome changed the predeclared selection.

@@ -1415,3 +1415,7 @@ The [bin corridor control](../../scripts/audit_app_bin_access_controls.py) fixes
 ### Cable section correspondence
 
 The local cable comparator now registers section bounds by center with a half-source-spacing guard. A 10 mm displacement of one of 16 strands requires correspondence review instead of reporting an ambiguous sorted error. This is a local projected-section control, not an APP result or a strand-identity certificate.
+
+### Oblique louver access
+
+The [local aperture control](app-louver-aperture-v1.json) shifts one blade 5 mm in Z. Normal-view source-slot radius stays 5 mm, while at ±5° the fixed source ray radius falls from 0.623 to 0.187 mm. A 0.5 mm radius screen changes from pass to fail at all three sections. This does not measure airflow or APP output.

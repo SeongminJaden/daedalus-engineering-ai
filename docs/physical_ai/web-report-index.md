@@ -833,3 +833,5 @@ The [motion packet builder](web-workcell-motion-followup.md#single-file-preparat
 The [proximity timeline](web-pin-proximity-timeline-v1.json) samples nine times. Each source pin reaches a 4 mm minimum vertex-to-fixed-surface distance during its fully lifted samples. The held-at-initial control remains at zero. Half-lift samples also have a zero minimum. These are unsigned vertex distances, not continuous collision or service evidence.
 
 The [moving-pin pair sweep](web-pin-pair-sweep-v1.json) bounds triangle-surface separation using relative linear translation. The source lower bound is 27.156 mm with keyframes alone and 31.604 mm with one subdivision. This excludes other pairs, containment and service output.
+
+The [pixel scale study](web-pin-pixel-scale-v1.json) projects a 1 mm pin displacement at 360, 720 and 1080 pixels of image height. The sampled 50° cameras produce 0.123–0.936 px displacement. This is geometric sensitivity, not visibility or detection.

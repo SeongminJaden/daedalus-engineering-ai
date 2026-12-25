@@ -1,0 +1,247 @@
+{
+  "schema": "daedalus.web_pin_pixel_scale.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "rows": [
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "view": "original",
+      "width": 640,
+      "height": 360,
+      "depth_m": 1.1110615999950464,
+      "one_mm_y_shift_px": 0.31206566472052955,
+      "held_at_start_error_px": 9.242942246841377
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "view": "original",
+      "width": 1280,
+      "height": 720,
+      "depth_m": 1.1110615999950464,
+      "one_mm_y_shift_px": 0.6241313294410591,
+      "held_at_start_error_px": 18.485884493682754
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "view": "original",
+      "width": 1920,
+      "height": 1080,
+      "depth_m": 1.1110615999950464,
+      "one_mm_y_shift_px": 0.9361969941615047,
+      "held_at_start_error_px": 27.728826740524244
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "view": "elevated",
+      "width": 640,
+      "height": 360,
+      "depth_m": 0.9383806851096934,
+      "one_mm_y_shift_px": 0.1309636202445742,
+      "held_at_start_error_px": 3.80914956191552
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "view": "elevated",
+      "width": 1280,
+      "height": 720,
+      "depth_m": 0.9383806851096934,
+      "one_mm_y_shift_px": 0.2619272404891484,
+      "held_at_start_error_px": 7.61829912383104
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "view": "elevated",
+      "width": 1920,
+      "height": 1080,
+      "depth_m": 0.9383806851096934,
+      "one_mm_y_shift_px": 0.39289086073367496,
+      "held_at_start_error_px": 11.427448685746588
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "view": "original",
+      "width": 640,
+      "height": 360,
+      "depth_m": 1.124902181784945,
+      "one_mm_y_shift_px": 0.3044321576177223,
+      "held_at_start_error_px": 0.0
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "view": "original",
+      "width": 1280,
+      "height": 720,
+      "depth_m": 1.124902181784945,
+      "one_mm_y_shift_px": 0.6088643152354446,
+      "held_at_start_error_px": 0.0
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "view": "original",
+      "width": 1920,
+      "height": 1080,
+      "depth_m": 1.124902181784945,
+      "one_mm_y_shift_px": 0.9132964728532521,
+      "held_at_start_error_px": 0.0
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "view": "elevated",
+      "width": 640,
+      "height": 360,
+      "depth_m": 0.9669025796566237,
+      "one_mm_y_shift_px": 0.12334750284027758,
+      "held_at_start_error_px": 0.0
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "view": "elevated",
+      "width": 1280,
+      "height": 720,
+      "depth_m": 0.9669025796566237,
+      "one_mm_y_shift_px": 0.24669500568055516,
+      "held_at_start_error_px": 0.0
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "view": "elevated",
+      "width": 1920,
+      "height": 1080,
+      "depth_m": 0.9669025796566237,
+      "one_mm_y_shift_px": 0.3700425085207613,
+      "held_at_start_error_px": 0.0
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "view": "original",
+      "width": 640,
+      "height": 360,
+      "depth_m": 1.1110615999950464,
+      "one_mm_y_shift_px": 0.31206566472052955,
+      "held_at_start_error_px": 9.242942246841377
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "view": "original",
+      "width": 1280,
+      "height": 720,
+      "depth_m": 1.1110615999950464,
+      "one_mm_y_shift_px": 0.6241313294410591,
+      "held_at_start_error_px": 18.485884493682754
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "view": "original",
+      "width": 1920,
+      "height": 1080,
+      "depth_m": 1.1110615999950464,
+      "one_mm_y_shift_px": 0.9361969941615047,
+      "held_at_start_error_px": 27.728826740524244
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "view": "elevated",
+      "width": 640,
+      "height": 360,
+      "depth_m": 0.9383806851096934,
+      "one_mm_y_shift_px": 0.1309636202445742,
+      "held_at_start_error_px": 3.80914956191552
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "view": "elevated",
+      "width": 1280,
+      "height": 720,
+      "depth_m": 0.9383806851096934,
+      "one_mm_y_shift_px": 0.2619272404891484,
+      "held_at_start_error_px": 7.61829912383104
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "view": "elevated",
+      "width": 1920,
+      "height": 1080,
+      "depth_m": 0.9383806851096934,
+      "one_mm_y_shift_px": 0.39289086073367496,
+      "held_at_start_error_px": 11.427448685746588
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "view": "original",
+      "width": 640,
+      "height": 360,
+      "depth_m": 1.1110615999950464,
+      "one_mm_y_shift_px": 0.312065664721773,
+      "held_at_start_error_px": 9.2429422468782
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "view": "original",
+      "width": 1280,
+      "height": 720,
+      "depth_m": 1.1110615999950464,
+      "one_mm_y_shift_px": 0.624131329443546,
+      "held_at_start_error_px": 18.4858844937564
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "view": "original",
+      "width": 1920,
+      "height": 1080,
+      "depth_m": 1.1110615999950464,
+      "one_mm_y_shift_px": 0.9361969941652337,
+      "held_at_start_error_px": 27.728826740634712
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "view": "elevated",
+      "width": 640,
+      "height": 360,
+      "depth_m": 0.9383806851096934,
+      "one_mm_y_shift_px": 0.13096362026933225,
+      "held_at_start_error_px": 3.8091495626355227
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "view": "elevated",
+      "width": 1280,
+      "height": 720,
+      "depth_m": 0.9383806851096934,
+      "one_mm_y_shift_px": 0.2619272405386645,
+      "held_at_start_error_px": 7.6182991252710455
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "view": "elevated",
+      "width": 1920,
+      "height": 1080,
+      "depth_m": 0.9383806851096934,
+      "one_mm_y_shift_px": 0.3928908608079446,
+      "held_at_start_error_px": 11.427448687906601
+    }
+  ],
+  "scope": "Pinhole projections of pin bounding-box centers at 50\u00b0 vertical FOV. A 1 mm Y displacement is an illustrative local sensitivity. Pixel displacement does not establish visibility, detectability, rendering or service performance."
+}

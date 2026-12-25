@@ -1,0 +1,89 @@
+{
+  "schema": "daedalus.app_louver_aperture.v1",
+  "source_sha256": "799ecc7332f6184d5b2b90e01c69b729be62b6b7a58b9b635cf235a85c6cc7fb",
+  "shifted_sha256": "cec220bfe0dcbb90c54e8f71f96991d1d98fde21788335fff43e5836450ff14d",
+  "rows": [
+    {
+      "y_m": -0.15,
+      "angle_deg": 0.0,
+      "source_slot_center_m": 0.08249999955296516,
+      "source_ray_radius_mm": 4.999998956918716,
+      "shifted_ray_radius_mm": 4.999998956918716,
+      "source_passes_0_5mm": true,
+      "shifted_passes_0_5mm": true
+    },
+    {
+      "y_m": -0.15,
+      "angle_deg": 5.0,
+      "source_slot_center_m": 0.08218606214723527,
+      "source_ray_radius_mm": 0.6231852490276857,
+      "shifted_ray_radius_mm": 0.1874065352893972,
+      "source_passes_0_5mm": true,
+      "shifted_passes_0_5mm": false
+    },
+    {
+      "y_m": -0.15,
+      "angle_deg": -5.0,
+      "source_slot_center_m": 0.09314420376686665,
+      "source_ray_radius_mm": 0.6231852490276857,
+      "shifted_ray_radius_mm": 0.1874065352893972,
+      "source_passes_0_5mm": true,
+      "shifted_passes_0_5mm": false
+    },
+    {
+      "y_m": 0.0,
+      "angle_deg": 0.0,
+      "source_slot_center_m": 0.08249999955296516,
+      "source_ray_radius_mm": 4.999998956918716,
+      "shifted_ray_radius_mm": 4.999998956918716,
+      "source_passes_0_5mm": true,
+      "shifted_passes_0_5mm": true
+    },
+    {
+      "y_m": 0.0,
+      "angle_deg": 5.0,
+      "source_slot_center_m": 0.08218606214723527,
+      "source_ray_radius_mm": 0.6231852490276857,
+      "shifted_ray_radius_mm": 0.1874065352893972,
+      "source_passes_0_5mm": true,
+      "shifted_passes_0_5mm": false
+    },
+    {
+      "y_m": 0.0,
+      "angle_deg": -5.0,
+      "source_slot_center_m": 0.09314420376686665,
+      "source_ray_radius_mm": 0.6231852490276857,
+      "shifted_ray_radius_mm": 0.1874065352893972,
+      "source_passes_0_5mm": true,
+      "shifted_passes_0_5mm": false
+    },
+    {
+      "y_m": 0.15,
+      "angle_deg": 0.0,
+      "source_slot_center_m": 0.08249999955296516,
+      "source_ray_radius_mm": 4.999998956918716,
+      "shifted_ray_radius_mm": 4.999998956918716,
+      "source_passes_0_5mm": true,
+      "shifted_passes_0_5mm": true
+    },
+    {
+      "y_m": 0.15,
+      "angle_deg": 5.0,
+      "source_slot_center_m": 0.08218606214723527,
+      "source_ray_radius_mm": 0.6231852490276857,
+      "shifted_ray_radius_mm": 0.1874065352893972,
+      "source_passes_0_5mm": true,
+      "shifted_passes_0_5mm": false
+    },
+    {
+      "y_m": 0.15,
+      "angle_deg": -5.0,
+      "source_slot_center_m": 0.09314420376686665,
+      "source_ray_radius_mm": 0.6231852490276857,
+      "shifted_ray_radius_mm": 0.1874065352893972,
+      "source_passes_0_5mm": true,
+      "shifted_passes_0_5mm": false
+    }
+  ],
+  "scope": "Parallel straight rays in three XZ sections. Radius is distance to projected blade intervals at a fixed source slot center. This local synthetic control does not measure airflow, rendering or APP output."
+}

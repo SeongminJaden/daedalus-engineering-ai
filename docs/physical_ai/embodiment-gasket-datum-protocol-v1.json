@@ -1,0 +1,22 @@
+{
+  "schema": "daedalus.gasket_datum_protocol.v1",
+  "family": "triangular_gasket_seat_position_checks",
+  "evaluation_role": "prospective_authored_synthetic",
+  "frame": "base",
+  "position_unit": "m",
+  "sites": [
+    {"name":"leading_seat","goal_m":[0.446,0.176,0.029],"deadline_s":0.5},
+    {"name":"raised_seat","goal_m":[0.455,0.183,0.033],"deadline_s":1.0},
+    {"name":"return_seat","goal_m":[0.451,0.190,0.022],"deadline_s":1.5}
+  ],
+  "payload_kg":0.125,
+  "control_hz":32,
+  "plant_hz":256,
+  "ticks_per_site":16,
+  "policy_mode":"adapted",
+  "drive_candidates":["cubemars_ak10_9_v2_kv60","cubemars_ak80_64_kv80"],
+  "choice_source_sha256":"371cec4824c9a6bad5c294712b300bc6e0949f3ee27ebbfc28acf56e7cee8a1b",
+  "development_choice_sha256":"1e4e7d18331a9c2528482a7149f743bf11443548529d6dc1dd8b2028f974141d",
+  "policy_sha256":"1ef7315e89ab7d4dcc8d36a5d90aec7a53f6e809a290863a436b275c5b9d39e0",
+  "procedure":"Carry achieved state after every passing site; block all successors after first abstention or failed gate. Score the sealed faceplate choices under their unchanged budgets. AK10 is a matched evaluation comparator only. No fitting or selection on this fixture."
+}
