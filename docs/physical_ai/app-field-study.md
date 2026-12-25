@@ -1186,3 +1186,7 @@ The [APP input control plan](app-input-control-plan.md) proposes distinct
 mechanical, perception and load cases from the pinned source manifests.
 The mesh and texture stress controls precede the combined case. Proposed
 cases do not count as completed tests.
+
+The [receipt reconciler](app-credit-reconciliation.md) checks posted balances,
+pending APP commitments and quote limits from a private local receipt. It does
+not write the budget ledger. No live APP charge has been reconciled.

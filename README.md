@@ -76,6 +76,8 @@ The [56-tick fourth-leg replay](docs/physical_ai/radial-vertical-wall-fourth-ret
 The [fourth-leg terminal hold](docs/physical_ai/radial-vertical-wall-fourth-hold.md) passes all sampled gates at 6.25 s with 0.308 mm tracking error. Two successors remain unassessed.
 The [final two legs](docs/physical_ai/radial-vertical-wall-after-hold.md) pass on the 4 mm arm, reaching the final waypoint at 8.75 s with 0.154 mm error. The route uses prescribed initial rest and revised timing.
 The [interval clearance bound](docs/physical_ai/radial-vertical-wall-interval-clearance.md) certifies all 2,800 pair-intervals for joint-linear interpolation, with a 0.546 mm minimum lower bound. Actual plant clearance remains unassessed.
+The [seam-gauge benchmark](docs/physical_ai/radial-seam-gauge.md) records first-fiducial success and lateral-traverse abstention for both commissioned designs.
+
 The [commissioned design choice](docs/physical_ai/radial-commissioned-choice.md) checks both tasks under explicit mass, stress, torque and deadline caps. Missing commissioned evidence remains unknown.
 
 The [vertical commissioning study](docs/physical_ai/radial-vertical-wall-commissioning.md) carries the 4 mm arm from folded rest through six placement-02 subgoals in simulation.

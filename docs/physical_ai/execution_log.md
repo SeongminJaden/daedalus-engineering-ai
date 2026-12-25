@@ -21388,3 +21388,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Seven decision tests passed. Scenario output SHA-256 `624e76453797ec9c1b6f16f6d4feee1d21bc260cc59cd892ac5a0508be0ac68d`.
 - Added an offline APP source-control plan with separate mesh and texture stress prerequisites. Three tests passed. Proposed controls do not count as completed APP runs.
 - WEB still displayed Sign In and organizer correspondence showed no matches. The user was notified previously. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Authored seam-gauge task and private receipt checker
+
+- Both commissioned walls passed the first authored fiducial and abstained at the second, roughly 7.69 mm beyond radial support. No second-site execution or physical outcome was inferred.
+- The task fixes two world-frame targets before inference and checks training-goal exclusion. Canonical report SHA-256 `8d2ada5ba8786e284ef868ec75576f7194cb1cc6cb81c09a7194608546bcbda3`. Three simulation tests passed.
+- Added a non-writing APP receipt reconciler with explicit posted-balance semantics, unique transaction IDs, pending commitments and quote checks. Four synthetic tests passed. No live receipt was reconciled.
+- WEB still displayed Sign In and organizer correspondence showed no matches. The user was notified previously. No upload, charge or cloud action was started.
