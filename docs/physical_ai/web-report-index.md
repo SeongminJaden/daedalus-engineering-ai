@@ -1027,3 +1027,17 @@ comparison JSON produced by `scripts.adaptive_web_clearance_intervals`.
 It reports conservative returned-minus-source exposure bounds per pin and
 in pin-seconds. Identical hash-bound assets have zero change. A range crossing
 zero cannot establish increased or decreased proximity.
+
+### Camera ownership precision and recall
+
+The [camera summarizer](../../scripts/summarize_web_camera_retention.py)
+separates lost source cells from newly visible target cells in the joint
+visibility crops. On the [local controls](web-joint-visibility-controls-v1.json),
+identity has precision and recall 1.0 in both views. Omitting the second pin
+gives precision 1.0 and recall 0.5 in both views. Precision alone therefore
+misses the absent target. Counts pool sampled target crops and times, which
+can overlap. They do not measure rendered detection accuracy.
+
+```sh
+.venv/bin/python -m scripts.summarize_web_camera_retention JOINT_VISIBILITY_REPORT.json
+```

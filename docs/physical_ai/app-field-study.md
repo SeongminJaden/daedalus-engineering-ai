@@ -1642,3 +1642,16 @@ issue.
 ```sh
 .venv/bin/python -m scripts.draft_app_height_issue PRIVATE_PACKET.json
 ```
+
+### Quality-screened resource summary
+
+`scripts.summarize_app_return_resources` reports file-size and hypothetical
+packed-payload savings for each source-matched return, including rejected
+returns. It retains the eligible frontier for file bytes and payload bytes.
+A negative saving means the resource grew. The source counts are checked
+against the pinned input manifest. Payload estimates do not measure GPU
+memory, elapsed time or cloud cost.
+
+```sh
+.venv/bin/python -m scripts.summarize_app_return_resources --payload-limit-bytes 120000000 PRIVATE_PACKET.json
+```

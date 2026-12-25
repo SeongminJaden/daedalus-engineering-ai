@@ -1,0 +1,9 @@
+# Can the 4 mm bayonet candidate commission under 3.50 N·m?
+
+This test replays the registered 4 mm AK10 assembly's two-second commissioning movement from folded synthetic rest, zero velocity and the original joint reference. It uses the same 125 g payload, 32 Hz feedback, 256 Hz midpoint plant, gains and movement reference as the 4.00 N·m commissioning control. The sole protocol change is the bayonet task's existing ±3.50 N·m cap. The handoff requires completion, zero clipped commands, positive sampled nonadjacent stock gaps and passing stress/deflection screens. An unsuccessful movement blocks the hold and both subsequent positioning marks, so no frozen command, posture transition or contact result can be attributed to this prefix.
+
+The complete baseline trace predicts the first command where the new clamp changes applied torque. The evaluator verifies identical joint state and requested torque through this event before scoring the new simulated movement. The prior 4 mm contact result remains separately labeled as conditional on the 3.5 mm assembly's achieved release. There is no changed schedule, retuned gain or relaxed gate.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_bayonet_wall_commission`; verify with `.venv/bin/python -m pytest -q tests/test_embodiment_bayonet_wall_commission.py`.
+
+The first differing command occurred at tick 45 (1.40625 s): the shoulder requested 3.500695 N·m, which the new clamp reduced to 3.500000 N·m. The revised movement clipped on 19 of 64 commands, with a maximum request of 3.599082 N·m. Sampled peak stress (79.001 kPa), transverse deflection (0.210982 µm) and minimum nonadjacent stock gap (52.6334 mm) all passed. The unclipped movement gate alone blocked the hold. This gives a negative full-prefix result for the current 4 mm protocol despite the earlier success from a prescribed contact state.

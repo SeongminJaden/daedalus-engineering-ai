@@ -2702,3 +2702,7 @@ The [conditional wall contact replay](docs/physical_ai/bayonet-wall-contact.md) 
 It passes the adaptive and sampled physical gates at 0.794048 N, versus
 0.976938 N on the thin wall. Neither meets the original 2 N request.
 The changed assembly's full commissioning prefix remains unassessed.
+
+The [commissioning replay](docs/physical_ai/bayonet-wall-commission.md) blocks the 4 mm
+candidate before its contact handoff under the 3.50 N·m cap. The earlier
+0.794048 N contact result remains conditional on a prescribed start.

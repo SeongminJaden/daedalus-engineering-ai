@@ -22137,3 +22137,26 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three wall-contact tests passed in 61.04 s, including byte reproduction
   and independent forward dynamics. Ten WEB exposure, APP draft and host
   tests passed in 2.77 s. The generated site matches the roadmap.
+
+## 2026-12-26 KST — Independent commissioning and camera ownership
+
+- The [4 mm commissioning replay](bayonet-wall-commission.md) first clips
+  shoulder torque at 1.40625 s. Nineteen of 64 commands clip, with a 3.599082
+  N·m peak request. Stress, deflection and sampled stock clearance pass.
+  The hold and all subsequent marks, posture transition and contact are
+  blocked. The earlier contact success remains conditional on a prescribed
+  start. Archive SHA-256
+  `0e0e688c3d7a76f7179bf892d5118b2d8d8f6bd1398c8077bbec783a31ac2f50`.
+- The WEB camera summary separates precision and recall. In local controls,
+  omitting the second pin retains precision 1.0 but reduces recall to 0.5
+  in both views. No new service output was measured.
+- The APP resource summary retains failed quality screens and reports file
+  and hypothetical payload savings for eligible returns. Source counts are
+  checked against the pinned manifest. No APP run was performed.
+- The WEB guide and Desktop requirements were reviewed. The refreshed
+  organizer mail search returned no matches. The WEB session remains expired.
+  Live balance, job list and APP host approval remain unverified. No upload,
+  charge, cloud operation or APP run was initiated.
+- Three commissioning tests passed in 44.43 s, including byte reproduction
+  and independent plant replay. Eight camera and resource tests passed in
+  3.91 s. The generated site matches the roadmap.
