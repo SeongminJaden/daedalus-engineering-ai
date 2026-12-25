@@ -1517,3 +1517,14 @@ output, runtime, GPU memory, UV registration or cloud cost.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.select_app_stress_controls
 ```
+
+### Selecting measured returns
+
+The local return selector compares packets for the same pinned stress source. It rejects incomplete or mismatched packets, screens stress, spatial texture, topology and boundary registration, and chooses the smallest eligible hypothetical payload under the supplied cap. It does not authenticate receipts or measure APP runtime, GPU memory or cost.
+
+Generate each packet from its returned GLB with all screens enabled, then compare packets from the same source. Keep real return files and receipts private.
+
+```sh
+.venv/bin/python -m scripts.build_app_return_evidence stress-base RETURNED.glb --tolerance 2 --texture-registration --surface-topology --resource-profile > PACKET1.json
+.venv/bin/python -m scripts.select_app_return_tradeoff --payload-limit-bytes 120000000 PACKET1.json PACKET2.json
+```

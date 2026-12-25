@@ -1,0 +1,93 @@
+{
+  "schema": "daedalus.web_target_raster_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_target_raster.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "target": "pin-00-0",
+    "time_s": 0.5,
+    "scope": "Opaque static pose raster in a source-target crop. Perspective depth and instance ownership at grid centers only; no shading, tracking or service result.",
+    "status": "measured",
+    "views": {
+      "original": {
+        "source_target_cells": 1022,
+        "supplied_target_cells": 1022,
+        "lost_target_cells": 0,
+        "gained_target_cells": 0,
+        "max_paired_depth_error_mm": 0.0,
+        "source_crop_px": [
+          [
+            617.9961449425189,
+            337.3446771235044
+          ],
+          [
+            627.2445109194019,
+            347.2646950688262
+          ]
+        ]
+      },
+      "elevated": {
+        "source_target_cells": 1142,
+        "supplied_target_cells": 1142,
+        "lost_target_cells": 0,
+        "gained_target_cells": 0,
+        "max_paired_depth_error_mm": 0.0,
+        "source_crop_px": [
+          [
+            613.9793366290794,
+            350.41778367524694
+          ],
+          [
+            624.8765923791949,
+            358.15262229085914
+          ]
+        ]
+      }
+    }
+  },
+  "omitted_pin": {
+    "schema": "daedalus.web_target_raster.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "008180962217d46110af0403a7edc0fa04dc1c790b9025039c866fe32ab746e2",
+    "target": "pin-00-0",
+    "time_s": 0.5,
+    "scope": "Opaque static pose raster in a source-target crop. Perspective depth and instance ownership at grid centers only; no shading, tracking or service result.",
+    "status": "measured",
+    "views": {
+      "original": {
+        "source_target_cells": 1022,
+        "supplied_target_cells": 0,
+        "lost_target_cells": 1022,
+        "gained_target_cells": 0,
+        "max_paired_depth_error_mm": null,
+        "source_crop_px": [
+          [
+            617.9961449425189,
+            337.3446771235044
+          ],
+          [
+            627.2445109194019,
+            347.2646950688262
+          ]
+        ]
+      },
+      "elevated": {
+        "source_target_cells": 1142,
+        "supplied_target_cells": 0,
+        "lost_target_cells": 1142,
+        "gained_target_cells": 0,
+        "max_paired_depth_error_mm": null,
+        "source_crop_px": [
+          [
+            613.9793366290794,
+            350.41778367524694
+          ],
+          [
+            624.8765923791949,
+            358.15262229085914
+          ]
+        ]
+      }
+    }
+  }
+}

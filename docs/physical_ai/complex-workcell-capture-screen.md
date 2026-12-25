@@ -32,3 +32,5 @@ removed. These are synthetic controls, with no WEB output or rendered detection.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_capture_return RETURNED.glb
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_motion_evidence RETURNED.glb --motion-tolerance-mm 0.1 --bore-tolerance-um 1 --capture
 ```
+
+The [target-focused raster](web-target-raster-controls-v1.json) resolves pin 00 at 0.5 s by cropping to its source projection. Omission loses all target cells in both views. The screen samples opaque static ownership and depth only, without shading or sensor inference.

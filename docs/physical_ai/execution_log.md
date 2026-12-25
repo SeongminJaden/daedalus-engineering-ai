@@ -21860,3 +21860,25 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Fifteen focused tests passed, including byte-exact bayonet replay, raster
   perspective depth and source-selection reproduction. The generated site
   matches the roadmap.
+
+## 2026-12-26 KST — Torque cap replay and focused beta screens
+
+- The [bayonet cap replay](bayonet-cap-replay.md) applies a 3.50 N·m torque
+  clamp from the previously commissioned releases. AK10 reproduces both
+  baseline marks exactly. AK80 clips twice on the first mark and blocks
+  the second despite 0.333 mm terminal error. Commissioning under the new
+  cap and hardware response remain unassessed. Archive SHA-256
+  `a93e272621d8a3ab8eb3babec61b3600acc13b3e018bbe11efa4471e8f301edb`.
+- The [target raster controls](web-target-raster-controls-v1.json) resolve
+  pin 00 in source-focused crops at 0.5 s. Omission loses all 1,022 and
+  1,142 target cells in the original and elevated views. This is an
+  opaque static local screen, without shading or WEB results.
+- The [APP return selector](app-field-study.md#selecting-measured-returns)
+  compares source-matched quality packets under a hypothetical payload cap.
+  It cannot authenticate receipts or establish runtime or GPU cost.
+- Separate WEB and Desktop guides were reviewed. The issue page displayed
+  Sign In and organizer search returned no matches. Live balance and APP
+  host approval remain unverified. No upload, charge, cloud action or APP
+  run was initiated.
+- Ten focused tests passed in 44.80 s, covering cap replay, target raster,
+  return selection, boundary registration and scene raster.

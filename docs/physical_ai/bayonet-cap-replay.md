@@ -1,0 +1,9 @@
+# Torque-limited execution of the bayonet alignment task
+
+The original bayonet simulation limited each joint to ±4.00 N·m. This experiment applies the existing 3.50 N·m budget as a symmetric clamp to all six requested joint torques before each plant integration. It uses the fixed 125 g payload, drive-specific shoulder inertia and achieved commissioning releases, frozen Cartesian commands, archived IK endpoints, 32 Hz control and 256 Hz integration. The lower cap is an illustrative scenario; no motor temperature, electronics or battery discharge model is involved. Commissioning under the new cap is unassessed.
+
+Each source mark retains its original requested torque and signed margin to the lower cap, even when its new execution is blocked. The changed-cap replay checks tracking, clipping, sampled stock gaps and beam response. All gates must pass to carry achieved positions, velocities and reference to the next mark. A different next request state cannot use an old frozen command. Matched nonbinding cases must reproduce the entire 4.00 N·m run exactly.
+
+The command `.venv/bin/python -m projects.manipulator.embodiment_bayonet_cap_replay` emits the canonical JSON archive on standard output. Run `.venv/bin/python -m pytest -q tests/test_embodiment_bayonet_cap_replay.py` to check archive reproduction, applied torque at every command, baseline parity and the unexecuted suffix.
+
+AK10 passed both marks; the cap never bound and the runs reproduced the 4.00 N·m controls exactly. AK80 clipped on two first-mark controller ticks. Its 0.333 mm terminal error, 90.909 kPa sampled stress and 51.158 mm minimum sampled gap passed their gates. The unclipped gate failed, blocking the second mark even though its archived 4.00 N·m request trace had 0.00694 N·m of margin. The earlier five-family decision supplied no candidate at 3.50 N·m. The AK10 result is evidence on this reused route and release only.

@@ -877,3 +877,12 @@ animation. It does not certify rendered detection.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_scene_raster RETURNED.glb
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_scene_raster
 ```
+
+### Target-focused raster
+
+The [target raster controls](web-target-raster-controls-v1.json) crop around pin 00 at 0.5 s. The identity control retains 1,022 original-view and 1,142 elevated-view target cells. Removing the pin loses all of them. This opaque static screen measures ownership and paired depth at cell centers. It does not measure rendered detection or WEB output.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_target_raster RETURNED.glb
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_target_raster
+```

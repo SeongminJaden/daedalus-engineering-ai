@@ -2669,3 +2669,5 @@ The [five-family evaluation](docs/physical_ai/five-family-drive-folds.md) adds l
 ### Bayonet socket positioning transfer
 
 The [prospective transfer](docs/physical_ai/bayonet-socket-transfer.md) evaluates sealed five-family drive choices on two ordered synthetic positioning marks. AK80 passed the registered and 1.20 kg choices. AK10 also passed the 3.50 N·m cap on this task, but the development-only choice for that cap was null. Contact and insertion remain unassessed.
+
+The [torque-cap replay](docs/physical_ai/bayonet-cap-replay.md) tests a 3.50 N·m clamp on the commissioned bayonet route. AK10 reproduces both baseline marks. AK80 clips on two ticks and the second mark is blocked despite acceptable terminal tracking. The changed-cap commissioning state and hardware response remain unverified.
