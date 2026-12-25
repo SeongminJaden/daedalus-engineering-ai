@@ -1,0 +1,82 @@
+{
+  "schema": "daedalus.web_screen_sweep_bound.v1",
+  "status": "bounded",
+  "source_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "supplied_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "intervals": [
+    {
+      "node": "pin-00-0",
+      "start_s": 0.0,
+      "end_s": 0.25,
+      "start_gap_mm": 62.59104530937631,
+      "end_gap_mm": 32.67475785253724,
+      "travel_mm": 29.999999329447746,
+      "lower_bound_mm": 32.632900916232906
+    },
+    {
+      "node": "pin-00-0",
+      "start_s": 0.25,
+      "end_s": 0.5,
+      "start_gap_mm": 32.67475785253724,
+      "end_gap_mm": 32.67475785253724,
+      "travel_mm": 0.0,
+      "lower_bound_mm": 32.67475685253724
+    },
+    {
+      "node": "pin-00-0",
+      "start_s": 0.5,
+      "end_s": 0.75,
+      "start_gap_mm": 32.67475785253724,
+      "end_gap_mm": 62.59104530937631,
+      "travel_mm": 29.999999329447746,
+      "lower_bound_mm": 32.632900916232906
+    },
+    {
+      "node": "pin-00-0",
+      "start_s": 0.75,
+      "end_s": 1.0,
+      "start_gap_mm": 62.59104530937631,
+      "end_gap_mm": 62.59104530937631,
+      "travel_mm": 0.0,
+      "lower_bound_mm": 62.591044309376315
+    },
+    {
+      "node": "pin-01-0",
+      "start_s": 0.0,
+      "end_s": 0.25,
+      "start_gap_mm": 73.27573648717363,
+      "end_gap_mm": 73.27573648717363,
+      "travel_mm": 0.0,
+      "lower_bound_mm": 73.27573548717363
+    },
+    {
+      "node": "pin-01-0",
+      "start_s": 0.25,
+      "end_s": 0.5,
+      "start_gap_mm": 73.27573648717363,
+      "end_gap_mm": 49.45433009473955,
+      "travel_mm": 29.999999329447746,
+      "lower_bound_mm": 46.36503262623272
+    },
+    {
+      "node": "pin-01-0",
+      "start_s": 0.5,
+      "end_s": 0.75,
+      "start_gap_mm": 49.45433009473955,
+      "end_gap_mm": 49.45433009473955,
+      "travel_mm": 0.0,
+      "lower_bound_mm": 49.45432909473955
+    },
+    {
+      "node": "pin-01-0",
+      "start_s": 0.75,
+      "end_s": 1.0,
+      "start_gap_mm": 49.45433009473955,
+      "end_gap_mm": 73.27573648717363,
+      "travel_mm": 29.999999329447746,
+      "lower_bound_mm": 46.36503262623272
+    }
+  ],
+  "minimum_lower_bound_mm": 32.632900916232906,
+  "scope": "Conservative surface-distance bound for fixed screen and piecewise linear root translations over 0\u20131 s. Zero is inconclusive. No solid containment, deformation, other pairs or physical contact is certified."
+}

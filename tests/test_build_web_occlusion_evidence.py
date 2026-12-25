@@ -66,3 +66,12 @@ def test_clearance_is_optional_and_bound_to_same_assets(monkeypatch):
     clearance["supplied_sha256"] = "c"*64
     with pytest.raises(ValueError, match="Clearance measurement"):
         packet(b"synthetic", include_clearance=True)
+
+
+def test_sweep_packet_rejects_mismatched_assets(monkeypatch):
+    monkeypatch.setattr("scripts.build_web_occlusion_evidence.compare",
+                        lambda blob:dict(source_sha256="a"*64,supplied_sha256="b"*64,rows=[]))
+    monkeypatch.setattr("scripts.bound_web_screen_sweep.bound",
+                        lambda blob:dict(status="bounded",source_sha256="a"*64,supplied_sha256="c"*64))
+    with pytest.raises(ValueError, match="Sweep measurement"):
+        packet(b"synthetic", include_sweep=True)

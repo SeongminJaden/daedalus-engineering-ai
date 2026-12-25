@@ -56,7 +56,7 @@ def diagnose(blob, measurement):
                       "screen; matching bounds do not prove matching surfaces or identify cause.")
 
 
-def packet(blob, include_diagnostics=False, include_clearance=False):
+def packet(blob, include_diagnostics=False, include_clearance=False, include_sweep=False):
     result = compare(blob)
     report = dict(schema="daedalus.web_occlusion_evidence.v1",
                   input_sha256=result["source_sha256"], supplied_sha256=result["supplied_sha256"],
@@ -73,6 +73,14 @@ def packet(blob, include_diagnostics=False, include_clearance=False):
                 or clearance["supplied_sha256"] != result["supplied_sha256"]):
             raise ValueError("Clearance measurement does not match source or return")
         report["screen_clearance"] = clearance
+    if include_sweep:
+        from scripts.bound_web_screen_sweep import bound
+        sweep = bound(blob)
+        if sweep.get("status") == "bounded":
+            if (sweep["source_sha256"] != result["source_sha256"]
+                    or sweep["supplied_sha256"] != result["supplied_sha256"]):
+                raise ValueError("Sweep measurement does not match source or return")
+        report["screen_sweep"] = sweep
     return report
 
 
@@ -81,5 +89,6 @@ if __name__ == "__main__":
     p.add_argument("candidate", type=Path)
     p.add_argument("--diagnose", action="store_true", help="Compare named screen bounds and pin motion")
     p.add_argument("--clearance", action="store_true", help="Measure sampled screen-to-pin surface gaps")
+    p.add_argument("--sweep", action="store_true", help="Bound clearance between linear keyframes")
     args = p.parse_args()
-    print(json.dumps(packet(args.candidate.read_bytes(), args.diagnose, args.clearance), indent=2, allow_nan=False))
+    print(json.dumps(packet(args.candidate.read_bytes(), args.diagnose, args.clearance, args.sweep), indent=2, allow_nan=False))

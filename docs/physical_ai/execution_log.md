@@ -21570,3 +21570,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Compared direct and guarded force feedback at two wall masses. Both met the 0.75 N request. At 2 N, direct peaks were 2.3620 and 2.3640 N. Guarded peaks were 1.4380 and 1.4394 N, with the original requests unmet. A high-speed control still tripped. This is a fixed-posture scalar simulation. Three tests passed. SHA-256 `5496b66401982824866bc70a019e9f290b9cf65bd3476ba03972dfbdcfa5c63d`.
 - Added optional hash-bound screen clearance to the WEB occlusion packet and corrected integer RGB tolerance handling for all APP stress CLI cases. Nineteen focused tests passed across the three changes. No service return was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Force latency and swept screen bounds
+
+- On the fixed-posture scalar contact model, the 5 ms guarded overload peaked at 1.5290 and 1.5304 N, exceeding the 1.5 N cap before the delayed latch. At 2 ms the peaks were 1.4718 and 1.4732 N. Both walls met the nominal request at all three delays. Three tests passed. SHA-256 `9f9b48be39df0437b5f8c0bbb9a6cf0917a5b83bbb4bda56f6643e2aca4e07d7`.
+- Added a conservative interval bound for the screened WEB source. The minimum bound over eight pin intervals is 32.633 mm under rigid linear translation and a fixed screen. A zero bound is inconclusive. The optional WEB packet binds the sweep to the same assets.
+- Added optional source-bound spatial texture diagnostics to APP stress packets. The identity and mismatched-hash controls passed. No APP return was evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

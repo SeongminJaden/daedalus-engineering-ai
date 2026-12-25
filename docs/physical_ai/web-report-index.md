@@ -734,3 +734,15 @@ The occlusion packet accepts `--clearance` to include the sampled screen-to-pin 
 ```sh
 .venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --diagnose --clearance
 ```
+
+The [sweep bound](web-screen-sweep-bound-v1.json) uses endpoint distances and
+linear translation travel to bound surface clearance between pin keyframes.
+The synthetic source has a minimum lower bound of 32.633 mm. The method
+requires a fixed screen and rigid, piecewise-linear root translations. A zero
+bound is inconclusive. It does not establish solid containment or clearance
+for other pairs.
+
+```sh
+.venv/bin/python -m scripts.bound_web_screen_sweep
+.venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --sweep
+```

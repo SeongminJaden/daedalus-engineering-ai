@@ -30,19 +30,37 @@ CASES = {
 }
 
 
-def packet(case, blob, tolerance):
+STRESS_SOURCES = {
+    "stress-base": "surface-128-512.glb",
+    "stress-mesh": "surface-768-512.glb",
+    "stress-texture": "surface-128-4096.glb",
+    "stress-combined": "surface-768-4096.glb",
+}
+
+
+def packet(case, blob, tolerance, texture_registration=False):
     if case not in CASES:
         raise ValueError("Unknown APP case")
     compare, unit = CASES[case]
     if unit == "encoded_rgb_levels":
         if type(tolerance) is not int or not 0 <= tolerance <= 255:
             raise ValueError("Color tolerance must be an integer RGB level in 0–255")
+    if texture_registration and case not in STRESS_SOURCES:
+        raise ValueError("Texture registration requires a stress case")
     result = compare(blob, tolerance)
-    return dict(schema="daedalus.app_return_evidence.v1", case_id=case,
+    report = dict(schema="daedalus.app_return_evidence.v1", case_id=case,
                 tolerance_unit=unit, tolerance=tolerance,
                 supplied_sha256=hashlib.sha256(blob).hexdigest(), supplied_bytes=len(blob),
                 measurement=result, service_provenance=None, elapsed_seconds=None, credit_debit=None,
                 scope="Local file measurements only. Host approval, build, preset and service receipt remain unverified.")
+    if texture_registration:
+        from scripts.audit_app_stress_texture import compare as compare_registration
+        registration = compare_registration(STRESS_SOURCES[case], blob, tolerance)
+        if (registration["source_sha256"] != result["source_sha256"]
+                or registration["supplied_sha256"] != report["supplied_sha256"]):
+            raise ValueError("Texture registration does not match packet assets")
+        report["texture_registration"] = registration
+    return report
 
 
 def cli_tolerance(case, value):
@@ -58,9 +76,11 @@ if __name__ == "__main__":
     p.add_argument("case", choices=CASES)
     p.add_argument("candidate", type=Path)
     p.add_argument("--tolerance", required=True, type=float)
+    p.add_argument("--texture-registration", action="store_true",
+                   help="Add a spatial UV and RGB screen for stress cases")
     args = p.parse_args()
     try:
         tol = cli_tolerance(args.case, args.tolerance)
     except ValueError as exc:
         p.error(str(exc))
-    print(json.dumps(packet(args.case, args.candidate.read_bytes(), tol), indent=2, allow_nan=False))
+    print(json.dumps(packet(args.case, args.candidate.read_bytes(), tol, args.texture_registration), indent=2, allow_nan=False))

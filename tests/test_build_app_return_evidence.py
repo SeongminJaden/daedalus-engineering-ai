@@ -30,3 +30,21 @@ def test_cli_rgb_tolerance_matches_comparator_contract(case):
 def test_section_tolerance_preserves_fraction():
     from scripts.build_app_return_evidence import cli_tolerance
     assert cli_tolerance("louver", .25) == .25
+
+
+def test_stress_registration_is_optional_and_source_bound(monkeypatch):
+    from scripts.build_app_return_evidence import CASES
+    from scripts.audit_app_stress_texture import reference, digest
+
+    blob = reference("surface-128-512.glb")
+    sha = digest(blob)
+    monkeypatch.setitem(CASES, "stress-base",
+                        (lambda blob, tol: dict(source_sha256=sha, supplied_sha256=sha), "encoded_rgb_levels"))
+    result = packet("stress-base", blob, 2, texture_registration=True)
+    assert result["texture_registration"]["max_rgb_error"] == 0
+    monkeypatch.setattr("scripts.audit_app_stress_texture.compare",
+                        lambda *args:dict(source_sha256="a"*64, supplied_sha256=sha))
+    with pytest.raises(ValueError, match="does not match"):
+        packet("stress-base", blob, 2, texture_registration=True)
+    with pytest.raises(ValueError, match="stress case"):
+        packet("color", blob, 2, texture_registration=True)
