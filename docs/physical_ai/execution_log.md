@@ -21340,3 +21340,16 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three route-choice tests passed. Output digest `6da483e156831af0fa165efa71afc2647c9153aa8056543030163ae65db0c0a0`. Neither design met the original 1.40 s deadline.
 - Prepared a high-detail workcell with two staggered pin translation tracks. Three source tests passed. No service output or independent Blender playback was obtained.
 - Reviewed public cloud offer conditions. No promotion application, billing activation or provisioning was performed. WEB remains at the sign-in boundary and no new organizer correspondence was found. No upload or charge was started.
+
+## 2026-12-25 — High-detail motion return audit
+
+- Added a local comparator for the two staggered root translations in the registered workcell. It checks named correspondence and compares supported linear tracks at all key-time boundaries.
+- The source matches itself exactly. The frozen control differs by 30 mm on each track. Renamed targets remain unresolved and multiple clips are rejected. Three focused tests passed.
+- No returned WEB or APP asset was evaluated. Playback, geometry, contact and hardware remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Fixed-design cross-task coverage
+
+- Bound the same short 3.5 mm design and frozen radial policy across arch, shelf and vertical sources. Five task identities yield seven protocol records. Two arch origins passed, three direct queries abstained, and the two vertical subgoal routes had different outcomes.
+- Placement 01 completed in 7.50 s. Placement 02 failed its third stress gate and retained three blocked successors. The 4 mm design is excluded from this comparison.
+- Three coverage tests passed, including design substitution, split leakage and duplicate placement checks. Output digest `b5f640f6996b344367af9bc85a092126b2a99f1109ee8e7d958ac48b9a11a6ac`.
+- Three motion-return audit tests passed against local synthetic controls. Refreshed organizer correspondence showed no matches. WEB sign-in, live quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.

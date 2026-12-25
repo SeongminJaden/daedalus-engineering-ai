@@ -567,3 +567,7 @@ The [paired bore source audit](complex-workcell-bore-resolution.md) measures all
 ## Staggered motion source control — 25 December 2026
 
 The [high-detail motion case](complex-workcell-motion.md) adds staggered translations to two pins in the registered 002 scene. The source manifest records the hashes and sampled tracks. Three local tests passed. No WEB job was submitted. Check the operation contract and live quote before any future run.
+
+## Local motion return audit — 25 December 2026
+
+The [motion audit](complex-workcell-motion.md#local-return-audit) compares named root translations in a locally supplied GLB with the high-detail source. The frozen control differs by 30 mm on each track. Three tests passed. The audit rejects ambiguous clips and leaves renamed targets unresolved. No service return was evaluated.
