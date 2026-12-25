@@ -24,3 +24,11 @@ def test_shift_and_invalid_limit():
     assert all(r["status"] == "outside_screen" for r in result["sections"])
     with pytest.raises(ValueError):
         compare(blob, float("nan"))
+
+
+def test_crossing_strand_requires_correspondence_review():
+    scene = trimesh.load_scene(io.BytesIO(source_bytes()), file_type="glb", process=False)
+    scene.geometry["cable-bundle-0000"].apply_translation([0, .010, 0])
+    result = compare(scene.export(file_type="glb"), .1)
+    assert all(r["supplied"]["count"] == 16 and r["status"] == "review_correspondence"
+               and r["max_error_mm"] is None for r in result["sections"])

@@ -79,6 +79,8 @@ The [interval clearance bound](docs/physical_ai/radial-vertical-wall-interval-cl
 The [section comparison](docs/physical_ai/rivet-aspect-choice.md) evaluates three forearm shapes at equal mass on matched stationary postures. The 40 × 80 mm section had the lowest peak stress. The reused loaded rivet route still exceeded the design budget.
 
 The [drive selection study](docs/physical_ai/cube-drive-selection.md) selects the lighter AK80 with the adapted policy on reused faceplate evidence. It passes the recorded tooling-ball task under the registered limits and fails tighter torque or stress budgets.
+The [paired drive dataset](docs/physical_ai/cube-drive-dataset.md) preserves eight synthetic episodes, five budget decisions and blocked marks with source lineage. The evaluation task was previously observed.
+
 
 The [cube execution study](docs/physical_ai/cube-faceplate-execution.md) completed four reused faceplate marks with the adapter, versus zero with the frozen baseline. Both policies passed the fresh tooling-ball task using identical commands.
 

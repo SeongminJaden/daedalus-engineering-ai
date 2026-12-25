@@ -10,6 +10,7 @@ import numpy as np
 import trimesh
 
 from scripts.plan_app_input_controls import ROOT, read_pinned
+from scripts.compare_app_bin_aisles import registered_bounds
 
 PLANES = (.15, .30, .45)
 
@@ -62,15 +63,32 @@ def compare(output, tolerance_mm):
     for ref, got in zip(sections(source), sections(output), strict=True):
         paired = ref["count"] == got["count"] and ref["count"] > 0
         error = None
+        aligned = None
         if paired:
-            error = 1000 * max(float(np.max(np.abs(np.asarray(ref[k])-got[k])))
-                               for k in ("centers_yz_m", "widths_yz_m", "projected_y_gaps_m"))
+            def bounds(row):
+                centers = np.asarray(row["centers_yz_m"])
+                half = np.asarray(row["widths_yz_m"]) / 2
+                return np.stack((centers - half, centers + half), axis=1)
+
+            aligned = registered_bounds(bounds(ref), bounds(got))
+            if aligned is not None:
+                centers = aligned.mean(axis=1)
+                widths = aligned[:, 1] - aligned[:, 0]
+                gaps = np.diff(centers[:, 0]) - (widths[1:, 0] + widths[:-1, 0]) / 2
+                error = 1000 * max(float(np.max(np.abs(np.asarray(ref[k])-value)))
+                                   for k, value in (("centers_yz_m", centers),
+                                                    ("widths_yz_m", widths),
+                                                    ("projected_y_gaps_m", gaps)))
+                if error < 1e-12:  # Roundoff from reconstructing bounds.
+                    error = 0.
         rows.append(dict(source=ref, supplied=got, max_error_mm=error,
                          status="review_count" if not paired else
+                                "review_correspondence" if aligned is None else
                                 "within_screen" if error <= tolerance_mm else "outside_screen"))
     return dict(schema="daedalus.app_cable_sections.v1", source_sha256=digest(source),
                 supplied_sha256=digest(output), tolerance_mm=tolerance_mm, sections=rows,
-                scope="Per-node projected section bounds in a shared world frame. Spatial order only; "
+                scope="Projected section bounds registered by center within half the source spacing. "
+                      "Spatial correspondence only; "
                       "merged nodes and full strand identity require review.")
 
 

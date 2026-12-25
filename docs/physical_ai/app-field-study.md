@@ -1411,3 +1411,7 @@ Optional spatial registration now also blocks completion when paired probes are 
 The [local bin controls](app-bin-access-controls-v1.json) distinguish a missing bin from a 2 mm displacement. Section bounds now use one-to-one center assignment and reject shifts at or beyond half the minimum source spacing. Sorting alone could mispair a shifted bin and report a spurious 2,600 mm error. Geometric correspondence does not establish semantic identity or a collision-free path.
 
 The [bin corridor control](../../scripts/audit_app_bin_access_controls.py) fixes a path between two source bins. A 4.5 mm radius tool passes the 5 mm source envelope distance and fails the 3 mm distance after a 2 mm bin shift. Missing bins remain unresolved. This is a conservative 2D bounds screen, not path planning or an APP result.
+
+### Cable section correspondence
+
+The local cable comparator now registers section bounds by center with a half-source-spacing guard. A 10 mm displacement of one of 16 strands requires correspondence review instead of reporting an ambiguous sorted error. This is a local projected-section control, not an APP result or a strand-identity certificate.

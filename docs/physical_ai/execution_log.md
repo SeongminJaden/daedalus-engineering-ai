@@ -21702,3 +21702,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - WEB local timeline samples nine poses. Fully lifted pins have a 4 mm minimum sampled vertex distance to fixed surfaces; half-lift and held-at-initial samples have zero. Eleven focused WEB and APP tests passed. No continuous collision or service result was assessed.
 - APP local corridor control passes a 4.5 mm radius at a 5 mm source envelope distance and fails at 3 mm after a 2 mm shift. Missing-bin correspondence remains unresolved.
 - The public guide and download page could not be refreshed through the web tool; the last verified guide remains the previous observation. No authenticated job, upload, charge or cloud action was initiated.
+
+## 2026-12-26 KST — Paired decision dataset and cable correspondence
+
+- The [paired dataset](cube-drive-dataset.md) exports eight drive–policy episodes and five decisions, retaining 16 required marks, 12 observed records and eight unique physical execution keys. Four marks remain unexecuted. The previously observed evaluation shares commissioning starts. No new simulation, fitting or hardware measurement. Nine dataset tests passed, including rejection of fabricated outcomes and split substitution. SHA-256 `2354f7fdfbfced6869cc493c89028b1ca21262502822d22914322ab243c1ae6d`.
+- APP cable section comparison now requires spatial correspondence within half the source spacing. A 10 mm shift of one strand triggers review at all three sections. WEB proximity timeline and APP bin/cable controls passed in the focused suite of 20 tests. These are local controls, not service outputs.
+- WEB authentication was previously expired and live balance and APP host approval remain unverified. Public guide refresh was unavailable in the previous check. No upload, charge, cloud action or APP run was initiated.

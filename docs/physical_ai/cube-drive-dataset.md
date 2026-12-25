@@ -1,0 +1,11 @@
+# Paired drive and policy decision dataset
+
+The versioned JSON package contains eight episode input/output pairs and five budget decisions. Each episode fixes the arm, shoulder drive and ideal rotor inertia, policy digest, task and goal order, load, clocks, release state, commissioning trace digests and model limits. Both required marks appear in the output. Their status, observed peaks, physical checks and trace identity come from the pinned selector. Unexecuted marks keep null demand and gate values.
+
+The four faceplate candidates are selection-development examples. The four tooling-ball candidates are separate, previously observed evaluation examples. Each task forms its own group. Both groups intentionally share each drive’s commissioning release; they do not represent independent starts. Training use is excluded. The package contains synthetic simulation evidence and no hardware measurements.
+
+Every scenario references the same four development episode IDs. Its outputs retain every candidate score, the chosen development ID and the matched evaluation ID and score. The 3.20 N·m scenario has no chosen candidate and therefore no evaluation reference. Faceplate baseline abstentions and blocked successors account for four unexecuted marks. Across all eight episodes there are 16 required marks, 12 observed mark records and eight distinct execution keys. On tooling balls both policy modes shared the same physical run for each drive and mark. Use execution keys for counting physical simulations, and episode IDs for counting policy comparisons.
+
+IDs are content-addressed from versioned input identities. The validator rebuilds the reference package from both pinned archives and compares canonical JSON, including types, ordering, role and references. This rejects source or metric tampering, missing or duplicate rows, reassigned evaluation examples and fabricated outcomes. It regenerates neither policy nor motion.
+
+Generate with `.venv/bin/python -m projects.manipulator.embodiment_cube_drive_dataset`. Validate a saved file with `.venv/bin/python -m projects.manipulator.embodiment_cube_drive_dataset --validate docs/physical_ai/embodiment-cube-drive-dataset-v1.json`. Run the regressions with `.venv/bin/python -m pytest -q tests/test_embodiment_cube_drive_dataset.py`.
