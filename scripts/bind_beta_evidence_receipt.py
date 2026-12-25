@@ -42,6 +42,20 @@ def bind(packet, receipt, expected_input_sha256, track):
             raise ValueError("Packet input hash mismatch")
     if sha(receipt.get("output_sha256")) != sha(packet.get("supplied_sha256")):
         raise ValueError("Output hash mismatch")
+    if packet["schema"] == "daedalus.web_motion_evidence.v1":
+        from scripts.prepare_complex_workcell_motion import SHA
+
+        if sha(packet.get("source_motion_sha256")) != expected_input_sha256:
+            raise ValueError("Motion source hash mismatch")
+        if sha(packet.get("source_geometry_sha256")) != SHA:
+            raise ValueError("Motion geometry hash mismatch")
+        visibility = packet.get("lift_visibility")
+        if visibility is not None:
+            if not isinstance(visibility, dict):
+                raise ValueError("Invalid lift_visibility")
+            if (sha(visibility.get("source_sha256")) != expected_input_sha256
+                    or sha(visibility.get("candidate_sha256")) != packet["supplied_sha256"]):
+                raise ValueError("Lift visibility source or output hash mismatch")
     if packet["schema"] in {"daedalus.app_return_evidence.v1", "daedalus.web_occlusion_evidence.v1"}:
         measurement = packet.get("measurement")
         if not isinstance(measurement, dict):
@@ -63,7 +77,7 @@ def bind(packet, receipt, expected_input_sha256, track):
     if isinstance(packet.get("measurement"), dict) and packet["measurement"].get("status") in unresolved:
         blockers.append("local_measurement_unresolved")
     for field in ("screen_clearance", "screen_sweep", "connectivity", "temporal_visibility",
-                  "scene_bounds", "texture_registration"):
+                  "scene_bounds", "texture_registration", "lift_visibility"):
         value = packet.get(field)
         if isinstance(value, dict) and value.get("status") in unresolved:
             blockers.append("local_" + field + "_unresolved")

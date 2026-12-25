@@ -21622,3 +21622,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both walls reached either tab independently. In both orders, the frozen policy abstained at the second stop from the achieved state. Each order passed 1/2 stops. Second-leg mechanical feasibility is unassessed. Three tests passed, including exact regeneration. Archive SHA-256 `f2622055183488016827bbfb1843fcf24334fd093ed655c93a611a60c760c8da`.
 - The official APP download page lists exclusive polygon and texture limits. Local preflight now records counts from the pinned input and rechecks those limits. The public page lists R580 in the recommendation card and R620 as ideal in the detailed table.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matching messages. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-25 — Training-only handoff composition
+
+- Both walls and both policies passed the two ordered guide-plate marks. Second-mark errors were 0.982 and 0.988 mm. The 12 composed training examples were midpoints of existing vertices and added no support or issued commands. Three tests passed, including exact regeneration. Archive SHA-256 `5154fb5788e8262060e983145c620c0991391db42706fa61a0d39f5b7393fe04`. No hardware measurement.
+- WEB motion receipt binding now checks the animated source, pinned base geometry and optional visibility hashes. WEB displayed Sign In and the refreshed organizer search returned no matches. No upload, charge, cloud action or APP run was initiated.

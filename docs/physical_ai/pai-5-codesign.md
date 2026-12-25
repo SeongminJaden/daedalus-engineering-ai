@@ -1025,3 +1025,7 @@ The [shim-tab study](shim-tab-transfer.md) evaluates two predeclared Cartesian t
 ### Ordered shim-tab inspection
 
 The [ordered study](shim-tab-order.md) carries the achieved state between two stops in both orders. Each wall passed the first stop and abstained at the second because the request fell outside frozen policy support. The independent-site passes do not establish ordered mission success. No second-leg mechanical outcome or hardware measurement is available.
+
+### Training-only handoff composition
+
+The [composition study](handoff-composition.md) compares the frozen policy with a training-only linear augmentation on a new ordered guide-plate task. Both walls passed both marks. The 12 new examples were midpoints of existing support vertices and added no issued commands. These are simulated results.

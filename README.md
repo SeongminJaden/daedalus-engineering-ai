@@ -108,6 +108,8 @@ The [prescribed motion study](docs/physical_ai/tcp-contact-motion.md) adds rigid
 
 The [duration decision](docs/physical_ai/tcp-contact-duration.md) selects 25 ms from three tested schedules. Both walls pass the sampled shoulder, force and travel screens. Other actuator ratings remain unassessed.
 
+The [handoff composition study](docs/physical_ai/handoff-composition.md) tests ordered guide-plate inspection. Both designs passed both marks in simulation. Twelve composed training examples added no policy support or successful commands.
+
 The [shim-tab order study](docs/physical_ai/shim-tab-order.md) tests both inspection orders without resetting the arm. Both walls passed the first stop and abstained at the second. Mechanical feasibility of the second stop remains unknown.
 
 The [shim-tab transfer study](docs/physical_ai/shim-tab-transfer.md) evaluates two independently authored targets with frozen policies on both wall designs. Both reached both targets within 1 mm in simulation. The thicker wall reduced sampled stress while increasing requested torque.

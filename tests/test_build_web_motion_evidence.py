@@ -1,4 +1,5 @@
 from scripts.build_web_motion_evidence import packet
+from scripts.bind_beta_evidence_receipt import bind
 from scripts.prepare_complex_workcell_motion import build
 
 
@@ -9,6 +10,11 @@ def test_source_and_frozen_controls_separate_motion_from_geometry():
     assert all(r["status"] == "within_screen" for r in good["bore_sections"])
     assert not good["topology"]["missing_nodes"]
     assert good["pin_timing"]["second_minus_first_start_s"] == .25
+    receipt = dict(schema="daedalus.beta_run_receipt.v1", track="web", run_id="local-test",
+                   input_sha256=good["source_motion_sha256"], output_sha256=good["supplied_sha256"],
+                   status="completed", build="local", preset="identity", receipt_reference="synthetic",
+                   elapsed_seconds=1, quoted_credits=0, posted_debit=0)
+    assert bind(good, receipt, receipt["input_sha256"], "web")["status"] == "fields_match"
     bad = packet(frozen, .1, 1.)
     assert bad["pin_timing"]["overlap_s"] == 0
     assert all(not t["within_screen"] for t in bad["tracks"].values())

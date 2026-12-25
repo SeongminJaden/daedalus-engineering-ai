@@ -30,6 +30,7 @@ establish a successful product test.
 
 For APP return and WEB occlusion packets, the binding also checks the source
 and return hashes inside the primary measurement and resolved optional
-measurements. This prevents a measurement from a different pair of assets
-being attached to an otherwise matching receipt. WEB motion packets use a
-different measurement layout and do not receive this nested hash check.
+measurements. WEB motion packets bind the animated input, pinned base geometry
+and optional lift-visibility measurement to the same receipt. This prevents a
+measurement from a different pair of assets being attached to an otherwise
+matching receipt.

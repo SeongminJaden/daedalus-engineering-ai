@@ -796,3 +796,5 @@ No upload or run is performed.
 .venv/bin/python -m scripts.prepare_web_single_case --output-dir NEW_WEB_DIRECTORY
 .venv/bin/python -m scripts.prepare_web_single_case --verify-dir NEW_WEB_DIRECTORY
 ```
+
+The [receipt binding](beta-evidence-binding.md) now checks the WEB motion input, base geometry and optional visibility hashes. The check was exercised with synthetic identity and mismatched receipts. No new WEB service result was obtained.
