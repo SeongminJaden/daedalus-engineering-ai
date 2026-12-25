@@ -1320,3 +1320,8 @@ The spatial report groups above-tolerance probes by four-neighbor adjacency
 and records each group's sampled XY bounds and maximum RGB error. These
 bounds describe grid observations and do not establish a continuous defect
 region. Use the signed image and mapping terms to investigate each group.
+
+The spatial screen also reports sampled height-error groups using an
+illustrative 0.1 mm threshold. The standalone command accepts
+`--height-tolerance-mm` to set the threshold. A vertical shift control
+can produce a height finding even when the RGB screen passes.

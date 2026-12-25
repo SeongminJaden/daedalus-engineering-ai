@@ -43,8 +43,14 @@ def bind(packet, receipt, expected_input_sha256, track):
     if sha(receipt.get("output_sha256")) != sha(packet.get("supplied_sha256")):
         raise ValueError("Output hash mismatch")
     blockers = []
-    if isinstance(packet.get("measurement"), dict) and packet["measurement"].get("status") == "unresolved":
+    unresolved = {"unresolved", "review_incomplete"}
+    if isinstance(packet.get("measurement"), dict) and packet["measurement"].get("status") in unresolved:
         blockers.append("local_measurement_unresolved")
+    for field in ("screen_clearance", "screen_sweep", "connectivity", "temporal_visibility",
+                  "scene_bounds", "texture_registration"):
+        value = packet.get(field)
+        if isinstance(value, dict) and value.get("status") in unresolved:
+            blockers.append("local_" + field + "_unresolved")
     if receipt.get("status") != "completed":
         blockers.append("completion_unverified")
     for field in ("build", "preset", "receipt_reference"):

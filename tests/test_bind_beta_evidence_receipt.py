@@ -37,3 +37,17 @@ def test_incomplete_and_over_quote_require_review():
     r["posted_debit"] = "NaN"
     with pytest.raises(ValueError):
         bind(p, r, "a" * 64, "web")
+
+
+def test_optional_unresolved_measurements_block_field_match():
+    from scripts.bind_beta_evidence_receipt import bind
+
+    a,b = "a"*64,"b"*64
+    packet = dict(schema="daedalus.web_occlusion_evidence.v1",input_sha256=a,supplied_sha256=b,
+                  measurement=dict(status="measured"),screen_sweep=dict(status="unresolved"))
+    receipt = dict(schema="daedalus.beta_run_receipt.v1",track="web",run_id="test",
+                   input_sha256=a,output_sha256=b,status="completed",build="test",preset="test",
+                   receipt_reference="test",elapsed_seconds=1,quoted_credits=0,posted_debit=0)
+    result = bind(packet,receipt,a,"web")
+    assert result["status"] == "review_required"
+    assert "local_screen_sweep_unresolved" in result["blockers"]

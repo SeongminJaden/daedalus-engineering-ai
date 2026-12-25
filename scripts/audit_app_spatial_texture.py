@@ -30,12 +30,12 @@ def spatial_samples(blob, *, with_image=False):
     return (rows, image) if with_image else rows
 
 
-def hotspots(rows, tolerance):
+def hotspots(rows, tolerance, metric="max_rgb_error"):
     """Group adjacent failing grid probes without inferring a continuous region."""
     xs = sorted({r["x"] for r in rows})
     ys = sorted({r["y"] for r in rows})
     xi, yi = {x:i for i,x in enumerate(xs)}, {y:i for i,y in enumerate(ys)}
-    bad = {(xi[r["x"]],yi[r["y"]]):r for r in rows if r.get("max_rgb_error", -1) > tolerance}
+    bad = {(xi[r["x"]],yi[r["y"]]):r for r in rows if r.get(metric, -1) > tolerance}
     groups = []
     while bad:
         stack = [min(bad)]
@@ -50,11 +50,13 @@ def hotspots(rows, tolerance):
             stack.extend(((x-1,y),(x+1,y),(x,y-1),(x,y+1)))
         groups.append(dict(probes=len(group), x_range_m=[min(r["x"] for r in group),max(r["x"] for r in group)],
                            y_range_m=[min(r["y"] for r in group),max(r["y"] for r in group)],
-                           max_rgb_error=max(r["max_rgb_error"] for r in group)))
-    return sorted(groups, key=lambda r:(-r["probes"],-r["max_rgb_error"],r["x_range_m"],r["y_range_m"]))
+                           **{metric:max(r[metric] for r in group)}))
+    return sorted(groups, key=lambda r:(-r["probes"],-r[metric],r["x_range_m"],r["y_range_m"]))
 
 
-def compare(name, candidate, tolerance):
+def compare(name, candidate, tolerance, height_tolerance_mm=.1):
+    if not np.isfinite(height_tolerance_mm) or height_tolerance_mm < 0:
+        raise ValueError("Expected finite nonnegative height tolerance")
     if type(tolerance) is not int or not 0 <= tolerance <= 255:
         raise ValueError("Expected integer RGB tolerance in 0–255")
     source = reference(name)
@@ -71,7 +73,8 @@ def compare(name, candidate, tolerance):
             image_at_source_uv = sample(supplied_image, np.asarray([a["uv"]]))[0]
             image_delta = image_at_source_uv - np.asarray(a["rgb"])
             mapping_delta = np.asarray(b["rgb"]) - image_at_source_uv
-            row.update(height_delta_mm=(b["height_m"]-a["height_m"])*1000,
+            height_delta = (b["height_m"]-a["height_m"])*1000
+            row.update(height_delta_mm=height_delta,height_abs_error_mm=abs(height_delta),
                        uv_error=float(np.linalg.norm(np.subtract(b["uv"],a["uv"]))),
                        image_delta_rgb=image_delta.tolist(), mapping_delta_rgb=mapping_delta.tolist(),
                        max_rgb_error=float(np.max(np.abs(np.subtract(b["rgb"],a["rgb"])))))
@@ -86,6 +89,8 @@ def compare(name, candidate, tolerance):
                 max_mapping_delta=max((float(np.max(np.abs(r["mapping_delta_rgb"]))) for r in paired),default=None),
                 probes_above_rgb_tolerance=sum(r["max_rgb_error"]>tolerance for r in paired),
                 rgb_hotspots=hotspots(rows,tolerance),
+                height_tolerance_mm=height_tolerance_mm,
+                height_hotspots=hotspots(rows,height_tolerance_mm,"height_abs_error_mm"),
                 tolerance_rgb_levels=tolerance,rows=rows,
                 status="measured" if len(paired)==len(rows) else "review_incomplete",
                 scope="Barycentric UV and height on fixed XY probes, nearest encoded RGB texels. "
@@ -98,6 +103,8 @@ if __name__ == "__main__":
     p.add_argument("source_name")
     p.add_argument("candidate", type=Path)
     p.add_argument("--tolerance", type=int, required=True)
+    p.add_argument("--height-tolerance-mm", type=float, default=.1,
+                   help="Illustrative threshold for sampled height hotspots")
     args = p.parse_args()
-    print(json.dumps(compare(args.source_name,args.candidate.read_bytes(),args.tolerance),
+    print(json.dumps(compare(args.source_name,args.candidate.read_bytes(),args.tolerance,args.height_tolerance_mm),
                      indent=2,allow_nan=False))

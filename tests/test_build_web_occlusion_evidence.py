@@ -93,3 +93,12 @@ def test_temporal_packet_rejects_mismatched_assets(monkeypatch):
                         lambda blob:dict(source_sha256="a"*64,supplied_sha256="c"*64))
     with pytest.raises(ValueError, match="Temporal measurement"):
         packet(b"synthetic", include_temporal=True)
+
+
+def test_scene_bounds_packet_rejects_mismatched_assets(monkeypatch):
+    monkeypatch.setattr("scripts.build_web_occlusion_evidence.compare",
+                        lambda blob:dict(source_sha256="a"*64,supplied_sha256="b"*64,rows=[]))
+    monkeypatch.setattr("scripts.audit_web_scene_bounds.compare",
+                        lambda blob:dict(source_sha256="a"*64,supplied_sha256="c"*64))
+    with pytest.raises(ValueError, match="Bounds measurement"):
+        packet(b"synthetic", include_bounds=True)

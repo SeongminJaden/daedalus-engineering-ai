@@ -23,3 +23,7 @@ account identifiers, receipts or the private budget.
 A fields-match result only checks consistency of supplied fields. Verify the
 source receipt and current account state independently. No live receipt is
 included in this example.
+
+Optional packet measurements with unresolved or incomplete status prevent a
+field match. A matching receipt still does not authenticate the receipt or
+establish a successful product test.

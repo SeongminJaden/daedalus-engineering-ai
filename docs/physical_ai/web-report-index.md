@@ -776,3 +776,12 @@ or rendered detection claim.
 .venv/bin/python -m scripts.audit_web_temporal_visibility --omission-control
 .venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --temporal
 ```
+
+The [scene bounds screen](../../scripts/audit_web_scene_bounds.py) compares
+named mesh nodes in the stored world frame. A synthetic 2 mm screen displacement
+is detected. Matching AABBs do not establish matching surfaces or animation.
+The optional packet check binds the bounds to the same source and return.
+
+```sh
+.venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --bounds
+```

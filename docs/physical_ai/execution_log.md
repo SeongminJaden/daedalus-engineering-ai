@@ -21598,3 +21598,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added a source-bound five-pose WEB visibility comparison. Omitting the screen exposed 25 elevated-view rays at 0.25 and 0.50 s. No additional rays were exposed at the other three samples.
 - APP spatial diagnostics now group failing grid probes into local regions for investigation. Synthetic controls were tested. No service return was evaluated.
 - WEB displayed Session Expired and Sign In. Refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Contact duration decision and scene bounds
+
+- Among 25, 50 and 100 ms schedules, 25 ms was the shortest tested passing both walls' sampled shoulder, force and travel limits. Peak shoulder demands at 25 ms were 5.1596 and 5.2958 N·m during acceleration. All candidates passed. No shorter duration or other actuator rating was assessed. Three tests passed. SHA-256 `8867b2520e5ceab760720f59b88ad0f3decc8bfd50a7e80c00f8f09cb26d19b6`.
+- Added world-space node bounds to WEB evidence. A 2 mm screen displacement was detected in a synthetic control.
+- APP spatial evidence now groups sampled height errors separately from RGB errors. Receipt binding blocks unresolved optional measurements.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

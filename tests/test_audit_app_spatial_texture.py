@@ -78,3 +78,21 @@ def test_hotspots_use_four_neighbor_adjacency_and_ignore_missing():
     assert [g["probes"] for g in groups] == [3,1]
     assert groups[0]["x_range_m"] == [0,1]
     assert groups[1]["max_rgb_error"] == 8
+
+
+def test_height_shift_is_detected_even_when_texture_matches():
+    import io
+    import trimesh
+    blob = reference("surface-128-512.glb")
+    scene = trimesh.load_scene(io.BytesIO(blob), file_type="glb", process=False)
+    mesh = next(iter(scene.geometry.values()))
+    vertices = mesh.vertices.copy()
+    vertices[:,2] += .001
+    mesh.vertices = vertices
+    result = compare("surface-128-512.glb",scene.export(file_type="glb"),2)
+    assert result["status"] == "measured"
+    assert result["max_height_delta_mm"] == pytest.approx(1,abs=1e-5)
+    assert result["height_hotspots"][0]["probes"] == 289
+    assert not result["rgb_hotspots"]
+    with pytest.raises(ValueError,match="height tolerance"):
+        compare("surface-128-512.glb",blob,2,float("nan"))
