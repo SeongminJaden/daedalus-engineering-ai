@@ -21162,3 +21162,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - This result covers one synthetic leg. Achieved commissioning, successors, continuous clearance and hardware remain unassessed.
 - Three focused tests passed, including byte-exact regeneration and FK checks. Archive SHA-256 `f7697fefd98fcf0054109f528b7d9abb61ba04389e263be41395dc800f5005ad`.
 - The refreshed organizer mail search showed no matching messages. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Second vertical leg with achieved handoff
+
+- Carried the selected first leg’s achieved joint position, nonzero velocity and terminal reference into the second leg. The initial first-leg rest state remains prescribed.
+- The frozen policy issued a command 0.097599 mm inside its radial support. Two of five IK candidates passed sampled connection checks; the carried-state seed was selected.
+- The second 40-tick leg passed at 2.50 s with 0.143132 mm error, 3.401862 N·m peak requested torque, 86.837110 kPa peak stress, 0.236372 µm peak deflection and 55.604230 mm minimum sampled gap. No clips or travel stops occurred.
+- Four successors remain unassessed. No achieved commissioning handoff, swept clearance or hardware evidence is available.
+- Three focused tests passed, including handoff continuity and byte-exact regeneration. Archive SHA-256 `21ac66f6fa4a211f8676b2bca194b681e494fddf572928d74041719117dd2963`.
+- The refreshed organizer mail search showed no matching messages. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
