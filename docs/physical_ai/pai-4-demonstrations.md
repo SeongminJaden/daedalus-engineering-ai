@@ -2592,3 +2592,7 @@ The [fourth vertical leg](radial-vertical-fourth-leg.md) passes at 5.00 s with 0
 ### Fifth vertical leg
 
 The [fifth vertical leg](radial-vertical-fifth-leg.md) passes at 6.25 s with 0.150 mm error, 89.821 kPa sampled stress and no clips. It carries the previous achieved state. One successor remains unassessed. Initial rest was prescribed and clearance was sampled at controller ticks.
+
+### Sixth vertical leg
+
+The [sixth vertical leg](radial-vertical-sixth-leg.md) reaches the final registered waypoint at 7.50 s with 0.148 mm error and no clips. Both waypoints pass on the revised clock for one placement. Initial rest was prescribed and clearance was sampled at controller ticks.

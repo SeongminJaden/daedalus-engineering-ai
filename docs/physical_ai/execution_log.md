@@ -21195,3 +21195,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - One successor remains unassessed. Initial rest was prescribed and clearance was checked at controller ticks. No commissioning or hardware evidence is established.
 - Three focused tests passed, including handoff continuity and byte-exact regeneration. Archive SHA-256 `3b3ccba29c7c5f437df23beef178cc8b9e850fbf10172695ae71db15e084bec9`.
 - The refreshed organizer mail search showed no matches. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Final vertical waypoint reached
+
+- Carried the fifth leg's achieved positions, velocities and reference into the sixth leg. The frozen radial request was 0.990384 mm inside support. Two sampled connections passed; the carried seed was selected.
+- The final 40-tick leg passed at 7.50 s with 0.147535 mm error, 3.487140 N·m peak requested torque, 90.841363 kPa sampled stress, 0.246982 µm displacement and 55.505770 mm minimum sampled gap. No clips or travel stops occurred.
+- Both registered waypoints were reached in this conditional six-leg simulation. The source final deadline was 1.40 s. Initial rest was prescribed; commissioning, continuous clearance, hardware and the second placement remain unverified.
+- Three focused tests passed, including handoff continuity and byte-exact regeneration. Archive SHA-256 `db3abad3530f0696cae8fa65474f854b66068058363ff90de8206aa6f0a217ad`.
+- The refreshed organizer mail search showed no matches and the issue page displayed Sign In. Current WEB replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
