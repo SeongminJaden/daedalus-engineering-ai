@@ -56,6 +56,13 @@ def bind(packet, receipt, expected_input_sha256, track):
             if (sha(capture.get("source_sha256")) != expected_input_sha256
                     or sha(capture.get("supplied_sha256")) != packet["supplied_sha256"]):
                 raise ValueError("Capture source or output hash mismatch")
+        adaptive = packet.get("adaptive_clearance")
+        if adaptive is not None:
+            if not isinstance(adaptive, dict):
+                raise ValueError("Invalid adaptive_clearance")
+            if (sha(adaptive.get("source_sha256")) != expected_input_sha256
+                    or sha(adaptive.get("supplied_sha256")) != packet["supplied_sha256"]):
+                raise ValueError("Adaptive clearance source or output hash mismatch")
         static_sweep = packet.get("static_sweep")
         if static_sweep is not None:
             if not isinstance(static_sweep, dict):
@@ -123,6 +130,8 @@ def bind(packet, receipt, expected_input_sha256, track):
         blockers.append("local_static_clearance_unresolved")
     if isinstance(packet.get("static_sweep"), dict) and packet["static_sweep"].get("status") != "bounded":
         blockers.append("local_static_sweep_unresolved")
+    if isinstance(packet.get("adaptive_clearance"), dict) and packet["adaptive_clearance"].get("status") != "measured":
+        blockers.append("local_adaptive_clearance_unresolved")
     if receipt.get("status") != "completed":
         blockers.append("completion_unverified")
     for field in ("build", "preset", "receipt_reference"):

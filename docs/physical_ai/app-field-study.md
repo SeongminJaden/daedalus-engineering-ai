@@ -1602,3 +1602,17 @@ Use `--texture-attribution` with the APP return packet to include the
 underlying spatial registration and attribution. The report is informational.
 Regenerate the control with
 `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.check_app_texture_attribution_control`.
+
+### Local finding drafts
+
+`scripts.draft_app_texture_issue` drafts one image or mapping finding from a
+source-bound APP evidence packet with registered spatial measurements. It
+recomputes attribution and rejects inconsistent hashes, missing findings and
+nonregistered RGB limits. The draft marks service provenance and reproduction
+as unverified. Add actual build, environment, settings and repeat frequency
+after an authorized service run. Keep automatic logs separate and submit only
+a verified issue manually.
+
+```sh
+.venv/bin/python -m scripts.draft_app_texture_issue PRIVATE_PACKET.json --mechanism mapping
+```

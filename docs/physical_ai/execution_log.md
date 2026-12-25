@@ -22072,3 +22072,26 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Thirty-two focused tests passed in 62.68 s, including timestep reproduction,
   static-sweep bounds, attribution controls and packet binding. The generated
   site matches the roadmap.
+
+## 2026-12-26 KST — Contact structural gate and adaptive evidence
+
+- The [contact structural screen](bayonet-contact-structure.md) evaluates
+  600 incoming/outgoing load cases on the refined AK10 trajectory. Peak
+  forearm root stress is 106.325 kPa, exceeding the 100 kPa limit in 552
+  cases. Peak deflection is 0.301911 µm against 0.5 µm. All 50 sampled
+  nonadjacent stock pairs have positive gaps, minimum 7.58448 mm. AK80
+  remains blocked. These are equivalent-static beam and sampled CAD results.
+  Archive SHA-256 `5101bb81b905be265fa567fd4945e500f3f9e1aa3ad4737c47cf07183ce44a10`.
+- The [WEB adaptive screen](web-adaptive-clearance-v1.json) uses 70 pin
+  evaluations. At the illustrative 0.5 mm threshold it classifies six
+  intervals above, two at or below and 60 unresolved at the depth limit.
+  The counts do not represent duration or prove a service defect.
+- The APP local draft generator binds one texture finding to its source
+  and output and requires manual verification of service behavior.
+- Separate WEB and Desktop guides were reviewed. The refreshed organizer
+  search returned no matches. The previously expired WEB session was not
+  retried. Live balance, job list and APP host approval remain unverified.
+  No upload, debit, cloud action or APP run was initiated.
+- Twenty-three focused tests passed in 21.99 s, including the structural
+  archive, adaptive interval bounds, draft rejection and receipt binding.
+  The generated site matches the roadmap.

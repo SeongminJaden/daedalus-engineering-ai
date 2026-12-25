@@ -994,3 +994,15 @@ inconclusive. The bounds exclude solid containment and other moving pairs.
 The optional `--static-sweep` field binds the comparison to a motion packet.
 For a finer local check use
 `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.bound_web_workcell_static_sweep RETURNED.glb --subdivisions 4`.
+
+### Adaptive clearance intervals
+
+The [adaptive control](web-adaptive-clearance-v1.json) refines only intervals
+whose distance bounds straddle the illustrative 0.5 mm screen. At depth four,
+70 pin evaluations yield six above-screen intervals, two at-or-below and 60
+unresolved. The intervals cover different durations and their counts are not
+time fractions. The source includes intended contact, so a low distance is
+not by itself a defect. The screen cannot establish solid containment.
+
+The optional `--adaptive-clearance` motion-packet field binds source and
+return hashes. No result is automatically submitted.
