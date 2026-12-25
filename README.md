@@ -72,6 +72,7 @@ The [4 mm wall screen](docs/physical_ai/radial-vertical-wall-response.md) reduce
 The [4 mm closed-loop prefix](docs/physical_ai/radial-vertical-wall-prefix.md) passes three legs at placement 02, reaching the first waypoint at 4.00 s with 91.221 kPa sampled stress. Three successors remain unassessed.
 The [4 mm continuation](docs/physical_ai/radial-vertical-wall-suffix.md) stops at leg four due to 157.762 mm³ of base/forearm overlap at the carried-seed IK endpoint. Two later goals remain blocked.
 The [fourth-leg seed comparison](docs/physical_ai/radial-vertical-wall-fourth-seeds.md) finds one sampled static path, but its replay fails tracking and stress. Two successors remain blocked.
+The [56-tick fourth-leg replay](docs/physical_ai/radial-vertical-wall-fourth-retiming.md) passes stress at 99.601 kPa but misses tracking at 1.416 mm. Both successors remain unexecuted.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

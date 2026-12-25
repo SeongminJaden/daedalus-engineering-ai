@@ -21277,3 +21277,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two successors remain unexecuted. This result is conditional on prescribed initial rest and sampled geometry.
 - Three focused tests passed, including seed lineage, gate propagation and byte-exact regeneration. Archive SHA-256 `b1b3c11e7afa1ea60549868df02f51eb1e90709fc71d4cd4219c76cc1db39b33`.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Fourth-leg retiming on the 4 mm arm
+
+- Compared the archived 40-tick wrist-pitch-minus replay with one 56-tick intervention. The achieved handoff, command, IK endpoint, payload, controller and gates were unchanged.
+- Peak sampled stress fell from 101091.829 Pa to 99601.451 Pa. The revised run passed stress but missed the 1 mm tracking limit at 1.416363 mm at 5.75 s.
+- At the original 5.25 s deadline the slower run was 40.894268 mm away. Peak applied torque was 3.760763 N·m, deflection 0.284812 µm and minimum sampled gap 0.59532207 mm. No clips or stops occurred.
+- Both successors remain unexecuted. Three focused tests passed, including independent FK at both deadlines and byte-exact regeneration. Archive SHA-256 `b81653bbb63fef1f74f1de994ab3e60a804aa7440ae3d30679e7b08594efdc00`.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.

@@ -825,3 +825,7 @@ The [4 mm continuation](radial-vertical-wall-suffix.md) stops before leg four. T
 ### Fourth-leg seed comparison
 
 The [fourth-leg seed comparison](radial-vertical-wall-fourth-seeds.md) finds one of five seeds passes sampled static connections. Its dynamic replay fails tracking at 1.693 mm and stress at 101.092 kPa. No successor ran.
+
+### Fourth-leg retiming
+
+The [56-tick fourth-leg replay](radial-vertical-wall-fourth-retiming.md) passes stress at 99.601 kPa but misses the 1 mm tracking gate at 1.416 mm. The revised deadline is 5.75 s. Both successors remain unexecuted.
