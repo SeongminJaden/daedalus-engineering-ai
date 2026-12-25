@@ -21664,3 +21664,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both 150 g commissioned walls reached both marks. The 3.5/4.0 mm task peaks were 98.710836/89.913703 kPa, exceeding the 87 kPa selection budget. Loaded release reduced the conditional peaks by 0.149/0.132 Pa. Four focused tests passed, including exact regeneration. Archive SHA-256 `bcf0c8f6252d7bb415bfefca7333e676997febe7b5e7c3501c6cd9daab2813c2`. No hardware measurement.
 - A single animated WEB packet passed three tests and checks 23 historical input hashes plus available scene fingerprints. Live workspace showed Session Expired. The refreshed organizer search returned no matches. No upload or charge was initiated.
 - The APP smoke packet verified locally at 384 triangles and zero texture pixels against an illustrative limit. Host approval remains unverified. No cloud action or APP run was initiated.
+
+## 2026-12-25 — Wall gauge feasibility and local APP resource screen
+
+- The fixed-section mass ceiling is 4.099337 mm at 0.360 kg. The 4.5 mm blank weighs 0.392353 kg and was not simulated. Latch and clip selected 4.0 mm. The reused 150 g rivet test still exceeds 87 kPa. No independent validation or manufacturing qualification is claimed. Three tests passed. Archive SHA-256 `5f1322d51c49a3ca57a2327fb59c157c94c77ba3f6b1e5b93185abda25e68f88`. Next evaluate a changed section or mass distribution on a predeclared independent task.
+- Isolated local APP source decoding peaked at approximately 84.8, 199.8, 211.2 and 328.0 MiB for the four stress controls. This measures Python process RSS, not APP GPU memory. Three tests passed, including the real worker entry point. No APP or cloud run was initiated.
+- The beta guide retained its evidence and duplicate-testing rules. The refreshed organizer search showed no matches. WEB authentication remains expired; no upload or charge was initiated.

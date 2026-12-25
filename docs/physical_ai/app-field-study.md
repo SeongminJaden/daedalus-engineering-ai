@@ -1382,3 +1382,20 @@ The smoke packet was regenerated and verified locally on 25 December.
 It contains 384 triangles and no texture pixels. The 100 MB screen was an
 illustrative local limit, not a live quote or a measured GPU memory limit.
 Host approval, licensing and actual APP output remain unverified.
+
+### Isolated local source resource screen
+
+The [resource screen](../../scripts/measure_app_source_resources.py) decodes
+four pinned stress sources in separate, time-limited Python processes. On the
+local machine on 25 December, peak process RSS was approximately 84.8 MiB
+for low mesh/low texture, 199.8 MiB for high mesh/low texture, 211.2 MiB for
+low mesh/high texture and 328.0 MiB for high mesh/high texture. These values
+include Python imports and decoding. The measured decode times exclude imports
+and were 0.009, 0.084, 0.080 and 0.141 seconds respectively. One observation
+per case does not establish a performance distribution or GPU memory demand.
+No AeroPyle process or cloud resource was started.
+
+```sh
+.venv/bin/python -m scripts.measure_app_source_resources --timeout 90
+.venv/bin/python -m pytest -q tests/test_measure_app_source_resources.py
+```

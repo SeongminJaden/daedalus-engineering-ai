@@ -76,6 +76,8 @@ The [56-tick fourth-leg replay](docs/physical_ai/radial-vertical-wall-fourth-ret
 The [fourth-leg terminal hold](docs/physical_ai/radial-vertical-wall-fourth-hold.md) passes all sampled gates at 6.25 s with 0.308 mm tracking error. Two successors remain unassessed.
 The [final two legs](docs/physical_ai/radial-vertical-wall-after-hold.md) pass on the 4 mm arm, reaching the final waypoint at 8.75 s with 0.154 mm error. The route uses prescribed initial rest and revised timing.
 The [interval clearance bound](docs/physical_ai/radial-vertical-wall-interval-clearance.md) certifies all 2,800 pair-intervals for joint-linear interpolation, with a 0.546 mm minimum lower bound. Actual plant clearance remains unassessed.
+The [wall gauge decision](docs/physical_ai/rivet-gauge-choice.md) bounds the modeled wall at 4.099 mm under the mass cap. The next 4.5 mm blank exceeds it. No tested gauge met all task requirements.
+
 The [loaded commissioning study](docs/physical_ai/connector-loaded-commission.md) carries 150 g from folded rest through release and the connector task. Both drives pass all three simulated sites after the hold.
 
 The [robust drive choice](docs/physical_ai/connector-robust-choice.md) compares independently commissioned 125 g and 150 g cases. Both drives qualify under the example caps, with different mass and torque tradeoffs.
