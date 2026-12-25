@@ -1683,3 +1683,14 @@ metric reference to detect the shared shift. No APP import or run is verified.
 ```sh
 .venv/bin/python -m scripts.audit_app_camera_holdout
 ```
+
+### Independent metric anchors
+
+The [translation control](app-metric-anchors-v1.json) estimates a common
+frame correction from four known anchors and evaluates eight disjoint points.
+The 10 mm synthetic shift falls to numerical precision after correction.
+This does not test rotation, noise, real capture or APP behavior.
+
+```sh
+.venv/bin/python -m scripts.audit_app_metric_anchors
+```

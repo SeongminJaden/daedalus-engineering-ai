@@ -1,0 +1,77 @@
+{
+  "schema": "daedalus.web_timewarp_control.v1",
+  "mapping": "second pin key times: sqrt(t) or t^2",
+  "identity": {
+    "schema": "daedalus.web_coordinated_lift.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "threshold_mm": 15.0,
+    "source_intervals_s": [
+      [
+        0.3750000027939678,
+        0.6249999972060323
+      ]
+    ],
+    "supplied_intervals_s": [
+      [
+        0.3750000027939678,
+        0.6249999972060323
+      ]
+    ],
+    "true_positive_s": 0.2499999944120645,
+    "missed_s": 0.0,
+    "spurious_s": 0.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "scope": "Simultaneous root lift above an illustrative threshold in a synthetic clip. Occupancy does not establish contact, collision or safety."
+  },
+  "delayed": {
+    "schema": "daedalus.web_coordinated_lift.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "f4e37b42e8eba7df17bdae956c899e77e2c6411a1b9b59cc6e5828a1e1697295",
+    "threshold_mm": 15.0,
+    "source_intervals_s": [
+      [
+        0.3750000027939678,
+        0.6249999972060323
+      ]
+    ],
+    "supplied_intervals_s": [
+      [
+        0.6035533868570637,
+        0.6249999972060323
+      ]
+    ],
+    "true_positive_s": 0.021446610348968553,
+    "missed_s": 0.22855338406309594,
+    "spurious_s": 0.0,
+    "precision": 1.0,
+    "recall": 0.08578644331335067,
+    "scope": "Simultaneous root lift above an illustrative threshold in a synthetic clip. Occupancy does not establish contact, collision or safety."
+  },
+  "advanced": {
+    "schema": "daedalus.web_coordinated_lift.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "2130d70a9716b13c31ab3bf49374c4e92796224f00e41950383db42817987792",
+    "threshold_mm": 15.0,
+    "source_intervals_s": [
+      [
+        0.3750000027939678,
+        0.6249999972060323
+      ]
+    ],
+    "supplied_intervals_s": [
+      [
+        0.15625000209547585,
+        0.6249999972060323
+      ]
+    ],
+    "true_positive_s": 0.2499999944120645,
+    "missed_s": 0.0,
+    "spurious_s": 0.21875000069849193,
+    "precision": 0.5333333269755044,
+    "recall": 1.0,
+    "scope": "Simultaneous root lift above an illustrative threshold in a synthetic clip. Occupancy does not establish contact, collision or safety."
+  },
+  "scope": "Local synthetic timing intervention. No service output or contact is measured."
+}

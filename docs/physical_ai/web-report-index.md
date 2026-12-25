@@ -1068,3 +1068,14 @@ This measures temporal occupancy, with no contact or service-output claim.
 ```sh
 .venv/bin/python -m scripts.audit_web_coordinated_lift RETURNED.glb
 ```
+
+### Single-channel time warps
+
+The [time-warp controls](web-timewarp-controls-v1.json) change only the second
+pin's key times. Delaying them with sqrt(t) misses 0.22855 s of simultaneous
+lift. Advancing them with t² adds 0.21875 s of spurious overlap. These are
+local GLB interventions and do not establish a WEB defect.
+
+```sh
+.venv/bin/python -m scripts.audit_web_timewarp_control
+```

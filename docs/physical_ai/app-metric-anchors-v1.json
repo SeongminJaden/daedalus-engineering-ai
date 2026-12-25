@@ -1,0 +1,15 @@
+{
+  "schema": "daedalus.app_metric_anchor_control.v1",
+  "source_sha256": "59384b6228cb01ab41efffec59da4696be8315d3dcb921e14dcfc9eb94ba4db1",
+  "calibration_sha256": "6abe804e23d1df99216a0328b606088adac59a9545d7b99242f5dcaaefada157",
+  "anchor_count": 4,
+  "heldout_count": 8,
+  "correction_mm": [
+    -10.000000000000028,
+    -5.204170427930421e-14,
+    6.43853063089112e-14
+  ],
+  "uncorrected_max_mm": 10.000000000000114,
+  "corrected_max_mm": 5.049803577358454e-13,
+  "scope": "Synthetic translation-only correction fitted on separate known anchors. No rotation, noisy measurements or APP execution is assessed."
+}

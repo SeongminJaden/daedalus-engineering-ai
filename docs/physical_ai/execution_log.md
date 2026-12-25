@@ -22202,3 +22202,21 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Four first-mark tests passed across two invocations. Three WEB and APP
   control tests passed. All measurements above are local simulations or
   synthetic controls.
+
+## 2026-12-26 KST — First-mark retiming and independent anchors
+
+- The [1.0 s first-mark replay](bayonet-wall-mark-retime.md) reduces peak
+  request from 3.603857 to 3.515490 N·m. Twelve of 32 commands clip, and
+  handoff remains blocked despite 0.2453 mm terminal error. Archive SHA-256
+  `57566c103a20e6e6b8a1212c33824f25df10b4c1cbc516db37c0f72be6376deb`.
+- The [WEB time-warp controls](web-timewarp-controls-v1.json) distinguish
+  0.22855 s of missed overlap and 0.21875 s of spurious overlap.
+- The [APP metric-anchor control](app-metric-anchors-v1.json) removes a synthetic
+  10 mm translation using four anchors and checks eight disjoint points.
+  No APP run or real camera measurement was performed.
+- WEB and Desktop guidance were reviewed. Organizer mail search returned no
+  matches. WEB session remains expired; live balance, jobs and APP approval
+  remain unverified. No upload, charge, cloud action or APP run was initiated.
+- Three retiming tests passed in 24.25 s, including byte-exact regeneration.
+  Two timing and anchor tests passed. All results are local simulations or
+  synthetic controls.

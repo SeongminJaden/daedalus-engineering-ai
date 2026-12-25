@@ -1447,3 +1447,8 @@ The [first positioning mark](bayonet-wall-first-mark.md) starts from the
 4 mm arm's achieved 4.5 s commissioning state. Terminal error is 0.650 mm,
 but 7 of 16 commands clip at the 3.50 N·m limit. The release gate blocks
 the second mark. Contact remains unassessed.
+
+The [first-mark retiming](bayonet-wall-mark-retime.md) reduces the 4 mm
+arm's peak request to 3.515490 N·m at 1.0 s. It still clips 12 of 32 commands
+against the 3.50 N·m cap. The 0.2453 mm endpoint error does not clear the
+handoff gate. The second mark and contact remain unassessed.
