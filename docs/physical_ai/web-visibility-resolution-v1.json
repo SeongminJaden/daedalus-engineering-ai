@@ -1,0 +1,39 @@
+{
+  "schema": "daedalus.web_visibility_resolution.v1",
+  "source_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "shifted_sha256": "13c91a40c745117595906b2b7d181dd41cf90cd656174d039270ceda11a8335a",
+  "shift_x_mm": 14.0,
+  "time_s": 0.5,
+  "view": "elevated",
+  "target": "pin-00-0",
+  "rows": [
+    {
+      "grid": 5,
+      "rays": 25,
+      "source_visible": 0,
+      "shifted_visible": 25,
+      "shifted_occluded": 0,
+      "target_misses": 0,
+      "outside_frame": 0
+    },
+    {
+      "grid": 9,
+      "rays": 81,
+      "source_visible": 0,
+      "shifted_visible": 67,
+      "shifted_occluded": 7,
+      "target_misses": 7,
+      "outside_frame": 0
+    },
+    {
+      "grid": 17,
+      "rays": 289,
+      "source_visible": 0,
+      "shifted_visible": 250,
+      "shifted_occluded": 11,
+      "target_misses": 28,
+      "outside_frame": 0
+    }
+  ],
+  "scope": "Source-projected regular ray grids on opaque triangles. A 5\u00d75 grid can miss a screen edge. Denser grids remain samples, not rendered pixel coverage."
+}

@@ -1,0 +1,11 @@
+# Prospective comparison on a two-plane focus ladder
+
+The separately hashed protocol fixes upper and lower TCP positions at (443, 181, 32) and (457, 185, 17) mm, with deadlines of 0.5 and 1.0 s. The task models positioning at two offset focal planes. No camera, optics, image measurements or physical contact are modeled. Both sets of choices, all five budgets, the frozen policy and the previous pooled report digest were sealed before inference.
+
+The evaluator verifies the original and pooled choices against their prior evidence and keeps every null decision. Each arm uses its own previously commissioned release, the same 125 g TCP payload and physical limits, and the same sealed policy cascade. The exclusion bank includes the earlier gasket, tooling-ball, sensor-carrier and faceplate requests alongside prior training and development evidence. New queries also require the registered 4 mm training separation. Each issued command faces position IK, the 32 Hz closed-loop controller, the 256 Hz plant, and sampled beam and stock gates. Failed or abstained first marks block the second. Actual position, velocity and joint reference carry forward after a pass. The two decision rules score each candidate’s one recorded run; agreement does not create extra trials.
+
+Run `.venv/bin/python -m projects.manipulator.embodiment_focus_ladder_transfer` to regenerate. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_focus_ladder_transfer.py`.
+
+Both drives reached both positions under the registered gates. At the 3.50 N·m budget, the original AK80 choice peaked at 3.453301 N·m (0.046699 N·m margin), and the pooled AK10 choice peaked at 3.417424 N·m (0.082576 N·m margin). The change gained 0.035876 N·m of margin and added 0.110 kg of drive-plus-forearm mass, without changing the pass verdict on this fixture. Worst terminal errors were 0.471 mm for AK80 and 0.492 mm for AK10. Neither clipped.
+
+Both rules chose AK80 and passed under registered and lighter-mass budgets. At 87 kPa the original choice failed, peaking at 90.015 kPa, and the pooled rule had no choice to test. The 3.20 N·m scenario kept both choices null. The frozen radial branch issued the first commands and the earlier octant branch issued the second; the cube extension was unused. These findings cover this one prospective synthetic family with reused commissioning starts.

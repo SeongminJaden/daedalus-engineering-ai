@@ -1427,3 +1427,7 @@ The APP completion gate now requires an explicit sampled height screen in additi
 ### Stress texture registration requirement
 
 Stress completion now requires a source-bound spatial texture screen. A local UV flip preserves the encoded image and height yet changes all 289 sampled world-space colors. This is a local control, not APP output.
+
+### Host and quote binding for planned sessions
+
+`review_app_cloud_bundle.py` joins each planned session to the declared host, provider, storage and quote reference. Evidence must cover the entire session, and the existing schedule screen checks duration, overlap and total cost. Run `.venv/bin/python -m scripts.review_app_cloud_bundle PRIVATE_BUNDLE.json --as-of 2026-12-26T09:00:00+09:00` with a locally supplied bundle. It never provisions or authorizes spending.
