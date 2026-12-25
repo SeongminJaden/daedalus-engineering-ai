@@ -21402,3 +21402,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Canonical simulation report SHA-256 `03fd3a8d9202453a09039b66bc10c82acd9d0d819c8083756c817706e6c4ef84`. Three focused tests passed. No hardware outcome was measured.
 - Added a source-pinned conveyor return screen at three sections. Seven tests passed, including missing-roller and translation controls. No APP output was available.
 - WEB still displayed Sign In and the refreshed organizer search had no matches. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Wall and policy selection and image-ray screen
+
+- Four wall-policy combinations fail to cover both authored requests. For the lateral request alone, an 85 kPa cap selects 4 mm and a 3.6 N·m cap selects 3.5 mm. Applying both leaves no eligible choice. Report SHA-256 `6a743403681472b525cf376702590b231453ffcc1d5649a18302bc8764fdbd9f`. Three selection tests passed.
+- A source-only 5 × 5 image-ray grid checked three workcell views at 0.25 and 0.5 s. The second pin has no visible samples at 0.25 s in any view. This is sparse geometric evidence, not rendered pixel coverage. Three tests passed.
+- WEB still displayed Sign In; refreshed organizer correspondence had no matches. No upload, charge or cloud operation was initiated. APP output remains unverified.

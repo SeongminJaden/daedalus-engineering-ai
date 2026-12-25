@@ -588,3 +588,10 @@ the original and reverse origins. It does not establish rendered visibility.
 The existing issue page displayed Sign In. The refreshed organizer mail
 search returned no matching messages. Current jobs, replies and quotes
 remain unverified. No upload or charge was initiated.
+
+## Sparse image-ray control — 25 December 2026
+
+The [image-ray screen](complex-workcell-pin-image-samples.md) checks three
+views at two times. All three views leave the second pin fully occluded on
+the sampled grid at 0.25 s. Both pins have visible samples at 0.5 s. These
+are source-only geometric observations. No WEB output was evaluated.

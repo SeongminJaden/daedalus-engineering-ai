@@ -1,0 +1,133 @@
+{
+  "schema": "daedalus.workcell_image_samples.v1",
+  "animated_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "views": {
+    "original": [
+      0.025,
+      1.3,
+      1.0
+    ],
+    "elevated": [
+      0.025,
+      1.7,
+      0.3
+    ],
+    "reverse": [
+      0.025,
+      1.3,
+      -1.0
+    ]
+  },
+  "grid": 5,
+  "rows": [
+    {
+      "view": "original",
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "outside_frame": 0,
+      "target_miss": 4,
+      "occluded": 0,
+      "visible": 21
+    },
+    {
+      "view": "original",
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "outside_frame": 0,
+      "target_miss": 4,
+      "occluded": 21,
+      "visible": 0
+    },
+    {
+      "view": "original",
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "outside_frame": 0,
+      "target_miss": 4,
+      "occluded": 0,
+      "visible": 21
+    },
+    {
+      "view": "original",
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "outside_frame": 0,
+      "target_miss": 4,
+      "occluded": 0,
+      "visible": 21
+    },
+    {
+      "view": "elevated",
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "outside_frame": 0,
+      "target_miss": 0,
+      "occluded": 0,
+      "visible": 25
+    },
+    {
+      "view": "elevated",
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "outside_frame": 0,
+      "target_miss": 0,
+      "occluded": 25,
+      "visible": 0
+    },
+    {
+      "view": "elevated",
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "outside_frame": 0,
+      "target_miss": 0,
+      "occluded": 0,
+      "visible": 25
+    },
+    {
+      "view": "elevated",
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "outside_frame": 0,
+      "target_miss": 0,
+      "occluded": 0,
+      "visible": 25
+    },
+    {
+      "view": "reverse",
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "outside_frame": 0,
+      "target_miss": 4,
+      "occluded": 0,
+      "visible": 21
+    },
+    {
+      "view": "reverse",
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "outside_frame": 0,
+      "target_miss": 4,
+      "occluded": 21,
+      "visible": 0
+    },
+    {
+      "view": "reverse",
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "outside_frame": 0,
+      "target_miss": 4,
+      "occluded": 0,
+      "visible": 21
+    },
+    {
+      "view": "reverse",
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "outside_frame": 0,
+      "target_miss": 4,
+      "occluded": 0,
+      "visible": 21
+    }
+  ],
+  "scope": "Sparse projected bounding-box rays, opaque triangles, fixed pinhole camera. Counts are not rendered pixel coverage or a service result."
+}

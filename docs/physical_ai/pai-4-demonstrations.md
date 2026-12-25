@@ -2696,3 +2696,7 @@ The [authored seam-gauge task](radial-seam-gauge.md) tests two fixed noncontact 
 ### Lateral support adaptation
 
 A [lateral adaptation study](radial-lateral-adaptation.md) fits a support gate on 16 synthetic training jogs. Both arms pass one predeclared lateral target after adaptation; both abstain on the off-axis target. The reused seam request is development evidence only.
+
+### Wall and policy selection
+
+The [wall and policy choice](lateral-policy-design-choice.md) retains abstentions as coverage failures. Neither design covers both requests. On the lateral request alone, the 85 kPa cap selects the 4 mm wall and the 3.6 N·m cap selects the 3.5 mm wall.
