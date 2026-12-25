@@ -56,7 +56,7 @@ def diagnose(blob, measurement):
                       "screen; matching bounds do not prove matching surfaces or identify cause.")
 
 
-def packet(blob, include_diagnostics=False, include_clearance=False, include_sweep=False, include_connectivity=False, include_temporal=False, include_bounds=False):
+def packet(blob, include_diagnostics=False, include_clearance=False, include_sweep=False, include_connectivity=False, include_temporal=False, include_bounds=False, include_surface=False):
     result = compare(blob)
     report = dict(schema="daedalus.web_occlusion_evidence.v1",
                   input_sha256=result["source_sha256"], supplied_sha256=result["supplied_sha256"],
@@ -95,6 +95,13 @@ def packet(blob, include_diagnostics=False, include_clearance=False, include_swe
                 or temporal["supplied_sha256"] != result["supplied_sha256"]):
             raise ValueError("Temporal measurement does not match source or return")
         report["temporal_visibility"] = temporal
+    if include_surface:
+        from scripts.compare_web_screen_surface import compare as compare_surface
+        surface = compare_surface(blob)
+        if (surface["source_sha256"] != result["source_sha256"]
+                or surface["supplied_sha256"] != result["supplied_sha256"]):
+            raise ValueError("Screen surface measurement does not match packet assets")
+        report["screen_surface"] = surface
     if include_bounds:
         from scripts.audit_web_scene_bounds import compare as compare_bounds
         scene_bounds = compare_bounds(blob)
@@ -114,5 +121,6 @@ if __name__ == "__main__":
     p.add_argument("--connectivity", action="store_true", help="Compare per-node connectivity")
     p.add_argument("--temporal", action="store_true", help="Compare visibility at sampled clip times")
     p.add_argument("--bounds", action="store_true", help="Compare named world-space bounds")
+    p.add_argument("--surface", action="store_true", help="Measure sampled screen surface and topology")
     args = p.parse_args()
-    print(json.dumps(packet(args.candidate.read_bytes(), args.diagnose, args.clearance, args.sweep, args.connectivity, args.temporal, args.bounds), indent=2, allow_nan=False))
+    print(json.dumps(packet(args.candidate.read_bytes(), args.diagnose, args.clearance, args.sweep, args.connectivity, args.temporal, args.bounds, args.surface), indent=2, allow_nan=False))

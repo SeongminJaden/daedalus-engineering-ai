@@ -1774,3 +1774,14 @@ are reported separately. A fitted scale cannot certify metric accuracy.
 ```sh
 .venv/bin/python -m scripts.compare_app_landmark_registration docs/physical_ai/app-landmarks-synthetic-v1.json
 ```
+
+### Hash-bound landmark evidence
+
+The APP return packet accepts `--landmarks` with explicit paired metric
+landmarks and an `asset_sha256` object containing `source` and `supplied`
+digests. Both must match the packet assets. The synthetic example has no
+asset binding and must not be presented as an APP measurement.
+
+```sh
+.venv/bin/python -m scripts.build_app_return_evidence CASE RETURNED.glb --tolerance 1 --landmarks LANDMARKS.json
+```

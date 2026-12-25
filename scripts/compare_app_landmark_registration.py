@@ -50,6 +50,16 @@ def compare(raw):
                       "No surface, camera or APP provenance is inferred.")
 
 
+def bind(raw, source_sha256, supplied_sha256):
+    """Attach independently authored correspondences only to their declared assets."""
+    doc = json.loads(raw)
+    if doc.get("asset_sha256") != dict(source=source_sha256, supplied=supplied_sha256):
+        raise ValueError("Landmark asset hashes do not match the evidence packet")
+    result = compare(raw)
+    result["asset_sha256"] = doc["asset_sha256"]
+    return result
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("landmarks", type=Path)

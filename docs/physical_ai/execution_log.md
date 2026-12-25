@@ -22338,3 +22338,18 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   Organizer mail search returned no matches. Live jobs, balance and APP
   approval remain unverified. No upload, charge or cloud action.
 - Four screen and landmark tests passed.
+
+## 2026-12-26 KST — Achieved wall selection and evidence binding
+
+- The [wall decision](bayonet-achieved-wall-choice.md) selects the 4 mm
+  design and release protocol for nominal and governed-overload requirements.
+  The 3.5 mm wall saves 41.238 g but reaches 106.324 kPa at nominal force,
+  above the 100 kPa screen. Neither meets raw 2 N. Own-release histories differ.
+  Archive SHA-256 `80dcf7d019dedb2c4d27811ce7fa6c794b49bb4f859353c3d457c39957a1cc55`.
+- WEB evidence can include hash-bound screen surface measurements. APP
+  evidence can include explicitly bound metric landmark comparisons.
+  Twenty-two packet and landmark tests passed. These are local tools.
+- Official guides were reviewed. WEB showed Session Expired. The latest
+  organizer mail search returned no matches. Live jobs, balance and APP
+  approval remain unverified. No upload, charge or cloud action.
+- Three wall-choice tests passed, including byte-exact regeneration.

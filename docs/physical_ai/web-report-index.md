@@ -1158,3 +1158,14 @@ target misses. This is a deliberate open-screen control, not a WEB result.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compare_web_screen_visibility RETURNED.glb
 ```
+
+### Hash-bound screen evidence
+
+The occlusion evidence packet accepts `--surface` to include the sampled
+screen surface and topology comparison. Both measurements must match the
+same source and supplied GLB hashes. This option does not establish service
+provenance.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --surface
+```
