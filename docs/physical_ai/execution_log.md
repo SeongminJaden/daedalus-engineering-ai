@@ -21442,3 +21442,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The frozen compensated AK80 controller reached a new authored target at 0.793 mm error versus 1.152 mm for the original controller. All other sampled gates passed. The start was reused and rotor commissioning remains unassessed. Three tests passed. Report SHA-256 `a12e073fdb0d60b8657ae9a7e35766ffe6561d1df5028b95a9fc842375236e59`.
 - Added one offline WEB motion follow-up card and a local APP louver section comparator. Three focused tests passed after correcting section planes to the source extent. No APP output or WEB job was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud operation was initiated.
+
+## 2026-12-25 — Rotor commissioning and evidence packets
+
+- The AK80 plant reached the lateral target from folded rest after the scheduled hold. Joint error fell from 0.006251 to 0.000912 rad at release. The final task error was 0.793 mm. No clipping or sampled beam/stock failures occurred. Three tests passed. Report SHA-256 `d5043a498e85bd917a05fb16a1092525ebdf0aef3116965ad638b6557fa74c9e`. Hardware remains unassessed.
+- Added local WEB motion and APP return evidence packets. Three tests passed, including a frozen-animation control. Service provenance, elapsed time and credit debit remain empty.
+- Added a 256-bin aisle section comparator. Two tests passed with missing-bin and translation controls. No APP output was evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud action was initiated.

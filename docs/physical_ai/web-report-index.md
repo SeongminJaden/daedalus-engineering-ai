@@ -628,3 +628,13 @@ The [motion card](web-workcell-motion-followup.md) identifies one synthetic
 candidate for a distinct animation question. Live duplicate checks, quote
 and balance remain unverified. WEB still displayed Sign In and the refreshed
 organizer search had no matches. No submission was started.
+
+## Access review — 25 December 2026, 18:04 KST
+
+The issue page still displayed Sign In. The refreshed organizer search had
+no matching messages. Current job list, issue replies, quote and balance
+remain unverified. No upload or charge was initiated.
+
+The [motion evidence packet](web-motion-evidence-packet.md) combines local
+track, bore and topology measurements for one supplied return. It leaves
+service provenance and credit evidence unverified.

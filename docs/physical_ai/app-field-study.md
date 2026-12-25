@@ -1216,3 +1216,11 @@ and a translated bundle fail the local controls. No APP output was evaluated.
 The [louver section audit](app-louver-section-audit.md) screens blade
 intervals and upper heights at three planes. Missing-blade and translation
 controls pass locally. No APP result was evaluated.
+
+The [bin aisle audit](app-bin-aisle-audit.md) checks 256 section bounds
+and projected aisle gaps at three heights. A missing bin and a translated
+layout fail the local controls. No APP result was evaluated.
+
+The [return evidence packet](app-return-evidence-packet.md) combines one
+case-specific local measurement with file hashes and explicit units. Service
+receipts and resource costs remain separate.

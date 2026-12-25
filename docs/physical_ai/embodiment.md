@@ -5678,3 +5678,7 @@ The [rotor compensation study](lateral-rotor-compensation.md) adds model-based i
 ### Opposite-side rotor transfer
 
 The [opposite-side rotor transfer](lateral-rotor-transfer.md) passes the 1 mm gate with inertia compensation at 0.793 mm on one new synthetic target. The original AK80 controller misses at 1.152 mm. The start is reused.
+
+### Rotor commissioning
+
+The [rotor commissioning study](lateral-rotor-commission.md) carries the AK80 model from folded rest through a settling hold and one lateral task. The task reaches 0.793 mm error. This is an idealized synthetic simulation.
