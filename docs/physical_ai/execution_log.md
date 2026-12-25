@@ -21505,3 +21505,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both drives commissioned from folded rest with 150 g in the plant, controller and beam model. The scheduled 0.5 s hold reduced joint error from 0.00609/0.00616 rad to 0.000893/0.000895 rad. Both then passed all three connector sites. Worst task errors were 0.913656/0.877016 mm. Peak sampled stress was 97.542/97.547 kPa. No clips occurred. Three tests passed. SHA-256 `e6fefc8134eeb6bcc4799e10e97531e064109a77b2a57fb4460a961a1a260fcd`. Payload attachment transients and hardware remain unassessed.
 - Expanded the WEB follow-up's historical duplicate guard to 11 primary receipts, including jobs 400, 402 and 405. Three tests passed. The current live job list and quote remain unverified.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Two-payload drive selection and public price check
+
+- Both drives qualify across separately commissioned 125 g and 150 g connector scenarios. AK10 has lower worst requested torque (3.619 N·m versus 3.743 N·m). AK80 has lower combined mass (1.161 kg versus 1.271 kg) and worst terminal error (0.903 mm versus 0.942 mm). Both remain on the frontier. A 95 kPa stress cap admits neither jointly. Three focused tests passed. Report SHA-256 `6a66d3235fd9728ed8e8423c34d8fb52624589c112ed8355505ab52fac9d546f`. Intermediate loads and hardware remain unassessed.
+- Rechecked public Azure Korea Central Linux consumption meters against the retail API. The two rates in the draft remain USD 1.947 and 8.613 per hour. Account pricing and APP approval remain unverified.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

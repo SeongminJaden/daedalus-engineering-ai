@@ -28,3 +28,7 @@ aggregate budget. Storage IDs must be distinct, with each session accounting
 for its own active and residual storage. Shared storage requires a separate
 resource-level estimate. No credit is deducted from the estimate. All inputs
 are declarations, and the result never authorizes spending.
+
+## Public Azure price check, 25 December 2026
+
+The [Azure Retail Prices API](https://prices.azure.com/api/retail/prices) returned USD 1.947/hour for `Standard_NC36ds_xl_RTXPRO6000BSE_v6` and USD 8.613/hour for `Standard_NC144ds_xl_RTXPRO6000BSE_v6` in Korea Central. Both were Linux non-Spot Consumption meters effective 1 October 2026. The meter IDs were `c41b54e7-0565-5edb-84fe-b0d5e786e16f` and `03c8c7cc-2aed-57bb-bf59-80c3b20226ed` respectively. These public list rates are not an account quote or proof of capacity. The [size documentation](https://learn.microsoft.com/en-us/azure/virtual-machines/sizes/gpu-accelerated/nc-rtxpro6000-bse-v6-series) lists 132 and 516 GiB RAM and a family range of one-quarter to two RTX PRO 6000 96 GB GPUs. Verify exposed VRAM, graphics licensing, host approval, quotas and residual charges before any authorized launch. No resources were provisioned.
