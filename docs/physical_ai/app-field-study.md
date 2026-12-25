@@ -1739,3 +1739,14 @@ signed volume. These synthetic GLB checks do not establish APP behavior.
 ```sh
 .venv/bin/python -m scripts.audit_app_winding
 ```
+
+### Returned winding comparison
+
+The [local winding comparison](app-winding-return-v1.json) checks closure,
+shared-edge consistency and signed volume against the synthetic box.
+Positive volume alone does not establish geometric fidelity. No APP output
+was collected.
+
+```sh
+.venv/bin/python -m scripts.compare_app_winding RETURNED.glb
+```

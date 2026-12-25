@@ -1,0 +1,44 @@
+{
+  "identity": {
+    "schema": "daedalus.app_winding_return.v1",
+    "source_sha256": "490d1ee0c4507710f51795cf3fc052fce26c303c991d8131cc4d20c2fba22e7f",
+    "supplied_sha256": "490d1ee0c4507710f51795cf3fc052fce26c303c991d8131cc4d20c2fba22e7f",
+    "source": {
+      "closed": true,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_shared_edges": 0,
+      "signed_volume_m3": 0.000191999987125397
+    },
+    "supplied": {
+      "closed": true,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_shared_edges": 0,
+      "signed_volume_m3": 0.000191999987125397
+    },
+    "status": "positive_consistent",
+    "scope": "Winding screen only. Positive signed volume does not prove a valid solid or agreement with the source geometry."
+  },
+  "inverted": {
+    "schema": "daedalus.app_winding_return.v1",
+    "source_sha256": "490d1ee0c4507710f51795cf3fc052fce26c303c991d8131cc4d20c2fba22e7f",
+    "supplied_sha256": "44c29be32885b61c7a613c2e3e239fccfb039363b0a220db3de7964114107751",
+    "source": {
+      "closed": true,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_shared_edges": 0,
+      "signed_volume_m3": 0.000191999987125397
+    },
+    "supplied": {
+      "closed": true,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "inconsistent_shared_edges": 0,
+      "signed_volume_m3": -0.000191999987125397
+    },
+    "status": "negative_volume",
+    "scope": "Winding screen only. Positive signed volume does not prove a valid solid or agreement with the source geometry."
+  }
+}

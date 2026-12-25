@@ -1,0 +1,44 @@
+{
+  "identity": {
+    "schema": "daedalus.web_pin_pair_exposure.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "threshold_mm": 25.0,
+    "source_exposure_s": [
+      0,
+      0
+    ],
+    "supplied_exposure_s": [
+      0,
+      0
+    ],
+    "delta_exposure_s": [
+      0.0,
+      0.0
+    ],
+    "source_status": "measured",
+    "supplied_status": "measured",
+    "scope": "Conservative surface proximity duration bounds for two translating pins. A threshold is a local screen, not contact or a safety verdict."
+  },
+  "shifted_20mm": {
+    "schema": "daedalus.web_pin_pair_exposure.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "350c8a241c2a9b7ca167aaf8dd4bc0acc85b47f7fea076363681cdc42bf31ad0",
+    "threshold_mm": 25.0,
+    "source_exposure_s": [
+      0,
+      0
+    ],
+    "supplied_exposure_s": [
+      0.625,
+      0.875
+    ],
+    "delta_exposure_s": [
+      0.625,
+      0.875
+    ],
+    "source_status": "measured",
+    "supplied_status": "measured",
+    "scope": "Conservative surface proximity duration bounds for two translating pins. A threshold is a local screen, not contact or a safety verdict."
+  }
+}

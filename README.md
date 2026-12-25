@@ -2741,3 +2741,5 @@ The [second-mark posture screen](docs/physical_ai/bayonet-second-mark-postures.m
 of nine static endpoints within the limits. The selected endpoint requires
 3.442781 N·m at the shoulder, versus 3.508196 N·m for the original posture.
 Orientation is free. The connecting motion and contact remain unassessed.
+
+The [second-mark posture replay](docs/physical_ai/bayonet-second-posture-replay.md) releases simulated positioning at 7.5 s with zero clipped commands and 0.416012 mm terminal error. Orientation is free and contact remains unassessed.

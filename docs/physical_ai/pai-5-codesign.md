@@ -1209,3 +1209,5 @@ The [second-mark posture screen](bayonet-second-mark-postures.md) finds four
 of nine static endpoints within the limits. The selected endpoint requires
 3.442781 N·m at the shoulder, versus 3.508196 N·m for the original posture.
 Orientation is free. The connecting motion and contact remain unassessed.
+
+The [second-mark posture replay](bayonet-second-posture-replay.md) releases positioning at 7.5 s with the alternate position-only IK endpoint. Peak requested torque is 3.492906 N·m with 0/48 clips, versus 3.520561 N·m and 33/48 clips for the original endpoint. Terminal error is 0.416012 mm under the 1 mm limit. Orientation is free; posture transfer and contact remain unassessed.

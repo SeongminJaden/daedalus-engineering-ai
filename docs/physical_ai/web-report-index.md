@@ -1125,3 +1125,14 @@ result.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_adaptive_pin_pair RETURNED.glb
 ```
+
+### Moving-pair exposure comparison
+
+The [local comparison](web-pin-exposure-comparison-v1.json) bounds the change
+in time at or below a 25 mm surface screen. A 20 mm shifted pin control gives
+a delta of 0.625–0.875 s. Identity gives zero. This is synthetic geometry,
+not a WEB return or a contact verdict.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compare_web_adaptive_pin_pair RETURNED.glb
+```

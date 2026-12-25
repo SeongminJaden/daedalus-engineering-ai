@@ -22289,3 +22289,19 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   approval remain unverified. No upload, charge or cloud action.
 - Three posture tests passed in 6.65 s, including independent gravity torque
   checks and byte regeneration. Two pair and winding tests passed.
+
+## 2026-12-26 KST — Second-mark posture replay and beta controls
+
+- The [dynamic posture replay](bayonet-second-posture-replay.md) releases
+  positioning at 7.5 s. The alternate endpoint requests 3.492906 N·m with
+  0/48 clipped commands and 0.416012 mm terminal error. Peak modeled stress
+  is 78.3474 kPa. Orientation is free and contact remains unassessed.
+  Archive SHA-256 `072a2f8e0cfba3e4f6d0d23fc268a46ac83e06cb93b8d6dbccf72ae9d98a3b25`.
+- The [WEB exposure comparison](web-pin-exposure-comparison-v1.json) bounds
+  the synthetic shifted-pin delta at 0.625–0.875 s. The [APP winding
+  comparison](app-winding-return-v1.json) screens closure and orientation.
+  Neither is a service result.
+- WEB and Desktop guidance were reviewed. WEB showed Sign In Required.
+  Organizer mail search returned no matches. Live balance, jobs and APP
+  approval remain unverified. No upload, charge or cloud action.
+- Three posture replay tests and two beta comparison tests passed.
