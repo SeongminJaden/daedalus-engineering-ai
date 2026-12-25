@@ -21082,3 +21082,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - This is one reused synthetic origin with finite stock samples. Continuous clearance, independent generalization and hardware performance remain unverified.
 - Three focused tests passed, including byte-exact regeneration. Archive SHA-256 `2d0bc0551cb2a6c36594a530a388ab88a611d0af58a342ba76b13527a29e371b`.
 - No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Paired radial execution at a second arch origin
+
+- Queried the same frozen radial policy on two designs at the second registered arch origin, (475, 200, 40) mm. Both use 125 g payload, the same goals and clocks, and design-specific achieved handoffs.
+- The short arm passed all three goals with 0.196924, 0.299792 and 0.416517 mm errors. Peak requested torque was 3.585355 N·m, stress 97.259 kPa, displacement 0.264441 µm and minimum sampled stock gap 55.580032 mm.
+- The nominal arm passed goal one. Goal two tracked within 0.290297 mm but reached 100.649046 kPa against a 100 kPa stress limit, blocking goal three. Observed peak torque was 3.679950 N·m, displacement 0.341404 µm and minimum sampled gap 54.585104 mm over two legs. Neither design clipped torque.
+- Both designs match prior residual-policy gate outcomes. The origin is held out from fitting but reused in the same task family. Length, inertia and achieved posture change together. Continuous clearance and hardware remain unassessed.
+- Three focused tests passed, including independent replay of the failed phase. Archive SHA-256 `f3c0b900dbcb88227a3ad600c913ee1830e9c71195880dae4f5991c5162ba18d`.
+- The refreshed organizer mail search showed no matching messages. The beta guide still prioritizes distinct, reproducible evidence. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
