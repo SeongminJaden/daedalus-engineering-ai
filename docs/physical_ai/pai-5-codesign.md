@@ -909,3 +909,7 @@ The [rotor replay](lateral-rotor-replay.md) changes only the shoulder plant iner
 ### Rotor compensation
 
 The [rotor compensation study](lateral-rotor-compensation.md) adds model-based inertia feedforward and feedback to the controller. AK80 reaches 0.686 mm on the reused development target. Independent evaluation remains unknown.
+
+### Opposite-side rotor transfer
+
+The [opposite-side rotor transfer](lateral-rotor-transfer.md) passes the 1 mm gate with inertia compensation at 0.793 mm on one new synthetic target. The original AK80 controller misses at 1.152 mm. The start is reused.

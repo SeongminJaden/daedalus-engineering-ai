@@ -621,3 +621,10 @@ changes. No WEB output was evaluated.
 The [bore comparator](workcell-bore-return-audit.md) uses the pinned 002
 mid-plane and axes for all 36 bushings. A local 30 µm shift fails the
 example screen. Missing sections remain unresolved. No WEB result was tested.
+
+## Offline motion follow-up card — 25 December 2026
+
+The [motion card](web-workcell-motion-followup.md) identifies one synthetic
+candidate for a distinct animation question. Live duplicate checks, quote
+and balance remain unverified. WEB still displayed Sign In and the refreshed
+organizer search had no matches. No submission was started.

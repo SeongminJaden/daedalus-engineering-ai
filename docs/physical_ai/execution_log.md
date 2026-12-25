@@ -21436,3 +21436,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added registered source-to-return bore comparisons for 36 workcell sites. Local shift and missing-section controls passed three tests. No WEB result was evaluated.
 - Added APP cable section comparisons at three planes. Missing-strand and translated controls passed two tests. No APP output was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud operation was initiated.
+
+## 2026-12-25 — Opposite-side rotor transfer and WEB follow-up
+
+- The frozen compensated AK80 controller reached a new authored target at 0.793 mm error versus 1.152 mm for the original controller. All other sampled gates passed. The start was reused and rotor commissioning remains unassessed. Three tests passed. Report SHA-256 `a12e073fdb0d60b8657ae9a7e35766ffe6561d1df5028b95a9fc842375236e59`.
+- Added one offline WEB motion follow-up card and a local APP louver section comparator. Three focused tests passed after correcting section planes to the source extent. No APP output or WEB job was evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud operation was initiated.

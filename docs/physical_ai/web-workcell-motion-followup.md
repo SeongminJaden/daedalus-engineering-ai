@@ -1,0 +1,23 @@
+# Proposed WEB workcell motion follow-up
+
+The [offline card](web-workcell-motion-followup-v1.json) identifies one
+synthetic animated workcell for a possible WEB comparison. The source hash
+differs from the historical job 400 input. The card does not establish that
+the current job list lacks a duplicate or that the service has a fix.
+
+The question is whether both staggered pin translations survive optimization.
+If authenticated access returns, check the current job list and relevant
+receipts first. Verify the exact file hash, current guide, quote, balance and
+outstanding jobs before any confirmation. Stop if any check is unavailable.
+Do not repeat completed jobs 400 or 402.
+
+The [motion return audit](../../scripts/audit_complex_workcell_motion_return.py)
+checks named root translations. The [capture screen](complex-workcell-capture-screen.md)
+provides source-only camera timing context. Record actual output size, runtime,
+credit debit and manual findings separately from automatic logs. No upload
+or job is authorized by this card.
+
+```sh
+.venv/bin/python -m scripts.plan_web_workcell_motion
+.venv/bin/python -m pytest -q tests/test_plan_web_workcell_motion.py
+```

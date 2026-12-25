@@ -1212,3 +1212,7 @@ controls fail. No APP output was evaluated.
 The [cable section audit](app-cable-section-audit.md) compares strand
 counts, projected gaps and section bounds at three planes. A removed strand
 and a translated bundle fail the local controls. No APP output was evaluated.
+
+The [louver section audit](app-louver-section-audit.md) screens blade
+intervals and upper heights at three planes. Missing-blade and translation
+controls pass locally. No APP result was evaluated.

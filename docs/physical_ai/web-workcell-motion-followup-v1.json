@@ -1,0 +1,29 @@
+{
+  "schema": "daedalus.web_workcell_followup.v1",
+  "candidate": {
+    "file": "workcell-motion.glb",
+    "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "bytes": 3345576
+  },
+  "source": {
+    "file": "complex-workcell-002.glb",
+    "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032"
+  },
+  "known_completed": [
+    {
+      "job": 400,
+      "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
+    }
+  ],
+  "proposed_workflow": "Modeled Asset / Real-time Render",
+  "question": "Do both staggered pin translations survive optimization?",
+  "required_live_checks": [
+    "authenticated job list and duplicate search",
+    "relevant fix or distinct case",
+    "quote and balance",
+    "no outstanding overlapping job"
+  ],
+  "live_verified": false,
+  "submission_authorized": false,
+  "scope": "Offline proposal only. Historical receipts are incomplete and do not establish novelty."
+}
