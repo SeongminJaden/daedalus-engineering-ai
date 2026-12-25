@@ -21367,3 +21367,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Reproduced the candidate archive, SHA-256 `522ed7ca16cd9055bc0430a94b0cbc2a719e81e21464b9006fb478e65547ee48`.
 - The local workcell camera projection predicts 18.486 pixels maximum sampled displacement for each animated pin. Occlusion and rendered output remain unassessed.
 - The WEB issue page displayed Sign In. Organizer correspondence showed no matches. Live quotes, balance, replies and APP host approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Design-specific arch commissioning and APP schedule screen
+
+- The 4 mm arm passed the fixed settling hold at 2.5 s and all three arch goals from its own achieved state. At 2.0 s its 0.006136 rad joint error exceeded the 0.005 rad release limit. No hardware or continuous-clearance qualification was performed.
+- The first policy input differed from the prescribed comparison by 0.000394 mm. Peak task stress was 83.852 kPa and requested torque 3.602263 N·m. Archive SHA-256 `4e0c5b1bce417560af670cf8821b36f59424e0f69801d72bfed0e50564f7d387`.
+- Added a non-executing multi-session APP budget screen. Its five-session synthetic example totals USD 99.01 and remains blocked. Overlap, unknown costs and expired quotes are checked.
+- Organizer correspondence showed no matches. WEB still displays Sign In. The user was notified in the prior cycle. No upload, charge or cloud action was started.

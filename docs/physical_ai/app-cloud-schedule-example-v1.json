@@ -1,0 +1,161 @@
+{
+  "schema": "daedalus.app_cloud_schedule.v1",
+  "budget_usd": "100",
+  "sessions": [
+    {
+      "session_id": "session-1",
+      "storage_id": "planned-disk-1",
+      "start_at": "2026-12-25T16:00:00+09:00",
+      "plan": {
+        "schema": "daedalus.app_cloud_session_plan.v1",
+        "currency": "USD",
+        "quote_valid_from": "2026-12-25T00:00:00+09:00",
+        "quote_valid_until": "2026-12-27T00:00:00+09:00",
+        "session_minutes": 120,
+        "shutdown_minutes": 120,
+        "vm_usd_per_hour": "2.00",
+        "active_storage_usd_per_hour": "0.10",
+        "residual_storage_usd_per_hour": "0.10",
+        "residual_storage_hours": 2,
+        "other_usd": "1.00",
+        "tax_fraction": "0.10",
+        "contingency_fraction": "0.20",
+        "budget_usd": "100",
+        "evidence": {
+          "app_host_approved": false,
+          "desktop_license_eligible": false,
+          "gpu_driver_eligible": false,
+          "cpu_ram_eligible": false,
+          "quota_and_capacity_confirmed": false,
+          "shutdown_verified": false,
+          "residual_costs_quoted": false,
+          "live_quote_verified": false
+        }
+      }
+    },
+    {
+      "session_id": "session-2",
+      "storage_id": "planned-disk-2",
+      "start_at": "2026-12-25T19:00:00+09:00",
+      "plan": {
+        "schema": "daedalus.app_cloud_session_plan.v1",
+        "currency": "USD",
+        "quote_valid_from": "2026-12-25T00:00:00+09:00",
+        "quote_valid_until": "2026-12-27T00:00:00+09:00",
+        "session_minutes": 120,
+        "shutdown_minutes": 120,
+        "vm_usd_per_hour": "8.00",
+        "active_storage_usd_per_hour": "0.10",
+        "residual_storage_usd_per_hour": "0.10",
+        "residual_storage_hours": 2,
+        "other_usd": "1.00",
+        "tax_fraction": "0.10",
+        "contingency_fraction": "0.20",
+        "budget_usd": "100",
+        "evidence": {
+          "app_host_approved": false,
+          "desktop_license_eligible": false,
+          "gpu_driver_eligible": false,
+          "cpu_ram_eligible": false,
+          "quota_and_capacity_confirmed": false,
+          "shutdown_verified": false,
+          "residual_costs_quoted": false,
+          "live_quote_verified": false
+        }
+      }
+    },
+    {
+      "session_id": "session-3",
+      "storage_id": "planned-disk-3",
+      "start_at": "2026-12-25T22:00:00+09:00",
+      "plan": {
+        "schema": "daedalus.app_cloud_session_plan.v1",
+        "currency": "USD",
+        "quote_valid_from": "2026-12-25T00:00:00+09:00",
+        "quote_valid_until": "2026-12-27T00:00:00+09:00",
+        "session_minutes": 120,
+        "shutdown_minutes": 120,
+        "vm_usd_per_hour": "8.00",
+        "active_storage_usd_per_hour": "0.10",
+        "residual_storage_usd_per_hour": "0.10",
+        "residual_storage_hours": 2,
+        "other_usd": "1.00",
+        "tax_fraction": "0.10",
+        "contingency_fraction": "0.20",
+        "budget_usd": "100",
+        "evidence": {
+          "app_host_approved": false,
+          "desktop_license_eligible": false,
+          "gpu_driver_eligible": false,
+          "cpu_ram_eligible": false,
+          "quota_and_capacity_confirmed": false,
+          "shutdown_verified": false,
+          "residual_costs_quoted": false,
+          "live_quote_verified": false
+        }
+      }
+    },
+    {
+      "session_id": "session-4",
+      "storage_id": "planned-disk-4",
+      "start_at": "2026-12-26T02:00:00+09:00",
+      "plan": {
+        "schema": "daedalus.app_cloud_session_plan.v1",
+        "currency": "USD",
+        "quote_valid_from": "2026-12-25T00:00:00+09:00",
+        "quote_valid_until": "2026-12-27T00:00:00+09:00",
+        "session_minutes": 120,
+        "shutdown_minutes": 120,
+        "vm_usd_per_hour": "8.00",
+        "active_storage_usd_per_hour": "0.10",
+        "residual_storage_usd_per_hour": "0.10",
+        "residual_storage_hours": 2,
+        "other_usd": "1.00",
+        "tax_fraction": "0.10",
+        "contingency_fraction": "0.20",
+        "budget_usd": "100",
+        "evidence": {
+          "app_host_approved": false,
+          "desktop_license_eligible": false,
+          "gpu_driver_eligible": false,
+          "cpu_ram_eligible": false,
+          "quota_and_capacity_confirmed": false,
+          "shutdown_verified": false,
+          "residual_costs_quoted": false,
+          "live_quote_verified": false
+        }
+      }
+    },
+    {
+      "session_id": "session-5",
+      "storage_id": "planned-disk-5",
+      "start_at": "2026-12-26T05:00:00+09:00",
+      "plan": {
+        "schema": "daedalus.app_cloud_session_plan.v1",
+        "currency": "USD",
+        "quote_valid_from": "2026-12-25T00:00:00+09:00",
+        "quote_valid_until": "2026-12-27T00:00:00+09:00",
+        "session_minutes": 120,
+        "shutdown_minutes": 120,
+        "vm_usd_per_hour": "8.00",
+        "active_storage_usd_per_hour": "0.10",
+        "residual_storage_usd_per_hour": "0.10",
+        "residual_storage_hours": 2,
+        "other_usd": "1.00",
+        "tax_fraction": "0.10",
+        "contingency_fraction": "0.20",
+        "budget_usd": "100",
+        "evidence": {
+          "app_host_approved": false,
+          "desktop_license_eligible": false,
+          "gpu_driver_eligible": false,
+          "cpu_ram_eligible": false,
+          "quota_and_capacity_confirmed": false,
+          "shutdown_verified": false,
+          "residual_costs_quoted": false,
+          "live_quote_verified": false
+        }
+      }
+    }
+  ]
+}

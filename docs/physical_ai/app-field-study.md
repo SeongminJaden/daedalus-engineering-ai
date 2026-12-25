@@ -1177,3 +1177,7 @@ The [Runpod Startup Program](https://www.runpod.io/startup-program) explicitly e
 #### Bounded session screen
 
 The [offline session screen](app-cloud-session-plan.md) checks declared eligibility, quote validity, shutdown and residual costs. The example uses synthetic prices and remains blocked. It never authorizes spending or provisions resources.
+
+The [multi-session screen](app-cloud-session-plan.md#multiple-sessions) checks
+the proposed sequence for overlap, quote coverage and total cost. The
+synthetic five-session example remains blocked. No cloud resources were started.
