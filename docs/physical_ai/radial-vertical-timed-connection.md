@@ -1,0 +1,9 @@
+# Prescribed-rest replay of one vertical connection
+
+The first vertical command, short 40 × 80 × 3.5 mm forearm, 125 g TCP payload and wrist_pitch_minus endpoint are fixed from the static screen. This separate synthetic trial prescribes the solved commissioning posture as both initial joint position and controller reference, with zero joint velocity. The original demonstration provides Cartesian reference geometry and grants static evaluation and kinematic rollout. It contains no measured motion. The synthetic restart does not reconstruct a settled commissioning history.
+
+Use the existing rest-to-rest quintic for eight 32 Hz controller ticks, with the existing midpoint plant at 256 Hz, gains 36/12 and a ±4 N·m cap. The authored deadline is 0.25 s; the interpolated source clock would place this subgoal at 0.233333 s. The archived frozen command is unchanged and there is no teacher or new inference. The artifact separates analytic reference derivatives, sampled reference FK and stationary loads from achieved plant states, clipped commands and achieved-state equivalent-static beam estimates. Exact stock checks cover ten nonadjacent pairs at each achieved controller tick.
+
+The reference endpoint misses the command by 0.082456 mm. The plant reached the deadline without a joint stop but missed the command by 23.498146 mm. Four of eight commands clipped, with peak requested torque 5.861286 N·m and peak applied torque 4 N·m. Peak sampled root stress was 135.327 kPa against the 100 kPa screen; peak displacement was 0.391312 µm against 0.5 µm. Minimum sampled stock gap was 7.852352 mm. The other five subgoals remain blocked. Continuous clearance, an achieved commissioning handoff and hardware performance remain unassessed.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_radial_vertical_timed_connection`.

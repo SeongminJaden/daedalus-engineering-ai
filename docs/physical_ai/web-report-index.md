@@ -549,3 +549,9 @@ The separate 3D Editor showed its file-open interface. Selecting the synthetic h
 ## Access check — 25 December 2026
 
 The existing issue-report tab displayed the GRENETA Sign In form. Current issue statuses, replies and the job list could not be verified. No login was attempted and no report or optimizer job was submitted. Resume the controlled retest only after an authenticated session, a relevant fix and a verified quote and balance.
+
+## Public release guidance review — 25 December 2026
+
+The [18 December notice](https://greneta.ai/notice/8000000001) says GLB results retain rigs, morph targets and animations, CAD results retain assembly hierarchy, and USD collision-mesh optimization is opt-in. It describes the mesh time estimate as covering the reduction step only. These are vendor statements. The existing preflight and editor reports have no newly verified reply or fix.
+
+When authenticated access returns, check the Jobs step against the displayed reduction estimate and record total wall time separately. For a future USD collision test, record the switch state and compare collision geometry against the source. Avoid repeating completed GLB jobs solely to test the release note. No new submission or quote was verified.

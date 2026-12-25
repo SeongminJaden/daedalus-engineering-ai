@@ -21134,3 +21134,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The sampled connection selector chooses wrist_pitch_minus. The carried-seed control retains its 23.76905846 mm³ overlap. No dynamic traversal, torque history or continuous clearance has been verified.
 - Three focused tests passed, including byte-exact regeneration and independent FK/CAD checks. Archive SHA-256 `2f225779b5a475f04644e2542134550ae9f980c35aa6a18c20da07691834bd5f`.
 - The refreshed organizer mail search showed no matching messages. WEB remains at the previously verified sign-in boundary; current replies and balance are unverified. APP approval and cloud eligibility remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Timed vertical connection
+
+- Replayed the selected wrist_pitch_minus endpoint from a prescribed zero-velocity reset with the reference equal to the screened starting posture. The actual commissioning handoff is unverified. The frozen command was unchanged.
+- An eight-tick, 32 Hz quintic reference allocated 0.25 s versus the source's interpolated 0.233333 s. Reference endpoint error was 0.082456 mm. The simulated plant missed by 23.498146 mm.
+- Four of eight commands clipped. Peak requested and applied torque were 5.861286 and 4 N·m. Sampled stress reached 135.327 kPa, exceeding 100 kPa. Deflection was 0.391312 µm and minimum sampled stock gap 7.852352 mm.
+- Five successors remained blocked. The run covers one conditional synthetic leg, with no continuous clearance or hardware result.
+- Three focused tests passed, including byte-exact regeneration and independent FK/clipping checks. Archive SHA-256 `c2ff8172526f7ac1da123a803a5781868fdaeccc6712d93e578e3e05268fb931`.
+- The public release guidance was reviewed and the WEB evidence index updated. Current authenticated replies, quotes and balance remain unverified. No upload, charge or cloud action was started.
