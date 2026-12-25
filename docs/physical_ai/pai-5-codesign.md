@@ -1242,3 +1242,11 @@ two-mark task, AK80 at 16 ticks per mark passed in 1.0 s with 3.528 N·m peak
 requested torque. AK10 at 24 ticks passed in 1.5 s with 3.425 N·m. The
 combined 1.20 kg and 3.50 N·m budget produced no selection. These are
 simulated free-space results with a 4 N·m clamp.
+
+The [training-only tooling-stop adapter](tooling-stop-adapter.md) rotates
+eight synthetic training examples and preserves the existing cascade.
+The independent tooling-stop target was already supported, so the two modes
+shared one 0.476 mm-error simulation with no incremental task benefit.
+A [fixed-grid coverage diagnostic](adapter-coverage.md) found eight added
+commands among 342 requests at one origin, with 154 preserved and 180
+abstentions. This grid is not an independent task evaluation.

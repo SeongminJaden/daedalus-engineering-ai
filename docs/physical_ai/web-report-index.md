@@ -1238,3 +1238,14 @@ match for the guarded input. Live novelty and pricing remain unverified.
 
 The calculation uses a nominal upright cylinder and an axis-aligned box at
 five poses. It does not verify the returned witness mesh or continuous clearance.
+
+### Indexer camera screen
+
+The [camera control](web-indexer-camera-v1.json) compares fixed source-projected
+rays from two views across five poses. The frozen rotation changes target hits.
+The 2 mm guard shift changes the clearance screen without changing these ray
+classifications. Only the witness, platform and guard participate.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.web_indexer_camera RETURNED.glb
+```

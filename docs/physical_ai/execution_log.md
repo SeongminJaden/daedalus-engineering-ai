@@ -22455,3 +22455,24 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   or cloud action.
 - Eleven beta-control tests and three keyed-plate tests passed, including
   exact regeneration and achieved-state continuity.
+
+## 2026-12-26 KST — Training augmentation and coverage diagnostic
+
+- The [tooling-stop adapter](tooling-stop-adapter.md) augments only the
+  synthetic training cube. The independent task already had a supported
+  frozen command, so both modes shared one passing simulation. Terminal
+  error was 0.475956 mm. No incremental task benefit was observed.
+  Model SHA-256 `279582959c3c16793c78544192e568b3670afd165cde50434174ddc44dbe4fbe`.
+  Archive SHA-256 `cabf9b1f08b9f63ee74ab16b110e6e1e62fa2e384b3703124567518002b32c9a`.
+- The [coverage diagnostic](adapter-coverage.md) finds 154 preserved,
+  eight added and 180 abstained requests over 342 fixed-origin grid points.
+  The grid may include training points and does not establish dynamic success.
+- The [WEB camera screen](web-indexer-camera-v1.json) detects frozen indexer
+  motion. The guard shift changes clearance without changing sampled rays.
+  The [APP gripper packet](app-gripper-evidence-v1.json) binds aperture and
+  resource proxies. Neither packet contains service output.
+- Official WEB and Desktop guidance was reviewed. Organizer mail search
+  returned no matches. The last verified WEB session expired. Live jobs,
+  balance and APP approval remain unverified. No upload, charge, APP run
+  or cloud action.
+- Eight focused tests passed across adaptation, coverage and beta packets.

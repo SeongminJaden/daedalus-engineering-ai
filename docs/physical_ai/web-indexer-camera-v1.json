@@ -1,0 +1,312 @@
+{
+  "schema": "daedalus.web_indexer_camera_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_indexer_camera.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "supplied_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "views": {
+      "guard_side": [
+        1.445,
+        0.765,
+        -0.52
+      ],
+      "opposite": [
+        1.445,
+        0.765,
+        -0.2
+      ]
+    },
+    "scope": "Fixed source-projected rays at five poses. Only the witness, platform and guard participate. No full-scene rendering or service result.",
+    "status": "measured",
+    "samples": [
+      {
+        "time": 0.0,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.0,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.25,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.25,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.5,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.5,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.75,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 16,
+          "occluded_to_occluded": 9
+        }
+      },
+      {
+        "time": 0.75,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 1.0,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 8,
+          "occluded_to_occluded": 17
+        }
+      },
+      {
+        "time": 1.0,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      }
+    ]
+  },
+  "shifted_guard": {
+    "schema": "daedalus.web_indexer_camera.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "supplied_sha256": "b93f0aea1e2fe5c61ba8eb84245e6f55e3968b4ceb5b78e201cb99fc7154c831",
+    "views": {
+      "guard_side": [
+        1.445,
+        0.765,
+        -0.52
+      ],
+      "opposite": [
+        1.445,
+        0.765,
+        -0.2
+      ]
+    },
+    "scope": "Fixed source-projected rays at five poses. Only the witness, platform and guard participate. No full-scene rendering or service result.",
+    "status": "measured",
+    "samples": [
+      {
+        "time": 0.0,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.0,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.25,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.25,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.5,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.5,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.75,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 16,
+          "occluded_to_occluded": 9
+        }
+      },
+      {
+        "time": 0.75,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 1.0,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 8,
+          "occluded_to_occluded": 17
+        }
+      },
+      {
+        "time": 1.0,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      }
+    ]
+  },
+  "frozen": {
+    "schema": "daedalus.web_indexer_camera.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "supplied_sha256": "27f1537f841be76752988e46c4ec83b5702e5b0b4854fa30c56a3d62d63f783b",
+    "views": {
+      "guard_side": [
+        1.445,
+        0.765,
+        -0.52
+      ],
+      "opposite": [
+        1.445,
+        0.765,
+        -0.2
+      ]
+    },
+    "scope": "Fixed source-projected rays at five poses. Only the witness, platform and guard participate. No full-scene rendering or service result.",
+    "status": "measured",
+    "samples": [
+      {
+        "time": 0.0,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.0,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.25,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 20,
+          "occluded_to_occluded": 5
+        }
+      },
+      {
+        "time": 0.25,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_target_miss": 4,
+          "visible_to_visible": 16,
+          "occluded_to_target_miss": 1,
+          "occluded_to_occluded": 4
+        }
+      },
+      {
+        "time": 0.5,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 16,
+          "visible_to_target_miss": 4,
+          "occluded_to_target_miss": 5
+        }
+      },
+      {
+        "time": 0.5,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_target_miss": 12,
+          "visible_to_visible": 8,
+          "occluded_to_target_miss": 3,
+          "occluded_to_visible": 2
+        }
+      },
+      {
+        "time": 0.75,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_visible": 8,
+          "visible_to_target_miss": 8,
+          "occluded_to_target_miss": 9
+        }
+      },
+      {
+        "time": 0.75,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_target_miss": 20,
+          "occluded_to_target_miss": 5
+        }
+      },
+      {
+        "time": 1.0,
+        "view": "guard_side",
+        "transitions": {
+          "visible_to_target_miss": 8,
+          "occluded_to_target_miss": 17
+        }
+      },
+      {
+        "time": 1.0,
+        "view": "opposite",
+        "transitions": {
+          "visible_to_target_miss": 20,
+          "occluded_to_target_miss": 5
+        }
+      }
+    ]
+  }
+}

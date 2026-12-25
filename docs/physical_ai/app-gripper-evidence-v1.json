@@ -1,0 +1,259 @@
+{
+  "schema": "daedalus.app_gripper_evidence_controls.v1",
+  "identity": {
+    "schema": "daedalus.app_gripper_evidence.v1",
+    "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+    "supplied_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+    "aperture": {
+      "schema": "daedalus.app_gripper_aperture.v1",
+      "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "supplied_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "tolerance_mm": 0.1,
+      "sections": [
+        {
+          "y_m": 0.025,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.035,
+          "source_gap_mm": 41.999999433755875,
+          "supplied_gap_mm": 41.999999433755875,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.045,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.055,
+          "source_gap_mm": 41.999999433755875,
+          "supplied_gap_mm": 41.999999433755875,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.065,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.07500000000000001,
+          "source_gap_mm": 41.999999433755875,
+          "supplied_gap_mm": 41.999999433755875,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.085,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.095,
+          "source_gap_mm": 41.999999433755875,
+          "supplied_gap_mm": 41.999999433755875,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.105,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.11499999999999999,
+          "source_gap_mm": 41.999999433755875,
+          "supplied_gap_mm": 41.999999433755875,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.125,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        }
+      ],
+      "scope": "Synthetic projected jaw gaps at tooth and inter-tooth planes. No continuous clearance, grasp stability or APP processing is established."
+    },
+    "resources": {
+      "source": {
+        "bytes": 4356,
+        "triangles": 180,
+        "scene_nodes": 3,
+        "texture_count": 0,
+        "texture_pixels": 0,
+        "image_dimensions": [],
+        "unique_meshes": 3,
+        "unique_accessors": 5,
+        "packed_accessor_bytes": 2592,
+        "rgba8_full_mip_bytes": 0,
+        "hypothetical_payload_bytes": 2592
+      },
+      "supplied": {
+        "bytes": 4356,
+        "triangles": 180,
+        "scene_nodes": 3,
+        "texture_count": 0,
+        "texture_pixels": 0,
+        "image_dimensions": [],
+        "unique_meshes": 3,
+        "unique_accessors": 5,
+        "packed_accessor_bytes": 2592,
+        "rgba8_full_mip_bytes": 0,
+        "hypothetical_payload_bytes": 2592
+      },
+      "supplied_minus_source": {
+        "bytes": 0,
+        "triangles": 0,
+        "scene_nodes": 0,
+        "hypothetical_payload_bytes": 0
+      }
+    },
+    "service_provenance": null,
+    "credit_debit": null,
+    "scope": "Local aperture and hypothetical payload proxies. No GPU memory, runtime, service output or billing is measured."
+  },
+  "missing_tooth": {
+    "schema": "daedalus.app_gripper_evidence.v1",
+    "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+    "supplied_sha256": "f24d946eaa18a9b54b079000f4a8cef0127aa3588e68072203c96e304f47f437",
+    "aperture": {
+      "schema": "daedalus.app_gripper_aperture.v1",
+      "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "supplied_sha256": "f24d946eaa18a9b54b079000f4a8cef0127aa3588e68072203c96e304f47f437",
+      "tolerance_mm": 0.1,
+      "sections": [
+        {
+          "y_m": 0.025,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.035,
+          "source_gap_mm": 41.999999433755875,
+          "supplied_gap_mm": 41.999999433755875,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.045,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.055,
+          "source_gap_mm": 41.999999433755875,
+          "supplied_gap_mm": 41.999999433755875,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.065,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 39.99999910593033,
+          "error_mm": 2.0000003278255463,
+          "status": "outside_screen"
+        },
+        {
+          "y_m": 0.07500000000000001,
+          "source_gap_mm": 41.999999433755875,
+          "supplied_gap_mm": 41.999999433755875,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.085,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.095,
+          "source_gap_mm": 41.999999433755875,
+          "supplied_gap_mm": 41.999999433755875,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.105,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.11499999999999999,
+          "source_gap_mm": 41.999999433755875,
+          "supplied_gap_mm": 41.999999433755875,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        },
+        {
+          "y_m": 0.125,
+          "source_gap_mm": 37.99999877810478,
+          "supplied_gap_mm": 37.99999877810478,
+          "error_mm": 0.0,
+          "status": "within_screen"
+        }
+      ],
+      "scope": "Synthetic projected jaw gaps at tooth and inter-tooth planes. No continuous clearance, grasp stability or APP processing is established."
+    },
+    "resources": {
+      "source": {
+        "bytes": 4356,
+        "triangles": 180,
+        "scene_nodes": 3,
+        "texture_count": 0,
+        "texture_pixels": 0,
+        "image_dimensions": [],
+        "unique_meshes": 3,
+        "unique_accessors": 5,
+        "packed_accessor_bytes": 2592,
+        "rgba8_full_mip_bytes": 0,
+        "hypothetical_payload_bytes": 2592
+      },
+      "supplied": {
+        "bytes": 5256,
+        "triangles": 168,
+        "scene_nodes": 3,
+        "texture_count": 0,
+        "texture_pixels": 0,
+        "image_dimensions": [],
+        "unique_meshes": 3,
+        "unique_accessors": 6,
+        "packed_accessor_bytes": 3360,
+        "rgba8_full_mip_bytes": 0,
+        "hypothetical_payload_bytes": 3360
+      },
+      "supplied_minus_source": {
+        "bytes": 900,
+        "triangles": -12,
+        "scene_nodes": 0,
+        "hypothetical_payload_bytes": 768
+      }
+    },
+    "service_provenance": null,
+    "credit_debit": null,
+    "scope": "Local aperture and hypothetical payload proxies. No GPU memory, runtime, service output or billing is measured."
+  }
+}

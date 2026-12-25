@@ -1841,3 +1841,15 @@ screen and no APP output or grasp stability was measured.
 The [gripper control](app-gripper-aperture-control-v1.json) also omits one
 left-jaw tooth. Only its sampled plane changes, by 2 mm. This distinguishes
 local tooth loss from a uniform 1 mm closure. Both are synthetic controls.
+
+### Gripper evidence packet
+
+The [local packet](app-gripper-evidence-v1.json) binds aperture measurements
+and hypothetical resource proxies to the same source and return. Removing one
+tooth reduces 12 triangles but changes its sampled gap by 2 mm. The exported
+file is 900 bytes larger, illustrating why triangle count alone is insufficient.
+No GPU runtime or APP result is established.
+
+```sh
+.venv/bin/python -m scripts.build_app_gripper_evidence RETURNED.glb
+```
