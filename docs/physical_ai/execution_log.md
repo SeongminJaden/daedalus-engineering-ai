@@ -21153,3 +21153,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three focused tests passed, including byte-exact regeneration. Archive SHA-256 `eeb6c2f8532a1640ec5bf25bb96d2ac4b81284314698a47ec910cdc421c29b8e`.
 - The offline APP payload estimate peaks at 115,461,480 hypothetical packed bytes, excluding runtime overhead. Three tests and byte-exact regeneration passed. Archive SHA-256 `d904388df6b74179a46a892355bc390228d81cb5c3f7d9c099149530ba0c05fc`. No GPU memory was measured.
 - WEB authentication remains expired and current replies, quote and balance unverified. APP approval and cloud eligibility remain unverified. No upload, charge, installation or cloud action was started.
+
+## 2026-12-25 — Extended vertical timing
+
+- Compared 32 and 40 ticks against the three archived shorter controls, keeping the prescribed rest, design, command, load and controller fixed. The finite duration search ends here.
+- At 32 ticks the first leg missed by 1.158911 mm with 98.725583 kPa peak stress. At 40 ticks it passed at 0.933993 mm, 97.003145 kPa, 0.271941 µm and 3.482376 N·m peak requested torque. Neither clipped, and both retained a 7.852352 mm minimum sampled gap.
+- The 40-tick schedule is the shortest passing tested option. It adds 1.00 s to the original 0.25 s deadline. The error at that original deadline was 16.664409 mm. Tracking margin at the revised deadline is only 0.066007 mm.
+- This result covers one synthetic leg. Achieved commissioning, successors, continuous clearance and hardware remain unassessed.
+- Three focused tests passed, including byte-exact regeneration and FK checks. Archive SHA-256 `f7697fefd98fcf0054109f528b7d9abb61ba04389e263be41395dc800f5005ad`.
+- The refreshed organizer mail search showed no matching messages. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
