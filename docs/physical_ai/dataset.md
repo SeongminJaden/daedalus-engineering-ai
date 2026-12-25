@@ -2510,3 +2510,7 @@ The [wall and policy choice](lateral-policy-design-choice.md) retains abstention
 ### Sampled wall tolerances
 
 The [wall tolerance study](lateral-wall-tolerance.md) replays four illustrative thickness endpoints from transferred nominal states. Only the 3.5 mm nominal wall meets the base caps at all three samples. Continuous intervals and independent commissioning remain unassessed.
+
+### Shoulder sizing
+
+The [shoulder sizing study](lateral-shoulder-sizing.md) compares two sourced drives on six fixed wall motions, including ideal reflected rotor inertia. AK80-64 meets all sampled scalars; installed tracking and thermal duty remain unknown.

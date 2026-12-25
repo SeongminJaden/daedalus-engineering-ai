@@ -21415,3 +21415,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The source capture screen finds five qualifying times at the elevated view and three at each other view. Report SHA-256 `d26d0036223f329504376589da6485ff3ba996b2da8526162e9cd394eab97c38`. These are discrete geometric samples.
 - Added a registered color-target comparator. Six synthetic tests passed, including flipped and missing textures. No APP output was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud operation was initiated.
+
+## 2026-12-25 — Shoulder sizing and APP preflight
+
+- Six archived lateral wall motions reproduced. AK80-64 meets the illustrative mass, rated torque and speed scalars at all six gauges; AK10-9 exceeds the mass cap at 3.9–4.1 mm. Ideal reflected inertia raises AK80-64 estimated peak torque to 3.699–3.842 N·m. Installed tracking, thermal duty and coupled envelope remain unassessed.
+- Three sizing tests passed. Report SHA-256 `1b73421e96f8143177896d1b22e9b608f9a75aa36ccf1e9f3001a844411eddc2`.
+- Added single-file APP preflight against source and payload manifests. Three tests passed, including corrupted input and blocked prerequisites. No APP output was evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud action was initiated.

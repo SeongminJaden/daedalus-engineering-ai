@@ -1200,3 +1200,7 @@ The [color-target return audit](app-color-return-audit.md) checks four
 registered RGB probes. A flipped texture fails the synthetic control.
 Missing texture or registration leaves the result incomplete. No APP output
 was evaluated.
+
+The [single-file preflight](app-case-preflight.md) checks actual GLB bytes
+against the pinned manifests and reports prerequisite status. It does not
+authorize submission or establish cloud eligibility.

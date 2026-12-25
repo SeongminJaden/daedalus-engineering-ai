@@ -76,6 +76,8 @@ The [56-tick fourth-leg replay](docs/physical_ai/radial-vertical-wall-fourth-ret
 The [fourth-leg terminal hold](docs/physical_ai/radial-vertical-wall-fourth-hold.md) passes all sampled gates at 6.25 s with 0.308 mm tracking error. Two successors remain unassessed.
 The [final two legs](docs/physical_ai/radial-vertical-wall-after-hold.md) pass on the 4 mm arm, reaching the final waypoint at 8.75 s with 0.154 mm error. The route uses prescribed initial rest and revised timing.
 The [interval clearance bound](docs/physical_ai/radial-vertical-wall-interval-clearance.md) certifies all 2,800 pair-intervals for joint-linear interpolation, with a 0.546 mm minimum lower bound. Actual plant clearance remains unassessed.
+The [shoulder sizing study](docs/physical_ai/lateral-shoulder-sizing.md) compares sourced drives on six fixed wall motions. The AK80-64 meets the sampled scalar limits under the illustrative mass cap; installed performance remains unassessed.
+
 The [wall tolerance study](docs/physical_ai/lateral-wall-tolerance.md) finds that only the 3.5 mm nominal wall meets the base caps at all sampled thicknesses. Continuous tolerance eligibility remains unassessed.
 
 The [wall and policy choice](docs/physical_ai/lateral-policy-design-choice.md) screens four combinations against explicit limits and target coverage. None covers both authored requests.
