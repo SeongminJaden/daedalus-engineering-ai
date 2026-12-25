@@ -1,0 +1,142 @@
+{
+  "illustrative_start_ball_radius_m": 0.001,
+  "policy_model_sha256": "09594b7efab7debd5130ffd92bbae1e10855768943b6ba860f753baac1911887",
+  "rows": [
+    {
+      "achieved_handoff": null,
+      "assumed_start_ball": {
+        "max_radius_m": 0.05100000000000002,
+        "min_radius_m": 0.049000000000000016,
+        "minimum_interval_gap_m": 0.03130819398704587,
+        "outside_for_all_starts": true
+      },
+      "beam": null,
+      "decision": {
+        "command_m": null,
+        "goal_error_m": null,
+        "radius_m": 0.05000000000000002,
+        "signed_radial_distance_m": 0.03230819398704587,
+        "status": "abstained_outside_radial_support"
+      },
+      "entry": {
+        "t": 0.7,
+        "xyz": [
+          0.47,
+          0.22,
+          -0.04
+        ]
+      },
+      "reference_start": {
+        "t": 0.0,
+        "xyz": [
+          0.47,
+          0.27,
+          -0.04
+        ]
+      },
+      "stock": null,
+      "successors": [
+        {
+          "decision": null,
+          "reference": {
+            "t": 1.4,
+            "xyz": [
+              0.47,
+              0.17,
+              -0.04
+            ]
+          },
+          "status": "blocked_on_abstention"
+        }
+      ],
+      "task": {
+        "content_sha256": "4be42947657643dc986fbf6d59225a6ada5d3d29c7a0d57fa8f4074168a62f4a",
+        "demo_id": "vertical_approach-01",
+        "family": "vertical_approach",
+        "lineage": "vertical_approach-template-v1",
+        "split": "held_out",
+        "trajectory_group_id": "98c59066b0cd803591ce527dfe5a671ad248935f94c26decbdbe575cc5e0fe05"
+      },
+      "torque_nm": null,
+      "tracking_error_m": null
+    },
+    {
+      "achieved_handoff": null,
+      "assumed_start_ball": {
+        "max_radius_m": 0.05100000000000002,
+        "min_radius_m": 0.049000000000000016,
+        "minimum_interval_gap_m": 0.03130819398704587,
+        "outside_for_all_starts": true
+      },
+      "beam": null,
+      "decision": {
+        "command_m": null,
+        "goal_error_m": null,
+        "radius_m": 0.05000000000000002,
+        "signed_radial_distance_m": 0.03230819398704587,
+        "status": "abstained_outside_radial_support"
+      },
+      "entry": {
+        "t": 0.7,
+        "xyz": [
+          0.45,
+          0.21,
+          0.05
+        ]
+      },
+      "reference_start": {
+        "t": 0.0,
+        "xyz": [
+          0.45,
+          0.26,
+          0.05
+        ]
+      },
+      "stock": null,
+      "successors": [
+        {
+          "decision": null,
+          "reference": {
+            "t": 1.4,
+            "xyz": [
+              0.45,
+              0.16,
+              0.05
+            ]
+          },
+          "status": "blocked_on_abstention"
+        }
+      ],
+      "task": {
+        "content_sha256": "ec22ddfd10fb6fe75fbbc657893b18ce5f8d5edce6cca1c2a6ca3ea892eb42da",
+        "demo_id": "vertical_approach-02",
+        "family": "vertical_approach",
+        "lineage": "vertical_approach-template-v1",
+        "split": "held_out",
+        "trajectory_group_id": "40eff528f5264edeee16221659a9168c413eccdea0561d465c854258fa9bd63c"
+      },
+      "torque_nm": null,
+      "tracking_error_m": null
+    }
+  ],
+  "schema": "daedalus.radial_vertical_preflight.v1",
+  "scope": "Two translated placements of one held-out synthetic template; ideal reference-start queries",
+  "selected_design": "short",
+  "selected_design_sha256": "0b409af7814e68f59c7ec9cba13fd8511a9a9c97236ec4a7d385c691c938ff09",
+  "sources": {
+    "embodiment-radial-gain-transfer-v1.json": "789a3ae53e190b01ef31a5f321015b77e3c33a60b2fdf92058781e3756f37973",
+    "embodiment-radial-two-origin-choice-v1.json": "0102e6dc610801c688830835b738fce769497bb07b52a2157b587ddeb6e65839",
+    "embodiment-tasks-v1/manifest.json": "14bc4722ba775f8c3e2f915096b74b2391e27daa848ecd6ecfee080dc6e39211",
+    "embodiment-tasks-v1/vertical_approach-01.json": "230c82801925eda892bc900a3e990f2d51eb3ea140b0e758075cd0f2de1922dd",
+    "embodiment-tasks-v1/vertical_approach-02.json": "645f7923183c33863bb3f128fa5c5a9352304e27e8b9d688a473ee652bd88ea4"
+  },
+  "support_m": [
+    0.00799999999999998,
+    0.01769180601295415
+  ],
+  "train_content_sha256": "15b3c1224266850ba6ff0c93a5b7099259cb773426b272ce95bf480baff0e9d2",
+  "training_families": [
+    "dogleg",
+    "terrace"
+  ]
+}

@@ -21100,3 +21100,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both origins belong to one reused synthetic held-out family. The decision uses sampled evidence, with no hardware or continuous-clearance qualification.
 - Three focused tests passed, including byte-exact regeneration, policy mismatch rejection and Pareto checks. Archive SHA-256 `0102e6dc610801c688830835b738fce769497bb07b52a2157b587ddeb6e65839`.
 - The refreshed organizer mail search showed no matching messages. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Vertical-approach support preflight
+
+- Fixed the short design and frozen radial policy after arch selection. Queried the first reference-start displacement of two held-out vertical-approach placements. Both are translations of one 50 mm template.
+- Both requests abstained, 32.308194 mm beyond the maximum training radius of 17.691806 mm. A conditional 1 mm start-error ball still leaves at least 31.308194 mm outside support.
+- Both successors remain blocked. An achieved handoff within the assumed ball has not been demonstrated. Tracking, torque, beam response and clearance remain unassessed.
+- Three focused tests passed, including byte-exact regeneration, support boundaries and split-overlap rejection. Archive SHA-256 `938f4d94a270935aabaed4e55a8234f49c0f89697d78926f7c13f77d563f7f4d`.
+- The organizer mail review timed out and no new correspondence was verified. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
