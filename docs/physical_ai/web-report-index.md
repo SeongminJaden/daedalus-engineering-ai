@@ -651,3 +651,22 @@ source-projected rays against a supplied workcell. No service return was evaluat
 The [workcell follow-up card](web-workcell-motion-followup.md) rejects
 11 pinned historical inputs, including jobs 400, 402 and 405. The live job list and quote remain
 unverified.
+
+## Offline quote screening
+
+The [budget screen](../../scripts/check_web_budget.py) checks a manually
+verified quote against a posted balance, outstanding commitments, the
+unspent APP allocation and caller-supplied WEB limits. Pending APP credits
+are counted once. Routine spending also preserves the critical reserve and
+the KST daily cap. Pending routine charges count toward the current day until
+resolved. A quote must match the proposed run ID and be fresh. An existing
+pending or settled run blocks a duplicate.
+
+Run with a private local JSON record and an explicit timezone-aware review
+time. The screen never authorizes spending or changes the ledger. Do not
+commit account records or use an old balance as live evidence.
+
+```sh
+.venv/bin/python -m scripts.check_web_budget PRIVATE_RECORD.json --as-of 2026-12-25T20:00:00+09:00
+.venv/bin/python -m pytest -q tests/test_check_web_budget.py
+```

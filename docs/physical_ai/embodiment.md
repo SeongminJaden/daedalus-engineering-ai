@@ -5730,3 +5730,7 @@ The [rail sequence](rail-sequence.md) carries achieved position, velocity and re
 ### Rail inspection start-state comparison
 
 The [paired comparison](rail-start-comparison.md) evaluates the same exit from release and from the achieved entry state. Ordered execution increases exit error on both drives. Independent return motion remains unassessed.
+
+### Rail wall co-design
+
+The [wall co-design study](rail-wall-codesign.md) re-commissions a 4 mm section with its own mass and inertia. It reduces peak modeled stress by 8.218 kPa and adds 41.24 g. Only the 3.5 mm section meets the example mass cap.

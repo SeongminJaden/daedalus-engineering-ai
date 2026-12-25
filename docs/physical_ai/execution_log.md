@@ -21524,3 +21524,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The same exit mark passed from commissioning release and after the achieved entry. AK10/AK80 exit errors rose from 0.382/0.364 mm to 0.792/0.759 mm. Peak shoulder requests rose from 3.411/3.411 to 3.532/3.699 N·m. The independent exit used the frozen radial branch and the ordered exit used the octant extension. Both drives remain on each protocol frontier. Two tests passed. SHA-256 `052e69b41b2c64bf02ee34b3511facd07e7dc5fea66e6f3ea09dc7b572b40`. Independent return motion is unassessed.
 - The WEB evidence packet can optionally include raised-pin visibility. The APP packet now measures stress-texture area and signed-edge differences at 256 pixels. Nine focused tests passed across packet and texture controls. No service output was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Rail wall co-design and budget screens
+
+- Re-commissioned the 4 mm AK10 forearm on the ordered rail task. Both walls passed sampled task and physical gates. The thicker wall reduced peak stress from 92.994 to 84.776 kPa, increased mass from 1.27066 to 1.31190 kg and exceeded the 1.30 kg cap by 11.90 g. Only 3.5 mm qualified. Three tests passed. SHA-256 `c764cd968249d1f6a34e922fa77b61ebc62f50d24346cef5b023057b6b0ff58d`. This is one synthetic route without hardware qualification.
+- Added a fail-closed WEB quote screen for shared-pool commitments, daily limits and duplicate runs. Five synthetic tests passed. No live quote was verified.
+- Calibrated an APP compute-only estimator against dated public Azure list meters. Two tests passed. Storage, licensing, tax and network remain unknown. No account quote or provisioning was performed.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
