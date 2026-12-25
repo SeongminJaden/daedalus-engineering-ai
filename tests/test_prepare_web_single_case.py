@@ -22,3 +22,13 @@ def test_duplicate_source_cannot_be_prepared():
     blob = b"test"
     with pytest.raises(ValueError,match="archived"):
         manifest(blob,dict(source_sha256=digest(blob),source_matches=[402]))
+
+
+def test_reserialized_archived_scene_cannot_be_prepared():
+    from scripts.prepare_web_occlusion_workcell import digest
+
+    blob = b"synthetic"
+    plan = dict(source_sha256=digest(blob), source_matches=[],
+                archived_scene_check=dict(matching_jobs=[402]))
+    with pytest.raises(ValueError, match="archived"):
+        manifest(blob, plan)

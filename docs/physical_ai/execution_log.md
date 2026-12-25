@@ -21642,3 +21642,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Unchanged 64/16 gains passed the reverse-direction clip-plate task on both walls. Second-mark errors fell from 1.144/1.152 to 0.664/0.668 mm. Peak requested torque was 3.618/3.722 N·m. Both baselines missed tracking only. Three tests passed, including exact regeneration. Archive SHA-256 `51466539cb3d2ccdf116c515fd7631cb7ffb93c4efe2ad16d76d07d68727e66b`. No hardware measurement.
 - WEB and APP budget checks now reject declarations that weaken the reserved allocation or WEB limits. Thirteen focused tests passed. WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-25 — Task-conditioned bracket wall selection
+
+- Both designs completed the two-mark synthetic inspection. The 0.33 kg budget selected the 3.5 mm wall at 0.31066 kg and 94.287 kPa. The 87 kPa budget selected the 4.0 mm wall at 0.35190 kg and 85.955 kPa. Peak requested torques were 3.631/3.736 N·m and worst deadline errors 0.720/0.725 mm. Three tests passed, including exact regeneration. Archive SHA-256 `3d06884f7217f3f4e477752807fcd36b8a82e1d33e05c7f05b9e79304bad465c`. Budgets are illustrative. No hardware measurement.
+- WEB preflight now checks normalized JSON and binary fingerprints of available verified original GLBs as well as exact input hashes. It does not detect arbitrary geometric equivalence. Eleven focused tests passed. WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge, cloud action or APP run was initiated.

@@ -9,6 +9,33 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parents[1] / "docs/physical_ai"
 
 
+def canonical_glb_digest(blob):
+    """Ignore JSON formatting, key order and the exporter name only."""
+    from scripts.prepare_animated_slide import parse
+
+    document, binary = parse(blob)
+    if isinstance(document.get("asset"), dict):
+        document["asset"].pop("generator", None)
+    description = json.dumps(document, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return sha256(len(description).to_bytes(8, "big") + description + binary).hexdigest()
+
+
+def archived_scene_matches(blob, sources):
+    """Check available original GLBs after verifying their recorded byte hashes."""
+    fingerprint = canonical_glb_digest(blob)
+    matches = []
+    checked = []
+    for path in sorted(ROOT.glob("*-???-source.glb")):
+        job = int(path.name[-14:-11])
+        original = path.read_bytes()
+        if sources.get(job) != sha256(original).hexdigest():
+            raise ValueError(f"Unverified archived source for job {job}")
+        checked.append(job)
+        if canonical_glb_digest(original) == fingerprint:
+            matches.append(job)
+    return dict(checked_jobs=sorted(checked), matching_jobs=sorted(matches))
+
+
 def web_sources():
     with ZipFile(ROOT / "keyed-shaft-assembly-001.zip") as archive:
         hub = archive.read("inputs/hub.glb")

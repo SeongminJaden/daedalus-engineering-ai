@@ -81,13 +81,14 @@ def audit():
 
 
 def proposal():
-    from scripts.beta_input_index import web_sources
+    from scripts.beta_input_index import archived_scene_matches, web_sources
     source, omission = prepare()
     history = web_sources()
     matches = lambda blob: sorted(job for job, sha in history.items() if sha == digest(blob))
     return dict(schema="daedalus.web_occlusion_proposal.v1",
                 source_sha256=digest(source), omission_sha256=digest(omission),
                 historical_jobs_checked=len(history), source_matches=matches(source),
+                archived_scene_check=archived_scene_matches(source, history),
                 omission_matches=matches(omission), proposed_file="screen.glb",
                 question="Does the raised pin remain occluded from the elevated source camera?",
                 live_job_list_verified=False, submission_authorized=False,

@@ -11,10 +11,12 @@ MANIFEST = "manifest.json"
 
 def manifest(blob, plan):
     sha = digest(blob)
-    if sha != plan["source_sha256"] or plan["source_matches"]:
+    if (sha != plan["source_sha256"] or plan["source_matches"]
+            or plan["archived_scene_check"]["matching_jobs"]):
         raise ValueError("Source is changed or matches an archived job")
     return dict(schema="daedalus.web_single_case.v1",case_id="screened-workcell",
                 file=FILE,sha256=sha,bytes=len(blob),historical_jobs_checked=plan["historical_jobs_checked"],
+                archived_scene_check=plan["archived_scene_check"],
                 question=plan["question"],live_job_list_verified=False,submission_authorized=False,
                 quote_credits=None,required_checks=plan["required_checks"])
 

@@ -798,7 +798,10 @@ The optional packet check binds the bounds to the same source and return.
 
 The [single-case preparation](../../scripts/prepare_web_single_case.py)
 writes one verified GLB and a local manifest into a new directory. It rejects
-exact matches in the archived input index. The live job list, relevant fixes,
+exact matches in the archived input index. It also checks available,
+hash-verified original GLBs for matching JSON and binary content after
+normalizing JSON key order and exporter name. This limited check does not
+detect all equivalent geometry or reindexed buffers. The live job list, relevant fixes,
 quote and balance still require review in the authenticated workspace.
 No upload or run is performed.
 

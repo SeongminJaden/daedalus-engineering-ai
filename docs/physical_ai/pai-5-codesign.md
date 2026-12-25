@@ -1041,3 +1041,7 @@ The [gain transfer study](latch-gain-transfer.md) compares fixed 64/16 and basel
 ### Reverse-direction feedback transfer
 
 The [clip-plate study](clip-gain-transfer.md) compares unchanged gains on a second ordered task with reversed lateral motion. Both walls passed with 64/16 gains at 0.664/0.668 mm second-mark error. Baseline errors were 1.144/1.152 mm. This is sampled simulation evidence.
+
+### Task-conditioned wall selection
+
+The [bracket-lug study](bracket-wall-choice.md) joins ordered tracking, torque and sampled structural checks to two illustrative design budgets. The mass-limited budget selects 3.5 mm and the stress-limited budget selects 4.0 mm. Both designs completed the simulated task.

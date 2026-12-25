@@ -40,3 +40,18 @@ def test_preflight_renamed_and_changed_bytes(tmp_path):
     path.write_bytes(b"")
     with pytest.raises(ValueError):
         lookup(path, sources)
+
+
+def test_scene_check_detects_reserialized_archived_input():
+    from scripts.beta_input_index import archived_scene_matches, canonical_glb_digest
+    from scripts.prepare_animated_slide import encode, parse
+
+    original = (ROOT / "workcell-marker-402-source.glb").read_bytes()
+    document, binary = parse(original)
+    document.setdefault("asset", {})["generator"] = "synthetic re-export"
+    reordered = encode(dict(reversed(list(document.items()))), binary)
+    assert reordered != original
+    assert canonical_glb_digest(reordered) == canonical_glb_digest(original)
+    assert 402 in archived_scene_matches(reordered, web_sources())["matching_jobs"]
+    document["nodes"][0]["name"] = "different scene"
+    assert canonical_glb_digest(encode(document, binary)) != canonical_glb_digest(original)

@@ -108,6 +108,8 @@ The [prescribed motion study](docs/physical_ai/tcp-contact-motion.md) adds rigid
 
 The [duration decision](docs/physical_ai/tcp-contact-duration.md) selects 25 ms from three tested schedules. Both walls pass the sampled shoulder, force and travel screens. Other actuator ratings remain unassessed.
 
+The [bracket wall choice](docs/physical_ai/bracket-wall-choice.md) compares two designs on an ordered inspection. Both passed in simulation. A mass-limited budget selected the 3.5 mm wall; a tighter stress budget selected 4.0 mm.
+
 The [clip-plate transfer study](docs/physical_ai/clip-gain-transfer.md) extends the fixed-gain result to a reverse-direction inspection. Both simulated walls passed, with second-mark errors of 0.664 and 0.668 mm.
 
 The [latch gain transfer study](docs/physical_ai/latch-gain-transfer.md) tests fixed feedback gains on a new ordered task. Both simulated arms passed both marks. Second-mark errors fell from 1.210/1.217 mm to 0.703/0.707 mm. Hardware stability remains unassessed.
