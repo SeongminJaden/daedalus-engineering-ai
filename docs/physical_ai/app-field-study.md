@@ -1655,3 +1655,18 @@ memory, elapsed time or cloud cost.
 ```sh
 .venv/bin/python -m scripts.summarize_app_return_resources --payload-limit-bytes 120000000 PRIVATE_PACKET.json
 ```
+
+### Synthetic camera calibration control
+
+The [camera calibration control](../../scripts/audit_app_camera_calibration.py)
+projects 12 known world points into three synthetic pinhole views and
+triangulates them. A shared 10 mm translation of the camera world frame
+preserves reprojection to numerical precision while shifting reconstructed
+points by 10 mm. Metric reference checks are therefore needed alongside
+reprojection residuals. This is a local geometry control for a possible
+3DGS-to-mesh study. No camera-file import format, APP output or rendering has
+been verified.
+
+```sh
+.venv/bin/python -m scripts.audit_app_camera_calibration
+```

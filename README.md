@@ -2706,3 +2706,7 @@ The changed assembly's full commissioning prefix remains unassessed.
 The [commissioning replay](docs/physical_ai/bayonet-wall-commission.md) blocks the 4 mm
 candidate before its contact handoff under the 3.50 N·m cap. The earlier
 0.794048 N contact result remains conditional on a prescribed start.
+
+The [commissioning retime](docs/physical_ai/bayonet-wall-commission-retime.md) extends the
+4 mm movement from 2 to 4 s. It removes modeled torque clipping and passes
+the hold at 4.5 s. Subsequent positioning and contact remain unassessed.

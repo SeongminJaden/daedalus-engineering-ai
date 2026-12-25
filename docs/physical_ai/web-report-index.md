@@ -1041,3 +1041,17 @@ can overlap. They do not measure rendered detection accuracy.
 ```sh
 .venv/bin/python -m scripts.summarize_web_camera_retention JOINT_VISIBILITY_REPORT.json
 ```
+
+### Event-aligned camera samples
+
+The [event camera control](web-event-camera-source-v1.json) samples both
+registered views at source 15 mm lift crossings, the midpoints between
+crossings, and the clip endpoints. Nine times produce 36 target-view samples.
+The source meets the joint screen only at the sampled 0.5 s instant in both
+views. This does not establish the duration of joint visibility. The same
+source-derived schedule can be applied to a returned GLB without using its
+own events to choose favorable sample times.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_event_camera RETURNED.glb
+```

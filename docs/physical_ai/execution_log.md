@@ -22160,3 +22160,27 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three commissioning tests passed in 44.43 s, including byte reproduction
   and independent plant replay. Eight camera and resource tests passed in
   3.91 s. The generated site matches the roadmap.
+
+## 2026-12-26 KST — Retimed commissioning and event-aligned cameras
+
+- The [4 mm commissioning retime](bayonet-wall-commission-retime.md) passes
+  a four-second movement and half-second hold with zero clipped commands.
+  Peak requested movement torque is 3.492792 N·m against the 3.50 N·m cap.
+  Release occurs at 4.5 s. The original two-second deadline is missed by
+  73.766 mm. Positioning and contact from this release remain unassessed.
+  Archive SHA-256
+  `2f5b651d96134f0699d98c305651a961981ab00e237a6c2a9afa956a5d4bb0a9`.
+- The [WEB event camera control](web-event-camera-source-v1.json) evaluates
+  36 target-view samples at nine source-derived times. Both views meet the
+  joint screen at 0.5 s only among those samples. No continuous visibility
+  or new service result is established.
+- The APP synthetic camera control reconstructs 12 known points in three
+  views. A shared 10 mm frame shift yields 10 mm world error with negligible
+  reprojection residual. No APP import format or service result is verified.
+- WEB and Desktop guidance were reviewed. The refreshed organizer mail search
+  returned no matches. The prior WEB session remains expired. Live balance,
+  job list and APP approval remain unverified. No upload, debit, cloud action
+  or APP run was initiated.
+- Three commissioning tests passed in 98.42 s, including byte reproduction.
+  Seven WEB camera and APP calibration tests passed in 24.53 s. The generated
+  site matches the roadmap.

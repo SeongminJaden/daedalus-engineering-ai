@@ -1,6 +1,7 @@
 """Screen simultaneous moving-pin visibility in fixed source-focused crops."""
 import argparse
 import json
+import math
 import struct
 from pathlib import Path
 
@@ -18,10 +19,15 @@ MIN_RETAINED = .8
 MIN_DISPLACEMENT_MM = 10.
 
 
-def audit(candidate):
+def audit(candidate, times=TIMES):
+    times = tuple(times)
+    if (not times or len(times) > 9 or len(set(times)) != len(times)
+            or any(not math.isfinite(t) or not 0 <= t <= 1 for t in times)):
+        raise ValueError("Expected up to nine distinct times in [0, 1]")
+    times = tuple(sorted(times))
     source, _ = build()
     report = dict(schema="daedalus.web_joint_visibility.v1", source_sha256=digest(source),
-                  supplied_sha256=digest(candidate), times_s=list(TIMES),
+                  supplied_sha256=digest(candidate), times_s=list(times),
                   criteria=dict(min_target_cells=MIN_CELLS, min_retained_fraction=MIN_RETAINED,
                                 min_displacement_mm=MIN_DISPLACEMENT_MM),
                   scope="Discrete opaque target-crop samples. Thresholds are local controls, "
@@ -31,7 +37,7 @@ def audit(candidate):
         if any(source_tracks[n] is None or supplied_tracks[n] is None for n in TRACKS):
             raise ValueError("Unresolved pin correspondence")
         rows = []
-        for t in TIMES:
+        for t in times:
             a, b = pose_parts(source, t), pose_parts(candidate, t)
             labels = {name:i for i,name in enumerate(sorted(a.keys() | b.keys()))}
             for view in VIEWS_USED:
@@ -57,7 +63,7 @@ def audit(candidate):
         for view in VIEWS_USED:
             ready_times[view] = {}
             for prefix in ("source", "supplied"):
-                ready_times[view][prefix] = [t for t in TIMES if all(
+                ready_times[view][prefix] = [t for t in times if all(
                     r[prefix+"_ready"] for r in rows if r["view"] == view and r["time_s"] == t)]
         report.update(status="measured", rows=rows, joint_ready_times_s=ready_times)
     except (ValueError, KeyError, IndexError, TypeError, struct.error) as exc:
