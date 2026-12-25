@@ -1,0 +1,1190 @@
+{
+  "schema": "daedalus.workcell_topology.v1",
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "weld_grid_m": 1e-07,
+  "source_nodes": 147,
+  "candidate_nodes": 147,
+  "source_topology": {
+    "bench": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bin-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bin-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bin-2": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bin-3": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-0-0": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-0-1": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-0-2": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-0-3": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-0-4": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-0-5": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-0-6": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-0-7": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-0-8": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-1-0": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-1-1": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-1-2": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-1-3": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-1-4": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-1-5": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-1-6": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-1-7": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-1-8": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-2-0": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-2-1": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-2-2": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-2-3": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-2-4": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-2-5": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-2-6": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-2-7": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-2-8": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-3-0": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-3-1": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-3-2": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-3-3": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-3-4": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-3-5": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-3-6": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-3-7": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "bushing-3-8": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "cable-0": {
+      "triangles": 6188,
+      "welded_used_vertices": 3096,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "cable-1": {
+      "triangles": 6188,
+      "welded_used_vertices": 3096,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "cable-2": {
+      "triangles": 6188,
+      "welded_used_vertices": 3096,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "cable-3": {
+      "triangles": 6188,
+      "welded_used_vertices": 3096,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "cable-4": {
+      "triangles": 6188,
+      "welded_used_vertices": 3096,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "cable-5": {
+      "triangles": 6188,
+      "welded_used_vertices": 3096,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "cable-6": {
+      "triangles": 6188,
+      "welded_used_vertices": 3096,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "cable-7": {
+      "triangles": 6188,
+      "welded_used_vertices": 3096,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "leg-0-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "leg-0-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "leg-1-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "leg-1-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-00-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-00-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-01-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-01-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-02-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-02-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-03-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-03-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-04-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-04-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-05-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-05-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-06-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-06-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-07-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-07-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-08-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-08-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-09-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-09-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-10-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-10-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-11-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-11-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-12-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-12-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-13-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-13-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-14-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-14-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-15-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-15-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-16-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-16-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-17-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-17-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-18-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-18-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-19-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-19-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-20-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-20-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-21-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-21-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-22-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-22-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-23-0": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "pin-23-1": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "plate": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rail-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rail-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-x-0-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-x-0-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-x-1-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-x-1-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-x-2-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-x-2-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-x-3-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-x-3-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-z-0-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-z-0-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-z-1-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-z-1-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-z-2-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-z-2-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-z-3-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "rim-z-3-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-00": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-01": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-02": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-03": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-04": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-05": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-06": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-07": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-08": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-09": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-10": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-11": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-12": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-13": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-14": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-15": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-16": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-17": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-18": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-19": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-20": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-21": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-22": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "roller-23": {
+      "triangles": 96,
+      "welded_used_vertices": 50,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "tag17": {
+      "triangles": 2,
+      "welded_used_vertices": 4,
+      "components": 1,
+      "boundary_edges": 4,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "terminal-0": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "terminal-1": {
+      "triangles": 12,
+      "welded_used_vertices": 8,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    }
+  },
+  "missing_nodes": [],
+  "added_nodes": [],
+  "changed_nodes": {},
+  "scope": "Local-coordinate per-node quantized edge connectivity. Names require stable identity. Triangle count changes are expected under simplification. No geometric clearance certification."
+}

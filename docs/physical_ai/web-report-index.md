@@ -608,3 +608,10 @@ This is a source-only timing proposal. No WEB return was evaluated.
 The existing issue page still displayed Sign In. The refreshed organizer
 mail search returned no matching messages. Current jobs, replies, quotes
 and balance remain unverified. No upload or charge was initiated.
+
+## High-detail topology screen — 25 December 2026
+
+The [source topology audit](complex-workcell-topology.md) records 147 named
+nodes and 499,146 triangles. The open tag17 plane has four boundary edges.
+The local comparator can screen a supplied GLB for node and connectivity
+changes. No WEB output was evaluated.

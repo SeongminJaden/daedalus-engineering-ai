@@ -901,3 +901,7 @@ The [wall tolerance study](lateral-wall-tolerance.md) replays four illustrative 
 ### Shoulder sizing
 
 The [shoulder sizing study](lateral-shoulder-sizing.md) compares two sourced drives on six fixed wall motions, including ideal reflected rotor inertia. AK80-64 meets all sampled scalars; installed tracking and thermal duty remain unknown.
+
+### Closed-loop rotor replay
+
+The [rotor replay](lateral-rotor-replay.md) changes only the shoulder plant inertia under the original controller. AK10-9 passes the 1 mm tracking gate at 0.701 mm; AK80-64 misses at 1.091 mm. This is one conditional simulation.

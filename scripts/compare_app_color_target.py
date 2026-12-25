@@ -29,20 +29,20 @@ def source_bytes():
     return blob
 
 
-def sample(blob):
+def sample(blob, probes=PROBES):
     scene = trimesh.load_scene(io.BytesIO(blob), file_type="glb", process=False)
     nodes = list(scene.graph.nodes_geometry)
     if len(nodes) != 1:
-        return [{"status": "ambiguous_surface"} for _ in PROBES]
+        return [{"status": "ambiguous_surface"} for _ in probes]
     transform, name = scene.graph[nodes[0]]
     mesh = scene.geometry[name].copy()
     mesh.apply_transform(transform)
     visual = mesh.visual
     texture = getattr(getattr(visual, "material", None), "baseColorTexture", None)
     if texture is None or getattr(visual, "uv", None) is None:
-        return [{"status": "missing_texture_or_uv"} for _ in PROBES]
+        return [{"status": "missing_texture_or_uv"} for _ in probes]
     image = texture.convert("RGB")
-    return [probe_rgb(mesh, np.asarray(p), image) for p in PROBES]
+    return [probe_rgb(mesh, np.asarray(p), image) for p in probes]
 
 
 def compare(output, tolerance):

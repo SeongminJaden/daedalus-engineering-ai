@@ -1204,3 +1204,7 @@ was evaluated.
 The [single-file preflight](app-case-preflight.md) checks actual GLB bytes
 against the pinned manifests and reports prerequisite status. It does not
 authorize submission or establish cloud eligibility.
+
+The [inspection contrast audit](app-inspection-contrast.md) compares signed
+RGB transitions at three registered pairs. Blurred and inverted synthetic
+controls fail. No APP output was evaluated.

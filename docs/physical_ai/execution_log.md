@@ -21422,3 +21422,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three sizing tests passed. Report SHA-256 `1b73421e96f8143177896d1b22e9b608f9a75aa36ccf1e9f3001a844411eddc2`.
 - Added single-file APP preflight against source and payload manifests. Three tests passed, including corrupted input and blocked prerequisites. No APP output was evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Rotor replay and topology controls
+
+- The matched 3.5 mm lateral replay reproduced the zero-inertia trace and stock hashes. AK10-9 reached 0.701 mm and AK80-64 reached 1.091 mm at 500 ms. Both completed without clipping or travel stops. Only AK80 missed the tracking gate. Three tests passed. Report SHA-256 `7379321f83f0cb3714e79d6c8f2627d9c27e94b7ab29cf44cfefd0421b4cd0f5`.
+- Source topology screening recorded 147 named nodes and 499,146 triangles. Only the open tag17 plane has boundary edges under the quantization screen. Three tests passed. No WEB output was evaluated.
+- Added signed inspection contrast comparisons with blurred, inverted and missing texture controls. Six tests passed. No APP output was evaluated.
+- The current WEB and APP guides were reviewed. WEB still displayed Sign In and refreshed organizer correspondence had no matches. No upload, charge or cloud action was initiated.
