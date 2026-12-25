@@ -22305,3 +22305,19 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   Organizer mail search returned no matches. Live balance, jobs and APP
   approval remain unverified. No upload, charge or cloud action.
 - Three posture replay tests and two beta comparison tests passed.
+
+## 2026-12-26 KST — Contact-posture handoff and beta controls
+
+- The [4 mm posture handoff](bayonet-wall-posture-handoff.md) releases at
+  10.0 s after a 64-tick move and 16-tick hold. Both have zero clipped
+  commands. The achieved TCP is 0.126072 mm before the plane and stationary
+  inward capacity is 0.793427 N for a 0.75 N request. No contact is executed.
+  Archive SHA-256 `19b80d1d2549fde8c755ae8849ed8dcbc84b770ab8638dfa3a1524ec9b3753bc`.
+- The [WEB screen control](web-screen-surface-v1.json) detects a missing
+  triangle with unchanged bounds. The [APP registration control](app-rigid-registration-v1.json)
+  separates a rigid residual from a fitted scale. Both are offline synthetic
+  controls and do not measure service output.
+- WEB and Desktop guidance were reviewed. WEB showed Sign In Required.
+  Organizer mail search returned no matches. Live balance, jobs and APP
+  approval remain unverified. No upload, charge or cloud action.
+- Two screen and two registration tests passed.

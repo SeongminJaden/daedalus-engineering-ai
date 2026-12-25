@@ -2743,3 +2743,5 @@ of nine static endpoints within the limits. The selected endpoint requires
 Orientation is free. The connecting motion and contact remain unassessed.
 
 The [second-mark posture replay](docs/physical_ai/bayonet-second-posture-replay.md) releases simulated positioning at 7.5 s with zero clipped commands and 0.416012 mm terminal error. Orientation is free and contact remains unassessed.
+
+The [4 mm contact-posture handoff](docs/physical_ai/bayonet-wall-posture-handoff.md) releases a simulated stationary 0.75 N thrust request at 10.0 s. Contact motion remains unassessed.

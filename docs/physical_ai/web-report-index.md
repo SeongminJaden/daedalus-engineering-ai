@@ -1136,3 +1136,14 @@ not a WEB return or a contact verdict.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compare_web_adaptive_pin_pair RETURNED.glb
 ```
+
+### Inspection-screen surface comparison
+
+The [local screen control](web-screen-surface-v1.json) removes one triangle
+without changing the screen bounds. The sampled source-to-return distance is
+3.3282 mm and boundary edges change. This tests an occluder defect, not a
+WEB result or a measured camera detection.
+
+```sh
+.venv/bin/python -m scripts.compare_web_screen_surface RETURNED.glb
+```

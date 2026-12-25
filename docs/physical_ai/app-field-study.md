@@ -1750,3 +1750,15 @@ was collected.
 ```sh
 .venv/bin/python -m scripts.compare_app_winding RETURNED.glb
 ```
+
+### Rigid registration and metric scale
+
+The [synthetic landmark control](app-rigid-registration-v1.json) fits eight
+anchors and scores eight disjoint landmarks. A rigid fit leaves 3.9051 mm
+maximum error after an imposed scale change. A similarity fit recovers scale
+0.909091 and near-zero error. Preserve the scale estimate when comparing
+metric outputs. No APP reconstruction was measured.
+
+```sh
+.venv/bin/python -m scripts.audit_app_rigid_registration
+```
