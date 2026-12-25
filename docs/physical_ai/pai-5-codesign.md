@@ -701,3 +701,7 @@ The [fixed shelf retiming](shelf-teacher-retime.md) extends the teacher-commande
 ### Shelf terminal hold
 
 The [four-tick shelf hold](shelf-teacher-hold.md) releases the first checkpoint at 0.732 mm after the failed 0.625 s movement. The second teacher-commanded leg misses tracking at 1.039 mm and exceeds modeled stress at 102.02 kPa. The sequence remains infeasible.
+
+### Shelf wall design screen
+
+The [section screen](shelf-teacher-section-screen.md) evaluates a 4 mm inward wall on the failed second shelf leg’s prescribed motion. Peak modeled stress falls from 102.02 to 92.96 kPa at a cost of 41.24 g and higher torque demand. The revised closed-loop trajectory and tracking remain unassessed.

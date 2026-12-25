@@ -21011,3 +21011,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The hold adds 0.125 s to the retimed schedule and 0.25 s to the original. Both commands were teacher-generated. No torque clipping or travel stop occurred; sampled stock gaps stayed above 55.7 mm. Continuous clearance and hardware remain unassessed.
 - Two focused tests and byte-exact regeneration passed. Archive SHA-256: `825a6ac1f044e33288d38da2e2e1442d852ff3b36d93a65421e74b7a08a6babb`.
 - No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Shelf teacher section screen
+
+- Regenerated the failed second leg’s original trace and checked its digest, references and beam witnesses. Compared 3.5 and 4 mm inward walls at identical saved poses and prescribed accelerations.
+- Peak prescribed-motion stress fell from 102.02 to 92.96 kPa. The wall added 41.24 g and raised peak inverse-dynamics torque demand from 3.569 to 3.671 N·m, below the 4 N·m cap.
+- Stationary holding torque rose from 3.567 to 3.667 N·m and stress fell from 95.96 to 87.37 kPa. Both sections fit the illustrative envelope and retained a 55.738 mm minimum sampled stock gap.
+- The alternative uses the original trajectory as a prescribed input. Its closed-loop tracking, continuous clearance, procurement and hardware performance remain unassessed.
+- Two focused tests and byte-exact regeneration passed. Archive SHA-256: `e5b3c54af72d79df17994d489b86eb06a554647e28e53e1f26e44e75080d3119`.
+- No new organizer conversations were visible in the existing mail search. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.

@@ -1,0 +1,9 @@
+# Inward wall change on the failed second shelf movement
+
+The saved teacher-supervised second transition exceeded the stress and tracking limits with a 40 × 80 × 3.5 mm forearm. The compact parent retained endpoints, a trace digest and peak beam witnesses. Regeneration runs that original section only and requires exact identity of the 17 controller-state/command records, quintic reference digest and archived metrics. A single alternative adds 0.5 mm of inward wall, preserving length, material and outer dimensions. Both are hollow rectangular stock concepts within the previously declared illustrative 60 × 80 mm envelope. Procurement, tolerances and joints are unverified.
+
+At all 17 achieved joint vectors the screen recomputes each section’s 125 g gravity holding torques and stationary forearm stress and displacement. It measures all ten nonadjacent hollow-stock pairs and checks joint travel. For a separate prescribed-motion comparison, the original applied command on each available side of the controller ticks determines acceleration through the original loaded plant. The 32 resulting q, velocity and acceleration witnesses are imposed on each model. Inverse dynamics supplies that section’s required torques; the equivalent-static beam uses its own mass, stiffness, geometry and matched motion. No command saturation is imposed on these calculated demands.
+
+Only the baseline has achieved tracking evidence. The alternative has different mass and inertia and might follow a different trajectory under feedback. Sampled demands and CAD gaps do not establish task completion, continuous clearance or physical qualification.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_shelf_teacher_section_screen`; verify with `.venv/bin/python -m pytest -q tests/test_embodiment_shelf_teacher_section_screen.py`.
