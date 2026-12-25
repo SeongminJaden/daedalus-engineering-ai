@@ -2390,3 +2390,7 @@ The [second vertical leg](radial-vertical-second-leg.md) passes at 2.50 s with 0
 ### Third vertical leg
 
 The [third vertical leg](radial-vertical-third-leg.md) reaches the first registered waypoint at the revised 3.75 s deadline with 0.149 mm error and no clips. It carries the previous achieved state. The initial rest is prescribed; three successors remain unassessed.
+
+### Fourth vertical leg
+
+The [fourth vertical leg](radial-vertical-fourth-leg.md) passes at 5.00 s with 0.151 mm error, 88.800 kPa sampled stress and no clips. It carries the previous achieved state. The initial rest is prescribed; two successors remain unassessed.

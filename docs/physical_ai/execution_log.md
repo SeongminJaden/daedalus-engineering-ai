@@ -21179,3 +21179,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The source waypoint time was 0.70 s. The initial rest was prescribed, and three successors remain unassessed. No commissioning handoff, continuous clearance or hardware evidence is established.
 - Three focused tests passed, including handoff continuity, abstention handling and byte-exact regeneration. Archive SHA-256 `b212c5d4ec6330733459f89e17fa9f2c28dcce62c058190dc654e6a256bf1692`.
 - The refreshed organizer mail search showed no matches. WEB authentication remains expired; live balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Fourth vertical leg with achieved handoff
+
+- Continued from the third leg's achieved positions, velocities and reference. The frozen radial request was 0.972499 mm inside support. Two of five candidates passed sampled connection checks, with the carried seed selected.
+- The fourth 40-tick leg passed at 5.00 s with 0.150772 mm error, 3.445130 N·m peak requested torque, 88.800117 kPa sampled stress, 0.241426 µm displacement and 55.526912 mm minimum sampled gap. No clips or stops occurred.
+- Two successors remain unassessed. Initial synthetic rest was prescribed and clearance was checked at controller ticks. Commissioning and hardware remain unverified.
+- Three focused tests passed, including handoff continuity and byte-exact regeneration. Archive SHA-256 `bf3a141a52d6b88e2459e0b6599148a58a714bcf27ab103f6f8c63dd01b6598c`.
+- WEB authentication remains expired and current replies, quote and balance unverified. APP approval and cloud eligibility remain unverified. No upload, charge or cloud action was started.
