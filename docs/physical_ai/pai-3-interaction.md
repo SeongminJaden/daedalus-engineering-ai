@@ -1085,3 +1085,7 @@ The [4 mm closed-loop prefix](radial-vertical-wall-prefix.md) passes three legs 
 ### 4 mm continuation clearance failure
 
 The [4 mm continuation](radial-vertical-wall-suffix.md) stops before leg four. The carried-seed IK reaches the target but base-column/forearm stock overlaps by 157.762 mm³. No fourth-leg dynamics ran; two later goals remain blocked.
+
+### Fourth-leg seed comparison
+
+The [fourth-leg seed comparison](radial-vertical-wall-fourth-seeds.md) finds one of five seeds passes sampled static connections. Its dynamic replay fails tracking at 1.693 mm and stress at 101.092 kPa. No successor ran.

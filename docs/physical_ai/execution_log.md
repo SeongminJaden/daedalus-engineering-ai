@@ -21268,3 +21268,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Clearance alone blocked leg four before dynamic execution. Legs five and six were not queried. Alternate postures and continuous paths remain unassessed.
 - Three focused tests passed, including independent CAD reconstruction and byte-exact regeneration. Archive SHA-256 `210f20b295882eb36056c070444c393315c406cfc3f843254ae29b00b0db4bcb`.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Fourth-leg seed comparison
+
+- Screened the carried posture and four registered seed vectors for the 4 mm candidate's fourth subgoal. Carried, original and positive wrist-pitch solutions failed endpoint clearance.
+- The elbow-reflected endpoint passed but failed sampled interior stress at indices 5–12 and holding torque at 6–8. Only wrist_pitch_minus passed all 17 connection samples.
+- Its fixed 40-tick replay from the achieved 4.00 s handoff failed tracking at 1.693478 mm and stress at 101091.829 Pa. Peak applied torque was 3.773695 N·m, displacement 0.289879 µm and minimum sampled gap 0.595322 mm. No clips occurred.
+- Two successors remain unexecuted. This result is conditional on prescribed initial rest and sampled geometry.
+- Three focused tests passed, including seed lineage, gate propagation and byte-exact regeneration. Archive SHA-256 `b1b3c11e7afa1ea60549868df02f51eb1e90709fc71d4cd4219c76cc1db39b33`.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.

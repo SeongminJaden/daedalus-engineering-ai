@@ -71,6 +71,7 @@ The [plant-rate refinement](docs/physical_ai/radial-vertical-stress-refinement.m
 The [4 mm wall screen](docs/physical_ai/radial-vertical-wall-response.md) reduces conditional peak stress to 89.384 kPa for 41.238 g of added mass. Closed-loop performance remains unverified.
 The [4 mm closed-loop prefix](docs/physical_ai/radial-vertical-wall-prefix.md) passes three legs at placement 02, reaching the first waypoint at 4.00 s with 91.221 kPa sampled stress. Three successors remain unassessed.
 The [4 mm continuation](docs/physical_ai/radial-vertical-wall-suffix.md) stops at leg four due to 157.762 mm³ of base/forearm overlap at the carried-seed IK endpoint. Two later goals remain blocked.
+The [fourth-leg seed comparison](docs/physical_ai/radial-vertical-wall-fourth-seeds.md) finds one sampled static path, but its replay fails tracking and stress. Two successors remain blocked.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 
