@@ -21584,3 +21584,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added a source-bound WEB per-node connectivity comparison and packet option. A screen-omission control distinguishes a missing node from changed connectivity.
 - APP stress packets now interpolate UV and height at fixed world probes. Identity and flipped-texture controls passed. This is a local diagnostic, with no APP return evaluated.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Joint holding demand and spatial diagnostics
+
+- Mapped 48 archived force conditions to six signed static joint holding torques. The selected 1.05 N ceiling at 5 ms requires 3.995 and 4.094 N·m at the shoulder for the two walls. Both are below the 18 N·m catalog rating. Dynamic torque, other ratings and thermal duty remain unassessed. Three tests passed. SHA-256 `e1e202d6bc7388b45ab0b2d09c5d33f5aec46b99e515d30b7eee04438d32d951`.
+- Added bounded keyframe subdivision for the WEB screen sweep. Refined source intervals preserve the original keys and tighten the lower bound.
+- APP spatial diagnostics now separate image changes from UV remapping. Synthetic flipped-image and remapped-UV controls passed. No service output was evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.

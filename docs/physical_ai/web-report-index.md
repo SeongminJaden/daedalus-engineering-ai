@@ -756,3 +756,12 @@ changed names and geometry before attributing a defect.
 ```sh
 .venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --connectivity
 ```
+
+The sweep bound accepts `--subdivisions 2` or `--subdivisions 4` to
+tighten the interval estimate. All original keyframes are retained. The
+17-sample budget still applies. A tighter lower bound requires more
+triangle-distance evaluations.
+
+```sh
+.venv/bin/python -m scripts.bound_web_screen_sweep RETURNED.glb --subdivisions 2
+```

@@ -1310,3 +1310,8 @@ The spatial screen interpolates UVs and height on each surface at 289 fixed
 world XY probes. Missing or conflicting surface hits remain unresolved. This
 allows comparison after remeshing without requiring coincident vertices.
 Nearest encoded texels are sampled without a rendering filter.
+
+The spatial screen separates signed RGB changes caused by the supplied image
+at the source UV from changes caused by the supplied UV mapping. The two
+terms can cancel. Compare both terms and the UV error before attributing a
+texture defect.

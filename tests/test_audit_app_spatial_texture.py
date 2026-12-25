@@ -49,3 +49,21 @@ def test_texture_flip_detected_without_geometry_change():
     assert result["max_height_delta_mm"] < .001
     assert result["max_uv_error"] < 1e-6
     assert result["probes_above_rgb_tolerance"] > 0
+    assert result["max_image_delta"] > 0 and result["max_mapping_delta"] < 1e-6
+
+
+def test_uv_remap_is_separated_from_image_change():
+    import io
+    import trimesh
+
+    blob = reference("surface-128-512.glb")
+    scene = trimesh.load_scene(io.BytesIO(blob), file_type="glb", process=False)
+    mesh = next(iter(scene.geometry.values()))
+    mesh.visual.uv[:, 0] = 1 - mesh.visual.uv[:, 0]
+    result = compare("surface-128-512.glb",scene.export(file_type="glb"),2)
+    assert result["status"] == "measured"
+    assert result["max_image_delta"] == 0
+    assert result["max_mapping_delta"] > 0
+    assert result["max_uv_error"] > .5
+    for row in result["rows"]:
+        assert np.isfinite(row["image_delta_rgb"]).all()

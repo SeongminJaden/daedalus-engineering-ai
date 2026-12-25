@@ -22,7 +22,17 @@ def interval_bound(start_gap_mm, end_gap_mm, travel_mm):
     return max(0., (start_gap_mm + end_gap_mm - travel_mm)/2 - 1e-6)
 
 
-def bound(blob):
+def sample_times(motion, subdivisions):
+    if type(subdivisions) is not int or subdivisions not in (1, 2, 4):
+        raise ValueError("Expected 1, 2 or 4 subdivisions")
+    keys = sorted({0., 1., *(float(t) for _,times,_ in motion.values() for t in times if 0 < t < 1)})
+    if (len(keys)-1)*subdivisions+1 > 17:
+        return None
+    return [a+(b-a)*i/subdivisions for a,b in zip(keys,keys[1:])
+            for i in range(subdivisions)] + [1.]
+
+
+def bound(blob, subdivisions=1):
     doc, _ = parse(blob)
     roots = set(doc["scenes"][doc.get("scene", 0)]["nodes"])
     for name in (*TRACKS, SCREEN):
@@ -40,8 +50,8 @@ def bound(blob):
     motion = tracks(blob)
     if any(v is None for v in motion.values()):
         return dict(status="unresolved", reason="pin_transform")
-    times = sorted({0., 1., *(float(t) for _,keys,_ in motion.values() for t in keys if 0 < t < 1)})
-    if len(times) > 17:
+    times = sample_times(motion, subdivisions)
+    if times is None:
         return dict(status="unresolved", reason="keyframe_budget")
     # audit also rejects animation outside the named translations.
     measured = audit(blob, tuple(times))
@@ -70,6 +80,8 @@ def bound(blob):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("candidate", type=Path, nargs="?", help="Omit for the pinned synthetic source")
+    p.add_argument("--subdivisions", type=int, choices=(1, 2, 4), default=1,
+                   help="Subdivide each linear keyframe interval to tighten the bound")
     args = p.parse_args()
     blob = args.candidate.read_bytes() if args.candidate else prepare()[0]
-    print(json.dumps(bound(blob), indent=2, allow_nan=False))
+    print(json.dumps(bound(blob, args.subdivisions), indent=2, allow_nan=False))
