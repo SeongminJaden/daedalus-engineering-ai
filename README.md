@@ -74,6 +74,7 @@ The [4 mm continuation](docs/physical_ai/radial-vertical-wall-suffix.md) stops a
 The [fourth-leg seed comparison](docs/physical_ai/radial-vertical-wall-fourth-seeds.md) finds one sampled static path, but its replay fails tracking and stress. Two successors remain blocked.
 The [56-tick fourth-leg replay](docs/physical_ai/radial-vertical-wall-fourth-retiming.md) passes stress at 99.601 kPa but misses tracking at 1.416 mm. Both successors remain unexecuted.
 The [fourth-leg terminal hold](docs/physical_ai/radial-vertical-wall-fourth-hold.md) passes all sampled gates at 6.25 s with 0.308 mm tracking error. Two successors remain unassessed.
+The [final two legs](docs/physical_ai/radial-vertical-wall-after-hold.md) pass on the 4 mm arm, reaching the final waypoint at 8.75 s with 0.154 mm error. The route uses prescribed initial rest and revised timing.
 
 The [shelf design decision](docs/physical_ai/shelf-episode-decision.md) finds no fully feasible option among three observed episodes and retains an empty selection.
 

@@ -1097,3 +1097,7 @@ The [56-tick fourth-leg replay](radial-vertical-wall-fourth-retiming.md) passes 
 ### Fourth-leg terminal hold
 
 The [fourth-leg terminal hold](radial-vertical-wall-fourth-hold.md) passes all sampled simulation gates at 6.25 s with 0.308 mm tracking error and 99.601 kPa peak stress. It adds 16 hold ticks to the 56-tick movement. Two successors remain unassessed.
+
+### Final legs at placement 02
+
+The [final two legs](radial-vertical-wall-after-hold.md) pass all sampled gates on the 4 mm arm at placement 02. The final waypoint is reached at 8.75 s with 0.154 mm error. The complete conditional route starts from prescribed rest and uses revised timing.

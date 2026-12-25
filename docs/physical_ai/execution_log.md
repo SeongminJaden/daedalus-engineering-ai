@@ -21294,3 +21294,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two successors remain unassessed. Initial rest was prescribed; continuous clearance and hardware performance remain unverified.
 - Three focused tests passed, including independent FK, boundary-reset rejection and byte-exact regeneration. Archive SHA-256 `26bda5236ef1e6e25a9704b25d48d641d07171ac416ead260ea8bdecdb746f52`.
 - Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
+
+## 2026-12-25 — Final waypoint on the 4 mm candidate
+
+- Continued from the achieved fourth-leg hold at 6.25 s. The unchanged frozen policy and carried-state IK passed static endpoint and 17-sample connection checks for each remaining goal.
+- The fifth and sixth legs passed at 7.50 and 8.75 s with errors of 0.157810 and 0.154054 mm. Peak sampled stresses were 79.172679 and 80.190112 kPa, and peak applied torques 3.513757 and 3.537712 N·m.
+- Minimum sampled stock gaps were 52.509088 and 52.218110 mm. No clips or travel stops occurred. Both registered waypoints have now been reached on the revised schedule.
+- The source placement began from prescribed rest. The source final deadline was 1.40 s. Dynamic commissioning, continuous clearance and hardware qualification remain unassessed.
+- Three focused tests passed, including byte-exact regeneration, FK, handoff and failure propagation. Archive SHA-256 `c64bf5b841d760379eaa7b165c14f86fa5810671d7c56ef1a3ec831e0e35f6e7`.
+- Refreshed organizer correspondence showed no matches. WEB remains at the sign-in boundary; live replies, quote and balance and APP approval remain unverified. No upload, charge or cloud action was started.
