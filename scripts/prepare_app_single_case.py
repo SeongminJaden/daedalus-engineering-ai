@@ -5,7 +5,7 @@ from pathlib import Path
 import zipfile
 
 from scripts.audit_app_stress_texture import reference
-from scripts.bind_app_control_completion import completion
+from scripts.bind_app_control_completion import planned_completion
 from scripts.plan_app_input_controls import ROOT, plan
 from scripts.preflight_app_case import preflight
 
@@ -66,7 +66,7 @@ if __name__ == "__main__":
     p.add_argument("--payload-limit-bytes",type=int)
     p.add_argument("--verified-completion",type=Path,action="append",default=[])
     args = p.parse_args()
-    attested = [completion(json.loads(path.read_text())) for path in args.verified_completion]
+    attested = [planned_completion(json.loads(path.read_text())) for path in args.verified_completion]
     if args.output_dir and (not args.case or args.payload_limit_bytes is None):
         p.error("Writing requires --case and --payload-limit-bytes")
     result = (write(args.output_dir,args.case,args.payload_limit_bytes,attested)

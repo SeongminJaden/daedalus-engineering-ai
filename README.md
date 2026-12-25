@@ -88,6 +88,8 @@ The [focus ladder transfer](docs/physical_ai/focus-ladder-transfer.md) compares 
 
 The [wall sensitivity study](docs/physical_ai/focus-ladder-wall-tolerance.md) screens three manufacturing gauges at fixed archived loads. Both drives pass 100 kPa and fail 87 kPa. Changed-assembly dynamics remain unassessed.
 
+The [thick-wall replay](docs/physical_ai/focus-ladder-thick-replay.md) commissions the 3.6 mm AK80 assembly on its own simulated plant. Both reused marks pass, with a peak of 3.473430 N·m and 88.250 kPa. The fixed-load estimate understated stress by 345.876 Pa.
+
 The [threaded workcell control](docs/physical_ai/web-threaded-fixture.md) provides a local four-fastener geometry test for a possible WEB evaluation.
 
 

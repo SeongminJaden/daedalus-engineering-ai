@@ -54,3 +54,24 @@ def test_planned_section_and_texture_cases_accept_real_local_packets():
                                     ("inspection", inspection.source_bytes(), 2)):
         evidence = record(case, source, tolerance)
         assert planned_completion(evidence) == evidence["input_sha256"]
+
+
+def test_preparation_commands_reject_incomplete_prerequisite(tmp_path):
+    import subprocess
+    import sys
+
+    evidence = record()
+    evidence["packet"]["measurement"] = dict(source_sha256=evidence["input_sha256"],
+                                              supplied_sha256=evidence["packet"]["supplied_sha256"])
+    receipt = tmp_path / "private.json"
+    receipt.write_text(json.dumps(evidence))
+    destination = tmp_path / "packet"
+    result = subprocess.run([sys.executable, "-m", "scripts.prepare_app_single_case", "--case", "roller",
+                             "--payload-limit-bytes", "134217728", "--output-dir", str(destination),
+                             "--verified-completion", str(receipt)], capture_output=True, text=True, timeout=20)
+    assert result.returncode != 0 and "measurement schema mismatch" in result.stderr
+    assert not destination.exists()
+    result = subprocess.run([sys.executable, "-m", "scripts.preflight_app_case", "roller", "unused.glb",
+                             "--payload-limit-bytes", "134217728", "--verified-completion", str(receipt)],
+                            capture_output=True, text=True, timeout=20)
+    assert result.returncode != 0 and "measurement schema mismatch" in result.stderr

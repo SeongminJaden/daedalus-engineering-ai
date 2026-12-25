@@ -27,3 +27,16 @@ The nominal file is a proposed single WEB test after live duplicate, quote and
 balance checks. The phase file is a local failure control, not a second upload.
 Radial samples do not establish continuous collision, assembly motion, actual
 thread engagement or a service defect.
+
+## Coupled motion control
+
+The [motion audit](web-thread-motion-v1.json) rotates the first screw through
+one turn while advancing it by one pitch. At five angular positions and three
+interior planes, the minimum sampled radial gap is 0.119771 mm. Rotation alone
+produces a −0.879886 mm minimum at half a turn. The full-turn rotation-only
+sample returns to the initial phase, so endpoint checks alone miss the change.
+These are transformed mesh sections, with no contact dynamics or service run.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_motion
+```

@@ -46,3 +46,6 @@ screen. The packet names `louver`, `bin` and `cable` map to the planner's
 `thin-wall`, `access` and `routing` cases. A receipt for another source or an
 incomplete screen cannot unlock a successor. These checks do not authenticate
 the receipt or authorize a run.
+
+The same case-bound check is used by the single-case preparation and preflight
+commands when they read verified completion records.
