@@ -1021,3 +1021,9 @@ verified WEB finding.
 ```sh
 .venv/bin/python -m scripts.summarize_web_clearance_exposure docs/physical_ai/web-adaptive-clearance-v1.json
 ```
+
+For a measured adaptive comparison, the same summarizer also accepts the
+comparison JSON produced by `scripts.adaptive_web_clearance_intervals`.
+It reports conservative returned-minus-source exposure bounds per pin and
+in pin-seconds. Identical hash-bound assets have zero change. A range crossing
+zero cannot establish increased or decreased proximity.

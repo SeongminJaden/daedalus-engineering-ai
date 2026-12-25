@@ -1,10 +1,11 @@
 import json
+from copy import deepcopy
 from pathlib import Path
 
 import numpy as np
 import pytest
 
-from scripts.summarize_web_clearance_exposure import interval_exposure, summarize
+from scripts.summarize_web_clearance_exposure import compare, interval_exposure, summarize
 
 
 def test_exposure_contains_analytic_linear_distance():
@@ -30,3 +31,18 @@ def test_archive_and_invalid_coverage():
     report["intervals"].pop(0)
     with pytest.raises(ValueError, match="cover"):
         summarize(report)
+
+
+def test_comparison_identity_and_screen_binding():
+    path = Path(__file__).resolve().parents[1] / "docs/physical_ai/web-adaptive-clearance-v1.json"
+    source = json.loads(path.read_text())
+    pair = dict(schema="daedalus.web_adaptive_clearance_comparison.v1", status="measured",
+                source_sha256=source["source_sha256"], supplied_sha256=source["source_sha256"],
+                source=source, supplied=deepcopy(source))
+    assert compare(pair)["delta_upper_pin_seconds"] == 0
+    pair["supplied_sha256"] = pair["supplied"]["supplied_sha256"] = "a" * 64
+    change = compare(pair)
+    assert change["delta_lower_pin_seconds"] < 0 < change["delta_upper_pin_seconds"]
+    pair["supplied"]["threshold_mm"] = 1.
+    with pytest.raises(ValueError, match="mismatch"):
+        compare(pair)

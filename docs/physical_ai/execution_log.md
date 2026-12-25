@@ -22116,3 +22116,24 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Nineteen focused wall, exposure, host and session tests passed in 26.65 s.
   Fourteen adaptive, draft and receipt-binding tests passed in 5.79 s.
   The generated site matches the roadmap.
+
+## 2026-12-26 KST — Conditional wall replay and paired WEB exposure
+
+- The [changed-wall contact replay](bayonet-wall-contact.md) runs the 4 mm
+  arm's own coupled plant from the thin arm's achieved contact state. It
+  reaches 0.794048 N against a 0.794092 N adaptive target, with peak stress
+  93.204 kPa and requested torque 3.50 N·m. The thin arm reaches 0.976938 N
+  but fails stress. Neither meets the original 2 N request. The 4 mm full
+  commissioning prefix remains unassessed. Archive SHA-256
+  `189f89bba8bb7df2f26cd32542615154773db7e76382ade10d2170391923733e`.
+- The WEB exposure comparison now bounds returned-minus-source proximity
+  time on matching screens and hashes. No new WEB output was measured.
+- The APP sampled-height finding draft recomputes groups from bound spatial
+  probes and remains unverified until a real approved APP run.
+- The WEB guide and Desktop download requirements were reviewed. Refreshed
+  organizer mail search returned no matches. The prior WEB session remains
+  expired. Live balance, job list and APP host approval remain unverified.
+  No upload, charge, cloud operation or APP run was initiated.
+- Three wall-contact tests passed in 61.04 s, including byte reproduction
+  and independent forward dynamics. Ten WEB exposure, APP draft and host
+  tests passed in 2.77 s. The generated site matches the roadmap.

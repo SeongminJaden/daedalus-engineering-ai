@@ -5,6 +5,7 @@ import math
 from pathlib import Path
 
 from scripts.bound_web_screen_sweep import interval_bound
+from scripts.bind_beta_evidence_receipt import sha
 from scripts.prepare_complex_workcell_motion import TRACKS
 
 EPS_MM = 1e-5
@@ -68,8 +69,38 @@ def summarize(report):
                       "Contact may be intended and zero distance does not establish penetration.")
 
 
+def compare(report):
+    """Bound the change in proximity time for matched source and returned motion."""
+    if report.get("schema") != "daedalus.web_adaptive_clearance_comparison.v1" or report.get("status") != "measured":
+        raise ValueError("Measured adaptive comparison required")
+    source_hash, output_hash = sha(report.get("source_sha256")), sha(report.get("supplied_sha256"))
+    source, supplied = report["source"], report["supplied"]
+    if (sha(source.get("source_sha256")) != source_hash or sha(source.get("supplied_sha256")) != source_hash
+            or sha(supplied.get("source_sha256")) != source_hash or sha(supplied.get("supplied_sha256")) != output_hash
+            or source["threshold_mm"] != supplied["threshold_mm"] or source["max_depth"] != supplied["max_depth"]):
+        raise ValueError("Comparison identity or screen mismatch")
+    if source_hash == output_hash and source != supplied:
+        raise ValueError("Identical assets have inconsistent measurements")
+    a, b = summarize(source), summarize(supplied)
+    pins = []
+    for left, right in zip(a["pins"], b["pins"], strict=True):
+        if left["node"] != right["node"]:
+            raise ValueError("Pin identity mismatch")
+        lo = 0. if source_hash == output_hash else right["guaranteed_s"] - left["possible_s"]
+        hi = 0. if source_hash == output_hash else right["possible_s"] - left["guaranteed_s"]
+        pins.append(dict(node=left["node"], delta_lower_s=lo, delta_upper_s=hi))
+    return dict(schema="daedalus.web_clearance_exposure_change.v1", source_sha256=source_hash,
+                supplied_sha256=output_hash, threshold_mm=a["threshold_mm"], pins=pins,
+                delta_lower_pin_seconds=sum(p["delta_lower_s"] for p in pins),
+                delta_upper_pin_seconds=sum(p["delta_upper_s"] for p in pins),
+                scope="Returned minus source proximity time. Bounds are conservative and may overlap zero. "
+                      "Pin-seconds are not scene duration or a defect verdict.")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("report", type=Path)
     args = parser.parse_args()
-    print(json.dumps(summarize(json.loads(args.report.read_text())), indent=2, allow_nan=False))
+    report = json.loads(args.report.read_text())
+    result = compare(report) if report.get("schema") == "daedalus.web_adaptive_clearance_comparison.v1" else summarize(report)
+    print(json.dumps(result, indent=2, allow_nan=False))

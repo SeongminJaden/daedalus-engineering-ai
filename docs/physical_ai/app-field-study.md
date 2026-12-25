@@ -1629,3 +1629,16 @@ disabled and, for the 3DGS workflow, that Vulkan is available. Unknown values
 block review. The screen never changes BIOS settings, installs software or
 authorizes a cloud host. Host approval and license compatibility remain
 unverified.
+
+### Local sampled-height finding draft
+
+`scripts.draft_app_height_issue` creates a separate geometry finding from
+the complete, hash-bound spatial rows of a registered stress return. It
+recomputes connected groups of probes exceeding the local 0.1 mm screen.
+The draft requires manual verification of the service build, settings and
+repeatability. It does not establish continuous surface error or submit an
+issue.
+
+```sh
+.venv/bin/python -m scripts.draft_app_height_issue PRIVATE_PACKET.json
+```

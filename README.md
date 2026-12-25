@@ -2696,3 +2696,9 @@ The [matched-motion wall comparison](docs/physical_ai/bayonet-wall-demand.md)
 finds that a 4 mm forearm reduces modeled contact stress to 96.464 kPa but
 requires 3.583857 N·m against a 3.50 N·m cap. Neither wall passes all gates.
 The changed assembly has not been run in closed loop.
+
+The [conditional wall contact replay](docs/physical_ai/bayonet-wall-contact.md) runs the
+4 mm forearm on its own plant from the thin arm's achieved contact start.
+It passes the adaptive and sampled physical gates at 0.794048 N, versus
+0.976938 N on the thin wall. Neither meets the original 2 N request.
+The changed assembly's full commissioning prefix remains unassessed.

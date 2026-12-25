@@ -2971,3 +2971,9 @@ The [matched-motion wall comparison](bayonet-wall-demand.md) screens the
 3.5 and 4 mm forearms on the same contact load history. The thicker wall
 passes the stress screen but exceeds the torque cap. Its closed-loop task
 outcome remains unassessed.
+
+The [conditional wall contact replay](bayonet-wall-contact.md) runs the
+4 mm forearm on its own plant from the thin arm's achieved contact start.
+It passes the adaptive and sampled physical gates at 0.794048 N, versus
+0.976938 N on the thin wall. Neither meets the original 2 N request.
+The changed assembly's full commissioning prefix remains unassessed.

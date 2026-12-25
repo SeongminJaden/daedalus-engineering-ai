@@ -1,0 +1,11 @@
+# Conditional contact replay on the 4 mm forearm
+
+The prescribed-motion screen found that a 4 mm inward wall reduced forearm stress, but reproducing the original 3.5 mm trajectory would exceed the torque cap. This experiment allows the changed arm and force governor to produce their own motion. It uses the registered AK10 rotor, 125 g payload, 1 kHz feedback, 2 kHz midpoint plant, unilateral spring and 2 N overload request. The 4 mm candidate starts at the thin arm's achieved joint positions and velocities. FK and the translational Jacobian agree exactly at that state. The stronger wall's commissioning, positioning prefix and posture transition are unassessed.
+
+At every controller tick the governor recomputes gravity and the signed thrust interval on the rebuilt assembly. Contact force and reaction are evaluated by the coupled plant. For each available incoming/outgoing motor command the structural postprocess recovers acceleration using the candidate's achieved state and checks projected root moment against applied elbow torque. It scores the rebuilt beam under contact, inertial and gravity loads. CAD measures the ten nonadjacent stock pairs at five controller times.
+
+The screen requires the 3.50 N·m requested torque cap, 100 kPa root stress, 0.5 µm transverse end displacement and positive sampled stock gaps. The original 2 N goal and each design's own adaptive goal receive separate verdicts. Since adaptive force targets can differ, a pass on the adaptive objective does not imply equal delivered force. No force/torque ratings, structural allowables or hardware performance are inferred.
+
+Generate with `.venv/bin/python -m projects.manipulator.embodiment_bayonet_wall_contact`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_bayonet_wall_contact.py`.
+
+The 4 mm wall reached 0.794048 N against its final 0.794092 N adaptive target, compared with 0.976938 N for the 3.5 mm baseline. Its force peak was 0.875262 N, requested and applied torque both peaked at 3.50 N·m, peak stress was 93.204 kPa, and peak transverse end displacement was 0.261896 µm. All 50 sampled stock pairs had positive gaps. The 4 mm wall alone passed the physical and adaptive-target screens from this prescribed start. Neither design met the original 2 N requirement. The 3.5 mm wall reached a higher force but exceeded the stress limit.
