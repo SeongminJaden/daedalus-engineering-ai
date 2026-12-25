@@ -39,3 +39,10 @@ that the product passed the test.
 .venv/bin/python -m scripts.build_app_return_evidence smoke RETURNED.glb --tolerance 0.1
 .venv/bin/python -m scripts.plan_app_input_controls --payload-limit-bytes 134217728 --verified-completion PRIVATE_RECORD.json
 ```
+
+The planner binds each verified completion to the pinned source for its named
+case and requires the corresponding measurement schema and a passing local
+screen. The packet names `louver`, `bin` and `cable` map to the planner's
+`thin-wall`, `access` and `routing` cases. A receipt for another source or an
+incomplete screen cannot unlock a successor. These checks do not authenticate
+the receipt or authorize a run.

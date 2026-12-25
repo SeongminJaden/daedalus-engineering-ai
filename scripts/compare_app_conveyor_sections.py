@@ -51,7 +51,7 @@ def compare(output, tolerance_mm, source_name="conveyor-8.glb"):
                                     for a, b in zip(rs, gs))
             gap_error = 1000 * max((abs(a-b) for a, b in zip(ref["gaps_m"], got["gaps_m"])), default=0)
             top_error = 1000 * max(abs(a-b) for a, b in zip(ref["top_z_m"], got["top_z_m"]))
-        passed = paired and max(edge_error, gap_error, top_error) <= tolerance_mm
+        passed = bool(paired and max(edge_error, gap_error, top_error) <= tolerance_mm)
         rows.append(dict(y_m=y, source=ref, returned=got, spatially_paired=paired,
                          max_edge_error_mm=edge_error, max_gap_error_mm=gap_error,
                          max_top_error_mm=top_error, passes_section_screen=passed))

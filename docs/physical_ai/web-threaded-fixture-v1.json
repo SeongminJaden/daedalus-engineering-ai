@@ -1,0 +1,243 @@
+{
+  "schema": "daedalus.web_threaded_fixture.v1",
+  "base_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "nominal": {
+    "sha256": "67ab9c59b432c1365fbc2ed7e5ac5c4ab772fffe3fff0a92603e2e60988051fa",
+    "bytes": 5262108,
+    "sections": [
+      {
+        "station": 0,
+        "axial_fraction": 0.2,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11990983943216837,
+        "max_radial_gap_mm": 0.12002989609560724,
+        "negative_samples": 0
+      },
+      {
+        "station": 0,
+        "axial_fraction": 0.5,
+        "rays": 64,
+        "min_radial_gap_mm": 0.119897948260431,
+        "max_radial_gap_mm": 0.12003010921011592,
+        "negative_samples": 0
+      },
+      {
+        "station": 0,
+        "axial_fraction": 0.8,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11991181132992978,
+        "max_radial_gap_mm": 0.1200240346106319,
+        "negative_samples": 0
+      },
+      {
+        "station": 1,
+        "axial_fraction": 0.2,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11989503726224024,
+        "max_radial_gap_mm": 0.12002158841900157,
+        "negative_samples": 0
+      },
+      {
+        "station": 1,
+        "axial_fraction": 0.5,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11992030916189132,
+        "max_radial_gap_mm": 0.12001912777251031,
+        "negative_samples": 0
+      },
+      {
+        "station": 1,
+        "axial_fraction": 0.8,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11991026513408135,
+        "max_radial_gap_mm": 0.12001630062390914,
+        "negative_samples": 0
+      },
+      {
+        "station": 2,
+        "axial_fraction": 0.2,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11990685448239231,
+        "max_radial_gap_mm": 0.12002886638086147,
+        "negative_samples": 0
+      },
+      {
+        "station": 2,
+        "axial_fraction": 0.5,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11990049973895946,
+        "max_radial_gap_mm": 0.12003067841934167,
+        "negative_samples": 0
+      },
+      {
+        "station": 2,
+        "axial_fraction": 0.8,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11991477018620696,
+        "max_radial_gap_mm": 0.12002212353701569,
+        "negative_samples": 0
+      },
+      {
+        "station": 3,
+        "axial_fraction": 0.2,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11989100999374325,
+        "max_radial_gap_mm": 0.12002904600653432,
+        "negative_samples": 0
+      },
+      {
+        "station": 3,
+        "axial_fraction": 0.5,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11991839745713849,
+        "max_radial_gap_mm": 0.12002904600642676,
+        "negative_samples": 0
+      },
+      {
+        "station": 3,
+        "axial_fraction": 0.8,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11990915631527374,
+        "max_radial_gap_mm": 0.12001629934723246,
+        "negative_samples": 0
+      }
+    ],
+    "history": {
+      "indexed_jobs": 23,
+      "exact_matches": [],
+      "archived_scenes": {
+        "checked_jobs": [
+          402,
+          405,
+          407,
+          411,
+          413,
+          415
+        ],
+        "matching_jobs": []
+      }
+    }
+  },
+  "phase_control": {
+    "sha256": "ef1b266aeb25d5f68f8eb4e04aacbcdc1464286e1e9880eb8cbbcf4109a58b97",
+    "bytes": 5262108,
+    "sections": [
+      {
+        "station": 0,
+        "axial_fraction": 0.2,
+        "rays": 64,
+        "min_radial_gap_mm": -0.44808536096896734,
+        "max_radial_gap_mm": 0.6879956192490178,
+        "negative_samples": 19
+      },
+      {
+        "station": 0,
+        "axial_fraction": 0.5,
+        "rays": 64,
+        "min_radial_gap_mm": -0.4481053788832944,
+        "max_radial_gap_mm": 0.6880389759401744,
+        "negative_samples": 19
+      },
+      {
+        "station": 0,
+        "axial_fraction": 0.8,
+        "rays": 64,
+        "min_radial_gap_mm": -0.4480908156393,
+        "max_radial_gap_mm": 0.6880422026105124,
+        "negative_samples": 19
+      },
+      {
+        "station": 1,
+        "axial_fraction": 0.2,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11989503726224024,
+        "max_radial_gap_mm": 0.12002158841900157,
+        "negative_samples": 0
+      },
+      {
+        "station": 1,
+        "axial_fraction": 0.5,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11992030916189132,
+        "max_radial_gap_mm": 0.12001912777251031,
+        "negative_samples": 0
+      },
+      {
+        "station": 1,
+        "axial_fraction": 0.8,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11991026513408135,
+        "max_radial_gap_mm": 0.12001630062390914,
+        "negative_samples": 0
+      },
+      {
+        "station": 2,
+        "axial_fraction": 0.2,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11990685448239231,
+        "max_radial_gap_mm": 0.12002886638086147,
+        "negative_samples": 0
+      },
+      {
+        "station": 2,
+        "axial_fraction": 0.5,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11990049973895946,
+        "max_radial_gap_mm": 0.12003067841934167,
+        "negative_samples": 0
+      },
+      {
+        "station": 2,
+        "axial_fraction": 0.8,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11991477018620696,
+        "max_radial_gap_mm": 0.12002212353701569,
+        "negative_samples": 0
+      },
+      {
+        "station": 3,
+        "axial_fraction": 0.2,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11989100999374325,
+        "max_radial_gap_mm": 0.12002904600653432,
+        "negative_samples": 0
+      },
+      {
+        "station": 3,
+        "axial_fraction": 0.5,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11991839745713849,
+        "max_radial_gap_mm": 0.12002904600642676,
+        "negative_samples": 0
+      },
+      {
+        "station": 3,
+        "axial_fraction": 0.8,
+        "rays": 64,
+        "min_radial_gap_mm": 0.11990915631527374,
+        "max_radial_gap_mm": 0.12001629934723246,
+        "negative_samples": 0
+      }
+    ],
+    "history": {
+      "indexed_jobs": 23,
+      "exact_matches": [],
+      "archived_scenes": {
+        "checked_jobs": [
+          402,
+          405,
+          407,
+          411,
+          413,
+          415
+        ],
+        "matching_jobs": []
+      }
+    }
+  },
+  "thread_angular_segments": 128,
+  "phase_control_degrees": 45,
+  "scope": "Synthetic radial section samples of four fastener pairs. The control rotates one screw thread by 45 degrees without axial advance. No continuous collision, manufacturing qualification or service output is established.",
+  "live_job_list_verified": false,
+  "submission_authorized": false
+}

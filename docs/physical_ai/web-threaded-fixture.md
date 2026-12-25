@@ -1,0 +1,29 @@
+# Threaded fastener workcell control
+
+The synthetic fixture adds a supported station with four screw–nut pairs to the
+registered complex workcell. The screw radius varies periodically with axial
+position and angle at a 1.5 mm pitch. The nut has an illustrative 0.12 mm radial
+offset. One control rotates only the first screw's thread phase by 45 degrees
+without advancing it axially. These are simplified radial profiles, not a
+standard thread specification or a manufacturing tolerance model.
+
+The [local audit](web-threaded-fixture-v1.json) samples 64 radial rays at three
+axial sections per pair. The minimum nominal gap is 0.119891 mm. The phase
+control reaches −0.448105 mm at the first pair, with 57 negative samples across
+its three sections. The other pairs retain positive sampled gaps. The generator
+also checks the original scene's geometry and texture after export. Neither
+candidate matches the 23 indexed historical input hashes or the six available
+archived scene fingerprints. The live job list was not verified.
+
+Generate new files in a directory that does not exist. The audit and generator
+do not submit files or authorize spending.
+
+```sh
+.venv/bin/python -m scripts.prepare_web_threaded_fixture --output-dir /tmp/daedalus-thread-control
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_threaded_fixture
+```
+
+The nominal file is a proposed single WEB test after live duplicate, quote and
+balance checks. The phase file is a local failure control, not a second upload.
+Radial samples do not establish continuous collision, assembly motion, actual
+thread engagement or a service defect.

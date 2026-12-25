@@ -100,6 +100,49 @@ def completion(record):
     return result["input_sha256"]
 
 
+def planned_completion(record):
+    """Bind a completed control to its exact planned case and measured screen."""
+    from scripts.plan_app_input_controls import CASES, read_pinned
+
+    case_files = {key: name for key, name, _ in CASES}
+    schemas = {
+        "smoke": "conveyor_sections", "roller": "conveyor_sections",
+        "thin-wall": "louver_sections", "access": "bin_aisles",
+        "routing": "cable_sections", "inspection": "inspection_contrast",
+        "color": "color_target", "stress-base": "stress_control",
+        "stress-mesh": "stress_control", "stress-texture": "texture_minification_return",
+        "stress-combined": "stress_control",
+    }
+    packet = record.get("packet", {})
+    case = {"louver": "thin-wall", "bin": "access", "cable": "routing"}.get(
+        packet.get("case_id"), packet.get("case_id"))
+    if case not in case_files:
+        raise ValueError("Unknown planned APP case")
+    limits = {row["file"]: row for row in read_pinned("app-input-limits-v1.json")["cases"]}
+    source = limits[case_files[case]]
+    if source["status"] != "verified" or record.get("input_sha256") != source["sha256"]:
+        raise ValueError("Planned APP source mismatch")
+    measurement = packet.get("measurement", {})
+    if measurement.get("schema") != "daedalus.app_" + schemas[case] + ".v1":
+        raise ValueError("Planned APP measurement schema mismatch")
+    if case in {"smoke", "roller"}:
+        sections = measurement.get("sections")
+        passed = (measurement.get("passes_section_screen") is True and isinstance(sections, list)
+                  and bool(sections) and all(isinstance(s, dict) and s.get("passes_section_screen") is True
+                                             for s in sections))
+    elif case in {"thin-wall", "access", "routing"}:
+        sections = measurement.get("sections")
+        passed = (isinstance(sections, list) and bool(sections)
+                  and all(isinstance(s, dict) and s.get("status") == "within_screen" for s in sections))
+    elif case in {"inspection", "color"}:
+        passed = measurement.get("status") == "within_screen"
+    else:
+        passed = not stress_contradicted(measurement) and packet.get("texture_registration") is not None
+    if not passed:
+        raise ValueError("Planned APP measurement lacks a passing local screen")
+    return completion(record)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("record", type=Path, help="Private local completion evidence")

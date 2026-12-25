@@ -76,6 +76,6 @@ if __name__ == "__main__":
     parser.add_argument("--verified-completion",type=Path,action="append",default=[],
                         help="Private manually verified APP receipt binding")
     args = parser.parse_args()
-    from scripts.bind_app_control_completion import completion
-    attested = [completion(json.loads(path.read_text())) for path in args.verified_completion]
+    from scripts.bind_app_control_completion import planned_completion
+    attested = [planned_completion(json.loads(path.read_text())) for path in args.verified_completion]
     print(json.dumps(plan(args.payload_limit_bytes,args.completed_sha256,attested),indent=2))

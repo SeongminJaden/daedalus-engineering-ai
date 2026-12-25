@@ -86,6 +86,10 @@ The [gasket decision dataset](docs/physical_ai/gasket-decision-dataset.md) prese
 The [multi-task choice](docs/physical_ai/multitask-drive-choice.md) screens complete drive–policy candidates across three recorded tasks. The tighter torque budget favors AK10, with retrospective selection only.
 The [focus ladder transfer](docs/physical_ai/focus-ladder-transfer.md) compares sealed choices on a new synthetic positioning task. Both pass the tighter torque cap; the heavier choice adds margin.
 
+The [wall sensitivity study](docs/physical_ai/focus-ladder-wall-tolerance.md) screens three manufacturing gauges at fixed archived loads. Both drives pass 100 kPa and fail 87 kPa. Changed-assembly dynamics remain unassessed.
+
+The [threaded workcell control](docs/physical_ai/web-threaded-fixture.md) provides a local four-fastener geometry test for a possible WEB evaluation.
+
 
 The [cube execution study](docs/physical_ai/cube-faceplate-execution.md) completed four reused faceplate marks with the adapter, versus zero with the frozen baseline. Both policies passed the fresh tooling-ball task using identical commands.
 

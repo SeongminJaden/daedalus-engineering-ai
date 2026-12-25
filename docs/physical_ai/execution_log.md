@@ -21740,3 +21740,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [WEB visibility resolution control](web-visibility-resolution-v1.json) shows a 5×5 grid misses a screen edge that 9×9 and 17×17 grids sample. No service output was assessed.
 - APP cloud planning now binds each quote to its declared host, provider and storage and checks evidence validity through the session. Twelve focused local WEB and APP tests passed. No provisioning or spending was authorized.
 - The refreshed guide retained evidence and non-duplication rules. The issue page displayed Sign In; organizer search had no matches before refresh. Live balance and APP host approval remain unverified. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-26 KST — Wall gauge sensitivity and threaded workcell control
+
+- The [wall sensitivity study](focus-ladder-wall-tolerance.md) reuses 128 archived load samples. Across 3.4–3.6 mm walls, both drives pass 100 kPa and fail 87 kPa. At 3.6 mm the peaks are 87.913 and 87.904 kPa. Sampled conservative stock clearance is at least 49.217 mm. Changed-assembly torque and dynamics remain unassessed. Archive SHA-256 `24b17f8bd8f25832ba91a233e3073f713c63f5c84a061142440a8f843eb9f91f`.
+- The [threaded workcell control](web-threaded-fixture.md) measures a 0.119891 mm minimum nominal radial gap. A 45° phase change on one screw produces −0.448105 mm and 57 negative section samples. No exact match to 23 indexed inputs or six archived scene fingerprints was found. The live job list remains unverified. This is a local synthetic candidate.
+- APP planning now requires the named pinned source and corresponding passing measurement schema before a verified completion can unlock a successor. Conveyor section flags are serialized as native JSON booleans. Thirty-four focused tests passed, including exact regeneration and real local APP packets.
+- The refreshed guide retained evidence and non-duplication rules. The issue page displayed Sign In; organizer search showed no new matches on refresh. Live balance and APP host approval remain unverified. No upload, charge, cloud action or APP run was initiated.

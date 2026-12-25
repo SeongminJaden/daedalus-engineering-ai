@@ -1,5 +1,9 @@
 # WEB issue evidence index
 
+The [threaded workcell control](web-threaded-fixture.md) is a local candidate
+with a single phase-shift failure control. No WEB submission or service result
+is recorded for it.
+
 The [execution log](execution_log.md) records the manual submissions and subsequent observations. On 24 December the authenticated issue list contained 19 reports. The draft restoration, 3DGS Editor, preflight and encoder-slot reports remain New. Earlier reports retain their listed resolutions and follow-up criteria. On 22 December GRENETA confirmed fixes and reruns for #346, #356, #388, #390 and #396. This table groups observations by reported mechanism. Automatic attachments, local controls and additional measurements do not count as submissions.
 
 | Job | Reported observation | Follow-up criterion |
