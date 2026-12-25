@@ -1055,3 +1055,16 @@ own events to choose favorable sample times.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_event_camera RETURNED.glb
 ```
+
+### Simultaneous lift occupancy
+
+The [coordinated lift audit](../../scripts/audit_web_coordinated_lift.py)
+compares time intervals when both pins exceed the illustrative 15 mm lift
+threshold. In the [local controls](web-coordinated-lift-controls-v1.json),
+the source has 0.250 s of overlap. Dropping the second channel misses all
+of it. Precision is undefined for the empty prediction and recall is zero.
+This measures temporal occupancy, with no contact or service-output claim.
+
+```sh
+.venv/bin/python -m scripts.audit_web_coordinated_lift RETURNED.glb
+```

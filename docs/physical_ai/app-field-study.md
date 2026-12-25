@@ -1670,3 +1670,16 @@ been verified.
 ```sh
 .venv/bin/python -m scripts.audit_app_camera_calibration
 ```
+
+### Held-out camera control
+
+The [synthetic holdout](../../scripts/audit_app_camera_holdout.py) triangulates
+from two views and checks the third. A 10 mm shift of one fitting camera
+produces up to 17.386 mm position error and 6.176 px held-out error. A shared
+10 mm frame shift still gives 10 mm position error with negligible held-out
+residual. The [local results](app-camera-holdout-v1.json) require an independent
+metric reference to detect the shared shift. No APP import or run is verified.
+
+```sh
+.venv/bin/python -m scripts.audit_app_camera_holdout
+```

@@ -2985,3 +2985,8 @@ candidate before its contact handoff under the 3.50 N·m cap. The earlier
 The [commissioning retime](bayonet-wall-commission-retime.md) extends the
 4 mm movement from 2 to 4 s. It removes modeled torque clipping and passes
 the hold at 4.5 s. Subsequent positioning and contact remain unassessed.
+
+The [first positioning mark](bayonet-wall-first-mark.md) starts from the
+4 mm arm's achieved 4.5 s commissioning state. Terminal error is 0.650 mm,
+but 7 of 16 commands clip at the 3.50 N·m limit. The release gate blocks
+the second mark. Contact remains unassessed.

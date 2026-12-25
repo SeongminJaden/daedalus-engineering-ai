@@ -1,0 +1,45 @@
+{
+  "identity": {
+    "schema": "daedalus.web_coordinated_lift.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "threshold_mm": 15.0,
+    "source_intervals_s": [
+      [
+        0.3750000027939678,
+        0.6249999972060323
+      ]
+    ],
+    "supplied_intervals_s": [
+      [
+        0.3750000027939678,
+        0.6249999972060323
+      ]
+    ],
+    "true_positive_s": 0.2499999944120645,
+    "missed_s": 0.0,
+    "spurious_s": 0.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "scope": "Simultaneous root lift above an illustrative threshold in a synthetic clip. Occupancy does not establish contact, collision or safety."
+  },
+  "drop_second": {
+    "schema": "daedalus.web_coordinated_lift.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "6271f873d10e1ff3f836a4f6e7cfc9d07dd33025160218fc46182051b52397c1",
+    "threshold_mm": 15.0,
+    "source_intervals_s": [
+      [
+        0.3750000027939678,
+        0.6249999972060323
+      ]
+    ],
+    "supplied_intervals_s": [],
+    "true_positive_s": 0,
+    "missed_s": 0.2499999944120645,
+    "spurious_s": 0.0,
+    "precision": null,
+    "recall": 0.0,
+    "scope": "Simultaneous root lift above an illustrative threshold in a synthetic clip. Occupancy does not establish contact, collision or safety."
+  }
+}

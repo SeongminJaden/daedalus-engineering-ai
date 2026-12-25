@@ -22184,3 +22184,21 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three commissioning tests passed in 98.42 s, including byte reproduction.
   Seven WEB camera and APP calibration tests passed in 24.53 s. The generated
   site matches the roadmap.
+
+## 2026-12-26 KST — First mark and independent controls
+
+- The [4 mm first mark](bayonet-wall-first-mark.md) reaches 0.650157 mm
+  terminal error at 5 s. Seven of 16 commands clip at 3.50 N·m, with a
+  3.603857 N·m peak request. Stress is 82.7505 kPa and minimum sampled gap
+  is 51.2460 mm. Clipping blocks handoff. Contact remains unassessed.
+  Archive SHA-256 `54a90eec5d863da7496797b07aee3f3c3fdf2f9dd0349fd314a6c69a0b899e45`.
+- The WEB coordinated-lift control detects 0.250 s of missed simultaneous
+  occupancy when the second channel is removed. No service result was measured.
+- The APP held-out camera control detects a single-view shift but cannot
+  detect a shared 10 mm world-frame shift by reprojection alone. No APP run.
+- WEB and Desktop guidance were reviewed. Organizer mail search returned no
+  matches. The WEB session remains expired. Live balance, job list and APP
+  host approval remain unverified. No upload, charge or cloud action.
+- Four first-mark tests passed across two invocations. Three WEB and APP
+  control tests passed. All measurements above are local simulations or
+  synthetic controls.

@@ -1,0 +1,30 @@
+{
+  "schema": "daedalus.app_camera_holdout.v1",
+  "source_sha256": "452c3c892589277c958f55142782be4652f8934b524b48c4be2262aaaaff327b",
+  "calibration_sha256": {
+    "identity": "cffbba85e6a34891e1e41d394d3879a3ddc7df8d1bd34bbdb5aacc4164ae0b0d",
+    "one_view_shift": "f6f665859c28f358b9f32e398cbbabd9db0895a26fd626dd50cd43a76e1af637",
+    "shared_shift": "6abe804e23d1df99216a0328b606088adac59a9545d7b99242f5dcaaefada157"
+  },
+  "point_count": 12,
+  "fitting_views": [
+    0,
+    1
+  ],
+  "heldout_view": 2,
+  "results": {
+    "identity": {
+      "max_position_error_mm": 4.3262487146254324e-13,
+      "max_heldout_error_px": 1.6077746776921858e-13
+    },
+    "one_view_shift": {
+      "max_position_error_mm": 17.386201425268172,
+      "max_heldout_error_px": 6.176331436558074
+    },
+    "shared_shift": {
+      "max_position_error_mm": 10.000000000000064,
+      "max_heldout_error_px": 2.0495186137532011e-13
+    }
+  },
+  "scope": "Synthetic pinhole controls only. A common frame shift remains invisible to held-out reprojection without an independent metric reference. No APP run."
+}
