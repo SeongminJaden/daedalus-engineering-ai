@@ -21962,3 +21962,23 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   or APP run was initiated.
 - Twenty-six focused tests passed in 11.95 s. The generated site matches
   the roadmap.
+
+## 2026-12-26 KST — Gated posture transition and local cost
+
+- The [posture transition](bayonet-posture-transition.md) moves from the
+  achieved AK10 release to the selected endpoint, then holds for 0.5 s.
+  The move alone misses the joint handoff tolerance. After the hold,
+  joint error is 0.001038 rad, TCP error is 0.06280 mm, and static inward
+  capacity is 0.97628 N. Peak requested torque is 3.41363 N·m with no
+  clipped ticks. Minimum sampled stock gap is 7.73194 mm. All sampled
+  TCP positions remain on the free side of the plane. Contact tracking
+  and continuous clearance are unassessed. Archive SHA-256
+  `39f9dbc61ba500e48df167584f7fb3cbecea32465b56ad7def63ff25611b78d6`.
+- The [local profile](beta-local-profile-v1.json) records isolated CPU
+  verification costs for WEB target, WEB joint and APP stress checks.
+  These measurements do not establish service latency or GPU cost.
+- Separate WEB and Desktop guides were reviewed. The issue page required
+  sign-in and organizer search returned no matches. Live balance, job list
+  and APP host approval remain unverified. No upload, debit, cloud action
+  or APP run was initiated.
+- Eleven focused tests passed in 37.52 s, including byte-exact transition reproduction and local profile failure handling.

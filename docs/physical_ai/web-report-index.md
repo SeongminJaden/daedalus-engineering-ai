@@ -928,3 +928,15 @@ not establish camera detection or continuous visibility.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_joint_visibility RETURNED.glb
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_joint_visibility
 ```
+
+### Local verification cost
+
+A [local profile](beta-local-profile-v1.json) measured the target and joint
+visibility checks in isolated CPU processes. On one arm64 Darwin run they
+took 0.98 s and 3.07 s, with peak process RSS of 181.9 MB and 251.0 MB.
+These measurements vary by host and include the check imports and source
+loading. They do not estimate WEB service latency or credits.
+
+```sh
+.venv/bin/python -m scripts.profile_beta_local_checks
+```

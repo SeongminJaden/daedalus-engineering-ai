@@ -1547,3 +1547,11 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.check_app_return_selection_co
 The selector also recomputes spatial error maxima and counts from the 289 registered probe rows. Inconsistent summaries, missing rows and nonfinite measurements fail the texture screen. This checks internal consistency and does not authenticate the source of a receipt.
 
 The manual completion binder also checks spatial probe rows against their summary before unlocking later controls. A matching receipt alone cannot override inconsistent local measurements.
+
+### Local verification cost
+
+The [local profile](beta-local-profile-v1.json) includes the stress-base
+packet and selection check. One arm64 Darwin run took 0.88 s and reached
+136.8 MB peak process RSS. This is CPU verification cost only. APP runtime,
+GPU memory and billing remain unmeasured. Repeat locally with
+`.venv/bin/python -m scripts.profile_beta_local_checks`.

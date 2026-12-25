@@ -1,0 +1,39 @@
+{
+  "schema": "daedalus.beta_local_profile.v1",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.13",
+    "blas_threads": 1
+  },
+  "checks": [
+    {
+      "check": "web-target",
+      "status": "measured",
+      "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "source_bytes": 3345576,
+      "wall_seconds": 0.9811415000585839,
+      "cpu_seconds": 0.8949349999999999,
+      "peak_rss_bytes": 181927936
+    },
+    {
+      "check": "web-joint",
+      "status": "measured",
+      "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "source_bytes": 3345576,
+      "wall_seconds": 3.0700941670220345,
+      "cpu_seconds": 3.0475800000000004,
+      "peak_rss_bytes": 251019264
+    },
+    {
+      "check": "app-stress",
+      "status": "eligible",
+      "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+      "source_bytes": 729988,
+      "wall_seconds": 0.8802910409867764,
+      "cpu_seconds": 0.863262,
+      "peak_rss_bytes": 136822784
+    }
+  ],
+  "scope": "One isolated local process per check, including imports and source loading. Peak RSS is process high-water memory. No service, GPU or credit cost measured."
+}
