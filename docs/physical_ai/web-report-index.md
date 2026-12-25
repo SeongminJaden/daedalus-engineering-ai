@@ -886,3 +886,17 @@ The [target raster controls](web-target-raster-controls-v1.json) crop around pin
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_target_raster RETURNED.glb
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_target_raster
 ```
+
+### Target translation sensitivity
+
+The [depth control](web-target-depth-control-v1.json) shifts the pin's
+translation track by 1 mm in world Y. At 0.5 s the original view loses 89
+target cells and gains 87; the elevated view loses 49 and gains 53. Maximum
+paired depth differences are 2.908 and 1.434 mm respectively. These are
+fixed-pixel depth differences on projected surfaces, which can exceed the
+translation magnitude. The control is synthetic and does not measure WEB
+output or rendered perception.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.check_web_target_depth_control
+```

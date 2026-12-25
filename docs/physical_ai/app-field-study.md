@@ -1530,3 +1530,16 @@ Generate each packet from its returned GLB with all screens enabled, then compar
 ```
 
 The selector requires the registered 2-level RGB and 0.1 mm height and boundary limits. It rejects packets generated with different thresholds, including otherwise passing permissive measurements.
+
+### Paired selection control
+
+The [paired control](app-return-selection-control-v1.json) compares the
+intact pinned stress surface with a synthetic boundary notch. The notch
+reduces hypothetical payload by 12 bytes but fails boundary registration.
+The selector chooses the intact surface at 2,124,136 bytes and abstains
+when the cap is reduced to 2,124,124 bytes. Both files are local controls.
+No APP processing, service result or measured memory is implied.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.check_app_return_selection_control
+```

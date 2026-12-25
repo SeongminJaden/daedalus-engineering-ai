@@ -21900,3 +21900,23 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   balance, job list and APP host approval remain unverified. No upload,
   debit, cloud action or APP run was initiated.
 - Seven focused tests passed in 3.75 s. The generated site matches the roadmap.
+
+## 2026-12-26 KST — Conditional contact and paired beta controls
+
+- The [witness touch](bayonet-witness-touch.md) continues the verified
+  positioning prefix into an ideal normal spring. AK10's governed force
+  responses peak at 0.892 and 1.417 N. The corresponding frozen-posture
+  joint demands peak at 3.960 and 4.269 N·m, exceeding 3.50 N·m. Neither
+  case establishes torque-feasible contact. AK80 remains blocked.
+  No twist, friction, saturated contact or hardware response is modeled.
+  Archive SHA-256 `84740bb0ceb04da1038e1ccdf83febd1882cc78382a75d56b21b4c70a7af000d`.
+- The [WEB depth control](web-target-depth-control-v1.json) shifts a pin
+  track by 1 mm. Both views show changed ownership and paired depth.
+- The [APP selection control](app-return-selection-control-v1.json)
+  rejects a boundary defect despite its 12-byte lower hypothetical
+  payload. A cap that admits only the defective control yields no choice.
+- Separate WEB and Desktop guides were reviewed. The issue page still
+  required sign-in and organizer search returned no matches. Live balance,
+  job list and APP host approval remain unverified. No upload, debit,
+  cloud action or APP run was initiated.
+- Eleven focused tests passed in 7.20 s. The generated site matches the roadmap.
