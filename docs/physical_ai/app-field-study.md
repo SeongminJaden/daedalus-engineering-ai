@@ -1853,3 +1853,14 @@ No GPU runtime or APP result is established.
 ```sh
 .venv/bin/python -m scripts.build_app_gripper_evidence RETURNED.glb
 ```
+
+### Gripper engagement height
+
+The [height-overlap control](app-gripper-engagement-v1.json) detects a 20 mm
+vertical shift of one jaw. The projected x aperture still passes, while the
+jaw height overlap falls from 18 mm to zero. These are synthetic section
+measurements and do not establish grasp stability.
+
+```sh
+.venv/bin/python -m scripts.app_gripper_engagement RETURNED.glb
+```

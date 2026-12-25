@@ -1,0 +1,229 @@
+{
+  "schema": "daedalus.web_indexer_topology_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_indexer_topology.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "supplied_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "scope": "Welded component counts, watertightness and Euler numbers for named parts. Matching invariants do not establish equal surfaces or assembly contact.",
+    "source": {
+      "indexer-column": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-pedestal": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-drive": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-witness": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-guard": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 12
+      }
+    },
+    "supplied": {
+      "indexer-column": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-pedestal": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-drive": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-witness": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-guard": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 12
+      }
+    },
+    "changed_parts": [],
+    "status": "within_screen"
+  },
+  "open_guard": {
+    "schema": "daedalus.web_indexer_topology.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "supplied_sha256": "aaa42d79c7e95688fecde0e0f7c1797c6fad8b3a44f422a963d150224954d869",
+    "scope": "Welded component counts, watertightness and Euler numbers for named parts. Matching invariants do not establish equal surfaces or assembly contact.",
+    "source": {
+      "indexer-column": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-pedestal": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-drive": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-witness": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-guard": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 12
+      }
+    },
+    "supplied": {
+      "indexer-column": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-pedestal": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-drive": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-witness": {
+        "components": 1,
+        "watertight": [
+          true
+        ],
+        "euler": [
+          2
+        ],
+        "triangles": 256
+      },
+      "indexer-guard": {
+        "components": 1,
+        "watertight": [
+          false
+        ],
+        "euler": [
+          1
+        ],
+        "triangles": 11
+      }
+    },
+    "changed_parts": [
+      "indexer-guard"
+    ],
+    "status": "review_topology"
+  }
+}

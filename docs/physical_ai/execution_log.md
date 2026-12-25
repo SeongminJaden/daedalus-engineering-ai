@@ -22476,3 +22476,22 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   balance and APP approval remain unverified. No upload, charge, APP run
   or cloud action.
 - Eight focused tests passed across adaptation, coverage and beta packets.
+
+## 2026-12-26 KST — Support-informed fallback and independent beta screens
+
+- The [recessed-tab trial](recessed-tab-fallback.md) froze a target after
+  reviewing support diagnostics and before inference. The frozen policy
+  abstained. The rotated fallback passed with 0.817914 mm terminal error,
+  3.441324 N·m peak request, zero clips and 89.7203 kPa peak modeled stress.
+  Minimum sampled stock gap was 42.9506 mm. The start was reused.
+  Archive SHA-256 `9deb527756f6d6ae2c7c01ce0a9ba1dcb28ef04add486acae81034355a984682`.
+- The [WEB packet](web-indexer-evidence-v1.json) binds motion, clearance,
+  camera and topology controls. An open guard triggers the topology screen.
+  The [APP height control](app-gripper-engagement-v1.json) detects zero jaw
+  overlap after a vertical shift despite unchanged projected aperture.
+- Official WEB and Desktop guidance was reviewed. Organizer mail search
+  returned no matches. The last verified WEB session expired. Live jobs,
+  balance and APP approval remain unverified. No upload, charge, APP run
+  or cloud action.
+- Five focused tests passed, including exact research regeneration and
+  independent failure controls.

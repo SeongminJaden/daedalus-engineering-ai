@@ -1,0 +1,810 @@
+{
+  "schema": "daedalus.web_indexer_evidence_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_indexer_evidence.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "supplied_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "screens": {
+      "motion": {
+        "schema": "daedalus.web_indexer_motion.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "position_screen_mm": 0.01,
+        "angle_screen_deg": 0.01,
+        "scope": "Indexing frame and eccentric witness only. Mesh fidelity, collision and service provenance require separate checks.",
+        "samples": [
+          {
+            "time": 0.0,
+            "angle_deg": 0.0,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 0.25,
+            "angle_deg": 1.38017743957328e-15,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 0.5,
+            "angle_deg": 2.9982197486132335e-15,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 0.75,
+            "angle_deg": 5.501036635128807e-16,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 1.0,
+            "angle_deg": 1.002109546052587e-15,
+            "witness_error_mm": 0.0
+          }
+        ],
+        "status": "within_screen"
+      },
+      "clearance": {
+        "schema": "daedalus.web_indexer_guard_clearance.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "screen_mm": 0.1,
+        "scope": "Five sampled nominal upright witness-cylinder envelopes against a fixed box. No mesh fidelity, continuous clearance or service result is established.",
+        "samples": [
+          {
+            "time": 0.0,
+            "source_gap_mm": 48.544230227950706,
+            "supplied_gap_mm": 48.544230227950706,
+            "error_mm": 0.0,
+            "source_vertical_overlap": true,
+            "supplied_vertical_overlap": true
+          },
+          {
+            "time": 0.25,
+            "source_gap_mm": 36.014374738610265,
+            "supplied_gap_mm": 36.014374738610265,
+            "error_mm": 0.0,
+            "source_vertical_overlap": true,
+            "supplied_vertical_overlap": true
+          },
+          {
+            "time": 0.5,
+            "source_gap_mm": 22.996391728140072,
+            "supplied_gap_mm": 22.996391728140072,
+            "error_mm": 0.0,
+            "source_vertical_overlap": true,
+            "supplied_vertical_overlap": true
+          },
+          {
+            "time": 0.75,
+            "source_gap_mm": 10.28468505352666,
+            "supplied_gap_mm": 10.28468505352666,
+            "error_mm": 0.0,
+            "source_vertical_overlap": true,
+            "supplied_vertical_overlap": true
+          },
+          {
+            "time": 1.0,
+            "source_gap_mm": 1.1987292321976664,
+            "supplied_gap_mm": 1.1987292321976664,
+            "error_mm": 0.0,
+            "source_vertical_overlap": true,
+            "supplied_vertical_overlap": true
+          }
+        ],
+        "status": "within_screen"
+      },
+      "camera": {
+        "schema": "daedalus.web_indexer_camera.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "views": {
+          "guard_side": [
+            1.445,
+            0.765,
+            -0.52
+          ],
+          "opposite": [
+            1.445,
+            0.765,
+            -0.2
+          ]
+        },
+        "scope": "Fixed source-projected rays at five poses. Only the witness, platform and guard participate. No full-scene rendering or service result.",
+        "status": "measured",
+        "samples": [
+          {
+            "time": 0.0,
+            "view": "guard_side",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.0,
+            "view": "opposite",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.25,
+            "view": "guard_side",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.25,
+            "view": "opposite",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.5,
+            "view": "guard_side",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.5,
+            "view": "opposite",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.75,
+            "view": "guard_side",
+            "transitions": {
+              "visible_to_visible": 16,
+              "occluded_to_occluded": 9
+            }
+          },
+          {
+            "time": 0.75,
+            "view": "opposite",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 1.0,
+            "view": "guard_side",
+            "transitions": {
+              "visible_to_visible": 8,
+              "occluded_to_occluded": 17
+            }
+          },
+          {
+            "time": 1.0,
+            "view": "opposite",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          }
+        ]
+      },
+      "topology": {
+        "schema": "daedalus.web_indexer_topology.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "scope": "Welded component counts, watertightness and Euler numbers for named parts. Matching invariants do not establish equal surfaces or assembly contact.",
+        "source": {
+          "indexer-column": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-pedestal": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-drive": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-witness": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-guard": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 12
+          }
+        },
+        "supplied": {
+          "indexer-column": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-pedestal": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-drive": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-witness": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-guard": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 12
+          }
+        },
+        "changed_parts": [],
+        "status": "within_screen"
+      }
+    },
+    "service_provenance": null,
+    "credit_debit": null,
+    "scope": "Local screens only. Camera measurements cover the named indexer parts, clearance uses a nominal cylinder, and topology uses invariants. No service result or continuous collision certification is established."
+  },
+  "shifted_guard": {
+    "schema": "daedalus.web_indexer_evidence.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "supplied_sha256": "b93f0aea1e2fe5c61ba8eb84245e6f55e3968b4ceb5b78e201cb99fc7154c831",
+    "screens": {
+      "motion": {
+        "schema": "daedalus.web_indexer_motion.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "b93f0aea1e2fe5c61ba8eb84245e6f55e3968b4ceb5b78e201cb99fc7154c831",
+        "position_screen_mm": 0.01,
+        "angle_screen_deg": 0.01,
+        "scope": "Indexing frame and eccentric witness only. Mesh fidelity, collision and service provenance require separate checks.",
+        "samples": [
+          {
+            "time": 0.0,
+            "angle_deg": 0.0,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 0.25,
+            "angle_deg": 1.38017743957328e-15,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 0.5,
+            "angle_deg": 2.9982197486132335e-15,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 0.75,
+            "angle_deg": 5.501036635128807e-16,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 1.0,
+            "angle_deg": 1.002109546052587e-15,
+            "witness_error_mm": 0.0
+          }
+        ],
+        "status": "within_screen"
+      },
+      "clearance": {
+        "schema": "daedalus.web_indexer_guard_clearance.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "b93f0aea1e2fe5c61ba8eb84245e6f55e3968b4ceb5b78e201cb99fc7154c831",
+        "screen_mm": 0.1,
+        "scope": "Five sampled nominal upright witness-cylinder envelopes against a fixed box. No mesh fidelity, continuous clearance or service result is established.",
+        "samples": [
+          {
+            "time": 0.0,
+            "source_gap_mm": 48.544230227950706,
+            "supplied_gap_mm": 46.692320967677475,
+            "error_mm": 1.8519092602732314,
+            "source_vertical_overlap": true,
+            "supplied_vertical_overlap": true
+          },
+          {
+            "time": 0.25,
+            "source_gap_mm": 36.014374738610265,
+            "supplied_gap_mm": 34.22592792859442,
+            "error_mm": 1.7884468100158415,
+            "source_vertical_overlap": true,
+            "supplied_vertical_overlap": true
+          },
+          {
+            "time": 0.5,
+            "source_gap_mm": 22.996391728140072,
+            "supplied_gap_mm": 21.236557623121893,
+            "error_mm": 1.7598341050181787,
+            "source_vertical_overlap": true,
+            "supplied_vertical_overlap": true
+          },
+          {
+            "time": 0.75,
+            "source_gap_mm": 10.28468505352666,
+            "supplied_gap_mm": 8.424100156223801,
+            "error_mm": 1.860584897302859,
+            "source_vertical_overlap": true,
+            "supplied_vertical_overlap": true
+          },
+          {
+            "time": 1.0,
+            "source_gap_mm": 1.1987292321976664,
+            "supplied_gap_mm": -0.8012707678023354,
+            "error_mm": 2.0000000000000018,
+            "source_vertical_overlap": true,
+            "supplied_vertical_overlap": true
+          }
+        ],
+        "status": "outside_screen"
+      },
+      "camera": {
+        "schema": "daedalus.web_indexer_camera.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "b93f0aea1e2fe5c61ba8eb84245e6f55e3968b4ceb5b78e201cb99fc7154c831",
+        "views": {
+          "guard_side": [
+            1.445,
+            0.765,
+            -0.52
+          ],
+          "opposite": [
+            1.445,
+            0.765,
+            -0.2
+          ]
+        },
+        "scope": "Fixed source-projected rays at five poses. Only the witness, platform and guard participate. No full-scene rendering or service result.",
+        "status": "measured",
+        "samples": [
+          {
+            "time": 0.0,
+            "view": "guard_side",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.0,
+            "view": "opposite",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.25,
+            "view": "guard_side",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.25,
+            "view": "opposite",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.5,
+            "view": "guard_side",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.5,
+            "view": "opposite",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 0.75,
+            "view": "guard_side",
+            "transitions": {
+              "visible_to_visible": 16,
+              "occluded_to_occluded": 9
+            }
+          },
+          {
+            "time": 0.75,
+            "view": "opposite",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          },
+          {
+            "time": 1.0,
+            "view": "guard_side",
+            "transitions": {
+              "visible_to_visible": 8,
+              "occluded_to_occluded": 17
+            }
+          },
+          {
+            "time": 1.0,
+            "view": "opposite",
+            "transitions": {
+              "visible_to_visible": 20,
+              "occluded_to_occluded": 5
+            }
+          }
+        ]
+      },
+      "topology": {
+        "schema": "daedalus.web_indexer_topology.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "b93f0aea1e2fe5c61ba8eb84245e6f55e3968b4ceb5b78e201cb99fc7154c831",
+        "scope": "Welded component counts, watertightness and Euler numbers for named parts. Matching invariants do not establish equal surfaces or assembly contact.",
+        "source": {
+          "indexer-column": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-pedestal": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-drive": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-witness": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-guard": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 12
+          }
+        },
+        "supplied": {
+          "indexer-column": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-pedestal": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-drive": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-witness": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-guard": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 12
+          }
+        },
+        "changed_parts": [],
+        "status": "within_screen"
+      }
+    },
+    "service_provenance": null,
+    "credit_debit": null,
+    "scope": "Local screens only. Camera measurements cover the named indexer parts, clearance uses a nominal cylinder, and topology uses invariants. No service result or continuous collision certification is established."
+  },
+  "open_guard": {
+    "schema": "daedalus.web_indexer_evidence.v1",
+    "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+    "supplied_sha256": "aaa42d79c7e95688fecde0e0f7c1797c6fad8b3a44f422a963d150224954d869",
+    "screens": {
+      "motion": {
+        "schema": "daedalus.web_indexer_motion.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "aaa42d79c7e95688fecde0e0f7c1797c6fad8b3a44f422a963d150224954d869",
+        "position_screen_mm": 0.01,
+        "angle_screen_deg": 0.01,
+        "scope": "Indexing frame and eccentric witness only. Mesh fidelity, collision and service provenance require separate checks.",
+        "samples": [
+          {
+            "time": 0.0,
+            "angle_deg": 0.0,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 0.25,
+            "angle_deg": 1.38017743957328e-15,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 0.5,
+            "angle_deg": 2.9982197486132335e-15,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 0.75,
+            "angle_deg": 5.501036635128807e-16,
+            "witness_error_mm": 0.0
+          },
+          {
+            "time": 1.0,
+            "angle_deg": 1.002109546052587e-15,
+            "witness_error_mm": 0.0
+          }
+        ],
+        "status": "within_screen"
+      },
+      "clearance": {
+        "schema": "daedalus.web_indexer_guard_clearance.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "aaa42d79c7e95688fecde0e0f7c1797c6fad8b3a44f422a963d150224954d869",
+        "screen_mm": 0.1,
+        "scope": "Five sampled nominal upright witness-cylinder envelopes against a fixed box. No mesh fidelity, continuous clearance or service result is established.",
+        "status": "unresolved",
+        "reason": "Expected a closed axis-aligned guard box"
+      },
+      "camera": {
+        "schema": "daedalus.web_indexer_camera.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "aaa42d79c7e95688fecde0e0f7c1797c6fad8b3a44f422a963d150224954d869",
+        "views": {
+          "guard_side": [
+            1.445,
+            0.765,
+            -0.52
+          ],
+          "opposite": [
+            1.445,
+            0.765,
+            -0.2
+          ]
+        },
+        "scope": "Fixed source-projected rays at five poses. Only the witness, platform and guard participate. No full-scene rendering or service result.",
+        "status": "unresolved",
+        "reason": "Expected a closed axis-aligned guard box"
+      },
+      "topology": {
+        "schema": "daedalus.web_indexer_topology.v1",
+        "source_sha256": "9ac36179e54beafe736971de33073cc6f183b3e412b0b2409ea6017043b93831",
+        "supplied_sha256": "aaa42d79c7e95688fecde0e0f7c1797c6fad8b3a44f422a963d150224954d869",
+        "scope": "Welded component counts, watertightness and Euler numbers for named parts. Matching invariants do not establish equal surfaces or assembly contact.",
+        "source": {
+          "indexer-column": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-pedestal": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-drive": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-witness": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-guard": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 12
+          }
+        },
+        "supplied": {
+          "indexer-column": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-pedestal": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-drive": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-witness": {
+            "components": 1,
+            "watertight": [
+              true
+            ],
+            "euler": [
+              2
+            ],
+            "triangles": 256
+          },
+          "indexer-guard": {
+            "components": 1,
+            "watertight": [
+              false
+            ],
+            "euler": [
+              1
+            ],
+            "triangles": 11
+          }
+        },
+        "changed_parts": [
+          "indexer-guard"
+        ],
+        "status": "review_topology"
+      }
+    },
+    "service_provenance": null,
+    "credit_debit": null,
+    "scope": "Local screens only. Camera measurements cover the named indexer parts, clearance uses a nominal cylinder, and topology uses invariants. No service result or continuous collision certification is established."
+  }
+}

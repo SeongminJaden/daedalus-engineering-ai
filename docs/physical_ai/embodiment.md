@@ -6015,3 +6015,9 @@ shared one 0.476 mm-error simulation with no incremental task benefit.
 A [fixed-grid coverage diagnostic](adapter-coverage.md) found eight added
 commands among 342 requests at one origin, with 154 preserved and 180
 abstentions. This grid is not an independent task evaluation.
+
+The [recessed-tab trial](recessed-tab-fallback.md) tests a support-informed
+target with the sealed rotated fallback. The frozen cascade abstained; the
+fallback reached the target with 0.818 mm terminal error and passed sampled
+physical gates. The target was chosen using the earlier support diagnostic.
+This is one simulated success on a reused commissioning state.

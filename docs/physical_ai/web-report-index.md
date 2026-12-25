@@ -1249,3 +1249,17 @@ classifications. Only the witness, platform and guard participate.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.web_indexer_camera RETURNED.glb
 ```
+
+### Guarded indexer evidence packet
+
+The [local packet controls](web-indexer-evidence-v1.json) bind motion,
+clearance, camera and named-part topology measurements to the same GLB hashes.
+A shifted guard changes clearance without changing topology. Removing a
+triangle triggers the guard topology screen. The topology screen compares
+welded connectivity, edge incidence and Euler numbers.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_indexer_evidence RETURNED.glb
+```
+
+No service output or continuous collision certification is established.
