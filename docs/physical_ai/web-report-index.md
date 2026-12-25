@@ -1147,3 +1147,14 @@ WEB result or a measured camera detection.
 ```sh
 .venv/bin/python -m scripts.compare_web_screen_surface RETURNED.glb
 ```
+
+### Inspection-screen camera consequence
+
+The [local visibility control](web-screen-visibility-control-v1.json) removes
+both y-facing sides of the synthetic screen. All 25 elevated-view rays change
+from occluded to visible. The original view retains 21 visible rays and four
+target misses. This is a deliberate open-screen control, not a WEB result.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compare_web_screen_visibility RETURNED.glb
+```

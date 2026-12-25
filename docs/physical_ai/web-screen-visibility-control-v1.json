@@ -1,0 +1,24 @@
+{
+  "schema": "daedalus.web_occlusion_return.v1",
+  "status": "measured",
+  "source_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "supplied_sha256": "1402c633cfaeed0784cbaa9fbdf9357bcef12a97af9bcc111df0fe414f8d1846",
+  "target": "pin-00-0",
+  "time_s": 0.5,
+  "rows": [
+    {
+      "view": "elevated",
+      "transitions": {
+        "occluded_to_visible": 25
+      }
+    },
+    {
+      "view": "original",
+      "transitions": {
+        "target_miss_to_target_miss": 4,
+        "visible_to_visible": 21
+      }
+    }
+  ],
+  "scope": "25 fixed source-projected rays per view at one time. Opaque triangles only, not rendered detection or service provenance."
+}

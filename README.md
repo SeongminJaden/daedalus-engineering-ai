@@ -2745,3 +2745,5 @@ Orientation is free. The connecting motion and contact remain unassessed.
 The [second-mark posture replay](docs/physical_ai/bayonet-second-posture-replay.md) releases simulated positioning at 7.5 s with zero clipped commands and 0.416012 mm terminal error. Orientation is free and contact remains unassessed.
 
 The [4 mm contact-posture handoff](docs/physical_ai/bayonet-wall-posture-handoff.md) releases a simulated stationary 0.75 N thrust request at 10.0 s. Contact motion remains unassessed.
+
+The [achieved contact study](docs/physical_ai/bayonet-wall-achieved-contact.md) tests two force requests from the 4 mm arm’s achieved posture. The nominal 0.75 N request passes, while the 2 N request requires an adaptive target of approximately 0.794 N. This is simulated contact.

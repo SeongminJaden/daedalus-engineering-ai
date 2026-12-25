@@ -1762,3 +1762,15 @@ metric outputs. No APP reconstruction was measured.
 ```sh
 .venv/bin/python -m scripts.audit_app_rigid_registration
 ```
+
+### Explicit landmark comparison
+
+The [synthetic landmark input](app-landmarks-synthetic-v1.json) and
+[comparison](app-landmark-comparison-v1.json) demonstrate disjoint anchor and
+held-out scoring. Supply explicit matched metre coordinates, unique IDs,
+split labels, and provenance with permitted use. Rigid and similarity fits
+are reported separately. A fitted scale cannot certify metric accuracy.
+
+```sh
+.venv/bin/python -m scripts.compare_app_landmark_registration docs/physical_ai/app-landmarks-synthetic-v1.json
+```

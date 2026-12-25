@@ -1,0 +1,73 @@
+{
+  "schema": "daedalus.app_landmark_registration.v1",
+  "input_sha256": "552eaaa839c1d09a9097e4af6b362bba5c58aa857c3b1d410663540653a10b0f",
+  "provenance": {
+    "source_id": "authored-synthetic-registration-001",
+    "permitted_use": "Local evaluation and public examples"
+  },
+  "anchor_count": 4,
+  "heldout_count": 1,
+  "results": {
+    "rigid": {
+      "scale": 1.0,
+      "rotation": [
+        [
+          0.9975640502598238,
+          -0.06975647374412519,
+          4.066371689600172e-17
+        ],
+        [
+          0.06975647374412515,
+          0.997564050259824,
+          7.678917648971551e-17
+        ],
+        [
+          3.548485260457777e-17,
+          9.173841620911825e-17,
+          1.0000000000000002
+        ]
+      ],
+      "translation_m": [
+        -0.012196614607621718,
+        0.003187820938480551,
+        -0.0035000000000000057
+      ],
+      "anchor_rms_mm": 5.123475382979782,
+      "heldout_max_mm": 1.2247448713915916,
+      "heldout_errors_mm": {
+        "point-4": 1.2247448713915916
+      }
+    },
+    "similarity": {
+      "scale": 0.9090909090909087,
+      "rotation": [
+        [
+          0.9975640502598238,
+          -0.06975647374412519,
+          4.066371689600172e-17
+        ],
+        [
+          0.06975647374412515,
+          0.997564050259824,
+          7.678917648971551e-17
+        ],
+        [
+          3.548485260457777e-17,
+          9.173841620911825e-17,
+          1.0000000000000002
+        ]
+      ],
+      "translation_m": [
+        -0.008815104188747001,
+        0.004261655398618686,
+        -0.0027272727272727292
+      ],
+      "anchor_rms_mm": 4.0703092487536277e-14,
+      "heldout_max_mm": 1.734723475976807e-15,
+      "heldout_errors_mm": {
+        "point-4": 1.734723475976807e-15
+      }
+    }
+  },
+  "scope": "Explicit landmark correspondences only. Similarity may conceal scale errors. No surface, camera or APP provenance is inferred."
+}

@@ -1,0 +1,80 @@
+{
+  "schema": "daedalus.metric_landmarks.v1",
+  "units": "m",
+  "provenance": {
+    "source_id": "authored-synthetic-registration-001",
+    "permitted_use": "Local evaluation and public examples"
+  },
+  "landmarks": [
+    {
+      "id": "point-0",
+      "split": "anchor",
+      "reference": [
+        0,
+        0,
+        0
+      ],
+      "observed": [
+        0.01,
+        -0.004,
+        0.003
+      ]
+    },
+    {
+      "id": "point-1",
+      "split": "anchor",
+      "reference": [
+        0.1,
+        0,
+        0
+      ],
+      "observed": [
+        0.11973204552858067,
+        0.0036732121118537835,
+        0.003
+      ]
+    },
+    {
+      "id": "point-2",
+      "split": "anchor",
+      "reference": [
+        0,
+        0.06,
+        0
+      ],
+      "observed": [
+        0.0053960727328877306,
+        0.0618392273171484,
+        0.003
+      ]
+    },
+    {
+      "id": "point-3",
+      "split": "anchor",
+      "reference": [
+        0,
+        0,
+        0.02
+      ],
+      "observed": [
+        0.01,
+        -0.004,
+        0.025
+      ]
+    },
+    {
+      "id": "point-4",
+      "split": "heldout",
+      "reference": [
+        0.03,
+        0.02,
+        0.015
+      ],
+      "observed": [
+        0.041384971236203445,
+        0.02024837273927227,
+        0.0195
+      ]
+    }
+  ]
+}

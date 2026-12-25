@@ -22321,3 +22321,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   Organizer mail search returned no matches. Live balance, jobs and APP
   approval remain unverified. No upload, charge or cloud action.
 - Two screen and two registration tests passed.
+
+## 2026-12-26 KST — Achieved contact and screen visibility
+
+- The [coupled contact replay](bayonet-wall-achieved-contact.md) starts both
+  300 ms trials from the same achieved 4 mm posture. The 0.75 N request
+  reaches 0.749999 N. The 2 N raw request fails and reaches 0.794039 N
+  against an adaptive target of 0.794076 N. Both pass sampled physical gates.
+  Peak modeled stress is 93.211 kPa; minimum sampled stock gap is 7.59553 mm.
+  Archive SHA-256 `22b8c2fc162a6185ab861bcca42c1ae4d503ad9e0817860899edc3256b19ba39`.
+- The [WEB open-screen control](web-screen-visibility-control-v1.json) changes
+  25/25 elevated rays from occluded to visible. The [APP landmark comparison](app-landmark-comparison-v1.json)
+  scores disjoint synthetic landmarks and reports rigid and similarity fits.
+  Neither is a service result.
+- Official WEB and Desktop guides were reviewed. WEB showed Session Expired.
+  Organizer mail search returned no matches. Live jobs, balance and APP
+  approval remain unverified. No upload, charge or cloud action.
+- Four screen and landmark tests passed.
