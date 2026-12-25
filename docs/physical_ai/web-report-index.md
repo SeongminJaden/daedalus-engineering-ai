@@ -785,3 +785,14 @@ The optional packet check binds the bounds to the same source and return.
 ```sh
 .venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --bounds
 ```
+
+The [single-case preparation](../../scripts/prepare_web_single_case.py)
+writes one verified GLB and a local manifest into a new directory. It rejects
+exact matches in the archived input index. The live job list, relevant fixes,
+quote and balance still require review in the authenticated workspace.
+No upload or run is performed.
+
+```sh
+.venv/bin/python -m scripts.prepare_web_single_case --output-dir NEW_WEB_DIRECTORY
+.venv/bin/python -m scripts.prepare_web_single_case --verify-dir NEW_WEB_DIRECTORY
+```

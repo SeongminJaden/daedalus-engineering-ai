@@ -1325,3 +1325,14 @@ The spatial screen also reports sampled height-error groups using an
 illustrative 0.1 mm threshold. The standalone command accepts
 `--height-tolerance-mm` to set the threshold. A vertical shift control
 can produce a height finding even when the RGB screen passes.
+
+The [single-case APP preparation](../../scripts/prepare_app_single_case.py)
+writes one pinned GLB and a local manifest to a new directory. A successor
+requires verified completion evidence. The payload limit is a local screen,
+and host eligibility, approval, quote and billing remain unverified.
+The example limit below is illustrative. No cloud resource is created.
+
+```sh
+.venv/bin/python -m scripts.prepare_app_single_case --case smoke --payload-limit-bytes 100000000 --output-dir NEW_APP_DIRECTORY
+.venv/bin/python -m scripts.prepare_app_single_case --verify-dir NEW_APP_DIRECTORY
+```

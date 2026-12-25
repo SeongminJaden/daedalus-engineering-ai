@@ -21605,3 +21605,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Added world-space node bounds to WEB evidence. A 2 mm screen displacement was detected in a synthetic control.
 - APP spatial evidence now groups sampled height errors separately from RGB errors. Receipt binding blocks unresolved optional measurements.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Joint contact choice and single-case preparation
+
+- Joined six wall/duration candidates to pinned forearm mass. The 0.35 kg / 18 N·m budget selected 3.5 mm at 25 ms. The 0.36 kg / 4 N·m budget selected 3.5 mm at 50 ms. Both use the 1.5 N sampled force cap. Three tests passed. SHA-256 `686c73efe4280a6bc31c20657cc1e0af850020017a05264f2bf0c971ea1054ed`.
+- Added local single-GLB preparation and verification for WEB and APP. WEB rejects exact archived duplicates. APP blocks successors without verified prerequisites. Tamper and overwrite controls passed.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. Live quote and balance remain unverified. No upload, charge or cloud action was initiated.

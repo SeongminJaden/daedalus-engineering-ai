@@ -2820,3 +2820,7 @@ The [motion study](tcp-contact-motion.md) evaluates six-joint inverse dynamics f
 ### Contact motion duration
 
 The [duration decision](tcp-contact-duration.md) selects 25 ms as the shortest tested schedule passing the sampled shoulder, force and travel screens on both walls. Shoulder demand rises during acceleration. No shorter schedule or other actuator rating was assessed.
+
+### Joint wall and duration decision
+
+The [contact choice](tcp-contact-choice.md) joins forearm mass to six prescribed motion candidates. The mass-limited budget selects 3.5 mm at 25 ms. An illustrative 4 N·m shoulder budget selects 3.5 mm at 50 ms. Both decisions remain conditional on the sampled screens.
