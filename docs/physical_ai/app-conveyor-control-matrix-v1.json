@@ -1,0 +1,107 @@
+{
+  "controls": {
+    "identity": {
+      "passes": true,
+      "sections": [
+        {
+          "max_edge_error_mm": 0.0,
+          "max_gap_error_mm": 0.0,
+          "max_top_error_mm": 0.0,
+          "passes": true,
+          "source_count": 4,
+          "supplied_count": 4,
+          "y_m": 0.05
+        },
+        {
+          "max_edge_error_mm": 0.0,
+          "max_gap_error_mm": 0.0,
+          "max_top_error_mm": 0.0,
+          "passes": true,
+          "source_count": 4,
+          "supplied_count": 4,
+          "y_m": 0.2
+        },
+        {
+          "max_edge_error_mm": 0.0,
+          "max_gap_error_mm": 0.0,
+          "max_top_error_mm": 0.0,
+          "passes": true,
+          "source_count": 4,
+          "supplied_count": 4,
+          "y_m": 0.35
+        }
+      ],
+      "sha256": "1c017221c4f1e6c46242b1234097e3a99c0fc10d68e1a4f3a5595bacd325a011"
+    },
+    "missing": {
+      "passes": false,
+      "sections": [
+        {
+          "max_edge_error_mm": null,
+          "max_gap_error_mm": null,
+          "max_top_error_mm": null,
+          "passes": false,
+          "source_count": 4,
+          "supplied_count": 3,
+          "y_m": 0.05
+        },
+        {
+          "max_edge_error_mm": null,
+          "max_gap_error_mm": null,
+          "max_top_error_mm": null,
+          "passes": false,
+          "source_count": 4,
+          "supplied_count": 3,
+          "y_m": 0.2
+        },
+        {
+          "max_edge_error_mm": null,
+          "max_gap_error_mm": null,
+          "max_top_error_mm": null,
+          "passes": false,
+          "source_count": 4,
+          "supplied_count": 3,
+          "y_m": 0.35
+        }
+      ],
+      "sha256": "17c7eddfce0df3586b2c2ff62a3c944a8a30531b0a789370086b8bb1aeb2e711"
+    },
+    "shifted_2mm": {
+      "passes": false,
+      "sections": [
+        {
+          "max_edge_error_mm": 2.0000000000000018,
+          "max_gap_error_mm": 2.0000000000000018,
+          "max_top_error_mm": 0.0,
+          "passes": false,
+          "source_count": 4,
+          "supplied_count": 4,
+          "y_m": 0.05
+        },
+        {
+          "max_edge_error_mm": 2.0000000000000018,
+          "max_gap_error_mm": 2.0000000000000018,
+          "max_top_error_mm": 0.0,
+          "passes": false,
+          "source_count": 4,
+          "supplied_count": 4,
+          "y_m": 0.2
+        },
+        {
+          "max_edge_error_mm": 2.0000000000000018,
+          "max_gap_error_mm": 2.0000000000000018,
+          "max_top_error_mm": 0.0,
+          "passes": false,
+          "source_count": 4,
+          "supplied_count": 4,
+          "y_m": 0.35
+        }
+      ],
+      "sha256": "4a87cbee099adb01e120bf4cbc984361310da0a4e7277b923ae666530117992c"
+    }
+  },
+  "schema": "daedalus.app_conveyor_control_matrix.v1",
+  "scope": "Local synthetic section controls only. No desktop optimizer, GPU or physical conveyor was tested.",
+  "source_sha256": "1c017221c4f1e6c46242b1234097e3a99c0fc10d68e1a4f3a5595bacd325a011",
+  "tolerance_mm": 0.1
+}

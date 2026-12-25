@@ -21647,3 +21647,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Both designs completed the two-mark synthetic inspection. The 0.33 kg budget selected the 3.5 mm wall at 0.31066 kg and 94.287 kPa. The 87 kPa budget selected the 4.0 mm wall at 0.35190 kg and 85.955 kPa. Peak requested torques were 3.631/3.736 N·m and worst deadline errors 0.720/0.725 mm. Three tests passed, including exact regeneration. Archive SHA-256 `3d06884f7217f3f4e477752807fcd36b8a82e1d33e05c7f05b9e79304bad465c`. Budgets are illustrative. No hardware measurement.
 - WEB preflight now checks normalized JSON and binary fingerprints of available verified original GLBs as well as exact input hashes. It does not detect arbitrary geometric equivalence. Eleven focused tests passed. WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge, cloud action or APP run was initiated.
+
+## 2026-12-25 — Joint search and beta control matrices
+
+- The development-only joint search selected 4.0 mm / 64–16 gains. Restricted searches found no eligible candidate. The frozen choice passed the separate retaining-ring route at 84.811 kPa and 0.686 mm. Three tests passed, including exact regeneration. Archive SHA-256 `2a824e3964e7e11c8591a46c5671260ecd472f5667564cde1d793d154078f380`. No hardware measurement.
+- WEB local controls distinguish omission (25/25 elevated rays exposed) from a 2 mm displacement (1.416 mm pin-gap change, unchanged sampled occlusion). APP local controls distinguish a missing strip (4→3) from a 2 mm displacement (4→4). No service output evaluated. Three control-matrix tests passed.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge, cloud action or APP run was initiated.

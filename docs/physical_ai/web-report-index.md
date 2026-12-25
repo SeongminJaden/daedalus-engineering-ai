@@ -811,3 +811,13 @@ No upload or run is performed.
 ```
 
 The [receipt binding](beta-evidence-binding.md) now checks the WEB motion input, base geometry and optional visibility hashes. The check was exercised with synthetic identity and mismatched receipts. No new WEB service result was obtained.
+
+### Local screened-workcell control matrix
+
+The [control matrix](web-screen-control-matrix-v1.json) compares identity,
+screen omission and a 2 mm displacement at 0.5 s. Omission exposes 25 of 25
+elevated rays and leaves the named clearance unresolved. Displacement retains
+the screen and sampled occlusion but changes one pin gap by 1.416 mm.
+These are synthetic diagnostic controls, not WEB output. Regenerate with
+`.venv/bin/python -m scripts.audit_web_screen_control_matrix` and verify with
+`.venv/bin/python -m pytest -q tests/test_audit_web_screen_control_matrix.py`.

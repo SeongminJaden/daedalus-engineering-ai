@@ -1367,3 +1367,13 @@ Manual APP completion declarations cannot override an explicit failed or incompl
 The [credit reconciliation](../../scripts/reconcile_app_credit_receipt.py)
 requires the reserved allocation to remain 100 credits. A receipt cannot
 increase that allocation.
+
+### Local conveyor control matrix
+
+The [control matrix](app-conveyor-control-matrix-v1.json) checks identity,
+one omitted conveyor strip and one 2 mm displaced strip at three sections.
+Omission changes the section count from four to three, leaving edge matching
+unresolved. Displacement preserves the count and produces a 2 mm edge error.
+These are local controls, with no APP result or cloud run. Regenerate with
+`.venv/bin/python -m scripts.audit_app_conveyor_control_matrix` and verify with
+`.venv/bin/python -m pytest -q tests/test_audit_app_conveyor_control_matrix.py`.

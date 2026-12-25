@@ -1,0 +1,174 @@
+{
+  "controls": {
+    "identity": {
+      "bounds": {
+        "changed": [],
+        "max_axis_error_mm": 0.0,
+        "missing": []
+      },
+      "clearance": {
+        "rows": [
+          {
+            "difference_mm": 0.0,
+            "node": "pin-00-0",
+            "source_gap_mm": 32.67475785253724,
+            "surface_gap_mm": 32.67475785253724,
+            "time_s": 0.5
+          },
+          {
+            "difference_mm": 0.0,
+            "node": "pin-01-0",
+            "source_gap_mm": 49.45433009473955,
+            "surface_gap_mm": 49.45433009473955,
+            "time_s": 0.5
+          }
+        ],
+        "status": "measured"
+      },
+      "connectivity": {
+        "changed": [],
+        "missing": []
+      },
+      "sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+      "visibility": {
+        "rows": [
+          {
+            "node": "pin-00-0",
+            "source_visible": 0,
+            "supplied_visible": 0,
+            "time_s": 0.5,
+            "transitions": {
+              "occluded_to_occluded": 25
+            },
+            "view": "elevated"
+          },
+          {
+            "node": "pin-00-0",
+            "source_visible": 21,
+            "supplied_visible": 21,
+            "time_s": 0.5,
+            "transitions": {
+              "target_miss_to_target_miss": 4,
+              "visible_to_visible": 21
+            },
+            "view": "original"
+          }
+        ],
+        "status": "measured"
+      }
+    },
+    "screen_omitted": {
+      "bounds": {
+        "changed": [],
+        "max_axis_error_mm": 0.0,
+        "missing": [
+          "inspection-screen"
+        ]
+      },
+      "clearance": {
+        "rows": [],
+        "status": "unresolved"
+      },
+      "connectivity": {
+        "changed": [],
+        "missing": [
+          "inspection-screen"
+        ]
+      },
+      "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "visibility": {
+        "rows": [
+          {
+            "node": "pin-00-0",
+            "source_visible": 0,
+            "supplied_visible": 25,
+            "time_s": 0.5,
+            "transitions": {
+              "occluded_to_visible": 25
+            },
+            "view": "elevated"
+          },
+          {
+            "node": "pin-00-0",
+            "source_visible": 21,
+            "supplied_visible": 21,
+            "time_s": 0.5,
+            "transitions": {
+              "target_miss_to_target_miss": 4,
+              "visible_to_visible": 21
+            },
+            "view": "original"
+          }
+        ],
+        "status": "measured"
+      }
+    },
+    "screen_shifted_2mm": {
+      "bounds": {
+        "changed": [
+          "inspection-screen"
+        ],
+        "max_axis_error_mm": 2.0,
+        "missing": []
+      },
+      "clearance": {
+        "rows": [
+          {
+            "difference_mm": 0.0,
+            "node": "pin-00-0",
+            "source_gap_mm": 32.67475785253724,
+            "surface_gap_mm": 32.67475785253724,
+            "time_s": 0.5
+          },
+          {
+            "difference_mm": -1.4157901445687955,
+            "node": "pin-01-0",
+            "source_gap_mm": 49.45433009473955,
+            "surface_gap_mm": 48.03853995017075,
+            "time_s": 0.5
+          }
+        ],
+        "status": "measured"
+      },
+      "connectivity": {
+        "changed": [],
+        "missing": []
+      },
+      "sha256": "74e20376a7f0a1a2423c1005f4197f436c7e5779c9bdb6e80be17be8f5c238f3",
+      "visibility": {
+        "rows": [
+          {
+            "node": "pin-00-0",
+            "source_visible": 0,
+            "supplied_visible": 0,
+            "time_s": 0.5,
+            "transitions": {
+              "occluded_to_occluded": 25
+            },
+            "view": "elevated"
+          },
+          {
+            "node": "pin-00-0",
+            "source_visible": 21,
+            "supplied_visible": 21,
+            "time_s": 0.5,
+            "transitions": {
+              "target_miss_to_target_miss": 4,
+              "visible_to_visible": 21
+            },
+            "view": "original"
+          }
+        ],
+        "status": "measured"
+      }
+    }
+  },
+  "sample_time_s": 0.5,
+  "schema": "daedalus.web_screen_control_matrix.v1",
+  "scope": "Local synthetic controls only. Surface gaps and camera rays are sampled at one pose. No optimizer output, rendered detection or service defect is established.",
+  "source_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "views": [
+    "elevated",
+    "original"
+  ]
+}
