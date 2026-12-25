@@ -1,0 +1,59 @@
+{
+  "schema": "daedalus.web_screen_clearance.v1",
+  "source_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "supplied_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "rows": [
+    {
+      "time_s": 0.0,
+      "node": "pin-00-0",
+      "surface_gap_mm": 62.59104530937631
+    },
+    {
+      "time_s": 0.0,
+      "node": "pin-01-0",
+      "surface_gap_mm": 73.27573648717363
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "surface_gap_mm": 32.67475785253724
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "surface_gap_mm": 73.27573648717363
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "surface_gap_mm": 32.67475785253724
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "surface_gap_mm": 49.45433009473955
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-00-0",
+      "surface_gap_mm": 62.59104530937631
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-01-0",
+      "surface_gap_mm": 49.45433009473955
+    },
+    {
+      "time_s": 1.0,
+      "node": "pin-00-0",
+      "surface_gap_mm": 62.59104530937631
+    },
+    {
+      "time_s": 1.0,
+      "node": "pin-01-0",
+      "surface_gap_mm": 73.27573648717363
+    }
+  ],
+  "scope": "Exact triangle-surface distance at listed poses only. A renamed screen is unresolved. No swept clearance, solid containment or contact dynamics.",
+  "status": "measured"
+}

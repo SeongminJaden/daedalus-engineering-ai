@@ -717,3 +717,14 @@ mean a renamed node, so review the geometry before attributing a defect.
 ```sh
 .venv/bin/python -m scripts.build_web_occlusion_evidence RETURNED.glb --diagnose
 ```
+
+The [screen clearance control](web-screen-clearance-v1.json) measures exact
+triangle-surface gaps between the named screen and two moving pins at five
+fixed times. The smallest sampled source gap is 32.675 mm. The comparison
+reports supplied-minus-source gaps at the same poses. Missing screen identity
+is unresolved. The calculation does not establish swept clearance or solid
+containment.
+
+```sh
+.venv/bin/python -m scripts.audit_web_screen_clearance RETURNED.glb
+```

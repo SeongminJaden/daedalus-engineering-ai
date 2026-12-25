@@ -2598,3 +2598,7 @@ The [paired decision](rail-wall-axis-choice.md) joins each wall’s commissioned
 ### Axial registration support probe
 
 The [targeted probe](axial-registration-probe.md) fixes two marks from the AK10 release before inference. Both policies pass with the inherited branches on both drives. The added axial branch supplies no measured benefit in this scenario. This is a targeted support probe.
+
+### Passive TCP spring contact
+
+The [contact model](tcp-spring-contact.md) computes normal effective mass and ideal spring impact at a shared posture for two designs. The 30 mm/s probe stays below the illustrative 1.5 N cap. Closed-loop contact and hardware remain unassessed.

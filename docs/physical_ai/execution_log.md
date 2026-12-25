@@ -21558,3 +21558,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - WEB occlusion diagnostics now separate named screen bounds from pin motion. A synthetic omission control retained pin motion while losing screen identity. No service result was evaluated.
 - APP successor planning now requires a verified control pass as well as source-bound receipt and final billing evidence. Failed controls can be marked complete to avoid duplicate proposals. Synthetic tests passed.
 - WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
+
+## 2026-12-25 — Passive contact model and screen clearance
+
+- Compared 3.5 and 4.0 mm forearms at the same posture using a local frictionless spring impact model. Effective masses were 0.34681 and 0.34833 kg. Peak reactions were 0.70669 and 0.70824 N at 30 mm/s and 1600 N/m. Both passed the illustrative 1.5 N cap. The model freezes geometry and assumes gravity balance and free joints. Closed-loop contact remains unassessed. Three tests passed. SHA-256 `eda48a75bf19c55628eec41213acb2f30a356079fe537a3fbb6bfb8330275602`.
+- Added exact triangle-surface gap comparisons for the synthetic screened workcell at five poses. The minimum sampled source gap was 32.675 mm. Three tests passed. No WEB return or continuous clearance was evaluated.
+- WEB displayed Sign In and refreshed organizer correspondence returned no matches. No upload, charge or cloud action was initiated.
