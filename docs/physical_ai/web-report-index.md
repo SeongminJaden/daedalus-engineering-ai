@@ -2100,3 +2100,7 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_app_transition_return 
 The [local delay screen](web-transition-delay-screen.md) retains unresolved frozen controls and applies a directional delay cap to archived synthetic crossing intervals. No new WEB run was submitted.
 
 The [receipt adapter](web-transition-delay-screen.md#receipt-bound-review) binds the delay screen to a declared WEB return or a separately reviewed APP cloud receipt. A local identity control passes four crossings. No new service job was run.
+
+### Exposure error budgets
+
+The [exposure screen](web-exposure-error-screen.md) checks separate centroid and spread caps over the full registered sample roster. The frozen synthetic control exceeds a cap at 18 of 24 samples. No new WEB job was run.

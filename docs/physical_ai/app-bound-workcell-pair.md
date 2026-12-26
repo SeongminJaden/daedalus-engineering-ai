@@ -1,0 +1,18 @@
+# Closed-session review of paired desktop workcells
+
+The [paired review](../../scripts/review_app_bound_workcell_pair.py) requires
+two completed manual optimizer receipts, exact local source and settings
+bytes, distinct declared cloud sessions and matching cloud receipt hashes.
+Each cloud run must match its planned host, quote and storage and pass
+declared closure and billing checks before the local geometry comparison runs.
+
+```sh
+.venv/bin/python -m scripts.review_app_bound_workcell_pair BUNDLE.json RECEIPTS.json CLOUD_FILES.json OUTPUT_FILES.json SETTINGS.json --build BUILD_ID --plan-as-of 2026-12-25T15:00:00+09:00
+.venv/bin/python -m pytest -q tests/test_app_bound_workcell_pair.py
+```
+
+The two file maps contain private paths relative to their respective JSON
+files. Each optimizer receipt adds `cloud_session_id`, `cloud_run_id` and
+`cloud_receipt_sha256`. Keep all cloud and account evidence private.
+The local synthetic controls do not establish an APP run, cloud approval,
+billing authenticity or spending authority.

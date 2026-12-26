@@ -6442,3 +6442,7 @@ The [own-release replay](light-guide-own-release.md) passes the simulated entry 
 ### Light-guide witness torque
 
 The [witness replay](light-guide-witness.md) reaches the simulated target but exceeds the 3.70 N·m design cap by 0.006733 N·m. The route has no eligible handoff.
+
+### Light-guide section aspect
+
+The [50 × 70 mm section](light-guide-aspect.md) passes simulated commissioning and exceeds the entry stress cap by 3.588 kPa. The witness remains blocked.

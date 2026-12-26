@@ -23499,3 +23499,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Witness replay](light-guide-witness.md) reaches the target in simulation but exceeds the torque cap by 0.006733 N·m. No handoff is issued.
 - [Delay receipt adapter](web-transition-delay-screen.md) binds WEB or declared closed APP evidence before screening. The local identity control passes four crossings.
 - WEB session expired, organizer search empty and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Light-guide aspect and beta evidence screens
+
+- [Aspect experiment](light-guide-aspect.md) passes simulated commissioning but exceeds the entry stress cap by 3.588 kPa. The witness remains blocked.
+- [Exposure screen](web-exposure-error-screen.md) checks centroid and spread errors across all 24 samples. The frozen control fails 18. [Bound APP pair review](app-bound-workcell-pair.md) checks both declared closed sessions before comparison.
+- WEB session expired, organizer search empty and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

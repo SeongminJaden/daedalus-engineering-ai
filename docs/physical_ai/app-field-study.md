@@ -2421,3 +2421,7 @@ APP execution, GPU time, billing or authorization.
 ### Local workcell input binding
 
 The [byte-binding check](app-workcell-byte-binding.md) verifies pinned local GLBs and binds paired manual receipts to the exact settings bytes and build. It does not establish host eligibility, live pricing or an APP result.
+
+### Paired closed-session evidence
+
+The [bound pair review](app-bound-workcell-pair.md) checks both declared cloud closures and exact output hashes before comparing desktop results. No cloud resource was used.
