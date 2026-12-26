@@ -23146,3 +23146,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Bore-return control](complex-bore-return-control-v1.json) detects six changed sampled fit decisions after a synthetic 5 µm shift and leaves a renamed node unresolved. No WEB output was measured.
 - [Local APP preflight profile](app-workcell-local-profile-v1.json) records CPU time and peak process RSS in bounded workers. No APP or GPU run occurred.
 - Eight focused tests passed. The guide was unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+## 2026-12-26 KST — Budget-conditioned selection and depth controls
+
+- [Budget consumer](wall-budget-consumer.md) reproduces the registered 4.1 mm choice. At 97 kPa mass-first selects 4.0 mm and stress-first selects 4.1 mm. A 3.93 N·m cap yields abstention. No new simulation was run. Report SHA-256 `334aad6b423178f2cc9d8f31beeaa32a144f6f5c89351695877942616a25d532`.
+- [Depth control](complex-bore-depth-control-v1.json) finds 32 changed sampled fit decisions in a synthetic taper despite a nearly unchanged middle plane. No WEB output was measured.
+- [APP pair plan](app-workcell-pair-plan-v1.json) requires a measured baseline and matched settings before considering the high-detail source. It authorizes no run.
+- Seven focused tests passed. Guide unchanged, organizer search empty and WEB signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

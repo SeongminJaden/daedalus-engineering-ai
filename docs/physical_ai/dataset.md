@@ -3158,3 +3158,7 @@ The [wall decision](equivariant-wall-choice.md) selects 4.1 mm on reused manifol
 ### Paired policy-conditioned dataset
 
 The [versioned dataset](equivariant-wall-dataset.md) exposes sealed design-selection inputs and separate transfer evidence. A standalone consumer reconstructs the 4.1 mm choice while preserving missing outcomes.
+
+### Budget-conditioned wall selection
+
+The [budget consumer](wall-budget-consumer.md) changes the selected wall under explicit caps and ranking objectives, while preserving failed and missing evidence.

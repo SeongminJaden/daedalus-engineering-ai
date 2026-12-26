@@ -1,0 +1,16 @@
+{
+  "schema": "daedalus.app_workcell_pair_plan.v1",
+  "next_case": "complex-workcell-001.glb",
+  "declared_status": {
+    "complex-workcell-001.glb": "not_recorded",
+    "complex-workcell-002.glb": "not_recorded"
+  },
+  "execution_verified": false,
+  "spending_authorized": false,
+  "required_external_checks": [
+    "APP host approval and eligible cloud GPU",
+    "current guide, quote, balance and reserved credits",
+    "bounded shutdown and separate cloud authorization"
+  ],
+  "scope": "Declared manual receipts only. Compare each output to its own source, then compare matched settings. No automatic retries or launches are authorized."
+}

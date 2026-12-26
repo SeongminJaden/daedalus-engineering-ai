@@ -50,3 +50,18 @@ WEB result. Use separate connectivity and full-depth checks for further review.
 .venv/bin/python -m scripts.compare_complex_bore_return --control
 .venv/bin/python -m scripts.compare_complex_bore_return LOCAL.glb
 ```
+
+## Depth-dependent return control
+
+The [depth comparator](../../scripts/compare_complex_bore_depth.py) extends
+the fixed-axis check to five planes from 10% to 90% of source height.
+A [synthetic taper](complex-bore-depth-control-v1.json) changes the radial
+margin by less than 0.1 µm at the middle plane and by about 4 µm near
+either end. It changes 32 sampled fit decisions. The control demonstrates
+why a middle-plane check alone cannot establish insertion clearance.
+Between-plane motion and contact remain unassessed.
+
+```sh
+.venv/bin/python -m scripts.compare_complex_bore_depth --control
+.venv/bin/python -m scripts.compare_complex_bore_depth LOCAL.glb
+```

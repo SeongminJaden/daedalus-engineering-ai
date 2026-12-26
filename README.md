@@ -3077,3 +3077,7 @@ The [wall decision](docs/physical_ai/equivariant-wall-choice.md) selects 4.1 mm 
 ### Paired policy-conditioned dataset
 
 The [versioned dataset](docs/physical_ai/equivariant-wall-dataset.md) exposes sealed design-selection inputs and separate transfer evidence. A standalone consumer reconstructs the 4.1 mm choice while preserving missing outcomes.
+
+### Budget-conditioned wall selection
+
+The [budget consumer](docs/physical_ai/wall-budget-consumer.md) changes the selected wall under explicit caps and ranking objectives, while preserving failed and missing evidence.

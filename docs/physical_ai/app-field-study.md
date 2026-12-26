@@ -2217,3 +2217,18 @@ and cloud billing. They do not establish that either desktop run will fit.
 Run `.venv/bin/python -m scripts.profile_app_workcell_preflight` to measure
 the current environment. Each worker has a 30-second timeout and runs
 sequentially.
+
+## Paired workcell experiment plan
+
+The [manual plan](app-workcell-pair-plan-v1.json) starts with 001 and considers
+002 only after a completed, measured baseline with the same build and
+settings. The comparison asks whether higher bushing tessellation preserves
+fixed-axis radial margins and connectivity. Failed or pending records stop
+the sequence. The plan accepts declared receipts and never verifies a live
+host, launches a job or authorizes spending. Check existing APP history and
+all external requirements before any run.
+
+```sh
+.venv/bin/python -m scripts.plan_app_workcell_pair
+.venv/bin/python -m scripts.plan_app_workcell_pair PRIVATE_RECEIPTS.json
+```

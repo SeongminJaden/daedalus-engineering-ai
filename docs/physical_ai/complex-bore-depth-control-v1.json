@@ -1,0 +1,56 @@
+{
+  "schema": "daedalus.complex_bore_depth_control.v1",
+  "synthetic": true,
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "candidate_sha256": "f1542f3bb9d68c8b921c67d56752e3d2250d7a1aebf6efe02d7aff160a027569",
+  "unresolved_planes": 0,
+  "changed_decisions": 32,
+  "target_planes": [
+    {
+      "node": "bushing-0-0",
+      "fraction": 0.1,
+      "status": "measured",
+      "source_min_um": -0.18969306212444914,
+      "supplied_min_um": 3.80358669251242,
+      "maximum_absolute_delta_um": 4.013746645775349,
+      "changed_decisions": 8
+    },
+    {
+      "node": "bushing-0-0",
+      "fraction": 0.3,
+      "status": "measured",
+      "source_min_um": -0.18969306212271442,
+      "supplied_min_um": 1.799832848578542,
+      "maximum_absolute_delta_um": 2.006217753553613,
+      "changed_decisions": 8
+    },
+    {
+      "node": "bushing-0-0",
+      "fraction": 0.5,
+      "status": "measured",
+      "source_min_um": -0.18969306211924497,
+      "supplied_min_um": -0.20392099543860287,
+      "maximum_absolute_delta_um": 0.014405021649468885,
+      "changed_decisions": 0
+    },
+    {
+      "node": "bushing-0-0",
+      "fraction": 0.7,
+      "status": "measured",
+      "source_min_um": -0.18969306212271442,
+      "supplied_min_um": -2.1966046642833694,
+      "maximum_absolute_delta_um": 2.0076751454413397,
+      "changed_decisions": 8
+    },
+    {
+      "node": "bushing-0-0",
+      "fraction": 0.9,
+      "status": "measured",
+      "source_min_um": -0.18969306212444914,
+      "supplied_min_um": -4.2005624282023115,
+      "maximum_absolute_delta_um": 4.014149461583836,
+      "changed_decisions": 8
+    }
+  ],
+  "scope": "Synthetic linear inner-wall taper. No WEB result."
+}
