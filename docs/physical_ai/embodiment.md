@@ -6374,3 +6374,7 @@ The [bounded IK search](probe-seat-seed-search.md) retains all 16 endpoint attem
 ### Probe fixture mounting alternatives
 
 The [mounting screen](probe-fixture-mounts.md) preserves both seat orientations and tests bounded alternative frames. No tested mounting passes all static gates.
+
+### Mass-matched forearm redesign
+
+The [section comparison](probe-forearm-redesign.md) retains the frozen command and compares static stress and stock overlap for two equal-mass sections.

@@ -1881,3 +1881,17 @@ positions and do not measure codec size, compression ratio or service cost.
 .venv/bin/python -m scripts.select_complex_position_precision --max-delta-um 1
 .venv/bin/python -m scripts.select_complex_position_precision --max-delta-um 2
 ```
+
+### Metallic and roughness factors
+
+The [PBR control](complex-pbr-factor-control-v1.json) changes one bushing’s
+metallic factor from the glTF default 1 to 0 and roughness from 1 to 0.3.
+The local `--materials` review now checks these factors alongside base color.
+The control is relevant to the earlier #396 material-factor report, but
+does not establish a new WEB defect or rendered appearance. Texture presence
+is checked separately from texture contents.
+
+```sh
+.venv/bin/python -m scripts.compare_complex_pbr_factors
+.venv/bin/python -m scripts.compare_complex_pbr_factors complex-workcell-001.glb RETURN.glb
+```

@@ -23353,3 +23353,15 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Guide accessible, organizer search empty and WEB session expired.
   APP approval and live balance remain unverified. No upload, debit, cloud
   action or APP run occurred.
+
+## 2026-12-26 KST — Mass-matched forearm and PBR factors
+
+- [Forearm redesign](probe-forearm-redesign.md) preserves section mass.
+  At 15° the narrower section reduces overlap from 2321.741 to 1811.994 mm³
+  while stress rises from 109.402 to 111.977 kPa. Neither design qualifies.
+- [PBR factor control](complex-pbr-factor-control-v1.json) detects a
+  synthetic metallic and roughness change. The local WEB and APP material
+  reviews include these factors. No new service defect is established.
+- Guide accessible, organizer search empty and WEB session expired.
+  APP approval and live balance remain unverified. No upload, debit, cloud
+  action or APP run occurred.

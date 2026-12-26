@@ -30,6 +30,7 @@ def test_optional_color_review_on_identity():
     assert result["colors"]["changed_points"] == 0
     assert result["colors"]["unassessed_nodes"] == []
     assert len(result["colors"]["nodes"]) == 36
+    assert result["pbr_factors"]["changed_nodes"] == []
     assert result["materials"]["changed_nodes"] == []
     assert result["materials"]["unassessed_nodes"] == []
     assert all(r["changed_color_rays"] == 0 for r in result["camera_colors"])

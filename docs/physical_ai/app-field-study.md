@@ -2385,3 +2385,8 @@ The [precision selector](complex-position-precision-choice-v1.json) can inform
 a future paired source review when position precision is configurable. It
 uses archived synthetic rounding and cannot establish APP settings, output
 quality, compression ratio or GPU performance.
+
+### Optional PBR factor review
+
+The paired local `--materials` review also compares declared metallic and
+roughness factors. It does not measure rendered appearance or APP execution.

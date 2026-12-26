@@ -12,6 +12,7 @@ from scripts.compare_complex_camera_pair import source_bytes
 from scripts.compare_complex_bushing_colors import compare as compare_colors, colors
 from scripts.screen_complex_camera_colors import summarize as summarize_camera_colors
 from scripts.compare_complex_bushing_materials import compare as compare_materials
+from scripts.compare_complex_pbr_factors import compare as compare_pbr
 from scripts.compare_complex_workcell_connectivity import inspect_blob, compare_rows, WELD_M
 from scripts.plan_app_workcell_pair import CASES, plan
 
@@ -57,6 +58,9 @@ def review(receipts, outputs, include_tilt=False, include_ellipse=False, include
         if include_materials:
             material = compare_materials(name, outputs[name])
             cases[-1]["materials"] = {k: material[k] for k in
+                ("missing_nodes", "added_nodes", "changed_nodes", "unassessed_nodes", "nodes")}
+            pbr = compare_pbr(name, outputs[name])
+            cases[-1]["pbr_factors"] = {k: pbr[k] for k in
                 ("missing_nodes", "added_nodes", "changed_nodes", "unassessed_nodes", "nodes")}
         if include_topology:
             cases[-1]["topology"] = dict(weld_grid_m=WELD_M, **compare_rows(

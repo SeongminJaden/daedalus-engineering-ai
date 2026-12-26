@@ -38,6 +38,7 @@ class PairReviewTest(unittest.TestCase):
             self.assertEqual(case["colors"]["changed_points"], 0)
             self.assertEqual(case["colors"]["unassessed_nodes"], [])
             self.assertEqual(case["colors"]["missing_nodes"], [])
+            self.assertEqual(case["pbr_factors"]["changed_nodes"], [])
             self.assertEqual(case["materials"]["changed_nodes"], [])
             self.assertEqual(case["materials"]["unassessed_nodes"], [])
             self.assertTrue(all(r["changed_color_rays"] == 0 for r in case["camera_colors"]))

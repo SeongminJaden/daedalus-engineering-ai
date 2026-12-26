@@ -11,6 +11,7 @@ from scripts.screen_complex_pin_ellipse import compare as ellipse
 from scripts.compare_complex_bushing_colors import compare as colors, colors as read_colors
 from scripts.screen_complex_camera_colors import summarize as summarize_camera_colors
 from scripts.compare_complex_bushing_materials import compare as compare_materials
+from scripts.compare_complex_pbr_factors import compare as compare_pbr
 
 
 def review(name, blob, include_colors=False, include_materials=False):
@@ -57,6 +58,9 @@ def review(name, blob, include_colors=False, include_materials=False):
         try:
             material = compare_materials(name, blob)
             result["materials"] = {k: material[k] for k in
+                ("missing_nodes", "added_nodes", "changed_nodes", "unassessed_nodes", "nodes")}
+            pbr = compare_pbr(name, blob)
+            result["pbr_factors"] = {k: pbr[k] for k in
                 ("missing_nodes", "added_nodes", "changed_nodes", "unassessed_nodes", "nodes")}
         except (ValueError, KeyError) as exc:
             result["materials"] = dict(status="unresolved", reason=str(exc))

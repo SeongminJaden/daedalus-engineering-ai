@@ -3129,3 +3129,5 @@ The [oriented probe-seat screen](docs/physical_ai/probe-seat-transfer.md) evalua
 The [probe-seat seed search](docs/physical_ai/probe-seat-seed-search.md) records failed alternative IK starts and preserves the static feasibility gates.
 
 The [fixture mounting screen](docs/physical_ai/probe-fixture-mounts.md) compares two alternative seat frames under static stress and stock constraints.
+
+The [mass-matched forearm study](docs/physical_ai/probe-forearm-redesign.md) compares stress and stock overlap at fixed oriented probe poses.

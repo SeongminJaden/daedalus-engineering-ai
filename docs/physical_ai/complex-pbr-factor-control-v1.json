@@ -1,0 +1,754 @@
+{
+  "schema": "daedalus.complex_pbr_factor_control.v1",
+  "synthetic": true,
+  "result": {
+    "schema": "daedalus.complex_pbr_factor_compare.v1",
+    "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "candidate_sha256": "e77968494f467b1a827a2075c7dbcdf73ae478892057dc12c305f30263ab10d9",
+    "tolerance": 1e-05,
+    "missing_nodes": [],
+    "added_nodes": [],
+    "changed_nodes": [
+      "bushing-0-0"
+    ],
+    "unassessed_nodes": [],
+    "nodes": {
+      "bench": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bin-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bin-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bin-2": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bin-3": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-0-0": {
+        "metallic_delta": -1.0,
+        "roughness_delta": -0.7,
+        "texture_presence_changed": false
+      },
+      "bushing-0-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-0-2": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-0-3": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-0-4": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-0-5": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-0-6": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-0-7": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-0-8": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-1-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-1-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-1-2": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-1-3": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-1-4": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-1-5": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-1-6": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-1-7": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-1-8": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-2-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-2-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-2-2": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-2-3": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-2-4": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-2-5": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-2-6": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-2-7": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-2-8": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-3-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-3-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-3-2": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-3-3": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-3-4": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-3-5": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-3-6": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-3-7": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "bushing-3-8": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "cable-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "cable-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "cable-2": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "cable-3": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "cable-4": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "cable-5": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "cable-6": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "cable-7": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "leg-0-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "leg-0-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "leg-1-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "leg-1-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-00-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-00-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-01-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-01-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-02-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-02-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-03-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-03-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-04-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-04-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-05-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-05-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-06-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-06-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-07-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-07-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-08-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-08-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-09-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-09-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-10-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-10-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-11-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-11-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-12-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-12-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-13-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-13-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-14-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-14-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-15-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-15-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-16-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-16-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-17-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-17-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-18-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-18-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-19-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-19-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-20-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-20-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-21-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-21-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-22-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-22-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-23-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "pin-23-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "plate": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rail-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rail-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-x-0-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-x-0-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-x-1-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-x-1-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-x-2-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-x-2-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-x-3-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-x-3-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-z-0-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-z-0-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-z-1-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-z-1-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-z-2-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-z-2-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-z-3-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "rim-z-3-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-00": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-01": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-02": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-03": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-04": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-05": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-06": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-07": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-08": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-09": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-10": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-11": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-12": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-13": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-14": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-15": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-16": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-17": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-18": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-19": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-20": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-21": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-22": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "roller-23": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "tag17": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "terminal-0": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      },
+      "terminal-1": {
+        "metallic_delta": 0.0,
+        "roughness_delta": 0.0,
+        "texture_presence_changed": false
+      }
+    },
+    "scope": "Declared scalar PBR factors and texture presence on single-primitive nodes. Texture content, lighting and rendered appearance are not assessed."
+  }
+}
