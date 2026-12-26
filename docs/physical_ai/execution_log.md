@@ -23867,3 +23867,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [The selector](station-design-cover.md) finds a shared 3.60 mm design under common limits. Stricter station limits require two variants, adding 4.971 g across both assemblies.
 - WEB session expired; organizer search showed no new actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Joint work and packed layout
+
+- [Joint work](station-joint-work.md) evaluates eight unique simulated traces, including shared commissioning. Electrical and thermal behavior remain unassessed.
+- [The layout audit](packed-workcell-layout.md) checks 165 buffer views and 36 packed bushings. Maximum displacement is 0.689905 µm.
+- Guide reviewed. WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

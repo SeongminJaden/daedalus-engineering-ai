@@ -3432,3 +3432,7 @@ intervals do not bound the changed-plant simulations.
 ### Station-specific design selection
 
 [The station selector](docs/physical_ai/station-design-cover.md) compares shared and mixed arm variants under station-specific limits using pinned simulated executions.
+
+### Joint mechanical duty
+
+[The evaluator](docs/physical_ai/station-joint-work.md) compares signed work and RMS torque across recorded station tasks.

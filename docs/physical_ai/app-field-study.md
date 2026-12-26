@@ -2652,3 +2652,7 @@ The official [download page](https://greneta.ai/download), reviewed 27 December 
 ### Conditional packed input
 
 [The local planner](packed-workcell-trial-plan.md) retains the standard source until APP-specific extension support is documented. No cloud host or APP execution is approved.
+
+### Packed input layout audit
+
+[The local audit](packed-workcell-layout.md) checks the restricted packed layout and vertex displacement. Service support remains unverified.

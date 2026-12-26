@@ -1915,3 +1915,7 @@ commissioning of the changed sections remains unassessed.
 ### Station-specific design selection
 
 [The station selector](station-design-cover.md) compares shared and mixed arm variants under station-specific limits using pinned simulated executions.
+
+### Joint mechanical duty
+
+[The evaluator](station-joint-work.md) compares signed work and RMS torque across recorded station tasks.

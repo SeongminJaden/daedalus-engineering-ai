@@ -1,0 +1,10 @@
+{
+  "schema": "daedalus.packed_workcell_layout.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "candidate_sha256": "8abd33848400c3d30388bbcea67b0f4c4fc7cf55ebad11e67d96e0952d3dc5af",
+  "targets": 36,
+  "views": 165,
+  "max_position_error_um": 0.6899044532862131,
+  "required_extension": "KHR_mesh_quantization",
+  "scope": "Local layout and source comparison only. Service compatibility is unverified."
+}

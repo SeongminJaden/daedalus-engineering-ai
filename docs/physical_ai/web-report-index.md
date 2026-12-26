@@ -2338,3 +2338,7 @@ obtained and no category grants automatic approval.
 ### Packed input selection
 
 [The local planner](packed-workcell-trial-plan.md) checks archived input identity and per-track extension evidence. Live WEB jobs and quotes remain unverified.
+
+### Packed input layout audit
+
+[The local audit](packed-workcell-layout.md) checks the restricted packed layout and vertex displacement. Service support remains unverified.
