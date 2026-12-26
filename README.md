@@ -2883,3 +2883,7 @@ The [archived transfer](docs/physical_ai/raised-payload-choice-transfer.md) appl
 ### Paired payload decision dataset
 
 The [versioned dataset](docs/physical_ai/payload-decision-dataset.md) links six budget contexts to 18 unique simulated marks. It separates design selection from transfer evaluation and retains the two unobserved 150 g transfer groups. Neither split permits policy training.
+
+### Design decision receipt
+
+The [selection consumer](docs/physical_ai/payload-decision-receipt.md) reconstructs six gauge choices from twelve authenticated selection marks, with limiting-mark witnesses and explicit abstentions. It excludes transfer metrics and is restricted to retrospective evaluation.

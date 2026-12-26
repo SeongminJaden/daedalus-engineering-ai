@@ -43,3 +43,11 @@ The [return controls](app-gripper-pose-return-controls-v1.json) compare the nine
 ```sh
 .venv/bin/python -m scripts.audit_app_gripper_pose_return RETURNED.glb
 ```
+
+### Gripper detail selection
+
+The [subdivision study](app-gripper-detail-choice-v1.json) compares 180, 720, 2,880 and 11,520 triangles. With an illustrative 1,000-triangle floor, it selects 2,880. The sampled functional and coupled-pose metrics match the refined reference. The selected file is 37,880 bytes. Midpoint subdivision preserves the underlying shape and adds no new physical detail. No GPU time or APP credits were measured.
+
+```sh
+.venv/bin/python -m scripts.choose_app_gripper_detail --output-dir artifacts/beta/gripper-detail-001
+```

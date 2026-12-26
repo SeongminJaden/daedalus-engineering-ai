@@ -2964,3 +2964,7 @@ The [archived transfer](raised-payload-choice-transfer.md) applies the two-load 
 ### Paired payload decision dataset
 
 The [versioned dataset](payload-decision-dataset.md) links six budget contexts to 18 unique simulated marks. It separates design selection from transfer evaluation and retains the two unobserved 150 g transfer groups. Neither split permits policy training.
+
+### Design decision receipt
+
+The [selection consumer](payload-decision-receipt.md) reconstructs six gauge choices from twelve authenticated selection marks, with limiting-mark witnesses and explicit abstentions. It excludes transfer metrics and is restricted to retrospective evaluation.

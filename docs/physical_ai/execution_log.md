@@ -22821,3 +22821,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official guides were reviewed and the refreshed organizer mail search
   returned no matches. Live jobs, balance and APP approval remain
   unverified. No login, upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Decision receipts and local detail selection
+
+- The [selection consumer](payload-decision-receipt.md) reconstructs six
+  decisions from twelve authenticated marks and records limiting witnesses.
+  The 95 kPa cap selects 4 mm. Three contexts abstain. Receipt SHA-256
+  `71c53f2723a1fd4a88e4eabd2327c2c5c83b31062ebc5e39efe59f91a463df19`.
+- The [WEB resolution study](web-bushing-resolution-v1.json) selects a
+  1 mm cluster grid for one bushing, reducing 12,288 to 3,376 triangles.
+  The 2 mm grid preserves topology but exceeds the radial error limit.
+  Shared buffers remain and the selected file grows from 3,346,240 to 3,414,344 bytes.
+- The [APP detail study](app-gripper-detail-choice-v1.json) selects 2,880
+  triangles under a 1,000-triangle illustrative floor and retains the
+  sampled functional and pose checks. No APP runtime was measured.
+- Official guides were reviewed and the refreshed organizer mail search
+  returned no matches. Live jobs, balance and APP approval remain
+  unverified. No upload, debit, cloud action or APP run occurred.

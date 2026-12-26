@@ -1430,3 +1430,11 @@ The [bore controls](web-bushing-bore-controls-v1.json) measure 48 radial rays on
 ```sh
 .venv/bin/python -m scripts.audit_web_bushing_bore RETURNED.glb
 ```
+
+### Bushing resolution selection
+
+The [local resolution study](web-bushing-resolution-v1.json) clusters vertices on one named bushing in the selected workcell. The 1 mm grid retains 3,376 of 12,288 triangles and passes the sampled bore and topology screens. The 2 mm grid retains topology but exceeds the 0.1 mm radial error limit at 0.446 mm. Original shared buffers remain in the GLB. The selected file grows from 3,346,240 to 3,414,344 bytes. The derived scene is not a new service receipt. Check live job history and quote before considering a submission.
+
+```sh
+.venv/bin/python -m scripts.choose_web_bushing_resolution --output-dir artifacts/beta/bushing-resolution-001
+```

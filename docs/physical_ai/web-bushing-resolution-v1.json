@@ -1,0 +1,49 @@
+{
+  "schema": "daedalus.web_bushing_resolution.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "source_bytes": 3346240,
+  "options": [
+    {
+      "grid_m": 0.00025,
+      "sha256": "fd770bcee5d852d53294aea1cebb67363380fe6c77c025079d996796c9c56875",
+      "bytes": 3549708,
+      "triangles": 10144,
+      "topology_preserved": true,
+      "max_radial_error_mm": 0.0007355094750192137,
+      "min_clearance_mm": 0.2492582750904635,
+      "eligible": true
+    },
+    {
+      "grid_m": 0.0005,
+      "sha256": "339aef05bdf7073464dfed919c626c1befedc79974dbd0c3617de6e632f25cae",
+      "bytes": 3472588,
+      "triangles": 6288,
+      "topology_preserved": true,
+      "max_radial_error_mm": 0.004505292632384084,
+      "min_clearance_mm": 0.2454884919331004,
+      "eligible": true
+    },
+    {
+      "grid_m": 0.001,
+      "sha256": "2a081fe6f72ca32203f53e706408ad5d6d01fd42756246274c86ea64542bef12",
+      "bytes": 3414344,
+      "triangles": 3376,
+      "topology_preserved": true,
+      "max_radial_error_mm": 0.010530321284258903,
+      "min_clearance_mm": 0.23946346328122559,
+      "eligible": true
+    },
+    {
+      "grid_m": 0.002,
+      "sha256": "2db42f854e6c0562959b8c2c8f6d4342d8a1df19c200200f9c38751b7ea52863",
+      "bytes": 3375620,
+      "triangles": 1440,
+      "topology_preserved": true,
+      "max_radial_error_mm": 0.44615748884540096,
+      "min_clearance_mm": 0.17234531306423406,
+      "eligible": false
+    }
+  ],
+  "selected_grid_m": 0.001,
+  "scope": "Local vertex clustering of one named bushing. Original shared buffer slots are retained, so file size is not a compression result. Other nodes, service output and insertion between sampled rays are not assessed."
+}

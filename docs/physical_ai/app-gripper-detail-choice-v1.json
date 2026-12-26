@@ -1,0 +1,49 @@
+{
+  "schema": "daedalus.app_gripper_detail_choice.v1",
+  "reference_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+  "minimum_triangles": 1000,
+  "options": [
+    {
+      "level": 0,
+      "sha256": "df32c9ecc5b3db1aa256cfd4a75a79d5a00b32b29071569337c1c577a28251fa",
+      "bytes": 4648,
+      "triangles": 180,
+      "topology_preserved": true,
+      "functional_pass": true,
+      "maximum_pose_metric_error_mm": 0.0,
+      "eligible": false
+    },
+    {
+      "level": 1,
+      "sha256": "62c2773a552f062492d2322b478e18eb521c1d206be974a0c073e557af36439b",
+      "bytes": 11088,
+      "triangles": 720,
+      "topology_preserved": true,
+      "functional_pass": true,
+      "maximum_pose_metric_error_mm": 0.0,
+      "eligible": false
+    },
+    {
+      "level": 2,
+      "sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+      "bytes": 37880,
+      "triangles": 2880,
+      "topology_preserved": true,
+      "functional_pass": true,
+      "maximum_pose_metric_error_mm": 0.0,
+      "eligible": true
+    },
+    {
+      "level": 3,
+      "sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+      "bytes": 145028,
+      "triangles": 11520,
+      "topology_preserved": true,
+      "functional_pass": true,
+      "maximum_pose_metric_error_mm": 0.0,
+      "eligible": true
+    }
+  ],
+  "selected_level": 2,
+  "scope": "Synthetic midpoint subdivision with a declared illustrative detail floor. Local file sizes and sampled geometry only. No APP runtime, credits or GPU measurement."
+}
