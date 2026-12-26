@@ -23087,3 +23087,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Ray-state preview](web-mask-camera-controls.png) visualizes the synthetic identity and opaque controls. No WEB service output was measured.
 - [Mip residency](app-mip-residency-control-v1.json) models partial texture chains. No GPU or APP run occurred.
 - Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+
+## 2026-12-26 KST — Split decisions and mip quality
+
+- [Split decision](section-split-decision.md) selects from spacer only, then scores transfer. A lower mass cap selects the 4.0 mm arm and misses manifold stress. The tighter torque cap abstains. Report SHA-256 `c8404f0b2db836ac3bb46da87eecd6dbfdc3f346be1303bdf9ac7efc427069e6`.
+- [WEB return controls](web-mask-camera-return-controls-v1.json) include a translated target and changed-ray bounds. No WEB output was measured.
+- [Mip quality control](app-mip-quality-control-v1.json) compares modeled memory and image-space detail at a fixed scale. No GPU or APP run occurred.
+- Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

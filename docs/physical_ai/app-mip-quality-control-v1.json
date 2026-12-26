@@ -1,0 +1,72 @@
+{
+  "schema": "daedalus.app_mip_quality_control.v1",
+  "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+  "source_file": "surface-768-4096.glb",
+  "source_dimensions": [
+    4096,
+    4096
+  ],
+  "rows": [
+    {
+      "modeled_texture_bytes": 89478484,
+      "modeled_scene_bytes": 115461480,
+      "first_level": 0,
+      "mip_dimensions": [
+        4096,
+        4096
+      ],
+      "sensor_dimensions": [
+        1024,
+        1024
+      ],
+      "mean_absolute_rgb_error": 0.0,
+      "mean_signed_edge_error": 0.0
+    },
+    {
+      "modeled_texture_bytes": 22369620,
+      "modeled_scene_bytes": 48352616,
+      "first_level": 1,
+      "mip_dimensions": [
+        2048,
+        2048
+      ],
+      "sensor_dimensions": [
+        1024,
+        1024
+      ],
+      "mean_absolute_rgb_error": 0.0442708320915699,
+      "mean_signed_edge_error": 0.04398826979472141
+    },
+    {
+      "modeled_texture_bytes": 5592404,
+      "modeled_scene_bytes": 31575400,
+      "first_level": 2,
+      "mip_dimensions": [
+        1024,
+        1024
+      ],
+      "sensor_dimensions": [
+        1024,
+        1024
+      ],
+      "mean_absolute_rgb_error": 0.0,
+      "mean_signed_edge_error": 0.0
+    },
+    {
+      "modeled_texture_bytes": 1398100,
+      "modeled_scene_bytes": 27381096,
+      "first_level": 3,
+      "mip_dimensions": [
+        512,
+        512
+      ],
+      "sensor_dimensions": [
+        1024,
+        1024
+      ],
+      "mean_absolute_rgb_error": 32.04683303833008,
+      "mean_signed_edge_error": 32.05742913000977
+    }
+  ],
+  "scope": "Hypothetical RGBA8 residency and aligned encoded-RGB image-space detail at a fixed 1024-pixel sensor. No rendering, UV registration, GPU or APP execution is measured."
+}

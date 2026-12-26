@@ -16,6 +16,18 @@
         "through_mask_to_through_mask": 192
       }
     },
+    "changes": {
+      "axial": {
+        "changed_rays": 0,
+        "total_rays": 1024,
+        "grid_bounds_xy": null
+      },
+      "side": {
+        "changed_rays": 0,
+        "total_rays": 1024,
+        "grid_bounds_xy": null
+      }
+    },
     "scope": "Fixed source-local orthographic rays on one named double-sided static target. Other scene objects, shading and service provenance are not verified."
   },
   "opaque": {
@@ -32,6 +44,68 @@
         "blocked_to_blocked": 564,
         "outside_geometry_to_outside_geometry": 268,
         "through_mask_to_blocked": 192
+      }
+    },
+    "changes": {
+      "axial": {
+        "changed_rays": 0,
+        "total_rays": 1024,
+        "grid_bounds_xy": null
+      },
+      "side": {
+        "changed_rays": 192,
+        "total_rays": 1024,
+        "grid_bounds_xy": [
+          [
+            2,
+            0
+          ],
+          [
+            29,
+            31
+          ]
+        ]
+      }
+    },
+    "scope": "Fixed source-local orthographic rays on one named double-sided static target. Other scene objects, shading and service provenance are not verified."
+  },
+  "shifted_3mm": {
+    "schema": "daedalus.web_mask_camera_return.v1",
+    "status": "measured",
+    "source_sha256": "d1acc9c7124582fb59ed038aba9eaa40ccde398f5594742de96f0095174fb529",
+    "candidate_sha256": "09a223a53bb027f41035313bdc43651e8a6961e63856ccdf982f7a175c151b26",
+    "views": {
+      "axial": {
+        "blocked_to_blocked": 614,
+        "blocked_to_outside_geometry": 86,
+        "outside_geometry_to_blocked": 60,
+        "outside_geometry_to_outside_geometry": 264
+      },
+      "side": {
+        "blocked_to_blocked": 564,
+        "outside_geometry_to_outside_geometry": 268,
+        "through_mask_to_through_mask": 192
+      }
+    },
+    "changes": {
+      "axial": {
+        "changed_rays": 146,
+        "total_rays": 1024,
+        "grid_bounds_xy": [
+          [
+            0,
+            0
+          ],
+          [
+            31,
+            31
+          ]
+        ]
+      },
+      "side": {
+        "changed_rays": 0,
+        "total_rays": 1024,
+        "grid_bounds_xy": null
       }
     },
     "scope": "Fixed source-local orthographic rays on one named double-sided static target. Other scene objects, shading and service provenance are not verified."

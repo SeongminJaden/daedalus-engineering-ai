@@ -9,6 +9,12 @@ def test_identity_and_opaque_controls():
     assert identity["status"] == opaque["status"] == "measured"
     assert identity["views"]["side"]["through_mask_to_through_mask"] == 192
     assert opaque["views"]["side"]["through_mask_to_blocked"] == 192
+    assert identity["changes"]["side"]["grid_bounds_xy"] is None
+    assert opaque["changes"]["side"]["changed_rays"] == 192
+    assert opaque["changes"]["side"]["grid_bounds_xy"] is not None
+    shifted = result["shifted_3mm"]
+    assert shifted["changes"]["axial"]["changed_rays"] > 0
+    assert shifted["candidate_sha256"] != identity["candidate_sha256"]
     assert not result["service_result"]
 
 

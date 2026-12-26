@@ -115,11 +115,17 @@ def ray_states(reference, candidate):
 
 def compare(candidate):
     reference = camera.source_blob()
-    views = {name: dict(sorted(Counter(x+"_to_"+y for x,y in zip(before, after, strict=True)).items()))
-             for name, (before, after) in ray_states(reference, candidate).items()}
+    views, changes = {}, {}
+    for name, (before, after) in ray_states(reference, candidate).items():
+        pairs = list(zip(before, after, strict=True))
+        views[name] = dict(sorted(Counter(x+"_to_"+y for x,y in pairs).items()))
+        changed = [(i//32, i%32) for i,(x,y) in enumerate(pairs) if x != y]
+        changes[name] = dict(changed_rays=len(changed), total_rays=len(pairs),
+                             grid_bounds_xy=([list(map(min, zip(*changed))), list(map(max, zip(*changed)))]
+                                             if changed else None))
     return dict(schema="daedalus.web_mask_camera_return.v1", status="measured",
                 source_sha256=hashlib.sha256(reference).hexdigest(),
-                candidate_sha256=hashlib.sha256(candidate).hexdigest(), views=views,
+                candidate_sha256=hashlib.sha256(candidate).hexdigest(), views=views, changes=changes,
                 scope="Fixed source-local orthographic rays on one named double-sided static target. "
                       "Other scene objects, shading and service provenance are not verified.")
 
@@ -143,8 +149,13 @@ def opaque_control():
 
 def controls():
     reference, opaque = opaque_control()
+    doc, data = parse(reference)
+    node, = [n for n in doc["nodes"] if n.get("name") == camera.mask.NAME]
+    translation = np.asarray(node.get("translation", [0., 0., 0.]), float)
+    node["translation"] = (translation+[.003, 0., 0.]).tolist()
+    shifted = encode(doc, data)
     return dict(schema="daedalus.web_mask_camera_controls.v1", identity=review(reference),
-                opaque=review(opaque), service_result=False)
+                opaque=review(opaque), shifted_3mm=review(shifted), service_result=False)
 
 
 def preview(path, candidate=None):

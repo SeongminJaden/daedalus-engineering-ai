@@ -62,3 +62,8 @@ The [source allocation control](app-source-allocation-control-v1.json) checks de
 ### Partial mip residency
 
 The [mip control](app-mip-residency-control-v1.json) models dropping leading RGBA8 mip levels for a pinned synthetic source. Geometry remains fixed. Run `.venv/bin/python -m scripts.screen_app_mip_residency` or pass a source SHA-256 and first level. APP streaming support and visual quality remain unverified.
+
+
+### Mip memory and image detail
+
+The [joint control](app-mip-quality-control-v1.json) pairs modeled mip residency with encoded-RGB and signed-edge error at a fixed 1024-pixel image scale. The 512-pixel mip is upsampled for that comparison. This does not measure rendered perception, GPU memory or APP behavior. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_mip_quality`.

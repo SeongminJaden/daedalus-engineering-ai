@@ -1679,3 +1679,6 @@ The [return comparator](../../scripts/compare_web_mask_camera.py) reads a local 
 
 
 The [synthetic ray-state preview](web-mask-camera-controls.png) visualizes the source and opaque control. Colors represent sampled ray states and changes. This is a local diagnostic, not a WEB screenshot. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compare_web_mask_camera --preview NEW.png`.
+
+
+The [mask-return controls](web-mask-camera-return-controls-v1.json) now include a 3 mm translation alongside the opaque-material control. Reports retain changed-ray counts and source-grid bounds for locating differences.

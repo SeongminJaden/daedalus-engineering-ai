@@ -3042,3 +3042,8 @@ The [shim-carrier study](docs/physical_ai/shim-carrier-transfer.md) tests the fr
 ### Paired section-transfer dataset
 
 The [versioned dataset](docs/physical_ai/section-transfer-dataset.md) exports six design–fixture records from four pinned archives. Five episodes are observed. The untested 4.0 mm shim-carrier case remains unassessed. Split roles keep the two designs for each fixture together and preserve the shared commissioning histories.
+
+
+### Split-aware section decisions
+
+The [decision consumer](docs/physical_ai/section-split-decision.md) selects on spacer evidence and scores transfer groups without changing the choice. A 1.315 kg cap selects 4.0 mm, which fails the manifold stress reserve and has no shim-carrier result. A 3.90 N·m cap produces abstention.
