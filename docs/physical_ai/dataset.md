@@ -3166,3 +3166,7 @@ The [budget consumer](wall-budget-consumer.md) changes the selected wall under e
 ### Paired reed-switch design
 
 The [independent 4.0 mm comparator](reed-switch-paired-design.md) passes the first simulated mark. Both designs remain unassessed on the complete route after the fixed exclusion gate.
+
+### Design choice by task horizon
+
+The [paired consumer](reed-horizon-choice.md) selects 4.0 mm for the first mark at the registered cap and abstains on the complete route. A tighter illustrative cap changes the prefix choice to 4.1 mm.

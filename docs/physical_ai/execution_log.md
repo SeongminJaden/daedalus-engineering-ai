@@ -23168,3 +23168,16 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Guide unchanged, organizer search empty and WEB signed out. No upload,
   debit or cloud action occurred. Live balance and APP approval remain
   unverified.
+
+## 2026-12-26 KST — Horizon-aware design choice and angular workcell screen
+
+- [Paired choice](reed-horizon-choice.md) selects 4.0 mm on the first
+  simulated mark at the registered cap. A 91 kPa illustrative cap selects
+  4.1 mm on that prefix. Both full routes remain unknown. Consumer report
+  SHA-256 `21a57dea6ea8be9a753d3cfb04a4231fa78e0868be121c21014e00ef2f3b4444`.
+- [Angular screen](complex-workcell-tilt-v1.json) finds positive worst
+  sampled bounds at 0.05° and nonpositive bounds at 72/180 samples per
+  direction at 0.1° for both source meshes. No WEB result was measured.
+- Five focused tests passed. Guide unchanged, organizer search empty and WEB
+  signed out. APP approval and live balance remain unverified. No upload,
+  debit, cloud action or APP run occurred.

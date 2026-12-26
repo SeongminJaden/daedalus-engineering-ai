@@ -1713,3 +1713,13 @@ The [eccentricity audit](complex-workcell-bore-resolution.md#offset-pin-comparis
 finds opposite 18 µm offset decisions in the two registered source meshes.
 Use each source's own baseline when reviewing a returned mesh. This adds
 no WEB job or issue.
+
+### Angular pin clearance in the complex workcell
+
+The [source-only tilt screen](complex-workcell-tilt-v1.json) compares 36
+bushings in each source across five depth planes and four tilt directions.
+For 0.05° tilt, the worst sampled lower bounds are approximately 2.67 µm
+in 001 and 5.49 µm in 002. At 0.1° both sources have nonpositive bounds
+at 72 of 180 samples per direction. A nonpositive conservative bound is
+inconclusive, not a measured collision. No WEB output or continuous insertion
+was evaluated. Reproduce with `.venv/bin/python -m scripts.screen_complex_workcell_tilt`.
