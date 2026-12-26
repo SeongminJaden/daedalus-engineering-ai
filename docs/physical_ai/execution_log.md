@@ -23103,3 +23103,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB controls](web-mask-camera-return-controls-v1.json) separate material visibility from welded topology and ordered-corner displacement. No service output was measured.
 - [Mip choice](app-mip-quality-choice-v1.json) screens modeled memory and image error with explicit limits. No GPU or APP run occurred.
 - Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+
+## 2026-12-26 KST — Frozen demonstration adapter and scene controls
+
+- [Demonstration interpolator](shim-demo-interpolator.md) increases held-out command coverage from 0/2 to 1/2 under training-only rotation augmentation. Both abstain at entry; no physical rollout was evaluated. Archive SHA-256 `1b3f02c9c8286e3b996df0b554b424737d01a297c830f085f41420f21176b349`.
+- [Scene blockers](web-mask-scene-v1.json) show all 192 side-view mask-through rays encounter other static geometry before the virtual plane. No WEB result was measured.
+- [Factorial sample control](app-factorial-control-v1.json) preserves missing cases and does not infer GPU causality. No APP run occurred.
+- Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

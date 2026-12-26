@@ -1,0 +1,27 @@
+{
+  "schema": "daedalus.web_mask_scene.v1",
+  "source_sha256": "d1acc9c7124582fb59ed038aba9eaa40ccde398f5594742de96f0095174fb529",
+  "target": "bushing-3-7",
+  "views": {
+    "axial": {
+      "rays": 1024,
+      "other_triangles_in_bundle": 0,
+      "through_target_mask": 0,
+      "through_mask_blocked_by_other": 0,
+      "virtual_plane_reached": 0,
+      "blocking_nodes": {}
+    },
+    "side": {
+      "rays": 1024,
+      "other_triangles_in_bundle": 1796,
+      "through_target_mask": 192,
+      "through_mask_blocked_by_other": 192,
+      "virtual_plane_reached": 0,
+      "blocking_nodes": {
+        "bushing-3-6": 192,
+        "rim-x-3-0": 192
+      }
+    }
+  },
+  "scope": "Orthographic rays through one double-sided masked target to a virtual plane. Other static scene triangles are treated as opaque. This is not a rendered image, a collision test or a WEB service result."
+}

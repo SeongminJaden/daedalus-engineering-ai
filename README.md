@@ -3052,3 +3052,8 @@ The [decision consumer](docs/physical_ai/section-split-decision.md) selects on s
 ### Section decisions under assumed error
 
 The [uncertainty study](docs/physical_ai/section-uncertainty-decision.md) screens fixed simulated peaks against explicit error intervals. With ±0.5 kPa and ±0.05 N·m assumptions, the 4.1 mm manifold result becomes uncertain while shim carrier remains within limits. The error widths are illustrative and uncalibrated.
+
+
+### Demonstration interpolation and held-out commands
+
+The [interpolator study](docs/physical_ai/shim-demo-interpolator.md) fits two frozen local policies on permitted terrace and dogleg demonstrations. Rotation augmentation increases shim-carrier command coverage from 0/2 to 1/2. Both abstain at entry. The later request depends on the deployed policy's achieved state, so route execution remains unverified.

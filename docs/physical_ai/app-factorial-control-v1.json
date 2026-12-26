@@ -1,0 +1,39 @@
+{
+  "schema": "daedalus.app_factorial_control.v1",
+  "synthetic": true,
+  "complete": {
+    "schema": "daedalus.app_factorial_sample_review.v1",
+    "observed_process_peaks_mib": {
+      "surface-128-512.glb": 100.0,
+      "surface-768-512.glb": 140.0,
+      "surface-128-4096.glb": 180.0,
+      "surface-768-4096.glb": 245.0
+    },
+    "missing": [],
+    "blockers": [],
+    "contrasts": {
+      "geometry_at_small_texture_mib": 40.0,
+      "texture_at_small_geometry_mib": 80.0,
+      "interaction_mib": 25.0
+    },
+    "status": "declared_comparable",
+    "execution_verified": false,
+    "scope": "Contrasts of declared sampled process peaks, not true peaks or causal effects. Identity, run settings and copies require independent evidence. No credits are changed."
+  },
+  "incomplete": {
+    "schema": "daedalus.app_factorial_sample_review.v1",
+    "observed_process_peaks_mib": {
+      "surface-128-512.glb": 100.0,
+      "surface-768-512.glb": 140.0,
+      "surface-128-4096.glb": 180.0
+    },
+    "missing": [
+      "surface-768-4096.glb"
+    ],
+    "blockers": [],
+    "contrasts": null,
+    "status": "unresolved",
+    "execution_verified": false,
+    "scope": "Contrasts of declared sampled process peaks, not true peaks or causal effects. Identity, run settings and copies require independent evidence. No credits are changed."
+  }
+}

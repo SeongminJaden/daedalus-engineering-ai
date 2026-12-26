@@ -72,3 +72,8 @@ The [joint control](app-mip-quality-control-v1.json) pairs modeled mip residency
 ### Mip selection under explicit limits
 
 The [modeled selector](app-mip-quality-choice-v1.json) chooses the lowest-memory mip meeting declared image-error limits. With 35 MiB and unit RGB/edge limits it selects level 2. At 30 MiB it abstains. Run `.venv/bin/python -m scripts.choose_app_mip_quality --budget-mib 35 --rgb-limit 1 --edge-limit 1`. No APP execution is authorized or measured.
+
+
+### Four-case sample contrasts
+
+The [factorial review](../../scripts/review_app_factorial_samples.py) compares declared sampled process peaks across the four pinned geometry/texture cases. It requires matching devices, copy counts, sampling intervals and durations, plus complete identity declarations. Missing cases leave the interaction unresolved. The [synthetic control](app-factorial-control-v1.json) demonstrates the arithmetic. No APP run is verified.
