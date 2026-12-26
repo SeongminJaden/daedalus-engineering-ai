@@ -1319,3 +1319,16 @@ continuous clearance remain unassessed.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_workcell_rail_offset
 ```
+
+### Coordinated channel spacing
+
+The [local channel control](web-channel-spacing-control-v1.json) moves the rail
+4 mm and the pin tracks 2 mm along Z. At 0.25 and 0.75 s the four sampled
+pin-to-static gaps are 2.000 or 4.472 mm, compared with 0 or 4 mm in the
+source. At 0.4375 and 0.5 s the sampled camera rays fall to 18 of 25,
+above the local readiness threshold of 15. Other contacts, solid containment
+and continuous clearance remain unassessed. No service output is available.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_workcell_channel_spacing
+```

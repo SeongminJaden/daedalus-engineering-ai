@@ -1,0 +1,83 @@
+{
+  "schema": "daedalus.web_channel_spacing_control.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "supplied_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "rail_offset_z_m": 0.004,
+  "pin_offset_z_m": 0.002,
+  "clearance": [
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "source_gap_mm": 3.9999764412641525,
+      "supplied_gap_mm": 4.472114840954851,
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "source_gap_mm": 0.0,
+      "supplied_gap_mm": 1.9999999050050974,
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-00-0",
+      "source_gap_mm": 0.0,
+      "supplied_gap_mm": 1.9999999050050974,
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-01-0",
+      "source_gap_mm": 3.9999764412641525,
+      "supplied_gap_mm": 4.472114840954851,
+      "supplied_fixed_node": "rail-0"
+    }
+  ],
+  "camera": [
+    {
+      "time_s": 0.4375,
+      "node": "pin-00-0",
+      "source_visible": 25,
+      "supplied_visible": 18,
+      "source_displacement_mm": 29.999999329447746,
+      "supplied_displacement_mm": 29.999999329447746,
+      "source_ready": true,
+      "supplied_ready": true
+    },
+    {
+      "time_s": 0.4375,
+      "node": "pin-01-0",
+      "source_visible": 20,
+      "supplied_visible": 18,
+      "source_displacement_mm": 22.49999949708581,
+      "supplied_displacement_mm": 22.49999949708581,
+      "source_ready": true,
+      "supplied_ready": true
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "source_visible": 25,
+      "supplied_visible": 18,
+      "source_displacement_mm": 29.999999329447746,
+      "supplied_displacement_mm": 29.999999329447746,
+      "source_ready": true,
+      "supplied_ready": true
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "source_visible": 25,
+      "supplied_visible": 18,
+      "source_displacement_mm": 29.999999329447746,
+      "supplied_displacement_mm": 29.999999329447746,
+      "source_ready": true,
+      "supplied_ready": true
+    }
+  ],
+  "lost_ready_times_s": [],
+  "added_ready_times_s": [],
+  "service_result": null,
+  "scope": "Synthetic coordinated offsets. Only sampled pin-to-static surface gaps and projected camera rays are measured. Other part contacts, solid containment and continuous clearance remain unassessed."
+}

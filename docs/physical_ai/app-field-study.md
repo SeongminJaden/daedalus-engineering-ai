@@ -1920,3 +1920,16 @@ dimensions do not establish contact force or actual APP behavior.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_gripper_workpiece
 ```
+
+### Illustrative insertion opening
+
+The [opening choice](app-gripper-opening-choice-v1.json) screens 0, 0.25
+and 0.5 mm outward movement per jaw against the illustrative workpiece.
+The smallest option meeting the 0.2 mm sampled clearance margin and
+height and face checks is 0.5 mm per jaw. Its worst projected clearance
+is 0.5 mm. Closing motion, grasp stability and joint travel remain untested.
+This local geometry screen is not an APP result.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.choose_app_gripper_opening
+```

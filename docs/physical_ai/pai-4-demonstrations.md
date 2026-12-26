@@ -3105,3 +3105,7 @@ The [triangular gauge choice](triangular-gauge-choice.md) screens 3.5 and
 limits. The thicker wall adds 41.2 g and reduces peak modeled stress by 8.8%,
 while requiring 0.101 N·m more peak torque. Its closed-loop tracking and
 commissioning remain unassessed.
+
+### Commissioned triangular gauge comparison
+
+The [commissioned comparison](triangular-commissioned-gauge.md) carries each arm's own achieved approach into three independent triangular datums. Both gauges pass all three. The 4 mm wall reaches 82.468 kPa peak modeled stress and 3.593 N·m peak requested torque. This is reused simulation development evidence.

@@ -1,0 +1,47 @@
+{
+  "schema": "daedalus.app_gripper_opening_choice.v1",
+  "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+  "per_jaw_options_mm": [
+    0.0,
+    0.25,
+    0.5
+  ],
+  "minimum_clearance_mm": 0.2,
+  "cases": {
+    "0.0": {
+      "sha256": "d8cbdd9873e52e2cf0ae195bed0db7079e5a4eea274f408b95262c97fb6d7446",
+      "worst_clearance_mm": -0.5000012218952179,
+      "engagement": true,
+      "functional_screens": {
+        "aperture": "within_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "insertion_screen_pass": false
+    },
+    "0.25": {
+      "sha256": "459ec86b1cc09bdbff1f442d659cb54ac942c9d7014b4342aaa3b00e51b6fd1e",
+      "worst_clearance_mm": -1.2218952178955078e-06,
+      "engagement": true,
+      "functional_screens": {
+        "aperture": "outside_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "insertion_screen_pass": false
+    },
+    "0.5": {
+      "sha256": "1160a77953f287527bd4f6a086e34dde4a4946004b328e86193579792af511c6",
+      "worst_clearance_mm": 0.4999987781047821,
+      "engagement": true,
+      "functional_screens": {
+        "aperture": "outside_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "insertion_screen_pass": true
+    }
+  },
+  "selected_per_jaw_mm": 0.5,
+  "scope": "Illustrative sampled insertion clearance only. The aperture screen measures change from source and is not a gate for an intentional opening. No closing stroke, grasp stability, joint travel or APP processing is assessed."
+}

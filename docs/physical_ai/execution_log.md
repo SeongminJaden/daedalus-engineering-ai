@@ -22589,3 +22589,23 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   matches. The last verified WEB session expired. Live jobs, balance and APP
   approval remain unverified. No upload, charge, APP run or cloud action.
 - Five focused tests passed, including byte-exact gauge reproduction.
+
+## 2026-12-26 KST — Commissioned gauge comparison and beta controls
+
+- The [commissioned triangular comparison](triangular-commissioned-gauge.md)
+  reuses the pinned 4 mm commissioning release, runs both approach marks and
+  evaluates three independent datums from its own achieved handoff. All pass.
+  Peak requested torque is 3.593 N·m, modeled stress 82.468 kPa and
+  deflection 0.2215 µm. No commands clip. This is reused development
+  simulation, not hardware validation. Archive SHA-256
+  `999b33b995a9da7c86d3a17894a30ad161f472b348a4ce84e73b6f795333f8ce`.
+- The [WEB channel control](web-channel-spacing-control-v1.json) gives
+  2.000–4.472 mm sampled gaps after coordinated rail and pin offsets.
+  Camera visibility drops to 18/25 in the sampled frames. Continuous and
+  other-part clearance remain unassessed.
+- The [APP opening choice](app-gripper-opening-choice-v1.json) selects
+  0.5 mm per jaw for the illustrative 0.2 mm clearance margin. No closing
+  simulation or APP processing was performed.
+- Official guides were reviewed and organizer mail search returned no
+  matches. The last verified WEB session expired. Live jobs, balance and APP
+  approval remain unverified. No upload, debit, cloud action or APP run.
