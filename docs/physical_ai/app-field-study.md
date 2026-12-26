@@ -2425,3 +2425,6 @@ The [byte-binding check](app-workcell-byte-binding.md) verifies pinned local GLB
 ### Paired closed-session evidence
 
 The [bound pair review](app-bound-workcell-pair.md) checks both declared cloud closures and exact output hashes before comparing desktop results. No cloud resource was used.
+
+The [sampled fit screen](app-bound-workcell-pair.md#sampled-fit-screen) checks
+each bound return against its own source and preserves unresolved sections.

@@ -23505,3 +23505,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Aspect experiment](light-guide-aspect.md) passes simulated commissioning but exceeds the entry stress cap by 3.588 kPa. The witness remains blocked.
 - [Exposure screen](web-exposure-error-screen.md) checks centroid and spread errors across all 24 samples. The frozen control fails 18. [Bound APP pair review](app-bound-workcell-pair.md) checks both declared closed sessions before comparison.
 - WEB session expired, organizer search empty and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Intermediate light-guide section
+
+- [Intermediate section](light-guide-intermediate.md) passes both simulated marks from its own release. Entry stress reserve is 122.43 Pa and witness torque reserve is 0.00146 N·m. Tolerance and hardware remain unassessed.
+- [Exposure rate selection](web-exposure-rate-choice.md) separates spread and centroid constraints. [APP fit screening](app-bound-workcell-pair.md#sampled-fit-screen) retains unknown sections.
+- WEB session expired, organizer search empty and guides reviewed. Issue page inspection timed out. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

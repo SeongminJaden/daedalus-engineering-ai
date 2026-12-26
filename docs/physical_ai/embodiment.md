@@ -6446,3 +6446,7 @@ The [witness replay](light-guide-witness.md) reaches the simulated target but ex
 ### Light-guide section aspect
 
 The [50 × 70 mm section](light-guide-aspect.md) passes simulated commissioning and exceeds the entry stress cap by 3.588 kPa. The witness remains blocked.
+
+### Light-guide intermediate section
+
+The [3.56 mm section](light-guide-intermediate.md) passes both simulated marks from its own release. Entry stress and witness torque reserves are narrow. Tolerance and hardware remain unassessed.

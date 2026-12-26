@@ -16,3 +16,14 @@ files. Each optimizer receipt adds `cloud_session_id`, `cloud_run_id` and
 `cloud_receipt_sha256`. Keep all cloud and account evidence private.
 The local synthetic controls do not establish an APP run, cloud approval,
 billing authenticity or spending authority.
+
+## Sampled fit screen
+
+The [fit screen](../../scripts/screen_app_workcell_fit.py) consumes the bound
+pair and checks each source independently against a supplied maximum margin
+error. Changed fit decisions fail the screen. Missing sections remain
+unresolved. This screen covers sampled mid-plane offsets only.
+
+```sh
+.venv/bin/python -m scripts.screen_app_workcell_fit PRIVATE_BOUND_REVIEW.json --max-delta-um 1
+```

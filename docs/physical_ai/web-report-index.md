@@ -2104,3 +2104,9 @@ The [receipt adapter](web-transition-delay-screen.md#receipt-bound-review) binds
 ### Exposure error budgets
 
 The [exposure screen](web-exposure-error-screen.md) checks separate centroid and spread caps over the full registered sample roster. The frozen synthetic control exceeds a cap at 18 of 24 samples. No new WEB job was run.
+
+### Exposure rate choice
+
+The [rate selection study](web-exposure-rate-choice.md) shows that the frozen
+control can meet a spread-only budget at 60 fps while still failing a tighter
+centroid cap. No new WEB job was submitted.
