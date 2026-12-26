@@ -23209,3 +23209,17 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   Guide unchanged, organizer search empty and WEB signed out. No upload,
   debit, cloud action or APP run occurred. Live balance and APP approval
   remain unverified.
+
+## 2026-12-26 KST — Paired key-tray comparator and camera control
+
+- [Key-tray comparator](key-tray-paired.md) reaches the first mark at
+  0.512 mm error but exceeds 95 kPa at 96.134 kPa. The second mark is
+  blocked. The 4.1 mm primary mark passes at 94.516 kPa. Report SHA-256
+  `818ad5214412a8b56362ac9484baac6997d5d3e107a5e62dc1585b4b291651fa`.
+- [Camera source control](complex-camera-pair-control-v1.json) preserves
+  sampled visibility classes across six sites, with up to 0.0231 mm paired
+  depth difference. No WEB result was measured.
+- APP paired review optionally screens source-projected camera rays.
+  Guide unchanged, organizer search empty and WEB signed out. No upload,
+  debit, cloud action or APP run occurred. Live balance and APP approval
+  remain unverified.

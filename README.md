@@ -3097,3 +3097,7 @@ The [paired decision](docs/physical_ai/two-fixture-horizons.md) selects 4.1 mm f
 ### Key-tray transfer
 
 The [key-tray study](docs/physical_ai/key-tray-transfer.md) passes the selected 4.1 mm arm's primary mark and exploratory continuation in simulation. The second mark approaches the torque limit. The 4.0 mm comparator remains untested on this fixture.
+
+### Paired key-tray evaluation
+
+The [4.0 mm comparator](docs/physical_ai/key-tray-paired.md) reaches the first mark but exceeds the stress cap. The 4.1 mm arm passes the primary mark and exploratory continuation in simulation.

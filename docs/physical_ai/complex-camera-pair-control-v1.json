@@ -1,0 +1,182 @@
+{
+  "schema": "daedalus.complex_camera_pair_control.v1",
+  "synthetic_comparison": true,
+  "result": {
+    "schema": "daedalus.complex_camera_pair.v1",
+    "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "grid": 7,
+    "views": [
+      "axial",
+      "oblique",
+      "reverse"
+    ],
+    "rows": [
+      {
+        "node": "bushing-0-0",
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 17,
+          "visible_to_visible": 32
+        },
+        "max_paired_visible_depth_error_mm": 0.006396997700580664
+      },
+      {
+        "node": "bushing-0-0",
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "visible_to_visible": 36
+        },
+        "max_paired_visible_depth_error_mm": 0.023118591183812764
+      },
+      {
+        "node": "bushing-0-0",
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "occluded_to_occluded": 36
+        },
+        "max_paired_visible_depth_error_mm": null
+      },
+      {
+        "node": "bushing-0-8",
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 17,
+          "visible_to_visible": 32
+        },
+        "max_paired_visible_depth_error_mm": 0.006396487810089724
+      },
+      {
+        "node": "bushing-0-8",
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "visible_to_visible": 21,
+          "occluded_to_occluded": 15
+        },
+        "max_paired_visible_depth_error_mm": 0.01950759574018135
+      },
+      {
+        "node": "bushing-0-8",
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "occluded_to_occluded": 36
+        },
+        "max_paired_visible_depth_error_mm": null
+      },
+      {
+        "node": "bushing-1-4",
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 17,
+          "visible_to_visible": 32
+        },
+        "max_paired_visible_depth_error_mm": 0.00639622889397895
+      },
+      {
+        "node": "bushing-1-4",
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "visible_to_visible": 36
+        },
+        "max_paired_visible_depth_error_mm": 0.02311413051941935
+      },
+      {
+        "node": "bushing-1-4",
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "occluded_to_occluded": 36
+        },
+        "max_paired_visible_depth_error_mm": null
+      },
+      {
+        "node": "bushing-2-4",
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 17,
+          "visible_to_visible": 32
+        },
+        "max_paired_visible_depth_error_mm": 0.006397468106461579
+      },
+      {
+        "node": "bushing-2-4",
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "visible_to_visible": 36
+        },
+        "max_paired_visible_depth_error_mm": 0.023141702626711114
+      },
+      {
+        "node": "bushing-2-4",
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "occluded_to_occluded": 36
+        },
+        "max_paired_visible_depth_error_mm": null
+      },
+      {
+        "node": "bushing-3-0",
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 17,
+          "visible_to_visible": 32
+        },
+        "max_paired_visible_depth_error_mm": 0.006405367586587163
+      },
+      {
+        "node": "bushing-3-0",
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "visible_to_visible": 36
+        },
+        "max_paired_visible_depth_error_mm": 0.02314169743819483
+      },
+      {
+        "node": "bushing-3-0",
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "occluded_to_occluded": 36
+        },
+        "max_paired_visible_depth_error_mm": null
+      },
+      {
+        "node": "bushing-3-8",
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 17,
+          "visible_to_visible": 32
+        },
+        "max_paired_visible_depth_error_mm": 0.006405367586601041
+      },
+      {
+        "node": "bushing-3-8",
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "visible_to_visible": 21,
+          "occluded_to_occluded": 15
+        },
+        "max_paired_visible_depth_error_mm": 0.019507118401651535
+      },
+      {
+        "node": "bushing-3-8",
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "occluded_to_occluded": 36
+        },
+        "max_paired_visible_depth_error_mm": null
+      }
+    ],
+    "scope": "Fixed source-projected rays against opaque static triangles at six registered sites. No shading, detector, animation or WEB result is measured."
+  }
+}

@@ -2269,3 +2269,14 @@ or establish APP execution.
 ```sh
 .venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --ellipse
 ```
+
+### Optional camera review
+
+The paired local review accepts `--camera` to compare sparse source-projected
+visibility and depth on six fixed bushing sites. It can be combined with
+`--tilt` and `--ellipse`. It provides no APP execution, GPU timing or
+rendered detection evidence.
+
+```sh
+.venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --camera
+```

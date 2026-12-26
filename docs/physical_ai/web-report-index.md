@@ -1744,3 +1744,17 @@ not a world-space clearance distance. These are source-only results and
 do not establish continuous insertion or WEB behavior.
 
 Reproduce with `.venv/bin/python -m scripts.screen_complex_pin_ellipse`.
+
+### Paired source camera control
+
+The [source camera comparison](complex-camera-pair-control-v1.json) samples
+six fixed bushing sites with 7 × 7 source-projected rays per view. Comparing
+001 to 002 preserves sampled visibility classes. The largest paired visible
+depth difference is 0.0231 mm in the oblique view. The reverse view has no
+paired visible hits. These are source variants, not WEB outputs. Sparse
+opaque rays do not establish rendered image quality or detector performance.
+
+```sh
+.venv/bin/python -m scripts.compare_complex_camera_pair
+.venv/bin/python -m scripts.compare_complex_camera_pair SOURCE_NAME RETURN.glb
+```

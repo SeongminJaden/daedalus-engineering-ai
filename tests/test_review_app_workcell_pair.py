@@ -19,7 +19,8 @@ class PairReviewTest(unittest.TestCase):
         ]
 
     def test_identity_controls(self):
-        result = review(self.receipts, self.outputs, include_tilt=True, include_ellipse=True)
+        result = review(self.receipts, self.outputs, include_tilt=True, include_ellipse=True,
+                        include_camera=True)
         self.assertFalse(result["service_provenance_verified"])
         for case in result["cases"]:
             self.assertEqual(case["unresolved_nodes"], [])
@@ -31,6 +32,9 @@ class PairReviewTest(unittest.TestCase):
             self.assertEqual(case["ellipse"]["unresolved_sections"], [])
             self.assertTrue(all(r["changed_sign"] == 0 and r["maximum_metric_delta_um"] == 0
                                 for r in case["ellipse"]["summaries"]))
+            for row in case["camera"]["rows"]:
+                self.assertTrue(all(k.split("_to_")[0] == k.split("_to_")[1]
+                                    for k in row["transitions"]))
 
     def test_reject_mismatched_output_and_settings(self):
         outputs = dict(self.outputs)
