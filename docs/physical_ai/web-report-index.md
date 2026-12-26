@@ -1785,3 +1785,12 @@ This is not a WEB output or a compression-codec measurement.
 .venv/bin/python -m scripts.review_complex_workcell_return --control
 .venv/bin/python -m scripts.review_complex_workcell_return SOURCE_NAME RETURN.glb
 ```
+
+### Local integrated review cost
+
+The [local profile](complex-workcell-local-review-profile-v1.json) measures
+isolated sequential review workers on 001 and 002, with identity and 12-bit
+rounding controls. Identity review took about 2.55 s and 8.01 s respectively
+on this machine. Peak process RSS was about 184 and 346 MiB, including
+imports. These are local CPU observations and do not measure WEB latency.
+Run `.venv/bin/python -m scripts.profile_complex_workcell_review`.

@@ -3190,3 +3190,7 @@ The [evaluation export](key-tray-dataset.md) reconstructs the first-mark choice 
 ### Key-tray stress-cap sensitivity
 
 The [transfer study](key-tray-budget-transfer.md) scores a frozen two-fixture rule on key-tray evidence. The registered 95 kPa choice passes the primary mark. Full-route selection abstains.
+
+### Key-tray timing sensitivity
+
+The [20-tick replay](key-tray-timing.md) reduces modeled torque and stress at a 0.25 s route cost. The original deadline is missed.

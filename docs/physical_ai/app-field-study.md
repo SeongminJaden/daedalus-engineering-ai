@@ -2300,3 +2300,29 @@ Use it alongside `--ellipse` and `--camera`. No APP run is implied.
 ```sh
 .venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --topology --ellipse --camera
 ```
+
+### Public cloud offers rechecked 26 December 2026
+
+[Microsoft Learn](https://learn.microsoft.com/en-us/startups/microsoft-for-startups/overview)
+now redirects the former overview to the current Microsoft for Startups
+page. Eligible Azure services and credit levels depend on approval and
+progress. No graphics VM credit coverage or account balance was verified.
+
+[Google's program page](https://cloud.google.com/startup) continues to
+condition acceptance on company stage, region, prior credits and funding.
+The page excludes third-party model charges. No company-specific offer,
+GPU quota or workstation entitlement was verified.
+
+[Nebius's startup page](https://nebius.com/startups) now describes an
+invitation or approved venture-partner route for companies with at least
+USD 5 million raised. This does not establish eligibility for a bootstrapped
+company. The [Builder page](https://dev.nebius.com/builders) advertises
+USD 25 AI Cloud credit, but [section C of the terms](https://nebius.com/builders-terms-and-conditions)
+explicitly enumerates Token Factory and Tavily codes and refers AI Cloud
+redemption to other terms. The discrepancy remains unresolved. Do not
+count GPU credit until it is posted and the permitted workload is confirmed.
+No signup, acceptance, application or provisioning was performed.
+
+The [integrated local review profile](complex-workcell-local-review-profile-v1.json)
+records CPU time and process peak RSS for identity and synthetic rounding
+controls. It excludes APP execution, GPU memory and cloud costs.

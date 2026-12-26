@@ -1,0 +1,46 @@
+{
+  "schema": "daedalus.complex_workcell_local_profile.v1",
+  "runs": [
+    {
+      "source": "complex-workcell-001.glb",
+      "bits_per_axis": null,
+      "candidate_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "review_sha256": "00af5aea6923a32f5ebb589f52678b26e24509e897c2dbea03c23677211c9f85",
+      "review_seconds": 2.5515784999588504,
+      "process_peak_rss_bytes": 192544768,
+      "changed_ellipse_signs": 0,
+      "camera_status": "sampled"
+    },
+    {
+      "source": "complex-workcell-001.glb",
+      "bits_per_axis": 12,
+      "candidate_sha256": "2cdc27e79794a4456169677757001f80ad67984955ffce7d0ff99f6a8c114e6a",
+      "review_sha256": "f2bc900129036c1163d4a8c3e1612d6f81dd0c01c0c92bf8612d6290dd45593b",
+      "review_seconds": 2.443685958045535,
+      "process_peak_rss_bytes": 193134592,
+      "changed_ellipse_signs": 0,
+      "camera_status": "sampled"
+    },
+    {
+      "source": "complex-workcell-002.glb",
+      "bits_per_axis": null,
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "review_sha256": "3b3daf22747d5da201e3778838ef0ef4b7f5271891e51ae6da76f1651ae3af53",
+      "review_seconds": 8.009574832976796,
+      "process_peak_rss_bytes": 362725376,
+      "changed_ellipse_signs": 0,
+      "camera_status": "sampled"
+    },
+    {
+      "source": "complex-workcell-002.glb",
+      "bits_per_axis": 12,
+      "candidate_sha256": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+      "review_sha256": "701fff48c0b9ddca901e2f625c556a125e8427fc4fe8bbae4c116a2112d1b1f5",
+      "review_seconds": 8.243732542032376,
+      "process_peak_rss_bytes": 383369216,
+      "changed_ellipse_signs": 864,
+      "camera_status": "sampled"
+    }
+  ],
+  "scope": "Sequential local CPU review timings. Peak process RSS includes imports and candidate preparation. No service, GPU memory or billing is measured."
+}

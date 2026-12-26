@@ -23250,3 +23250,16 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - APP paired review optionally checks topology. Guide accessible, refreshed
   organizer search empty and WEB signed out. No upload, debit, cloud action
   or APP run occurred. Live balance and APP approval remain unverified.
+
+## 2026-12-26 KST — Key-tray timing tradeoff and local review cost
+
+- [20-tick replay](key-tray-timing.md) passes at 3.75 s with 3.9532 N·m
+  peak requested torque and 92.852 kPa stress. The original 3.50 s
+  deadline finds 4.133 mm of remaining error. This is exploratory.
+  Report SHA-256 `ed669e7d9e57b0876a7dea7b7e5c1e0828228ea6229dbbe5626bcbc46d10a40f`.
+- [Local profile](complex-workcell-local-review-profile-v1.json) measures
+  identity review at about 2.55 s / 184 MiB for 001 and 8.01 s / 346 MiB
+  for 002. These are CPU observations on this machine.
+- Public cloud offer sources were rechecked. Nebius GPU credit redemption
+  remains unverified. No signup, provisioning, upload, debit or APP run
+  occurred. Guide accessible, organizer search empty and WEB signed out.
