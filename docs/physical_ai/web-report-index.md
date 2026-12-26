@@ -1518,3 +1518,12 @@ The [scene audit](web-bank-scene-containment-v1.json) covers both pins against a
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bank_scene_containment
 ```
+
+
+### Camera rays during pin motion
+
+The [dynamic bank camera audit](web-bank-dynamic-camera-v1.json) covers 12 modified bushings, three views and nine sampled times. No source-visible rays are lost. The maximum paired depth error is 0.093 mm. The exporter checks the complete roster and candidate hash. Continuous visibility, shading and WEB output remain unassessed.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bank_dynamic_camera
+```

@@ -1,0 +1,217 @@
+{
+  "schema": "daedalus.app_stereo_exposure.v1",
+  "blur_limit_px": 2.0,
+  "position_limit_mm": 2.0,
+  "rotation_limit_deg": 0.1,
+  "rows": [
+    {
+      "direction": "lateral",
+      "speed_m_s": 0.2,
+      "exposure_s": 0.002,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 0.8422861506548998,
+        "center_error_mm": 1.7377061332333377e-05,
+        "rotation_error_deg": 0.0
+      },
+      "passes": true
+    },
+    {
+      "direction": "lateral",
+      "speed_m_s": 0.2,
+      "exposure_s": 0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 2.1057153766369083,
+        "center_error_mm": 0.00010860664643025952,
+        "rotation_error_deg": 3.818191820832846e-06
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "speed_m_s": 0.2,
+      "exposure_s": 0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 4.211430753274044,
+        "center_error_mm": 0.00043442678771723976,
+        "rotation_error_deg": 1.4489019236708837e-05
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "speed_m_s": 0.2,
+      "exposure_s": 0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 8.42286150654786,
+        "center_error_mm": 0.0017377103705976762,
+        "rotation_error_deg": 5.793091693829499e-05
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "speed_m_s": 0.5,
+      "exposure_s": 0.002,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 2.1057153766369083,
+        "center_error_mm": 0.00010860664643025952,
+        "rotation_error_deg": 3.818191820832846e-06
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "speed_m_s": 0.5,
+      "exposure_s": 0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 5.264288441592271,
+        "center_error_mm": 0.0006787920915857811,
+        "rotation_error_deg": 2.262097403300073e-05
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "speed_m_s": 0.5,
+      "exposure_s": 0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 10.528576883184542,
+        "center_error_mm": 0.002715176228064272,
+        "rotation_error_deg": 9.054832041652254e-05
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "speed_m_s": 0.5,
+      "exposure_s": 0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 21.057153766369083,
+        "center_error_mm": 0.010860830709317272,
+        "rotation_error_deg": 0.00036214900302105425
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "speed_m_s": 0.2,
+      "exposure_s": 0.002,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 0.5829320985299614,
+        "center_error_mm": 1.357529221502591e-05,
+        "rotation_error_deg": 0.0
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "speed_m_s": 0.2,
+      "exposure_s": 0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 1.457330513215304,
+        "center_error_mm": 8.48455818776591e-05,
+        "rotation_error_deg": 0.0
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "speed_m_s": 0.2,
+      "exposure_s": 0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 2.9146629327952245,
+        "center_error_mm": 0.0003393824059478557,
+        "rotation_error_deg": 0.0
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "speed_m_s": 0.2,
+      "exposure_s": 0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 5.829341116555772,
+        "center_error_mm": 0.0013575308785377584,
+        "rotation_error_deg": 0.0
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "speed_m_s": 0.5,
+      "exposure_s": 0.002,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 1.457330513215304,
+        "center_error_mm": 8.48455818776591e-05,
+        "rotation_error_deg": 0.0
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "speed_m_s": 0.5,
+      "exposure_s": 0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 3.6433304532126907,
+        "center_error_mm": 0.0005302851012859152,
+        "rotation_error_deg": 1.2074182697257333e-06
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "speed_m_s": 0.5,
+      "exposure_s": 0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 7.286690693540312,
+        "center_error_mm": 0.0021211434679020797,
+        "rotation_error_deg": 0.0
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "speed_m_s": 0.5,
+      "exposure_s": 0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "max_blur_px": 14.57361968887263,
+        "center_error_mm": 0.008484622873952779,
+        "rotation_error_deg": 0.0
+      },
+      "passes": false
+    }
+  ],
+  "scope": "Synchronized global shutters, constant translation and five temporal samples. Centroids assume uniform exposure and known landmark correspondence. No image detector, lighting, rolling shutter or APP result is measured."
+}

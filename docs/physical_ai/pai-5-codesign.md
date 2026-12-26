@@ -1400,3 +1400,8 @@ The [wall-specific gravity correction](stepped-gravity-correction.md) releases t
 ### Gravity-corrected route transfer
 
 The [corrected route](stepped-corrected-route.md) carries the independently commissioned 3.9 mm plant through both keyed approach legs and the governing stepped datum. The simulated datum reaches 0.286 mm error and 89.081 kPa peak stress. Two other stepped datums and hardware remain untested.
+
+
+### Corrected transfer across fixture marks
+
+The [corrected transfer](stepped-corrected-transfer.md) evaluates the two remaining fixture datums from the same achieved approach. Both pass in simulation, with 0.577 and 0.603 mm tracking error. All three marks pass the registered limits. The shared fixture does not establish transfer to a new task family.

@@ -2054,3 +2054,12 @@ The [velocity-error screen](app-stereo-velocity-error-v1.json) tests estimated m
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_velocity_error
 ```
+
+
+### Exposure duration and motion blur
+
+The [exposure screen](app-stereo-exposure-v1.json) evaluates synchronized global shutters at two speeds and four exposure durations. At 0.2 m/s lateral motion, 2 ms produces 0.84 px maximum sampled blur and passes the illustrative 2 px limit. At 5 ms, 2.11 px fails. Longitudinal motion at 5 ms reaches 1.46 px. The model assumes uniform exposure, known correspondences and no detector or APP output.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_exposure
+```

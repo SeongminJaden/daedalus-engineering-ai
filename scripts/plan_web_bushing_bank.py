@@ -145,6 +145,27 @@ def scene_checks(candidate_sha256, source_sha256):
     return dict(scene_containment_report_sha256=hashlib.sha256(raw).hexdigest(), checked_pairs=len(rows))
 
 
+def dynamic_camera_checks(candidate_sha256, source_sha256):
+    path = Path(__file__).resolve().parents[1] / "docs/physical_ai/web-bank-dynamic-camera-v1.json"
+    raw = path.read_bytes()
+    report = json.loads(raw)
+    if report["candidate_sha256"] != candidate_sha256 or report["source_sha256"] != source_sha256:
+        raise ValueError("Dynamic camera report identity mismatch")
+    expected = {(name, view, t) for name in NAMES[:12] for view in ("axial", "oblique", "reverse")
+                for t in (0., .125, .25, .375, .5, .625, .75, .875, 1.)}
+    rows = report["rows"]
+    if len(rows) != len(expected) or {(r["node"], r["view"], r["time_s"]) for r in rows} != expected:
+        raise ValueError("Incomplete dynamic camera roster")
+    lost = sum(n for r in rows for k, n in r["transitions"].items()
+               if k.startswith("visible_to_") and k != "visible_to_visible")
+    depths = [r["max_paired_visible_depth_error_mm"] for r in rows
+              if r["max_paired_visible_depth_error_mm"] is not None]
+    if lost or not depths or not np.isfinite(depths).all() or max(depths) > .5:
+        raise ValueError("Dynamic camera screen failed")
+    return dict(dynamic_camera_report_sha256=hashlib.sha256(raw).hexdigest(),
+                dynamic_lost_visible_rays=lost, dynamic_max_depth_error_mm=max(depths))
+
+
 def export_selected(directory):
     decision = audit()
     count = decision["selected_count"]
@@ -157,6 +178,7 @@ def export_selected(directory):
         raise ValueError("Selected bank changed")
     checks = local_checks(row["sha256"], decision["source_sha256"])
     checks.update(scene_checks(row["sha256"], decision["source_sha256"]))
+    checks.update(dynamic_camera_checks(row["sha256"], decision["source_sha256"]))
     directory = Path(directory)
     glb, manifest = directory / "bushing-bank.glb", directory / "bank-manifest.json"
     if glb.exists() or manifest.exists():

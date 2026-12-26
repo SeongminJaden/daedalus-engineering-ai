@@ -22910,3 +22910,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB scene containment](web-bank-scene-containment-v1.json) finds 290 initially disjoint pin-to-static bounding boxes and a disjoint pin pair. The exporter binds this result to the candidate. Contact remains unassessed.
 - [APP velocity sensitivity](app-stereo-velocity-error-v1.json) passes the sampled ±25% errors and fails ±50% at ±20 ms skew in the synthetic screen.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Corrected fixture transfer and dynamic camera
+
+- [Corrected transfer](stepped-corrected-transfer.md) passes both remaining fixture marks from the shared achieved approach. Tracking errors are 0.577 and 0.603 mm, with 85.030 and 88.287 kPa peak modeled stress. Both designs fail the tighter mass and torque scenarios. The marks are separate retrospective branches. Archive SHA-256 `094443b6eaf9d2ce0dcc50c814d99910d5fbd7b1a3587e897900657470051947`.
+- [WEB dynamic camera](web-bank-dynamic-camera-v1.json) retains all source-visible rays across 324 node/view/time samples, with 0.093 mm maximum paired depth error. This is local preflight.
+- [APP exposure screen](app-stereo-exposure-v1.json) finds 0.84 px blur at 2 ms and 2.11 px at 5 ms for 0.2 m/s lateral motion. These are synthetic global-shutter estimates.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
