@@ -23236,3 +23236,17 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Six focused tests passed. The guide was accessible and the refreshed
   organizer search had no matches. WEB remains signed out. APP approval
   and live balance remain unverified. No upload, debit or cloud action occurred.
+
+## 2026-12-26 KST — Key-tray budget transfer and integrated return review
+
+- [Budget transfer](key-tray-budget-transfer.md) selects 4.1 mm at 95 kPa
+  and records retrospective sensitivity intervals. The full-route rule
+  abstains. Report SHA-256
+  `e877700079021fe02d23205d94061c6c8adc0feab17296b381ccc0876f658391`.
+- [Integrated local control](complex-workcell-review-control-v1.json)
+  detects 864 changed ellipse signs after synthetic 12-bit rounding of 002,
+  despite unchanged bushing connectivity and sampled visibility classes.
+  No WEB or APP output was measured.
+- APP paired review optionally checks topology. Guide accessible, refreshed
+  organizer search empty and WEB signed out. No upload, debit, cloud action
+  or APP run occurred. Live balance and APP approval remain unverified.

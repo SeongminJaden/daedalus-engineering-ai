@@ -2289,3 +2289,14 @@ the high-detail source changes sampled ellipse signs in the synthetic
 rounding model. No APP codec, GPU performance or actual compression ratio
 was measured. Use `--ellipse` on verified returns for the corresponding
 source-relative check.
+
+### Optional topology review
+
+The paired local review accepts `--topology` to compare named surfaces and
+welded bushing connectivity. The [integrated synthetic control](complex-workcell-review-control-v1.json)
+shows that unchanged connectivity can coexist with changed ellipse signs.
+Use it alongside `--ellipse` and `--camera`. No APP run is implied.
+
+```sh
+.venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --topology --ellipse --camera
+```

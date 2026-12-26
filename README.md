@@ -3105,3 +3105,7 @@ The [4.0 mm comparator](docs/physical_ai/key-tray-paired.md) reaches the first m
 ### Paired key-tray dataset
 
 The [evaluation export](docs/physical_ai/key-tray-dataset.md) reconstructs the first-mark choice and retains the blocked comparator suffix. The full-route historical choice remains null.
+
+### Key-tray stress-cap sensitivity
+
+The [transfer study](docs/physical_ai/key-tray-budget-transfer.md) scores a frozen two-fixture rule on key-tray evidence. The registered 95 kPa choice passes the primary mark. Full-route selection abstains.

@@ -1771,3 +1771,17 @@ and are not counts of unique physical collisions.
 The GLBs retain float32 positions. This control measures rounding effects,
 not compression ratio or WEB output. The same limitation applies to APP.
 Reproduce with `.venv/bin/python -m scripts.screen_complex_bushing_quantization`.
+
+### Integrated workcell return review
+
+The [local control](complex-workcell-review-control-v1.json) combines
+source-relative topology, ellipse and sparse camera checks. A synthetic
+12-bit rounding of 002 preserves bushing topology and sampled camera
+visibility classes while changing 864 sampled ellipse signs. The maximum
+paired visible depth difference is 0.0641 mm in the axial view.
+This is not a WEB output or a compression-codec measurement.
+
+```sh
+.venv/bin/python -m scripts.review_complex_workcell_return --control
+.venv/bin/python -m scripts.review_complex_workcell_return SOURCE_NAME RETURN.glb
+```

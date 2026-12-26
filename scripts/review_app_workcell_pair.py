@@ -8,10 +8,13 @@ from scripts.compare_complex_bore_return import compare
 from scripts.compare_complex_tilt_return import compare as compare_tilt
 from scripts.screen_complex_pin_ellipse import compare as compare_ellipse
 from scripts.compare_complex_camera_pair import compare as compare_camera
+from scripts.compare_complex_camera_pair import source_bytes
+from scripts.compare_complex_workcell_connectivity import inspect_blob, compare_rows, WELD_M
 from scripts.plan_app_workcell_pair import CASES, plan
 
 
-def review(receipts, outputs, include_tilt=False, include_ellipse=False, include_camera=False):
+def review(receipts, outputs, include_tilt=False, include_ellipse=False, include_camera=False,
+           include_topology=False):
     validation = plan(receipts)
     if any(validation["declared_status"][name] != "completed" for name in CASES):
         raise ValueError("Two completed manual receipts are required")
@@ -41,12 +44,16 @@ def review(receipts, outputs, include_tilt=False, include_ellipse=False, include
         if include_camera:
             camera = compare_camera(name, outputs[name])
             cases[-1]["camera"] = dict(grid=camera["grid"], views=camera["views"], rows=camera["rows"])
+        if include_topology:
+            cases[-1]["topology"] = dict(weld_grid_m=WELD_M, **compare_rows(
+                inspect_blob(source_bytes(name)), inspect_blob(outputs[name])))
     return dict(schema="daedalus.app_workcell_pair_review.v1",
                 build=by_source[CASES[0]]["build"],
                 settings_sha256=by_source[CASES[0]]["settings_sha256"],
                 cases=cases, service_provenance_verified=False,
                 scope="Local comparison of supplied returns to each source at sampled mid-plane "
-                      "pin offsets and optional angular and camera screens. Receipt claims are not independently authenticated. "
+                      "pin offsets and optional angular, camera and topology screens. "
+                      "Receipt claims are not independently authenticated. "
                       "No full-depth fit, GPU performance or causal effect is established.")
 
 
@@ -58,9 +65,10 @@ if __name__ == "__main__":
     parser.add_argument("--tilt", action="store_true")
     parser.add_argument("--ellipse", action="store_true")
     parser.add_argument("--camera", action="store_true")
+    parser.add_argument("--topology", action="store_true")
     args = parser.parse_args()
     print(json.dumps(review(json.loads(args.receipts.read_text()),
                             dict(zip(CASES, (args.baseline.read_bytes(),
                                              args.high_detail.read_bytes()), strict=True)),
-                            args.tilt, args.ellipse, args.camera),
+                            args.tilt, args.ellipse, args.camera, args.topology),
                      indent=2, allow_nan=False))

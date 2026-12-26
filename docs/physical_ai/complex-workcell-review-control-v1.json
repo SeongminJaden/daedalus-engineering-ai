@@ -1,0 +1,40 @@
+{
+  "schema": "daedalus.complex_workcell_review_control.v1",
+  "synthetic": true,
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "supplied_sha256": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+  "maximum_vertex_shift_um": 9.531899056412842,
+  "missing_nodes": [],
+  "changed_surface_count": 36,
+  "changed_bushing_topology_count": 0,
+  "unresolved_sections": 0,
+  "changed_ellipse_signs": 864,
+  "camera": {
+    "status": "sampled",
+    "views": {
+      "axial": {
+        "transitions": {
+          "target_miss_to_target_miss": 102,
+          "visible_to_visible": 192
+        },
+        "max_paired_visible_depth_error_mm": 0.06409775190775735
+      },
+      "oblique": {
+        "transitions": {
+          "target_miss_to_target_miss": 78,
+          "visible_to_visible": 186,
+          "occluded_to_occluded": 30
+        },
+        "max_paired_visible_depth_error_mm": 0.029542750247524285
+      },
+      "reverse": {
+        "transitions": {
+          "target_miss_to_target_miss": 78,
+          "occluded_to_occluded": 216
+        },
+        "max_paired_visible_depth_error_mm": null
+      }
+    }
+  },
+  "service_provenance_verified": false
+}
