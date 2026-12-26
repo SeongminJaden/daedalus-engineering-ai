@@ -3356,3 +3356,7 @@ intervals do not bound the changed-plant simulations.
 ### Intermediate loaded design
 
 [The 3.60 mm candidate](docs/physical_ai/indicator-intermediate-wall.md) passes a 2.00 s simulated task at 150 g, saving 4.971 g against the retained 1.50 s control. [Return quality gates](docs/physical_ai/complex-workcell-motion-return-quality.md) check motion and geometry independently.
+
+### Lower-wall sample and camera transfer
+
+[The 3.59 mm sample](docs/physical_ai/indicator-lower-tolerance.md) passes the fixed task with 23.832 Pa of modeled stress reserve. [Camera transfer](docs/physical_ai/complex-workcell-motion-camera-transfer.md) compares fixed source rays after position rounding.

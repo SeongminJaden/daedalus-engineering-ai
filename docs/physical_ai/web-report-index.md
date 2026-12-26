@@ -2274,3 +2274,7 @@ obtained and no category grants automatic approval.
 ### Independent return quality gates
 
 [The local auditor](complex-workcell-motion-return-quality.md) separates motion preservation from bushing geometry. The synthetic frozen control fails motion and the 12-bit control fails geometry.
+
+### Camera transfer under rounding
+
+[Fixed-ray comparison](complex-workcell-motion-camera-transfer.md) finds no sampled visibility changes for either precision, despite the 12-bit clearance sign changes.

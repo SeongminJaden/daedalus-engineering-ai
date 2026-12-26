@@ -1843,3 +1843,7 @@ commissioning of the changed sections remains unassessed.
 ### Intermediate loaded design
 
 [The intermediate section](indicator-intermediate-wall.md) trades 0.50 s for a modeled 4.971 g mass reduction on the reused task.
+
+### Lower-wall sample
+
+[The 3.59 mm sample](indicator-lower-tolerance.md) passes with a narrow modeled stress reserve. No tolerance interval is certified.

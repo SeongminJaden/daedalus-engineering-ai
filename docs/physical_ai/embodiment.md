@@ -6609,3 +6609,7 @@ commissioning of the changed sections remains unassessed.
 ### Intermediate loaded design
 
 [The intermediate candidate](indicator-intermediate-wall.md) passes at 2.00 s with 205 Pa of simulated stress reserve. The original choice remains frozen.
+
+### Lower-wall sample
+
+[The 3.59 mm sample](indicator-lower-tolerance.md) passes the 150 g task with 23.832 Pa of simulated stress reserve. The interval remains unqualified.

@@ -2590,3 +2590,7 @@ obtained and no category grants automatic approval.
 ### Local return quality control
 
 [The auditor](complex-workcell-motion-return-quality.md) can inspect a local GLB against separate motion and bushing gates. No APP execution is established.
+
+### Local camera control
+
+[Camera transfer](complex-workcell-motion-camera-transfer.md) compares synthetic ray observations. No APP execution is established.

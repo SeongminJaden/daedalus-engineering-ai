@@ -3457,3 +3457,7 @@ commissioning of the changed sections remains unassessed.
 ### Intermediate wall record
 
 [The record](indicator-intermediate-wall.md) retains the independent commissioning and task traces alongside the faster control.
+
+### Lower-wall sample record
+
+[The archive](indicator-lower-tolerance.md) retains independent commissioning, forecast and task evidence for one hypothetical wall deviation.

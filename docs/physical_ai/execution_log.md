@@ -23760,3 +23760,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The 3.60 mm candidate](indicator-intermediate-wall.md) passes independent 150 g commissioning and the 64-tick task. It saves 4.971 g against the retained 48-tick control at a 0.50 s cost. Simulated stress reserve is 205 Pa.
 - [The local return auditor](complex-workcell-motion-return-quality.md) separates motion and bushing geometry. The frozen control fails motion, while 12-bit rounding fails geometry.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Lower-wall sample and camera transfer
+
+- [The 3.59 mm sample](indicator-lower-tolerance.md) passes the fixed 150 g task with 23.832 Pa simulated stress reserve. A manufacturing interval remains unqualified.
+- [Fixed camera rays](complex-workcell-motion-camera-transfer.md) show no sampled visibility changes at 12 or 14 bits, despite 864 clearance sign changes at 12 bits.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
