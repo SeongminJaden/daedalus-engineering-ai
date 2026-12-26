@@ -6096,3 +6096,7 @@ The [alternative order](raised-triangle-reorder.md) visits marks 1, 3, 2 and com
 ### Raised fixture timing
 
 The [paired schedule comparison](raised-triangle-schedule.md) tests 20 against 24 controller ticks per leg. Both gauges complete the reused simulated route at 20 ticks in 1.875 s, with higher peak torque and stress. The archive retains achieved handoffs and traces. This is development evidence without hardware validation.
+
+### Sixteen-tick fixture schedule
+
+The [paired replay](raised-triangle-16.md) completes the reused simulated route in 1.50 s for both gauges. Final tracking margins narrow to 0.047 and 0.041 mm. The result covers two tested clocks and has no hardware validation.

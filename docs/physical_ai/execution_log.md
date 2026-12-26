@@ -22731,3 +22731,22 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official guides were reviewed and the refreshed organizer mail search
   returned no matches. Live jobs, balance and APP approval remain
   unverified. No login, upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Sixteen-tick replay and beta pose and phase controls
+
+- The [16-tick replay](raised-triangle-16.md) completes both gauges'
+  three-leg simulated routes in 1.50 s without clipping, compared with
+  1.875 s at 20 ticks. Final errors are 0.953/0.959 mm against a 1 mm
+  gate. Peak requested torque is 3.616/3.720 N·m and stress is
+  93.929/85.624 kPa for 3.5/4 mm. The reused fixture and narrow tracking
+  margins limit generalization.
+  Archive SHA-256 `3bee890b0a7e9971a482d9ab019e7a13f9e3e1b5593e81456aef5f81d472c810`.
+- The [WEB phase control](web-channel-phase-control-v1.json) preserves
+  both channels but introduces 12 mm peak error and loses the sampled
+  capture at 0.375 s. This is a synthetic timing perturbation.
+- The [APP yaw control](app-gripper-yaw-control-v1.json) changes minimum
+  projected clearance from 0.250 mm centered to −0.626 mm at ±1°.
+  It models a rigid strip at sampled planes only.
+- Official guides were reviewed and the refreshed organizer mail search
+  returned no matches. Live job status, balance and APP approval remain
+  unverified. No login, upload, debit, cloud action or APP run occurred.

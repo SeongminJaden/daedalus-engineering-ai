@@ -1,0 +1,99 @@
+{
+  "schema": "daedalus.web_channel_phase_control.v1",
+  "reference_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "supplied_sha256": "268f06a050974d93811faf2e0687309140ee6df0f1c5758efa9b26beb3caed2e",
+  "contract": {
+    "status": "within_contract",
+    "missing": [],
+    "extra": [],
+    "invalid": []
+  },
+  "motion": {
+    "pin-00-0": {
+      "status": "within_screen",
+      "channel": "linear",
+      "max_error_mm": 0.0,
+      "worst_time_s": 0.0
+    },
+    "pin-01-0": {
+      "status": "outside_screen",
+      "channel": "linear",
+      "max_error_mm": 12.000002592801984,
+      "worst_time_s": 0.8500000238418579
+    }
+  },
+  "camera": {
+    "times_s": [
+      0.25,
+      0.3125,
+      0.375
+    ],
+    "lost_times_s": [
+      0.375
+    ],
+    "added_times_s": [],
+    "rows": [
+      {
+        "time_s": 0.25,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.25,
+        "node": "pin-01-0",
+        "source_visible": 5,
+        "supplied_visible": 5,
+        "source_displacement_mm": 0.0,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": false,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.3125,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.3125,
+        "node": "pin-01-0",
+        "source_visible": 15,
+        "supplied_visible": 8,
+        "source_displacement_mm": 7.499999832361937,
+        "supplied_displacement_mm": 0.0,
+        "source_ready": false,
+        "supplied_ready": false
+      },
+      {
+        "time_s": 0.375,
+        "node": "pin-00-0",
+        "source_visible": 25,
+        "supplied_visible": 25,
+        "source_displacement_mm": 29.999999329447746,
+        "supplied_displacement_mm": 29.999999329447746,
+        "source_ready": true,
+        "supplied_ready": true
+      },
+      {
+        "time_s": 0.375,
+        "node": "pin-01-0",
+        "source_visible": 20,
+        "supplied_visible": 8,
+        "source_displacement_mm": 14.999999664723873,
+        "supplied_displacement_mm": 3.0000002905725927,
+        "source_ready": true,
+        "supplied_ready": false
+      }
+    ]
+  },
+  "scope": "Synthetic one-pin interior keyframe delay. Geometry and channel inventory are unchanged. Fixed rays at three times do not measure rendered detection or service output."
+}

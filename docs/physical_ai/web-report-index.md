@@ -1406,3 +1406,7 @@ of the animation contract. No service output was measured.
 ### Local resource inventory
 
 The candidate audit records declared mesh and node triangle counts, file bytes and animation channels. The selected workcell contains 499,146 triangles in 3,346,240 bytes. These are local file measurements, including all declared nodes. GPU time and service credits remain unknown until a verified run.
+
+### One-pin timing delay
+
+The [phase control](web-channel-phase-control-v1.json) delays the second pin's interior keyframes by 100 ms. The channel contract remains intact, but the maximum translation error is 12 mm and the sampled joint capture window loses the 0.375 s observation. Geometry is unchanged. This is a local control for temporal distortion, not a WEB result.
