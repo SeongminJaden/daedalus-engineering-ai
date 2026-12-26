@@ -23563,3 +23563,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 ## 2026-12-27 KST — Sequential terminal-strip handoff
 
 - [Sequential replay](terminal-strip-sequence.md) passes both arms when the first achieved state is carried into the second leg. The lighter arm's pad 2 stress falls from 94.747 to 91.505 kPa. The frozen design choice remains unchanged.
+
+## 2026-12-27 KST — Transfer-station connectivity
+
+- [Connectivity review](gate-connectivity.md) distinguishes a closed gate from a synthetic open gate with unchanged bounds. The latter changes Euler characteristic from 2 to 1.
+- WEB and APP receipt checks remain separate. The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Stepped ferrule nest transfer
+
+- [Frozen section transfer](ferrule-nest-transfer.md) passes both sequential marks for the selected arm. The lighter arm exceeds 92 kPa on mark 1 and its second leg is blocked. The nearest historical goal is 3.742 mm away.

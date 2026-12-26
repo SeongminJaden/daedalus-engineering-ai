@@ -1,0 +1,160 @@
+{
+  "schema": "daedalus.gate_connectivity_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.gate_connectivity.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "weld_grid_m": 1e-07,
+    "source": {
+      "transfer-deck": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-pivot": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-gate": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-pallet": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      }
+    },
+    "output": {
+      "transfer-deck": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-pivot": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-gate": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-pallet": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      }
+    },
+    "missing_nodes": [],
+    "changed_nodes": [],
+    "scope": "Local welded mesh connectivity of four station nodes. Does not establish surface fidelity, assembly contact, material, motion or service provenance."
+  },
+  "open_gate": {
+    "schema": "daedalus.gate_connectivity.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "df2a1579b9b5022e57604c5d0035aa011088a6e351ad3aa8e48f943174cde8e5",
+    "weld_grid_m": 1e-07,
+    "source": {
+      "transfer-deck": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-pivot": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-gate": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-pallet": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      }
+    },
+    "output": {
+      "transfer-deck": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-pivot": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      },
+      "transfer-gate": {
+        "components": 1,
+        "boundary_present": true,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 1,
+        "triangles": 10
+      },
+      "transfer-pallet": {
+        "components": 1,
+        "boundary_present": false,
+        "nonmanifold_present": false,
+        "degenerate_present": false,
+        "euler": 2,
+        "triangles": 12
+      }
+    },
+    "missing_nodes": [],
+    "changed_nodes": [
+      "transfer-gate"
+    ],
+    "scope": "Local welded mesh connectivity of four station nodes. Does not establish surface fidelity, assembly contact, material, motion or service provenance."
+  }
+}

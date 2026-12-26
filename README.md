@@ -3213,3 +3213,9 @@ exceeds the stress cap on the second pad.
 [Carried-state replay](docs/physical_ai/terminal-strip-sequence.md) passes both arms on the reused two-pad route.
 The lighter arm passes the second stress screen by 0.495 kPa after failing
 the independent-start screen. The original selection remains frozen.
+
+### Stepped ferrule nest transfer
+
+[The frozen section transfer](docs/physical_ai/ferrule-nest-transfer.md) passes both sequential marks
+for the selected arm. The lighter arm exceeds the stress cap at the first
+mark, blocking the second. This is a synthetic fixture study.

@@ -2465,3 +2465,8 @@ return or APP run was obtained.
 [Local return controls](gate-camera-return.md) compare newly occluded and
 visible cells after receipt binding. APP additionally requires declared cloud
 closure. No service return was obtained.
+
+### Transfer-station connectivity
+
+[Local topology controls](gate-connectivity.md) detect an open gate with
+unchanged bounds. No WEB or APP return was obtained.
