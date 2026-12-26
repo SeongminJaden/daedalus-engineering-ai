@@ -23592,3 +23592,14 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Calibration](cable-comb-calibration.md) increases command coverage from 0/2 to 1/2 on new marks. The issued trial fails tracking and stress with two clipped ticks. Both policies pass 0/2 dynamic trials.
 - [Capture cadence](gate-capture-cadence.md) reveals phase-dependent underestimation against a discrete 200 Hz reference. At 10 Hz the peak is 24 or 35 cells.
 - The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Full gate-scene preflight
+
+- [Full-scene preflight](gate-scene-preflight.md) checks 147 static nodes and four station nodes. A shifted plate fails the static comparison while the gate task passes. Delayed motion fails the gate task while the static scene is unchanged.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Drawer demand and full-scene preflight
+
+- [Demand screening](drawer-demand-gate.md) withholds two commands whose ungated simulations fail stress and tracking. No task completes and false withholding remains unmeasured.
+- [Full-scene preflight](gate-scene-preflight.md) separates static plate changes from gate-task failures across 151 nodes.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

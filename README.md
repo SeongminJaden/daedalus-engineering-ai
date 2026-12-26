@@ -3230,3 +3230,8 @@ the frozen policy abstains at entry. The second leg is blocked.
 [Training-only calibration](docs/physical_ai/cable-comb-calibration.md) increases command coverage to one of
 two marks. The issued command fails the simulated tracking, torque and
 stress gates. No hardware performance was measured.
+
+### Service-drawer demand screening
+
+[Prospective demand screening](docs/physical_ai/drawer-demand-gate.md) withholds two commands that fail
+in paired synthetic replays. Task completion remains zero of two.

@@ -1,0 +1,74 @@
+{
+  "schema": "daedalus.gate_scene_preflight.v1",
+  "synthetic": true,
+  "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+  "source_bytes": 3348936,
+  "input": {
+    "triangles": 499194,
+    "texture_pixels": 25600,
+    "image_dimensions": [
+      [
+        160,
+        160
+      ]
+    ],
+    "texture_count": 1,
+    "scene_nodes": 151,
+    "below_reference_limits": true
+  },
+  "archived_exact_jobs": [],
+  "controls": {
+    "identity": {
+      "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "static_nodes": 147,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "static_scene_unchanged": true,
+      "task_status": "screen_passed",
+      "task_blockers": [],
+      "local_preflight_passed": true
+    },
+    "delayed": {
+      "output_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+      "static_nodes": 147,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "static_scene_unchanged": true,
+      "task_status": "screen_failed",
+      "task_blockers": [
+        "sampled_gate_overlap",
+        "raised_view_new_occlusion"
+      ],
+      "local_preflight_passed": false
+    },
+    "shifted_plate": {
+      "output_sha256": "f01074b7736cbb174381db5cede716427c8d4ef544e117cde4791539f420ff2b",
+      "static_nodes": 147,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [
+          "plate"
+        ],
+        "changed_bushing_topology": {}
+      },
+      "static_scene_unchanged": false,
+      "task_status": "screen_passed",
+      "task_blockers": [],
+      "local_preflight_passed": false
+    }
+  },
+  "live_jobs_verified": false,
+  "live_quote": null,
+  "live_balance_verified": false,
+  "submission_authorized": false,
+  "scope": "Local source controls and quantized static triangle fingerprints. Remeshing can change fingerprints without damage. No service run, GPU fit or cost is measured."
+}

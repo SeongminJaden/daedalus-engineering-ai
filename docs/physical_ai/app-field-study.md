@@ -2481,3 +2481,9 @@ occlusion and station topology blockers. No service result was obtained.
 [The local cadence study](gate-capture-cadence.md) measures phase-dependent
 visibility underestimation against a discrete 200 Hz reference. No service
 output was obtained.
+
+### Complete gate-scene preflight
+
+[Local scene controls](gate-scene-preflight.md) separate a shifted static
+plate from gate-task failures. Live novelty, quote, balance and APP eligibility
+remain unverified.
