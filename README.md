@@ -2972,3 +2972,8 @@ The [sealed schedule study](docs/physical_ai/spacer-sealed-schedule.md) selects 
 ### Second disjoint spacer pair
 
 The [second pair](docs/physical_ai/spacer-disjoint-pair.md) extends the geometry exclusion bank with previously executed goals and request displacements. Both arms pass both simulated marks at 16 ticks. Peak torque is 3.658 and 3.678 N·m for corrected and nominal arms. Sixteen of 56 pairs remain geometrically eligible before selection. The studies share commissioning and controller provenance.
+
+
+### Known payload transfer
+
+The [200 g transfer study](docs/physical_ai/spacer-disjoint-payload.md) recommissions both arms from folded rest and tests the same two disjoint spacer marks with the frozen policy. Both arms pass the registered gates without clipping. Task peak torque reaches 3.884 and 3.904 N·m for the corrected and nominal arms. The 150 g baseline remains separately archived. This is a known-payload simulation on one fixture pair.

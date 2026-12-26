@@ -2126,3 +2126,12 @@ The [saturation study](app-fiducial-saturation-v1.json) adds noise before clippi
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_fiducial_saturation
 ```
+
+
+### Scene residency scenarios
+
+The [residency screen](app-scene-residency-v1.json) estimates packed geometry and full-mip RGBA8 textures for all 18 authorized synthetic APP inputs. The largest single-scene scenario is 1,398,204 bytes for the color target and inspection grid at size 16. Two independently resident copies require 2,796,408 bytes in this model. Driver allocation, scratch space, rendering and application overhead are unknown. These small fixtures cannot establish GPU eligibility or measured APP VRAM use.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_scene_residency
+```

@@ -1590,3 +1590,12 @@ The [camera control](web-uv-camera-v1.json) rasterizes one isolated bushing from
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_uv_camera
 ```
+
+
+### Shared geometry for repeated bushings
+
+The [instancing screen](web-bushing-instances-v1.json) replaces 12 translated textured bushing meshes with a shared mesh. The compact GLB decreases from 3,359,680 to 2,532,896 bytes, saving 826,784 bytes. Parent-frame vertex error stays below 0.2 µm and UV error below 2 × 10⁻⁶. The operation rejects animated targets and incompatible topology or materials. This is a local candidate, with no WEB processing or renderer result.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_bushing_instances
+```

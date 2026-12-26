@@ -22974,3 +22974,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [UV camera control](web-uv-camera-v1.json) finds view-dependent pixel changes from position-only welding on an isolated unlit bushing. Attribute-aware welding preserves all pixels.
 - [Saturation control](app-fiducial-saturation-v1.json) compares clipped and unclipped synthetic predictors. At 4×, the clipped model gives 0.0341 source-pixel RMSE versus 1.6078 for the unclipped model. No APP output is measured.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Payload transfer and scene residency
+
+- [Known-payload transfer](spacer-disjoint-payload.md) passes commissioning and both task marks at 200 g for both designs, with zero clipping. Task peak torque rises to 3.884 and 3.904 N·m. Both exceed the separate 3.70 N·m reserve. Archive SHA-256 `6c345fbf22f9d7a18f07453ebf28694a9914f6f0ea2e5b8e94275a6c560c3d92`.
+- [WEB instancing](web-bushing-instances-v1.json) saves 826,784 bytes in a local compact GLB by sharing 12 translated bushing meshes within explicit position and UV tolerances. No service run was made.
+- [APP scene residency](app-scene-residency-v1.json) estimates packed geometry and full-mip texture storage for 18 synthetic inputs. The largest single-scene scenario is 1,398,204 bytes. GPU overhead and actual APP memory use remain unknown.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
