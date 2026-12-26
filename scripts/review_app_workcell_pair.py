@@ -5,10 +5,11 @@ import json
 from pathlib import Path
 
 from scripts.compare_complex_bore_return import compare
+from scripts.compare_complex_tilt_return import compare as compare_tilt
 from scripts.plan_app_workcell_pair import CASES, plan
 
 
-def review(receipts, outputs):
+def review(receipts, outputs, include_tilt=False):
     validation = plan(receipts)
     if any(validation["declared_status"][name] != "completed" for name in CASES):
         raise ValueError("Two completed manual receipts are required")
@@ -27,12 +28,16 @@ def review(receipts, outputs):
                           unresolved_nodes=result["unresolved_nodes"],
                           changed_decisions=result["changed_decisions"],
                           maximum_absolute_delta_um=result["maximum_absolute_delta_um"]))
+        if include_tilt:
+            tilt = compare_tilt(name, outputs[name])
+            cases[-1]["tilt"] = dict(unresolved_sections=tilt["unresolved_sections"],
+                                     summaries=tilt["summaries"])
     return dict(schema="daedalus.app_workcell_pair_review.v1",
                 build=by_source[CASES[0]]["build"],
                 settings_sha256=by_source[CASES[0]]["settings_sha256"],
                 cases=cases, service_provenance_verified=False,
                 scope="Local comparison of supplied returns to each source at sampled mid-plane "
-                      "pin offsets. Receipt claims are not independently authenticated. "
+                      "pin offsets and, when requested, sampled tilt. Receipt claims are not independently authenticated. "
                       "No full-depth fit, GPU performance or causal effect is established.")
 
 
@@ -41,8 +46,9 @@ if __name__ == "__main__":
     parser.add_argument("receipts", type=Path)
     parser.add_argument("baseline", type=Path)
     parser.add_argument("high_detail", type=Path)
+    parser.add_argument("--tilt", action="store_true")
     args = parser.parse_args()
     print(json.dumps(review(json.loads(args.receipts.read_text()),
                             dict(zip(CASES, (args.baseline.read_bytes(),
-                                             args.high_detail.read_bytes()), strict=True))),
+                                             args.high_detail.read_bytes()), strict=True)), args.tilt),
                      indent=2, allow_nan=False))

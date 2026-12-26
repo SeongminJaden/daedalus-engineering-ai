@@ -19,12 +19,15 @@ class PairReviewTest(unittest.TestCase):
         ]
 
     def test_identity_controls(self):
-        result = review(self.receipts, self.outputs)
+        result = review(self.receipts, self.outputs, include_tilt=True)
         self.assertFalse(result["service_provenance_verified"])
         for case in result["cases"]:
             self.assertEqual(case["unresolved_nodes"], [])
             self.assertEqual(case["changed_decisions"], 0)
             self.assertAlmostEqual(case["maximum_absolute_delta_um"], 0)
+            self.assertEqual(case["tilt"]["unresolved_sections"], [])
+            self.assertTrue(all(r["changed_bound_sign"] == 0 and r["maximum_absolute_delta_um"] == 0
+                                for r in case["tilt"]["summaries"]))
 
     def test_reject_mismatched_output_and_settings(self):
         outputs = dict(self.outputs)

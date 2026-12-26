@@ -2246,3 +2246,15 @@ GPU measurement, or cloud charge.
 ```sh
 .venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb
 ```
+
+### Optional angular review
+
+The paired local review accepts `--tilt` to compare each returned mesh
+against its own source across five planes and sampled tilt directions.
+It retains unresolved sections and changed bound signs. Identity controls
+and a shifted synthetic control are tested locally. No APP execution or
+GPU measurement is implied.
+
+```sh
+.venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --tilt
+```

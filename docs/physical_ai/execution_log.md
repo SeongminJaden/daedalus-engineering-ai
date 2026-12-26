@@ -23181,3 +23181,17 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Five focused tests passed. Guide unchanged, organizer search empty and WEB
   signed out. APP approval and live balance remain unverified. No upload,
   debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Two-fixture horizon and angular return controls
+
+- [Two-fixture decision](two-fixture-horizons.md) selects 4.1 mm for the
+  first mark on both fixtures at 95 kPa. At an illustrative 97 kPa cap
+  mass-first selects 4.0 mm. Neither cap resolves the full route.
+  Report SHA-256 `1f118277b828da9325ffb3d6087a60da93c1e700ee9810f8730bd3f22c48dbae`.
+- [Angular return control](complex-tilt-return-control-v1.json) detects
+  changed bound signs at 0.15° in two directions and retains five unresolved
+  sections. This is synthetic, with no WEB output measured.
+- APP paired review now optionally includes the angular comparison.
+  Eight focused tests passed. Guide unchanged, organizer search empty and
+  WEB signed out. No upload, debit, cloud action or APP run occurred.
+  Live balance and APP approval remain unverified.

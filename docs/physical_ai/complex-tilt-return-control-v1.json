@@ -1,0 +1,158 @@
+{
+  "synthetic": true,
+  "schema": "daedalus.complex_tilt_return.v1",
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "candidate_sha256": "9f52bbf5fa946f52003569a1b84f6d174fc9945c8e845a096689399b592c09da",
+  "unresolved_sections": [
+    {
+      "node": "bushing-0-1",
+      "fraction": 0.1
+    },
+    {
+      "node": "bushing-0-1",
+      "fraction": 0.3
+    },
+    {
+      "node": "bushing-0-1",
+      "fraction": 0.5
+    },
+    {
+      "node": "bushing-0-1",
+      "fraction": 0.7
+    },
+    {
+      "node": "bushing-0-1",
+      "fraction": 0.9
+    }
+  ],
+  "summaries": [
+    {
+      "tilt_deg": 0.0,
+      "azimuth_deg": 0.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.973987842942993,
+      "changed_witness": null
+    },
+    {
+      "tilt_deg": 0.05,
+      "azimuth_deg": 0.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.999906010825714,
+      "changed_witness": null
+    },
+    {
+      "tilt_deg": 0.05,
+      "azimuth_deg": 90.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.973987842942991,
+      "changed_witness": null
+    },
+    {
+      "tilt_deg": 0.05,
+      "azimuth_deg": 180.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.999906010825714,
+      "changed_witness": null
+    },
+    {
+      "tilt_deg": 0.05,
+      "azimuth_deg": 270.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.973987842942991,
+      "changed_witness": null
+    },
+    {
+      "tilt_deg": 0.1,
+      "azimuth_deg": 0.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.999906010825714,
+      "changed_witness": null
+    },
+    {
+      "tilt_deg": 0.1,
+      "azimuth_deg": 90.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.973987842942991,
+      "changed_witness": null
+    },
+    {
+      "tilt_deg": 0.1,
+      "azimuth_deg": 180.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.999906010825714,
+      "changed_witness": null
+    },
+    {
+      "tilt_deg": 0.1,
+      "azimuth_deg": 270.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.973987842942991,
+      "changed_witness": null
+    },
+    {
+      "tilt_deg": 0.15,
+      "azimuth_deg": 0.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 1,
+      "maximum_absolute_delta_um": 4.999906010825715,
+      "changed_witness": {
+        "node": "bushing-0-0",
+        "fraction": 0.7,
+        "source_um": -1.6896150119346394,
+        "supplied_um": 3.310290880711303
+      }
+    },
+    {
+      "tilt_deg": 0.15,
+      "azimuth_deg": 90.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.973987842942993,
+      "changed_witness": null
+    },
+    {
+      "tilt_deg": 0.15,
+      "azimuth_deg": 180.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 1,
+      "maximum_absolute_delta_um": 4.999906010825715,
+      "changed_witness": {
+        "node": "bushing-0-0",
+        "fraction": 0.3,
+        "source_um": -1.6896150119346394,
+        "supplied_um": 3.310290880711303
+      }
+    },
+    {
+      "tilt_deg": 0.15,
+      "azimuth_deg": 270.0,
+      "samples": 175,
+      "unresolved": 5,
+      "changed_bound_sign": 0,
+      "maximum_absolute_delta_um": 4.973987842942993,
+      "changed_witness": null
+    }
+  ],
+  "scope": "Fixed source axes and sampled planes with circumscribed tilted-pin sections. Nonpositive bounds are inconclusive. No continuous fit, contact or service provenance is established."
+}

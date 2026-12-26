@@ -6322,3 +6322,7 @@ The [independent 4.0 mm comparator](reed-switch-paired-design.md) passes the fir
 ### Design choice by task horizon
 
 The [paired consumer](reed-horizon-choice.md) selects 4.0 mm for the first mark at the registered cap and abstains on the complete route. A tighter illustrative cap changes the prefix choice to 4.1 mm.
+
+### Two-fixture design choice
+
+The [paired decision](two-fixture-horizons.md) selects 4.1 mm for the first mark across both fixtures at 95 kPa. Both full-route outcomes remain incomplete.

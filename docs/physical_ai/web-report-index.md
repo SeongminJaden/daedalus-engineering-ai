@@ -1723,3 +1723,13 @@ in 001 and 5.49 µm in 002. At 0.1° both sources have nonpositive bounds
 at 72 of 180 samples per direction. A nonpositive conservative bound is
 inconclusive, not a measured collision. No WEB output or continuous insertion
 was evaluated. Reproduce with `.venv/bin/python -m scripts.screen_complex_workcell_tilt`.
+
+### Angular return comparison
+
+The [synthetic return control](complex-tilt-return-control-v1.json) shifts one
+bushing by 5 µm and renames another. The screen leaves five sections
+unresolved and detects a changed conservative bound sign at 0.15° for two
+directions. A changed bound is a diagnostic, not proof of collision.
+No WEB output was measured. The same source-relative screen can be applied
+to one authorized returned GLB using
+`.venv/bin/python -m scripts.compare_complex_tilt_return SOURCE_NAME RETURN.glb`.
