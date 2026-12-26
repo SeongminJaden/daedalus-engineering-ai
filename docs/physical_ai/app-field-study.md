@@ -2045,3 +2045,12 @@ The [time-skew screen](app-stereo-time-skew-v1.json) moves the synthetic workpie
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_time_skew
 ```
+
+
+### Velocity estimate sensitivity
+
+The [velocity-error screen](app-stereo-velocity-error-v1.json) tests estimated motion compensation at ±20 ms exposure skew. At the sampled ±25% velocity errors, all four axis/skew cases pass the illustrative limits, with up to 1.631 mm center error. At ±50%, none pass and the maximum center error reaches 3.262 mm. This noise-free synthetic study does not establish estimator accuracy or APP behavior.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_velocity_error
+```

@@ -22902,3 +22902,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB containment](web-bank-containment-v1.json) clears 72 initial pin-to-bushing pairs under the closed-surface assumptions. Other solids and contact are unassessed.
 - [APP timing](app-stereo-time-skew-v1.json) finds a 10 ms lateral skew causes about 3.2 mm center bias at 0.2 m/s. The exact-velocity oracle removes the bias. These are synthetic controls.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Corrected route transfer and scene-wide controls
+
+- The [corrected route](stepped-corrected-route.md) passes both keyed approach legs and the governing stepped datum from the 3.9 mm plant’s own release. The datum reaches 0.286 mm error, 3.672 N·m peak requested torque and 89.081 kPa peak modeled stress without clipping. The other datums remain unassessed. Archive SHA-256 `c928da7964b0abd6db3014c7931996d40241f5a516352dbceea4a6016a004519`.
+- [WEB scene containment](web-bank-scene-containment-v1.json) finds 290 initially disjoint pin-to-static bounding boxes and a disjoint pin pair. The exporter binds this result to the candidate. Contact remains unassessed.
+- [APP velocity sensitivity](app-stereo-velocity-error-v1.json) passes the sampled ±25% errors and fails ±50% at ±20 ms skew in the synthetic screen.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

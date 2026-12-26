@@ -1509,3 +1509,12 @@ The [containment screen](web-bank-containment-v1.json) checks 72 initial pin-to-
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bank_containment
 ```
+
+
+### Scene-wide initial containment
+
+The [scene audit](web-bank-scene-containment-v1.json) covers both pins against all 145 static mesh nodes and the pin pair. All 290 initial pin-to-static pairs and the pin pair have disjoint bounding boxes. The separately verified positive swept surface bounds exclude later crossings under the registered linear motion. The exporter now binds the scene report to the candidate hash and rejects incomplete or unresolved results. Self-intersection and contact remain unassessed.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bank_scene_containment
+```

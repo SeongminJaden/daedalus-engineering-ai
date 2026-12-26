@@ -127,6 +127,24 @@ def local_checks(candidate_sha256, source_sha256):
                 minimum_swept_lower_bound_mm=fine["minimum_lower_bound_mm"])
 
 
+def scene_checks(candidate_sha256, source_sha256):
+    path = Path(__file__).resolve().parents[1] / "docs/physical_ai/web-bank-scene-containment-v1.json"
+    raw = path.read_bytes()
+    report = json.loads(raw)
+    if (report["candidate_sha256"] != candidate_sha256 or report["source_sha256"] != source_sha256
+            or report["pin_pair_initial"] not in ("clear", "aabb_disjoint")):
+        raise ValueError("Scene containment identity or pin-pair check failed")
+    rows = report["pairs"]
+    keys = {(r["pin"], r["static"]) for r in rows}
+    pins = {p for p, _ in keys}
+    nodes = {n for _, n in keys}
+    if (pins != {"pin-00-0", "pin-01-0"} or len(nodes) != report["static_nodes"]
+            or len(rows) != len(pins)*len(nodes) or len(keys) != len(rows)
+            or any(r["status"] not in ("clear", "aabb_disjoint") for r in rows)):
+        raise ValueError("Incomplete or unresolved scene containment")
+    return dict(scene_containment_report_sha256=hashlib.sha256(raw).hexdigest(), checked_pairs=len(rows))
+
+
 def export_selected(directory):
     decision = audit()
     count = decision["selected_count"]
@@ -138,6 +156,7 @@ def export_selected(directory):
     if choose.export.spacing.digest(blob) != row["sha256"]:
         raise ValueError("Selected bank changed")
     checks = local_checks(row["sha256"], decision["source_sha256"])
+    checks.update(scene_checks(row["sha256"], decision["source_sha256"]))
     directory = Path(directory)
     glb, manifest = directory / "bushing-bank.glb", directory / "bank-manifest.json"
     if glb.exists() or manifest.exists():

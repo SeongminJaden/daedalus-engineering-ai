@@ -6160,3 +6160,8 @@ The [hold-duration comparison](stepped-thin-hold-choice.md) blocks the 3.9 mm ar
 ### Wall-specific gravity correction
 
 The [wall-specific gravity correction](stepped-gravity-correction.md) releases the 3.9 mm simulated arm at 2.5 s with 0.000888 rad maximum joint error. The frozen controller fails at 0.016692 rad. The downstream mark remains unassessed.
+
+
+### Gravity-corrected route transfer
+
+The [corrected route](stepped-corrected-route.md) carries the independently commissioned 3.9 mm plant through both keyed approach legs and the governing stepped datum. The simulated datum reaches 0.286 mm error and 89.081 kPa peak stress. Two other stepped datums and hardware remain untested.

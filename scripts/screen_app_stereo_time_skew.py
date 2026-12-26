@@ -12,11 +12,14 @@ SKEWS_S = (-.04, -.02, -.01, -.005, 0., .005, .01, .02, .04)
 VELOCITIES = {"lateral": (.2, 0., 0.), "longitudinal": (0., .2, 0.)}
 
 
-def evaluate(blob, cams, velocity, skew):
+def evaluate(blob, cams, velocity, skew, correction_velocity=None):
     blockers, workpiece = visibility.geometry(blob)
     velocity = np.asarray(velocity, float)
     if velocity.shape != (3,) or not np.isfinite(velocity).all() or not np.isfinite(skew):
         raise ValueError("Invalid motion")
+    correction = velocity if correction_velocity is None else np.asarray(correction_velocity, float)
+    if correction.shape != (3,) or not np.isfinite(correction).all():
+        raise ValueError("Invalid correction velocity")
     times = (0., skew, 0.)
     eyes = [-np.asarray(c["R"]).T @ np.asarray(c["t"]) for c in cams]
     points, pixels = [], []
@@ -35,7 +38,7 @@ def evaluate(blob, cams, velocity, skew):
 
     def fit(compensate):
         # Express each moving point's projection in the reference-time world frame.
-        effective = [dict(c, t=(np.asarray(c["t"]) + np.asarray(c["R"]) @ (velocity*t)).tolist())
+        effective = [dict(c, t=(np.asarray(c["t"]) + np.asarray(c["R"]) @ (correction*t)).tolist())
                      for c, t in zip(cams[:2], times[:2], strict=True)] if compensate else cams[:2]
         observed = [stereo.camera.triangulate(effective, uv[:2]) for uv in pixels]
         rotation, translation = pose.rigid_fit(points, observed)
@@ -46,8 +49,9 @@ def evaluate(blob, cams, velocity, skew):
         return dict(center_mm=float(np.linalg.norm(center-visibility.CENTER)*1000),
                     rotation_deg=float(angle), heldout_px=float(heldout))
     try:
+        label = "known_velocity_oracle" if correction_velocity is None else "estimated_velocity"
         return dict(status="measured", landmarks=len(points), uncompensated=fit(False),
-                    known_velocity_oracle=fit(True))
+                    **{label: fit(True)})
     except ValueError as exc:
         return dict(status="unresolved", landmarks=len(points), reason=str(exc))
 

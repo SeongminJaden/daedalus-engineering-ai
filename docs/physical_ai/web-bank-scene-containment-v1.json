@@ -1,0 +1,1475 @@
+{
+  "schema": "daedalus.web_bank_scene_containment.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "candidate_sha256": "0e3a7118b2d5f660a1ae3fdad76e660f7c380c87dc0ab7859da41b0946a2f4c0",
+  "surface_checks": {
+    "camera_report_sha256": "32f690c50bcc023cce2631f8e28ef00b9d7e699b356c1684340730d96947d050",
+    "sweep_report_sha256": "23fa077b167fe4f9bc3510ba22cf25114205c85d4d27543881c1ec0b9d4f281c",
+    "motion_topology_report_sha256": "49eab3d999509b75f2b7ab302e3526329b66ca518145fa039d9dd6b83641a200",
+    "pin_pair_lower_bound_mm": 34.57692343311374,
+    "lost_visible_rays": 0,
+    "max_visible_depth_error_mm": 0.09279813320674235,
+    "minimum_swept_lower_bound_mm": 0.12499894691461325
+  },
+  "static_nodes": 145,
+  "counts": {
+    "aabb_disjoint": 290,
+    "clear": 0,
+    "contained": 0,
+    "unresolved": 0
+  },
+  "pin_pair_initial": "aabb_disjoint",
+  "pairs": [
+    {
+      "pin": "pin-00-0",
+      "static": "bench",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bench",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bin-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bin-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bin-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bin-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bin-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bin-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bin-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bin-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-0-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-0-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-0-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-0-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-0-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-0-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-0-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-0-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-0-4",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-0-4",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-0-5",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-0-5",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-0-6",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-0-6",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-0-7",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-0-7",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-0-8",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-0-8",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-1-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-1-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-1-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-1-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-1-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-1-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-1-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-1-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-1-4",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-1-4",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-1-5",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-1-5",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-1-6",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-1-6",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-1-7",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-1-7",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-1-8",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-1-8",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-2-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-2-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-2-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-2-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-2-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-2-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-2-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-2-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-2-4",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-2-4",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-2-5",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-2-5",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-2-6",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-2-6",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-2-7",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-2-7",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-2-8",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-2-8",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-3-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-3-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-3-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-3-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-3-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-3-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-3-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-3-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-3-4",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-3-4",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-3-5",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-3-5",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-3-6",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-3-6",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-3-7",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-3-7",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "bushing-3-8",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "bushing-3-8",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "cable-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "cable-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "cable-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "cable-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "cable-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "cable-2",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "cable-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "cable-3",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "cable-4",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "cable-4",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "cable-5",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "cable-5",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "cable-6",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "cable-6",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "cable-7",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "cable-7",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "leg-0-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "leg-0-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "leg-0-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "leg-0-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "leg-1-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "leg-1-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "leg-1-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "leg-1-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-00-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-00-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-01-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-01-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-02-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-02-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-02-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-02-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-03-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-03-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-03-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-03-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-04-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-04-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-04-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-04-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-05-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-05-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-05-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-05-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-06-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-06-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-06-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-06-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-07-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-07-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-07-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-07-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-08-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-08-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-08-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-08-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-09-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-09-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-09-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-09-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-10-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-10-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-10-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-10-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-11-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-11-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-11-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-11-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-12-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-12-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-12-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-12-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-13-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-13-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-13-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-13-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-14-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-14-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-14-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-14-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-15-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-15-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-15-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-15-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-16-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-16-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-16-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-16-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-17-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-17-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-17-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-17-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-18-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-18-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-18-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-18-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-19-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-19-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-19-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-19-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-20-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-20-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-20-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-20-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-21-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-21-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-21-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-21-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-22-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-22-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-22-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-22-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-23-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-23-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "pin-23-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "pin-23-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "plate",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "plate",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rail-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rail-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rail-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rail-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-x-0-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-x-0-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-x-0-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-x-0-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-x-1-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-x-1-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-x-1-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-x-1-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-x-2-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-x-2-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-x-2-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-x-2-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-x-3-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-x-3-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-x-3-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-x-3-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-z-0-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-z-0-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-z-0-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-z-0-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-z-1-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-z-1-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-z-1-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-z-1-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-z-2-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-z-2-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-z-2-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-z-2-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-z-3-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-z-3-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "rim-z-3-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "rim-z-3-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-00",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-00",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-01",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-01",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-02",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-02",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-03",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-03",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-04",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-04",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-05",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-05",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-06",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-06",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-07",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-07",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-08",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-08",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-09",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-09",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-10",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-10",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-11",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-11",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-12",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-12",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-13",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-13",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-14",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-14",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-15",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-15",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-16",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-16",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-17",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-17",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-18",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-18",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-19",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-19",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-20",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-20",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-21",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-21",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-22",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-22",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "roller-23",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "roller-23",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "tag17",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "tag17",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "terminal-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "terminal-0",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-00-0",
+      "static": "terminal-1",
+      "status": "aabb_disjoint"
+    },
+    {
+      "pin": "pin-01-0",
+      "static": "terminal-1",
+      "status": "aabb_disjoint"
+    }
+  ],
+  "scope": "Initial pin versus static mesh and pin-pair containment. AABB-disjoint pairs need no solid test. Overlapping bounds require closed consistent surfaces and unambiguous ray parity. Positive sweep bounds exclude later surface crossings. Self-intersection, contacts and other moving objects remain unassessed."
+}
