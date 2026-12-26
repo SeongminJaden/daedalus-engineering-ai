@@ -2528,3 +2528,9 @@ strict preflight or establish a service result.
 [An idealized camera study](gate-tag-camera.md) compares source and candidate
 tag appearance at 100, 50 and 25 pixels per side. UV damage persists at all
 three distances. No detector or service output was measured.
+
+### Gate hinge placement
+
+[Local hinge controls](gate-hinge.md) distinguish a detached gate from a
+jointly shifted gate and pivot. Both fail full-scene preflight. No service
+return or APP run was obtained.

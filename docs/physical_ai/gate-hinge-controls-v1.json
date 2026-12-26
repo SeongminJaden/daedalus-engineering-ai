@@ -1,0 +1,52 @@
+{
+  "schema": "daedalus.gate_hinge_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.gate_hinge_screen.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "status": "measured",
+    "axis_face_margins_mm": [
+      12.500000186264515,
+      49.99999865889554,
+      12.500000186264515
+    ],
+    "axis_inside_pivot_bounds": true,
+    "placement_error_mm": 0.0,
+    "placement_tolerance_mm": 0.1,
+    "passes": true,
+    "scope": "Gate origin and world-axis pivot bounds only. Bounds overlap is necessary for this proxy, not proof of a working bearing or contact."
+  },
+  "detached": {
+    "schema": "daedalus.gate_hinge_screen.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "b420301a488c5f6c4c6870c63b32296f9b3e9c5cc91cda6a8d2f01631e370fb8",
+    "status": "measured",
+    "axis_face_margins_mm": [
+      -17.499999813735513,
+      49.99999865889554,
+      12.500000186264515
+    ],
+    "axis_inside_pivot_bounds": false,
+    "placement_error_mm": 30.00000000000003,
+    "placement_tolerance_mm": 0.1,
+    "passes": false,
+    "scope": "Gate origin and world-axis pivot bounds only. Bounds overlap is necessary for this proxy, not proof of a working bearing or contact."
+  },
+  "shifted_assembly": {
+    "schema": "daedalus.gate_hinge_screen.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "35d3dc6c7ad19e750f686de7072c9c5c20c8a636c74b520631962085714e34ea",
+    "status": "measured",
+    "axis_face_margins_mm": [
+      12.500000186264515,
+      49.99999865889554,
+      12.500000186264515
+    ],
+    "axis_inside_pivot_bounds": true,
+    "placement_error_mm": 30.00000000000003,
+    "placement_tolerance_mm": 0.1,
+    "passes": false,
+    "scope": "Gate origin and world-axis pivot bounds only. Bounds overlap is necessary for this proxy, not proof of a working bearing or contact."
+  }
+}

@@ -5,6 +5,7 @@ from scripts import compare_complex_workcell_connectivity as surfaces
 from scripts import review_workcell_gate_return as gate
 from scripts import screen_gate_task_return as task
 from scripts import review_gate_label_texture as texture
+from scripts import review_gate_hinge as hinge
 from scripts.audit_app_input_limits import inspect_glb
 from scripts.beta_input_index import web_sources
 from scripts.prepare_animated_slide import parse, encode
@@ -32,11 +33,12 @@ def measure(candidate, reference):
     comparison = surfaces.compare_rows(static_rows(reference), static_rows(actual))
     screen = task.measure(candidate)
     label = texture.measure(candidate)
+    joint = hinge.measure(candidate)
     unchanged = not any(comparison.values())
     return dict(output_sha256=gate.sha(candidate), static_nodes=len(static_rows(reference)),
                 static_comparison=comparison, static_scene_unchanged=unchanged,
-                task_status=screen["status"], task_blockers=screen["blockers"], texture=label,
-                local_preflight_passed=unchanged and screen["status"] == "screen_passed" and label["passes"])
+                task_status=screen["status"], task_blockers=screen["blockers"], texture=label, hinge=joint,
+                local_preflight_passed=unchanged and screen["status"] == "screen_passed" and label["passes"] and joint["passes"])
 
 
 def shifted_control():
@@ -56,13 +58,15 @@ def audit():
     history = web_sources()
     limits = inspect_glb(source)
     limits["image_dimensions"] = [list(d) for d in limits["image_dimensions"]]
-    return dict(schema="daedalus.gate_scene_preflight.v1", synthetic=True,
+    return dict(schema="daedalus.gate_scene_preflight.v2", synthetic=True,
                 source_sha256=gate.sha(source), source_bytes=len(source), input=limits,
                 archived_exact_jobs=sorted(job for job,sha in history.items() if sha == gate.sha(source)),
                 controls=dict(identity=measure(source,reference), delayed=measure(build("late"),reference),
                               shifted_plate=measure(shifted_control(),reference),
                               blank_texture=measure(texture.blank_control(),reference),
-                              shifted_uv=measure(texture.shifted_uv_control(),reference)),
+                              shifted_uv=measure(texture.shifted_uv_control(),reference),
+                              detached_hinge=measure(hinge.shifted_control(),reference),
+                              shifted_hinge_assembly=measure(hinge.shifted_control(True),reference)),
                 live_jobs_verified=False, live_quote=None, live_balance_verified=False,
                 submission_authorized=False,
                 scope="Local source controls and quantized static triangle fingerprints. "

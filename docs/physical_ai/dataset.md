@@ -3396,3 +3396,9 @@ outcomes are available.
 [The coverage decision](coverage-section-choice.md) requires successful,
 allowed traces for every requested mark. Neither section qualifies for the
 complete roster, which includes policy abstentions.
+
+### Budgeted design transfer
+
+[The section consumer](coverage-budget-transfer.md) seals a guide-rail
+decision before scoring separate fixtures. Missing physical outcomes remain
+unknown and cannot qualify a section.

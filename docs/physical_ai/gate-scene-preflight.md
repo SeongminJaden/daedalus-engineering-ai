@@ -15,13 +15,17 @@ pairs and material factors are checked separately.
 | Plate shifted 10 mm | Plate changed | Pass | Fail |
 | Blank tag texture | Unchanged | Pass | Fail |
 | Shifted tag UV | Unchanged | Pass | Fail |
+| Gate detached from pivot | Unchanged | Pass | Fail |
+| Gate and pivot shifted together | Unchanged | Pass | Fail |
 
-The [report](gate-scene-preflight-v1.json) records source identity, input
+The [report](gate-scene-preflight-v2.json) records source identity, input
 limits and archived exact-match lookup. The blank control has 137.7 mean RGB error and 255 maximum 16 × 16 patch
 MAE. The UV control preserves the image while changing the position/UV pairs.
 The tag screen uses a maximum patch MAE of 12 and exact quantized UV pairing.
-It does not measure rendered legibility or lighting. Remeshing can change fingerprints
-without changing the intended surface. Winding, materials and continuous
+The [hinge screen](gate-hinge.md) also checks pivot bounds and station placement.
+A detached gate and a jointly shifted gate and pivot both fail preflight.
+These checks do not measure rendered legibility or lighting. Remeshing can change fingerprints
+without changing the intended surface. Winding, other materials and continuous
 collision are outside this screen. A changed fingerprint requires review.
 
 The scene is a candidate for future manual testing. The archived lookup

@@ -1,0 +1,375 @@
+{
+  "schema": "daedalus.gate_scene_preflight.v2",
+  "synthetic": true,
+  "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+  "source_bytes": 3348936,
+  "input": {
+    "triangles": 499194,
+    "texture_pixels": 25600,
+    "image_dimensions": [
+      [
+        160,
+        160
+      ]
+    ],
+    "texture_count": 1,
+    "scene_nodes": 151,
+    "below_reference_limits": true
+  },
+  "archived_exact_jobs": [],
+  "controls": {
+    "identity": {
+      "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "static_nodes": 147,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "static_scene_unchanged": true,
+      "task_status": "screen_passed",
+      "task_blockers": [],
+      "texture": {
+        "schema": "daedalus.gate_label_texture.v1",
+        "status": "measured",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "node": "tag17",
+        "dimensions": [
+          160,
+          160
+        ],
+        "uv_pairs_unchanged": true,
+        "material_factor_unchanged": true,
+        "mean_rgb_error": 0.0,
+        "max_patch_mae": 0.0,
+        "patch_mae_limit": 12.0,
+        "changed_pixels": 0,
+        "passes": true,
+        "scope": "Decoded base-color RGB and position/UV pairs for one tag. No lighting, rendered visibility, filtering or other material channels are assessed."
+      },
+      "hinge": {
+        "schema": "daedalus.gate_hinge_screen.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "status": "measured",
+        "axis_face_margins_mm": [
+          12.500000186264515,
+          49.99999865889554,
+          12.500000186264515
+        ],
+        "axis_inside_pivot_bounds": true,
+        "placement_error_mm": 0.0,
+        "placement_tolerance_mm": 0.1,
+        "passes": true,
+        "scope": "Gate origin and world-axis pivot bounds only. Bounds overlap is necessary for this proxy, not proof of a working bearing or contact."
+      },
+      "local_preflight_passed": true
+    },
+    "delayed": {
+      "output_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+      "static_nodes": 147,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "static_scene_unchanged": true,
+      "task_status": "screen_failed",
+      "task_blockers": [
+        "sampled_gate_overlap",
+        "raised_view_new_occlusion"
+      ],
+      "texture": {
+        "schema": "daedalus.gate_label_texture.v1",
+        "status": "measured",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+        "node": "tag17",
+        "dimensions": [
+          160,
+          160
+        ],
+        "uv_pairs_unchanged": true,
+        "material_factor_unchanged": true,
+        "mean_rgb_error": 0.0,
+        "max_patch_mae": 0.0,
+        "patch_mae_limit": 12.0,
+        "changed_pixels": 0,
+        "passes": true,
+        "scope": "Decoded base-color RGB and position/UV pairs for one tag. No lighting, rendered visibility, filtering or other material channels are assessed."
+      },
+      "hinge": {
+        "schema": "daedalus.gate_hinge_screen.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+        "status": "measured",
+        "axis_face_margins_mm": [
+          12.500000186264515,
+          49.99999865889554,
+          12.500000186264515
+        ],
+        "axis_inside_pivot_bounds": true,
+        "placement_error_mm": 0.0,
+        "placement_tolerance_mm": 0.1,
+        "passes": true,
+        "scope": "Gate origin and world-axis pivot bounds only. Bounds overlap is necessary for this proxy, not proof of a working bearing or contact."
+      },
+      "local_preflight_passed": false
+    },
+    "shifted_plate": {
+      "output_sha256": "f01074b7736cbb174381db5cede716427c8d4ef544e117cde4791539f420ff2b",
+      "static_nodes": 147,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [
+          "plate"
+        ],
+        "changed_bushing_topology": {}
+      },
+      "static_scene_unchanged": false,
+      "task_status": "screen_passed",
+      "task_blockers": [],
+      "texture": {
+        "schema": "daedalus.gate_label_texture.v1",
+        "status": "measured",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "f01074b7736cbb174381db5cede716427c8d4ef544e117cde4791539f420ff2b",
+        "node": "tag17",
+        "dimensions": [
+          160,
+          160
+        ],
+        "uv_pairs_unchanged": true,
+        "material_factor_unchanged": true,
+        "mean_rgb_error": 0.0,
+        "max_patch_mae": 0.0,
+        "patch_mae_limit": 12.0,
+        "changed_pixels": 0,
+        "passes": true,
+        "scope": "Decoded base-color RGB and position/UV pairs for one tag. No lighting, rendered visibility, filtering or other material channels are assessed."
+      },
+      "hinge": {
+        "schema": "daedalus.gate_hinge_screen.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "f01074b7736cbb174381db5cede716427c8d4ef544e117cde4791539f420ff2b",
+        "status": "measured",
+        "axis_face_margins_mm": [
+          12.500000186264515,
+          49.99999865889554,
+          12.500000186264515
+        ],
+        "axis_inside_pivot_bounds": true,
+        "placement_error_mm": 0.0,
+        "placement_tolerance_mm": 0.1,
+        "passes": true,
+        "scope": "Gate origin and world-axis pivot bounds only. Bounds overlap is necessary for this proxy, not proof of a working bearing or contact."
+      },
+      "local_preflight_passed": false
+    },
+    "blank_texture": {
+      "output_sha256": "594920706c91a3e62f8b31b7f656d07e3a267efacf845fbf5c807bdfd27ca8ab",
+      "static_nodes": 147,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "static_scene_unchanged": true,
+      "task_status": "screen_passed",
+      "task_blockers": [],
+      "texture": {
+        "schema": "daedalus.gate_label_texture.v1",
+        "status": "measured",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "594920706c91a3e62f8b31b7f656d07e3a267efacf845fbf5c807bdfd27ca8ab",
+        "node": "tag17",
+        "dimensions": [
+          160,
+          160
+        ],
+        "uv_pairs_unchanged": true,
+        "material_factor_unchanged": true,
+        "mean_rgb_error": 137.7,
+        "max_patch_mae": 255.0,
+        "patch_mae_limit": 12.0,
+        "changed_pixels": 13824,
+        "passes": false,
+        "scope": "Decoded base-color RGB and position/UV pairs for one tag. No lighting, rendered visibility, filtering or other material channels are assessed."
+      },
+      "hinge": {
+        "schema": "daedalus.gate_hinge_screen.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "594920706c91a3e62f8b31b7f656d07e3a267efacf845fbf5c807bdfd27ca8ab",
+        "status": "measured",
+        "axis_face_margins_mm": [
+          12.500000186264515,
+          49.99999865889554,
+          12.500000186264515
+        ],
+        "axis_inside_pivot_bounds": true,
+        "placement_error_mm": 0.0,
+        "placement_tolerance_mm": 0.1,
+        "passes": true,
+        "scope": "Gate origin and world-axis pivot bounds only. Bounds overlap is necessary for this proxy, not proof of a working bearing or contact."
+      },
+      "local_preflight_passed": false
+    },
+    "shifted_uv": {
+      "output_sha256": "fd9ee0a69a43d0ca55ad78b1224302dcc2a2e78ee5bbc0755320a253f883badf",
+      "static_nodes": 147,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "static_scene_unchanged": true,
+      "task_status": "screen_passed",
+      "task_blockers": [],
+      "texture": {
+        "schema": "daedalus.gate_label_texture.v1",
+        "status": "measured",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "fd9ee0a69a43d0ca55ad78b1224302dcc2a2e78ee5bbc0755320a253f883badf",
+        "node": "tag17",
+        "dimensions": [
+          160,
+          160
+        ],
+        "uv_pairs_unchanged": false,
+        "material_factor_unchanged": true,
+        "mean_rgb_error": 0.0,
+        "max_patch_mae": 0.0,
+        "patch_mae_limit": 12.0,
+        "changed_pixels": 0,
+        "passes": false,
+        "scope": "Decoded base-color RGB and position/UV pairs for one tag. No lighting, rendered visibility, filtering or other material channels are assessed."
+      },
+      "hinge": {
+        "schema": "daedalus.gate_hinge_screen.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "fd9ee0a69a43d0ca55ad78b1224302dcc2a2e78ee5bbc0755320a253f883badf",
+        "status": "measured",
+        "axis_face_margins_mm": [
+          12.500000186264515,
+          49.99999865889554,
+          12.500000186264515
+        ],
+        "axis_inside_pivot_bounds": true,
+        "placement_error_mm": 0.0,
+        "placement_tolerance_mm": 0.1,
+        "passes": true,
+        "scope": "Gate origin and world-axis pivot bounds only. Bounds overlap is necessary for this proxy, not proof of a working bearing or contact."
+      },
+      "local_preflight_passed": false
+    },
+    "detached_hinge": {
+      "output_sha256": "b420301a488c5f6c4c6870c63b32296f9b3e9c5cc91cda6a8d2f01631e370fb8",
+      "static_nodes": 147,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "static_scene_unchanged": true,
+      "task_status": "screen_passed",
+      "task_blockers": [],
+      "texture": {
+        "schema": "daedalus.gate_label_texture.v1",
+        "status": "measured",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "b420301a488c5f6c4c6870c63b32296f9b3e9c5cc91cda6a8d2f01631e370fb8",
+        "node": "tag17",
+        "dimensions": [
+          160,
+          160
+        ],
+        "uv_pairs_unchanged": true,
+        "material_factor_unchanged": true,
+        "mean_rgb_error": 0.0,
+        "max_patch_mae": 0.0,
+        "patch_mae_limit": 12.0,
+        "changed_pixels": 0,
+        "passes": true,
+        "scope": "Decoded base-color RGB and position/UV pairs for one tag. No lighting, rendered visibility, filtering or other material channels are assessed."
+      },
+      "hinge": {
+        "schema": "daedalus.gate_hinge_screen.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "b420301a488c5f6c4c6870c63b32296f9b3e9c5cc91cda6a8d2f01631e370fb8",
+        "status": "measured",
+        "axis_face_margins_mm": [
+          -17.499999813735513,
+          49.99999865889554,
+          12.500000186264515
+        ],
+        "axis_inside_pivot_bounds": false,
+        "placement_error_mm": 30.00000000000003,
+        "placement_tolerance_mm": 0.1,
+        "passes": false,
+        "scope": "Gate origin and world-axis pivot bounds only. Bounds overlap is necessary for this proxy, not proof of a working bearing or contact."
+      },
+      "local_preflight_passed": false
+    },
+    "shifted_hinge_assembly": {
+      "output_sha256": "35d3dc6c7ad19e750f686de7072c9c5c20c8a636c74b520631962085714e34ea",
+      "static_nodes": 147,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "static_scene_unchanged": true,
+      "task_status": "screen_passed",
+      "task_blockers": [],
+      "texture": {
+        "schema": "daedalus.gate_label_texture.v1",
+        "status": "measured",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "35d3dc6c7ad19e750f686de7072c9c5c20c8a636c74b520631962085714e34ea",
+        "node": "tag17",
+        "dimensions": [
+          160,
+          160
+        ],
+        "uv_pairs_unchanged": true,
+        "material_factor_unchanged": true,
+        "mean_rgb_error": 0.0,
+        "max_patch_mae": 0.0,
+        "patch_mae_limit": 12.0,
+        "changed_pixels": 0,
+        "passes": true,
+        "scope": "Decoded base-color RGB and position/UV pairs for one tag. No lighting, rendered visibility, filtering or other material channels are assessed."
+      },
+      "hinge": {
+        "schema": "daedalus.gate_hinge_screen.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "35d3dc6c7ad19e750f686de7072c9c5c20c8a636c74b520631962085714e34ea",
+        "status": "measured",
+        "axis_face_margins_mm": [
+          12.500000186264515,
+          49.99999865889554,
+          12.500000186264515
+        ],
+        "axis_inside_pivot_bounds": true,
+        "placement_error_mm": 30.00000000000003,
+        "placement_tolerance_mm": 0.1,
+        "passes": false,
+        "scope": "Gate origin and world-axis pivot bounds only. Bounds overlap is necessary for this proxy, not proof of a working bearing or contact."
+      },
+      "local_preflight_passed": false
+    }
+  },
+  "live_jobs_verified": false,
+  "live_quote": null,
+  "live_balance_verified": false,
+  "submission_authorized": false,
+  "scope": "Local source controls and quantized static triangle fingerprints. Remeshing can change fingerprints without damage. No service run, GPU fit or cost is measured."
+}

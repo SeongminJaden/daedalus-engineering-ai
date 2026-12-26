@@ -3281,3 +3281,10 @@ benign subdivision from texture and UV damage in local controls.
 
 [Task coverage](docs/physical_ai/coverage-section-choice.md) changes the
 minimum-mass section choice. Neither arm qualifies when every mark is required.
+
+### Budgeted design transfer
+
+[The simulator-free consumer](docs/physical_ai/coverage-budget-transfer.md)
+selects a section on guide-rail evidence and scores the frozen choice on
+separate fixtures. [Hinge checks](docs/physical_ai/gate-hinge.md) detect
+detachment and station displacement in local scene controls.

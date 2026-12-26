@@ -42,7 +42,7 @@ def controls():
                        settings_sha256=gate.sha(b"synthetic control"), run_id="synthetic-"+name,
                        build="synthetic control")
         results[name] = review_web(receipt, candidate)
-    return dict(schema="daedalus.gate_scene_receipt_controls.v1", synthetic=True, controls=results)
+    return dict(schema="daedalus.gate_scene_receipt_controls.v2", synthetic=True, controls=results)
 
 
 if __name__ == "__main__":

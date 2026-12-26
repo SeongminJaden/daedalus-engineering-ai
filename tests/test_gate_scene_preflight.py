@@ -25,3 +25,13 @@ def test_external_resource_is_rejected():
     doc["images"][0]["uri"] = "https://example.invalid/texture.png"
     with pytest.raises(ValueError, match="External"):
         preflight.inspect(encode(doc, binary))
+
+
+def test_hinge_controls_block_full_scene():
+    from scripts import review_gate_hinge as hinge
+
+    reference = preflight.inspect(preflight.gate.source_blob())
+    for move_pivot in (False, True):
+        screen = preflight.measure(hinge.shifted_control(move_pivot), reference)
+        assert not screen["hinge"]["passes"] and not screen["local_preflight_passed"]
+        assert screen["hinge"]["axis_inside_pivot_bounds"] is move_pivot

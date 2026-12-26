@@ -23669,3 +23669,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Coverage-based selection](coverage-section-choice.md) chooses the lighter section for the first marks of two families and the heavier section for both guide-rail marks. Neither qualifies for the complete roster.
 - One new lighter-arm clip-tower simulation passes. The second clip mark and both bore marks remain unassessed after policy abstention.
+
+## 2026-12-27 KST — Budgeted design transfer and hinge placement
+
+- [Budgeted section selection](coverage-budget-transfer.md) seals the guide-rail choice before scoring transfer fixtures. The default choice passes one clip mark and abstains on the remaining clip and bore marks.
+- [Hinge controls](gate-hinge.md) detect a 30 mm detached gate and a jointly displaced gate and pivot. Both pass the task-only screen and fail full-scene preflight.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
