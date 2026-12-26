@@ -22697,3 +22697,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   Session Expired. Organizer mail search returned no matches. Live jobs,
   balance and APP approval remain unverified. No login was attempted,
   upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Alternative route and isolated placement controls
+
+- The [alternative order](raised-triangle-reorder.md) completes marks
+  1–3–2 on both gauges in 2.25 s with zero clipped commands. Peak torque
+  is 3.522/3.624 N·m and stress 91.068/83.026 kPa for 3.5/4 mm.
+  Four new transitions were simulated. The original route stopped at a
+  training exclusion. This is reused development evidence.
+  Archive SHA-256 `189e6617d4013b0aed57dea6dad84d5f58b02876fcaf6bd28a6c3ce984900fe1`.
+- The [WEB rail control](web-channel-candidate-controls-v1.json) preserves
+  motion but reduces the sampled gap from 2 mm to zero.
+- The [APP jaw control](app-gripper-candidate-controls-v1.json) preserves
+  topology invariants but reduces projected clearance to −0.25 mm.
+- Official guides were reviewed and the refreshed organizer mail search
+  returned no matches. The last observed WEB session was expired. Live
+  jobs, balance and APP approval remain unverified. No login, upload,
+  debit, cloud action or APP run occurred.

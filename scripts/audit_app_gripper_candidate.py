@@ -12,6 +12,8 @@ from scripts import export_app_gripper_refinement as export
 from scripts import screen_app_gripper_workpiece as workpiece
 from scripts.audit_app_gripper_function import compare as function
 from scripts.audit_app_surface_topology import topology
+from scripts.prepare_animated_slide import encode, parse
+from scripts.choose_app_gripper_opening import MIN_CLEARANCE_MM
 
 
 def mesh_summary(blob):
@@ -26,6 +28,17 @@ def mesh_summary(blob):
     return rows
 
 
+def inward_jaw(blob):
+    doc, binary = parse(blob)
+    jaw, = [n for n in doc["nodes"] if n.get("name") == "jaw-left"]
+    matrix = jaw.get("matrix", [])
+    expected = [1., 0., 0., 0., 0., 1., 0., 0., 0., 0., 1., 0., -.0005, 0., 0., 1.]
+    if matrix != expected:
+        raise ValueError("Unexpected jaw placement")
+    matrix[12] = .00025
+    return encode(doc, binary)
+
+
 def audit(blob):
     if len(blob) > 256 * 1024 * 1024:
         raise ValueError("GLB exceeds local size budget")
@@ -37,14 +50,16 @@ def audit(blob):
                for name in sorted(a.keys() & b.keys())}
     changed = {name: fields for name, fields in changed.items() if fields}
     section = workpiece.screen(blob)
+    minimum = (min(r["worst_width_clearance_mm"] for r in section["sections"])
+               if all(r["worst_width_clearance_mm"] is not None for r in section["sections"]) else None)
     return dict(schema="daedalus.app_gripper_candidate_audit.v1",
                 reference_sha256=manifest["glb_sha256"], supplied_sha256=aperture.digest(blob),
                 functional=functional["screens"], missing_nodes=sorted(a.keys()-b.keys()),
                 added_nodes=sorted(b.keys()-a.keys()), changed_invariants=changed,
                 reference_faces=sum(r["faces"] for r in a.values()),
                 supplied_faces=sum(r["faces"] for r in b.values()),
-                minimum_sampled_clearance_mm=(min(r["worst_width_clearance_mm"] for r in section["sections"])
-                    if all(r["worst_width_clearance_mm"] is not None for r in section["sections"]) else None),
+                minimum_sampled_clearance_mm=minimum,
+                insertion_margin_pass=minimum is not None and minimum >= MIN_CLEARANCE_MM,
                 scope="Local file comparison to the refined input. Topology invariants and sampled "
                       "functional geometry do not establish contact force, GPU execution or APP provenance.")
 
@@ -54,6 +69,7 @@ def controls():
     missing = opening.opened(aperture.fixture(omit_left_tooth=2), .5)
     return dict(schema="daedalus.app_gripper_candidate_controls.v1",
                 identity=audit(reference), coarse_control=audit(opening.opened(aperture.fixture(), .5)),
+                inward_jaw_control=audit(inward_jaw(reference)),
                 missing_tooth_function=function(missing, reference)["screens"])
 
 

@@ -1397,3 +1397,8 @@ These controls are synthetic, with no service return.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_channel_candidate RETURNED.glb
 ```
+
+The [displaced rail control](web-channel-candidate-controls-v1.json) retains
+both motion channels and zero track error but reduces the minimum sampled
+gap from 2 mm to zero. The clearance screen detects the change independently
+of the animation contract. No service output was measured.

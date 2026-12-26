@@ -1986,3 +1986,8 @@ grasp stability.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_gripper_candidate RETURNED.glb
 ```
+
+The [inward jaw control](app-gripper-candidate-controls-v1.json) retains
+the topology invariants while reducing the minimum projected clearance from
+0.5 to −0.25 mm. The aperture and insertion margin screens detect the change.
+This is a synthetic placement control.

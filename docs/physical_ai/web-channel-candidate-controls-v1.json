@@ -31,6 +31,10 @@
       "added_nodes": [],
       "changed_nodes": []
     },
+    "clearance_screen": {
+      "status": "within_screen",
+      "minimum_mm": 1.9999999050050974
+    },
     "clearance": [
       {
         "time_s": 0.25,
@@ -89,6 +93,30 @@
       "max_error_mm": 30.0665920939977,
       "worst_time_s": 0.5
     }
+  },
+  "displaced_rail_contract": {
+    "status": "within_contract",
+    "missing": [],
+    "extra": [],
+    "invalid": []
+  },
+  "displaced_rail_motion": {
+    "pin-00-0": {
+      "status": "within_screen",
+      "channel": "linear",
+      "max_error_mm": 0.0,
+      "worst_time_s": 0.0
+    },
+    "pin-01-0": {
+      "status": "within_screen",
+      "channel": "linear",
+      "max_error_mm": 0.0,
+      "worst_time_s": 0.0
+    }
+  },
+  "displaced_rail_clearance": {
+    "status": "outside_screen",
+    "minimum_mm": 0.0
   },
   "original_motion": {
     "pin-00-0": {

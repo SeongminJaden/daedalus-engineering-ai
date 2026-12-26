@@ -13,4 +13,9 @@ def test_refined_and_coarse_controls():
     assert set(coarse["functional"].values()) == {"within_screen"}
     assert coarse["supplied_faces"] * 64 == coarse["reference_faces"]
     assert coarse["changed_invariants"] == {}
+    assert identity["insertion_margin_pass"]
+    shifted = data["inward_jaw_control"]
+    assert not shifted["insertion_margin_pass"]
+    assert shifted["minimum_sampled_clearance_mm"] < 0
+    assert shifted["changed_invariants"] == {}
     assert data["missing_tooth_function"]["aperture"] == "outside_screen"

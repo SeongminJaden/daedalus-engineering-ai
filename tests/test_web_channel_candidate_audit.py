@@ -13,6 +13,11 @@ def test_candidate_controls_reproduce():
     assert identity["topology"]["changed_nodes"] == []
     assert all(r["reference_mm"] == r["supplied_mm"] for r in identity["clearance"])
     assert identity["camera"]["lost_ready_times_s"] == []
+    assert identity["clearance_screen"]["status"] == "within_screen"
+    assert data["displaced_rail_contract"]["status"] == "within_contract"
+    assert all(r["max_error_mm"] == 0 for r in data["displaced_rail_motion"].values())
+    assert data["displaced_rail_clearance"]["status"] == "outside_screen"
+    assert data["displaced_rail_clearance"]["minimum_mm"] == 0
     assert data["dropped_contract"]["status"] == "review_contract"
     assert data["dropped_motion"]["pin-01-0"]["max_error_mm"] > 30
     assert all(r["status"] == "outside_screen" for r in data["original_motion"].values())

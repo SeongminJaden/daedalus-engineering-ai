@@ -1323,3 +1323,7 @@ The [sealed selector](triangular-sealed-choice.md) chooses gauges using developm
 ### Ordered fixture traversal
 
 The [ordered route](raised-triangle-route.md) carries achieved state between marks. Both gauges pass the first mark. The second request falls inside the training-separation exclusion, blocking the third. The remaining physical motions are unassessed.
+
+### Alternative ordered traversal
+
+The [alternative order](raised-triangle-reorder.md) visits marks 1, 3, 2 and completes all three simulated legs for both gauges. The original order stopped at a training-separation exclusion. This comparison reuses the development fixture.

@@ -13,8 +13,10 @@ from scripts.audit_complex_workcell_motion_return import tracks
 from scripts.audit_web_motion_contract import inspect
 from scripts.audit_web_single_pin_channel import drop_channel
 from scripts.screen_web_channel_capture_window import TIMES
+from scripts.prepare_animated_slide import encode, parse
 
 MOTION_TOLERANCE_MM = .1
+MIN_GAP_MM = 1.5
 
 
 def motion(reference, supplied):
@@ -34,6 +36,22 @@ def motion(reference, supplied):
         rows[name] = dict(status="within_screen" if errors[worst] <= MOTION_TOLERANCE_MM else "outside_screen",
                           channel=got[0], max_error_mm=float(errors[worst]), worst_time_s=times[worst])
     return rows
+
+
+def displaced_rail(blob):
+    doc, binary = parse(blob)
+    rail, = [n for n in doc["nodes"] if n.get("name") == "rail-0"]
+    if rail.get("translation") != [0, 0, .004]:
+        raise ValueError("Unexpected rail placement")
+    rail["translation"] = [0, 0, .002]
+    return encode(doc, binary)
+
+
+def gap_screen(rows):
+    if not rows or any(r["status"] != "measured" for r in rows):
+        return dict(status="unresolved", minimum_mm=None)
+    minimum = min(r["gap_mm"] for r in rows)
+    return dict(status="within_screen" if minimum >= MIN_GAP_MM else "outside_screen", minimum_mm=minimum)
 
 
 def audit(blob):
@@ -57,6 +75,7 @@ def audit(blob):
                               changed_nodes=changes)
     ref_gap, got_gap = (clearance.audit(x, (.25, .75)) for x in (reference, blob))
     if ref_gap["status"] == got_gap["status"] == "measured":
+        result["clearance_screen"] = gap_screen(got_gap["rows"])
         result["clearance"] = [dict(time_s=y["time_s"], node=y["node"],
             reference_mm=x["gap_mm"], supplied_mm=y["gap_mm"])
             for x, y in zip(ref_gap["rows"], got_gap["rows"], strict=True)
@@ -65,6 +84,7 @@ def audit(blob):
             raise ValueError("Clearance roster mismatch")
     else:
         result["clearance"] = None
+        result["clearance_screen"] = dict(status="unresolved", minimum_mm=None)
     camera = capture.compare(blob, TIMES, reference=reference)
     result["camera"] = dict(status=camera["status"], lost_ready_times_s=camera.get("lost_times_s"),
                             added_ready_times_s=camera.get("added_times_s"))
@@ -76,8 +96,12 @@ def controls():
     ref, _ = export.candidate()
     dropped = drop_channel(ref, "pin-01-0")
     original, _ = export.spacing.build()
+    shifted = displaced_rail(ref)
+    rail_gap = clearance.audit(shifted, (.25, .75))
     return dict(schema="daedalus.web_channel_candidate_controls.v1", identity=audit(ref),
                 dropped_contract=inspect(dropped), dropped_motion=motion(ref, dropped),
+                displaced_rail_contract=inspect(shifted), displaced_rail_motion=motion(ref, shifted),
+                displaced_rail_clearance=gap_screen(rail_gap.get("rows", [])),
                 original_motion=motion(ref, original))
 
 

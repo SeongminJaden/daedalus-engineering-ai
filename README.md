@@ -2855,3 +2855,7 @@ The [sealed selector](docs/physical_ai/triangular-sealed-choice.md) chooses gaug
 ### Ordered fixture traversal
 
 The [ordered route](docs/physical_ai/raised-triangle-route.md) carries achieved state between marks. Both gauges pass the first mark. The second request falls inside the training-separation exclusion, blocking the third. The remaining physical motions are unassessed.
+
+### Alternative ordered traversal
+
+The [alternative order](docs/physical_ai/raised-triangle-reorder.md) visits marks 1, 3, 2 and completes all three simulated legs for both gauges. The original order stopped at a training-separation exclusion. This comparison reuses the development fixture.
