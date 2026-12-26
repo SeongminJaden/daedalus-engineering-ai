@@ -22643,3 +22643,21 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The official WEB and Desktop guides were reviewed and the refreshed
   organizer mail search returned no matches. Live jobs, balance and
   APP approval remain unverified. No upload, debit, cloud action or APP run.
+
+## 2026-12-26 KST — Paired dataset and bounded placement choices
+
+- The [paired dataset](triangular-paired-dataset.md) exports twelve
+  simulated design marks, six paired goals and separate fixture splits.
+  The reader rejects altered records and split leakage. Training use is
+  disallowed. Archive SHA-256
+  `95d39885feb3f8fa30403387433a15cfd40174cca00baec47431402a0194c5a1`.
+- The [WEB placement choice](web-channel-spacing-choice-v1.json) selects
+  4/2 mm rail/pin offsets under the sampled gap and camera criteria.
+  Continuous and other-part clearance remain unassessed.
+- The [APP recentering screen](app-gripper-recentering-v1.json) finds
+  3/9 symmetric projected closing intervals before alignment and 9/9
+  after ideal alignment to the known workpiece center. No forces or
+  sensing were simulated.
+- Official WEB and Desktop guides were reviewed. The refreshed organizer
+  mail search returned no matches. Live jobs, balance and APP approval
+  remain unverified. No upload, debit, cloud action or APP run.

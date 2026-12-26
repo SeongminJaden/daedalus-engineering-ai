@@ -1311,3 +1311,7 @@ The [paired transfer](raised-triangle-transfer.md) evaluates three new authored 
 ### Paired fixture design decision
 
 The [two-fixture decision](triangular-fixture-decision.md) compares commissioned gauges under five mass, torque and stress budgets. The registered limits admit both gauges. The stress reserve selects 4 mm, while the combined reserves admit neither. The decision is retrospective.
+
+### Paired triangular dataset
+
+The [versioned dataset](triangular-paired-dataset.md) links twelve simulated executions to six paired goals, design lineage and budget decisions. Its reader isolates development and evaluation fixtures and validates the export against pinned sources. Training use is disallowed.

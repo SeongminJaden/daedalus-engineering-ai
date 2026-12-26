@@ -1358,3 +1358,16 @@ output remain unverified.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_channel_topology
 ```
+
+### Channel placement choice
+
+The [local placement screen](web-channel-spacing-choice-v1.json) compares
+four registered rail and pin offsets. The 4/2 mm offset is the smallest
+option meeting the 1.5 mm sampled gap and preserving jointly ready camera
+samples on the nine-time grid. Its minimum sampled gap is 2 mm. The
+6/3 mm option also passes these screens. Other contacts and continuous
+clearance remain unassessed. This is a retrospective source study.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.choose_web_channel_spacing
+```

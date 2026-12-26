@@ -1948,3 +1948,16 @@ sensing, contact force, grasp stability or APP performance.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_gripper_closing
 ```
+
+### Ideal gripper recentering
+
+The [alignment screen](app-gripper-recentering-v1.json) checks whether a
+single symmetric stroke can bring both jaws within the projected contact
+band. It finds 3/9 feasible workpiece poses before alignment and 9/9
+after ideal translation to the known center. All aligned poses meet the
+initial insertion margin. The screen assumes the center is known and
+does not test sensing, approach clearance or grasp forces.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_gripper_recentering
+```

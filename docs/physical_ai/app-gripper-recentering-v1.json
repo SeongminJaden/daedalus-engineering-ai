@@ -1,0 +1,271 @@
+{
+  "schema": "daedalus.app_gripper_recentering.v1",
+  "initial_sha256": "1160a77953f287527bd4f6a086e34dde4a4946004b328e86193579792af511c6",
+  "contact_band_mm": 0.1,
+  "travel_bound_mm": 2.0,
+  "insertion_margin_mm": 0.2,
+  "cases": [
+    {
+      "width_mm": 37.5,
+      "center_mm": -0.2,
+      "gripper_translation_mm": -0.2,
+      "initial_gaps_mm": [
+        0.5499993890523918,
+        0.9499993890523903
+      ],
+      "aligned_gaps_mm": [
+        0.749999389052391,
+        0.749999389052391
+      ],
+      "initial_margin_pass": true,
+      "aligned_margin_pass": true,
+      "unaligned": {
+        "interval_mm": null,
+        "stroke_mm": null,
+        "passes": false
+      },
+      "aligned": {
+        "interval_mm": [
+          0.6499993890523911,
+          0.849999389052391
+        ],
+        "stroke_mm": 0.749999389052391,
+        "passes": true
+      }
+    },
+    {
+      "width_mm": 37.5,
+      "center_mm": 0.0,
+      "gripper_translation_mm": 0.0,
+      "initial_gaps_mm": [
+        0.749999389052391,
+        0.749999389052391
+      ],
+      "aligned_gaps_mm": [
+        0.749999389052391,
+        0.749999389052391
+      ],
+      "initial_margin_pass": true,
+      "aligned_margin_pass": true,
+      "unaligned": {
+        "interval_mm": [
+          0.6499993890523911,
+          0.849999389052391
+        ],
+        "stroke_mm": 0.749999389052391,
+        "passes": true
+      },
+      "aligned": {
+        "interval_mm": [
+          0.6499993890523911,
+          0.849999389052391
+        ],
+        "stroke_mm": 0.749999389052391,
+        "passes": true
+      }
+    },
+    {
+      "width_mm": 37.5,
+      "center_mm": 0.2,
+      "gripper_translation_mm": 0.2,
+      "initial_gaps_mm": [
+        0.9499993890523903,
+        0.5499993890523918
+      ],
+      "aligned_gaps_mm": [
+        0.749999389052391,
+        0.749999389052391
+      ],
+      "initial_margin_pass": true,
+      "aligned_margin_pass": true,
+      "unaligned": {
+        "interval_mm": null,
+        "stroke_mm": null,
+        "passes": false
+      },
+      "aligned": {
+        "interval_mm": [
+          0.6499993890523911,
+          0.849999389052391
+        ],
+        "stroke_mm": 0.749999389052391,
+        "passes": true
+      }
+    },
+    {
+      "width_mm": 38.0,
+      "center_mm": -0.2,
+      "gripper_translation_mm": -0.2,
+      "initial_gaps_mm": [
+        0.29999938905239176,
+        0.6999993890523903
+      ],
+      "aligned_gaps_mm": [
+        0.49999938905239105,
+        0.49999938905239105
+      ],
+      "initial_margin_pass": true,
+      "aligned_margin_pass": true,
+      "unaligned": {
+        "interval_mm": null,
+        "stroke_mm": null,
+        "passes": false
+      },
+      "aligned": {
+        "interval_mm": [
+          0.3999993890523911,
+          0.599999389052391
+        ],
+        "stroke_mm": 0.49999938905239105,
+        "passes": true
+      }
+    },
+    {
+      "width_mm": 38.0,
+      "center_mm": 0.0,
+      "gripper_translation_mm": 0.0,
+      "initial_gaps_mm": [
+        0.49999938905239105,
+        0.49999938905239105
+      ],
+      "aligned_gaps_mm": [
+        0.49999938905239105,
+        0.49999938905239105
+      ],
+      "initial_margin_pass": true,
+      "aligned_margin_pass": true,
+      "unaligned": {
+        "interval_mm": [
+          0.3999993890523911,
+          0.599999389052391
+        ],
+        "stroke_mm": 0.49999938905239105,
+        "passes": true
+      },
+      "aligned": {
+        "interval_mm": [
+          0.3999993890523911,
+          0.599999389052391
+        ],
+        "stroke_mm": 0.49999938905239105,
+        "passes": true
+      }
+    },
+    {
+      "width_mm": 38.0,
+      "center_mm": 0.2,
+      "gripper_translation_mm": 0.2,
+      "initial_gaps_mm": [
+        0.6999993890523903,
+        0.29999938905239176
+      ],
+      "aligned_gaps_mm": [
+        0.49999938905239105,
+        0.49999938905239105
+      ],
+      "initial_margin_pass": true,
+      "aligned_margin_pass": true,
+      "unaligned": {
+        "interval_mm": null,
+        "stroke_mm": null,
+        "passes": false
+      },
+      "aligned": {
+        "interval_mm": [
+          0.3999993890523911,
+          0.599999389052391
+        ],
+        "stroke_mm": 0.49999938905239105,
+        "passes": true
+      }
+    },
+    {
+      "width_mm": 38.5,
+      "center_mm": -0.2,
+      "gripper_translation_mm": -0.2,
+      "initial_gaps_mm": [
+        0.04999938905239176,
+        0.44999938905239034
+      ],
+      "aligned_gaps_mm": [
+        0.24999938905239105,
+        0.24999938905239105
+      ],
+      "initial_margin_pass": false,
+      "aligned_margin_pass": true,
+      "unaligned": {
+        "interval_mm": null,
+        "stroke_mm": null,
+        "passes": false
+      },
+      "aligned": {
+        "interval_mm": [
+          0.14999938905239105,
+          0.34999938905239103
+        ],
+        "stroke_mm": 0.24999938905239105,
+        "passes": true
+      }
+    },
+    {
+      "width_mm": 38.5,
+      "center_mm": 0.0,
+      "gripper_translation_mm": 0.0,
+      "initial_gaps_mm": [
+        0.24999938905239105,
+        0.24999938905239105
+      ],
+      "aligned_gaps_mm": [
+        0.24999938905239105,
+        0.24999938905239105
+      ],
+      "initial_margin_pass": true,
+      "aligned_margin_pass": true,
+      "unaligned": {
+        "interval_mm": [
+          0.14999938905239105,
+          0.34999938905239103
+        ],
+        "stroke_mm": 0.24999938905239105,
+        "passes": true
+      },
+      "aligned": {
+        "interval_mm": [
+          0.14999938905239105,
+          0.34999938905239103
+        ],
+        "stroke_mm": 0.24999938905239105,
+        "passes": true
+      }
+    },
+    {
+      "width_mm": 38.5,
+      "center_mm": 0.2,
+      "gripper_translation_mm": 0.2,
+      "initial_gaps_mm": [
+        0.44999938905239034,
+        0.04999938905239176
+      ],
+      "aligned_gaps_mm": [
+        0.24999938905239105,
+        0.24999938905239105
+      ],
+      "initial_margin_pass": false,
+      "aligned_margin_pass": true,
+      "unaligned": {
+        "interval_mm": null,
+        "stroke_mm": null,
+        "passes": false
+      },
+      "aligned": {
+        "interval_mm": [
+          0.14999938905239105,
+          0.34999938905239103
+        ],
+        "stroke_mm": 0.24999938905239105,
+        "passes": true
+      }
+    }
+  ],
+  "scope": "Ideal translation using known workpiece center and rigid sampled jaw surfaces. The interval permits the stated signed projection band. No sensing, collision-free approach, force control, grasp stability or APP result is measured."
+}

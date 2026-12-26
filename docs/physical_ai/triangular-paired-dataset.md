@@ -1,0 +1,9 @@
+# Commissioned triangular fixture dataset
+
+The versioned JSON export has twelve observed design–mark rows. Each fixture supplies three paired world-frame goals for the 3.5 and 4.0 mm short forearms with AK10 drive. Six pair IDs join the same goal across walls; twelve row IDs identify the design-specific executions. An arm's three moves within a fixture each start independently from its keyed-plate handoff. The two fixtures reuse this handoff for that arm. Commissioning and keyed-plate traces are ancestry shared across rows.
+
+Each row retains its request, actual policy decision and command, outcome, gates, torque, stress, tip displacement, stock gap, tracking error and clipping. Source archive hashes and JSON pointers locate original executions. Trace, terminal state and stock hashes support independent verification without duplicating state arrays. A missing action or simulation keeps its original status and null evidence. All twelve observed rows passed. The source decision pointer for each budget locates the eligibility and tradeoff analysis. The budget analysis was retrospective.
+
+The original triangular fixture is development. The raised fixture was held out at execution. Both gauges at a mark always belong to the same split. The reader validates the entire export against the pinned sources and returns one requested split with design identity, physical limits, policy identity and clock. Training use is disallowed. The dataset covers simulated moves on two related fixtures with shared preparation lineage.
+
+Generate the canonical artifact with `.venv/bin/python -m projects.manipulator.embodiment_triangular_paired_dataset`. To read development rows, add `--read docs/physical_ai/embodiment-triangular-paired-dataset-v1.json --split development`. Use `--split evaluation` for the separate raised fixture. Run `.venv/bin/python -m pytest -q tests/test_embodiment_triangular_paired_dataset.py` for the focused tests.

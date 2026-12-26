@@ -1,0 +1,64 @@
+{
+  "schema": "daedalus.web_channel_spacing_choice.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "min_gap_mm": 1.5,
+  "clearance_times_s": [
+    0.25,
+    0.75
+  ],
+  "camera_times_s": [
+    0.25,
+    0.28125,
+    0.3125,
+    0.34375,
+    0.375,
+    0.40625,
+    0.4375,
+    0.46875,
+    0.5
+  ],
+  "options": [
+    {
+      "rail_z_m": 0.0,
+      "pin_z_m": 0.0,
+      "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "minimum_sampled_gap_mm": 0.0,
+      "lost_ready_times_s": [],
+      "added_ready_times_s": [],
+      "status": "failed"
+    },
+    {
+      "rail_z_m": 0.002,
+      "pin_z_m": 0.001,
+      "sha256": "4423622a4b8589790ba36c372fc8017a79e99d041ad8efba33ec5e85002f07b3",
+      "minimum_sampled_gap_mm": 0.9999999525025487,
+      "lost_ready_times_s": [],
+      "added_ready_times_s": [],
+      "status": "failed"
+    },
+    {
+      "rail_z_m": 0.004,
+      "pin_z_m": 0.002,
+      "sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+      "minimum_sampled_gap_mm": 1.9999999050050974,
+      "lost_ready_times_s": [],
+      "added_ready_times_s": [
+        0.34375
+      ],
+      "status": "passed"
+    },
+    {
+      "rail_z_m": 0.006,
+      "pin_z_m": 0.003,
+      "sha256": "88f1511bb92874aa524fed82b7dde711ff43df51878d4fed216110e33443d394",
+      "minimum_sampled_gap_mm": 2.999999973922968,
+      "lost_ready_times_s": [],
+      "added_ready_times_s": [
+        0.34375
+      ],
+      "status": "passed"
+    }
+  ],
+  "selected_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "scope": "Retrospective local placement screen over sampled surfaces and source-projected camera rays. No continuous clearance, rendered detection or WEB result."
+}

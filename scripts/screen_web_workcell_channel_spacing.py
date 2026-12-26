@@ -10,7 +10,9 @@ from scripts.prepare_complex_workcell_motion import TRACKS, build
 from scripts.preflight_web_workcell_motion import digest, pinned
 
 
-def variant(source):
+def variant(source, rail_z_m=.004, pin_z_m=.002):
+    if (rail_z_m, pin_z_m) not in ((.002, .001), (.004, .002), (.006, .003)):
+        raise ValueError("Unregistered channel offset")
     doc, binary = parse(source)
     nodes = doc["nodes"]
     rail, = [i for i,n in enumerate(nodes) if n.get("name") == "rail-0"]
@@ -20,7 +22,7 @@ def variant(source):
             or any(k in nodes[rail] for k in ("matrix", "rotation", "scale", "translation"))
             or any(c["target"].get("node") == rail for c in clip["channels"])):
         raise ValueError("Expected fixed identity rail")
-    nodes[rail]["translation"] = [0, 0, .004]
+    nodes[rail]["translation"] = [0, 0, rail_z_m]
     seen = set()
     for channel in clip["channels"]:
         idx = channel["target"].get("node")
@@ -41,7 +43,7 @@ def variant(source):
         xyz = np.frombuffer(binary, dtype="<f4", count=count*3, offset=start).reshape(-1,3).copy()
         if not np.isfinite(xyz).all() or not np.allclose(xyz[:,2], 0):
             raise ValueError("Unexpected source translation")
-        xyz[:,2] += .002
+        xyz[:,2] += pin_z_m
         # Append a new accessor rather than modifying potentially shared source data.
         out_view = len(doc["bufferViews"])
         doc["bufferViews"].append(dict(buffer=0, byteOffset=len(binary), byteLength=xyz.nbytes))
