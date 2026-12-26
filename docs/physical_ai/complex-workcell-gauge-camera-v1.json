@@ -1,0 +1,276 @@
+{
+  "schema": "daedalus.workcell_gauge_camera_controls.v1",
+  "cases": {
+    "source": {
+      "schema": "daedalus.workcell_gauge_camera.v1",
+      "node": "bushing-2-2",
+      "grid": 7,
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "gauge": {
+        "schema": "daedalus.workcell_gauge_return.v1",
+        "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+        "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+        "entry_sha256": "f4736382dafdc7729a051623cbb4007da6e33f6006cfdbc18025f88e19b41b3a",
+        "node": "bushing-2-2",
+        "status": "no_surface_intrusion",
+        "source": {
+          "status": "no_surface_intrusion",
+          "depth_m": null,
+          "witness_m": null,
+          "face_index": null
+        },
+        "candidate": {
+          "status": "no_surface_intrusion",
+          "first_m": null,
+          "last_m": null,
+          "span_m": null,
+          "last_witness_m": null,
+          "last_face_index": null
+        },
+        "scope": "One static bushing and registered sweep. A surface encounter is not a force or complete assembly result. Service origin and other geometry are unverified."
+      },
+      "camera": [
+        {
+          "view": "axial",
+          "transitions": {
+            "target_miss_to_target_miss": 17,
+            "visible_to_visible": 32
+          },
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "max_paired_visible_depth_error_mm": 0.0
+        },
+        {
+          "view": "oblique",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "visible_to_visible": 21,
+            "occluded_to_occluded": 15
+          },
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "max_paired_visible_depth_error_mm": 0.0
+        },
+        {
+          "view": "reverse",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "occluded_to_occluded": 36
+          },
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "max_paired_visible_depth_error_mm": null
+        }
+      ],
+      "scope": "One static bushing, source-projected opaque rays and registered gauge sweep. Visibility samples do not establish detector performance or service output."
+    },
+    "12": {
+      "schema": "daedalus.workcell_gauge_camera.v1",
+      "node": "bushing-2-2",
+      "grid": 7,
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+      "gauge": {
+        "schema": "daedalus.workcell_gauge_return.v1",
+        "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+        "candidate_sha256": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+        "entry_sha256": "f4736382dafdc7729a051623cbb4007da6e33f6006cfdbc18025f88e19b41b3a",
+        "node": "bushing-2-2",
+        "status": "surface_intrusion",
+        "source": {
+          "status": "no_surface_intrusion",
+          "depth_m": null,
+          "witness_m": null,
+          "face_index": null
+        },
+        "candidate": {
+          "status": "surface_encounter_envelope",
+          "first_m": 0.0020058541118769986,
+          "last_m": 0.04102555479374663,
+          "span_m": 0.039019700681869635,
+          "last_witness_m": [
+            0.6608125829847992,
+            0.7469981559659981,
+            -0.5539375175160715
+          ],
+          "last_face_index": 5351
+        },
+        "scope": "One static bushing and registered sweep. A surface encounter is not a force or complete assembly result. Service origin and other geometry are unverified."
+      },
+      "camera": [
+        {
+          "view": "axial",
+          "transitions": {
+            "target_miss_to_target_miss": 17,
+            "visible_to_visible": 32
+          },
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "max_paired_visible_depth_error_mm": 0.06360048130407692
+        },
+        {
+          "view": "oblique",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "visible_to_visible": 21,
+            "occluded_to_occluded": 15
+          },
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "max_paired_visible_depth_error_mm": 0.01724640320736881
+        },
+        {
+          "view": "reverse",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "occluded_to_occluded": 36
+          },
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "max_paired_visible_depth_error_mm": null
+        }
+      ],
+      "scope": "One static bushing, source-projected opaque rays and registered gauge sweep. Visibility samples do not establish detector performance or service output."
+    },
+    "14": {
+      "schema": "daedalus.workcell_gauge_camera.v1",
+      "node": "bushing-2-2",
+      "grid": 7,
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "a84023d185b47f32ee60dcf6f30b23c100b379afff1b48cc0e4390b8ff88ccd1",
+      "gauge": {
+        "schema": "daedalus.workcell_gauge_return.v1",
+        "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+        "candidate_sha256": "a84023d185b47f32ee60dcf6f30b23c100b379afff1b48cc0e4390b8ff88ccd1",
+        "entry_sha256": "f4736382dafdc7729a051623cbb4007da6e33f6006cfdbc18025f88e19b41b3a",
+        "node": "bushing-2-2",
+        "status": "no_surface_intrusion",
+        "source": {
+          "status": "no_surface_intrusion",
+          "depth_m": null,
+          "witness_m": null,
+          "face_index": null
+        },
+        "candidate": {
+          "status": "no_surface_intrusion",
+          "first_m": null,
+          "last_m": null,
+          "span_m": null,
+          "last_witness_m": null,
+          "last_face_index": null
+        },
+        "scope": "One static bushing and registered sweep. A surface encounter is not a force or complete assembly result. Service origin and other geometry are unverified."
+      },
+      "camera": [
+        {
+          "view": "axial",
+          "transitions": {
+            "target_miss_to_target_miss": 17,
+            "visible_to_visible": 32
+          },
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "max_paired_visible_depth_error_mm": 0.012511570092618718
+        },
+        {
+          "view": "oblique",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "visible_to_visible": 21,
+            "occluded_to_occluded": 15
+          },
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "max_paired_visible_depth_error_mm": 0.006934937842401068
+        },
+        {
+          "view": "reverse",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "occluded_to_occluded": 36
+          },
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "max_paired_visible_depth_error_mm": null
+        }
+      ],
+      "scope": "One static bushing, source-projected opaque rays and registered gauge sweep. Visibility samples do not establish detector performance or service output."
+    },
+    "shifted": {
+      "schema": "daedalus.workcell_gauge_camera.v1",
+      "node": "bushing-2-2",
+      "grid": 7,
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "44cf6f4afad1281b68d687377e00ded0ac8239933d5c7605b832cfae21117e59",
+      "gauge": {
+        "schema": "daedalus.workcell_gauge_return.v1",
+        "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+        "candidate_sha256": "44cf6f4afad1281b68d687377e00ded0ac8239933d5c7605b832cfae21117e59",
+        "entry_sha256": "f4736382dafdc7729a051623cbb4007da6e33f6006cfdbc18025f88e19b41b3a",
+        "node": "bushing-2-2",
+        "status": "surface_intrusion",
+        "source": {
+          "status": "no_surface_intrusion",
+          "depth_m": null,
+          "witness_m": null,
+          "face_index": null
+        },
+        "candidate": {
+          "status": "surface_encounter_envelope",
+          "first_m": 0.001017521964315371,
+          "last_m": 0.04202442574534998,
+          "span_m": 0.04100690378103461,
+          "last_witness_m": [
+            0.6600021232560778,
+            0.7459999918937683,
+            -0.550000011920929
+          ],
+          "last_face_index": 6121
+        },
+        "scope": "One static bushing and registered sweep. A surface encounter is not a force or complete assembly result. Service origin and other geometry are unverified."
+      },
+      "camera": [
+        {
+          "view": "axial",
+          "transitions": {
+            "target_miss_to_target_miss": 12,
+            "target_miss_to_visible": 5,
+            "visible_to_visible": 28,
+            "visible_to_target_miss": 4
+          },
+          "lost_visible": 4,
+          "gained_visible": 5,
+          "max_paired_visible_depth_error_mm": 34.49962137182812
+        },
+        {
+          "view": "oblique",
+          "transitions": {
+            "target_miss_to_target_miss": 10,
+            "target_miss_to_visible": 1,
+            "visible_to_visible": 19,
+            "target_miss_to_occluded": 2,
+            "occluded_to_occluded": 15,
+            "visible_to_target_miss": 2
+          },
+          "lost_visible": 2,
+          "gained_visible": 1,
+          "max_paired_visible_depth_error_mm": 26.089884108573756
+        },
+        {
+          "view": "reverse",
+          "transitions": {
+            "target_miss_to_target_miss": 9,
+            "occluded_to_occluded": 33,
+            "target_miss_to_occluded": 4,
+            "occluded_to_target_miss": 3
+          },
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "max_paired_visible_depth_error_mm": null
+        }
+      ],
+      "scope": "One static bushing, source-projected opaque rays and registered gauge sweep. Visibility samples do not establish detector performance or service output."
+    }
+  }
+}

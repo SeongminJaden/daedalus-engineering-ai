@@ -3485,3 +3485,7 @@ commissioning of the changed sections remains unassessed.
 ### Heavier-arm query record
 
 [The record](plunger-heavy-coverage.md) preserves the design-specific release and policy abstention without physical imputation.
+
+### Excluded switch datum
+
+[The record](switch-datum-pair.md) retains the excluded task and both release identities.

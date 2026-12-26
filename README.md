@@ -3384,3 +3384,7 @@ intervals do not bound the changed-plant simulations.
 ### Design coverage and return review
 
 [The heavier-arm study](docs/physical_ai/plunger-heavy-coverage.md) closes the missing policy query. [The local return reviewer](docs/physical_ai/workcell-gauge-return.md) checks a static GLB against the registered gauge.
+
+### Paired task exclusion and camera review
+
+[The switch datum study](docs/physical_ai/switch-datum-pair.md) retains a historical overlap exclusion. [The local camera review](docs/physical_ai/workcell-gauge-camera.md) compares visibility with gauge evidence.

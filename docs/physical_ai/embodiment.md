@@ -6637,3 +6637,7 @@ commissioning of the changed sections remains unassessed.
 ### Heavier-arm task coverage
 
 [The independent release](plunger-heavy-coverage.md) gives one autonomous pass out of two tasks for the 3.66 mm design.
+
+### Switch datum pair
+
+[The task](switch-datum-pair.md) fails historical separation before either policy is queried.

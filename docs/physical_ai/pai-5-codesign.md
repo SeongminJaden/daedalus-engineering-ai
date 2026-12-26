@@ -1871,3 +1871,7 @@ commissioning of the changed sections remains unassessed.
 ### Completed coverage comparison
 
 [The heavier-arm query](plunger-heavy-coverage.md) resolves autonomous coverage to 1/2. Neither design qualifies for both tasks.
+
+### Independent task screening
+
+[The switch datum](switch-datum-pair.md) is excluded for historical overlap. No design is selected.

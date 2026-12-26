@@ -23802,3 +23802,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The 3.66 mm release](plunger-heavy-coverage.md) also abstains on the plunger query. Both designs have one autonomous pass out of two tasks.
 - [The local return reviewer](workcell-gauge-return.md) reproduces the registered gauge envelope on synthetic controls. No service return was evaluated.
 - Guide and organizer search reviewed. WEB session expired; APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Switch datum exclusion and camera review
+
+- [The switch datum](switch-datum-pair.md) is 10.630 mm from a historical goal and is excluded before inference on both arms.
+- [The gauge and camera review](workcell-gauge-camera.md) finds 12-bit intrusion without sampled visibility changes. A shifted control changes visibility.
+- Guide and organizer search reviewed. WEB session expired; APP approval unverified. No upload, debit, cloud action or APP run occurred.

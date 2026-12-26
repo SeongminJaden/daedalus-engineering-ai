@@ -2302,3 +2302,7 @@ obtained and no category grants automatic approval.
 ### Static return gauge reviewer
 
 [The reviewer](workcell-gauge-return.md) accepts a local GLB and reports a registered sweep. Only synthetic controls were tested.
+
+### Paired gauge and camera review
+
+[The local reviewer](workcell-gauge-camera.md) records fixed-ray visibility and gauge intrusion on one bushing. No service output was tested.
