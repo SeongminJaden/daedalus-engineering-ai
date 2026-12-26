@@ -23814,3 +23814,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The socket study](socket-registration.md) selects the fourth geometric candidate before inference. Both policies abstain. No dynamics are assessed.
 - [The local gate](workcell-gauge-camera-gate.md) rejects 12-bit and shifted controls. The 14-bit control passes the illustrative limits.
 - Guide and organizer search reviewed. WEB session expired; APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Observed design search and APP input screen
+
+- [The design search](observed-design-search.md) selects the lighter indicator arm at its observed schedule. Both socket requests abstain and neither is selected.
+- [The APP preflight](app-workcell-motion-preflight.md) verifies the animated source and 140 additional animation accessor bytes. No APP execution is established.
+- Guide and organizer search reviewed. WEB session expired; APP approval unverified. No upload, debit, cloud action or APP run occurred.

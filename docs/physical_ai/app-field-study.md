@@ -2626,3 +2626,7 @@ obtained and no category grants automatic approval.
 ### Local acceptance controls
 
 [The gauge and camera screen](workcell-gauge-camera-gate.md) is a local control. No APP execution is established.
+
+### Animated workcell preflight
+
+[The local preflight](app-workcell-motion-preflight.md) verifies input and animation payload. Host and cloud eligibility remain unverified.

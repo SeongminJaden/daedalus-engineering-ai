@@ -2310,3 +2310,7 @@ obtained and no category grants automatic approval.
 ### Local gauge and camera gates
 
 [The screen](workcell-gauge-camera-gate.md) separates gauge intrusion from visibility and depth checks. Only synthetic controls were evaluated.
+
+### Animated source comparison
+
+[The APP preflight](app-workcell-motion-preflight.md) reuses pinned local source identity. It adds no WEB job or service result.

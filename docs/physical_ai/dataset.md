@@ -3493,3 +3493,7 @@ commissioning of the changed sections remains unassessed.
 ### Socket registration record
 
 [The record](socket-registration.md) preserves excluded candidates, release identities and null physical outcomes.
+
+### Design-search evidence
+
+[The decision archive](observed-design-search.md) retains request, release, policy and schedule matches.

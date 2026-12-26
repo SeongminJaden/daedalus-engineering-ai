@@ -1,0 +1,75 @@
+{
+  "schema": "daedalus.app_workcell_motion_preflight.v1",
+  "motion": {
+    "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "glb_bytes": 3345576,
+    "payload": {
+      "file": "local-workcell.glb",
+      "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "unique_meshes": 147,
+      "unique_accessors": 161,
+      "packed_accessor_bytes": 3270456,
+      "rgba8_full_mip_bytes": 136520,
+      "hypothetical_payload_bytes": 3406976,
+      "input_limits": {
+        "triangles": 499146,
+        "texture_pixels": 25600,
+        "triangles_exclusive": 100000000,
+        "texture_pixels_exclusive": 4000000000,
+        "below_reference_limits": true
+      }
+    },
+    "animation": {
+      "unique_animation_accessors": 3,
+      "additional_accessor_bytes": 140
+    }
+  },
+  "static": {
+    "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "glb_bytes": 3344668,
+    "payload": {
+      "file": "local-workcell.glb",
+      "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "unique_meshes": 147,
+      "unique_accessors": 161,
+      "packed_accessor_bytes": 3270456,
+      "rgba8_full_mip_bytes": 136520,
+      "hypothetical_payload_bytes": 3406976,
+      "input_limits": {
+        "triangles": 499146,
+        "texture_pixels": 25600,
+        "triangles_exclusive": 100000000,
+        "texture_pixels_exclusive": 4000000000,
+        "below_reference_limits": true
+      }
+    },
+    "animation": {
+      "unique_animation_accessors": 0,
+      "additional_accessor_bytes": 0
+    }
+  },
+  "channel_contract": {
+    "status": "within_contract",
+    "missing": [],
+    "extra": [],
+    "invalid": []
+  },
+  "static_geometry_preserved": true,
+  "archived_scene_check": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "host_approval_verified": false,
+  "device_eligibility_verified": false,
+  "billing_verified": false,
+  "spending_authorized": false,
+  "app_run": false,
+  "scope": "Local synthetic input inspection. Packed animation bytes are additional to the hypothetical mesh/texture payload. Runtime VRAM, cloud cost and APP eligibility are unknown."
+}

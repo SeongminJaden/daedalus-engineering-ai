@@ -3392,3 +3392,7 @@ intervals do not bound the changed-plant simulations.
 ### Socket registration and local acceptance
 
 [The socket study](docs/physical_ai/socket-registration.md) seals a geometry-selected target before policy inference. [The gauge and camera screen](docs/physical_ai/workcell-gauge-camera-gate.md) retains independent local gates.
+
+### Evidence-based design search and APP preflight
+
+[The design search](docs/physical_ai/observed-design-search.md) requires matched physical evidence. [The local APP preflight](docs/physical_ai/app-workcell-motion-preflight.md) verifies animated input identity and payload.

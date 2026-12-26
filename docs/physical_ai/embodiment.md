@@ -6645,3 +6645,7 @@ commissioning of the changed sections remains unassessed.
 ### Geometry-first socket registration
 
 [The paired study](socket-registration.md) selects a separated socket before inference. Both designs abstain.
+
+### Observed design search
+
+[The search](observed-design-search.md) joins exact policy requests to execution schedules. It retains abstentions and missing executions.

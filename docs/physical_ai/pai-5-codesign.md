@@ -1879,3 +1879,7 @@ commissioning of the changed sections remains unassessed.
 ### Socket policy comparison
 
 [The geometry-selected task](socket-registration.md) produces two policy abstentions. No design is selected.
+
+### Observed design search
+
+[The search](observed-design-search.md) selects the lighter indicator design at observed schedules and withholds selection on the socket.
