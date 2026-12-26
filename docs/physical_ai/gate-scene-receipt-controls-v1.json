@@ -1,0 +1,138 @@
+{
+  "schema": "daedalus.gate_scene_receipt_controls.v1",
+  "synthetic": true,
+  "controls": {
+    "identity": {
+      "track": "WEB",
+      "run_id": "synthetic-identity",
+      "service_provenance_verified": false,
+      "measurement": {
+        "schema": "daedalus.gate_scene_return.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "status": "measured",
+        "screen": {
+          "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+          "static_nodes": 147,
+          "static_comparison": {
+            "missing_nodes": [],
+            "added_nodes": [],
+            "changed_surface_nodes": [],
+            "changed_bushing_topology": {}
+          },
+          "static_scene_unchanged": true,
+          "task_status": "screen_passed",
+          "task_blockers": [],
+          "texture": {
+            "schema": "daedalus.gate_label_texture.v1",
+            "status": "measured",
+            "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+            "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+            "node": "tag17",
+            "dimensions": [
+              160,
+              160
+            ],
+            "uv_pairs_unchanged": true,
+            "material_factor_unchanged": true,
+            "mean_rgb_error": 0.0,
+            "max_patch_mae": 0.0,
+            "patch_mae_limit": 12.0,
+            "changed_pixels": 0,
+            "passes": true,
+            "scope": "Decoded base-color RGB and position/UV pairs for one tag. No lighting, rendered visibility, filtering or other material channels are assessed."
+          },
+          "local_preflight_passed": true
+        }
+      }
+    },
+    "blank_texture": {
+      "track": "WEB",
+      "run_id": "synthetic-blank_texture",
+      "service_provenance_verified": false,
+      "measurement": {
+        "schema": "daedalus.gate_scene_return.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "594920706c91a3e62f8b31b7f656d07e3a267efacf845fbf5c807bdfd27ca8ab",
+        "status": "measured",
+        "screen": {
+          "output_sha256": "594920706c91a3e62f8b31b7f656d07e3a267efacf845fbf5c807bdfd27ca8ab",
+          "static_nodes": 147,
+          "static_comparison": {
+            "missing_nodes": [],
+            "added_nodes": [],
+            "changed_surface_nodes": [],
+            "changed_bushing_topology": {}
+          },
+          "static_scene_unchanged": true,
+          "task_status": "screen_passed",
+          "task_blockers": [],
+          "texture": {
+            "schema": "daedalus.gate_label_texture.v1",
+            "status": "measured",
+            "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+            "output_sha256": "594920706c91a3e62f8b31b7f656d07e3a267efacf845fbf5c807bdfd27ca8ab",
+            "node": "tag17",
+            "dimensions": [
+              160,
+              160
+            ],
+            "uv_pairs_unchanged": true,
+            "material_factor_unchanged": true,
+            "mean_rgb_error": 137.7,
+            "max_patch_mae": 255.0,
+            "patch_mae_limit": 12.0,
+            "changed_pixels": 13824,
+            "passes": false,
+            "scope": "Decoded base-color RGB and position/UV pairs for one tag. No lighting, rendered visibility, filtering or other material channels are assessed."
+          },
+          "local_preflight_passed": false
+        }
+      }
+    },
+    "shifted_uv": {
+      "track": "WEB",
+      "run_id": "synthetic-shifted_uv",
+      "service_provenance_verified": false,
+      "measurement": {
+        "schema": "daedalus.gate_scene_return.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "fd9ee0a69a43d0ca55ad78b1224302dcc2a2e78ee5bbc0755320a253f883badf",
+        "status": "measured",
+        "screen": {
+          "output_sha256": "fd9ee0a69a43d0ca55ad78b1224302dcc2a2e78ee5bbc0755320a253f883badf",
+          "static_nodes": 147,
+          "static_comparison": {
+            "missing_nodes": [],
+            "added_nodes": [],
+            "changed_surface_nodes": [],
+            "changed_bushing_topology": {}
+          },
+          "static_scene_unchanged": true,
+          "task_status": "screen_passed",
+          "task_blockers": [],
+          "texture": {
+            "schema": "daedalus.gate_label_texture.v1",
+            "status": "measured",
+            "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+            "output_sha256": "fd9ee0a69a43d0ca55ad78b1224302dcc2a2e78ee5bbc0755320a253f883badf",
+            "node": "tag17",
+            "dimensions": [
+              160,
+              160
+            ],
+            "uv_pairs_unchanged": false,
+            "material_factor_unchanged": true,
+            "mean_rgb_error": 0.0,
+            "max_patch_mae": 0.0,
+            "patch_mae_limit": 12.0,
+            "changed_pixels": 0,
+            "passes": false,
+            "scope": "Decoded base-color RGB and position/UV pairs for one tag. No lighting, rendered visibility, filtering or other material channels are assessed."
+          },
+          "local_preflight_passed": false
+        }
+      }
+    }
+  }
+}

@@ -2504,3 +2504,9 @@ bounds and topology. The combined task screen now checks sampled surfaces.
 [Full-scene preflight](gate-scene-preflight.md) detects blank base-color
 texture and changed UV pairing with unchanged geometry. The checks use
 local synthetic controls.
+
+### Complete-scene return review
+
+The [receipt-bound screen](gate-scene-return.md) requires declared APP cloud
+closure before full-scene checks. Synthetic WEB-shaped controls exercise
+texture and UV failures. No APP run or cloud action was performed.

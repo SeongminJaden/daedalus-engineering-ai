@@ -3251,3 +3251,15 @@ at 1.0 s. The lighter section has a false allowance at the upper mark.
 
 [Training-only demand offsets](docs/physical_ai/clip-tower-gate-calibration.md) changed no decisions on the two
 new marks. One passed in simulation and the other was outside policy support.
+
+### Complete-scene return review
+
+The [receipt-bound gate-scene reviewer](docs/physical_ai/gate-scene-return.md)
+checks static geometry, motion and tag fidelity. Its synthetic controls reject
+texture and UV changes. No service return has been verified.
+
+### Cross-section demand correction
+
+[Section-specific calibration](docs/physical_ai/aspect-gate-calibration.md)
+compares native and transferred corrections on four archived guide-rail marks.
+Both withhold the observed stress failure and allow three successes.

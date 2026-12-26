@@ -6524,3 +6524,9 @@ at 1.0 s. The lighter section has a false allowance at the upper mark.
 
 [Training-only demand offsets](clip-tower-gate-calibration.md) changed no decisions on the two
 new marks. One passed in simulation and the other was outside policy support.
+
+### Cross-section demand correction
+
+[Section-specific calibration](aspect-gate-calibration.md)
+compares native and transferred corrections on four archived guide-rail marks.
+Both withhold the observed stress failure and allow three successes.

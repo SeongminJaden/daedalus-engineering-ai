@@ -23629,3 +23629,16 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 ## 2026-12-27 KST — Spring-clip demand calibration
 
 - [Calibration](clip-tower-gate-calibration.md) uses three dedicated axis jogs. Original and adjusted gates each complete one of two marks. The second remains outside policy support. No improvement on this fixture was observed.
+
+## 2026-12-27 KST — Complete-scene receipt review
+
+- [Receipt review](gate-scene-return.md) binds declared WEB returns before
+  checking the entire scene. APP additionally requires closed-cloud evidence.
+- Synthetic identity passes; blank texture and changed UVs fail. Three focused
+  tests pass, including a synthetic closed-cloud APP receipt. The guide and organizer search were reviewed. WEB session and
+  APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Cross-section demand correction
+
+- [Native and transferred corrections](aspect-gate-calibration.md) both withhold the one stress failure among four archived guide-rail marks and allow three observed successes.
+- The native offset is 102.252 Pa, below the 300.461 Pa underprediction. This is retrospective classification without a new gated rollout.
