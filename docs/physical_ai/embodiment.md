@@ -6661,3 +6661,7 @@ commissioning of the changed sections remains unassessed.
 ### Two-stage socket control
 
 [The midpoint control](socket-midpoint-control.md) excludes both first waypoints before inference and retains blocked successor legs.
+
+### Dual-drive connector selection
+
+[The selector](connector-dual-source.md) transfers one sealed command mode across two independently commissioned drive configurations.

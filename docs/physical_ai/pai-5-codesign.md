@@ -1895,3 +1895,7 @@ commissioning of the changed sections remains unassessed.
 ### Socket decomposition screen
 
 [The midpoint control](socket-midpoint-control.md) provides no physical basis for selecting either design because both requests are excluded.
+
+### Drive and command selection
+
+[The dual-drive study](connector-dual-source.md) requires a common command mode across both configurations and scores the sealed choice at a different payload.

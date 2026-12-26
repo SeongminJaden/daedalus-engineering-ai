@@ -3408,3 +3408,7 @@ intervals do not bound the changed-plant simulations.
 ### Socket decomposition and WEB issue drafting
 
 [The socket control](docs/physical_ai/socket-midpoint-control.md) screens a two-stage approach for historical overlap. [The WEB draft generator](docs/physical_ai/web-workcell-motion-issue-draft.md) prepares a single motion finding from bound local evidence.
+
+### Connector drive selection and APP return review
+
+[The dual-drive selector](docs/physical_ai/connector-dual-source.md) seals a command mode before payload transfer. [The APP quality reviewer](docs/physical_ai/app-workcell-quality-return.md) checks declared closed-session evidence before local quality evaluation.

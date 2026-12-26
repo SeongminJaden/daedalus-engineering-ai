@@ -23838,3 +23838,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The midpoint control](socket-midpoint-control.md) excludes both first waypoints at 10.160 mm historical separation. No policy or plant run occurs.
 - [The WEB draft generator](web-workcell-motion-issue-draft.md) prepares a single motion finding from the frozen synthetic control. No service issue was submitted.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Dual-drive selection and APP return quality
+
+- [The connector selector](connector-dual-source.md) selects the supervisor with one teacher site per drive. The archived 150 g transfer passes 6/6 synthetic drive–site cases, including two teacher fallbacks.
+- [The APP reviewer](app-workcell-quality-return.md) checks declared closed-session binding before local quality gates. The official download requirements were reviewed. No APP execution or cloud action occurred.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload or debit occurred.

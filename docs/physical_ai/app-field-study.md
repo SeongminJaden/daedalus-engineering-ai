@@ -2634,3 +2634,9 @@ obtained and no category grants automatic approval.
 ### Local animated quality controls
 
 [The motion and camera review](workcell-motion-camera-quality.md) provides local controls for an eventual authorized return. No APP execution or cloud resource was used.
+
+### Closed-session quality review
+
+The [APP return reviewer](app-workcell-quality-return.md) gates local motion, geometry and camera analysis on declared cloud-session closure. No APP run or cloud action occurred.
+
+The official [download page](https://greneta.ai/download), reviewed 27 December 2026 KST, lists Ubuntu 24.04 LTS and 1 TB workspace. Its detailed minimum is 12 cores, 64 GB RAM, 16 GB VRAM and driver 570.26 or later. Recommended specifications list 16 cores, 128 GB RAM, 32 GB VRAM and R580 LTS or later. Host approval is required. The page warns that quitting deletes unfinished jobs and signing out is required before switching PCs. No installation or host changes were performed.

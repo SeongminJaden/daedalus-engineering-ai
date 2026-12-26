@@ -3509,3 +3509,7 @@ commissioning of the changed sections remains unassessed.
 ### Socket midpoint exclusions
 
 [The control archive](socket-midpoint-control.md) preserves the paired historical-overlap exclusion and unexecuted successor for each design.
+
+### Dual-drive paired evidence
+
+[The connector archive](connector-dual-source.md) retains drive-specific releases, shared trace identities and teacher fallback counts. Keep the reused fixture grouped across splits.
