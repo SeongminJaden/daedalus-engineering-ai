@@ -1,0 +1,84 @@
+{
+  "schema": "daedalus.web_instance_import.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "base_sha256": "9e71f4e038d597a5706961701e6f6ce70e74e457036f0c0e538bd258400042d0",
+  "candidate_sha256": "7225753bf73c1bd66a703ba9de086d3b25bd518e038c0e1acc37edfee86e9843",
+  "importer": "trimesh",
+  "scope": "Independent static GLB import of target geometry, UVs and decoded base-color images. The importer does not validate animation playback or WEB behavior.",
+  "source_target_meshes": 12,
+  "candidate_target_meshes": 1,
+  "rows": [
+    {
+      "node": "bushing-3-8",
+      "max_world_vertex_error_m": 0.0,
+      "max_uv_error": 0.0,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-3-7",
+      "max_world_vertex_error_m": 5.960464477539063e-08,
+      "max_uv_error": 9.238719940185547e-07,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-3-6",
+      "max_world_vertex_error_m": 0.0,
+      "max_uv_error": 0.0,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-3-5",
+      "max_world_vertex_error_m": 1.1920928955078125e-07,
+      "max_uv_error": 9.5367431640625e-07,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-3-4",
+      "max_world_vertex_error_m": 1.3328003749250113e-07,
+      "max_uv_error": 1.1324882507324219e-06,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-3-3",
+      "max_world_vertex_error_m": 1.1920928955078125e-07,
+      "max_uv_error": 9.5367431640625e-07,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-3-2",
+      "max_world_vertex_error_m": 0.0,
+      "max_uv_error": 0.0,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-3-1",
+      "max_world_vertex_error_m": 5.960464477539063e-08,
+      "max_uv_error": 9.238719940185547e-07,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-3-0",
+      "max_world_vertex_error_m": 0.0,
+      "max_uv_error": 0.0,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-2-8",
+      "max_world_vertex_error_m": 0.0,
+      "max_uv_error": 0.0,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-2-7",
+      "max_world_vertex_error_m": 5.960464477539063e-08,
+      "max_uv_error": 9.5367431640625e-07,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    },
+    {
+      "node": "bushing-2-6",
+      "max_world_vertex_error_m": 1.1920928955078125e-07,
+      "max_uv_error": 9.5367431640625e-07,
+      "texture_sha256": "2e727f62e2c0e166559233a16b37b72c9e5ee96e74719797e7f010862821a143"
+    }
+  ]
+}

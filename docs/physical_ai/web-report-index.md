@@ -1637,3 +1637,12 @@ The [bore audit](web-instance-bores-v1.json) samples 576 radial rays across 12 b
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_instance_bores
 ```
+
+
+### Independent GLB import
+
+The [import audit](web-instance-import-v1.json) loads the instanced scene through trimesh. The twelve target nodes reference one imported mesh instead of twelve. Decoded base-color textures match, and maximum world vertex and UV differences are 0.133 µm and 1.13 × 10⁻⁶. This static importer does not validate animation playback or WEB behavior.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_instance_import
+```

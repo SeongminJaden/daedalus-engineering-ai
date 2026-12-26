@@ -23014,3 +23014,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB bore audit](web-instance-bores-v1.json) samples 576 radial rays on the instanced synthetic bank. Minimum gauge clearance is 0.2394 mm and maximum source radial difference is 0.0596 µm. A shrunken control fails clearance.
 - [APP sample comparison](app-gpu-sample-method.md) binds private sample records to pinned stress sources without inferring application overhead. Only synthetic records were tested.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Evidence fallback and independent import
+
+- [Fallback supervisor](spacer-budget-fallback.md) recovers the missed feasible choice and matches four held-out budget decisions. It checks 12 options versus 16 for exhaustive verification. No dynamics were rerun. Archive SHA-256 `bf4f3a0c5e4e3f5c16e87408674c4875a7351fd9a2a7d08959aef742571ff39b`.
+- [WEB import audit](web-instance-import-v1.json) independently loads the static GLB and confirms one shared target mesh, matching decoded textures and bounded vertex/UV differences. It does not measure WEB playback.
+- [APP sampling study](app-sampling-alias-v1.json) models missed transient memory spikes across sampling phases. No GPU or APP measurements were collected.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

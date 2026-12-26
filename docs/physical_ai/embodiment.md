@@ -6230,3 +6230,8 @@ The [timing selector](spacer-payload-timing-choice.md) compares four observed ar
 ### Budget-conditioned timing adapter
 
 The [budget adapter](spacer-budget-adapter.md) learns a nearest-neighbor choice from four synthetic budget contexts and scores four held-out combinations. Its evidence gate matches three of four exact decisions and admits no violations. It misses one feasible nominal-arm choice because that label is absent from training. Both splits share the same simulated episodes.
+
+
+### Evidence-gated policy fallback
+
+The [fallback supervisor](spacer-budget-fallback.md) checks alternatives when the frozen budget adapter cannot admit its choice. On four held-out budget combinations it recovers the one missed feasible choice, matching all four exact decisions. It uses 12 option checks versus 16 for exhaustive verification. The episodes and fixture are shared with training.

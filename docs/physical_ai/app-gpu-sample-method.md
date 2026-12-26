@@ -20,3 +20,12 @@ The [comparison](../../scripts/compare_app_residency_samples.py) requires a sour
 .venv/bin/python -m scripts.compare_app_residency_samples PRIVATE_RECORD.json --copies 2
 .venv/bin/python -m pytest -q tests/test_app_residency_samples.py
 ```
+
+
+## Sampling phase sensitivity
+
+The [synthetic aliasing study](app-sampling-alias-v1.json) enumerates integer-millisecond sampling phases for ideal rectangular memory spikes. A 30 ms spike is observed in 30% of phases at a 100 ms interval and 12% at a 250 ms interval. Real sampling jitter, allocation behavior and GPU instrumentation can differ. These are model results, not GPU measurements.
+
+```sh
+.venv/bin/python -m scripts.screen_app_sampling_alias
+```

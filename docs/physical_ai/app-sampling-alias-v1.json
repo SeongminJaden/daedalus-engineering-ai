@@ -1,0 +1,107 @@
+{
+  "schema": "daedalus.app_sampling_alias.v1",
+  "baseline_mib": 128,
+  "pulse_peak_mib": 512,
+  "rows": [
+    {
+      "interval_ms": 100,
+      "duration_ms": 10,
+      "phases": 100,
+      "detected": 10,
+      "detection_fraction": 0.1,
+      "observed_peak_range_mib": [
+        128.0,
+        512.0
+      ]
+    },
+    {
+      "interval_ms": 100,
+      "duration_ms": 30,
+      "phases": 100,
+      "detected": 30,
+      "detection_fraction": 0.3,
+      "observed_peak_range_mib": [
+        128.0,
+        512.0
+      ]
+    },
+    {
+      "interval_ms": 100,
+      "duration_ms": 100,
+      "phases": 100,
+      "detected": 100,
+      "detection_fraction": 1.0,
+      "observed_peak_range_mib": [
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "interval_ms": 250,
+      "duration_ms": 10,
+      "phases": 250,
+      "detected": 10,
+      "detection_fraction": 0.04,
+      "observed_peak_range_mib": [
+        128.0,
+        512.0
+      ]
+    },
+    {
+      "interval_ms": 250,
+      "duration_ms": 30,
+      "phases": 250,
+      "detected": 30,
+      "detection_fraction": 0.12,
+      "observed_peak_range_mib": [
+        128.0,
+        512.0
+      ]
+    },
+    {
+      "interval_ms": 250,
+      "duration_ms": 100,
+      "phases": 250,
+      "detected": 100,
+      "detection_fraction": 0.4,
+      "observed_peak_range_mib": [
+        128.0,
+        512.0
+      ]
+    },
+    {
+      "interval_ms": 1000,
+      "duration_ms": 10,
+      "phases": 1000,
+      "detected": 10,
+      "detection_fraction": 0.01,
+      "observed_peak_range_mib": [
+        128.0,
+        512.0
+      ]
+    },
+    {
+      "interval_ms": 1000,
+      "duration_ms": 30,
+      "phases": 1000,
+      "detected": 30,
+      "detection_fraction": 0.03,
+      "observed_peak_range_mib": [
+        128.0,
+        512.0
+      ]
+    },
+    {
+      "interval_ms": 1000,
+      "duration_ms": 100,
+      "phases": 1000,
+      "detected": 100,
+      "detection_fraction": 0.1,
+      "observed_peak_range_mib": [
+        128.0,
+        512.0
+      ]
+    }
+  ],
+  "scope": "Ideal rectangular synthetic pulses and uniformly enumerated integer-millisecond sampling phases. Detection fractions apply only to this model, not real GPU behavior or an APP run."
+}
