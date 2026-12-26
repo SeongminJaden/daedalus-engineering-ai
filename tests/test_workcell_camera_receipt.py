@@ -21,7 +21,7 @@ def test_synthetic_camera_controls():
 
 
 def test_web_requires_bound_receipt(monkeypatch):
-    monkeypatch.setattr(review, "measure", lambda _: pytest.fail("Unbound measurement"))
+    monkeypatch.setattr(review, "measure", lambda *args: pytest.fail("Unbound measurement"))
     with pytest.raises(ValueError, match="WEB"):
         review.review_web({"track": "APP"}, b"")
     with pytest.raises(ValueError):
@@ -29,7 +29,7 @@ def test_web_requires_bound_receipt(monkeypatch):
 
 
 def test_app_requires_matching_closed_cloud(monkeypatch):
-    monkeypatch.setattr(review, "measure", lambda _: pytest.fail("Unbound measurement"))
+    monkeypatch.setattr(review, "measure", lambda *args: pytest.fail("Unbound measurement"))
     cloud = b'{"session_id":"s"}'
     receipt = dict(track="APP", cloud_receipt_sha256=review.sha(cloud), cloud_session_id="s")
     monkeypatch.setattr(review, "planned_review", lambda *args: dict(status="review_required", blockers=["not_closed"]))
@@ -49,13 +49,14 @@ def test_app_measures_only_after_plan_and_output_binding(monkeypatch):
         calls.append("bind")
         if candidate != b"valid":
             raise ValueError("Output mismatch")
-    def measure(candidate):
+    def measure(candidate, time):
         calls.append("measure")
+        assert time == .75
         return dict(output=candidate.decode())
     monkeypatch.setattr(review, "bind", bind)
     monkeypatch.setattr(review, "measure", measure)
     failed = review.review_app({}, receipt, cloud, b"bad", "unused")
     assert failed["measurement"] is None and calls == ["bind"]
-    passed = review.review_app({}, receipt, cloud, b"valid", "unused")
+    passed = review.review_app({}, receipt, cloud, b"valid", "unused", .75)
     assert passed["status"] == "declared_bound" and calls == ["bind", "bind", "measure"]
     assert passed["spending_authorized"] is False

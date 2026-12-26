@@ -1693,3 +1693,7 @@ The [discrete wall study](light-guide-wall-variation.md) finds that both ±0.01 
 ### Independent dowel-gauge retargeting
 
 The [paired position-IK study](dowel-gauge-retarget.md) preserves two fixed world targets and copied-command controls. Only the short arm passes both static screens. Approach and contact remain unassessed.
+
+### Dowel-gauge policy replay
+
+[Independent trials](dowel-gauge-replay.md) retain one passed dynamic mark and one support abstention. Both begin from the same achieved release.

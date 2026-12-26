@@ -22,3 +22,5 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_workcell_camera_receip
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_workcell_camera_receipt PRIVATE_RECEIPT.json RETURN.glb
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_workcell_camera_receipt PRIVATE_RECEIPT.json RETURN.glb --bundle PRIVATE_BUNDLE.json --cloud PRIVATE_CLOUD.json --plan-as-of ISO_TIMESTAMP_WITH_TIMEZONE
 ```
+
+Use `--time` to select a clip instant. The [timing control](workcell-camera-timing.md) shows how a shared plateau can hide a delayed pin.

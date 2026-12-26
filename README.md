@@ -3185,3 +3185,7 @@ The [discrete wall study](docs/physical_ai/light-guide-wall-variation.md) finds 
 ### Independent dowel-gauge retargeting
 
 [Position IK per forearm length](docs/physical_ai/dowel-gauge-retarget.md) removes the nominal arm’s 20 mm copied-command error. The nominal arm still exceeds the modeled mass cap.
+
+### Dowel-gauge frozen-policy replay
+
+[Independent dynamic trials](docs/physical_ai/dowel-gauge-replay.md) pass one mark and abstain on the other outside policy support. The static IK result does not establish dynamic success.

@@ -22,14 +22,16 @@ def sha(blob):
     return hashlib.sha256(blob).hexdigest()
 
 
-def measure(candidate):
+def measure(candidate, time=TIME):
+    if type(time) not in (int, float) or not np.isfinite(time) or not 0 <= time <= 1:
+        raise ValueError("Time outside clip")
     source, _ = build()
     result = dict(schema="daedalus.workcell_camera_return.v1", source_sha256=sha(source),
-                  output_sha256=sha(candidate), grid=list(GRID), time_s=TIME, rows=[],
+                  output_sha256=sha(candidate), grid=list(GRID), time_s=time, rows=[],
                   scope="Opaque triangle ownership at fixed crop cell centers. "
                         "Named root translations only; no rendered detection or physical result.")
     try:
-        a, b = pose_parts(source, TIME), pose_parts(candidate, TIME)
+        a, b = pose_parts(source, time), pose_parts(candidate, time)
         names = sorted(a.keys() | b.keys())
         labels = {name: i for i, name in enumerate(names)}
         rows = []
@@ -57,15 +59,15 @@ def measure(candidate):
     return result
 
 
-def review_web(receipt, candidate):
+def review_web(receipt, candidate, time=TIME):
     if receipt.get("track") != "WEB":
         raise ValueError("WEB receipt required")
     bind(receipt, candidate)
     return dict(track="WEB", run_id=receipt["run_id"], service_provenance_verified=False,
-                measurement=measure(candidate))
+                measurement=measure(candidate, time))
 
 
-def review_app(bundle, receipt, cloud_bytes, candidate, plan_as_of):
+def review_app(bundle, receipt, cloud_bytes, candidate, plan_as_of, time=TIME):
     result = dict(track="APP", status="review_required", blockers=[], measurement=None,
                   evidence_authenticity_verified=False, spending_authorized=False)
     if receipt.get("track") != "APP" or receipt.get("cloud_receipt_sha256") != sha(cloud_bytes):
@@ -85,7 +87,7 @@ def review_app(bundle, receipt, cloud_bytes, candidate, plan_as_of):
     except (ValueError, TypeError, KeyError, AttributeError, UnicodeError):
         result["blockers"].append("invalid_or_mismatched_evidence")
         return result
-    result.update(status="declared_bound", run_id=receipt["run_id"], measurement=measure(candidate))
+    result.update(status="declared_bound", run_id=receipt["run_id"], measurement=measure(candidate, time))
     return result
 
 
@@ -107,7 +109,10 @@ if __name__ == "__main__":
     p.add_argument("--bundle", type=Path)
     p.add_argument("--cloud", type=Path)
     p.add_argument("--plan-as-of")
+    p.add_argument("--time", type=float, default=TIME, help="Clip time in seconds, from 0 to 1")
     args = p.parse_args()
+    if not np.isfinite(args.time) or not 0 <= args.time <= 1:
+        p.error("Time must be finite and within the clip")
     if bool(args.receipt) != bool(args.candidate):
         p.error("Provide both receipt and candidate")
     if not args.receipt:
@@ -118,7 +123,7 @@ if __name__ == "__main__":
             if not all((args.bundle, args.cloud, args.plan_as_of)):
                 p.error("APP requires bundle, cloud and plan-as-of")
             result = review_app(json.loads(args.bundle.read_bytes()), receipt, args.cloud.read_bytes(),
-                                candidate, args.plan_as_of)
+                                candidate, args.plan_as_of, args.time)
         else:
-            result = review_web(receipt, candidate)
+            result = review_web(receipt, candidate, args.time)
     print(json.dumps(result, indent=2, allow_nan=False))

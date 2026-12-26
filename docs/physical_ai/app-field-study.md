@@ -2437,3 +2437,7 @@ payloads under explicit overhead assumptions. It does not verify GPU fit.
 ### Receipt-bound camera review
 
 The [camera review](workcell-camera-receipt.md) requires declared closed-cloud evidence before comparing an APP return. No APP run was performed.
+
+### Camera timing controls
+
+[Two sampled times](workcell-camera-timing.md) distinguish a delayed pin at the active frame from its shared plateau. These are local controls.

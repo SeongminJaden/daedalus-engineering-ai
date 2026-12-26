@@ -1,0 +1,134 @@
+{
+  "schema": "daedalus.workcell_camera_timing.v1",
+  "synthetic": true,
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "delayed_sha256": "f4e37b42e8eba7df17bdae956c899e77e2c6411a1b9b59cc6e5828a1e1697295",
+  "delayed_target": "pin-01-0",
+  "frames": [
+    {
+      "schema": "daedalus.workcell_camera_return.v1",
+      "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "output_sha256": "f4e37b42e8eba7df17bdae956c899e77e2c6411a1b9b59cc6e5828a1e1697295",
+      "grid": [
+        96,
+        64
+      ],
+      "time_s": 0.5,
+      "rows": [
+        {
+          "view": "original",
+          "target": "pin-00-0",
+          "status": "sampled",
+          "source_cells": 4102,
+          "output_cells": 4102,
+          "retained_cells": 4102,
+          "lost_cells": 0,
+          "gained_cells": 0,
+          "retained_fraction": 1.0,
+          "max_paired_depth_error_mm": 0.0
+        },
+        {
+          "view": "original",
+          "target": "pin-01-0",
+          "status": "sampled",
+          "source_cells": 4102,
+          "output_cells": 0,
+          "retained_cells": 0,
+          "lost_cells": 4102,
+          "gained_cells": 0,
+          "retained_fraction": 0.0,
+          "max_paired_depth_error_mm": null
+        },
+        {
+          "view": "elevated",
+          "target": "pin-00-0",
+          "status": "sampled",
+          "source_cells": 4560,
+          "output_cells": 4560,
+          "retained_cells": 4560,
+          "lost_cells": 0,
+          "gained_cells": 0,
+          "retained_fraction": 1.0,
+          "max_paired_depth_error_mm": 0.0
+        },
+        {
+          "view": "elevated",
+          "target": "pin-01-0",
+          "status": "sampled",
+          "source_cells": 4560,
+          "output_cells": 0,
+          "retained_cells": 0,
+          "lost_cells": 4560,
+          "gained_cells": 0,
+          "retained_fraction": 0.0,
+          "max_paired_depth_error_mm": null
+        }
+      ],
+      "scope": "Opaque triangle ownership at fixed crop cell centers. Named root translations only; no rendered detection or physical result.",
+      "status": "measured"
+    },
+    {
+      "schema": "daedalus.workcell_camera_return.v1",
+      "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "output_sha256": "f4e37b42e8eba7df17bdae956c899e77e2c6411a1b9b59cc6e5828a1e1697295",
+      "grid": [
+        96,
+        64
+      ],
+      "time_s": 0.75,
+      "rows": [
+        {
+          "view": "original",
+          "target": "pin-00-0",
+          "status": "unresolved_no_source_cells",
+          "source_cells": 0,
+          "output_cells": 0,
+          "retained_cells": 0,
+          "lost_cells": 0,
+          "gained_cells": 0,
+          "retained_fraction": null,
+          "max_paired_depth_error_mm": null
+        },
+        {
+          "view": "original",
+          "target": "pin-01-0",
+          "status": "sampled",
+          "source_cells": 4102,
+          "output_cells": 4102,
+          "retained_cells": 4102,
+          "lost_cells": 0,
+          "gained_cells": 0,
+          "retained_fraction": 1.0,
+          "max_paired_depth_error_mm": 0.0
+        },
+        {
+          "view": "elevated",
+          "target": "pin-00-0",
+          "status": "sampled",
+          "source_cells": 117,
+          "output_cells": 117,
+          "retained_cells": 117,
+          "lost_cells": 0,
+          "gained_cells": 0,
+          "retained_fraction": 1.0,
+          "max_paired_depth_error_mm": 0.0
+        },
+        {
+          "view": "elevated",
+          "target": "pin-01-0",
+          "status": "sampled",
+          "source_cells": 4560,
+          "output_cells": 4560,
+          "retained_cells": 4560,
+          "lost_cells": 0,
+          "gained_cells": 0,
+          "retained_fraction": 1.0,
+          "max_paired_depth_error_mm": 0.0
+        }
+      ],
+      "scope": "Opaque triangle ownership at fixed crop cell centers. Named root translations only; no rendered detection or physical result.",
+      "status": "measured"
+    }
+  ],
+  "scope": "A single synthetic pin time warp. Fixed source crops at two instants can reveal a timing error hidden by a shared plateau. No continuous visibility, rendered detection or service output is measured."
+}

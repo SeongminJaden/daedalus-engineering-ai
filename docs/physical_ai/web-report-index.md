@@ -2120,3 +2120,7 @@ source ownership counts and retains the grid-dependent result.
 ### Receipt-bound camera review
 
 The [camera review](workcell-camera-receipt.md) binds a declared return before checking source-crop ownership. Identity and frozen controls are local.
+
+### Camera timing controls
+
+[Two sampled times](workcell-camera-timing.md) distinguish a delayed pin at the active frame from its shared plateau. These are local controls.

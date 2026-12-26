@@ -23523,3 +23523,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Position IK](dowel-gauge-retarget.md) reduces the nominal arm’s 20 mm copied-command errors below 0.005 mm. Its modeled mass exceeds the cap. The short arm passes both static screens.
 - [Camera receipt review](workcell-camera-receipt.md) distinguishes identity and frozen local controls in four crops. APP review requires declared closed-cloud evidence.
 - WEB session expired; organizer search returned no new messages. The tester guide was reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Dowel-gauge policy replay and camera timing
+
+- [Frozen-policy trials](dowel-gauge-replay.md) pass one independent mark and abstain on the second outside support. The static endpoint solution does not establish a dynamic outcome.
+- [Camera timing controls](workcell-camera-timing.md) reveal a delayed pin at 0.5 s and a shared plateau at 0.75 s. WEB and APP receipt reviews accept an explicit clip time.
+- WEB session expired; organizer search returned no new messages and the tester guide was reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
