@@ -1628,3 +1628,12 @@ The [local visual control](web-instance-visual-v1.json) compares a source bushin
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plot_web_instance_evidence --output artifacts/beta/web-instance-uv-controls.png
 ```
+
+
+### Gauge clearance after instancing
+
+The [bore audit](web-instance-bores-v1.json) samples 576 radial rays across 12 bushings at three depths and 16 angles. The minimum candidate clearance against the 9.75 mm radius gauge is 0.2394 mm. Maximum radial difference from the source is 0.0596 µm. The shrunken-bore control fails clearance. These are local sampled surfaces with no WEB output.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_instance_bores
+```

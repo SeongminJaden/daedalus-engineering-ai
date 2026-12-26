@@ -2992,3 +2992,8 @@ The [20-tick trial](docs/physical_ai/spacer-payload-20tick.md) restores the corr
 ### Joint design and timing at 200 g
 
 The [timing selector](docs/physical_ai/spacer-payload-timing-choice.md) compares four observed arm and schedule combinations. At 95 kPa, a 3.50 s deadline selects the nominal arm at 16 ticks. A 3.75 s deadline selects the lighter corrected arm at 20 ticks, saving 8.185 g. Neither arm meets the separate 3.70 N·m reserve. These decisions use one simulated fixture pair.
+
+
+### Budget-conditioned timing adapter
+
+The [budget adapter](docs/physical_ai/spacer-budget-adapter.md) learns a nearest-neighbor choice from four synthetic budget contexts and scores four held-out combinations. Its evidence gate matches three of four exact decisions and admits no violations. It misses one feasible nominal-arm choice because that label is absent from training. Both splits share the same simulated episodes.

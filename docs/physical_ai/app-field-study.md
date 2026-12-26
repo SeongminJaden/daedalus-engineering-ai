@@ -2154,3 +2154,8 @@ The [residency control plan](app-residency-controls.md) separates geometry and t
 ### GPU sample interpretation
 
 The [sample method](app-gpu-sample-method.md) summarizes manually supplied device and process memory observations, including idle baseline and sampling gaps. It preserves the distinction between an observed sample maximum and an unknown true peak. No GPU telemetry was collected in this study.
+
+
+### Source-bound GPU sample review
+
+The [sample comparison](app-gpu-sample-method.md) binds a private observation record to a pinned stress source and shows the modeled residency beside sampled memory. It cannot establish APP execution or true peak memory.

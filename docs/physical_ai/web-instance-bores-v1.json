@@ -1,0 +1,111 @@
+{
+  "schema": "daedalus.web_instance_bores.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "base_sha256": "9e71f4e038d597a5706961701e6f6ce70e74e457036f0c0e538bd258400042d0",
+  "candidate_sha256": "7225753bf73c1bd66a703ba9de086d3b25bd518e038c0e1acc37edfee86e9843",
+  "gauge_radius_mm": 9.75,
+  "depths_m": [
+    -0.015,
+    0.0,
+    0.015
+  ],
+  "rows": [
+    {
+      "node": "bushing-3-8",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.23946346328122559,
+      "candidate_min_clearance_mm": 0.23946346328122559,
+      "max_radial_error_um": 0.0
+    },
+    {
+      "node": "bushing-3-7",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.23946346328122559,
+      "candidate_min_clearance_mm": 0.23946346328122559,
+      "max_radial_error_um": 0.0
+    },
+    {
+      "node": "bushing-3-6",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.23946346328122559,
+      "candidate_min_clearance_mm": 0.23946346328122559,
+      "max_radial_error_um": 0.0
+    },
+    {
+      "node": "bushing-3-5",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.23946346328122559,
+      "candidate_min_clearance_mm": 0.23940816261734632,
+      "max_radial_error_um": 0.059604644775390625
+    },
+    {
+      "node": "bushing-3-4",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.23946346328122559,
+      "candidate_min_clearance_mm": 0.23940816261734632,
+      "max_radial_error_um": 0.059604644775390625
+    },
+    {
+      "node": "bushing-3-3",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.23946346328122559,
+      "candidate_min_clearance_mm": 0.23940816261734632,
+      "max_radial_error_um": 0.059604644775390625
+    },
+    {
+      "node": "bushing-3-2",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.23946346328122559,
+      "candidate_min_clearance_mm": 0.23946346328122559,
+      "max_radial_error_um": 0.0
+    },
+    {
+      "node": "bushing-3-1",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.23946346328122559,
+      "candidate_min_clearance_mm": 0.23946346328122559,
+      "max_radial_error_um": 0.0
+    },
+    {
+      "node": "bushing-3-0",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.23946346328122559,
+      "candidate_min_clearance_mm": 0.23946346328122559,
+      "max_radial_error_um": 0.0
+    },
+    {
+      "node": "bushing-2-8",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.23946346328122559,
+      "candidate_min_clearance_mm": 0.23946346328122559,
+      "max_radial_error_um": 0.0
+    },
+    {
+      "node": "bushing-2-7",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.239474098914636,
+      "candidate_min_clearance_mm": 0.23943581294928507,
+      "max_radial_error_um": 0.059604644775390625
+    },
+    {
+      "node": "bushing-2-6",
+      "status": "measured",
+      "samples": 48,
+      "source_min_clearance_mm": 0.239474098914636,
+      "candidate_min_clearance_mm": 0.23943581294928507,
+      "max_radial_error_um": 0.059604644775390625
+    }
+  ],
+  "scope": "Fixed source-centred radial rays against each synthetic bushing surface. Three depths and sixteen angles do not certify continuous clearance, solid containment, or WEB processing."
+}

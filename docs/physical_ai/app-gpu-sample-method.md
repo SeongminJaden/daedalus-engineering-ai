@@ -10,3 +10,13 @@ Use a separately authorized APP run and retain the original samples privately. T
 .venv/bin/python -m scripts.summarize_app_gpu_samples PRIVATE_RECORD.json
 .venv/bin/python -m pytest -q tests/test_app_gpu_samples.py
 ```
+
+
+## Binding samples to a source scenario
+
+The [comparison](../../scripts/compare_app_residency_samples.py) requires a source digest matching one of the pinned stress cases. It places the declared one- or two-copy model beside the sampled observations. It does not infer application overhead from their difference or verify the run.
+
+```sh
+.venv/bin/python -m scripts.compare_app_residency_samples PRIVATE_RECORD.json --copies 2
+.venv/bin/python -m pytest -q tests/test_app_residency_samples.py
+```

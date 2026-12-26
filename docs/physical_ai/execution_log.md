@@ -23006,3 +23006,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB visual controls](web-instance-visual-v1.json) show the source, shared mesh, unsafe weld and error heat map at three views. These are local synthetic rasters, with no WEB output.
 - [APP sample summary](app-gpu-sample-method.md) validates manually supplied memory samples and flags missing observations. Only synthetic test records were used.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Budget adapter and bore clearance
+
+- [Budget adapter](spacer-budget-adapter.md) matches three of four held-out budget decisions and admits no violations. It rejects one unsafe prediction and misses a feasible nominal option. The splits share the same simulated episodes. Archive SHA-256 `b0dc50c712533d88377e6060bcccd389db74b0d1fc381d9adfa3bd48427f3f1f`.
+- [WEB bore audit](web-instance-bores-v1.json) samples 576 radial rays on the instanced synthetic bank. Minimum gauge clearance is 0.2394 mm and maximum source radial difference is 0.0596 µm. A shrunken control fails clearance.
+- [APP sample comparison](app-gpu-sample-method.md) binds private sample records to pinned stress sources without inferring application overhead. Only synthetic records were tested.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
