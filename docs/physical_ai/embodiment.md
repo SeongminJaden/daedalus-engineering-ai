@@ -6255,3 +6255,13 @@ The [200 g transfer study](spacer-third-payload.md) tests the second-pair design
 ### Transfer to staggered manifold ports
 
 The [manifold study](manifold-port-transfer.md) tests the sealed spacer decision on two newly authored port centers. Both arms complete the simulated task, but neither meets the 95 kPa reserve. The selected nominal arm reaches 96.361 kPa. The model shares commissioning and does not represent the physical manifold.
+
+
+### Schedule allocation after transfer failure
+
+The [schedule study](manifold-schedule-research.md) compares 16/16 and 20/12 ticks on a 200 g development pair. The shorter exit increased stress. The nominal 16/16 choice still misses the manifold reserve by 1.361 kPa. The manifold comparison is retrospective.
+
+
+### Section redesign after transfer failure
+
+The [section study](manifold-geometry-research.md) selects a 4.1 mm inward wall on the spacer development task. Its retrospectively evaluated manifold run reaches 94.741 kPa, below the 95 kPa reserve by 0.259 kPa. The narrow modeled margin has no physical uncertainty allowance.

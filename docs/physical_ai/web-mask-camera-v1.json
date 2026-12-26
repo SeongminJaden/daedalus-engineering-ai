@@ -1,0 +1,22 @@
+{
+  "schema": "daedalus.web_mask_camera.v1",
+  "source_sha256": "d1acc9c7124582fb59ed038aba9eaa40ccde398f5594742de96f0095174fb529",
+  "node": "bushing-3-7",
+  "views": {
+    "axial": {
+      "rays": 1024,
+      "geometric_blocked": 700,
+      "mask_blocked": 700,
+      "mask_revealed": 0,
+      "first_surface_discarded": 0
+    },
+    "side": {
+      "rays": 1024,
+      "geometric_blocked": 756,
+      "mask_blocked": 564,
+      "mask_revealed": 192,
+      "first_surface_discarded": 248
+    }
+  },
+  "scope": "Local orthographic axial and side rays through one static bushing, double-sided. A virtual target plane behind it is visible when all intersections fail the alpha test. No other scene geometry, rendered pixels or WEB output is measured."
+}

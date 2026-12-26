@@ -1,5 +1,7 @@
 """Model overlap of declared GPU allocations with uncertain lifetimes."""
+import argparse
 import json
+from pathlib import Path
 
 from scripts.summarize_app_gpu_samples import number
 
@@ -54,9 +56,23 @@ def audit():
             dict(allocation_id="scratch", size_mib=384, start_range_s=[1, 1.1], end_range_s=[2, 2.1]),
             dict(allocation_id="output", size_mib=256, start_range_s=[2+shift, 2.1+shift],
                  end_range_s=[3+shift, 3.1+shift])]
-        rows.append(dict(output_delay_s=shift, **review(allocations)))
+        rows.append(dict(output_delay_s=shift, **screen(allocations, 1024)))
     return dict(schema="daedalus.app_allocation_control.v1", synthetic=True, rows=rows)
 
 
+def screen(allocations, budget_mib):
+    budget = number(budget_mib, positive=True)
+    result = review(allocations)
+    low, high = result["guaranteed_overlap_peak_mib"], result["possible_overlap_peak_mib"]
+    status = "model_exceeds_budget" if low > budget else "model_within_budget" if high <= budget else "uncertain_overlap"
+    return dict(**result, budget_mib=budget, modeled_status=status,
+                execution_authorized=False)
+
+
 if __name__ == "__main__":
-    print(json.dumps(audit(), indent=2, allow_nan=False))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("record", type=Path, nargs="?", help="Private allocation model; omit for synthetic control")
+    args = parser.parse_args()
+    record = json.loads(args.record.read_text()) if args.record else None
+    result = screen(record["allocations"], record["budget_mib"]) if record else audit()
+    print(json.dumps(result, indent=2, allow_nan=False))

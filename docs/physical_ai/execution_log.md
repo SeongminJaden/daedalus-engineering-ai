@@ -23054,3 +23054,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Alpha mask](web-alpha-mask-v1.json) compares material coverage against an opaque control. No WEB output was measured.
 - [Allocation lifetimes](app-allocation-control-v1.json) model possible overlap. No APP or GPU run occurred.
 - Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+
+## 2026-12-26 KST — Schedule and camera controls
+
+- [Schedule comparison](manifold-schedule-research.md) finds higher stress under 20/12 ticks. The development choice remains nominal 16/16 and misses the archived manifold reserve. Archive SHA-256 `fd37ed77df4f272015255c10afe9246c7212363eecd9baf072bb3c9ca25c51d1`.
+- [Masked camera rays](web-mask-camera-v1.json) reveal 192 of 756 side-view blocked rays and none of 700 axial rays. One synthetic GLB was exported locally, not submitted.
+- [Allocation screening](app-allocation-control-v1.json) models uncertain overlap and a delayed output. No GPU or APP run occurred.
+- Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+
+## 2026-12-26 KST — Section redesign and masked camera controls
+
+- [Schedule study](manifold-schedule-research.md) found the shorter exit increased stress. Archive SHA-256 `fd37ed77df4f272015255c10afe9246c7212363eecd9baf072bb3c9ca25c51d1`.
+- [Section redesign](manifold-geometry-research.md) selects a 4.1 mm wall on the spacer task. Its manifold simulation reaches 94.741 kPa against 95 kPa, with 0.038 N·m torque margin. The manifold failure motivated redesign, so this comparison is retrospective. Archive SHA-256 `721142d4624e47c14d0eb7733ba1039d566370463fef64188646ba1fe5d522ed`.
+- [Masked camera rays](web-mask-camera-v1.json) reveal 192 of 756 side-view blocked rays and none of 700 axial blocked rays. One synthetic GLB was exported locally and not submitted.
+- [Allocation screening](app-allocation-control-v1.json) models uncertain overlap. No GPU or APP run occurred.
+- Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

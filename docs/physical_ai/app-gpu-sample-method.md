@@ -49,3 +49,6 @@ The [synthetic clock control](app-clock-control-v1.json) maps GPU timestamps bet
 ### Allocation lifetimes
 
 The [synthetic lifetime control](app-allocation-control-v1.json) bounds overlapping live allocations using declared start and end intervals. Delaying an output changes the possible peak from 1,152 to 896 MiB while the sum stays fixed. This model excludes allocator caches, fragmentation and other processes. Run `.venv/bin/python -m scripts.screen_app_allocation_lifetimes` to reproduce it. No GPU measurement was made.
+
+
+The [allocation model](app-allocation-control-v1.json) can screen declared lifetimes against a modeled budget. It distinguishes guaranteed excess, uncertain overlap and modeled fit. Pass a private JSON record containing `allocations` and `budget_mib` to `.venv/bin/python -m scripts.screen_app_allocation_lifetimes`. The result never authorizes execution.

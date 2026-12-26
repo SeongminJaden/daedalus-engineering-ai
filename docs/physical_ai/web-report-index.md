@@ -1666,3 +1666,8 @@ The [bounds control](web-accessor-bounds-v1.json) changes only POSITION bounds m
 ### Alpha-mask coverage
 
 The [material control](web-alpha-mask-v1.json) samples procedural apertures at triangle centroids and edge midpoints on a textured bushing. MASK discards 3,228 of 13,504 samples while OPAQUE discards none. These are local material samples, not rendered pixels or WEB results. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_alpha_mask`.
+
+
+### Masked bushing camera rays
+
+The [camera control](web-mask-camera-v1.json) compares axial and side views of a double-sided alpha-masked bushing. Of 756 side-view rays intersecting geometry, 192 reach a virtual plane through discarded surfaces. Axial rays reveal none of the 700 geometrically blocked samples. This isolated ray model excludes the rest of the scene and WEB rendering. Export the pinned synthetic source with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_mask_camera --output artifacts/beta/new-mask-camera.glb`. The destination must be new.
