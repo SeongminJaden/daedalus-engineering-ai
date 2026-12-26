@@ -23511,3 +23511,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Intermediate section](light-guide-intermediate.md) passes both simulated marks from its own release. Entry stress reserve is 122.43 Pa and witness torque reserve is 0.00146 N·m. Tolerance and hardware remain unassessed.
 - [Exposure rate selection](web-exposure-rate-choice.md) separates spread and centroid constraints. [APP fit screening](app-bound-workcell-pair.md#sampled-fit-screen) retains unknown sections.
 - WEB session expired, organizer search empty and guides reviewed. Issue page inspection timed out. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Wall variation and camera resolution
+
+- [Wall variation](light-guide-wall-variation.md) tests two independently commissioned deviations. The thinner wall fails entry stress and the thicker wall fails witness torque.
+- [Crop resolution study](web-visibility-resolution.md) measures grid-dependent ownership. [APP memory scenario](app-workcell-memory-scenario.md) compares pinned sources under hypothetical overhead assumptions.
+- WEB session expired, organizer search empty and guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

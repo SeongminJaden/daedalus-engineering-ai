@@ -1,0 +1,345 @@
+{
+  "schema": "daedalus.web_visibility_resolution.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "supplied_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "time_s": 0.5,
+  "rows": [
+    {
+      "control": "frozen",
+      "view": "original",
+      "target": "pin-00-0",
+      "grid": [
+        48,
+        32
+      ],
+      "source_cells": 1022,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.6653645833333334,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "original",
+      "target": "pin-00-0",
+      "grid": [
+        48,
+        32
+      ],
+      "source_cells": 1022,
+      "supplied_cells": 1022,
+      "retained_cells": 1007,
+      "source_coverage": 0.6653645833333334,
+      "retained_fraction": 0.9853228962818004
+    },
+    {
+      "control": "frozen",
+      "view": "original",
+      "target": "pin-00-0",
+      "grid": [
+        96,
+        64
+      ],
+      "source_cells": 4102,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.6676432291666666,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "original",
+      "target": "pin-00-0",
+      "grid": [
+        96,
+        64
+      ],
+      "source_cells": 4102,
+      "supplied_cells": 4103,
+      "retained_cells": 4049,
+      "source_coverage": 0.6676432291666666,
+      "retained_fraction": 0.9870794734275963
+    },
+    {
+      "control": "frozen",
+      "view": "original",
+      "target": "pin-00-0",
+      "grid": [
+        144,
+        96
+      ],
+      "source_cells": 9227,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.6674623842592593,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "original",
+      "target": "pin-00-0",
+      "grid": [
+        144,
+        96
+      ],
+      "source_cells": 9227,
+      "supplied_cells": 9228,
+      "retained_cells": 9101,
+      "source_coverage": 0.6674623842592593,
+      "retained_fraction": 0.9863444239731224
+    },
+    {
+      "control": "frozen",
+      "view": "original",
+      "target": "pin-01-0",
+      "grid": [
+        48,
+        32
+      ],
+      "source_cells": 1022,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.6653645833333334,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "original",
+      "target": "pin-01-0",
+      "grid": [
+        48,
+        32
+      ],
+      "source_cells": 1022,
+      "supplied_cells": 1021,
+      "retained_cells": 1007,
+      "source_coverage": 0.6653645833333334,
+      "retained_fraction": 0.9853228962818004
+    },
+    {
+      "control": "frozen",
+      "view": "original",
+      "target": "pin-01-0",
+      "grid": [
+        96,
+        64
+      ],
+      "source_cells": 4102,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.6676432291666666,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "original",
+      "target": "pin-01-0",
+      "grid": [
+        96,
+        64
+      ],
+      "source_cells": 4102,
+      "supplied_cells": 4102,
+      "retained_cells": 4048,
+      "source_coverage": 0.6676432291666666,
+      "retained_fraction": 0.9868356899073623
+    },
+    {
+      "control": "frozen",
+      "view": "original",
+      "target": "pin-01-0",
+      "grid": [
+        144,
+        96
+      ],
+      "source_cells": 9227,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.6674623842592593,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "original",
+      "target": "pin-01-0",
+      "grid": [
+        144,
+        96
+      ],
+      "source_cells": 9227,
+      "supplied_cells": 9230,
+      "retained_cells": 9100,
+      "source_coverage": 0.6674623842592593,
+      "retained_fraction": 0.9862360463856075
+    },
+    {
+      "control": "frozen",
+      "view": "elevated",
+      "target": "pin-00-0",
+      "grid": [
+        48,
+        32
+      ],
+      "source_cells": 1142,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.7434895833333334,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "elevated",
+      "target": "pin-00-0",
+      "grid": [
+        48,
+        32
+      ],
+      "source_cells": 1142,
+      "supplied_cells": 1130,
+      "retained_cells": 1122,
+      "source_coverage": 0.7434895833333334,
+      "retained_fraction": 0.9824868651488616
+    },
+    {
+      "control": "frozen",
+      "view": "elevated",
+      "target": "pin-00-0",
+      "grid": [
+        96,
+        64
+      ],
+      "source_cells": 4560,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.7421875,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "elevated",
+      "target": "pin-00-0",
+      "grid": [
+        96,
+        64
+      ],
+      "source_cells": 4560,
+      "supplied_cells": 4560,
+      "retained_cells": 4507,
+      "source_coverage": 0.7421875,
+      "retained_fraction": 0.9883771929824562
+    },
+    {
+      "control": "frozen",
+      "view": "elevated",
+      "target": "pin-00-0",
+      "grid": [
+        144,
+        96
+      ],
+      "source_cells": 10222,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.7394386574074074,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "elevated",
+      "target": "pin-00-0",
+      "grid": [
+        144,
+        96
+      ],
+      "source_cells": 10222,
+      "supplied_cells": 10270,
+      "retained_cells": 10112,
+      "source_coverage": 0.7394386574074074,
+      "retained_fraction": 0.98923889649775
+    },
+    {
+      "control": "frozen",
+      "view": "elevated",
+      "target": "pin-01-0",
+      "grid": [
+        48,
+        32
+      ],
+      "source_cells": 1142,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.7434895833333334,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "elevated",
+      "target": "pin-01-0",
+      "grid": [
+        48,
+        32
+      ],
+      "source_cells": 1142,
+      "supplied_cells": 1127,
+      "retained_cells": 1120,
+      "source_coverage": 0.7434895833333334,
+      "retained_fraction": 0.9807355516637478
+    },
+    {
+      "control": "frozen",
+      "view": "elevated",
+      "target": "pin-01-0",
+      "grid": [
+        96,
+        64
+      ],
+      "source_cells": 4560,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.7421875,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "elevated",
+      "target": "pin-01-0",
+      "grid": [
+        96,
+        64
+      ],
+      "source_cells": 4560,
+      "supplied_cells": 4562,
+      "retained_cells": 4509,
+      "source_coverage": 0.7421875,
+      "retained_fraction": 0.9888157894736842
+    },
+    {
+      "control": "frozen",
+      "view": "elevated",
+      "target": "pin-01-0",
+      "grid": [
+        144,
+        96
+      ],
+      "source_cells": 10222,
+      "supplied_cells": 0,
+      "retained_cells": 0,
+      "source_coverage": 0.7394386574074074,
+      "retained_fraction": 0.0
+    },
+    {
+      "control": "shifted_target",
+      "view": "elevated",
+      "target": "pin-01-0",
+      "grid": [
+        144,
+        96
+      ],
+      "source_cells": 10222,
+      "supplied_cells": 10259,
+      "retained_cells": 10120,
+      "source_coverage": 0.7394386574074074,
+      "retained_fraction": 0.9900215222070045
+    }
+  ],
+  "scope": "Synthetic frozen motion and a 1% projected target shift in fixed source crops. Cell-center ownership is resolution dependent. The finest grid is a comparison, not ground truth. No rendered detection, continuous visibility or WEB service is measured."
+}

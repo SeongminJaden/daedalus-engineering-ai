@@ -2110,3 +2110,9 @@ The [exposure screen](web-exposure-error-screen.md) checks separate centroid and
 The [rate selection study](web-exposure-rate-choice.md) shows that the frozen
 control can meet a spread-only budget at 60 fps while still failing a tighter
 centroid cap. No new WEB job was submitted.
+
+### Crop resolution sensitivity
+
+The [resolution study](web-visibility-resolution.md) compares frozen motion
+and a small projected target shift at three bounded grids. It records
+source ownership counts and retains the grid-dependent result.

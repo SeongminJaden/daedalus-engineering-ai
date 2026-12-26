@@ -2428,3 +2428,8 @@ The [bound pair review](app-bound-workcell-pair.md) checks both declared cloud c
 
 The [sampled fit screen](app-bound-workcell-pair.md#sampled-fit-screen) checks
 each bound return against its own source and preserves unresolved sections.
+
+### Hypothetical workcell memory
+
+The [memory scenario](app-workcell-memory-scenario.md) compares pinned
+payloads under explicit overhead assumptions. It does not verify GPU fit.

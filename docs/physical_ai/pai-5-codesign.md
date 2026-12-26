@@ -1685,3 +1685,7 @@ The [50 × 70 mm section](light-guide-aspect.md) passes simulated commissioning 
 ### Light-guide intermediate section
 
 The [3.56 mm section](light-guide-intermediate.md) passes both simulated marks from its own release. Entry stress and witness torque reserves are narrow. Tolerance and hardware remain unassessed.
+
+### Light-guide wall variation
+
+The [discrete wall study](light-guide-wall-variation.md) finds that both ±0.01 mm samples fail the route. The thinner wall exceeds entry stress and the thicker wall exceeds witness torque. Continuous tolerance remains unassessed.

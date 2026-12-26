@@ -54,11 +54,14 @@ def crop(parts):
     return low-pad, high+pad
 
 
-def raster(parts, bounds, labels):
+def raster(parts, bounds, labels, grid=GRID):
     """Perspective-correct nearest opaque triangle at each grid-cell center."""
-    width, height = GRID
+    if (not isinstance(grid, (tuple, list)) or len(grid) != 2
+            or any(type(v) is not int or not 2 <= v <= limit for v, limit in zip(grid, (192, 128)))):
+        raise ValueError("Invalid bounded raster grid")
+    width, height = grid
     low, high = bounds
-    scale = np.array(GRID)/(high-low)
+    scale = np.array(grid)/(high-low)
     depth = np.full(width*height, np.inf)
     owner = np.full(width*height, -1, dtype=int)
     total = 0
