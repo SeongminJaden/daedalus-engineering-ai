@@ -29,3 +29,8 @@ The [synthetic aliasing study](app-sampling-alias-v1.json) enumerates integer-mi
 ```sh
 .venv/bin/python -m scripts.screen_app_sampling_alias
 ```
+
+
+### Sampling jitter and dropout
+
+The [synthetic jitter study](app-sampling-jitter-v1.json) evaluates a 30 ms memory pulse over 1,000 phases and seeds per condition. At 100 ms and 250 ms intervals, ideal sampling detects 318 and 131 pulses. With ±20 ms timestamp jitter and 20% independent dropout it detects 266 and 89. These are synthetic observations, not GPU or APP results. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_sampling_jitter`.

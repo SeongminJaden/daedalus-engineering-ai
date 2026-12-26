@@ -23022,3 +23022,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB import audit](web-instance-import-v1.json) independently loads the static GLB and confirms one shared target mesh, matching decoded textures and bounded vertex/UV differences. It does not measure WEB playback.
 - [APP sampling study](app-sampling-alias-v1.json) models missed transient memory spikes across sampling phases. No GPU or APP measurements were collected.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Design transfer and transform controls
+
+- [Disjoint-pair choice](spacer-pair-choice-transfer.md) identifies a 0.435 kPa stress-budget violation on the second pair. The nominal alternative passes. Archive SHA-256 `66a0831329cb70ee0f0c3270aec206747fe851e198d63975ca0766b66ee43724`. Shared commissioning limits generalization.
+- [WEB hierarchy control](web-transform-hierarchy-v1.json) measures shear loss and a baked-mesh control. One synthetic GLB was generated locally and was not submitted.
+- [APP sampling jitter](app-sampling-jitter-v1.json) measures synthetic pulse detection under dropout. No GPU or APP run occurred.
+- Eight focused tests passed. Official guide reviewed, organizer search unchanged and WEB signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

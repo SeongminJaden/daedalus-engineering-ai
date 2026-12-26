@@ -1646,3 +1646,8 @@ The [import audit](web-instance-import-v1.json) loads the instanced scene throug
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_instance_import
 ```
+
+
+### Synthetic transform hierarchy control
+
+The [hierarchy audit](web-transform-hierarchy-v1.json) compares a rotated bushing under nonuniform fixture scale with two flattening methods. Dropping shear produces up to 0.259807 mm radial error across 48 rays. Baking the target transform into a cloned mesh reduces the maximum to 0.000000406 mm. These are local measurements, with no service submission. Generate a new source with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_transform_hierarchy --output artifacts/beta/new-scaled-fixture.glb`. The output must not already exist.

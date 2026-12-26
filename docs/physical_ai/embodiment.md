@@ -6235,3 +6235,8 @@ The [budget adapter](spacer-budget-adapter.md) learns a nearest-neighbor choice 
 ### Evidence-gated policy fallback
 
 The [fallback supervisor](spacer-budget-fallback.md) checks alternatives when the frozen budget adapter cannot admit its choice. On four held-out budget combinations it recovers the one missed feasible choice, matching all four exact decisions. It uses 12 option checks versus 16 for exhaustive verification. The episodes and fixture are shared with training.
+
+
+### Design choice across disjoint pairs
+
+The [paired transfer study](spacer-pair-choice-transfer.md) tests a fixed design choice on a second simulated fixture pair. At 87 kPa the corrected 3.9 mm arm fails by 0.435 kPa, while the nominal arm passes at 85.938 kPa. Both pairs share commissioning and fixture family.

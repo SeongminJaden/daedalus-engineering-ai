@@ -1,0 +1,43 @@
+{
+  "schema": "daedalus.web_transform_hierarchy.v1",
+  "node": "bushing-3-7",
+  "reference_sha256": "d8680210d09c893ae8232d57afb6d43f3078da2a09d0c76d255da3eb0872e1f7",
+  "reference_bytes": 2533196,
+  "linear_transform": [
+    [
+      0.8660254037844386,
+      0.0,
+      0.4999999999999999
+    ],
+    [
+      0.09771849468434686,
+      0.9781476007338056,
+      -0.16925339763243805
+    ],
+    [
+      -0.45972937234488853,
+      0.20791169081775931,
+      0.7962746306330974
+    ]
+  ],
+  "dropped_shear_norm": 0.036742346141747685,
+  "rows": [
+    {
+      "mode": "approximate",
+      "max_world_vertex_error_mm": 0.7014810932995961,
+      "max_radial_error_mm": 0.2598071962565968,
+      "radial_samples": 48,
+      "sha256": "2bf366ed32fe5b94c1e6ff86e1d95ab7e355b3331328eebffb3b31149f977235",
+      "bytes": 2533068
+    },
+    {
+      "mode": "baked",
+      "max_world_vertex_error_mm": 1.4814309169506565e-06,
+      "max_radial_error_mm": 4.0610623891490505e-07,
+      "radial_samples": 48,
+      "sha256": "e77ab0a8a30cb7df5b185cd4c6bda87830feb2ef0561bc983386e84fb966431d",
+      "bytes": 2553736
+    }
+  ],
+  "scope": "Synthetic nonuniform fixture scale and rotated bushing. Approximate flattening discards shear. Baking clones the shared target mesh. No WEB optimizer or service behavior is measured."
+}

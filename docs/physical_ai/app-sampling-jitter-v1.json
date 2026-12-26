@@ -1,0 +1,41 @@
+{
+  "schema": "daedalus.app_sampling_jitter.v1",
+  "pulse_duration_ms": 30,
+  "baseline_mib": 128,
+  "pulse_peak_mib": 512,
+  "rows": [
+    {
+      "interval_ms": 100,
+      "jitter_ms": 0,
+      "dropout_probability": 0.0,
+      "trials": 1000,
+      "detected": 318,
+      "gap_flags": 0
+    },
+    {
+      "interval_ms": 100,
+      "jitter_ms": 20,
+      "dropout_probability": 0.2,
+      "trials": 1000,
+      "detected": 266,
+      "gap_flags": 625
+    },
+    {
+      "interval_ms": 250,
+      "jitter_ms": 0,
+      "dropout_probability": 0.0,
+      "trials": 1000,
+      "detected": 131,
+      "gap_flags": 0
+    },
+    {
+      "interval_ms": 250,
+      "jitter_ms": 20,
+      "dropout_probability": 0.2,
+      "trials": 1000,
+      "detected": 89,
+      "gap_flags": 246
+    }
+  ],
+  "scope": "Synthetic rectangular pulse with uniform integer phase and independent uniform timestamp jitter and sample dropout. These assumptions do not describe a measured GPU or establish APP performance."
+}
