@@ -1,0 +1,28 @@
+{
+  "schema": "daedalus.app_allocation_control.v1",
+  "synthetic": true,
+  "rows": [
+    {
+      "output_delay_s": 0.0,
+      "schema": "daedalus.app_allocation_overlap.v1",
+      "allocations": 3,
+      "sum_all_mib": 1152.0,
+      "guaranteed_overlap_peak_mib": 896.0,
+      "possible_overlap_peak_mib": 1152.0,
+      "guaranteed_witness_s": 1.1,
+      "possible_witness_s": 2.0,
+      "scope": "Bounds on modeled live allocations under independent timing intervals. Allocator caching, fragmentation, driver overhead and other processes are excluded."
+    },
+    {
+      "output_delay_s": 0.3,
+      "schema": "daedalus.app_allocation_overlap.v1",
+      "allocations": 3,
+      "sum_all_mib": 1152.0,
+      "guaranteed_overlap_peak_mib": 896.0,
+      "possible_overlap_peak_mib": 896.0,
+      "guaranteed_witness_s": 1.1,
+      "possible_witness_s": 1.0,
+      "scope": "Bounds on modeled live allocations under independent timing intervals. Allocator caching, fragmentation, driver overhead and other processes are excluded."
+    }
+  ]
+}

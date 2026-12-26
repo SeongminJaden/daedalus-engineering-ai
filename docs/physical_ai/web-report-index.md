@@ -1661,3 +1661,8 @@ The [winding control](web-reflected-winding-v1.json) checks a reflected bushing 
 ### Accessor bounds and possible false culling
 
 The [bounds control](web-accessor-bounds-v1.json) changes only POSITION bounds metadata for one synthetic bushing. All 1,700 vertices fall outside the stale box, which also misses the local view. The control is intentionally invalid glTF. Actual renderer and WEB behavior remain unmeasured. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_accessor_bounds`.
+
+
+### Alpha-mask coverage
+
+The [material control](web-alpha-mask-v1.json) samples procedural apertures at triangle centroids and edge midpoints on a textured bushing. MASK discards 3,228 of 13,504 samples while OPAQUE discards none. These are local material samples, not rendered pixels or WEB results. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_alpha_mask`.

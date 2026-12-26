@@ -44,3 +44,8 @@ The [identity control](app-process-identity-control-v1.json) constructs equal 51
 ### Clock alignment uncertainty
 
 The [synthetic clock control](app-clock-control-v1.json) maps GPU timestamps between two synchronization anchors with declared uncertainty. A boundary sample is ambiguous, so the certain and possible mapped active sample peaks are 256 and 768 MiB. One sample lies outside the synchronization range. The model does not estimate true peak memory or establish APP execution. Run `.venv/bin/python -m scripts.screen_app_clock_alignment` for the control.
+
+
+### Allocation lifetimes
+
+The [synthetic lifetime control](app-allocation-control-v1.json) bounds overlapping live allocations using declared start and end intervals. Delaying an output changes the possible peak from 1,152 to 896 MiB while the sum stays fixed. This model excludes allocator caches, fragmentation and other processes. Run `.venv/bin/python -m scripts.screen_app_allocation_lifetimes` to reproduce it. No GPU measurement was made.

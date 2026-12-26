@@ -23046,3 +23046,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Accessor bounds](web-accessor-bounds-v1.json) isolates a stale metadata control with a possible false cull. No WEB service output was measured.
 - [Clock alignment](app-clock-control-v1.json) preserves ambiguous and unmapped synthetic samples. No APP or GPU run occurred.
 - Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+
+## 2026-12-26 KST — Manifold transfer and material controls
+
+- [Manifold transfer](manifold-port-transfer.md) finds that the sealed nominal design exceeds the 95 kPa reserve by 1.361 kPa on newly authored port centers. Both designs complete the simulated task. No observed design qualifies at the tested schedule. Archive SHA-256 `80a7396a981e3a20d00e10b50059161cb1174d58980c44199c5faf396f87ce36`.
+- [Alpha mask](web-alpha-mask-v1.json) compares material coverage against an opaque control. No WEB output was measured.
+- [Allocation lifetimes](app-allocation-control-v1.json) model possible overlap. No APP or GPU run occurred.
+- Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

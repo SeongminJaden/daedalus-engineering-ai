@@ -3017,3 +3017,8 @@ The [third-pair study](docs/physical_ai/spacer-third-pair.md) tests the nominal 
 ### Transfer under a changed payload
 
 The [200 g transfer study](docs/physical_ai/spacer-third-payload.md) tests the second-pair design choice on the third pair. The nominal arm meets the 95 kPa reserve at 94.362 kPa. The corrected arm reaches 96.040 kPa. The fixture family and commissioning releases are shared.
+
+
+### Transfer to staggered manifold ports
+
+The [manifold study](docs/physical_ai/manifold-port-transfer.md) tests the sealed spacer decision on two newly authored port centers. Both arms complete the simulated task, but neither meets the 95 kPa reserve. The selected nominal arm reaches 96.361 kPa. The model shares commissioning and does not represent the physical manifold.

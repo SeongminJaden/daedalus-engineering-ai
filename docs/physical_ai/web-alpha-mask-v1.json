@@ -1,0 +1,21 @@
+{
+  "schema": "daedalus.web_alpha_mask.v1",
+  "node": "bushing-3-7",
+  "rows": {
+    "MASK": {
+      "sha256": "27a4c153d4aa5c7fc6ff61f4bba29b8320b68ed333732e2a88f351f996ec6b60",
+      "triangles": 3376,
+      "samples": 13504,
+      "visible": 10276,
+      "discarded": 3228
+    },
+    "OPAQUE": {
+      "sha256": "8b180591c27618f4911981a2b5e87a5e0b46bce31421f221691d7d5e1936d4af",
+      "triangles": 3376,
+      "samples": 13504,
+      "visible": 13504,
+      "discarded": 0
+    }
+  },
+  "scope": "Procedural alpha apertures sampled at triangle centroids and edge midpoints. The opaque control ignores alpha. This is material-space coverage, not camera visibility, rendered pixels or a WEB result."
+}
