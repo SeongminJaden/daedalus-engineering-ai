@@ -22998,3 +22998,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB export](web-report-index.md) writes one hash-verified synthetic instanced GLB locally. The source has not been submitted.
 - [APP control plan](app-residency-controls.md) gates single-axis stress comparisons on modeled residency and declared prerequisites. No GPU or APP run was made.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Joint timing choice and visual controls
+
+- [Joint design and timing](spacer-payload-timing-choice.md) selects the nominal 16-tick arm at a 3.50 s deadline under 95 kPa. At 3.75 s it selects the corrected 20-tick arm, saving 8.185 g. Neither meets 3.70 N·m. Archive SHA-256 `15c3a3df4362f1c53f20fe9f4bc716e048c11f9bb35a7f559001ed684d80e5e6`.
+- [WEB visual controls](web-instance-visual-v1.json) show the source, shared mesh, unsafe weld and error heat map at three views. These are local synthetic rasters, with no WEB output.
+- [APP sample summary](app-gpu-sample-method.md) validates manually supplied memory samples and flags missing observations. Only synthetic test records were used.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

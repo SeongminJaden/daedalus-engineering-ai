@@ -1,0 +1,44 @@
+{
+  "schema": "daedalus.web_instance_visual.v1",
+  "node": "bushing-3-7",
+  "base_sha256": "9e71f4e038d597a5706961701e6f6ce70e74e457036f0c0e538bd258400042d0",
+  "shared_sha256": "7225753bf73c1bd66a703ba9de086d3b25bd518e038c0e1acc37edfee86e9843",
+  "unsafe_sha256": "b446cb802fcbf850d0df71d2ccc5c885d3c0a2bb1d0d9a7f85dac7d42af4ee09",
+  "png_sha256": "33642d74b5eeb7a50785774da36aed6c4589cba719490c72e1814d285ae0c205",
+  "rows": [
+    {
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "visible_pixels": 17224,
+      "max_shared_rgb_error": 0.003165878146091927,
+      "changed_unsafe_pixels": 396,
+      "max_unsafe_rgb_error": 60.46768096835933
+    },
+    {
+      "direction": [
+        1.0,
+        0.4,
+        0.6
+      ],
+      "visible_pixels": 20733,
+      "max_shared_rgb_error": 0.009041483422388788,
+      "changed_unsafe_pixels": 397,
+      "max_unsafe_rgb_error": 67.50602008515078
+    },
+    {
+      "direction": [
+        -1.0,
+        0.2,
+        0.0
+      ],
+      "visible_pixels": 20298,
+      "max_shared_rgb_error": 0.0023731128420934056,
+      "changed_unsafe_pixels": 57,
+      "max_unsafe_rgb_error": 68.33333333333333
+    }
+  ],
+  "scope": "Unlit orthographic texture raster of one isolated synthetic bushing. The position-only weld is an unsafe local control. No WEB output is shown."
+}

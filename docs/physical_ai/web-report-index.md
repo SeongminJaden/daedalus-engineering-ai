@@ -1617,3 +1617,14 @@ The [exporter](../../scripts/prepare_web_instanced_workcell.py) rebuilds the syn
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_instanced_workcell --output artifacts/beta/web-instanced-textured-workcell-001.glb
 ```
+
+
+### Visual control for instanced texture seams
+
+The [local visual control](web-instance-visual-v1.json) compares a source bushing, the shared-mesh candidate and an intentionally unsafe position-only weld at three fixed views. The red heat map shows encoded RGB error from the unsafe weld. The shared candidate's maximum sampled RGB error is below 0.02 levels. The figure is an unlit synthetic raster and contains no WEB output.
+
+![Source, shared mesh, unsafe weld and error heat map](figures/web-instance-uv-controls.png)
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plot_web_instance_evidence --output artifacts/beta/web-instance-uv-controls.png
+```

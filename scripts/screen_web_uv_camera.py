@@ -13,7 +13,7 @@ SIZE = 128
 VIEWS = ((1., 0., 0.), (1., .4, .6), (-1., .2, 0.))
 
 
-def render(triangles, uv, image, direction, size=SIZE):
+def render(triangles, uv, image, direction, size=SIZE, frame=None):
     p = np.asarray(triangles, float)
     direction = np.asarray(direction, float)
     if size < 4 or p.ndim != 3 or p.shape[1:] != (3, 3) or uv.shape != p.shape[:2]+(2,):
@@ -27,10 +27,12 @@ def render(triangles, uv, image, direction, size=SIZE):
     right = np.cross(up, d)
     right /= np.linalg.norm(right)
     vertical = np.cross(d, right)
-    center = (p.min(axis=(0, 1))+p.max(axis=(0, 1)))/2
+    reference = p if frame is None else np.asarray(frame, float)
+    center = (reference.min(axis=(0, 1))+reference.max(axis=(0, 1)))/2
     q = p-center
     xy = np.stack((q@right, -(q@vertical)), axis=-1)
-    extent = np.max(np.abs(xy))
+    ref_xy = np.stack(((reference-center)@right, -((reference-center)@vertical)), axis=-1)
+    extent = np.max(np.abs(ref_xy))
     if extent < 1e-12:
         raise ValueError("Degenerate projection")
     xy = xy/extent*(size*.45)+(size-1)/2

@@ -2149,3 +2149,8 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stress_residency
 ### Budgeted stress controls
 
 The [residency control plan](app-residency-controls.md) separates geometry and texture changes under an explicit hypothetical budget. Its completion declarations do not establish APP execution or host approval.
+
+
+### GPU sample interpretation
+
+The [sample method](app-gpu-sample-method.md) summarizes manually supplied device and process memory observations, including idle baseline and sampling gaps. It preserves the distinction between an observed sample maximum and an unknown true peak. No GPU telemetry was collected in this study.

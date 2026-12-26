@@ -2987,3 +2987,8 @@ The [robust selector](docs/physical_ai/spacer-payload-robust-choice.md) requires
 ### Slower control at 200 g
 
 The [20-tick trial](docs/physical_ai/spacer-payload-20tick.md) restores the corrected arm's 95 kPa stress reserve on the reused spacer route. Peak stress falls from 95.534 to 93.497 kPa. The complete episode takes 3.75 s, exceeding the prior 3.50 s deadline by 0.25 s. Both arms remain above the separate 3.70 N·m torque reserve.
+
+
+### Joint design and timing at 200 g
+
+The [timing selector](docs/physical_ai/spacer-payload-timing-choice.md) compares four observed arm and schedule combinations. At 95 kPa, a 3.50 s deadline selects the nominal arm at 16 ticks. A 3.75 s deadline selects the lighter corrected arm at 20 ticks, saving 8.185 g. Neither arm meets the separate 3.70 N·m reserve. These decisions use one simulated fixture pair.
