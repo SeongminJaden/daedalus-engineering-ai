@@ -1,0 +1,59 @@
+{
+  "synthetic": true,
+  "complete": {
+    "schema": "daedalus.app_factorial_repeats.v1",
+    "block_contrasts": {
+      "synthetic-0": {
+        "geometry_at_small_texture_mib": 40.0,
+        "texture_at_small_geometry_mib": 80.0,
+        "interaction_mib": 25.0
+      },
+      "synthetic-1": {
+        "geometry_at_small_texture_mib": 41.0,
+        "texture_at_small_geometry_mib": 77.0,
+        "interaction_mib": 30.0
+      }
+    },
+    "blockers": [],
+    "incomplete_blocks": [],
+    "observed_ranges": {
+      "geometry_at_small_texture_mib": {
+        "min_mib": 40.0,
+        "max_mib": 41.0,
+        "span_mib": 1.0
+      },
+      "texture_at_small_geometry_mib": {
+        "min_mib": 77.0,
+        "max_mib": 80.0,
+        "span_mib": 3.0
+      },
+      "interaction_mib": {
+        "min_mib": 25.0,
+        "max_mib": 30.0,
+        "span_mib": 5.0
+      }
+    },
+    "execution_verified": false,
+    "scope": "Ranges across declared complete repeat blocks only. Not confidence intervals, causal effects or proof of APP execution. Run ordering and independence are unverified."
+  },
+  "incomplete": {
+    "schema": "daedalus.app_factorial_repeats.v1",
+    "block_contrasts": {
+      "synthetic-0": {
+        "geometry_at_small_texture_mib": 40.0,
+        "texture_at_small_geometry_mib": 80.0,
+        "interaction_mib": 25.0
+      },
+      "synthetic-1": null
+    },
+    "blockers": [
+      "incomplete_blocks"
+    ],
+    "incomplete_blocks": [
+      "synthetic-1"
+    ],
+    "observed_ranges": null,
+    "execution_verified": false,
+    "scope": "Ranges across declared complete repeat blocks only. Not confidence intervals, causal effects or proof of APP execution. Run ordering and independence are unverified."
+  }
+}

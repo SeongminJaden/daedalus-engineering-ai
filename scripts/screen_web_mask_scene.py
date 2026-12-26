@@ -8,12 +8,14 @@ from scripts import compare_web_mask_camera as compare
 from scripts.audit_web_scene_raster import scene_parts
 
 
-def blockers(triangles, rays, axis, near, far):
+def first_depths(triangles, rays, axis, near, far):
     triangles, rays = np.asarray(triangles,float), np.asarray(rays,float)
     if (axis not in (0,1,2) or not np.isfinite(near) or not np.isfinite(far) or near >= far
             or triangles.ndim != 3 or triangles.shape[1:] != (3,3) or rays.ndim != 2
             or rays.shape[1] != 2 or not np.isfinite(triangles).all() or not np.isfinite(rays).all()):
         raise ValueError("Invalid ray geometry or depth interval")
+    if not len(triangles) or not len(rays):
+        return np.full(len(rays), np.inf), 0
     axes = [i for i in range(3) if i != axis]
     # Reject triangles outside the ray bundle before testing intersections.
     xy = triangles[:,:,axes]
@@ -35,8 +37,13 @@ def blockers(triangles, rays, axis, near, far):
         v = (e[:,0]*d[:,1]-e[:,1]*d[:,0])*inv
         z = (1-u-v)*triangles[:,0,axis]+u*triangles[:,1,axis]+v*triangles[:,2,axis]
         hit = valid & (u>=0) & (v>=0) & (u+v<=1) & (z>near) & (z<far)
-        hits.append(bool(hit.any()))
+        hits.append(float(z[hit].min()) if hit.any() else np.inf)
     return np.array(hits), len(triangles)
+
+
+def blockers(triangles, rays, axis, near, far):
+    depths, count = first_depths(triangles, rays, axis, near, far)
+    return np.isfinite(depths), count
 
 
 def audit():

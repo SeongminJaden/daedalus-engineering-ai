@@ -3057,3 +3057,7 @@ The [uncertainty study](docs/physical_ai/section-uncertainty-decision.md) screen
 ### Demonstration interpolation and held-out commands
 
 The [interpolator study](docs/physical_ai/shim-demo-interpolator.md) fits two frozen local policies on permitted terrace and dogleg demonstrations. Rotation augmentation increases shim-carrier command coverage from 0/2 to 1/2. Both abstain at entry. The later request depends on the deployed policy's achieved state, so route execution remains unverified.
+
+### Conditional demonstration-adapter replay
+
+The [conditional exit replay](docs/physical_ai/shim-adapter-conditional-exit.md) passes from the deployed controller's achieved handoff. Both adapters still abstain at entry, so autonomous route execution remains unverified.

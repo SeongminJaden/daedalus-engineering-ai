@@ -1690,3 +1690,10 @@ The [mask-return comparator](../../scripts/compare_web_mask_camera.py) also repo
 ### Scene blockers behind masked surfaces
 
 The [scene control](web-mask-scene-v1.json) adds other static workcell triangles to the masked-bushing rays. All 192 side-view rays that pass the target mask encounter other geometry before the virtual plane. Two nodes cover those rays. The test assumes other surfaces are opaque and does not measure WEB rendering or collision safety.
+
+### First scene owner on masked rays
+
+The [depth-order control](web-mask-depth-order-v1.json) resolves the first
+opaque owner instead of counting every intersected object. All 192 side-view
+mask-through rays first encounter `rim-x-3-0`, with at least 23.335 mm between
+the first two owners in the sampled depth window. No WEB output was measured.

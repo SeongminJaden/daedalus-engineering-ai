@@ -23111,3 +23111,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Scene blockers](web-mask-scene-v1.json) show all 192 side-view mask-through rays encounter other static geometry before the virtual plane. No WEB result was measured.
 - [Factorial sample control](app-factorial-control-v1.json) preserves missing cases and does not infer GPU causality. No APP run occurred.
 - Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+## 2026-12-26 KST — Conditional exit replay and depth ordering
+
+- [Conditional exit](shim-adapter-conditional-exit.md) matches the deployed trace from its achieved handoff. Entry abstention still blocks autonomous execution. Receipt SHA-256 `f909bb984c95a3a1cfe104abdbf313bcfcc2eda563d7d2b4fcabc9448beb29cc`.
+- [WEB depth order](web-mask-depth-order-v1.json) identifies the first opaque owner on all 192 sampled side rays. No service output was measured.
+- [APP repeat control](app-factorial-repeats-v1.json) preserves observed interaction ranges and rejects incomplete blocks. No GPU or APP run occurred.
+- Twelve focused tests passed. The guide was unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

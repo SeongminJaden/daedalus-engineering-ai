@@ -77,3 +77,11 @@ The [modeled selector](app-mip-quality-choice-v1.json) chooses the lowest-memory
 ### Four-case sample contrasts
 
 The [factorial review](../../scripts/review_app_factorial_samples.py) compares declared sampled process peaks across the four pinned geometry/texture cases. It requires matching devices, copy counts, sampling intervals and durations, plus complete identity declarations. Missing cases leave the interaction unresolved. The [synthetic control](app-factorial-control-v1.json) demonstrates the arithmetic. No APP run is verified.
+
+### Repeated factorial blocks
+
+The [repeat review](../../scripts/review_app_factorial_repeats.py) retains
+per-block contrasts and observed ranges under matching declared settings.
+Incomplete blocks prevent range reporting. The [synthetic control](app-factorial-repeats-v1.json)
+shows an interaction spanning 25 to 30 MiB. These ranges are not confidence
+intervals and do not establish causal effects or APP execution.

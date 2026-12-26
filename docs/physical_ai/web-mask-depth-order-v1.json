@@ -1,0 +1,24 @@
+{
+  "schema": "daedalus.web_mask_depth_order.v1",
+  "source_sha256": "d1acc9c7124582fb59ed038aba9eaa40ccde398f5594742de96f0095174fb529",
+  "target": "bushing-3-7",
+  "views": {
+    "axial": {
+      "through_target_mask": 0,
+      "first_owner": {},
+      "unblocked": 0,
+      "ambiguous": 0,
+      "minimum_owner_gap_mm": null
+    },
+    "side": {
+      "through_target_mask": 192,
+      "first_owner": {
+        "rim-x-3-0": 192
+      },
+      "unblocked": 0,
+      "ambiguous": 0,
+      "minimum_owner_gap_mm": 23.335456773182273
+    }
+  },
+  "scope": "Local orthographic rays and opaque static scene owners within the target depth window. Nearest owner is not a rendered image or a WEB result. Ties within 1 nm remain ambiguous."
+}

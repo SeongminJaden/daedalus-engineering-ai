@@ -6290,3 +6290,7 @@ The [uncertainty study](section-uncertainty-decision.md) screens fixed simulated
 ### Demonstration interpolation and held-out commands
 
 The [interpolator study](shim-demo-interpolator.md) fits two frozen local policies on permitted terrace and dogleg demonstrations. Rotation augmentation increases shim-carrier command coverage from 0/2 to 1/2. Both abstain at entry. The later request depends on the deployed policy's achieved state, so route execution remains unverified.
+
+### Conditional demonstration-adapter replay
+
+The [conditional exit replay](shim-adapter-conditional-exit.md) passes from the deployed controller's achieved handoff. Both adapters still abstain at entry, so autonomous route execution remains unverified.
