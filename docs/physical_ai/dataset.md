@@ -3525,3 +3525,7 @@ commissioning of the changed sections remains unassessed.
 ### Relay-cover transfer evidence
 
 [The archive](relay-cover-transfer.md) preserves all eight geometric candidates, the selected target, the shared policy and paired execution traces.
+
+### Station-specific design selection
+
+[The station selector](station-design-cover.md) compares shared and mixed arm variants under station-specific limits using pinned simulated executions.

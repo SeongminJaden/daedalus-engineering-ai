@@ -1911,3 +1911,7 @@ commissioning of the changed sections remains unassessed.
 ### Geometry-first design selection
 
 [The relay-cover study](relay-cover-transfer.md) selects the lighter of two passing simulated designs on one registered target.
+
+### Station-specific design selection
+
+[The station selector](station-design-cover.md) compares shared and mixed arm variants under station-specific limits using pinned simulated executions.

@@ -23862,3 +23862,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The relay-cover study](relay-cover-transfer.md) passes both arms at one geometry-selected 150 g target. The lighter design is selected under the registered gates.
 - [The encoding planner](packed-workcell-trial-plan.md) retains the standard source for manual review while extension support is unverified.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Station-specific design cover
+
+- [The selector](station-design-cover.md) finds a shared 3.60 mm design under common limits. Stricter station limits require two variants, adding 4.971 g across both assemblies.
+- WEB session expired; organizer search showed no new actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

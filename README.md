@@ -3428,3 +3428,7 @@ intervals do not bound the changed-plant simulations.
 ### Relay-cover transfer and encoding selection
 
 [The relay-cover study](docs/physical_ai/relay-cover-transfer.md) evaluates a geometry-selected target on both commissioned arms. [The encoding planner](docs/physical_ai/packed-workcell-trial-plan.md) separates WEB and APP capability evidence before ranking local candidates.
+
+### Station-specific design selection
+
+[The station selector](docs/physical_ai/station-design-cover.md) compares shared and mixed arm variants under station-specific limits using pinned simulated executions.

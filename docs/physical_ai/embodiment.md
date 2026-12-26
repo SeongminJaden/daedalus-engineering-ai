@@ -6677,3 +6677,7 @@ commissioning of the changed sections remains unassessed.
 ### Relay-cover target
 
 [The transfer](relay-cover-transfer.md) selects one eligible corner before policy inference and scores both arms from their own releases.
+
+### Station-specific design selection
+
+[The station selector](station-design-cover.md) compares shared and mixed arm variants under station-specific limits using pinned simulated executions.
