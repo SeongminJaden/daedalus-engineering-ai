@@ -60,3 +60,8 @@ The [local preflight](app-gripper-detail-preflight-v1.json) binds the 2,880-tria
 ```sh
 .venv/bin/python -m scripts.preflight_app_gripper_detail
 ```
+
+
+### Selected gripper return screen
+
+The [local controls](app-selected-gripper-controls-v1.json) combine topology, functional geometry, insertion margin and coupled-pose checks. The selected input passes. Moving one jaw inward causes all nine poses to fail. Run `.venv/bin/python -m scripts.audit_app_selected_gripper RETURNED.glb` for a local comparison. No APP result has been verified.

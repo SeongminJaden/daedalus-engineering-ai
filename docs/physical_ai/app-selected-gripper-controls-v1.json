@@ -1,0 +1,41 @@
+{
+  "schema": "daedalus.app_selected_gripper_controls.v1",
+  "identity": {
+    "schema": "daedalus.app_selected_gripper_audit.v1",
+    "selected_sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+    "supplied_sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+    "status": "within_screen",
+    "reasons": [],
+    "supplied_faces": 2880,
+    "minimum_sampled_clearance_mm": 0.4999987781047821,
+    "pose_status": "measured",
+    "lost_poses": [],
+    "scope": "Local geometry screen against the refined source and registered pose grid. No APP execution, force or contact validation is established."
+  },
+  "inward_jaw": {
+    "schema": "daedalus.app_selected_gripper_audit.v1",
+    "selected_sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+    "supplied_sha256": "7d02cdd24df69e843cbd0bd04498b78b0b5a66cc7ebd2385c397fc434563d78a",
+    "status": "review",
+    "reasons": [
+      "functional_geometry",
+      "insertion_margin",
+      "pose"
+    ],
+    "supplied_faces": 2880,
+    "minimum_sampled_clearance_mm": -0.2500012218952179,
+    "pose_status": "measured",
+    "lost_poses": [
+      "-0.05,-14.7",
+      "-0.05,0.0",
+      "-0.05,14.7",
+      "0.0,-14.7",
+      "0.0,0.0",
+      "0.0,14.7",
+      "0.05,-14.7",
+      "0.05,0.0",
+      "0.05,14.7"
+    ],
+    "scope": "Local geometry screen against the refined source and registered pose grid. No APP execution, force or contact validation is established."
+  }
+}

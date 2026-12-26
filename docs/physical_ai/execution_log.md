@@ -22846,3 +22846,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [WEB packing audit](web-bushing-pack-v1.json) reduces the selected GLB from 3,414,344 to 3,340,548 bytes, 5,692 below the source. Scene payload tests and the sampled bore audit pass. No service result is available.
 - The [APP detail preflight](app-gripper-detail-preflight-v1.json) binds the local 2,880-triangle candidate to its hash. All nine sampled poses pass. Approval, device eligibility and live quote remain unverified.
 - Official guides were reviewed and the refreshed organizer mail search returned no matches. Live jobs and balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Prospective stepped fixture and selected return screens
+
+- The [stepped datum transfer](stepped-datum-frontier-transfer.md) seals three synthetic 150 g targets and six frozen choices. All six independent moves pass original gates. At 95 kPa, the 4 mm wall reaches 87.548 kPa and the 3.5 mm comparator reaches 96.101 kPa. Three prior abstentions remain. The 125 g target is unassessed. Archive SHA-256 `d5f565cec7c1ee8737d93434c70ae9d57517b43dbd7bfaaa046747d2ade5f7f7`.
+- The [packed WEB return screen](web-packed-workcell-controls-v1.json) passes the local identity control and rejects radial shrink at −0.260 mm sampled clearance. The full scene controls were run locally.
+- The [selected APP return screen](app-selected-gripper-controls-v1.json) passes the local identity and detects nine lost poses after an inward jaw shift. These are synthetic controls.
+- Official guides were reviewed. The refreshed organizer mail search returned no matches. The existing WEB session is expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

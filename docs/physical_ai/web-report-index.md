@@ -1447,3 +1447,8 @@ The [packing audit](web-bushing-pack-v1.json) removes unused buffer data from th
 ```sh
 .venv/bin/python -m scripts.pack_web_bushing_candidate --output-dir artifacts/beta/bushing-packed-001
 ```
+
+
+### Packed workcell return screen
+
+The [local controls](web-packed-workcell-controls-v1.json) combine motion, topology, sampled clearance, camera readiness and bushing bore checks. The packed candidate passes; a radial shrink produces −0.260 mm sampled gauge clearance and requires review. Run the screen on a local return with `.venv/bin/python -m scripts.audit_web_packed_workcell RETURNED.glb`. This control is synthetic and has no service receipt.

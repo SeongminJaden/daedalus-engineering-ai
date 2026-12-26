@@ -1360,3 +1360,8 @@ The [selection consumer](payload-decision-receipt.md) reconstructs six gauge cho
 ### Gauge frontier and cap thresholds
 
 The [selection-only frontier](payload-cap-frontier.md) retains both gauges across mass, torque, stress and tracking. Exact stress and torque breakpoints identify when a gauge first qualifies. The twelve synthetic marks do not establish material or actuator limits.
+
+
+### Stepped datum transfer
+
+The [prospective stepped coupon](stepped-datum-frontier-transfer.md) tests frozen gauge choices on three new synthetic 150 g targets. The 4 mm choice passes the 95 kPa cap at 87.548 kPa; the 3.5 mm comparator reaches 96.101 kPa. Three contexts retain abstentions. The 125 g target remains unassessed.

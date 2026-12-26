@@ -1,0 +1,29 @@
+{
+  "schema": "daedalus.web_packed_workcell_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_packed_workcell_audit.v1",
+    "reference_sha256": "a85bd5ab7cd55251874e14ccc4fe1b70d1217adfeefd29e6162341e5b71bda1e",
+    "supplied_sha256": "a85bd5ab7cd55251874e14ccc4fe1b70d1217adfeefd29e6162341e5b71bda1e",
+    "status": "within_screen",
+    "reasons": [],
+    "scene_status": "measured",
+    "bore_status": "within_screen",
+    "bore_max_error_mm": 0.010530321284258903,
+    "bore_min_clearance_mm": 0.23946346328122559,
+    "scope": "Local sampled screens against the registered source. Not a service receipt, continuous insertion check or rendered camera measurement."
+  },
+  "radial_shrink": {
+    "schema": "daedalus.web_packed_workcell_audit.v1",
+    "reference_sha256": "a85bd5ab7cd55251874e14ccc4fe1b70d1217adfeefd29e6162341e5b71bda1e",
+    "supplied_sha256": "6764173e0a573e7eaac6177c76ecd642c67af6ab0493c1e0338c3fd41cad4748",
+    "status": "review",
+    "reasons": [
+      "bore"
+    ],
+    "scene_status": "measured",
+    "bore_status": "outside_screen",
+    "bore_max_error_mm": 0.510003494448414,
+    "bore_min_clearance_mm": -0.2600097098829295,
+    "scope": "Local sampled screens against the registered source. Not a service receipt, continuous insertion check or rendered camera measurement."
+  }
+}

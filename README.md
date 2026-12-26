@@ -2892,3 +2892,8 @@ The [selection consumer](docs/physical_ai/payload-decision-receipt.md) reconstru
 ### Gauge frontier sensitivity
 
 The [cap frontier](docs/physical_ai/payload-cap-frontier.md) reconstructs two nondominated gauges from twelve synthetic selection marks. It records full-precision stress and torque thresholds, including abstentions. Hardware limits remain unverified.
+
+
+### Stepped datum transfer
+
+The [prospective stepped coupon](docs/physical_ai/stepped-datum-frontier-transfer.md) tests frozen gauge choices on three new synthetic 150 g targets. The 4 mm choice passes the 95 kPa cap at 87.548 kPa; the 3.5 mm comparator reaches 96.101 kPa. Three contexts retain abstentions. The 125 g target remains unassessed.
