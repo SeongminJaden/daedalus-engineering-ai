@@ -2475,3 +2475,9 @@ unchanged bounds. No WEB or APP return was obtained.
 
 [The local screen](gate-task-screen.md) separates sampled overlap, raised-view
 occlusion and station topology blockers. No service result was obtained.
+
+### Gate capture cadence
+
+[The local cadence study](gate-capture-cadence.md) measures phase-dependent
+visibility underestimation against a discrete 200 Hz reference. No service
+output was obtained.

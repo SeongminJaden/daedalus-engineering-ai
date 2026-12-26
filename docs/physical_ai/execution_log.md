@@ -23581,3 +23581,14 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 ## 2026-12-27 KST — Separated inspection-rack targets
 
 - [Rack transfer](inspection-rack-transfer.md) places two targets 63.095 and 81.277 mm from the nearest pinned historical goals. Both designs pass static endpoint checks. The frozen policy abstains at entry and the second leg is blocked.
+
+## 2026-12-27 KST — Gate capture cadence
+
+- [Capture cadence](gate-capture-cadence.md) shows that 10 Hz captures report 24 or 35 newly occluded cells depending on phase, against a 35-cell discrete reference.
+- WEB and APP remain unverified. The tester guide and organizer search were reviewed. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Cable-comb calibration and capture cadence
+
+- [Calibration](cable-comb-calibration.md) increases command coverage from 0/2 to 1/2 on new marks. The issued trial fails tracking and stress with two clipped ticks. Both policies pass 0/2 dynamic trials.
+- [Capture cadence](gate-capture-cadence.md) reveals phase-dependent underestimation against a discrete 200 Hz reference. At 10 Hz the peak is 24 or 35 cells.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

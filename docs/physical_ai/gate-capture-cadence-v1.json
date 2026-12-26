@@ -1,0 +1,884 @@
+{
+  "schema": "daedalus.gate_capture_cadence.v1",
+  "synthetic": true,
+  "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+  "delayed_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+  "view": "raised",
+  "reference_hz": 200,
+  "rows": [
+    {
+      "tick": 0,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 1,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 2,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 3,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 4,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 5,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 6,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 7,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 8,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 9,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 10,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 11,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 12,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 13,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 14,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 15,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 16,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 17,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 18,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 19,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 20,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 21,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 22,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 23,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 24,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 25,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 26,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 27,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 28,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 29,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 30,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 31,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 32,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 33,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 34,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 35,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 36,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 37,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 38,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 39,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 40,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 41,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 42,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 43,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 44,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 45,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 46,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 47,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 48,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 49,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 50,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 51,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 52,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 53,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 54,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 55,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 56,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 57,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 58,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 59,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 60,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 61,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 62,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 63,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 64,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 65,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 66,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 67,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 68,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 69,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 70,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 71,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 72,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 73,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 74,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 75,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 76,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 77,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 78,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 79,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 80,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 81,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 82,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 83,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 84,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 85,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 86,
+      "newly_occluded": 1
+    },
+    {
+      "tick": 87,
+      "newly_occluded": 2
+    },
+    {
+      "tick": 88,
+      "newly_occluded": 3
+    },
+    {
+      "tick": 89,
+      "newly_occluded": 5
+    },
+    {
+      "tick": 90,
+      "newly_occluded": 7
+    },
+    {
+      "tick": 91,
+      "newly_occluded": 9
+    },
+    {
+      "tick": 92,
+      "newly_occluded": 11
+    },
+    {
+      "tick": 93,
+      "newly_occluded": 12
+    },
+    {
+      "tick": 94,
+      "newly_occluded": 14
+    },
+    {
+      "tick": 95,
+      "newly_occluded": 16
+    },
+    {
+      "tick": 96,
+      "newly_occluded": 19
+    },
+    {
+      "tick": 97,
+      "newly_occluded": 19
+    },
+    {
+      "tick": 98,
+      "newly_occluded": 21
+    },
+    {
+      "tick": 99,
+      "newly_occluded": 23
+    },
+    {
+      "tick": 100,
+      "newly_occluded": 24
+    },
+    {
+      "tick": 101,
+      "newly_occluded": 26
+    },
+    {
+      "tick": 102,
+      "newly_occluded": 28
+    },
+    {
+      "tick": 103,
+      "newly_occluded": 30
+    },
+    {
+      "tick": 104,
+      "newly_occluded": 31
+    },
+    {
+      "tick": 105,
+      "newly_occluded": 32
+    },
+    {
+      "tick": 106,
+      "newly_occluded": 33
+    },
+    {
+      "tick": 107,
+      "newly_occluded": 34
+    },
+    {
+      "tick": 108,
+      "newly_occluded": 34
+    },
+    {
+      "tick": 109,
+      "newly_occluded": 35
+    },
+    {
+      "tick": 110,
+      "newly_occluded": 35
+    },
+    {
+      "tick": 111,
+      "newly_occluded": 30
+    },
+    {
+      "tick": 112,
+      "newly_occluded": 30
+    },
+    {
+      "tick": 113,
+      "newly_occluded": 30
+    },
+    {
+      "tick": 114,
+      "newly_occluded": 25
+    },
+    {
+      "tick": 115,
+      "newly_occluded": 25
+    },
+    {
+      "tick": 116,
+      "newly_occluded": 25
+    },
+    {
+      "tick": 117,
+      "newly_occluded": 25
+    },
+    {
+      "tick": 118,
+      "newly_occluded": 20
+    },
+    {
+      "tick": 119,
+      "newly_occluded": 20
+    },
+    {
+      "tick": 120,
+      "newly_occluded": 20
+    },
+    {
+      "tick": 121,
+      "newly_occluded": 15
+    },
+    {
+      "tick": 122,
+      "newly_occluded": 15
+    },
+    {
+      "tick": 123,
+      "newly_occluded": 15
+    },
+    {
+      "tick": 124,
+      "newly_occluded": 15
+    },
+    {
+      "tick": 125,
+      "newly_occluded": 10
+    },
+    {
+      "tick": 126,
+      "newly_occluded": 10
+    },
+    {
+      "tick": 127,
+      "newly_occluded": 10
+    },
+    {
+      "tick": 128,
+      "newly_occluded": 5
+    },
+    {
+      "tick": 129,
+      "newly_occluded": 5
+    },
+    {
+      "tick": 130,
+      "newly_occluded": 5
+    },
+    {
+      "tick": 131,
+      "newly_occluded": 5
+    },
+    {
+      "tick": 132,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 133,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 134,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 135,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 136,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 137,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 138,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 139,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 140,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 141,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 142,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 143,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 144,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 145,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 146,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 147,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 148,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 149,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 150,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 151,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 152,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 153,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 154,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 155,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 156,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 157,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 158,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 159,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 160,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 161,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 162,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 163,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 164,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 165,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 166,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 167,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 168,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 169,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 170,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 171,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 172,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 173,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 174,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 175,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 176,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 177,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 178,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 179,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 180,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 181,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 182,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 183,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 184,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 185,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 186,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 187,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 188,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 189,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 190,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 191,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 192,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 193,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 194,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 195,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 196,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 197,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 198,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 199,
+      "newly_occluded": 0
+    },
+    {
+      "tick": 200,
+      "newly_occluded": 0
+    }
+  ],
+  "reference_peak": 35,
+  "reference_first_s": 0.43,
+  "reference_last_s": 0.655,
+  "schedules": [
+    {
+      "rate_hz": 5,
+      "phase_s": 0.0,
+      "samples": 6,
+      "peak_newly_occluded": 20,
+      "first_observed_s": 0.6,
+      "last_observed_s": 0.6
+    },
+    {
+      "rate_hz": 5,
+      "phase_s": 0.1,
+      "samples": 5,
+      "peak_newly_occluded": 24,
+      "first_observed_s": 0.5,
+      "last_observed_s": 0.5
+    },
+    {
+      "rate_hz": 10,
+      "phase_s": 0.0,
+      "samples": 11,
+      "peak_newly_occluded": 24,
+      "first_observed_s": 0.5,
+      "last_observed_s": 0.6
+    },
+    {
+      "rate_hz": 10,
+      "phase_s": 0.05,
+      "samples": 10,
+      "peak_newly_occluded": 35,
+      "first_observed_s": 0.45,
+      "last_observed_s": 0.65
+    },
+    {
+      "rate_hz": 20,
+      "phase_s": 0.0,
+      "samples": 21,
+      "peak_newly_occluded": 35,
+      "first_observed_s": 0.45,
+      "last_observed_s": 0.65
+    },
+    {
+      "rate_hz": 20,
+      "phase_s": 0.025,
+      "samples": 20,
+      "peak_newly_occluded": 32,
+      "first_observed_s": 0.475,
+      "last_observed_s": 0.625
+    },
+    {
+      "rate_hz": 25,
+      "phase_s": 0.0,
+      "samples": 26,
+      "peak_newly_occluded": 31,
+      "first_observed_s": 0.44,
+      "last_observed_s": 0.64
+    },
+    {
+      "rate_hz": 25,
+      "phase_s": 0.02,
+      "samples": 25,
+      "peak_newly_occluded": 34,
+      "first_observed_s": 0.46,
+      "last_observed_s": 0.62
+    }
+  ],
+  "scope": "Gate bounds and pallet cell centers only. Discrete 200 Hz reference; no continuous visibility, exposure, rendering or service performance is assessed."
+}

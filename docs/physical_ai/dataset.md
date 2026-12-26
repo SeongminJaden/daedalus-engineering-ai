@@ -3345,3 +3345,9 @@ mark, blocking the second. This is a synthetic fixture study.
 
 [The rack study](inspection-rack-transfer.md) finds static endpoints for both designs while
 the frozen policy abstains at entry. The second leg is blocked.
+
+### Cable-comb calibration
+
+[Training-only calibration](cable-comb-calibration.md) increases command coverage to one of
+two marks. The issued command fails the simulated tracking, torque and
+stress gates. No hardware performance was measured.
