@@ -3065,3 +3065,7 @@ The [conditional exit replay](docs/physical_ai/shim-adapter-conditional-exit.md)
 ### Family-validated equivariant policy
 
 The [sequence study](docs/physical_ai/shim-equivariant-sequence.md) completes two simulated shim-carrier marks from commissioning release. The gain is fitted on other synthetic families; the policy choice followed inspection of the shim failure. Both traces match the deployed controller.
+
+### Reed-switch transfer
+
+The [transfer study](docs/physical_ai/reed-switch-transfer.md) passes the first of two simulated datums. The second is excluded by the fixed training-separation rule, leaving full-route success unknown.

@@ -7,3 +7,17 @@ The 001 source has 16.953–16.966 µm radial clearance. The 002 source has 19.7
 This is a source-only control. It covers a single mid-bore plane with a fixed centered pin. Full-depth insertion, tilt, compliance and AeroPyle output remain unmeasured. The existing 002 converter and editor attempts encountered WebGL context errors. No new report or optimizer submission follows from this source comparison alone.
 
 Run `.venv/bin/python -m scripts.check_complex_workcell_bore_resolution` to reproduce the compact JSON. Its SHA-256 including the newline is `760b3cbffa75e08fbba69ad53deda6eec0ebbd0d9ba9cb60476a2b4892da28c6`.
+
+## Offset pin comparison
+
+The [eccentricity audit](complex-bore-eccentricity-v1.json) evaluates the
+same centered 001 axes in both source meshes, with 0, 17, 18, 19 and 20 µm
+offsets and eight headings for each nonzero offset. At 18 µm all 288
+001 sections have negative radial margin, from −1.018 to −0.984 µm.
+All 288 002 sections remain positive, from 1.797 to 1.817 µm. At 20 µm
+both sources have negative margins for every sampled section and heading.
+The different source tessellations therefore change the fixed-axis decision
+near the boundary. This is a mid-plane rigid-circle calculation. It does not
+establish full-depth insertion, deformation or WEB output.
+
+Reproduce with `.venv/bin/python -m scripts.compare_complex_bore_eccentricity`.

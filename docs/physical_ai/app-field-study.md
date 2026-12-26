@@ -2174,3 +2174,21 @@ The [sample comparison](app-gpu-sample-method.md) binds a private observation re
   Eligibility for this two-person company, GPU coverage and regional access
   remain unverified. This is a secondary lead, not a credit balance or an
   application. The existing startup shortlist remains the primary path.
+
+## Google virtual workstation candidate, 26 December 2026
+
+[Google's machine table](https://docs.cloud.google.com/compute/docs/accelerator-optimized-machines)
+lists `g2-standard-32` with 32 vCPUs, 128 GB RAM and one 24 GB L4.
+This is a candidate for screening. Confirm the application's CPU-core
+interpretation, actual GPU memory, region, quota and Ubuntu 24.04 support.
+[Google's workstation guidance](https://docs.cloud.google.com/compute/docs/gpus/install-grid-drivers)
+requires a visualization-capable configuration and vWS driver for graphics.
+It warns that Ubuntu 24.04 GRID drivers may lack full DRI3 support, affecting
+some desktop applications, VNC and Chromium. Verify the required driver
+version and desktop license before any launch.
+
+[Azure's Linux driver guidance](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/n-series-driver-setup)
+lists NCv6 RTX PRO 6000 BSE with Ubuntu 24.04 and vGPU 20.2. Confirm
+the selected VM's driver and graphics entitlement in the actual quote.
+Neither provider has a verified account quote, credit balance or capacity.
+No application or provisioning was performed.

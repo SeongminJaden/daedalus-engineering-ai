@@ -6298,3 +6298,7 @@ The [conditional exit replay](shim-adapter-conditional-exit.md) passes from the 
 ### Family-validated equivariant policy
 
 The [sequence study](shim-equivariant-sequence.md) completes two simulated shim-carrier marks from commissioning release. The gain is fitted on other synthetic families; the policy choice followed inspection of the shim failure. Both traces match the deployed controller.
+
+### Reed-switch transfer
+
+The [transfer study](reed-switch-transfer.md) passes the first of two simulated datums. The second is excluded by the fixed training-separation rule, leaving full-route success unknown.

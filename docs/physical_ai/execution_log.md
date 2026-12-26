@@ -23125,3 +23125,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB view screen](web-mask-view-selection-v1.json) finds no exposed virtual plane across eight radial views. All 96 mask-through rays per radial view are blocked in the local full-scene model. No service output was measured.
 - [APP field study](app-field-study.md) rechecks public provider offers. Google AI Transformation is a secondary unverified lead. No applications, resources or credits were used.
 - Five focused tests passed. Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+## 2026-12-26 KST — Reed-switch transfer and eccentric pin margins
+
+- [Reed-switch transfer](reed-switch-transfer.md) passes one of two new synthetic marks. The achieved second request is excluded at 1.160 mm from a training displacement under the unchanged 4 mm rule. No second simulation ran. Receipt SHA-256 `86498474240cb5eb5a18cfce7e7c92dd0556817f6cb80e3fff7163426ccc9533`.
+- [Eccentric pin comparison](complex-workcell-bore-resolution.md#offset-pin-comparison) finds opposite 18 µm offset decisions in 001 and 002 across all sampled sites and headings. This is a source-only mid-plane calculation.
+- [APP field study](app-field-study.md) records the G2 L4 workstation candidate and Ubuntu 24.04 DRI3 caveat. No host approval, quote or cloud action was verified.
+- Six focused tests passed. The guide was unchanged, organizer search returned no matches and issue access remains signed out. No upload or debit occurred.

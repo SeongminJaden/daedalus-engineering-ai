@@ -1708,3 +1708,8 @@ target control for mask diagnostics and retain the full scene for context.
 This local opaque-blocker model does not establish WEB rendering behavior.
 
 Reproduce with `.venv/bin/python -m scripts.screen_web_mask_view_selection`.
+
+The [eccentricity audit](complex-workcell-bore-resolution.md#offset-pin-comparison)
+finds opposite 18 µm offset decisions in the two registered source meshes.
+Use each source's own baseline when reviewing a returned mesh. This adds
+no WEB job or issue.
