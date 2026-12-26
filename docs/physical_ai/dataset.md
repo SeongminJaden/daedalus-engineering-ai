@@ -3318,3 +3318,7 @@ The [paired position-IK study](dowel-gauge-retarget.md) preserves two fixed worl
 ### Cartridge dynamic replay
 
 [Paired replay](cartridge-diagonal-replay.md) evaluates the shared first command once and the adapted second command separately. Both pass simulated gates.
+
+### Cartridge section selection
+
+[The paired selector](cartridge-section-choice.md) compares independently commissioned designs under the same frozen policy. Stress excludes the lighter alternative.

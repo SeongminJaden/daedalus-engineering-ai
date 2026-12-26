@@ -2449,3 +2449,7 @@ The [camera review](workcell-camera-receipt.md) requires declared closed-cloud e
 ### Hinged transfer gate candidate
 
 The [local gate control](workcell-gate-transfer.md) adds articulated gate motion beside the high-detail workcell. The synchronized candidate and delayed positive control differ in sampled clearance. No service run occurred.
+
+### Gate return review
+
+[The gate reviewer](workcell-gate-return.md) binds declared evidence and compares sampled rigid motion and oriented bounds. Local controls distinguish synchronized and delayed motion.

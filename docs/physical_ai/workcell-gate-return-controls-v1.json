@@ -1,0 +1,3246 @@
+{
+  "schema": "daedalus.workcell_gate_return_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.workcell_gate_return.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "samples": 201,
+    "scope": "Sampled oriented local bounding boxes. Overlap is conservative for non-box meshes. No continuous clearance, contact dynamics or service provenance is established.",
+    "status": "measured",
+    "rows": [
+      {
+        "time_s": 0.0,
+        "source_axis_gap_mm": 202.00004819780594,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.005,
+        "source_axis_gap_mm": 205.7641273282667,
+        "output_axis_gap_mm": 205.7641273282667,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.01,
+        "source_axis_gap_mm": 209.19859767755634,
+        "output_axis_gap_mm": 209.19859767755634,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.015,
+        "source_axis_gap_mm": 212.29816354148932,
+        "output_axis_gap_mm": 212.29816354148932,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.02,
+        "source_axis_gap_mm": 215.05804561430685,
+        "output_axis_gap_mm": 215.05804561430685,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.025,
+        "source_axis_gap_mm": 217.47398835801988,
+        "output_axis_gap_mm": 217.47398835801988,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.03,
+        "source_axis_gap_mm": 219.54226656413945,
+        "output_axis_gap_mm": 219.54226656413945,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.035,
+        "source_axis_gap_mm": 221.25969109767848,
+        "output_axis_gap_mm": 221.25969109767848,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.04,
+        "source_axis_gap_mm": 222.62361381456657,
+        "output_axis_gap_mm": 222.62361381456657,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.045,
+        "source_axis_gap_mm": 223.6319316448965,
+        "output_axis_gap_mm": 223.6319316448965,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.05,
+        "source_axis_gap_mm": 224.2830898357041,
+        "output_axis_gap_mm": 224.2830898357041,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.055,
+        "source_axis_gap_mm": 224.57608434828617,
+        "output_axis_gap_mm": 224.57608434828617,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.06,
+        "source_axis_gap_mm": 224.51046340635423,
+        "output_axis_gap_mm": 224.51046340635423,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.065,
+        "source_axis_gap_mm": 224.08632819264153,
+        "output_axis_gap_mm": 224.08632819264153,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.07,
+        "source_axis_gap_mm": 223.3043326928863,
+        "output_axis_gap_mm": 223.3043326928863,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.075,
+        "source_axis_gap_mm": 222.16568268743288,
+        "output_axis_gap_mm": 222.16568268743288,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.08,
+        "source_axis_gap_mm": 220.67213389200646,
+        "output_axis_gap_mm": 220.67213389200646,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.085,
+        "source_axis_gap_mm": 218.8259892505265,
+        "output_axis_gap_mm": 218.8259892505265,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.09,
+        "source_axis_gap_mm": 216.63009538413394,
+        "output_axis_gap_mm": 216.63009538413394,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.095,
+        "source_axis_gap_mm": 214.0878382019083,
+        "output_axis_gap_mm": 214.0878382019083,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.1,
+        "source_axis_gap_mm": 211.2031376800414,
+        "output_axis_gap_mm": 211.2031376800414,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.105,
+        "source_axis_gap_mm": 207.98044181751797,
+        "output_axis_gap_mm": 207.98044181751797,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.11,
+        "source_axis_gap_mm": 204.80446386605328,
+        "output_axis_gap_mm": 204.80446386605328,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.115,
+        "source_axis_gap_mm": 205.04729666350806,
+        "output_axis_gap_mm": 205.04729666350806,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.12,
+        "source_axis_gap_mm": 205.29776624520446,
+        "output_axis_gap_mm": 205.29776624520446,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.125,
+        "source_axis_gap_mm": 205.5554864052136,
+        "output_axis_gap_mm": 205.5554864052136,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.13,
+        "source_axis_gap_mm": 205.82005975774024,
+        "output_axis_gap_mm": 205.82005975774024,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.135,
+        "source_axis_gap_mm": 206.0910783498636,
+        "output_axis_gap_mm": 206.0910783498636,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.14,
+        "source_axis_gap_mm": 206.36812429057105,
+        "output_axis_gap_mm": 206.36812429057105,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.145,
+        "source_axis_gap_mm": 206.65077039511561,
+        "output_axis_gap_mm": 206.65077039511561,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.15,
+        "source_axis_gap_mm": 206.93858084370302,
+        "output_axis_gap_mm": 206.93858084370302,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.155,
+        "source_axis_gap_mm": 207.2311118534965,
+        "output_axis_gap_mm": 207.2311118534965,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.16,
+        "source_axis_gap_mm": 207.5279123628948,
+        "output_axis_gap_mm": 207.5279123628948,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.165,
+        "source_axis_gap_mm": 207.8285247270391,
+        "output_axis_gap_mm": 207.8285247270391,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.17,
+        "source_axis_gap_mm": 208.13248542346605,
+        "output_axis_gap_mm": 208.13248542346605,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.175,
+        "source_axis_gap_mm": 208.43932576682766,
+        "output_axis_gap_mm": 208.43932576682766,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.18,
+        "source_axis_gap_mm": 208.7485726315685,
+        "output_axis_gap_mm": 208.7485726315685,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.185,
+        "source_axis_gap_mm": 209.05974918145216,
+        "output_axis_gap_mm": 209.05974918145216,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.19,
+        "source_axis_gap_mm": 209.37237560480742,
+        "output_axis_gap_mm": 209.37237560480742,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.195,
+        "source_axis_gap_mm": 209.6859698543636,
+        "output_axis_gap_mm": 209.6859698543636,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.2,
+        "source_axis_gap_mm": 210.00004839053204,
+        "output_axis_gap_mm": 210.00004839053204,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.205,
+        "source_axis_gap_mm": 205.00005044043147,
+        "output_axis_gap_mm": 205.00005044043147,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.21,
+        "source_axis_gap_mm": 200.0000493228442,
+        "output_axis_gap_mm": 200.0000493228442,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.215,
+        "source_axis_gap_mm": 195.00004820525717,
+        "output_axis_gap_mm": 195.00004820525717,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.22,
+        "source_axis_gap_mm": 190.00004708767017,
+        "output_axis_gap_mm": 190.00004708767017,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.225,
+        "source_axis_gap_mm": 185.00004597008314,
+        "output_axis_gap_mm": 185.00004597008314,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.23,
+        "source_axis_gap_mm": 180.0000448524961,
+        "output_axis_gap_mm": 180.0000448524961,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.235,
+        "source_axis_gap_mm": 175.00004373490884,
+        "output_axis_gap_mm": 175.00004373490884,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.24,
+        "source_axis_gap_mm": 170.0000426173218,
+        "output_axis_gap_mm": 170.0000426173218,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.245,
+        "source_axis_gap_mm": 165.0000414997348,
+        "output_axis_gap_mm": 165.0000414997348,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.25,
+        "source_axis_gap_mm": 160.00004038214777,
+        "output_axis_gap_mm": 160.00004038214777,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.255,
+        "source_axis_gap_mm": 155.00003926456074,
+        "output_axis_gap_mm": 155.00003926456074,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.26,
+        "source_axis_gap_mm": 150.00003814697348,
+        "output_axis_gap_mm": 150.00003814697348,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.265,
+        "source_axis_gap_mm": 145.00003702938648,
+        "output_axis_gap_mm": 145.00003702938648,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.27,
+        "source_axis_gap_mm": 140.00003591179944,
+        "output_axis_gap_mm": 140.00003591179944,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.275,
+        "source_axis_gap_mm": 135.0000347942124,
+        "output_axis_gap_mm": 135.0000347942124,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.28,
+        "source_axis_gap_mm": 130.00003367662515,
+        "output_axis_gap_mm": 130.00003367662515,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.285,
+        "source_axis_gap_mm": 125.00003255903813,
+        "output_axis_gap_mm": 125.00003255903813,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.29,
+        "source_axis_gap_mm": 120.0000314414511,
+        "output_axis_gap_mm": 120.0000314414511,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.295,
+        "source_axis_gap_mm": 115.00003032386408,
+        "output_axis_gap_mm": 115.00003032386408,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.3,
+        "source_axis_gap_mm": 110.00002920627705,
+        "output_axis_gap_mm": 110.00002920627705,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.305,
+        "source_axis_gap_mm": 105.00002808869002,
+        "output_axis_gap_mm": 105.00002808869002,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.31,
+        "source_axis_gap_mm": 100.00002697110277,
+        "output_axis_gap_mm": 100.00002697110277,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.315,
+        "source_axis_gap_mm": 95.00002585351575,
+        "output_axis_gap_mm": 95.00002585351575,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.32,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.325,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.33,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.335,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.34,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.345,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.35,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.355,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.36,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.365,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.37,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.375,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.38,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.385,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.39,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.395,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.4,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.405,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.41,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.415,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.42,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.425,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.43,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.435,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.44,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.445,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.45,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.455,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.46,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.465,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.47,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.475,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.48,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.485,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.49,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.495,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.5,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.505,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.51,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.515,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.52,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.525,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.53,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.535,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.54,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.545,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.55,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.555,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.56,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.565,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.57,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.575,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.58,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.585,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.59,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.595,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.6,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.605,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.61,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.615,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.62,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.625,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.63,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.635,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.64,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.645,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.65,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.655,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.66,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.665,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.67,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.675,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.68,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.685,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.69,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.695,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.7,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.705,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.71,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.715,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.72,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.725,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.73,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.735,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.74,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 92.0000005140901,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.745,
+        "source_axis_gap_mm": 95.00007562339063,
+        "output_axis_gap_mm": 95.00007562339063,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.75,
+        "source_axis_gap_mm": 100.00007674097743,
+        "output_axis_gap_mm": 100.00007674097743,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.755,
+        "source_axis_gap_mm": 105.0000778585647,
+        "output_axis_gap_mm": 105.0000778585647,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.76,
+        "source_axis_gap_mm": 110.00007897615194,
+        "output_axis_gap_mm": 110.00007897615194,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.765,
+        "source_axis_gap_mm": 115.00008009373875,
+        "output_axis_gap_mm": 115.00008009373875,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.77,
+        "source_axis_gap_mm": 120.00008121132599,
+        "output_axis_gap_mm": 120.00008121132599,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.775,
+        "source_axis_gap_mm": 125.0000823289128,
+        "output_axis_gap_mm": 125.0000823289128,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.78,
+        "source_axis_gap_mm": 130.00008344650004,
+        "output_axis_gap_mm": 130.00008344650004,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.785,
+        "source_axis_gap_mm": 135.0000845640873,
+        "output_axis_gap_mm": 135.0000845640873,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.79,
+        "source_axis_gap_mm": 140.0000856816741,
+        "output_axis_gap_mm": 140.0000856816741,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.795,
+        "source_axis_gap_mm": 145.00008679926134,
+        "output_axis_gap_mm": 145.00008679926134,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.8,
+        "source_axis_gap_mm": 150.0000879168486,
+        "output_axis_gap_mm": 150.0000879168486,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.805,
+        "source_axis_gap_mm": 154.06697807591408,
+        "output_axis_gap_mm": 154.06697807591408,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.81,
+        "source_axis_gap_mm": 157.53602242816712,
+        "output_axis_gap_mm": 157.53602242816712,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.815,
+        "source_axis_gap_mm": 160.4006189689979,
+        "output_axis_gap_mm": 160.4006189689979,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.82,
+        "source_axis_gap_mm": 162.655314776511,
+        "output_axis_gap_mm": 162.655314776511,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.825,
+        "source_axis_gap_mm": 164.29581790942922,
+        "output_axis_gap_mm": 164.29581790942922,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.83,
+        "source_axis_gap_mm": 165.3190055770473,
+        "output_axis_gap_mm": 165.3190055770473,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.835,
+        "source_axis_gap_mm": 165.72293008364025,
+        "output_axis_gap_mm": 165.72293008364025,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.84,
+        "source_axis_gap_mm": 165.50682253601335,
+        "output_axis_gap_mm": 165.50682253601335,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.845,
+        "source_axis_gap_mm": 164.6710943071338,
+        "output_axis_gap_mm": 164.6710943071338,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.85,
+        "source_axis_gap_mm": 163.21733625305853,
+        "output_axis_gap_mm": 163.21733625305853,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.855,
+        "source_axis_gap_mm": 164.3843688226542,
+        "output_axis_gap_mm": 164.3843688226542,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.86,
+        "source_axis_gap_mm": 167.43602544118409,
+        "output_axis_gap_mm": 167.43602544118409,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.865,
+        "source_axis_gap_mm": 170.7590608497686,
+        "output_axis_gap_mm": 170.7590608497686,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.87,
+        "source_axis_gap_mm": 174.3471494621412,
+        "output_axis_gap_mm": 174.3471494621412,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.875,
+        "source_axis_gap_mm": 178.19346114823736,
+        "output_axis_gap_mm": 178.19346114823736,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.88,
+        "source_axis_gap_mm": 182.29067423573437,
+        "output_axis_gap_mm": 182.29067423573437,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.885,
+        "source_axis_gap_mm": 186.63098944726966,
+        "output_axis_gap_mm": 186.63098944726966,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.89,
+        "source_axis_gap_mm": 191.20614474680696,
+        "output_axis_gap_mm": 191.20614474680696,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.895,
+        "source_axis_gap_mm": 196.00743106689083,
+        "output_axis_gap_mm": 196.00743106689083,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.9,
+        "source_axis_gap_mm": 201.02570888684994,
+        "output_axis_gap_mm": 201.02570888684994,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.905,
+        "source_axis_gap_mm": 206.2514256303928,
+        "output_axis_gap_mm": 206.2514256303928,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.91,
+        "source_axis_gap_mm": 211.67463384947848,
+        "output_axis_gap_mm": 211.67463384947848,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.915,
+        "source_axis_gap_mm": 217.2850101598466,
+        "output_axis_gap_mm": 217.2850101598466,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.92,
+        "source_axis_gap_mm": 223.07187489216662,
+        "output_axis_gap_mm": 223.07187489216662,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.925,
+        "source_axis_gap_mm": 229.02421242139175,
+        "output_axis_gap_mm": 229.02421242139175,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.93,
+        "source_axis_gap_mm": 235.13069213562687,
+        "output_axis_gap_mm": 235.13069213562687,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.935,
+        "source_axis_gap_mm": 241.3796900045897,
+        "output_axis_gap_mm": 241.3796900045897,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.94,
+        "source_axis_gap_mm": 247.759310706612,
+        "output_axis_gap_mm": 247.759310706612,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.945,
+        "source_axis_gap_mm": 254.25741027205873,
+        "output_axis_gap_mm": 254.25741027205873,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.95,
+        "source_axis_gap_mm": 260.86161920006214,
+        "output_axis_gap_mm": 260.86161920006214,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.955,
+        "source_axis_gap_mm": 267.5593660045679,
+        "output_axis_gap_mm": 267.5593660045679,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.96,
+        "source_axis_gap_mm": 274.33790114487175,
+        "output_axis_gap_mm": 274.33790114487175,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.965,
+        "source_axis_gap_mm": 281.18432129509245,
+        "output_axis_gap_mm": 281.18432129509245,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.97,
+        "source_axis_gap_mm": 288.085593906385,
+        "output_axis_gap_mm": 288.085593906385,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.975,
+        "source_axis_gap_mm": 295.02858201513436,
+        "output_axis_gap_mm": 295.02858201513436,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.98,
+        "source_axis_gap_mm": 302.0000692499125,
+        "output_axis_gap_mm": 302.0000692499125,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.985,
+        "source_axis_gap_mm": 302.00009588152164,
+        "output_axis_gap_mm": 302.00009588152164,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.99,
+        "source_axis_gap_mm": 302.00009588152164,
+        "output_axis_gap_mm": 302.00009588152164,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.995,
+        "source_axis_gap_mm": 302.00009588152164,
+        "output_axis_gap_mm": 302.00009588152164,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 1.0,
+        "source_axis_gap_mm": 302.00009588152164,
+        "output_axis_gap_mm": 302.00009588152164,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      }
+    ],
+    "max_local_bounds_error_mm": 0.0,
+    "overlapping_samples": 0,
+    "changed_overlap_samples": 0
+  },
+  "delayed": {
+    "schema": "daedalus.workcell_gate_return.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+    "samples": 201,
+    "scope": "Sampled oriented local bounding boxes. Overlap is conservative for non-box meshes. No continuous clearance, contact dynamics or service provenance is established.",
+    "status": "measured",
+    "rows": [
+      {
+        "time_s": 0.0,
+        "source_axis_gap_mm": 202.00004819780594,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.005,
+        "source_axis_gap_mm": 205.7641273282667,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 2.249999966472388,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.01,
+        "source_axis_gap_mm": 209.19859767755634,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 4.499999932944776,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.015,
+        "source_axis_gap_mm": 212.29816354148932,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 6.749999899417164,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.02,
+        "source_axis_gap_mm": 215.05804561430685,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 8.999999865889553,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.025,
+        "source_axis_gap_mm": 217.47398835801988,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 11.249999832361944,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.03,
+        "source_axis_gap_mm": 219.54226656413945,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 13.49999979883433,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.035,
+        "source_axis_gap_mm": 221.25969109767848,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 15.749999765306718,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.04,
+        "source_axis_gap_mm": 222.62361381456657,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 17.999999731779106,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.045,
+        "source_axis_gap_mm": 223.6319316448965,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 20.249999698251493,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.05,
+        "source_axis_gap_mm": 224.2830898357041,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 22.499999664723887,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.055,
+        "source_axis_gap_mm": 224.57608434828617,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 24.74999963119627,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.06,
+        "source_axis_gap_mm": 224.51046340635423,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 26.999999597668655,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.065,
+        "source_axis_gap_mm": 224.08632819264153,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 29.24999956414105,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.07,
+        "source_axis_gap_mm": 223.3043326928863,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 31.499999530613426,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.075,
+        "source_axis_gap_mm": 222.16568268743288,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 33.74999949708582,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.08,
+        "source_axis_gap_mm": 220.67213389200646,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 35.99999946355821,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.085,
+        "source_axis_gap_mm": 218.8259892505265,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 38.249999430030606,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.09,
+        "source_axis_gap_mm": 216.63009538413394,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 40.49999939650299,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.095,
+        "source_axis_gap_mm": 214.0878382019083,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 42.74999936297537,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.1,
+        "source_axis_gap_mm": 211.2031376800414,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 44.999999329447775,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.105,
+        "source_axis_gap_mm": 207.98044181751797,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 47.24999929592015,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.11,
+        "source_axis_gap_mm": 204.80446386605328,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 49.49999926239254,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.115,
+        "source_axis_gap_mm": 205.04729666350806,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 51.74999922886492,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.12,
+        "source_axis_gap_mm": 205.29776624520446,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 53.99999919533731,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.125,
+        "source_axis_gap_mm": 205.5554864052136,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 56.24999916180969,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.13,
+        "source_axis_gap_mm": 205.82005975774024,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 58.4999991282821,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.135,
+        "source_axis_gap_mm": 206.0910783498636,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 60.74999909475448,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.14,
+        "source_axis_gap_mm": 206.36812429057105,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 62.99999906122688,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.145,
+        "source_axis_gap_mm": 206.65077039511561,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 65.24999902769926,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.15,
+        "source_axis_gap_mm": 206.93858084370302,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 67.49999899417165,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.155,
+        "source_axis_gap_mm": 207.2311118534965,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 69.74999896064402,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.16,
+        "source_axis_gap_mm": 207.5279123628948,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 71.99999892711644,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.165,
+        "source_axis_gap_mm": 207.8285247270391,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 74.24999889358881,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.17,
+        "source_axis_gap_mm": 208.13248542346605,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 76.49999886006121,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.175,
+        "source_axis_gap_mm": 208.43932576682766,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 78.74999882653357,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.18,
+        "source_axis_gap_mm": 208.7485726315685,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 80.99999879300597,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.185,
+        "source_axis_gap_mm": 209.05974918145216,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 83.24999875947839,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.19,
+        "source_axis_gap_mm": 209.37237560480742,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 85.49999872595075,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.195,
+        "source_axis_gap_mm": 209.6859698543636,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 87.74999869242312,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.2,
+        "source_axis_gap_mm": 210.00004839053204,
+        "output_axis_gap_mm": 202.00004819780594,
+        "gate_angle_error_deg": 89.99999865889555,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.205,
+        "source_axis_gap_mm": 205.00005044043147,
+        "output_axis_gap_mm": 198.2914459994391,
+        "gate_angle_error_deg": 89.25000045821072,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.21,
+        "source_axis_gap_mm": 200.0000493228442,
+        "output_axis_gap_mm": 194.54920799920248,
+        "gate_angle_error_deg": 88.50000046938658,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.215,
+        "source_axis_gap_mm": 195.00004820525717,
+        "output_axis_gap_mm": 190.77569069217998,
+        "gate_angle_error_deg": 87.75000048056245,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.22,
+        "source_axis_gap_mm": 190.00004708767017,
+        "output_axis_gap_mm": 186.97325314588747,
+        "gate_angle_error_deg": 87.00000049173833,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.225,
+        "source_axis_gap_mm": 185.00004597008314,
+        "output_axis_gap_mm": 183.1442585026417,
+        "gate_angle_error_deg": 86.25000050291419,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.23,
+        "source_axis_gap_mm": 180.0000448524961,
+        "output_axis_gap_mm": 179.2910732813724,
+        "gate_angle_error_deg": 85.50000051409008,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.235,
+        "source_axis_gap_mm": 175.00004373490884,
+        "output_axis_gap_mm": 175.41606667905612,
+        "gate_angle_error_deg": 84.75000052526595,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.24,
+        "source_axis_gap_mm": 170.0000426173218,
+        "output_axis_gap_mm": 171.5216098719424,
+        "gate_angle_error_deg": 84.00000053644179,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.245,
+        "source_axis_gap_mm": 165.0000414997348,
+        "output_axis_gap_mm": 167.6100753167427,
+        "gate_angle_error_deg": 83.25000054761767,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.25,
+        "source_axis_gap_mm": 160.00004038214777,
+        "output_axis_gap_mm": 163.6838360519517,
+        "gate_angle_error_deg": 82.50000055879354,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.255,
+        "source_axis_gap_mm": 155.00003926456074,
+        "output_axis_gap_mm": 159.74526499947044,
+        "gate_angle_error_deg": 81.7500005699694,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.26,
+        "source_axis_gap_mm": 150.00003814697348,
+        "output_axis_gap_mm": 155.79673426670098,
+        "gate_angle_error_deg": 81.0000005811453,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.265,
+        "source_axis_gap_mm": 145.00003702938648,
+        "output_axis_gap_mm": 151.8406144492827,
+        "gate_angle_error_deg": 80.25000059232117,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.27,
+        "source_axis_gap_mm": 140.00003591179944,
+        "output_axis_gap_mm": 147.87927393463812,
+        "gate_angle_error_deg": 79.50000060349704,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.275,
+        "source_axis_gap_mm": 135.0000347942124,
+        "output_axis_gap_mm": 143.91507820649937,
+        "gate_angle_error_deg": 78.7500006146729,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.28,
+        "source_axis_gap_mm": 130.00003367662515,
+        "output_axis_gap_mm": 139.95038915058217,
+        "gate_angle_error_deg": 78.00000062584877,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.285,
+        "source_axis_gap_mm": 125.00003255903813,
+        "output_axis_gap_mm": 135.9875643615776,
+        "gate_angle_error_deg": 77.25000063702464,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.29,
+        "source_axis_gap_mm": 120.0000314414511,
+        "output_axis_gap_mm": 132.02895645162783,
+        "gate_angle_error_deg": 76.50000064820051,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.295,
+        "source_axis_gap_mm": 115.00003032386408,
+        "output_axis_gap_mm": 128.0769123604545,
+        "gate_angle_error_deg": 75.75000065937638,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.3,
+        "source_axis_gap_mm": 110.00002920627705,
+        "output_axis_gap_mm": 124.1337726673087,
+        "gate_angle_error_deg": 75.00000067055225,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.305,
+        "source_axis_gap_mm": 105.00002808869002,
+        "output_axis_gap_mm": 120.20187090490575,
+        "gate_angle_error_deg": 74.25000068172811,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.31,
+        "source_axis_gap_mm": 100.00002697110277,
+        "output_axis_gap_mm": 116.28353287551555,
+        "gate_angle_error_deg": 73.50000069290398,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.315,
+        "source_axis_gap_mm": 95.00002585351575,
+        "output_axis_gap_mm": 112.38107596937012,
+        "gate_angle_error_deg": 72.75000070407987,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.32,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 108.49680848555734,
+        "gate_angle_error_deg": 72.00000071525575,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.325,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 104.63302895556201,
+        "gate_angle_error_deg": 71.25000072643161,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.33,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 100.79202546962263,
+        "gate_angle_error_deg": 70.50000073760746,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.335,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 96.97607500606235,
+        "gate_angle_error_deg": 69.75000074878334,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.34,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 93.18744276376037,
+        "gate_angle_error_deg": 69.00000075995922,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.345,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 89.4283814979249,
+        "gate_angle_error_deg": 68.25000077113509,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.35,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 85.70113085932694,
+        "gate_angle_error_deg": 67.50000078231095,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.355,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 82.00791673715837,
+        "gate_angle_error_deg": 66.75000079348683,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.36,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 78.35095060567015,
+        "gate_angle_error_deg": 66.00000080466269,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.365,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 74.73242887475429,
+        "gate_angle_error_deg": 65.25000081583858,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.37,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 71.15453224461932,
+        "gate_angle_error_deg": 64.50000082701443,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.375,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 67.61942506472447,
+        "gate_angle_error_deg": 63.75000083819031,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.38,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 64.12925469712341,
+        "gate_angle_error_deg": 63.00000084936619,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.385,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 60.686150884372175,
+        "gate_angle_error_deg": 62.250000860542045,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.39,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 57.29222512215652,
+        "gate_angle_error_deg": 61.50000087171792,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.395,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 53.949570036790696,
+        "gate_angle_error_deg": 60.7500008828938,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.4,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 50.660258767738,
+        "gate_angle_error_deg": 60.00000089406967,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.405,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 47.42634435530513,
+        "gate_angle_error_deg": 59.25000090524552,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.41,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 44.24985913365706,
+        "gate_angle_error_deg": 58.50000091642141,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.415,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 41.13281412930135,
+        "gate_angle_error_deg": 57.75000092759728,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.42,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 38.07719846518935,
+        "gate_angle_error_deg": 57.00000093877315,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.425,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 35.084978770577585,
+        "gate_angle_error_deg": 56.250000949949026,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.43,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 32.158098596793906,
+        "gate_angle_error_deg": 55.50000096112488,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.435,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 29.298477839051916,
+        "gate_angle_error_deg": 54.75000097230076,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.44,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 26.508012164452047,
+        "gate_angle_error_deg": 54.00000098347663,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.445,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 23.788572446313044,
+        "gate_angle_error_deg": 53.25000099465249,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.45,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 21.142004204966508,
+        "gate_angle_error_deg": 52.500001005828366,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.455,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 18.57012705515896,
+        "gate_angle_error_deg": 51.75000101700424,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.46,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 16.07473416018687,
+        "gate_angle_error_deg": 51.00000102818012,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.465,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 13.657591692907186,
+        "gate_angle_error_deg": 50.250001039355986,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.47,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 11.320438303750304,
+        "gate_angle_error_deg": 49.50000105053185,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.475,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 9.06498459586768,
+        "gate_angle_error_deg": 48.75000106170773,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.48,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 6.892912607541421,
+        "gate_angle_error_deg": 48.0000010728836,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.485,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 4.8058753019869505,
+        "gate_angle_error_deg": 47.25000108405946,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.49,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 2.8054960646676093,
+        "gate_angle_error_deg": 46.50000109523534,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.495,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 0.8933682082517408,
+        "gate_angle_error_deg": 45.750001106411204,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.5,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -0.9289455146705428,
+        "gate_angle_error_deg": 45.00000111758707,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.505,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -2.6599133909873673,
+        "gate_angle_error_deg": 44.25000112876293,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.51,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -4.298035218466882,
+        "gate_angle_error_deg": 43.5000011399388,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.515,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -5.841842769041233,
+        "gate_angle_error_deg": 42.750001151114674,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.52,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -7.289900243859372,
+        "gate_angle_error_deg": 42.00000116229056,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.525,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -8.640804719995899,
+        "gate_angle_error_deg": 41.25000117346642,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.53,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -9.893186588704639,
+        "gate_angle_error_deg": 40.5000011846423,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.535,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -8.46097454541321,
+        "gate_angle_error_deg": 39.750001195818164,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.54,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -6.908429923595846,
+        "gate_angle_error_deg": 39.00000120699402,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.545,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -5.337567093069949,
+        "gate_angle_error_deg": 38.25000121816989,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.55,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -3.7486552130866215,
+        "gate_angle_error_deg": 37.50000122934577,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.555,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -2.1419665355086464,
+        "gate_angle_error_deg": 36.75000124052164,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.56,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": -0.5177763581614772,
+        "gate_angle_error_deg": 36.000001251697505,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.565,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 1.1236370223376146,
+        "gate_angle_error_deg": 35.2500012628734,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.57,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 2.781992358264339,
+        "gate_angle_error_deg": 34.500001274049275,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.575,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 4.457005498977596,
+        "gate_angle_error_deg": 33.750001285225125,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.58,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 6.148389439607188,
+        "gate_angle_error_deg": 33.000001296401,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.585,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 7.855854370230876,
+        "gate_angle_error_deg": 32.25000130757687,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.59,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 9.5791077255315,
+        "gate_angle_error_deg": 31.50000131875276,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.595,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 11.317854234926871,
+        "gate_angle_error_deg": 30.750001329928605,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.6,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 13.07179597316241,
+        "gate_angle_error_deg": 30.0000013411045,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.605,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 14.84063241135971,
+        "gate_angle_error_deg": 29.250001352280346,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.61,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 16.62406046850999,
+        "gate_angle_error_deg": 28.500001363456228,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.615,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 18.42177456340596,
+        "gate_angle_error_deg": 27.750001374632088,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.62,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 20.233466667001224,
+        "gate_angle_error_deg": 27.000001385807966,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.625,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 22.058826355189783,
+        "gate_angle_error_deg": 26.250001396983834,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.63,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 23.89754086199529,
+        "gate_angle_error_deg": 25.5000014081597,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.635,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 25.749295133162168,
+        "gate_angle_error_deg": 24.750001419335565,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.64,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 27.613771880138277,
+        "gate_angle_error_deg": 24.00000143051145,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.645,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 29.490651634440994,
+        "gate_angle_error_deg": 23.250001441687324,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.65,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 31.37961280239622,
+        "gate_angle_error_deg": 22.500001452863188,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.655,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 33.28033172024183,
+        "gate_angle_error_deg": 21.750001464039048,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.66,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 35.19248270958582,
+        "gate_angle_error_deg": 21.00000147521493,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.665,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 38.79524506027295,
+        "gate_angle_error_deg": 20.250001486390794,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.67,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 43.056211200382116,
+        "gate_angle_error_deg": 19.500001497566664,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.675,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 47.32607868589089,
+        "gate_angle_error_deg": 18.750001508742525,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.68,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 51.60249705486288,
+        "gate_angle_error_deg": 18.000001519918396,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.685,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 55.883107513541425,
+        "gate_angle_error_deg": 17.25000153109427,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.69,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 60.165543619135185,
+        "gate_angle_error_deg": 16.500001542270173,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.695,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 64.44743196509864,
+        "gate_angle_error_deg": 15.75000155344602,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.7,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 68.7263928687443,
+        "gate_angle_error_deg": 15.00000156462191,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.705,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 73.00004106102557,
+        "gate_angle_error_deg": 14.250001575797766,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.71,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 77.26598637831489,
+        "gate_angle_error_deg": 13.500001586973644,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.715,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 81.52183445602029,
+        "gate_angle_error_deg": 12.750001598149506,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.72,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 85.76518742386394,
+        "gate_angle_error_deg": 12.000001609325386,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.725,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 89.99364460265993,
+        "gate_angle_error_deg": 11.25000162050125,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.73,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 94.20480320242278,
+        "gate_angle_error_deg": 10.500001631677119,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.735,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 98.39625902163348,
+        "gate_angle_error_deg": 9.750001642852986,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.74,
+        "source_axis_gap_mm": 92.0000005140901,
+        "output_axis_gap_mm": 102.5656071474997,
+        "gate_angle_error_deg": 9.000001654028866,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.745,
+        "source_axis_gap_mm": 95.00007562339063,
+        "output_axis_gap_mm": 106.71044265703853,
+        "gate_angle_error_deg": 8.25000166520473,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.75,
+        "source_axis_gap_mm": 100.00007674097743,
+        "output_axis_gap_mm": 110.82836131880798,
+        "gate_angle_error_deg": 7.500001676380604,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.755,
+        "source_axis_gap_mm": 105.0000778585647,
+        "output_axis_gap_mm": 114.91696029512768,
+        "gate_angle_error_deg": 6.750001687556459,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.76,
+        "source_axis_gap_mm": 110.00007897615194,
+        "output_axis_gap_mm": 118.97383884460417,
+        "gate_angle_error_deg": 6.000001698732342,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.765,
+        "source_axis_gap_mm": 115.00008009373875,
+        "output_axis_gap_mm": 122.9965990248053,
+        "gate_angle_error_deg": 5.250001709908212,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.77,
+        "source_axis_gap_mm": 120.00008121132599,
+        "output_axis_gap_mm": 126.98284639490537,
+        "gate_angle_error_deg": 4.500001721084084,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.775,
+        "source_axis_gap_mm": 125.0000823289128,
+        "output_axis_gap_mm": 130.93019071812734,
+        "gate_angle_error_deg": 3.750001732259943,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.78,
+        "source_axis_gap_mm": 130.00008344650004,
+        "output_axis_gap_mm": 134.83624666382337,
+        "gate_angle_error_deg": 3.000001743435812,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.785,
+        "source_axis_gap_mm": 135.0000845640873,
+        "output_axis_gap_mm": 138.69863450901022,
+        "gate_angle_error_deg": 2.25000175461169,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.79,
+        "source_axis_gap_mm": 140.0000856816741,
+        "output_axis_gap_mm": 142.51498083919884,
+        "gate_angle_error_deg": 1.500001765787559,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.795,
+        "source_axis_gap_mm": 145.00008679926134,
+        "output_axis_gap_mm": 146.28291924834411,
+        "gate_angle_error_deg": 0.7500017769634382,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.8,
+        "source_axis_gap_mm": 150.0000879168486,
+        "output_axis_gap_mm": 150.00009103774028,
+        "gate_angle_error_deg": 1.788139288062925e-06,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.805,
+        "source_axis_gap_mm": 154.06697807591408,
+        "output_axis_gap_mm": 154.06697807591408,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.81,
+        "source_axis_gap_mm": 157.53602242816712,
+        "output_axis_gap_mm": 157.53602242816712,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.815,
+        "source_axis_gap_mm": 160.4006189689979,
+        "output_axis_gap_mm": 160.4006189689979,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.82,
+        "source_axis_gap_mm": 162.655314776511,
+        "output_axis_gap_mm": 162.655314776511,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.825,
+        "source_axis_gap_mm": 164.29581790942922,
+        "output_axis_gap_mm": 164.29581790942922,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.83,
+        "source_axis_gap_mm": 165.3190055770473,
+        "output_axis_gap_mm": 165.3190055770473,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.835,
+        "source_axis_gap_mm": 165.72293008364025,
+        "output_axis_gap_mm": 165.72293008364025,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.84,
+        "source_axis_gap_mm": 165.50682253601335,
+        "output_axis_gap_mm": 165.50682253601335,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.845,
+        "source_axis_gap_mm": 164.6710943071338,
+        "output_axis_gap_mm": 164.6710943071338,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.85,
+        "source_axis_gap_mm": 163.21733625305853,
+        "output_axis_gap_mm": 163.21733625305853,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.855,
+        "source_axis_gap_mm": 164.3843688226542,
+        "output_axis_gap_mm": 164.3843688226542,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.86,
+        "source_axis_gap_mm": 167.43602544118409,
+        "output_axis_gap_mm": 167.43602544118409,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.865,
+        "source_axis_gap_mm": 170.7590608497686,
+        "output_axis_gap_mm": 170.7590608497686,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.87,
+        "source_axis_gap_mm": 174.3471494621412,
+        "output_axis_gap_mm": 174.3471494621412,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.875,
+        "source_axis_gap_mm": 178.19346114823736,
+        "output_axis_gap_mm": 178.19346114823736,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.88,
+        "source_axis_gap_mm": 182.29067423573437,
+        "output_axis_gap_mm": 182.29067423573437,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.885,
+        "source_axis_gap_mm": 186.63098944726966,
+        "output_axis_gap_mm": 186.63098944726966,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.89,
+        "source_axis_gap_mm": 191.20614474680696,
+        "output_axis_gap_mm": 191.20614474680696,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.895,
+        "source_axis_gap_mm": 196.00743106689083,
+        "output_axis_gap_mm": 196.00743106689083,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.9,
+        "source_axis_gap_mm": 201.02570888684994,
+        "output_axis_gap_mm": 201.02570888684994,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.905,
+        "source_axis_gap_mm": 206.2514256303928,
+        "output_axis_gap_mm": 206.2514256303928,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.91,
+        "source_axis_gap_mm": 211.67463384947848,
+        "output_axis_gap_mm": 211.67463384947848,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.915,
+        "source_axis_gap_mm": 217.2850101598466,
+        "output_axis_gap_mm": 217.2850101598466,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.92,
+        "source_axis_gap_mm": 223.07187489216662,
+        "output_axis_gap_mm": 223.07187489216662,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.925,
+        "source_axis_gap_mm": 229.02421242139175,
+        "output_axis_gap_mm": 229.02421242139175,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.93,
+        "source_axis_gap_mm": 235.13069213562687,
+        "output_axis_gap_mm": 235.13069213562687,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.935,
+        "source_axis_gap_mm": 241.3796900045897,
+        "output_axis_gap_mm": 241.3796900045897,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.94,
+        "source_axis_gap_mm": 247.759310706612,
+        "output_axis_gap_mm": 247.759310706612,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.945,
+        "source_axis_gap_mm": 254.25741027205873,
+        "output_axis_gap_mm": 254.25741027205873,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.95,
+        "source_axis_gap_mm": 260.86161920006214,
+        "output_axis_gap_mm": 260.86161920006214,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.955,
+        "source_axis_gap_mm": 267.5593660045679,
+        "output_axis_gap_mm": 267.5593660045679,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.96,
+        "source_axis_gap_mm": 274.33790114487175,
+        "output_axis_gap_mm": 274.33790114487175,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.965,
+        "source_axis_gap_mm": 281.18432129509245,
+        "output_axis_gap_mm": 281.18432129509245,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.97,
+        "source_axis_gap_mm": 288.085593906385,
+        "output_axis_gap_mm": 288.085593906385,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.975,
+        "source_axis_gap_mm": 295.02858201513436,
+        "output_axis_gap_mm": 295.02858201513436,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.98,
+        "source_axis_gap_mm": 302.0000692499125,
+        "output_axis_gap_mm": 302.0000692499125,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.985,
+        "source_axis_gap_mm": 302.00009588152164,
+        "output_axis_gap_mm": 302.00009588152164,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.99,
+        "source_axis_gap_mm": 302.00009588152164,
+        "output_axis_gap_mm": 302.00009588152164,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 0.995,
+        "source_axis_gap_mm": 302.00009588152164,
+        "output_axis_gap_mm": 302.00009588152164,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      },
+      {
+        "time_s": 1.0,
+        "source_axis_gap_mm": 302.00009588152164,
+        "output_axis_gap_mm": 302.00009588152164,
+        "gate_angle_error_deg": 0.0,
+        "gate_origin_error_mm": 0.0,
+        "pallet_translation_error_mm": 0.0
+      }
+    ],
+    "max_local_bounds_error_mm": 0.0,
+    "overlapping_samples": 13,
+    "changed_overlap_samples": 13
+  }
+}

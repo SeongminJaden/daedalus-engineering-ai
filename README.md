@@ -3197,3 +3197,7 @@ The [discrete wall study](docs/physical_ai/light-guide-wall-variation.md) finds 
 ### Cartridge dynamic replay
 
 [Independent simulated trials](docs/physical_ai/cartridge-diagonal-replay.md) pass both marks with the adapted policy. The parent abstains on the second. Hardware and sequential motion remain unassessed.
+
+### Cartridge section selection
+
+[Paired design selection](docs/physical_ai/cartridge-section-choice.md) retains the 40 × 80 mm section. The lighter alternative exceeds the stress cap on both simulated marks.
