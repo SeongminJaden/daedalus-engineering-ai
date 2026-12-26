@@ -3189,3 +3189,7 @@ The [discrete wall study](docs/physical_ai/light-guide-wall-variation.md) finds 
 ### Dowel-gauge frozen-policy replay
 
 [Independent dynamic trials](docs/physical_ai/dowel-gauge-replay.md) pass one mark and abstain on the other outside policy support. The static IK result does not establish dynamic success.
+
+### Cartridge-retainer policy coverage
+
+[Training-only face diagonals](docs/physical_ai/cartridge-diagonal-adapter.md) extend command coverage from one to two authored cartridge marks. The reused dowel fixture remains at one of two. Physical outcomes remain unassessed.

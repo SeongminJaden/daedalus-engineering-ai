@@ -23529,3 +23529,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Frozen-policy trials](dowel-gauge-replay.md) pass one independent mark and abstain on the second outside support. The static endpoint solution does not establish a dynamic outcome.
 - [Camera timing controls](workcell-camera-timing.md) reveal a delayed pin at 0.5 s and a shared plateau at 0.75 s. WEB and APP receipt reviews accept an explicit clip time.
 - WEB session expired; organizer search returned no new messages and the tester guide was reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Cartridge command coverage and local decode cost
+
+- [Face-diagonal adapter](cartridge-diagonal-adapter.md) increases authored cartridge command coverage from 1/2 to 2/2. Reused dowel coverage stays at 1/2. No physical outcomes were assessed.
+- [Local resource benchmark](workcell-local-resources.md) measures three isolated CPU decodes per workcell. WEB 001 matches the archived parent and 002 already has an unquoted draft. No duplicate submission is warranted.
+- Organizer search returned no new messages and the guide was unchanged. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

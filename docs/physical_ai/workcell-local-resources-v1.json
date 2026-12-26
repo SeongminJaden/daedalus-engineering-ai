@@ -1,0 +1,186 @@
+{
+  "schema": "daedalus.workcell_local_resources.v1",
+  "cases": [
+    {
+      "file": "complex-workcell-001.glb",
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "samples": [
+        {
+          "file": "complex-workcell-001.glb",
+          "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+          "bytes": 1220000,
+          "triangles": 167370,
+          "geometry_nodes": 147,
+          "bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              1.2400000095367432,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.029490375076420605,
+          "peak_process_rss_bytes": 94994432,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        },
+        {
+          "file": "complex-workcell-001.glb",
+          "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+          "bytes": 1220000,
+          "triangles": 167370,
+          "geometry_nodes": 147,
+          "bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              1.2400000095367432,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.024663791991770267,
+          "peak_process_rss_bytes": 95109120,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        },
+        {
+          "file": "complex-workcell-001.glb",
+          "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+          "bytes": 1220000,
+          "triangles": 167370,
+          "geometry_nodes": 147,
+          "bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              1.2400000095367432,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.024210750008933246,
+          "peak_process_rss_bytes": 94978048,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        }
+      ],
+      "status": "measured",
+      "median_seconds": 0.024663791991770267,
+      "max_peak_rss_bytes": 95109120
+    },
+    {
+      "file": "complex-workcell-002.glb",
+      "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "samples": [
+        {
+          "file": "complex-workcell-002.glb",
+          "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "bytes": 3344668,
+          "triangles": 499146,
+          "geometry_nodes": 147,
+          "bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              1.2400000095367432,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.05152445798739791,
+          "peak_process_rss_bytes": 115900416,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        },
+        {
+          "file": "complex-workcell-002.glb",
+          "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "bytes": 3344668,
+          "triangles": 499146,
+          "geometry_nodes": 147,
+          "bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              1.2400000095367432,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.046656541991978884,
+          "peak_process_rss_bytes": 115589120,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        },
+        {
+          "file": "complex-workcell-002.glb",
+          "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "bytes": 3344668,
+          "triangles": 499146,
+          "geometry_nodes": 147,
+          "bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              1.2400000095367432,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.038523250026628375,
+          "peak_process_rss_bytes": 115507200,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        }
+      ],
+      "status": "measured",
+      "median_seconds": 0.046656541991978884,
+      "max_peak_rss_bytes": 115900416
+    }
+  ],
+  "scope": "Local serial CPU GLB identity, metadata, mesh decode and world bounds. Elapsed excludes imports, process peak RSS includes imports. Not AeroPyle runtime, GPU memory, cloud cost or output quality."
+}

@@ -3310,3 +3310,7 @@ The [paired position-IK study](dowel-gauge-retarget.md) preserves two fixed worl
 ### Dowel-gauge policy replay
 
 [Independent trials](dowel-gauge-replay.md) retain one passed dynamic mark and one support abstention. Both begin from the same achieved release.
+
+### Cartridge-retainer command coverage
+
+[Face-diagonal augmentation](cartridge-diagonal-adapter.md) adds 12 synthetic training directions. The new cartridge fixture gains one command; the reused dowel fixture gains none. No dynamics were evaluated.

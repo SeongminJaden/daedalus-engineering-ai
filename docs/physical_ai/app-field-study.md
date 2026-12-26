@@ -2441,3 +2441,7 @@ The [camera review](workcell-camera-receipt.md) requires declared closed-cloud e
 ### Camera timing controls
 
 [Two sampled times](workcell-camera-timing.md) distinguish a delayed pin at the active frame from its shared plateau. These are local controls.
+
+### Local workcell resource measurements
+
+[Isolated CPU measurements](workcell-local-resources.md) compare pinned mesh decoding and world bounds. They do not establish service or GPU performance.
