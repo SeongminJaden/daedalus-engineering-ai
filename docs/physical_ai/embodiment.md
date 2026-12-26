@@ -6350,3 +6350,7 @@ The [20-tick replay](key-tray-timing.md) reduces modeled torque and stress at a 
 ### Paired key-tray timing
 
 The [20-tick comparison](key-tray-paired-timing.md) passes both walls at the revised deadline. The lighter wall requests less torque; the thicker wall has lower peak stress.
+
+### Key-tray schedule frontier
+
+The [joint wall and timing screen](key-tray-schedule-frontier.md) retains unknown suffixes and compares duration, mass, torque and stress under explicit caps.

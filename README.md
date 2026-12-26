@@ -3117,3 +3117,5 @@ The [20-tick replay](docs/physical_ai/key-tray-timing.md) reduces modeled torque
 ### Paired key-tray timing
 
 The [20-tick comparison](docs/physical_ai/key-tray-paired-timing.md) passes both walls at the revised deadline. The lighter wall requests less torque; the thicker wall has lower peak stress.
+
+The [key-tray schedule frontier](docs/physical_ai/key-tray-schedule-frontier.md) compares wall and timing choices under joint torque and stress caps.

@@ -1800,3 +1800,9 @@ Run `.venv/bin/python -m scripts.profile_complex_workcell_review`.
 The [local audit](web-3dgs-editor.md#local-return-audit) distinguishes
 the expected guard deletion from unchanged input, wrong-region deletion
 and altered retained attributes. No editor output has been measured.
+
+### 3DGS projection controls
+
+The [local projection](web-3dgs-projection-control-v1.json) checks how
+unchanged, wrong-region and opacity controls differ from the expected edit
+under two synthetic orthographic views. No WEB output was measured.

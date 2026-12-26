@@ -1,0 +1,53 @@
+{
+  "schema": "daedalus.synthetic_splat_projection.v1",
+  "synthetic": true,
+  "image_size": 96,
+  "span_m": 0.48,
+  "views": {
+    "front": {
+      "expected": {
+        "mean_absolute_rgb_error": 0.0,
+        "max_absolute_rgb_error": 0.0,
+        "mean_absolute_alpha_error": 0.0
+      },
+      "unchanged": {
+        "mean_absolute_rgb_error": 0.008311511158039306,
+        "max_absolute_rgb_error": 0.843254870310977,
+        "mean_absolute_alpha_error": 0.01404669255558505
+      },
+      "wrong_region": {
+        "mean_absolute_rgb_error": 0.012380484636864562,
+        "max_absolute_rgb_error": 0.843254870310977,
+        "mean_absolute_alpha_error": 0.020377706272267104
+      },
+      "reduced_opacity": {
+        "mean_absolute_rgb_error": 0.027325997799598493,
+        "max_absolute_rgb_error": 0.6424108232156623,
+        "mean_absolute_alpha_error": 0.05221841115661338
+      }
+    },
+    "oblique": {
+      "expected": {
+        "mean_absolute_rgb_error": 0.0,
+        "max_absolute_rgb_error": 0.0,
+        "mean_absolute_alpha_error": 0.0
+      },
+      "unchanged": {
+        "mean_absolute_rgb_error": 0.008450318308666313,
+        "max_absolute_rgb_error": 0.8588831243408429,
+        "mean_absolute_alpha_error": 0.013871506674446548
+      },
+      "wrong_region": {
+        "mean_absolute_rgb_error": 0.012795772536614734,
+        "max_absolute_rgb_error": 0.8588831243408429,
+        "mean_absolute_alpha_error": 0.021736474066942974
+      },
+      "reduced_opacity": {
+        "mean_absolute_rgb_error": 0.03160518955932031,
+        "max_absolute_rgb_error": 0.7577086016907038,
+        "mean_absolute_alpha_error": 0.06044622872759905
+      }
+    }
+  },
+  "scope": "Local orthographic isotropic DC-only alpha compositing against the authored edit. No editor export, perspective rendering or camera measurement."
+}

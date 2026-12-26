@@ -23277,3 +23277,16 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - APP approval and live balance remain unverified. Guide accessible,
   organizer search empty and WEB session expired. No upload, debit,
   cloud action or APP run occurred.
+
+## 2026-12-26 KST — Key-tray schedule frontier and splat projection
+
+- [Joint schedule frontier](key-tray-schedule-frontier.md) binds four
+  archived synthetic options. Only 4.1 mm / 16 ticks completes by 3.50 s.
+  At 3.75 s a 3.95 N·m cap selects 4.0 mm / 20 ticks, while 93 kPa
+  selects 4.1 mm / 20 ticks. Both caps leave no feasible observed option.
+- [3DGS projection controls](web-3dgs-projection-control-v1.json) distinguish
+  three incorrect synthetic edits from the expected edit in two views.
+  No editor result or rendered service output was measured.
+- Guide accessible, refreshed organizer search empty and WEB session expired.
+  APP approval and live balance remain unverified. No upload, debit, cloud
+  action or APP run occurred.

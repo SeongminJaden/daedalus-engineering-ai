@@ -2334,3 +2334,9 @@ retained splat positions and attributes against the synthetic source.
 It can inspect a supplied export independently of the platform. The
 control does not establish APP import, GPU rendering or a camera-file
 conversion workflow.
+
+### APP status
+
+APP approval, device eligibility and live billing remain unverified. The
+local 3DGS projection control is not an APP test. No cloud resources were
+started and no APP credits were used.

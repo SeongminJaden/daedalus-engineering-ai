@@ -46,3 +46,19 @@ was made.
 .venv/bin/python -m scripts.audit_3dgs_editor_return --control
 .venv/bin/python -m scripts.audit_3dgs_editor_return RETURN.ply
 ```
+
+## Local projection control
+
+The [projection control](web-3dgs-projection-control-v1.json) compares the
+expected edit with unchanged input, wrong-region deletion and reduced
+opacity. Two orthographic views use isotropic Gaussian alpha compositing and
+the constant spherical harmonic color term. Reduced opacity changes the
+front-view mean absolute RGB error by 0.0273 on a 0–1 scale relative to the
+expected edit. This is a synthetic projection, not a browser render or a
+measurement of editor output. Perspective, higher-order view-dependent
+color and GPU rendering are outside the model.
+
+```sh
+.venv/bin/python -m scripts.screen_3dgs_edit_projection
+.venv/bin/python -m pytest -q tests/test_screen_3dgs_edit_projection.py
+```
