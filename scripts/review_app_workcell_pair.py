@@ -9,7 +9,8 @@ from scripts.compare_complex_tilt_return import compare as compare_tilt
 from scripts.screen_complex_pin_ellipse import compare as compare_ellipse
 from scripts.compare_complex_camera_pair import compare as compare_camera
 from scripts.compare_complex_camera_pair import source_bytes
-from scripts.compare_complex_bushing_colors import compare as compare_colors
+from scripts.compare_complex_bushing_colors import compare as compare_colors, colors
+from scripts.screen_complex_camera_colors import summarize as summarize_camera_colors
 from scripts.compare_complex_workcell_connectivity import inspect_blob, compare_rows, WELD_M
 from scripts.plan_app_workcell_pair import CASES, plan
 
@@ -49,6 +50,9 @@ def review(receipts, outputs, include_tilt=False, include_ellipse=False, include
             color = compare_colors(name, outputs[name])
             cases[-1]["colors"] = {k: color[k] for k in
                 ("missing_nodes", "added_nodes", "changed_points", "unassessed_nodes", "nodes")}
+        if include_camera and include_colors:
+            cases[-1]["camera_colors"] = summarize_camera_colors(
+                camera["rows"], colors(source_bytes(name)), colors(outputs[name]))
         if include_topology:
             cases[-1]["topology"] = dict(weld_grid_m=WELD_M, **compare_rows(
                 inspect_blob(source_bytes(name)), inspect_blob(outputs[name])))

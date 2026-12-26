@@ -8,7 +8,8 @@ from scripts.check_complex_workcell_bore_resolution import PINS
 from scripts.compare_complex_camera_pair import source_bytes, compare as camera
 from scripts.compare_complex_workcell_connectivity import inspect_blob, compare_rows, WELD_M
 from scripts.screen_complex_pin_ellipse import compare as ellipse
-from scripts.compare_complex_bushing_colors import compare as colors
+from scripts.compare_complex_bushing_colors import compare as colors, colors as read_colors
+from scripts.screen_complex_camera_colors import summarize as summarize_camera_colors
 
 
 def review(name, blob, include_colors=False):
@@ -47,6 +48,8 @@ def review(name, blob, include_colors=False):
             color = colors(name, blob)
             result["colors"] = dict(status="sampled", **{k: color[k] for k in
                 ("missing_nodes", "added_nodes", "changed_points", "unassessed_nodes", "nodes")})
+            if camera_result["status"] == "sampled":
+                result["camera_colors"] = summarize_camera_colors(image["rows"], read_colors(raw), read_colors(blob))
         except (ValueError, KeyError) as exc:
             result["colors"] = dict(status="unresolved", reason=str(exc))
     return result

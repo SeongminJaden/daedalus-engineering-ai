@@ -23315,3 +23315,17 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Guide accessible, organizer search empty and WEB session expired.
   APP approval and live balance remain unverified. No upload, debit, cloud
   action or APP run occurred.
+
+## 2026-12-26 KST — Oriented probe seat and camera color
+
+- [Probe-seat transfer](probe-seat-transfer.md) tests two authored seat
+  orientations at a reused Cartesian center. Position-only endpoints miss
+  orientation by 56.66° and 59.59°. Four seeded pose solutions reach the
+  targets but fail static stress and nonadjacent stock checks.
+- [Camera-color control](complex-camera-color-control-v1.json) identifies
+  changed vertex color on 32 axial and 36 oblique visible rays without
+  visibility transitions. WEB and APP local reviews can combine color and
+  camera evidence. No service output or detector was measured.
+- Guide accessible, organizer search empty and WEB session expired.
+  APP approval and live balance remain unverified. No upload, debit, cloud
+  action or APP run occurred.

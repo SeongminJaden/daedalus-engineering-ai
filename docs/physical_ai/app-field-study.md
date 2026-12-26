@@ -2362,3 +2362,13 @@ authorize spending or launch resources. Keep real evidence private.
 ```sh
 .venv/bin/python -m scripts.check_app_session_bundle PRIVATE_BUNDLE.json --as-of ISO_TIMESTAMP_WITH_TIMEZONE
 ```
+
+### Camera and color together
+
+The paired local APP review reports visible uniform vertex-color changes
+when both `--camera` and `--colors` are supplied. These are source-projected
+ray checks. No APP rendering, GPU performance or detector output is measured.
+
+```sh
+.venv/bin/python -m scripts.review_app_workcell_pair PRIVATE_RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --camera --colors
+```

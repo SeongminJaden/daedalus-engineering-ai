@@ -3123,3 +3123,5 @@ The [key-tray schedule frontier](docs/physical_ai/key-tray-schedule-frontier.md)
 The [joint-work transfer](docs/physical_ai/mark-work-transfer.md) scores a work-based wall choice against a separate task’s stress gate.
 
 The [post-task handoff](docs/physical_ai/key-tray-stationary-handoff.md) checks the achieved key-tray endpoints during a fixed hold.
+
+The [oriented probe-seat screen](docs/physical_ai/probe-seat-transfer.md) evaluates position-only and pose-planned endpoints under static engineering constraints.

@@ -1835,3 +1835,20 @@ remain unresolved. No WEB output has been measured.
 ```sh
 .venv/bin/python -m scripts.review_complex_workcell_return complex-workcell-001.glb RETURN.glb --colors
 ```
+
+### Camera-visible color changes
+
+The [synthetic camera-color control](complex-camera-color-control-v1.json)
+changes one bushing’s uniform vertex color without changing its geometry.
+The screen finds 32 axial and 36 oblique paired visible rays with changed
+color. Visibility transitions remain unchanged. The count includes repeated
+views and is not a count of independent detections.
+
+The screen uses sparse opaque rays and linear vertex RGBA. It does not
+render lighting or measure detector performance. With `--colors`, the
+integrated WEB review reports this screen when camera sampling succeeds.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_complex_camera_colors
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_complex_camera_colors complex-workcell-001.glb RETURN.glb
+```

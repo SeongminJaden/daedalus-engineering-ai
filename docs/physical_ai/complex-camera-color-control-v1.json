@@ -1,0 +1,157 @@
+{
+  "schema": "daedalus.complex_camera_color_control.v1",
+  "synthetic": true,
+  "result": {
+    "schema": "daedalus.complex_camera_color_screen.v1",
+    "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "candidate_sha256": "e5eaa95d8f9c206f18940f42abcaef0783616f98ac21f2fe7b59233d63612641",
+    "rows": [
+      {
+        "node": "bushing-0-0",
+        "view": "axial",
+        "paired_visible_rays": 32,
+        "color_max_rgba_delta": 0.30980392156862746,
+        "changed_color_rays": 32,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-0-0",
+        "view": "oblique",
+        "paired_visible_rays": 36,
+        "color_max_rgba_delta": 0.30980392156862746,
+        "changed_color_rays": 36,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-0-0",
+        "view": "reverse",
+        "paired_visible_rays": 0,
+        "color_max_rgba_delta": 0.30980392156862746,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-0-8",
+        "view": "axial",
+        "paired_visible_rays": 32,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-0-8",
+        "view": "oblique",
+        "paired_visible_rays": 21,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-0-8",
+        "view": "reverse",
+        "paired_visible_rays": 0,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-1-4",
+        "view": "axial",
+        "paired_visible_rays": 32,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-1-4",
+        "view": "oblique",
+        "paired_visible_rays": 36,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-1-4",
+        "view": "reverse",
+        "paired_visible_rays": 0,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-2-4",
+        "view": "axial",
+        "paired_visible_rays": 32,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-2-4",
+        "view": "oblique",
+        "paired_visible_rays": 36,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-2-4",
+        "view": "reverse",
+        "paired_visible_rays": 0,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-3-0",
+        "view": "axial",
+        "paired_visible_rays": 32,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-3-0",
+        "view": "oblique",
+        "paired_visible_rays": 36,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-3-0",
+        "view": "reverse",
+        "paired_visible_rays": 0,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-3-8",
+        "view": "axial",
+        "paired_visible_rays": 32,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-3-8",
+        "view": "oblique",
+        "paired_visible_rays": 21,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      },
+      {
+        "node": "bushing-3-8",
+        "view": "reverse",
+        "paired_visible_rays": 0,
+        "color_max_rgba_delta": 0.0,
+        "changed_color_rays": 0,
+        "visibility_transitions": {}
+      }
+    ],
+    "color_tolerance": 0.00392157862745098,
+    "scope": "Sparse opaque source-projected rays on six registered bushings. Only uniform vertex RGBA is assessed. Color is linear glTF vertex data, not shaded pixels or detector output."
+  }
+}

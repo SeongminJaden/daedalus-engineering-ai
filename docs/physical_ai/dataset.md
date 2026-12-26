@@ -3210,3 +3210,7 @@ The [first-mark comparison](mark-work-transfer.md) preserves applied torque, ach
 ### Key-tray post-task hold
 
 The [paired handoff replay](key-tray-stationary-handoff.md) checks eight hold ticks from each achieved endpoint. Both walls pass the sampled gates.
+
+### Oriented probe-seat transfer
+
+The [pose screen](probe-seat-transfer.md) retains position-only orientation failures and static stress and stock failures from the seeded pose planner.
