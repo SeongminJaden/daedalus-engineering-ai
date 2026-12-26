@@ -2081,3 +2081,12 @@ The [calibration drift screen](app-stereo-calibration-drift-v1.json) perturbs th
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_calibration_drift
 ```
+
+
+### Fiducial translation observability
+
+The [local information screen](app-fiducial-observability-v1.json) compares synthetic flat, edge and corner patches at three sampling scales. Flat patches have rank zero, edges rank one and corners rank two. The weighted finite-difference Fisher bound assumes a known template and specified independent Gaussian noise. It is not measured detector accuracy or APP behavior.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_fiducial_observability
+```

@@ -1,0 +1,117 @@
+{
+  "schema": "daedalus.web_textured_bank.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "bank_sha256": "0e3a7118b2d5f660a1ae3fdad76e660f7c380c87dc0ab7859da41b0946a2f4c0",
+  "textured_sha256": "539e12cfb0f9477069f0ae24ef4641738e972da48d6067d5b2a71eef3a081f8e",
+  "bank_bytes": 3277940,
+  "textured_bytes": 4179864,
+  "texture_dimensions": [
+    256,
+    128
+  ],
+  "binding": {
+    "target_meshes": 12,
+    "image_rgb_sha256": "592ffb59df587475124ec0c122a33c7db647f9048721aa8ba6fc2a8ca0d98466",
+    "unrelated_scene_preserved": true
+  },
+  "nodes": [
+    {
+      "node": "bushing-3-8",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    },
+    {
+      "node": "bushing-3-7",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    },
+    {
+      "node": "bushing-3-6",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    },
+    {
+      "node": "bushing-3-5",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    },
+    {
+      "node": "bushing-3-4",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    },
+    {
+      "node": "bushing-3-3",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    },
+    {
+      "node": "bushing-3-2",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    },
+    {
+      "node": "bushing-3-1",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    },
+    {
+      "node": "bushing-3-0",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    },
+    {
+      "node": "bushing-2-8",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    },
+    {
+      "node": "bushing-2-7",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.0166018009185791
+    },
+    {
+      "node": "bushing-2-6",
+      "triangles": 3376,
+      "duplicated_vertices": 12,
+      "max_circular_u_error": 0.0,
+      "max_v_error": 0.0,
+      "max_triangle_u_span": 0.01660183072090149
+    }
+  ],
+  "uv_screen_pass": true,
+  "scope": "Synthetic angular and axial texture coordinates on twelve bushings. Triangle positions are exact. UV seam continuity is checked modulo one. No rendered detector, compression service or WEB result is measured."
+}

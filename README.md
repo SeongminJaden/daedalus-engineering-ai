@@ -2947,3 +2947,8 @@ The [saddle-clip transfer](docs/physical_ai/saddle-clip-transfer.md) preserves a
 ### Geometry-selected spacer route
 
 The [spacer protocol](docs/physical_ai/spacer-grid-protocol.md) selects the first geometrically eligible pair before inference. Both designs complete that simulated route. Thirty of 56 pairs were eligible; only one was executed. The excluded saddle-clip goals remain unchanged.
+
+
+### Paired design and controller selection
+
+The [paired design selector](docs/physical_ai/spacer-stepped-design-choice.md) compares the commissioned 3.9 mm corrected and 4 mm nominal arms across the executed spacer and stepped fixtures. The registered caps select 3.9 mm by mass. At an illustrative 88 kPa stress cap only 4 mm qualifies. Missing saddle-clip evidence forces abstention when required.

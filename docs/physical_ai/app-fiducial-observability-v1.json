@@ -1,0 +1,226 @@
+{
+  "schema": "daedalus.app_fiducial_observability.v1",
+  "noise_std": 0.00784313725490196,
+  "window_sigma_source_px": 24.0,
+  "image_sha256": {
+    "flat": "31f1d2b2391050bc1f6975db4e8ae4dac6ddab211f45fc7f5333c18a3981aa3a",
+    "edge": "7fc53bbaee59b35e4dbb32e47b1542567bda122be8062b50c0b07365c737962c",
+    "corner": "3c2222e9469430ef854d2aa9ef4e82cb23a0d129bb89ed47f207565f4afd96e1"
+  },
+  "rows": {
+    "flat": [
+      {
+        "scale": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "fisher": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "rank": 0,
+        "covariance_source_px2": null,
+        "worst_std_source_px": null
+      },
+      {
+        "scale": 2,
+        "dimensions": [
+          64,
+          64
+        ],
+        "fisher": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "rank": 0,
+        "covariance_source_px2": null,
+        "worst_std_source_px": null
+      },
+      {
+        "scale": 4,
+        "dimensions": [
+          32,
+          32
+        ],
+        "fisher": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "rank": 0,
+        "covariance_source_px2": null,
+        "worst_std_source_px": null
+      }
+    ],
+    "edge": [
+      {
+        "scale": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "fisher": [
+          [
+            82785.97798493401,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "rank": 1,
+        "covariance_source_px2": null,
+        "worst_std_source_px": null
+      },
+      {
+        "scale": 2,
+        "dimensions": [
+          64,
+          64
+        ],
+        "fisher": [
+          [
+            14791.811221652386,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "rank": 1,
+        "covariance_source_px2": null,
+        "worst_std_source_px": null
+      },
+      {
+        "scale": 4,
+        "dimensions": [
+          32,
+          32
+        ],
+        "fisher": [
+          [
+            2232.258931511014,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "rank": 1,
+        "covariance_source_px2": null,
+        "worst_std_source_px": null
+      }
+    ],
+    "corner": [
+      {
+        "scale": 1,
+        "dimensions": [
+          128,
+          128
+        ],
+        "fisher": [
+          [
+            40562.08541040159,
+            1459.219860108032
+          ],
+          [
+            1459.219860108032,
+            40562.08541040161
+          ]
+        ],
+        "rank": 2,
+        "covariance_source_px2": [
+          [
+            2.468551272826208e-05,
+            -8.880606128991677e-07
+          ],
+          [
+            -8.880606128991677e-07,
+            2.468551272826207e-05
+          ]
+        ],
+        "worst_std_source_px": 0.005057032068433148
+      },
+      {
+        "scale": 2,
+        "dimensions": [
+          64,
+          64
+        ],
+        "fisher": [
+          [
+            7234.687446942926,
+            364.02936674187373
+          ],
+          [
+            364.02936674187373,
+            7234.687446942925
+          ]
+        ],
+        "rank": 2,
+        "covariance_source_px2": [
+          [
+            0.00013857381628063888,
+            -6.972649331100217e-06
+          ],
+          [
+            -6.972649331100217e-06,
+            0.0001385738162806389
+          ]
+        ],
+        "worst_std_source_px": 0.01206426398964061
+      },
+      {
+        "scale": 4,
+        "dimensions": [
+          32,
+          32
+        ],
+        "fisher": [
+          [
+            1089.4326369287737,
+            90.31299772954166
+          ],
+          [
+            90.31299772954166,
+            1089.4326369287737
+          ]
+        ],
+        "rank": 2,
+        "covariance_source_px2": [
+          [
+            0.0009242607421266456,
+            -7.662039439217354e-05
+          ],
+          [
+            -7.662039439217355e-05,
+            0.0009242607421266457
+          ]
+        ],
+        "worst_std_source_px": 0.0316367055256836
+      }
+    ]
+  },
+  "scope": "Approximate local translation Fisher information from finite-difference gradients. The bound assumes a known template and independent Gaussian noise with variance noise_std squared divided by the Gaussian window weight at each output pixel. It is not detector accuracy, a real sensor calibration or an APP result."
+}

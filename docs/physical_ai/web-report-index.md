@@ -1545,3 +1545,12 @@ The [compacted animation study](web-compact-animation-v1.json) compares equally 
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compact_web_animation_keys
 ```
+
+
+### Textured workcell bank
+
+The [textured bank candidate](web-textured-bank-v1.json) adds synthetic angular and axial fiducials to 12 bushings. Triangle positions remain exact, UV seams are split, and the embedded image and material bindings are checked. The local GLB is 4,179,864 bytes. It is a new source case, not an optimizer result. The source is reproducible with the command below. Verify the live job list, quote and balance before any single upload.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_textured_bank --output artifacts/beta/web-textured-bank-001.glb
+```

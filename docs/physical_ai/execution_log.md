@@ -22934,3 +22934,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB compaction](web-compact-animation-v1.json) saves 56 or 28 bytes with three or four keys at 15 or 10 mm motion error. Five keys preserve motion. The comparison uses an equally compact baseline.
 - [APP calibration drift](app-stereo-calibration-drift-v1.json) gives up to 3.249 mm center error at 2 mm baseline drift. A 0.1° yaw exceeds the rotation limit. This is synthetic.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Paired design selection and textured source
+
+- [Paired selector](spacer-stepped-design-choice.md) chooses the lighter 3.9 mm design under registered caps across the executed fixtures. At 88 kPa only the 4 mm design qualifies. Required unobserved saddle-clip evidence causes abstention. Archive SHA-256 `18d4d7c074f09edb83f1380920d110a5a8ff09fc6770c8f115d592c2ed22b441`.
+- [Textured WEB source](web-textured-bank-v1.json) preserves triangle geometry and checks UV seams and material bindings on 12 bushings. A local GLB was generated and hash-verified. It has not been uploaded.
+- [APP fiducial observability](app-fiducial-observability-v1.json) distinguishes flat, edge and corner information rank under a synthetic noise model. No detector or APP result is measured.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
