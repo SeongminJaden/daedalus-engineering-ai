@@ -2967,3 +2967,8 @@ The [paired timing study](docs/physical_ai/spacer-paired-schedule.md) compares 1
 ### Sealed timing transfer
 
 The [sealed schedule study](docs/physical_ai/spacer-sealed-schedule.md) selects using stepped evidence before scoring one archived spacer route. Four selected contexts pass. The registered choice takes 0.25 s longer than the best observed spacer option. The 3.70 N·m reserve causes abstention despite a feasible spacer option. The other 55 spacer pairs remain untested for timing.
+
+
+### Second disjoint spacer pair
+
+The [second pair](docs/physical_ai/spacer-disjoint-pair.md) extends the geometry exclusion bank with previously executed goals and request displacements. Both arms pass both simulated marks at 16 ticks. Peak torque is 3.658 and 3.678 N·m for corrected and nominal arms. Sixteen of 56 pairs remain geometrically eligible before selection. The studies share commissioning and controller provenance.

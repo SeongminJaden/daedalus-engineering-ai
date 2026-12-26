@@ -22966,3 +22966,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [UV weld control](web-uv-weld-v1.json) finds 2,700 bytes saved by unsafe position-only welding, with seam color error. Attribute-aware welding preserves appearance and saves no bytes. No WEB job was run.
 - [Illumination control](app-fiducial-illumination-v1.json) reduces 4× synthetic corner radial RMSE from 0.1910 to 0.0463 source pixels by fitting gain and offset. No real detector or APP result is available.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Disjoint spacer pair and view-dependent controls
+
+- [Second spacer pair](spacer-disjoint-pair.md) passes both marks for both arms at 16 ticks. The pre-inference geometry screen retains 16 of 56 pairs after extending exclusions. The selected pair shares commissioning and policy provenance with the first. Archive SHA-256 `f10b4ae93abb1d8c4afc3d5576ff5818d722b300437af719ce7f41f705c3a8b1`.
+- [UV camera control](web-uv-camera-v1.json) finds view-dependent pixel changes from position-only welding on an isolated unlit bushing. Attribute-aware welding preserves all pixels.
+- [Saturation control](app-fiducial-saturation-v1.json) compares clipped and unclipped synthetic predictors. At 4×, the clipped model gives 0.0341 source-pixel RMSE versus 1.6078 for the unclipped model. No APP output is measured.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

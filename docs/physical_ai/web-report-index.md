@@ -1581,3 +1581,12 @@ The [weld control](web-uv-weld-v1.json) compares actual compact GLB bytes and sa
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_uv_weld
 ```
+
+
+### View-dependent seam appearance
+
+The [camera control](web-uv-camera-v1.json) rasterizes one isolated bushing from three orthographic directions. Attribute-aware welding preserves all sampled pixels. Position-only welding changes 176, 169 and 24 pixels respectively. The unlit synthetic raster has no external occluders and is not a WEB result.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_uv_camera
+```

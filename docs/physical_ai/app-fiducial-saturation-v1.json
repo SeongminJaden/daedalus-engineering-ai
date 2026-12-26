@@ -1,0 +1,2401 @@
+{
+  "schema": "daedalus.app_fiducial_saturation.v1",
+  "gain": 1.5,
+  "offset": 0.1,
+  "shift_source_px": [
+    0.37,
+    -0.28
+  ],
+  "noise_std": 0.00784313725490196,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "rows": [
+    {
+      "kind": "flat",
+      "scale": 1,
+      "clipped_model": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0,
+        "saturated_fraction": 0.0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "flat",
+      "scale": 1,
+      "clipped_model": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0,
+        "saturated_fraction": 0.0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "flat",
+      "scale": 2,
+      "clipped_model": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0,
+        "saturated_fraction": 0.0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "flat",
+      "scale": 2,
+      "clipped_model": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0,
+        "saturated_fraction": 0.0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "flat",
+      "scale": 4,
+      "clipped_model": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0,
+        "saturated_fraction": 0.0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "flat",
+      "scale": 4,
+      "clipped_model": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0,
+          "saturated_fraction": 0.0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0,
+        "saturated_fraction": 0.0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 1,
+      "clipped_model": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1,
+        "saturated_fraction": 0.4875
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 1,
+      "clipped_model": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.4875
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1,
+        "saturated_fraction": 0.4875
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 2,
+      "clipped_model": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1,
+        "saturated_fraction": 0.5
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 2,
+      "clipped_model": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1,
+        "saturated_fraction": 0.5
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 4,
+      "clipped_model": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1,
+        "saturated_fraction": 0.5
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 4,
+      "clipped_model": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1,
+          "saturated_fraction": 0.5
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1,
+        "saturated_fraction": 0.5
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "corner",
+      "scale": 1,
+      "clipped_model": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.2632622968319511,
+            0.29537996756817203
+          ]
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.27077725947942477,
+            0.2978330043589103
+          ]
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.2661268342483101,
+            0.2985273712304331
+          ]
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.2663718850485254,
+            0.30098811410212956
+          ]
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.2717080716735969,
+            0.30464208632530304
+          ]
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.2614659506340543,
+            0.303586334294637
+          ]
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.26767126003918995,
+            0.29626837913972315
+          ]
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.26049106841904723,
+            0.29836170700386083
+          ]
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.25854124617307284,
+            0.29710512956170426
+          ]
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.2696423477487391,
+            0.301588645760565
+          ]
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.264740390967258,
+            0.30027757941198613
+          ]
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.26112103689531563,
+            0.2963375673390101
+          ]
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.2662715444986775,
+            0.29069882178038964
+          ]
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.25947963596356205,
+            0.30029129248623626
+          ]
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.26675936984129445,
+            0.30101095050522403
+          ]
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.2684614463105447,
+            0.2992391726362859
+          ]
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 2,
+        "saturated_fraction": 0.24375,
+        "error_source_px": [
+          0.26552745624355945,
+          0.29929379459116723
+        ]
+      },
+      "radial_rmse_source_px": 0.3995980084890958
+    },
+    {
+      "kind": "corner",
+      "scale": 1,
+      "clipped_model": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            -0.001956952957372915,
+            -0.004384663049668558
+          ]
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.003732609000578202,
+            -0.0010349982054200235
+          ]
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.0008209960716840659,
+            -0.0007519986785158861
+          ]
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.001571340589736403,
+            0.0015382108407837047
+          ]
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.005320906519871049,
+            0.005356835886363265
+          ]
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            -0.0037021501506506738,
+            0.004722452346147432
+          ]
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.0014458093994730303,
+            -0.003233902156643209
+          ]
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            -0.0037859593720323548,
+            -0.0008907067559873472
+          ]
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            -0.0052276545568323285,
+            -0.002908207082919334
+          ]
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.0030590565475332454,
+            0.002433226281135792
+          ]
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            -0.0002282603804470429,
+            0.0013764662872617905
+          ]
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            -0.003853518630449859,
+            -0.003568757555643176
+          ]
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            -0.0001241899449604955,
+            -0.00948146776719544
+          ]
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            -0.005298589117458785,
+            0.0014062654890477644
+          ]
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.0005025548354074538,
+            0.002091542004278746
+          ]
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24375,
+          "error_source_px": [
+            0.0025539718797188415,
+            0.0006122255382493003
+          ]
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 2,
+        "saturated_fraction": 0.24375,
+        "error_source_px": [
+          1.1102230246251565e-16,
+          0.0
+        ]
+      },
+      "radial_rmse_source_px": 0.004853553155498793
+    },
+    {
+      "kind": "corner",
+      "scale": 2,
+      "clipped_model": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.18926535504901654,
+            0.5722949362245934
+          ]
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.19024022047102007,
+            0.5683637045607755
+          ]
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.18831224236353394,
+            0.5689070046182961
+          ]
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.18650228958576742,
+            0.5731099168778544
+          ]
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.18405093453218757,
+            0.5794747321084273
+          ]
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.18674540048010058,
+            0.5813578770012744
+          ]
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.1922101548824796,
+            0.5772124607048263
+          ]
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.19544420648589733,
+            0.5772806909664235
+          ]
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.18845657578287311,
+            0.581755790502104
+          ]
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.18106709394390252,
+            0.5808959692165139
+          ]
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.18663060253862473,
+            0.5753505327249337
+          ]
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.18776072322579274,
+            0.5773695325465393
+          ]
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.18507818989816383,
+            0.5713934038279603
+          ]
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.1845137693150667,
+            0.572038761737899
+          ]
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.19060329195706371,
+            0.5748204272052554
+          ]
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.19118181013912106,
+            0.5834746869677099
+          ]
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 2,
+        "saturated_fraction": 0.24952471482889735,
+        "error_source_px": [
+          0.18815007965526986,
+          0.5778495214036514
+        ]
+      },
+      "radial_rmse_source_px": 0.6058786266416536
+    },
+    {
+      "kind": "corner",
+      "scale": 2,
+      "clipped_model": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.0034530661477618074,
+            -0.007963967410414108
+          ]
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.007902767124350452,
+            -0.01255353542439519
+          ]
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.0010850961155508543,
+            -0.011162731729770614
+          ]
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            -0.008169646260901609,
+            -0.004345801721883258
+          ]
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            -0.016604440266328402,
+            0.0036889402589441733
+          ]
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            -0.005789709202627502,
+            0.0049148839120520815
+          ]
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.017064224479532375,
+            -0.0006766995701699696
+          ]
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.027647036614333875,
+            -0.0031614893513759457
+          ]
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.0015972092887739375,
+            0.006512404977944475
+          ]
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            -0.027660242015125736,
+            0.006659198645758313
+          ]
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            -0.006241461008539728,
+            -0.0030790991320150396
+          ]
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            -0.0025207177129015212,
+            -0.0013627715317125477
+          ]
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            -0.011621383244990846,
+            -0.004684699656438307
+          ]
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            -0.014858792883654937,
+            -0.005768428992494523
+          ]
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.008814279249024948,
+            -0.003964112988601776
+          ]
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.24952471482889735,
+          "error_source_px": [
+            0.012908625172595722,
+            0.0071525272508573545
+          ]
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 2,
+        "saturated_fraction": 0.24952471482889735,
+        "error_source_px": [
+          -2.7755575615628914e-16,
+          -5.551115123125783e-17
+        ]
+      },
+      "radial_rmse_source_px": 0.014901973632983135
+    },
+    {
+      "kind": "corner",
+      "scale": 4,
+      "clipped_model": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.7991570063732506,
+            1.3937156575182914
+          ]
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.7993938672269948,
+            1.396828548859717
+          ]
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.7974816976303262,
+            1.3975682701597383
+          ]
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.8031629465148066,
+            1.389885457562045
+          ]
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.7996036520188835,
+            1.393748177094962
+          ]
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.8013145108204042,
+            1.3967707737180826
+          ]
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.7990984765237631,
+            1.3963210800056016
+          ]
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.7980485518427146,
+            1.3973567251950325
+          ]
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.8014607191581157,
+            1.3966899038049518
+          ]
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.8009469234244367,
+            1.3938562897322109
+          ]
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.8012080700287608,
+            1.3943157042473464
+          ]
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.8030300154946229,
+            1.3948500727417195
+          ]
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.799867507680906,
+            1.3916975703004277
+          ]
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.8000660707394535,
+            1.390038093959035
+          ]
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.8019099886353628,
+            1.3929798299161629
+          ]
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.8013858683901954,
+            1.394321065678017
+          ]
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 2,
+        "saturated_fraction": 0.25,
+        "error_source_px": [
+          0.8002579821343475,
+          1.3942661278942752
+        ]
+      },
+      "radial_rmse_source_px": 1.6078457374229367
+    },
+    {
+      "kind": "corner",
+      "scale": 4,
+      "clipped_model": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            -0.016843224442896043,
+            -0.0034263470439589994
+          ]
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            -0.018988349193706455,
+            0.021564647128348824
+          ]
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            -0.04205374092237946,
+            0.02686563879641335
+          ]
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.045930143760412656,
+            -0.036443044596950414
+          ]
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            -0.010094568314033991,
+            -0.004852037535296838
+          ]
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.023087870261905674,
+            0.020605646694558777
+          ]
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            -0.015384752808659363,
+            0.01591555524242566
+          ]
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            -0.03285309930813063,
+            0.02554311984227875
+          ]
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.020949849577082957,
+            0.020763376195508276
+          ]
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.009469053779135206,
+            -0.002763011795148429
+          ]
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.022246297898852352,
+            0.002794238327591292
+          ]
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.05536234819084562,
+            0.006040926026038729
+          ]
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            -0.006736826381908145,
+            -0.022907344936950624
+          ]
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            -0.006759279559107434,
+            -0.03379446465766017
+          ]
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.03503727229802689,
+            -0.010998688077295538
+          ]
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 2,
+          "saturated_fraction": 0.25,
+          "error_source_px": [
+            0.024741237270179517,
+            -0.0013003023471209185
+          ]
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 2,
+        "saturated_fraction": 0.25,
+        "error_source_px": [
+          -3.3306690738754696e-16,
+          -5.551115123125783e-17
+        ]
+      },
+      "radial_rmse_source_px": 0.034137242939707005
+    }
+  ],
+  "scope": "Synthetic noise is added before clipping to [0,1]. The clipped predictor approximates the mean near saturation. Gain and offset are known. This is not a calibrated sensor or an APP result."
+}

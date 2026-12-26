@@ -2117,3 +2117,12 @@ The [illumination study](app-fiducial-illumination-v1.json) applies a known glob
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_fiducial_illumination
 ```
+
+
+### Synthetic sensor saturation
+
+The [saturation study](app-fiducial-saturation-v1.json) adds noise before clipping the synthetic signal to the sensor range. At 4×, the clipped predictor gives 0.0341 source-pixel radial RMSE across 16 seeds, compared with 1.6078 for the unclipped predictor. Gain and offset are known. The clipped least-squares model approximates the mean near saturation and is not a calibrated sensor or APP result.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_fiducial_saturation
+```
