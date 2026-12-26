@@ -6559,3 +6559,9 @@ unknown and cannot qualify a section.
 
 [The interval screen](coverage-wall-interval.md) compares section stress
 bounds at fixed archived wrenches. Changed-plant dynamics remain unassessed.
+
+### Changed-plant wall replay
+
+[The replay](guide-rail-wall-replay.md) recomputes the plant and controller
+for three wall thicknesses from the nominal achieved state. Independent
+commissioning of the changed sections remains unassessed.

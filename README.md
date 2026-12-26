@@ -3294,3 +3294,9 @@ detachment and station displacement in local scene controls.
 [The fixed-wrench interval screen](docs/physical_ai/coverage-wall-interval.md)
 changes the conditional section choice under an illustrative wall deviation.
 It leaves changed-plant tracking and torque unassessed.
+
+### Changed-plant wall replay
+
+[Three guide-rail replays](docs/physical_ai/guide-rail-wall-replay.md)
+compare changed wall thicknesses under a common initial state. The fixed-wrench
+intervals do not bound the changed-plant simulations.

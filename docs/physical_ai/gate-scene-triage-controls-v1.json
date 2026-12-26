@@ -1,0 +1,220 @@
+{
+  "schema": "daedalus.gate_scene_triage_controls.v1",
+  "synthetic": true,
+  "controls": {
+    "identity": {
+      "schema": "daedalus.gate_scene_triage.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "automatic_approval": false,
+      "status": "screen_passed",
+      "strict_preflight_passed": true,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "task_status": "screen_passed",
+      "hinge_passed": true,
+      "tag_surface": {
+        "schema": "daedalus.gate_tag_surface.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "grid": 64,
+        "status": "measured",
+        "missing_samples": 0,
+        "mean_rgb_error": 0.0,
+        "max_patch_mae": 0.0,
+        "material_unchanged": true,
+        "passes": true,
+        "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+      },
+      "scope": "Local triage only. Remeshing requires review of geometry outside the sampled tag. No service provenance, continuous clearance or rendered quality is established."
+    },
+    "subdivided_tag": {
+      "schema": "daedalus.gate_scene_triage.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "59a2925f16412b448128fabc8cb6af429399d04e1d078b6d3fb8e6e724e17471",
+      "automatic_approval": false,
+      "status": "remesh_review",
+      "strict_preflight_passed": false,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [
+          "tag17"
+        ],
+        "changed_bushing_topology": {}
+      },
+      "task_status": "screen_passed",
+      "hinge_passed": true,
+      "tag_surface": {
+        "schema": "daedalus.gate_tag_surface.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "59a2925f16412b448128fabc8cb6af429399d04e1d078b6d3fb8e6e724e17471",
+        "grid": 64,
+        "status": "measured",
+        "missing_samples": 0,
+        "mean_rgb_error": 0.00027310554342703237,
+        "max_patch_mae": 0.0003777906361313865,
+        "material_unchanged": true,
+        "passes": true,
+        "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+      },
+      "scope": "Local triage only. Remeshing requires review of geometry outside the sampled tag. No service provenance, continuous clearance or rendered quality is established."
+    },
+    "blank_tag": {
+      "schema": "daedalus.gate_scene_triage.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "594920706c91a3e62f8b31b7f656d07e3a267efacf845fbf5c807bdfd27ca8ab",
+      "automatic_approval": false,
+      "status": "appearance_review",
+      "strict_preflight_passed": false,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "task_status": "screen_passed",
+      "hinge_passed": true,
+      "tag_surface": {
+        "schema": "daedalus.gate_tag_surface.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "594920706c91a3e62f8b31b7f656d07e3a267efacf845fbf5c807bdfd27ca8ab",
+        "grid": 64,
+        "status": "measured",
+        "missing_samples": 0,
+        "mean_rgb_error": 135.4570770263673,
+        "max_patch_mae": 167.71105957031256,
+        "material_unchanged": true,
+        "passes": false,
+        "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+      },
+      "scope": "Local triage only. Remeshing requires review of geometry outside the sampled tag. No service provenance, continuous clearance or rendered quality is established."
+    },
+    "shifted_uv": {
+      "schema": "daedalus.gate_scene_triage.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "fd9ee0a69a43d0ca55ad78b1224302dcc2a2e78ee5bbc0755320a253f883badf",
+      "automatic_approval": false,
+      "status": "appearance_review",
+      "strict_preflight_passed": false,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "task_status": "screen_passed",
+      "hinge_passed": true,
+      "tag_surface": {
+        "schema": "daedalus.gate_tag_surface.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "fd9ee0a69a43d0ca55ad78b1224302dcc2a2e78ee5bbc0755320a253f883badf",
+        "grid": 64,
+        "status": "measured",
+        "missing_samples": 0,
+        "mean_rgb_error": 41.83019342422486,
+        "max_patch_mae": 127.13043365478508,
+        "material_unchanged": true,
+        "passes": false,
+        "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+      },
+      "scope": "Local triage only. Remeshing requires review of geometry outside the sampled tag. No service provenance, continuous clearance or rendered quality is established."
+    },
+    "detached_hinge": {
+      "schema": "daedalus.gate_scene_triage.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "b420301a488c5f6c4c6870c63b32296f9b3e9c5cc91cda6a8d2f01631e370fb8",
+      "automatic_approval": false,
+      "status": "hinge_review",
+      "strict_preflight_passed": false,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "task_status": "screen_passed",
+      "hinge_passed": false,
+      "tag_surface": {
+        "schema": "daedalus.gate_tag_surface.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "b420301a488c5f6c4c6870c63b32296f9b3e9c5cc91cda6a8d2f01631e370fb8",
+        "grid": 64,
+        "status": "measured",
+        "missing_samples": 0,
+        "mean_rgb_error": 0.0,
+        "max_patch_mae": 0.0,
+        "material_unchanged": true,
+        "passes": true,
+        "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+      },
+      "scope": "Local triage only. Remeshing requires review of geometry outside the sampled tag. No service provenance, continuous clearance or rendered quality is established."
+    },
+    "shifted_plate": {
+      "schema": "daedalus.gate_scene_triage.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "f01074b7736cbb174381db5cede716427c8d4ef544e117cde4791539f420ff2b",
+      "automatic_approval": false,
+      "status": "geometry_review",
+      "strict_preflight_passed": false,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [
+          "plate"
+        ],
+        "changed_bushing_topology": {}
+      },
+      "task_status": "screen_passed",
+      "hinge_passed": true,
+      "tag_surface": {
+        "schema": "daedalus.gate_tag_surface.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "f01074b7736cbb174381db5cede716427c8d4ef544e117cde4791539f420ff2b",
+        "grid": 64,
+        "status": "measured",
+        "missing_samples": 0,
+        "mean_rgb_error": 0.0,
+        "max_patch_mae": 0.0,
+        "material_unchanged": true,
+        "passes": true,
+        "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+      },
+      "scope": "Local triage only. Remeshing requires review of geometry outside the sampled tag. No service provenance, continuous clearance or rendered quality is established."
+    },
+    "delayed_gate": {
+      "schema": "daedalus.gate_scene_triage.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+      "automatic_approval": false,
+      "status": "task_review",
+      "strict_preflight_passed": false,
+      "static_comparison": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_nodes": [],
+        "changed_bushing_topology": {}
+      },
+      "task_status": "screen_failed",
+      "hinge_passed": true,
+      "tag_surface": {
+        "schema": "daedalus.gate_tag_surface.v1",
+        "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "output_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+        "grid": 64,
+        "status": "measured",
+        "missing_samples": 0,
+        "mean_rgb_error": 0.0,
+        "max_patch_mae": 0.0,
+        "material_unchanged": true,
+        "passes": true,
+        "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+      },
+      "scope": "Local triage only. Remeshing requires review of geometry outside the sampled tag. No service provenance, continuous clearance or rendered quality is established."
+    }
+  }
+}

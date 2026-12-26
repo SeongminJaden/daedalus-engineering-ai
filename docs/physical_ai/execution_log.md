@@ -23681,3 +23681,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Fixed-wrench wall intervals](coverage-wall-interval.md) switch the conditional first-mark section choice under ±0.10 mm deviations. Changed-plant dynamics remain unassessed.
 - [Euclidean gate clearance](gate-box-clearance.md) detects a 30 mm change in individual distances even when the minimum remains 92 mm. The delayed control intersects at 13 samples.
 - The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Changed-plant replay and scene triage
+
+- [Wall replay](guide-rail-wall-replay.md) passes all three sampled simulations from the common nominal release. Changed loads place both variants outside the fixed-wrench intervals.
+- [Scene triage](gate-scene-triage.md) routes benign subdivision to remesh review and distinguishes appearance, hinge, geometry and task failures.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

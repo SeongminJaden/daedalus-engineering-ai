@@ -2224,3 +2224,9 @@ return or APP run was obtained.
 [Box distance controls](gate-box-clearance.md) compare all 201 sampled
 distances. A detached gate changes individual distances despite retaining
 the same minimum. No service result was obtained.
+
+### Gate-scene return triage
+
+[Local triage](gate-scene-triage.md) separates potential harmless remeshing
+from texture, hinge, geometry and motion failures. No service return was
+obtained and no category grants automatic approval.
