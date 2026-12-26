@@ -3143,3 +3143,5 @@ The [loaded retiming study](docs/physical_ai/key-tray-payload-retime.md) finds s
 The [midwall candidate](docs/physical_ai/key-tray-midwall-payload.md) is independently commissioned at 200 g and fails both selection limits at 225 g.
 
 The [payload decision screen](docs/physical_ai/key-tray-payload-decision.md) selects an observed 200 g option and abstains for the 225 g and paired-load requirements.
+
+The [paired drive evaluation](docs/physical_ai/paired-drive-holdout.md) tests sealed development choices on two archived fixtures. The 3.50 N·m choice fails on one fixture.

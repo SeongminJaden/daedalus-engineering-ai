@@ -1987,3 +1987,22 @@ obstacles and service provenance require separate checks.
 .venv/bin/python -m scripts.screen_workcell_pin_separation
 .venv/bin/python -m scripts.screen_workcell_pin_separation RETURN.glb
 ```
+
+### Receipt-bound motion return review
+
+The [synthetic receipt control](complex-workcell-motion-receipt-control-v1.json)
+exercises a local review of a single supplied animated workcell return.
+The source and output digests bind the declared run, build and settings.
+APP receipts additionally require declared cloud session and receipt
+identities. WEB and APP are recorded separately. No declared receipt
+authenticates service provenance.
+
+The review reports root translation, exposure and relative pin motion.
+Optional geometry review compares the supplied mesh with static source 002.
+The synthetic frozen control loses 30 mm of motion. A real output still
+requires its own source, receipt, settings and independent service evidence.
+
+```sh
+.venv/bin/python -m scripts.review_workcell_motion_receipt
+.venv/bin/python -m scripts.review_workcell_motion_receipt PRIVATE_RECEIPT.json RETURN.glb --geometry
+```

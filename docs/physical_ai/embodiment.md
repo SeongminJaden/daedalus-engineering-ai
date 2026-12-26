@@ -6402,3 +6402,7 @@ The [midwall study](key-tray-midwall-payload.md) independently commissions a hyp
 ### Key-tray payload decision
 
 The [decision screen](key-tray-payload-decision.md) selects the lighter passing 200 g option and abstains for the 225 g and paired-load requirements. Unobserved commissioning remains unknown.
+
+### Paired drive evaluation
+
+The [two-fixture evaluation](paired-drive-holdout.md) seals four-family choices and checks archived collar and bayonet results. The torque-limited choice fails on the collar. The comparison is retrospective.

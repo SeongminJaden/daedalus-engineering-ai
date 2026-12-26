@@ -1,0 +1,22 @@
+{
+  "schema": "daedalus.workcell_motion_receipt_control.v1",
+  "synthetic": true,
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "output_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "motion": {
+    "pin-00-0": {
+      "status": "static_without_channel",
+      "max_error_mm": 29.999999329447746,
+      "worst_time_s": 0.25
+    },
+    "pin-01-0": {
+      "status": "static_without_channel",
+      "max_error_mm": 29.999999329447746,
+      "worst_time_s": 0.5
+    }
+  },
+  "sampled_exposures": 24,
+  "max_centroid_error_px": 18.4858844937564,
+  "relative_translation_error_mm": 29.999999329447746,
+  "service_provenance_verified": false
+}

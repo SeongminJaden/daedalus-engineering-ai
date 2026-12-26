@@ -2406,3 +2406,12 @@ establish APP playback, rendered blur or GPU performance.
 The [exposure comparison controls](complex-workcell-exposure-controls-v1.json) assess projected translation only. They establish no APP rendering or GPU result.
 
 The [pin separation control](complex-workcell-pin-separation-v1.json) measures source-relative translation only. It supplies no APP result.
+
+### Motion return review
+
+The [receipt-bound motion review](../../scripts/review_workcell_motion_receipt.py)
+can inspect a manually supplied APP return after checking source, output,
+settings and declared cloud receipt identities. It keeps APP and WEB
+track labels separate. The [frozen control](complex-workcell-motion-receipt-control-v1.json)
+is synthetic. Neither receipt declarations nor the local control establish
+APP execution, GPU time, billing or authorization.

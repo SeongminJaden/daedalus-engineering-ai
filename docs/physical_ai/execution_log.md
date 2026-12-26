@@ -23434,3 +23434,15 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - WEB and desktop guides reviewed. Organizer search empty, WEB session
   expired, APP approval and live balance unverified. No upload, debit,
   cloud action or APP run occurred.
+
+## 2026-12-26 KST — Paired drive evaluation and motion receipts
+
+- [Paired drive evaluation](paired-drive-holdout.md) scores sealed choices
+  against collar and bayonet evidence. The 3.50 N·m choice passes only the
+  bayonet fixture. Eight unique simulated marks are retained.
+- [Motion receipt review](complex-workcell-motion-receipt-control-v1.json)
+  binds a synthetic frozen control to source and output hashes. Optional
+  local geometry review found no changed surfaces in that control.
+- WEB and desktop guides reviewed. Organizer search empty, WEB session
+  expired, APP approval and live balance unverified. No upload, debit,
+  cloud action or APP run occurred.
