@@ -1847,3 +1847,7 @@ commissioning of the changed sections remains unassessed.
 ### Lower-wall sample
 
 [The 3.59 mm sample](indicator-lower-tolerance.md) passes with a narrow modeled stress reserve. No tolerance interval is certified.
+
+### Coverage-aware design choice
+
+[The decision](indicator-tolerance-choice.md) compares task deadlines and observed wall samples. The full interval remains unqualified.

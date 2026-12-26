@@ -3461,3 +3461,7 @@ commissioning of the changed sections remains unassessed.
 ### Lower-wall sample record
 
 [The archive](indicator-lower-tolerance.md) retains independent commissioning, forecast and task evidence for one hypothetical wall deviation.
+
+### Sampled decision records
+
+[The consumer](indicator-tolerance-choice.md) binds archived traces and records missing wall samples as unknown.

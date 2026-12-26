@@ -2594,3 +2594,7 @@ obtained and no category grants automatic approval.
 ### Local camera control
 
 [Camera transfer](complex-workcell-motion-camera-transfer.md) compares synthetic ray observations. No APP execution is established.
+
+### Local full-depth gauge
+
+[The local control](complex-workcell-full-depth-gauge.md) records axial surface clearance. No APP execution is established.

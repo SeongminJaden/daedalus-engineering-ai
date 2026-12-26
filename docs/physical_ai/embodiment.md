@@ -6613,3 +6613,7 @@ commissioning of the changed sections remains unassessed.
 ### Lower-wall sample
 
 [The 3.59 mm sample](indicator-lower-tolerance.md) passes the 150 g task with 23.832 Pa of simulated stress reserve. The interval remains unqualified.
+
+### Sampled design decisions
+
+[The consumer](indicator-tolerance-choice.md) selects 3.60 mm for a 2.00 s deadline with nominal and lower samples. Requiring both wall offsets leaves the choice unknown.

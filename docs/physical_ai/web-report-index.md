@@ -2278,3 +2278,7 @@ obtained and no category grants automatic approval.
 ### Camera transfer under rounding
 
 [Fixed-ray comparison](complex-workcell-motion-camera-transfer.md) finds no sampled visibility changes for either precision, despite the 12-bit clearance sign changes.
+
+### Full-depth axial gauge
+
+[The static gauge audit](complex-workcell-full-depth-gauge.md) records triangle witnesses at zero tilt. Both precision controls retain positive clearance at this pose.

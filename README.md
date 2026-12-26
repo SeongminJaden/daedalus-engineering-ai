@@ -3360,3 +3360,7 @@ intervals do not bound the changed-plant simulations.
 ### Lower-wall sample and camera transfer
 
 [The 3.59 mm sample](docs/physical_ai/indicator-lower-tolerance.md) passes the fixed task with 23.832 Pa of modeled stress reserve. [Camera transfer](docs/physical_ai/complex-workcell-motion-camera-transfer.md) compares fixed source rays after position rounding.
+
+### Sampled design decisions and axial gauge
+
+[The design consumer](docs/physical_ai/indicator-tolerance-choice.md) selects under explicit deadlines and wall coverage. [The axial gauge](docs/physical_ai/complex-workcell-full-depth-gauge.md) measures full-depth zero-tilt clearance.

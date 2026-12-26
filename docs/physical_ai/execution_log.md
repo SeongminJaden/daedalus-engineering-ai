@@ -23766,3 +23766,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The 3.59 mm sample](indicator-lower-tolerance.md) passes the fixed 150 g task with 23.832 Pa simulated stress reserve. A manufacturing interval remains unqualified.
 - [Fixed camera rays](complex-workcell-motion-camera-transfer.md) show no sampled visibility changes at 12 or 14 bits, despite 864 clearance sign changes at 12 bits.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Sampled design choice and full-depth gauge
+
+- [The decision consumer](indicator-tolerance-choice.md) selects by deadline and observed wall samples. Requiring both offsets leaves both designs unknown.
+- [The full-depth gauge](complex-workcell-full-depth-gauge.md) finds positive zero-tilt clearance on all 36 bushings for both precision controls. The 12-bit tilted screen remains a separate failure.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
