@@ -1764,3 +1764,9 @@ new marks. One passed in simulation and the other was outside policy support.
 [Section-specific calibration](aspect-gate-calibration.md)
 compares native and transferred corrections on four archived guide-rail marks.
 Both withhold the observed stress failure and allow three successes.
+
+### Bushing-plate policy coverage
+
+The [offset-bore study](offset-bore-gate.md) selects a separated fixture
+using geometry alone. The frozen policy abstains on all four requests.
+No dynamic or demand-gate outcome is available.

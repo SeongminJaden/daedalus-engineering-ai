@@ -3263,3 +3263,9 @@ texture and UV changes. No service return has been verified.
 [Section-specific calibration](docs/physical_ai/aspect-gate-calibration.md)
 compares native and transferred corrections on four archived guide-rail marks.
 Both withhold the observed stress failure and allow three successes.
+
+### Bushing-plate policy coverage
+
+The [offset-bore study](docs/physical_ai/offset-bore-gate.md) selects a
+geometrically separated fixture before querying the frozen policy. All four
+requests were abstentions, leaving demand-gate accuracy unassessed.

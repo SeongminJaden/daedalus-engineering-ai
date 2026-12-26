@@ -23642,3 +23642,14 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Native and transferred corrections](aspect-gate-calibration.md) both withhold the one stress failure among four archived guide-rail marks and allow three observed successes.
 - The native offset is 102.252 Pa, below the 300.461 Pa underprediction. This is retrospective classification without a new gated rollout.
+
+## 2026-12-27 KST — Local gate packet and plate split
+
+- [Local packet](gate-test-packet.md) preserves the pinned gate GLB and verifies no canonical match among six archived source files. Live novelty, quote and balance remain unverified.
+- [Bushing plate](bushing-plate-gate.md) preserves two excluded targets across both designs. Neither target meets the 20 mm historical separation rule. No gate accuracy was measured.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Offset-bore coverage
+
+- [A separate offset fixture](offset-bore-gate.md) selects the first eligible translation from 24 geometry-only candidates. The frozen policy abstains on all four requests.
+- No rollout or demand-gate score is available. The original exclusion remains archived. Commission support on separate training data before a new held-out test.

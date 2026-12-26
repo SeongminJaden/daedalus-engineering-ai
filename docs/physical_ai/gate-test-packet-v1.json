@@ -1,0 +1,28 @@
+{
+  "schema": "daedalus.gate_test_packet.v1",
+  "synthetic": true,
+  "file": "synchronized-gate.glb",
+  "sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+  "bytes": 3348936,
+  "canonical_sha256": "1263bbe23809cbb0410b60bbdb73d87d6b1a8d150d0768775ddc75c3c3bf9064",
+  "archived_exact_jobs": [],
+  "archived_canonical": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "local_preflight_passed": true,
+  "offline_candidate": true,
+  "live_job_list_verified": false,
+  "live_quote_verified": false,
+  "live_balance_verified": false,
+  "web_submission_authorized": false,
+  "app_submission_authorized": false,
+  "scope": "Local archive comparison only. Check the live job list, guide, quote and budget before any WEB action. APP separately requires approval and an authorized closed-cloud plan."
+}

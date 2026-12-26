@@ -2194,3 +2194,9 @@ The [local reviewer](gate-scene-return.md) binds declared WEB returns before
 checking the full scene. APP additionally requires separate closed-cloud
 evidence. Synthetic controls reject texture and UV changes. No service
 return was obtained.
+
+### Local gate packet
+
+The [packet builder](gate-test-packet.md) verifies a pinned synthetic GLB
+against archived inputs and local preflight. No archived match was found.
+Live novelty, quote and balance remain unverified. No upload occurred.
