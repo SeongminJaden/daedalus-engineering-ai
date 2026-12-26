@@ -22531,3 +22531,23 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   returned no matches. The last verified WEB session expired. Live jobs,
   balance and APP approval remain unverified. No upload, charge, APP run
   or cloud action.
+
+## 2026-12-26 KST — Four-hole timing and combined beta screens
+
+- The [timing comparison](four-hole-timing.md) retests the complete plate
+  roster at 24 ticks. Adapted passes rise from 7/8 to 8/8, while frozen
+  remains 6/8 with two abstentions. The failed corner reaches 0.593886 mm
+  at 0.75 s and is 4.672292 mm away at the original 0.5 s deadline.
+  Worst revised error is 0.636544 mm, peak request 3.525830 N·m and peak
+  modeled stress 91.477905 kPa. All eight runs also pass the additional
+  terminal joint and speed diagnostics. The schedule is a retrospective
+  development choice, with independent validation outstanding.
+  Archive SHA-256 `761e20c9d012f91abd94932b681951d445088ad62f473e66a6e59cc258c5d645`.
+- The [gripper functional controls](app-gripper-function-controls-v1.json)
+  separate aperture, height and face orientation. The WEB evidence packet
+  can optionally bind its motion-channel contract to the same source hash.
+  These are local screens without service output.
+- Official WEB and Desktop guidance was reviewed. Organizer mail search
+  returned no matches. The last verified WEB session expired. Live jobs,
+  balance and APP approval remain unverified. No upload, charge, APP run
+  or cloud action.

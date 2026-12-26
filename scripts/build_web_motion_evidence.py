@@ -12,7 +12,7 @@ from scripts import audit_workcell_topology as topology
 from scripts import compare_workcell_bore_returns as bores
 
 
-def packet(blob, motion_tolerance_mm, bore_tolerance_um, lift_visibility=False, capture=False, joint_visibility=False, pin_pair_sweep=False, static_clearance=False, static_sweep=False, adaptive_clearance=False):
+def packet(blob, motion_tolerance_mm, bore_tolerance_um, lift_visibility=False, capture=False, joint_visibility=False, pin_pair_sweep=False, static_clearance=False, static_sweep=False, adaptive_clearance=False, motion_contract=False):
     if motion_tolerance_mm < 0 or not math.isfinite(motion_tolerance_mm):
         raise ValueError("Expected finite nonnegative motion tolerance")
     m = motion.audit(blob)
@@ -34,6 +34,13 @@ def packet(blob, motion_tolerance_mm, bore_tolerance_um, lift_visibility=False, 
                 service_provenance=None, elapsed_seconds=None, credit_debit=None,
                 scope="Local supplied-file measurements only. Verify job receipt, settings and runtime separately. "
                       "Topology changes require review; no continuous clearance or rendered visibility certification.")
+    if motion_contract:
+        from scripts.audit_web_motion_contract import compare
+        contract = compare(blob)
+        if (contract["source_sha256"] != m["source_sha256"]
+                or contract["supplied_sha256"] != result["supplied_sha256"]):
+            raise ValueError("Motion contract asset mismatch")
+        result["motion_contract"] = contract
     if lift_visibility:
         from scripts.audit_web_lift_visibility import compare
         result["lift_visibility"] = compare(blob)
@@ -71,6 +78,7 @@ if __name__ == "__main__":
     p.add_argument("--static-clearance", action="store_true", help="Sample pin clearance against the full static scene")
     p.add_argument("--static-sweep", action="store_true", help="Bound clearance between linear pin keyframes")
     p.add_argument("--adaptive-clearance", action="store_true", help="Refine inconclusive clearance intervals")
+    p.add_argument("--motion-contract", action="store_true", help="Check animation channel inventory")
     args = p.parse_args()
     print(json.dumps(packet(args.candidate.read_bytes(), args.motion_tolerance_mm,
-                            args.bore_tolerance_um, args.lift_visibility, args.capture, args.joint_visibility, args.pin_pair_sweep, args.static_clearance, args.static_sweep, args.adaptive_clearance), indent=2, allow_nan=False))
+                            args.bore_tolerance_um, args.lift_visibility, args.capture, args.joint_visibility, args.pin_pair_sweep, args.static_clearance, args.static_sweep, args.adaptive_clearance, args.motion_contract), indent=2, allow_nan=False))

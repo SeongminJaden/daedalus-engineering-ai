@@ -1,0 +1,77 @@
+{
+  "schema": "daedalus.app_gripper_function_controls.v1",
+  "cases": {
+    "identity": {
+      "schema": "daedalus.app_gripper_function.v1",
+      "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "supplied_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "screens": {
+        "aperture": "within_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "resource_delta": {
+        "bytes": 0,
+        "triangles": 0,
+        "scene_nodes": 0,
+        "hypothetical_payload_bytes": 0
+      },
+      "review_required": false,
+      "scope": "Local sampled geometry and hypothetical payload only. No grasp stability, APP output, GPU usage or service provenance is established."
+    },
+    "reversed_left": {
+      "schema": "daedalus.app_gripper_function.v1",
+      "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "supplied_sha256": "7b9fc1f82c29590a02252b4a8bf0283897bd5a668dc4440ab78dcc133e92db08",
+      "screens": {
+        "aperture": "within_screen",
+        "height": "within_screen",
+        "faces": "outside_screen"
+      },
+      "resource_delta": {
+        "bytes": 1276,
+        "triangles": 0,
+        "scene_nodes": 0,
+        "hypothetical_payload_bytes": 1008
+      },
+      "review_required": true,
+      "scope": "Local sampled geometry and hypothetical payload only. No grasp stability, APP output, GPU usage or service provenance is established."
+    },
+    "lifted_jaw": {
+      "schema": "daedalus.app_gripper_function.v1",
+      "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "supplied_sha256": "441580f3f017825576594bcbd7359f45070b5060e3c0ca7e529178f0a4bc1cbe",
+      "screens": {
+        "aperture": "within_screen",
+        "height": "outside_screen",
+        "faces": "unresolved"
+      },
+      "resource_delta": {
+        "bytes": 28,
+        "triangles": 0,
+        "scene_nodes": 0,
+        "hypothetical_payload_bytes": 0
+      },
+      "review_required": true,
+      "scope": "Local sampled geometry and hypothetical payload only. No grasp stability, APP output, GPU usage or service provenance is established."
+    },
+    "missing_tooth": {
+      "schema": "daedalus.app_gripper_function.v1",
+      "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "supplied_sha256": "f24d946eaa18a9b54b079000f4a8cef0127aa3588e68072203c96e304f47f437",
+      "screens": {
+        "aperture": "outside_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "resource_delta": {
+        "bytes": 900,
+        "triangles": -12,
+        "scene_nodes": 0,
+        "hypothetical_payload_bytes": 768
+      },
+      "review_required": true,
+      "scope": "Local sampled geometry and hypothetical payload only. No grasp stability, APP output, GPU usage or service provenance is established."
+    }
+  }
+}

@@ -1883,3 +1883,15 @@ normal direction and winding, not contact force or APP processing.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_gripper_faces RETURNED.glb
 ```
+
+### Combined gripper functional screen
+
+The [local functional controls](app-gripper-function-controls-v1.json) join
+aperture, height and inward-face orientation using the same GLB hashes.
+Reversed winding, a lifted jaw and a missing tooth each trigger a different
+screen. Resource deltas remain hypothetical. The combined result requests
+review for any unresolved screen and does not establish grasp stability.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_gripper_function RETURNED.glb
+```

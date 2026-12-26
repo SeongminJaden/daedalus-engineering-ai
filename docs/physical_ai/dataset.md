@@ -2886,3 +2886,12 @@ achieved approaches. The frozen policy passed 6/8 and abstained twice.
 The rotated fallback passed 7/8 and failed one 1 mm tracking gate at
 1.050 mm. The six inherited passes share executions. The approaches share
 commissioning history, and the study simulates positioning without contact.
+
+### Four-hole timing comparison
+
+The [four-hole timing comparison](four-hole-timing.md) retests all eight
+positioning cases with one longer schedule. At 24 ticks (0.75 s), the rotated
+fallback passed 8/8, compared with 7/8 at 16 ticks. The frozen policy retained
+two abstentions. The previously failed corner reached 0.594 mm at the later
+deadline and remained 4.672 mm away at the original deadline. This is a
+retrospective development choice requiring independent validation.

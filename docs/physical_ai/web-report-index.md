@@ -1285,3 +1285,11 @@ checks channel inventory and target frames, not keyframe fidelity or playback.
 ```sh
 .venv/bin/python -m scripts.audit_web_motion_contract RETURNED.glb
 ```
+
+The optional [motion contract](web-motion-contract-controls-v1.json) can be
+included in the workcell evidence packet. It verifies the source and supplied
+hashes before attaching the channel inventory.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_motion_evidence RETURNED.glb --motion-tolerance-mm 0.1 --bore-tolerance-um 1 --motion-contract
+```
