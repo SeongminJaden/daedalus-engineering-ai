@@ -23470,3 +23470,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Light-guide preflight](light-guide-preflight.md) preserves the entry abstention and blocked witness under the sealed design and policy.
 - [Rail dwell controls](web-workcell-rail-window-controls-v1.json) bound selected source surface gaps over the registered dwell windows. The frozen control has zero-gap witnesses.
 - WEB session expired, organizer search empty, and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Axial augmentation and clearance transition
+
+- [Axial adapter](light-guide-axial-adapter.md) issues the reused entry command after training-only augmentation. Physical performance and the witness remain unassessed.
+- [Rail transition controls](web-workcell-rail-transition-controls-v1.json) bracket the 1 mm threshold on source surfaces. Frozen controls start below threshold.
+- WEB session expired, organizer search empty, and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

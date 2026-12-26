@@ -1,0 +1,360 @@
+{
+  "identical": {
+    "schema": "daedalus.workcell_clearance_transition.v1",
+    "source_geometry_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "reference_motion_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "candidate_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "threshold_mm": 1.0,
+    "rows": [
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "directed_window_s": [
+          0.25,
+          0.0
+        ],
+        "status": "bracketed_first_below",
+        "samples": [
+          {
+            "time_s": 0.25,
+            "gap_mm": 3.9999764412641525
+          },
+          {
+            "time_s": 0.125,
+            "gap_mm": 0.0
+          },
+          {
+            "time_s": 0.1875,
+            "gap_mm": 0.0
+          },
+          {
+            "time_s": 0.21875,
+            "gap_mm": 0.24997652508318424
+          },
+          {
+            "time_s": 0.234375,
+            "gap_mm": 2.1249764831736684
+          },
+          {
+            "time_s": 0.2421875,
+            "gap_mm": 3.0624764622189105
+          },
+          {
+            "time_s": 0.2265625,
+            "gap_mm": 1.1874765041284263
+          },
+          {
+            "time_s": 0.23046875,
+            "gap_mm": 1.6562264936510473
+          },
+          {
+            "time_s": 0.22265625,
+            "gap_mm": 0.7187265146058053
+          },
+          {
+            "time_s": 0.224609375,
+            "gap_mm": 0.9531015093671158
+          },
+          {
+            "time_s": 0.2255859375,
+            "gap_mm": 1.070289006747771
+          },
+          {
+            "time_s": 0.22607421875,
+            "gap_mm": 1.1288827554380987
+          },
+          {
+            "time_s": 0.22509765625,
+            "gap_mm": 1.0116952580574434
+          }
+        ],
+        "safe_prefix_end_s": 0.2255859375,
+        "witness_time_s": 0.224609375,
+        "witness_gap_mm": 0.9531015093671158,
+        "bracket_width_s": 0.0009765625
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "directed_window_s": [
+          0.25,
+          0.0
+        ],
+        "status": "bracketed_first_below",
+        "samples": [
+          {
+            "time_s": 0.25,
+            "gap_mm": 3.9999764412641525
+          },
+          {
+            "time_s": 0.125,
+            "gap_mm": 0.0
+          },
+          {
+            "time_s": 0.1875,
+            "gap_mm": 0.0
+          },
+          {
+            "time_s": 0.21875,
+            "gap_mm": 0.24997652508318424
+          },
+          {
+            "time_s": 0.234375,
+            "gap_mm": 2.1249764831736684
+          },
+          {
+            "time_s": 0.2421875,
+            "gap_mm": 3.0624764622189105
+          },
+          {
+            "time_s": 0.2265625,
+            "gap_mm": 1.1874765041284263
+          },
+          {
+            "time_s": 0.23046875,
+            "gap_mm": 1.6562264936510473
+          },
+          {
+            "time_s": 0.22265625,
+            "gap_mm": 0.7187265146058053
+          },
+          {
+            "time_s": 0.224609375,
+            "gap_mm": 0.9531015093671158
+          },
+          {
+            "time_s": 0.2255859375,
+            "gap_mm": 1.070289006747771
+          },
+          {
+            "time_s": 0.22607421875,
+            "gap_mm": 1.1288827554380987
+          },
+          {
+            "time_s": 0.22509765625,
+            "gap_mm": 1.0116952580574434
+          }
+        ],
+        "safe_prefix_end_s": 0.2255859375,
+        "witness_time_s": 0.224609375,
+        "witness_gap_mm": 0.9531015093671158,
+        "bracket_width_s": 0.0009765625
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "directed_window_s": [
+          0.5,
+          0.25
+        ],
+        "status": "bracketed_first_below",
+        "samples": [
+          {
+            "time_s": 0.5,
+            "gap_mm": 3.9999764412641525
+          },
+          {
+            "time_s": 0.375,
+            "gap_mm": 0.0
+          },
+          {
+            "time_s": 0.4375,
+            "gap_mm": 0.0
+          },
+          {
+            "time_s": 0.46875,
+            "gap_mm": 0.24997652508318424
+          },
+          {
+            "time_s": 0.484375,
+            "gap_mm": 2.1249764831736684
+          },
+          {
+            "time_s": 0.4921875,
+            "gap_mm": 3.0624764622189105
+          },
+          {
+            "time_s": 0.4765625,
+            "gap_mm": 1.1874765041284263
+          },
+          {
+            "time_s": 0.48046875,
+            "gap_mm": 1.6562264936510473
+          },
+          {
+            "time_s": 0.47265625,
+            "gap_mm": 0.7187265146058053
+          },
+          {
+            "time_s": 0.474609375,
+            "gap_mm": 0.9531015093671158
+          },
+          {
+            "time_s": 0.4755859375,
+            "gap_mm": 1.070289006747771
+          },
+          {
+            "time_s": 0.47607421875,
+            "gap_mm": 1.1288827554380987
+          },
+          {
+            "time_s": 0.47509765625,
+            "gap_mm": 1.0116952580574434
+          }
+        ],
+        "safe_prefix_end_s": 0.4755859375,
+        "witness_time_s": 0.474609375,
+        "witness_gap_mm": 0.9531015093671158,
+        "bracket_width_s": 0.0009765625
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "directed_window_s": [
+          0.5,
+          0.25
+        ],
+        "status": "bracketed_first_below",
+        "samples": [
+          {
+            "time_s": 0.5,
+            "gap_mm": 3.9999764412641525
+          },
+          {
+            "time_s": 0.375,
+            "gap_mm": 0.0
+          },
+          {
+            "time_s": 0.4375,
+            "gap_mm": 0.0
+          },
+          {
+            "time_s": 0.46875,
+            "gap_mm": 0.24997652508318424
+          },
+          {
+            "time_s": 0.484375,
+            "gap_mm": 2.1249764831736684
+          },
+          {
+            "time_s": 0.4921875,
+            "gap_mm": 3.0624764622189105
+          },
+          {
+            "time_s": 0.4765625,
+            "gap_mm": 1.1874765041284263
+          },
+          {
+            "time_s": 0.48046875,
+            "gap_mm": 1.6562264936510473
+          },
+          {
+            "time_s": 0.47265625,
+            "gap_mm": 0.7187265146058053
+          },
+          {
+            "time_s": 0.474609375,
+            "gap_mm": 0.9531015093671158
+          },
+          {
+            "time_s": 0.4755859375,
+            "gap_mm": 1.070289006747771
+          },
+          {
+            "time_s": 0.47607421875,
+            "gap_mm": 1.1288827554380987
+          },
+          {
+            "time_s": 0.47509765625,
+            "gap_mm": 1.0116952580574434
+          }
+        ],
+        "safe_prefix_end_s": 0.4755859375,
+        "witness_time_s": 0.474609375,
+        "witness_gap_mm": 0.9531015093671158,
+        "bracket_width_s": 0.0009765625
+      }
+    ],
+    "service_provenance_verified": false,
+    "scope": "First sub-threshold unsigned source-surface gap in reverse-time lift windows. Bounds use translation only. Other obstacles, containment, returned geometry and physical contact are unverified."
+  },
+  "frozen": {
+    "schema": "daedalus.workcell_clearance_transition.v1",
+    "source_geometry_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "reference_motion_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "threshold_mm": 1.0,
+    "rows": [
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "directed_window_s": [
+          0.25,
+          0.0
+        ],
+        "status": "already_below",
+        "samples": [
+          {
+            "time_s": 0.25,
+            "gap_mm": 0.0
+          }
+        ],
+        "witness_time_s": 0.25,
+        "witness_gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "directed_window_s": [
+          0.25,
+          0.0
+        ],
+        "status": "already_below",
+        "samples": [
+          {
+            "time_s": 0.25,
+            "gap_mm": 0.0
+          }
+        ],
+        "witness_time_s": 0.25,
+        "witness_gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "directed_window_s": [
+          0.5,
+          0.25
+        ],
+        "status": "already_below",
+        "samples": [
+          {
+            "time_s": 0.5,
+            "gap_mm": 0.0
+          }
+        ],
+        "witness_time_s": 0.5,
+        "witness_gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "directed_window_s": [
+          0.5,
+          0.25
+        ],
+        "status": "already_below",
+        "samples": [
+          {
+            "time_s": 0.5,
+            "gap_mm": 0.0
+          }
+        ],
+        "witness_time_s": 0.5,
+        "witness_gap_mm": 0.0
+      }
+    ],
+    "service_provenance_verified": false,
+    "scope": "First sub-threshold unsigned source-surface gap in reverse-time lift windows. Bounds use translation only. Other obstacles, containment, returned geometry and physical contact are unverified."
+  }
+}

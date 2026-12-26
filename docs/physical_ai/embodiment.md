@@ -6422,3 +6422,7 @@ The [caller-cap selector](drive-caller-choice.md) bounds the possible mass benef
 ### Light-guide fixture preflight
 
 The [light-guide preflight](light-guide-preflight.md) tests a sealed design and policy on two authored targets. The entry request is outside policy support, so the witness remains blocked and no physical result is inferred.
+
+### Light-guide axial augmentation
+
+The [axial adapter](light-guide-axial-adapter.md) adds six training-only synthetic rotations after the light-guide entry abstention. The reused entry receives a command; tracking and the second mark remain unassessed.

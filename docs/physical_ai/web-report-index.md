@@ -2058,3 +2058,20 @@ remain unverified. No WEB job was submitted.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.certify_workcell_rail_window RETURN.glb
 ```
+
+### Time of loss of rail clearance
+
+The [transition controls](web-workcell-rail-transition-controls-v1.json)
+search backward from each pin's lifted state for the first unsigned
+surface gap below 1 mm. The first pin's transition is bracketed between
+0.224609 and 0.225586 s, and the second between 0.474609 and 0.475586 s.
+The frozen control is already below threshold at the starting time.
+
+The directed search certifies preceding intervals with a translation-speed
+bound and retains the sampled witness. It returns unresolved when its
+budget cannot establish the bracket. These source-surface bounds do not
+establish contact, returned mesh identity or service behavior.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.bracket_workcell_clearance_transition RETURN.glb
+```

@@ -3153,3 +3153,5 @@ The [drive budget boundary study](docs/physical_ai/drive-budget-boundaries.md) i
 The [caller-cap selector](docs/physical_ai/drive-caller-choice.md) retains uncertainty from unmeasured policy modes.
 
 The [light-guide preflight](docs/physical_ai/light-guide-preflight.md) records an entry abstention and a blocked witness on a new authored fixture.
+
+The [axial adapter study](docs/physical_ai/light-guide-axial-adapter.md) evaluates synthetic support augmentation on the reused light-guide entry.
