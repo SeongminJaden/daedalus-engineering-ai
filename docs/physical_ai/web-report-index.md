@@ -2098,3 +2098,5 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_app_transition_return 
 ### Directed delay screening
 
 The [local delay screen](web-transition-delay-screen.md) retains unresolved frozen controls and applies a directional delay cap to archived synthetic crossing intervals. No new WEB run was submitted.
+
+The [receipt adapter](web-transition-delay-screen.md#receipt-bound-review) binds the delay screen to a declared WEB return or a separately reviewed APP cloud receipt. A local identity control passes four crossings. No new service job was run.

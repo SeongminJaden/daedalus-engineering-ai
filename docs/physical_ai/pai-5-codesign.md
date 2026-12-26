@@ -1673,3 +1673,7 @@ The [3.6 mm section replay](light-guide-midgauge-entry.md) passes the simulated 
 ### Light-guide independent release
 
 The [own-release replay](light-guide-own-release.md) passes the simulated entry from the revised arm’s independently commissioned release. The witness and hardware remain unassessed.
+
+### Light-guide witness torque
+
+The [witness replay](light-guide-witness.md) reaches the simulated target but exceeds the 3.70 N·m design cap by 0.006733 N·m. The route has no eligible handoff.

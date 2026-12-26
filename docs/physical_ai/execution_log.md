@@ -23493,3 +23493,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Own-release replay](light-guide-own-release.md) passes the simulated entry at 91.160112 kPa. The witness remains unassessed.
 - [Directed delay screen](web-transition-delay-screen.md) preserves unresolved frozen controls. [APP input binding](app-workcell-byte-binding.md) checks local source and settings bytes.
 - WEB session expired, organizer search empty and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Light-guide witness and receipt-bound delay review
+
+- [Witness replay](light-guide-witness.md) reaches the target in simulation but exceeds the torque cap by 0.006733 N·m. No handoff is issued.
+- [Delay receipt adapter](web-transition-delay-screen.md) binds WEB or declared closed APP evidence before screening. The local identity control passes four crossings.
+- WEB session expired, organizer search empty and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
