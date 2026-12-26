@@ -23038,3 +23038,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Reflected winding](web-reflected-winding-v1.json) tests determinant-aware facing on 3,376 synthetic bushing faces. No WEB service output was measured.
 - [Process identity control](app-process-identity-control-v1.json) distinguishes two synthetic target peaks with equal device peaks. No APP or GPU run occurred.
 - Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+
+## 2026-12-26 KST — Payload transfer and bounds controls
+
+- [Third-pair 200 g transfer](spacer-third-payload.md) tests a sealed nominal choice at 94.362 kPa, leaving 0.638 kPa under the reserve. The corrected arm reaches 96.040 kPa. The fixture family and commissioning are shared. Archive SHA-256 `232feef770aa802e522539f101b176b8617a2f5a22ab31bc3b2c64538f2a8962`.
+- [Accessor bounds](web-accessor-bounds-v1.json) isolates a stale metadata control with a possible false cull. No WEB service output was measured.
+- [Clock alignment](app-clock-control-v1.json) preserves ambiguous and unmapped synthetic samples. No APP or GPU run occurred.
+- Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

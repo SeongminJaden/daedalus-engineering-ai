@@ -1656,3 +1656,8 @@ The [hierarchy audit](web-transform-hierarchy-v1.json) compares a rotated bushin
 ### Reflected instance facing
 
 The [winding control](web-reflected-winding-v1.json) checks a reflected bushing instance. All 3,376 faces reverse relative to inverse-transpose normals if the determinant is ignored. Applying the determinant sign restores the facing convention. No renderer or WEB service was measured. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_reflected_winding`.
+
+
+### Accessor bounds and possible false culling
+
+The [bounds control](web-accessor-bounds-v1.json) changes only POSITION bounds metadata for one synthetic bushing. All 1,700 vertices fall outside the stale box, which also misses the local view. The control is intentionally invalid glTF. Actual renderer and WEB behavior remain unmeasured. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_accessor_bounds`.

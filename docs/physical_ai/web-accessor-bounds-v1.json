@@ -1,0 +1,19 @@
+{
+  "schema": "daedalus.web_accessor_bounds.v1",
+  "node": "bushing-3-7",
+  "source_sha256": "7225753bf73c1bd66a703ba9de086d3b25bd518e038c0e1acc37edfee86e9843",
+  "stale_sha256": "40379dbc0198ec0d0dcaf41a02714b67ae3638308c18c487fd96efee2e5d73ab",
+  "source": {
+    "outside_vertices": 0,
+    "max_excess_mm": 0.0,
+    "max_bound_error_mm": 0.0
+  },
+  "stale": {
+    "outside_vertices": 1700,
+    "max_excess_mm": 1000.0,
+    "max_bound_error_mm": 1000.0
+  },
+  "source_overlaps_local_view": true,
+  "stale_overlaps_local_view": false,
+  "scope": "Only POSITION accessor bounds metadata changes. A local axis-aligned view illustrates a possible false cull. Actual renderer culling and WEB behavior are unmeasured."
+}

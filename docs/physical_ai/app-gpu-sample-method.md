@@ -39,3 +39,8 @@ The [synthetic jitter study](app-sampling-jitter-v1.json) evaluates a 30 ms memo
 ### Process lifetime and device memory
 
 The [identity control](app-process-identity-control-v1.json) constructs equal 512 MiB device peaks with target peaks of 384 and 64 MiB. Matching both PID and lifetime token prevents attribution to a reused PID. Incomplete snapshots remain unknown. Run `.venv/bin/python -m scripts.compare_app_process_identity` for the synthetic control or pass a private snapshot record for review. No APP or GPU was measured.
+
+
+### Clock alignment uncertainty
+
+The [synthetic clock control](app-clock-control-v1.json) maps GPU timestamps between two synchronization anchors with declared uncertainty. A boundary sample is ambiguous, so the certain and possible mapped active sample peaks are 256 and 768 MiB. One sample lies outside the synchronization range. The model does not estimate true peak memory or establish APP execution. Run `.venv/bin/python -m scripts.screen_app_clock_alignment` for the control.

@@ -1,0 +1,46 @@
+{
+  "schema": "daedalus.app_clock_control.v1",
+  "synthetic": true,
+  "review": {
+    "schema": "daedalus.app_clock_review.v1",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "rows": [
+      {
+        "status": "inactive",
+        "cpu_interval_s": [
+          9.4825,
+          9.522499999999999
+        ]
+      },
+      {
+        "status": "ambiguous",
+        "cpu_interval_s": [
+          9.985,
+          10.024999999999999
+        ]
+      },
+      {
+        "status": "active",
+        "cpu_interval_s": [
+          10.4875,
+          10.5275
+        ]
+      },
+      {
+        "status": "ambiguous",
+        "cpu_interval_s": [
+          10.99,
+          11.03
+        ]
+      },
+      {
+        "status": "outside_sync_range",
+        "cpu_interval_s": null
+      }
+    ],
+    "certain_active_sample_peak_mib": 256.0,
+    "possible_active_sample_peak_mib": 768.0,
+    "unmapped_samples": 1,
+    "scope": "Bounds cover mapped samples only under the declared affine clock and anchor uncertainties. Unmapped samples and inter-sample peaks remain unknown."
+  }
+}

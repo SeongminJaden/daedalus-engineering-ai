@@ -3093,3 +3093,8 @@ The [paired transfer study](spacer-pair-choice-transfer.md) tests a fixed design
 ### Prospective design check on a third pair
 
 The [third-pair study](spacer-third-pair.md) tests the nominal 4.0 mm arm selected from two previous pairs. It passed the 87 kPa budget at 86.413 kPa. The corrected 3.9 mm arm reached 87.923 kPa. The simulated pairs share commissioning and fixture family.
+
+
+### Transfer under a changed payload
+
+The [200 g transfer study](spacer-third-payload.md) tests the second-pair design choice on the third pair. The nominal arm meets the 95 kPa reserve at 94.362 kPa. The corrected arm reaches 96.040 kPa. The fixture family and commissioning releases are shared.
