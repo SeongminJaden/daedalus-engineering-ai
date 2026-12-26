@@ -2040,3 +2040,21 @@ solid penetration, continuous contact, other obstacles or service output.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.measure_workcell_rail_surfaces RETURN.glb
 ```
+
+### Continuous clearance in the rail dwell windows
+
+The [window controls](web-workcell-rail-window-controls-v1.json) use
+the source pin and selected rail/roller surfaces. Over the two registered
+dwell windows, the animated control has a conservative lower bound of
+approximately 4 mm for all four pairs. The frozen control has a zero-gap
+witness in each window. A translation-speed bound covers each interval
+between samples. The procedure returns unresolved when its sample or
+triangle budget is exhausted.
+
+The bound applies to source surfaces under the declared translations.
+Other obstacles, solid containment, returned geometry and physical contact
+remain unverified. No WEB job was submitted.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.certify_workcell_rail_window RETURN.glb
+```

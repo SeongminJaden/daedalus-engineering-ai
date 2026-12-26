@@ -1,0 +1,184 @@
+{
+  "identical": {
+    "schema": "daedalus.workcell_rail_window.v1",
+    "source_geometry_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "reference_motion_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "candidate_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "threshold_mm": 1.0,
+    "rows": [
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "window_s": [
+          0.25,
+          0.5
+        ],
+        "status": "bounded_above_threshold",
+        "samples": [
+          {
+            "time_s": 0.375,
+            "gap_mm": 3.9999764412641525
+          }
+        ],
+        "lower_mm": 3.9999764312641526,
+        "intervals": [
+          {
+            "start_s": 0.25,
+            "end_s": 0.5,
+            "lower_mm": 3.9999764312641526
+          }
+        ]
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "window_s": [
+          0.25,
+          0.5
+        ],
+        "status": "bounded_above_threshold",
+        "samples": [
+          {
+            "time_s": 0.375,
+            "gap_mm": 3.9999764412641525
+          }
+        ],
+        "lower_mm": 3.9999764312641526,
+        "intervals": [
+          {
+            "start_s": 0.25,
+            "end_s": 0.5,
+            "lower_mm": 3.9999764312641526
+          }
+        ]
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "window_s": [
+          0.5,
+          0.75
+        ],
+        "status": "bounded_above_threshold",
+        "samples": [
+          {
+            "time_s": 0.625,
+            "gap_mm": 3.9999764412641525
+          }
+        ],
+        "lower_mm": 3.9999764312641526,
+        "intervals": [
+          {
+            "start_s": 0.5,
+            "end_s": 0.75,
+            "lower_mm": 3.9999764312641526
+          }
+        ]
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "window_s": [
+          0.5,
+          0.75
+        ],
+        "status": "bounded_above_threshold",
+        "samples": [
+          {
+            "time_s": 0.625,
+            "gap_mm": 3.9999764412641525
+          }
+        ],
+        "lower_mm": 3.9999764312641526,
+        "intervals": [
+          {
+            "start_s": 0.5,
+            "end_s": 0.75,
+            "lower_mm": 3.9999764312641526
+          }
+        ]
+      }
+    ],
+    "service_provenance_verified": false,
+    "scope": "Conservative translation-only surface-distance bounds for selected source meshes and dwell windows. Other obstacles, solid containment, returned geometry and physical contact are unverified."
+  },
+  "frozen": {
+    "schema": "daedalus.workcell_rail_window.v1",
+    "source_geometry_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "reference_motion_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "threshold_mm": 1.0,
+    "rows": [
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "window_s": [
+          0.25,
+          0.5
+        ],
+        "status": "below_threshold",
+        "samples": [
+          {
+            "time_s": 0.375,
+            "gap_mm": 0.0
+          }
+        ],
+        "witness_time_s": 0.375,
+        "witness_gap_mm": 0.0
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "window_s": [
+          0.25,
+          0.5
+        ],
+        "status": "below_threshold",
+        "samples": [
+          {
+            "time_s": 0.375,
+            "gap_mm": 0.0
+          }
+        ],
+        "witness_time_s": 0.375,
+        "witness_gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "window_s": [
+          0.5,
+          0.75
+        ],
+        "status": "below_threshold",
+        "samples": [
+          {
+            "time_s": 0.625,
+            "gap_mm": 0.0
+          }
+        ],
+        "witness_time_s": 0.625,
+        "witness_gap_mm": 0.0
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "window_s": [
+          0.5,
+          0.75
+        ],
+        "status": "below_threshold",
+        "samples": [
+          {
+            "time_s": 0.625,
+            "gap_mm": 0.0
+          }
+        ],
+        "witness_time_s": 0.625,
+        "witness_gap_mm": 0.0
+      }
+    ],
+    "service_provenance_verified": false,
+    "scope": "Conservative translation-only surface-distance bounds for selected source meshes and dwell windows. Other obstacles, solid containment, returned geometry and physical contact are unverified."
+  }
+}

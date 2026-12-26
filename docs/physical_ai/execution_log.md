@@ -23464,3 +23464,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Caller-cap selection](drive-caller-choice.md) bounds mass regret and preserves unknown policy runs.
 - [Rail surface controls](web-workcell-rail-surface-controls-v1.json) distinguish sampled 4 mm separation from the frozen zero-gap control.
 - WEB session expired, organizer search empty, and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Light-guide preflight and rail dwell bounds
+
+- [Light-guide preflight](light-guide-preflight.md) preserves the entry abstention and blocked witness under the sealed design and policy.
+- [Rail dwell controls](web-workcell-rail-window-controls-v1.json) bound selected source surface gaps over the registered dwell windows. The frozen control has zero-gap witnesses.
+- WEB session expired, organizer search empty, and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

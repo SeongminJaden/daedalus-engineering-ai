@@ -1653,3 +1653,7 @@ The [drive budget boundary study](drive-budget-boundaries.md) recovers inclusive
 ### Caller-supplied drive limits
 
 The [caller-cap selector](drive-caller-choice.md) bounds the possible mass benefit of unmeasured policies and abstains when the recorded evidence cannot establish feasibility.
+
+### Light-guide fixture preflight
+
+The [light-guide preflight](light-guide-preflight.md) tests a sealed design and policy on two authored targets. The entry request is outside policy support, so the witness remains blocked and no physical result is inferred.
