@@ -23446,3 +23446,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - WEB and desktop guides reviewed. Organizer search empty, WEB session
   expired, APP approval and live balance unverified. No upload, debit,
   cloud action or APP run occurred.
+
+## 2026-12-26 KST — Paired evaluation export and APP return binding
+
+- [Paired evaluation export](paired-drive-evaluation-dataset.md) preserves five sealed decisions, eight unique simulated marks and four unassessed slots. Selection reads only development evidence.
+- [APP return review](app-motion-return.md) binds a manually supplied motion receipt to declared closed-session evidence. Synthetic controls passed.
+- WEB and APP guides reviewed. WEB session expired and organizer search was empty. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

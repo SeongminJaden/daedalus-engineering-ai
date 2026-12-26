@@ -3145,3 +3145,5 @@ The [midwall candidate](docs/physical_ai/key-tray-midwall-payload.md) is indepen
 The [payload decision screen](docs/physical_ai/key-tray-payload-decision.md) selects an observed 200 g option and abstains for the 225 g and paired-load requirements.
 
 The [paired drive evaluation](docs/physical_ai/paired-drive-holdout.md) tests sealed development choices on two archived fixtures. The 3.50 N·m choice fails on one fixture.
+
+The [paired drive evaluation export](docs/physical_ai/paired-drive-evaluation-dataset.md) preserves sealed decisions, eight unique simulated marks and unassessed policy slots.

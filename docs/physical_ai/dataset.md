@@ -3254,3 +3254,7 @@ The [decision screen](key-tray-payload-decision.md) selects the lighter passing 
 ### Paired drive evaluation
 
 The [two-fixture evaluation](paired-drive-holdout.md) seals four-family choices and checks archived collar and bayonet results. The torque-limited choice fails on the collar. The comparison is retrospective.
+
+### Paired drive evaluation export
+
+The [paired drive evaluation dataset](paired-drive-evaluation-dataset.md) separates five sealed decisions from eight unique simulated marks and preserves four unassessed slots.

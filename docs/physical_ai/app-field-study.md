@@ -2415,3 +2415,5 @@ settings and declared cloud receipt identities. It keeps APP and WEB
 track labels separate. The [frozen control](complex-workcell-motion-receipt-control-v1.json)
 is synthetic. Neither receipt declarations nor the local control establish
 APP execution, GPU time, billing or authorization.
+
+[APP motion return review](app-motion-return.md) binds declared closed-session evidence to a motion receipt without authorizing spending or authenticating the service.
