@@ -2135,3 +2135,12 @@ The [residency screen](app-scene-residency-v1.json) estimates packed geometry an
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_scene_residency
 ```
+
+
+### Stress-source residency
+
+The [stress residency screen](app-stress-residency-v1.json) extends the packed-geometry and RGBA8 mip scenarios to four pinned synthetic stress sources. At 768 cells and 4096 pixels, one scene is 115,461,480 bytes and two independent copies are 230,922,960 bytes. These estimates exclude application and driver overhead. They cannot establish APP eligibility or runtime memory use. The source GLBs must be present in the local stress directory, as described in the [source manifest](app-stress-inputs-001.json).
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stress_residency
+```

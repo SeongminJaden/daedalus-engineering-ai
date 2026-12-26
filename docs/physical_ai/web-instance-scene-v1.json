@@ -1,0 +1,877 @@
+{
+  "schema": "daedalus.web_instance_scene.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "base_sha256": "9e71f4e038d597a5706961701e6f6ce70e74e457036f0c0e538bd258400042d0",
+  "candidate_sha256": "7225753bf73c1bd66a703ba9de086d3b25bd518e038c0e1acc37edfee86e9843",
+  "times_s": [
+    0.0,
+    0.5,
+    1.0
+  ],
+  "scope": "All scene nodes are checked in world coordinates at rest. Three bushings are sampled from three views at three pin times. Sparse opaque rays do not certify continuous visibility, shading or WEB behavior.",
+  "geometry": [
+    {
+      "node": "bench",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bin-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bin-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bin-2",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bin-3",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-0-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-0-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-0-2",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-0-3",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-0-4",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-0-5",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-0-6",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-0-7",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-0-8",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-1-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-1-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-1-2",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-1-3",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-1-4",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-1-5",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-1-6",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-1-7",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-1-8",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-2-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-2-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-2-2",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-2-3",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-2-4",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-2-5",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-2-6",
+      "max_vertex_error_m": 1.1920928955078125e-07
+    },
+    {
+      "node": "bushing-2-7",
+      "max_vertex_error_m": 5.960464477539063e-08
+    },
+    {
+      "node": "bushing-2-8",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-3-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-3-1",
+      "max_vertex_error_m": 5.960464477539063e-08
+    },
+    {
+      "node": "bushing-3-2",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-3-3",
+      "max_vertex_error_m": 1.1920928955078125e-07
+    },
+    {
+      "node": "bushing-3-4",
+      "max_vertex_error_m": 1.3328003749250113e-07
+    },
+    {
+      "node": "bushing-3-5",
+      "max_vertex_error_m": 1.1920928955078125e-07
+    },
+    {
+      "node": "bushing-3-6",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "bushing-3-7",
+      "max_vertex_error_m": 5.960464477539063e-08
+    },
+    {
+      "node": "bushing-3-8",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "cable-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "cable-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "cable-2",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "cable-3",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "cable-4",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "cable-5",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "cable-6",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "cable-7",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "leg-0-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "leg-0-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "leg-1-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "leg-1-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-00-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-00-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-01-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-01-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-02-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-02-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-03-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-03-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-04-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-04-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-05-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-05-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-06-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-06-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-07-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-07-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-08-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-08-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-09-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-09-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-10-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-10-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-11-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-11-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-12-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-12-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-13-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-13-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-14-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-14-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-15-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-15-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-16-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-16-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-17-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-17-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-18-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-18-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-19-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-19-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-20-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-20-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-21-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-21-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-22-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-22-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-23-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "pin-23-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "plate",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rail-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rail-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-x-0-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-x-0-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-x-1-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-x-1-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-x-2-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-x-2-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-x-3-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-x-3-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-z-0-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-z-0-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-z-1-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-z-1-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-z-2-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-z-2-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-z-3-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "rim-z-3-1",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-00",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-01",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-02",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-03",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-04",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-05",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-06",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-07",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-08",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-09",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-10",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-11",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-12",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-13",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-14",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-15",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-16",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-17",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-18",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-19",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-20",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-21",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-22",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "roller-23",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "tag17",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "terminal-0",
+      "max_vertex_error_m": 0.0
+    },
+    {
+      "node": "terminal-1",
+      "max_vertex_error_m": 0.0
+    }
+  ],
+  "camera_rows": [
+    {
+      "node": "bushing-3-8",
+      "view": "axial",
+      "time_s": 0.0,
+      "transitions": {
+        "target_miss_to_target_miss": 17,
+        "visible_to_visible": 32
+      },
+      "max_paired_depth_error_mm": 0.0
+    },
+    {
+      "node": "bushing-3-8",
+      "view": "axial",
+      "time_s": 0.5,
+      "transitions": {
+        "target_miss_to_target_miss": 17,
+        "visible_to_visible": 32
+      },
+      "max_paired_depth_error_mm": 0.0
+    },
+    {
+      "node": "bushing-3-8",
+      "view": "axial",
+      "time_s": 1.0,
+      "transitions": {
+        "target_miss_to_target_miss": 17,
+        "visible_to_visible": 32
+      },
+      "max_paired_depth_error_mm": 0.0
+    },
+    {
+      "node": "bushing-3-8",
+      "view": "oblique",
+      "time_s": 0.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "visible_to_visible": 21,
+        "occluded_to_occluded": 15
+      },
+      "max_paired_depth_error_mm": 0.0
+    },
+    {
+      "node": "bushing-3-8",
+      "view": "oblique",
+      "time_s": 0.5,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "visible_to_visible": 21,
+        "occluded_to_occluded": 15
+      },
+      "max_paired_depth_error_mm": 0.0
+    },
+    {
+      "node": "bushing-3-8",
+      "view": "oblique",
+      "time_s": 1.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "visible_to_visible": 21,
+        "occluded_to_occluded": 15
+      },
+      "max_paired_depth_error_mm": 0.0
+    },
+    {
+      "node": "bushing-3-8",
+      "view": "reverse",
+      "time_s": 0.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "occluded_to_occluded": 36
+      },
+      "max_paired_depth_error_mm": null
+    },
+    {
+      "node": "bushing-3-8",
+      "view": "reverse",
+      "time_s": 0.5,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "occluded_to_occluded": 36
+      },
+      "max_paired_depth_error_mm": null
+    },
+    {
+      "node": "bushing-3-8",
+      "view": "reverse",
+      "time_s": 1.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "occluded_to_occluded": 36
+      },
+      "max_paired_depth_error_mm": null
+    },
+    {
+      "node": "bushing-3-3",
+      "view": "axial",
+      "time_s": 0.0,
+      "transitions": {
+        "target_miss_to_target_miss": 17,
+        "visible_to_visible": 32
+      },
+      "max_paired_depth_error_mm": 0.0005352302258204711
+    },
+    {
+      "node": "bushing-3-3",
+      "view": "axial",
+      "time_s": 0.5,
+      "transitions": {
+        "target_miss_to_target_miss": 17,
+        "visible_to_visible": 32
+      },
+      "max_paired_depth_error_mm": 0.0005352302258204711
+    },
+    {
+      "node": "bushing-3-3",
+      "view": "axial",
+      "time_s": 1.0,
+      "transitions": {
+        "target_miss_to_target_miss": 17,
+        "visible_to_visible": 32
+      },
+      "max_paired_depth_error_mm": 0.0005352302258204711
+    },
+    {
+      "node": "bushing-3-3",
+      "view": "oblique",
+      "time_s": 0.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "visible_to_visible": 36
+      },
+      "max_paired_depth_error_mm": 0.0003108187371231308
+    },
+    {
+      "node": "bushing-3-3",
+      "view": "oblique",
+      "time_s": 0.5,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "visible_to_visible": 36
+      },
+      "max_paired_depth_error_mm": 0.0003108187371231308
+    },
+    {
+      "node": "bushing-3-3",
+      "view": "oblique",
+      "time_s": 1.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "visible_to_visible": 36
+      },
+      "max_paired_depth_error_mm": 0.0003108187371231308
+    },
+    {
+      "node": "bushing-3-3",
+      "view": "reverse",
+      "time_s": 0.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "occluded_to_occluded": 36
+      },
+      "max_paired_depth_error_mm": null
+    },
+    {
+      "node": "bushing-3-3",
+      "view": "reverse",
+      "time_s": 0.5,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "occluded_to_occluded": 36
+      },
+      "max_paired_depth_error_mm": null
+    },
+    {
+      "node": "bushing-3-3",
+      "view": "reverse",
+      "time_s": 1.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "occluded_to_occluded": 36
+      },
+      "max_paired_depth_error_mm": null
+    },
+    {
+      "node": "bushing-2-6",
+      "view": "axial",
+      "time_s": 0.0,
+      "transitions": {
+        "target_miss_to_target_miss": 17,
+        "visible_to_visible": 32
+      },
+      "max_paired_depth_error_mm": 0.000517707260075384
+    },
+    {
+      "node": "bushing-2-6",
+      "view": "axial",
+      "time_s": 0.5,
+      "transitions": {
+        "target_miss_to_target_miss": 17,
+        "visible_to_visible": 32
+      },
+      "max_paired_depth_error_mm": 0.000517707260075384
+    },
+    {
+      "node": "bushing-2-6",
+      "view": "axial",
+      "time_s": 1.0,
+      "transitions": {
+        "target_miss_to_target_miss": 17,
+        "visible_to_visible": 32
+      },
+      "max_paired_depth_error_mm": 0.000517707260075384
+    },
+    {
+      "node": "bushing-2-6",
+      "view": "oblique",
+      "time_s": 0.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "visible_to_visible": 36
+      },
+      "max_paired_depth_error_mm": 0.00012737402785290008
+    },
+    {
+      "node": "bushing-2-6",
+      "view": "oblique",
+      "time_s": 0.5,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "visible_to_visible": 36
+      },
+      "max_paired_depth_error_mm": 0.00012737402785290008
+    },
+    {
+      "node": "bushing-2-6",
+      "view": "oblique",
+      "time_s": 1.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "visible_to_visible": 36
+      },
+      "max_paired_depth_error_mm": 0.00012737402785290008
+    },
+    {
+      "node": "bushing-2-6",
+      "view": "reverse",
+      "time_s": 0.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "occluded_to_occluded": 36
+      },
+      "max_paired_depth_error_mm": null
+    },
+    {
+      "node": "bushing-2-6",
+      "view": "reverse",
+      "time_s": 0.5,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "occluded_to_occluded": 36
+      },
+      "max_paired_depth_error_mm": null
+    },
+    {
+      "node": "bushing-2-6",
+      "view": "reverse",
+      "time_s": 1.0,
+      "transitions": {
+        "target_miss_to_target_miss": 13,
+        "occluded_to_occluded": 36
+      },
+      "max_paired_depth_error_mm": null
+    }
+  ]
+}

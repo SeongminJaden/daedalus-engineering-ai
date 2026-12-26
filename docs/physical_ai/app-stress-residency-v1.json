@@ -1,0 +1,79 @@
+{
+  "schema": "daedalus.app_stress_residency.v1",
+  "manifest_sha256": "7265f2c26aa68cbe7a1cd4a3974fb41d4ae937f7a3a23071343ac43d6ca7699a",
+  "rows": [
+    {
+      "name": "surface-128-512.glb",
+      "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+      "glb_bytes": 729988,
+      "unique_geometry_accessors": 3,
+      "packed_geometry_bytes": 726036,
+      "images": [
+        {
+          "width": 512,
+          "height": 512,
+          "rgba8_bytes": 1048576,
+          "mip_rgba8_bytes": 1398100
+        }
+      ],
+      "mip_rgba8_bytes": 1398100,
+      "single_scene_bytes": 2124136,
+      "two_independent_copies_bytes": 4248272
+    },
+    {
+      "name": "surface-128-4096.glb",
+      "sha256": "d162e8fc4bd8dca2871b8788fa33571d5db311603a0b7c22a51ea4eaa2c3879d",
+      "glb_bytes": 825808,
+      "unique_geometry_accessors": 3,
+      "packed_geometry_bytes": 726036,
+      "images": [
+        {
+          "width": 4096,
+          "height": 4096,
+          "rgba8_bytes": 67108864,
+          "mip_rgba8_bytes": 89478484
+        }
+      ],
+      "mip_rgba8_bytes": 89478484,
+      "single_scene_bytes": 90204520,
+      "two_independent_copies_bytes": 180409040
+    },
+    {
+      "name": "surface-768-512.glb",
+      "sha256": "3d7076efdd4061faa3574dd6fc5c9781fde7880e0ee75dcf01f7855eb2b628e6",
+      "glb_bytes": 25986964,
+      "unique_geometry_accessors": 3,
+      "packed_geometry_bytes": 25982996,
+      "images": [
+        {
+          "width": 512,
+          "height": 512,
+          "rgba8_bytes": 1048576,
+          "mip_rgba8_bytes": 1398100
+        }
+      ],
+      "mip_rgba8_bytes": 1398100,
+      "single_scene_bytes": 27381096,
+      "two_independent_copies_bytes": 54762192
+    },
+    {
+      "name": "surface-768-4096.glb",
+      "sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "glb_bytes": 26082788,
+      "unique_geometry_accessors": 3,
+      "packed_geometry_bytes": 25982996,
+      "images": [
+        {
+          "width": 4096,
+          "height": 4096,
+          "rgba8_bytes": 67108864,
+          "mip_rgba8_bytes": 89478484
+        }
+      ],
+      "mip_rgba8_bytes": 89478484,
+      "single_scene_bytes": 115461480,
+      "two_independent_copies_bytes": 230922960
+    }
+  ],
+  "scope": "Packed geometry plus one full-mip RGBA8 allocation per source image. Two independent copies model source and output. No GPU allocation, driver overhead, scratch, rendering or APP runtime was measured."
+}

@@ -2977,3 +2977,8 @@ The [second pair](docs/physical_ai/spacer-disjoint-pair.md) extends the geometry
 ### Known payload transfer
 
 The [200 g transfer study](docs/physical_ai/spacer-disjoint-payload.md) recommissions both arms from folded rest and tests the same two disjoint spacer marks with the frozen policy. Both arms pass the registered gates without clipping. Task peak torque reaches 3.884 and 3.904 N·m for the corrected and nominal arms. The 150 g baseline remains separately archived. This is a known-payload simulation on one fixture pair.
+
+
+### Payload-aware design choice
+
+The [robust selector](docs/physical_ai/spacer-payload-robust-choice.md) requires the same arm and controller to pass commissioning and both marks at each observed payload. At 95 kPa, requiring both 150 and 200 g changes the choice from the corrected 3.9 mm arm to the nominal 4.0 mm arm. At 3.70 N·m neither qualifies. A required 250 g case remains unobserved.

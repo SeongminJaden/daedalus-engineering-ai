@@ -1599,3 +1599,12 @@ The [instancing screen](web-bushing-instances-v1.json) replaces 12 translated te
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_bushing_instances
 ```
+
+
+### Instanced scene verification
+
+The [scene audit](web-instance-scene-v1.json) checks all 147 node geometries after instancing. Maximum parent-to-world vertex difference is 0.133 µm. Across 27 bushing, view and time combinations, sampled visibility classes remain unchanged and maximum paired depth error is 0.000536 mm. These are sparse local opaque-ray checks, with no WEB output.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_instance_scene
+```

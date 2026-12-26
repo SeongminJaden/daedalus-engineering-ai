@@ -22982,3 +22982,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB instancing](web-bushing-instances-v1.json) saves 826,784 bytes in a local compact GLB by sharing 12 translated bushing meshes within explicit position and UV tolerances. No service run was made.
 - [APP scene residency](app-scene-residency-v1.json) estimates packed geometry and full-mip texture storage for 18 synthetic inputs. The largest single-scene scenario is 1,398,204 bytes. GPU overhead and actual APP memory use remain unknown.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Robust payload choice and instanced scene checks
+
+- [Robust payload choice](spacer-payload-robust-choice.md) selects the nominal arm at 95 kPa when both 150 and 200 g are required. Neither qualifies at 3.70 N·m. A 250 g requirement remains unknown. Archive SHA-256 `98490640d5e1a0c6e3313e72af625872a4ec6811df49ada9afb184bf24f50124`.
+- [WEB scene audit](web-instance-scene-v1.json) checks 147 world-space nodes and 27 sampled camera combinations after instancing. Visibility classes remain unchanged on the sampled rays. No WEB processing was measured.
+- [APP stress residency](app-stress-residency-v1.json) estimates 115,461,480 bytes for the largest single synthetic scene under packed geometry and RGBA8 mip assumptions. No GPU or APP memory was measured.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
