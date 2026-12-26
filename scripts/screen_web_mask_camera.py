@@ -16,7 +16,7 @@ from scripts import screen_web_bushing_instances as instances
 from scripts.prepare_animated_slide import encode, parse
 
 
-def trace(triangles, uv, alpha, rays, cutoff=.5, axis=1):
+def trace(triangles, uv, alpha, rays, cutoff=.5, axis=1, factor=1., return_states=False):
     triangles, uv, rays = (np.asarray(v, float) for v in (triangles, uv, rays))
     if (triangles.ndim != 3 or triangles.shape[1:] != (3, 3) or uv.shape != (len(triangles), 3, 2)
             or rays.ndim != 2 or rays.shape[1] != 2 or not all(np.isfinite(a).all() for a in (triangles, uv, rays))):
@@ -30,24 +30,30 @@ def trace(triangles, uv, alpha, rays, cutoff=.5, axis=1):
     valid = np.abs(det) > 1e-15
     inv = np.divide(1., det, out=np.zeros_like(det), where=valid)
     geometric = visible = first_discarded = 0
+    states = []
     for ray in rays:
         d = ray-a
         u = (d[:, 0]*f[:, 1]-d[:, 1]*f[:, 0])*inv
         v = (e[:, 0]*d[:, 1]-e[:, 1]*d[:, 0])*inv
         hit = valid & (u >= 0) & (v >= 0) & (u+v <= 1)
         if not hit.any():
+            states.append("outside_geometry")
             continue
         geometric += 1
         weights = np.column_stack((1-u[hit]-v[hit], u[hit], v[hit]))
         coords = np.einsum("ij,ijk->ik", weights, uv[hit])
         alpha_values = mask.sample_repeat(alpha, coords)/255
-        accepted = mask.coverage(alpha_values, "MASK", cutoff)
+        accepted = mask.coverage(alpha_values, "MASK", cutoff, factor)
         depths = np.einsum("ij,ij->i", weights, triangles[hit, :, axis])
         first_discarded += int(not accepted[np.argmin(depths)])
         if accepted.any():
             visible += 1
-    return dict(rays=len(rays), geometric_blocked=geometric, mask_blocked=visible,
-                mask_revealed=geometric-visible, first_surface_discarded=first_discarded)
+            states.append("blocked")
+        else:
+            states.append("through_mask")
+    result = dict(rays=len(rays), geometric_blocked=geometric, mask_blocked=visible,
+                  mask_revealed=geometric-visible, first_surface_discarded=first_discarded)
+    return (result, states) if return_states else result
 
 
 def source_blob():

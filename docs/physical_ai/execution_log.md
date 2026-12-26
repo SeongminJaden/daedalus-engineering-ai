@@ -23071,3 +23071,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Masked camera rays](web-mask-camera-v1.json) reveal 192 of 756 side-view blocked rays and none of 700 axial blocked rays. One synthetic GLB was exported locally and not submitted.
 - [Allocation screening](app-allocation-control-v1.json) models uncertain overlap. No GPU or APP run occurred.
 - Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+
+## 2026-12-26 KST — Frozen design and return evidence controls
+
+- [Shim-carrier transfer](shim-carrier-transfer.md) evaluates the frozen 4.1 mm design on two new authored targets. Both pass at 91.319 kPa peak sampled stress and 3.900 N·m requested torque. Archive SHA-256 `a4faaf8d0c2e8f7202e1bf5382906f6f40833339f7b641700abc947a26436526`. Shared commissioning and model lineage limit the result.
+- [WEB mask-return controls](web-mask-camera-return-controls-v1.json) compare identity and an opaque material change on fixed source rays. No service output was measured.
+- [APP source allocation controls](app-source-allocation-control-v1.json) bind modeled memory schedules to pinned source sizes. No GPU or APP run occurred.
+- Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

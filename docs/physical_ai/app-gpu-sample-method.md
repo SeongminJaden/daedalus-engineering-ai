@@ -52,3 +52,8 @@ The [synthetic lifetime control](app-allocation-control-v1.json) bounds overlapp
 
 
 The [allocation model](app-allocation-control-v1.json) can screen declared lifetimes against a modeled budget. It distinguishes guaranteed excess, uncertain overlap and modeled fit. Pass a private JSON record containing `allocations` and `budget_mib` to `.venv/bin/python -m scripts.screen_app_allocation_lifetimes`. The result never authorizes execution.
+
+
+### Source-bound allocation schedules
+
+The [source allocation control](app-source-allocation-control-v1.json) checks declared geometry and texture allocations against a pinned synthetic source. Two copies overlap or run sequentially under a 150 MiB modeled budget. Missing or undersized source allocations are rejected. Run `.venv/bin/python -m scripts.screen_app_source_allocations` for the control or pass a private declared schedule. This model cannot establish actual GPU residency or authorize a run.

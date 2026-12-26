@@ -1671,3 +1671,8 @@ The [material control](web-alpha-mask-v1.json) samples procedural apertures at t
 ### Masked bushing camera rays
 
 The [camera control](web-mask-camera-v1.json) compares axial and side views of a double-sided alpha-masked bushing. Of 756 side-view rays intersecting geometry, 192 reach a virtual plane through discarded surfaces. Axial rays reveal none of the 700 geometrically blocked samples. This isolated ray model excludes the rest of the scene and WEB rendering. Export the pinned synthetic source with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_mask_camera --output artifacts/beta/new-mask-camera.glb`. The destination must be new.
+
+
+### Local mask-return comparison
+
+The [return comparator](../../scripts/compare_web_mask_camera.py) reads a local GLB and compares fixed source rays for the named double-sided bushing. The [controls](web-mask-camera-return-controls-v1.json) distinguish identity from an opaque material change. Unsupported transforms, material modes or missing embedded data remain unresolved. Other scene objects and shading require separate checks. Run `.venv/bin/python -m scripts.compare_web_mask_camera LOCAL.glb`. No service result is included.

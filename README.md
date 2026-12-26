@@ -3032,3 +3032,8 @@ The [schedule study](docs/physical_ai/manifold-schedule-research.md) compares 16
 ### Section redesign after transfer failure
 
 The [section study](docs/physical_ai/manifold-geometry-research.md) selects a 4.1 mm inward wall on the spacer development task. Its retrospectively evaluated manifold run reaches 94.741 kPa, below the 95 kPa reserve by 0.259 kPa. The narrow modeled margin has no physical uncertainty allowance.
+
+
+### Frozen section on a new fixture
+
+The [shim-carrier study](docs/physical_ai/shim-carrier-transfer.md) tests the frozen 4.1 mm arm on two newly authored locator centers. Both simulated marks passed, with 91.319 kPa peak sampled stress and 3.900 N·m requested torque. The experiment shares commissioning and policy lineage and does not establish physical inspection performance.

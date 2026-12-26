@@ -1,0 +1,40 @@
+{
+  "schema": "daedalus.web_mask_camera_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_mask_camera_return.v1",
+    "status": "measured",
+    "source_sha256": "d1acc9c7124582fb59ed038aba9eaa40ccde398f5594742de96f0095174fb529",
+    "candidate_sha256": "d1acc9c7124582fb59ed038aba9eaa40ccde398f5594742de96f0095174fb529",
+    "views": {
+      "axial": {
+        "blocked_to_blocked": 700,
+        "outside_geometry_to_outside_geometry": 324
+      },
+      "side": {
+        "blocked_to_blocked": 564,
+        "outside_geometry_to_outside_geometry": 268,
+        "through_mask_to_through_mask": 192
+      }
+    },
+    "scope": "Fixed source-local orthographic rays on one named double-sided static target. Other scene objects, shading and service provenance are not verified."
+  },
+  "opaque": {
+    "schema": "daedalus.web_mask_camera_return.v1",
+    "status": "measured",
+    "source_sha256": "d1acc9c7124582fb59ed038aba9eaa40ccde398f5594742de96f0095174fb529",
+    "candidate_sha256": "7e78c4466d7a7382e5eb39c6e904fa418968ddc26d79e653984e8fc176b674d5",
+    "views": {
+      "axial": {
+        "blocked_to_blocked": 700,
+        "outside_geometry_to_outside_geometry": 324
+      },
+      "side": {
+        "blocked_to_blocked": 564,
+        "outside_geometry_to_outside_geometry": 268,
+        "through_mask_to_blocked": 192
+      }
+    },
+    "scope": "Fixed source-local orthographic rays on one named double-sided static target. Other scene objects, shading and service provenance are not verified."
+  },
+  "service_result": false
+}

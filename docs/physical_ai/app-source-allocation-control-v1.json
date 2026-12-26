@@ -1,0 +1,42 @@
+{
+  "schema": "daedalus.app_source_allocation_control.v1",
+  "synthetic": true,
+  "rows": [
+    {
+      "copy_delay_s": 0.0,
+      "schema": "daedalus.app_source_allocation_review.v1",
+      "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "source_file": "surface-768-4096.glb",
+      "report_sha256": "50619522085f78a6f1a9583a7fc718564fe4a2e6c605c0aa838840c60282c41f",
+      "copies": 2,
+      "allocations": 4,
+      "sum_all_mib": 220.2252960205078,
+      "guaranteed_overlap_peak_mib": 220.2252960205078,
+      "possible_overlap_peak_mib": 220.2252960205078,
+      "guaranteed_witness_s": 0.0,
+      "possible_witness_s": 0.0,
+      "budget_mib": 150.0,
+      "modeled_status": "model_exceeds_budget",
+      "execution_authorized": false,
+      "scope": "Declared allocation sizes cover the pinned packed geometry and RGBA8 mip model. Lifetimes and other allocations are assumptions. Actual GPU residency, APP execution and spending are unverified."
+    },
+    {
+      "copy_delay_s": 1.0,
+      "schema": "daedalus.app_source_allocation_review.v1",
+      "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "source_file": "surface-768-4096.glb",
+      "report_sha256": "50619522085f78a6f1a9583a7fc718564fe4a2e6c605c0aa838840c60282c41f",
+      "copies": 2,
+      "allocations": 4,
+      "sum_all_mib": 220.2252960205078,
+      "guaranteed_overlap_peak_mib": 110.1126480102539,
+      "possible_overlap_peak_mib": 110.1126480102539,
+      "guaranteed_witness_s": 0.0,
+      "possible_witness_s": 0.0,
+      "budget_mib": 150.0,
+      "modeled_status": "model_within_budget",
+      "execution_authorized": false,
+      "scope": "Declared allocation sizes cover the pinned packed geometry and RGBA8 mip model. Lifetimes and other allocations are assumptions. Actual GPU residency, APP execution and spending are unverified."
+    }
+  ]
+}
