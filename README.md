@@ -2937,3 +2937,8 @@ The [corrected route](docs/physical_ai/stepped-corrected-route.md) carries the i
 ### Corrected transfer across fixture marks
 
 The [corrected transfer](docs/physical_ai/stepped-corrected-transfer.md) evaluates the two remaining fixture datums from the same achieved approach. Both pass in simulation, with 0.577 and 0.603 mm tracking error. All three marks pass the registered limits. The shared fixture does not establish transfer to a new task family.
+
+
+### Independent saddle-clip fixture
+
+The [saddle-clip transfer](docs/physical_ai/saddle-clip-transfer.md) preserves an exclusion before policy inference on both designs. The first requested displacement is 2.336 mm from a training example, below the 4 mm separation requirement. The second goal is blocked and no physical ranking is available.

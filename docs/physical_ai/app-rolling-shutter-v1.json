@@ -1,0 +1,460 @@
+{
+  "schema": "daedalus.app_rolling_shutter.v1",
+  "velocity_m_s": {
+    "lateral": [
+      0.2,
+      0.0,
+      0.0
+    ],
+    "longitudinal": [
+      0.0,
+      0.2,
+      0.0
+    ]
+  },
+  "position_limit_mm": 2.0,
+  "rotation_limit_deg": 0.1,
+  "rows": [
+    {
+      "direction": "lateral",
+      "mode": "same_direction",
+      "readout_s": 0.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          0.0,
+          0.0
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "lateral",
+      "mode": "same_direction",
+      "readout_s": 0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0001597696349828173,
+          0.00018945799157999322
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.009151746175484858,
+          "rotation_deg": 0.057546834441895595
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 1.5235514874747985e-13,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "lateral",
+      "mode": "same_direction",
+      "readout_s": 0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0003196345376238635,
+          0.0003790489596679714
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.01830349833887398,
+          "rotation_deg": 0.11509377606023802
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 1.619212075512421e-13,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "mode": "same_direction",
+      "readout_s": 0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0006396504740243614,
+          0.0007586304103208441
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.03660704486637479,
+          "rotation_deg": 0.230188410174993
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 7.298951441273899e-14,
+          "rotation_deg": 1.2074182697257333e-06
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "mode": "same_direction",
+      "readout_s": 0.04,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0012808291698105246,
+          0.0015193954698178968
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.07321447522140001,
+          "rotation_deg": 0.46038368459477785
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 1.615829828388112e-13,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "mode": "opposed",
+      "readout_s": 0.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          0.0,
+          0.0
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "lateral",
+      "mode": "opposed",
+      "readout_s": 0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.00018932516075572281,
+          0.00018932516075572281
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.015595736024425011,
+          "rotation_deg": 0.08761731920411803
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 1.0913150762165607e-13,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "lateral",
+      "mode": "opposed",
+      "readout_s": 0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.00037851763634559,
+          0.00037851763634559
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.031123433392528828,
+          "rotation_deg": 0.1748561163735526
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 1.6325036150533154e-13,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "mode": "opposed",
+      "readout_s": 0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0007565051124447786,
+          0.0007565051124447786
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.06197591677900813,
+          "rotation_deg": 0.34820632624638426
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 4.412259372053016e-14,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "mode": "opposed",
+      "readout_s": 0.04,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0015108942216557608,
+          0.0015108942216557608
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.1228776129240192,
+          "rotation_deg": 0.6904538789318808
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 1.1479580728868733e-13,
+          "rotation_deg": 1.2074182697257333e-06
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "mode": "same_direction",
+      "readout_s": 0.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          0.0,
+          0.0
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "mode": "same_direction",
+      "readout_s": 0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.00015960788387911097,
+          0.00018923229473240377
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.0022299260364522697,
+          "rotation_deg": 9.659346157805877e-06
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 8.298456413230794e-14,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "mode": "same_direction",
+      "readout_s": 0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0003189877928294993,
+          0.0003781466325471883
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.004453950211501185,
+          "rotation_deg": 1.9318692315611825e-05
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 6.83393308804346e-14,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "mode": "same_direction",
+      "readout_s": 0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0006370655564566408,
+          0.0007550247731927162
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.008884382309087365,
+          "rotation_deg": 3.8524022867202664e-05
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 1.4109195606629967e-13,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "mode": "same_direction",
+      "readout_s": 0.04,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0012705059405159536,
+          0.0015050020899847949
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.017675397533977448,
+          "rotation_deg": 7.705750586652643e-05
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 1.0132723810105888e-13,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "mode": "opposed",
+      "readout_s": 0.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          0.0,
+          0.0
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "mode": "opposed",
+      "readout_s": 0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.00018955108873473792,
+          0.00018923229473240377
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.001361482939709049,
+          "rotation_deg": 0.011660531547749186
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 1.0193005745126986e-13,
+          "rotation_deg": 2.091309789151873e-06
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "mode": "opposed",
+      "readout_s": 0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.00037942181251930164,
+          0.0003781466325471883
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.002723055867069816,
+          "rotation_deg": 0.023321066341864826
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 5.808613918651023e-14,
+          "rotation_deg": 1.2074182697257333e-06
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "mode": "opposed",
+      "readout_s": 0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0007601255420335984,
+          0.0007550247731927162
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.005446831599940231,
+          "rotation_deg": 0.04664215829520802
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 1.298854001151312e-13,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "mode": "opposed",
+      "readout_s": 0.04,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "timestamp_range_s": [
+          -0.0015254059486044058,
+          0.0015050020899847949
+        ],
+        "global_shutter_assumption": {
+          "center_mm": 0.010899421203840893,
+          "rotation_deg": 0.09328452057561631
+        },
+        "exact_row_time_oracle": {
+          "center_mm": 6.860256586488731e-14,
+          "rotation_deg": 0.0
+        }
+      },
+      "passes": true
+    }
+  ],
+  "scope": "Instantaneous row exposures on a constant-velocity synthetic workpiece. The third camera is global shutter. Exact row-time correction is an oracle; no sensor, detector or APP output is measured."
+}

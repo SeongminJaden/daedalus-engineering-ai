@@ -22918,3 +22918,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB dynamic camera](web-bank-dynamic-camera-v1.json) retains all source-visible rays across 324 node/view/time samples, with 0.093 mm maximum paired depth error. This is local preflight.
 - [APP exposure screen](app-stereo-exposure-v1.json) finds 0.84 px blur at 2 ms and 2.11 px at 5 ms for 0.2 m/s lateral motion. These are synthetic global-shutter estimates.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Saddle-clip exclusion and temporal controls
+
+- [Saddle-clip transfer](saddle-clip-transfer.md) preserves the training-separation exclusion for both designs. The first displacement is 2.336 mm from training against a 4 mm requirement. Both second goals are blocked. No policy or physical mark result exists. Archive SHA-256 `e50c3fdf3219a71bfa0cfb276f669b687f61ea25222cd21773a580734466779d`.
+- [WEB keyframe reduction](web-keyframe-reduction-v1.json) finds five keys preserve the registered pin motion. Uniform grids with three, four or six keys fail the 0.1 mm error screen. Appended accessors make file-size savings unassessed.
+- [APP rolling-shutter screen](app-rolling-shutter-v1.json) finds 0.690° rotation bias for opposed 40 ms readouts at 0.2 m/s lateral motion. Exact row-time correction is an oracle.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

@@ -1,0 +1,146 @@
+{
+  "schema": "daedalus.web_keyframe_reduction.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "bank_sha256": "0e3a7118b2d5f660a1ae3fdad76e660f7c380c87dc0ab7859da41b0946a2f4c0",
+  "bank_bytes": 3277940,
+  "error_limit_mm": 0.1,
+  "source_keys": {
+    "pin-00-0": 5,
+    "pin-01-0": 5
+  },
+  "rows": [
+    {
+      "mode": "uniform_3",
+      "sha256": "7d24fc64756fe0bf51bac55e74ec235b9404a7591085fd17cbba91daa954104d",
+      "glb_bytes": 3278628,
+      "keys": {
+        "pin-00-0": 3,
+        "pin-01-0": 3
+      },
+      "errors": {
+        "pin-00-0": {
+          "max_error_mm": 14.999999664723873,
+          "worst_time_s": 0.25
+        },
+        "pin-01-0": {
+          "max_error_mm": 14.999999664723873,
+          "worst_time_s": 0.25
+        }
+      },
+      "static_lower_bound_mm": 0.0,
+      "pair_lower_bound_mm": 4.576924103665995,
+      "passes": false
+    },
+    {
+      "mode": "uniform_4",
+      "sha256": "7b99c6562f448c9f76e92a360721c6d76e0a1040eba98586cbbd4a2357c229c9",
+      "glb_bytes": 3278660,
+      "keys": {
+        "pin-00-0": 4,
+        "pin-01-0": 4
+      },
+      "errors": {
+        "pin-00-0": {
+          "max_error_mm": 9.999998882412958,
+          "worst_time_s": 0.5
+        },
+        "pin-01-0": {
+          "max_error_mm": 10.000000670552206,
+          "worst_time_s": 0.5
+        }
+      },
+      "static_lower_bound_mm": 0.0,
+      "pair_lower_bound_mm": 14.576923880148577,
+      "passes": false
+    },
+    {
+      "mode": "uniform_5",
+      "sha256": "0ef60308a3f887ea664dc3f1913e1efccb487267087db8b5f2215ddb5c691b7f",
+      "glb_bytes": 3278692,
+      "keys": {
+        "pin-00-0": 5,
+        "pin-01-0": 5
+      },
+      "errors": {
+        "pin-00-0": {
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        }
+      },
+      "static_lower_bound_mm": 0.12499894691461325,
+      "pair_lower_bound_mm": 34.57692343311374,
+      "passes": true
+    },
+    {
+      "mode": "uniform_6",
+      "sha256": "d512a11023eddc9243da03fcaad8227e9398bb2253b3f4d1f9882ef6b1e63ba5",
+      "glb_bytes": 3278724,
+      "keys": {
+        "pin-00-0": 6,
+        "pin-01-0": 6
+      },
+      "errors": {
+        "pin-00-0": {
+          "max_error_mm": 5.9999991580844645,
+          "worst_time_s": 0.5
+        },
+        "pin-01-0": {
+          "max_error_mm": 6.000000946223664,
+          "worst_time_s": 0.5
+        }
+      },
+      "static_lower_bound_mm": 0.0,
+      "pair_lower_bound_mm": 22.576923328805613,
+      "passes": false
+    },
+    {
+      "mode": "uniform_9",
+      "sha256": "8dcf4a8a5c526638c224d6de153f5c4a55e0dc6cbe22ccb38beafdfcdfb2196c",
+      "glb_bytes": 3278820,
+      "keys": {
+        "pin-00-0": 9,
+        "pin-01-0": 9
+      },
+      "errors": {
+        "pin-00-0": {
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        }
+      },
+      "static_lower_bound_mm": 0.12499894691461325,
+      "pair_lower_bound_mm": 34.57692343311374,
+      "passes": true
+    },
+    {
+      "mode": "minimum_original_knots",
+      "sha256": "0ef60308a3f887ea664dc3f1913e1efccb487267087db8b5f2215ddb5c691b7f",
+      "glb_bytes": 3278692,
+      "keys": {
+        "pin-00-0": 5,
+        "pin-01-0": 5
+      },
+      "errors": {
+        "pin-00-0": {
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        }
+      },
+      "static_lower_bound_mm": 0.12499894691461325,
+      "pair_lower_bound_mm": 34.57692343311374,
+      "passes": true
+    }
+  ],
+  "scope": "Exact piecewise-linear translation error at union knots. Clearance bounds subtract worst motion error from the pinned bank surface bounds. New GLB accessors are appended; unused old accessors remain, so file size is not an optimized size. No WEB service result or contact dynamics are measured."
+}

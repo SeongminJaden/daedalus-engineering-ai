@@ -2063,3 +2063,12 @@ The [exposure screen](app-stereo-exposure-v1.json) evaluates synchronized global
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_exposure
 ```
+
+
+### Rolling-shutter readout
+
+The [rolling-shutter screen](app-rolling-shutter-v1.json) solves each landmark’s row-dependent capture time for two stereo views. At 0.2 m/s lateral motion and 40 ms readout, a global-shutter fit has up to 0.690° rotation error with opposed readout directions. Exact row-time and velocity correction removes this synthetic bias. The third view uses the midpoint time. Real sensor timing, detector behavior and APP results remain unverified.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_rolling_shutter
+```

@@ -1527,3 +1527,12 @@ The [dynamic bank camera audit](web-bank-dynamic-camera-v1.json) covers 12 modif
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bank_dynamic_camera
 ```
+
+
+### Animation keyframe reduction
+
+The [keyframe screen](web-keyframe-reduction-v1.json) compares uniform resampling with a minimum subset of original knots. Three, four and six uniform keys produce up to 15, 10 and 6 mm translation error respectively. Five uniform keys or five original knots reproduce the motion. The 0.1 mm limit and positive swept bounds reject the inaccurate variants. Generated GLBs append accessors and retain unused data, so their byte sizes do not establish compression savings. No WEB job was run.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_keyframe_reduction
+```
