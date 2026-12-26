@@ -10,9 +10,10 @@ from scripts.compare_complex_workcell_connectivity import inspect_blob, compare_
 from scripts.screen_complex_pin_ellipse import compare as ellipse
 from scripts.compare_complex_bushing_colors import compare as colors, colors as read_colors
 from scripts.screen_complex_camera_colors import summarize as summarize_camera_colors
+from scripts.compare_complex_bushing_materials import compare as compare_materials
 
 
-def review(name, blob, include_colors=False):
+def review(name, blob, include_colors=False, include_materials=False):
     raw = source_bytes(name)
     if len(blob) > 256 * 1024 * 1024:
         raise ValueError("GLB exceeds local size limit")
@@ -52,6 +53,13 @@ def review(name, blob, include_colors=False):
                 result["camera_colors"] = summarize_camera_colors(image["rows"], read_colors(raw), read_colors(blob))
         except (ValueError, KeyError) as exc:
             result["colors"] = dict(status="unresolved", reason=str(exc))
+    if include_materials:
+        try:
+            material = compare_materials(name, blob)
+            result["materials"] = {k: material[k] for k in
+                ("missing_nodes", "added_nodes", "changed_nodes", "unassessed_nodes", "nodes")}
+        except (ValueError, KeyError) as exc:
+            result["materials"] = dict(status="unresolved", reason=str(exc))
     return result
 
 
@@ -78,10 +86,11 @@ if __name__ == "__main__":
     parser.add_argument("candidate", type=Path, nargs="?")
     parser.add_argument("--control", action="store_true")
     parser.add_argument("--colors", action="store_true")
+    parser.add_argument("--materials", action="store_true")
     args = parser.parse_args()
     if (args.control and (args.source or args.candidate)) or (not args.control and not (args.source and args.candidate)):
         parser.error("Provide source and candidate, or --control")
-    if args.control and args.colors:
-        parser.error("--colors requires a supplied GLB")
-    print(json.dumps(control() if args.control else review(args.source, args.candidate.read_bytes(), args.colors),
+    if args.control and (args.colors or args.materials):
+        parser.error("Optional reviews require a supplied GLB")
+    print(json.dumps(control() if args.control else review(args.source, args.candidate.read_bytes(), args.colors, args.materials),
                      indent=2, allow_nan=False))

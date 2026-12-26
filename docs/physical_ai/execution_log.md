@@ -23329,3 +23329,15 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Guide accessible, organizer search empty and WEB session expired.
   APP approval and live balance remain unverified. No upload, debit, cloud
   action or APP run occurred.
+
+## 2026-12-26 KST — Probe-seat seed search and material control
+
+- [Seed search](probe-seat-seed-search.md) adds 12 IK attempts to four
+  original controls. All converge to the original branches within numerical
+  tolerance. All fail stress and nonadjacent stock checks.
+- [Material control](complex-bushing-material-control-v1.json) changes a
+  base-color factor with unchanged vertex colors. The local WEB and APP
+  reviews can screen effective base color. Textured surfaces are unassessed.
+- Guide accessible, organizer search empty and WEB session expired.
+  APP approval and live balance remain unverified. No upload, debit, cloud
+  action or APP run occurred.

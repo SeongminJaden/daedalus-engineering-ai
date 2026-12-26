@@ -1,0 +1,342 @@
+{
+  "schema": "daedalus.complex_bushing_material_control.v1",
+  "synthetic": true,
+  "result": {
+    "schema": "daedalus.complex_bushing_materials.v1",
+    "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "candidate_sha256": "19384000c3987230bd2b8ef2d36a38aa8cd8459b01e81018a56f7934ae9f011b",
+    "missing_nodes": [],
+    "added_nodes": [],
+    "changed_nodes": [
+      "bushing-0-0"
+    ],
+    "unassessed_nodes": [],
+    "nodes": {
+      "bushing-0-0": {
+        "base_color_max_delta": 0.39294117647058824,
+        "base_color_changed": true,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-0-1": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-0-2": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-0-3": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-0-4": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-0-5": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-0-6": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-0-7": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-0-8": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-1-0": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-1-1": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-1-2": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-1-3": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-1-4": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-1-5": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-1-6": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-1-7": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-1-8": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-2-0": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-2-1": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-2-2": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-2-3": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-2-4": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-2-5": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-2-6": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-2-7": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-2-8": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-3-0": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-3-1": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-3-2": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-3-3": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-3-4": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-3-5": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-3-6": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-3-7": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      },
+      "bushing-3-8": {
+        "base_color_max_delta": 0.0,
+        "base_color_changed": false,
+        "source_textured": false,
+        "candidate_textured": false,
+        "alpha_mode_changed": false,
+        "double_sided_changed": false,
+        "vertex_color_present": true
+      }
+    },
+    "scope": "Uniform linear base-color factor times vertex RGBA. Textured or varying-color surfaces are unassessed. Alpha mode and sidedness are reported separately. Lighting, metallic response and rendered pixels are not measured."
+  }
+}

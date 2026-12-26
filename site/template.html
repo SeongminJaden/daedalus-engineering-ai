@@ -168,6 +168,9 @@
 <h3>Can the robot reach an oriented probe seat?</h3>
 <p>Position-only endpoints miss the two authored orientations by 56.66° and 59.59°. Four seeded pose solutions reach the targets but exceed the static stress cap and overlap nonadjacent stock. Other branches and approach motion remain unassessed.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/probe-seat-transfer.md">Review the oriented seat screen</a></p>
+<h3>Do alternate IK starts resolve the probe-seat failure?</h3>
+<p>Twelve alternative starts converged to the original solutions. All sixteen endpoints failed the static stress and stock checks. The finite search leaves other branches unassessed.</p>
+<p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/probe-seat-seed-search.md">Review the bounded seed search</a></p>
 <h3>Does forearm length change local joint motion toward a task goal?</h3>
 <p>At the first frozen teacher pose, local joint displacement per metre rises from 7.189 rad/m on the short forearm to 7.323 rad/m on the long one. On the next chord it falls from 6.337 to 5.532 rad/m. The clone shares the same ordering reversal. This least-norm Jacobian derivative assumes free tool orientation and does not predict a timed or finite path.</p>
 <p><a class="text-link" href="https://github.com/SeongminJaden/daedalus-engineering-ai/blob/master/docs/physical_ai/pai-3-interaction.md#local-joint-displacement-toward-the-next-bench-goal">Review the directional-motion archive</a></p>

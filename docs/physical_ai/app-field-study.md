@@ -2372,3 +2372,9 @@ ray checks. No APP rendering, GPU performance or detector output is measured.
 ```sh
 .venv/bin/python -m scripts.review_app_workcell_pair PRIVATE_RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --camera --colors
 ```
+
+### Optional material review
+
+The paired local APP review accepts `--materials` to screen uniform
+vertex colors multiplied by glTF base-color factors. Textured surfaces
+remain unassessed. This check does not establish an APP result.

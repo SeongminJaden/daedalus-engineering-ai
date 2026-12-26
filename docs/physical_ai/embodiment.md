@@ -6366,3 +6366,7 @@ The [paired handoff replay](key-tray-stationary-handoff.md) checks eight hold ti
 ### Oriented probe-seat transfer
 
 The [pose screen](probe-seat-transfer.md) retains position-only orientation failures and static stress and stock failures from the seeded pose planner.
+
+### Probe-seat seed search
+
+The [bounded IK search](probe-seat-seed-search.md) retains all 16 endpoint attempts and abstains when none passes stress and stock checks.

@@ -20,7 +20,7 @@ class PairReviewTest(unittest.TestCase):
 
     def test_identity_controls(self):
         result = review(self.receipts, self.outputs, include_tilt=True, include_ellipse=True,
-                        include_camera=True, include_topology=True, include_colors=True)
+                        include_camera=True, include_topology=True, include_colors=True, include_materials=True)
         self.assertFalse(result["service_provenance_verified"])
         for case in result["cases"]:
             self.assertEqual(case["unresolved_nodes"], [])
@@ -38,6 +38,8 @@ class PairReviewTest(unittest.TestCase):
             self.assertEqual(case["colors"]["changed_points"], 0)
             self.assertEqual(case["colors"]["unassessed_nodes"], [])
             self.assertEqual(case["colors"]["missing_nodes"], [])
+            self.assertEqual(case["materials"]["changed_nodes"], [])
+            self.assertEqual(case["materials"]["unassessed_nodes"], [])
             self.assertTrue(all(r["changed_color_rays"] == 0 for r in case["camera_colors"]))
             self.assertEqual(case["topology"]["missing_nodes"], [])
             self.assertEqual(case["topology"]["changed_surface_nodes"], [])

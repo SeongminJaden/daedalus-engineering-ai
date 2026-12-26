@@ -1852,3 +1852,16 @@ integrated WEB review reports this screen when camera sampling succeeds.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_complex_camera_colors
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_complex_camera_colors complex-workcell-001.glb RETURN.glb
 ```
+
+### Material factors and vertex colors
+
+The [material control](complex-bushing-material-control-v1.json) changes one
+bushing’s base-color factor while retaining its vertex colors and geometry.
+The effective linear base-color screen detects the change. Textured or
+varying-color surfaces remain unassessed. Lighting, metallic response and
+rendered pixels are outside this screen.
+
+```sh
+.venv/bin/python -m scripts.compare_complex_bushing_materials
+.venv/bin/python -m scripts.review_complex_workcell_return complex-workcell-001.glb RETURN.glb --materials
+```

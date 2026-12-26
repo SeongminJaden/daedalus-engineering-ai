@@ -3125,3 +3125,5 @@ The [joint-work transfer](docs/physical_ai/mark-work-transfer.md) scores a work-
 The [post-task handoff](docs/physical_ai/key-tray-stationary-handoff.md) checks the achieved key-tray endpoints during a fixed hold.
 
 The [oriented probe-seat screen](docs/physical_ai/probe-seat-transfer.md) evaluates position-only and pose-planned endpoints under static engineering constraints.
+
+The [probe-seat seed search](docs/physical_ai/probe-seat-seed-search.md) records failed alternative IK starts and preserves the static feasibility gates.

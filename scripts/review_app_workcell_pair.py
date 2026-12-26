@@ -11,12 +11,13 @@ from scripts.compare_complex_camera_pair import compare as compare_camera
 from scripts.compare_complex_camera_pair import source_bytes
 from scripts.compare_complex_bushing_colors import compare as compare_colors, colors
 from scripts.screen_complex_camera_colors import summarize as summarize_camera_colors
+from scripts.compare_complex_bushing_materials import compare as compare_materials
 from scripts.compare_complex_workcell_connectivity import inspect_blob, compare_rows, WELD_M
 from scripts.plan_app_workcell_pair import CASES, plan
 
 
 def review(receipts, outputs, include_tilt=False, include_ellipse=False, include_camera=False,
-           include_topology=False, include_colors=False):
+           include_topology=False, include_colors=False, include_materials=False):
     validation = plan(receipts)
     if any(validation["declared_status"][name] != "completed" for name in CASES):
         raise ValueError("Two completed manual receipts are required")
@@ -53,6 +54,10 @@ def review(receipts, outputs, include_tilt=False, include_ellipse=False, include
         if include_camera and include_colors:
             cases[-1]["camera_colors"] = summarize_camera_colors(
                 camera["rows"], colors(source_bytes(name)), colors(outputs[name]))
+        if include_materials:
+            material = compare_materials(name, outputs[name])
+            cases[-1]["materials"] = {k: material[k] for k in
+                ("missing_nodes", "added_nodes", "changed_nodes", "unassessed_nodes", "nodes")}
         if include_topology:
             cases[-1]["topology"] = dict(weld_grid_m=WELD_M, **compare_rows(
                 inspect_blob(source_bytes(name)), inspect_blob(outputs[name])))
@@ -76,9 +81,10 @@ if __name__ == "__main__":
     parser.add_argument("--camera", action="store_true")
     parser.add_argument("--topology", action="store_true")
     parser.add_argument("--colors", action="store_true")
+    parser.add_argument("--materials", action="store_true")
     args = parser.parse_args()
     print(json.dumps(review(json.loads(args.receipts.read_text()),
                             dict(zip(CASES, (args.baseline.read_bytes(),
                                              args.high_detail.read_bytes()), strict=True)),
-                            args.tilt, args.ellipse, args.camera, args.topology, args.colors),
+                            args.tilt, args.ellipse, args.camera, args.topology, args.colors, args.materials),
                      indent=2, allow_nan=False))

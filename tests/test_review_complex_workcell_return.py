@@ -25,9 +25,11 @@ def test_reject_unknown_source():
 def test_optional_color_review_on_identity():
     from scripts.compare_complex_camera_pair import source_bytes
     name = "complex-workcell-001.glb"
-    result = review(name, source_bytes(name), include_colors=True)
+    result = review(name, source_bytes(name), include_colors=True, include_materials=True)
     assert result["colors"]["status"] == "sampled"
     assert result["colors"]["changed_points"] == 0
     assert result["colors"]["unassessed_nodes"] == []
     assert len(result["colors"]["nodes"]) == 36
+    assert result["materials"]["changed_nodes"] == []
+    assert result["materials"]["unassessed_nodes"] == []
     assert all(r["changed_color_rays"] == 0 for r in result["camera_colors"])
