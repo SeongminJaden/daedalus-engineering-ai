@@ -23452,3 +23452,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Paired evaluation export](paired-drive-evaluation-dataset.md) preserves five sealed decisions, eight unique simulated marks and four unassessed slots. Selection reads only development evidence.
 - [APP return review](app-motion-return.md) binds a manually supplied motion receipt to declared closed-session evidence. Synthetic controls passed.
 - WEB and APP guides reviewed. WEB session expired and organizer search was empty. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Drive budget boundaries and static sweep
+
+- [Drive boundaries](drive-budget-boundaries.md) recover inclusive torque requirements and their limiting marks from the paired evaluation.
+- [Static sweep controls](web-workcell-static-sweep-controls-v1.json) distinguish animated and frozen overlap intervals against source instance bounds. Both minimum bounds are zero and do not establish contact.
+- WEB session expired, organizer search empty, and product notice and tester guide reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

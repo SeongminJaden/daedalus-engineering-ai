@@ -2006,3 +2006,21 @@ requires its own source, receipt, settings and independent service evidence.
 .venv/bin/python -m scripts.review_workcell_motion_receipt
 .venv/bin/python -m scripts.review_workcell_motion_receipt PRIVATE_RECEIPT.json RETURN.glb --geometry
 ```
+
+### Continuous static-instance bounds
+
+The [synthetic sweep controls](web-workcell-static-sweep-controls-v1.json)
+compare the two moving pins against 145 fixed source instances. Both the
+animated and frozen controls have zero minimum AABB gap. Their overlap
+intervals differ. The animated rail bounds overlap in two disjoint intervals,
+while the frozen control overlaps throughout. A minimum alone therefore
+cannot distinguish these controls.
+
+The bounds use source geometry and linear root translations. AABB overlap
+does not prove surface contact. Returned geometry and physical clearance
+remain unverified. No WEB job or issue was created.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_static_sweep
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_static_sweep RETURN.glb
+```

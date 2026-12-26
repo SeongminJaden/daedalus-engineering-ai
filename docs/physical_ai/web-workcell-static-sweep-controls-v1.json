@@ -1,0 +1,248 @@
+{
+  "identical": {
+    "schema": "daedalus.workcell_static_sweep.v1",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "candidate_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "source": {
+      "pin-00-0": {
+        "status": "bounded_model",
+        "fixed_node": "rail-0",
+        "minimum_gap_mm": 0.0,
+        "time_s": 0.0,
+        "zero_bound_intervals_s": {
+          "rail-0": [
+            [
+              0.0,
+              0.2166668622444117
+            ],
+            [
+              0.5333331377555883,
+              1.0
+            ]
+          ],
+          "roller-00": [
+            [
+              0.0,
+              0.2166668622444117
+            ],
+            [
+              0.5333331377555883,
+              1.0
+            ]
+          ]
+        },
+        "tested_pairs": 2,
+        "fixed_instances": 145
+      },
+      "pin-01-0": {
+        "status": "bounded_model",
+        "fixed_node": "rail-0",
+        "minimum_gap_mm": 0.0,
+        "time_s": 0.0,
+        "zero_bound_intervals_s": {
+          "rail-0": [
+            [
+              0.0,
+              0.4666668622444117
+            ],
+            [
+              0.7833331377555883,
+              1.0
+            ]
+          ],
+          "roller-01": [
+            [
+              0.0,
+              0.4666668622444117
+            ],
+            [
+              0.7833331377555883,
+              1.0
+            ]
+          ]
+        },
+        "tested_pairs": 2,
+        "fixed_instances": 145
+      }
+    },
+    "candidate": {
+      "pin-00-0": {
+        "status": "bounded_model",
+        "fixed_node": "rail-0",
+        "minimum_gap_mm": 0.0,
+        "time_s": 0.0,
+        "zero_bound_intervals_s": {
+          "rail-0": [
+            [
+              0.0,
+              0.2166668622444117
+            ],
+            [
+              0.5333331377555883,
+              1.0
+            ]
+          ],
+          "roller-00": [
+            [
+              0.0,
+              0.2166668622444117
+            ],
+            [
+              0.5333331377555883,
+              1.0
+            ]
+          ]
+        },
+        "tested_pairs": 2,
+        "fixed_instances": 145
+      },
+      "pin-01-0": {
+        "status": "bounded_model",
+        "fixed_node": "rail-0",
+        "minimum_gap_mm": 0.0,
+        "time_s": 0.0,
+        "zero_bound_intervals_s": {
+          "rail-0": [
+            [
+              0.0,
+              0.4666668622444117
+            ],
+            [
+              0.7833331377555883,
+              1.0
+            ]
+          ],
+          "roller-01": [
+            [
+              0.0,
+              0.4666668622444117
+            ],
+            [
+              0.7833331377555883,
+              1.0
+            ]
+          ]
+        },
+        "tested_pairs": 2,
+        "fixed_instances": 145
+      }
+    },
+    "service_provenance_verified": false,
+    "scope": "Continuous translation bounds using source instance AABBs only. Positive gaps lower-bound source surface separation. Zero bounds do not establish contact. Returned geometry, other motion and hardware are unverified."
+  },
+  "frozen": {
+    "schema": "daedalus.workcell_static_sweep.v1",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "source": {
+      "pin-00-0": {
+        "status": "bounded_model",
+        "fixed_node": "rail-0",
+        "minimum_gap_mm": 0.0,
+        "time_s": 0.0,
+        "zero_bound_intervals_s": {
+          "rail-0": [
+            [
+              0.0,
+              0.2166668622444117
+            ],
+            [
+              0.5333331377555883,
+              1.0
+            ]
+          ],
+          "roller-00": [
+            [
+              0.0,
+              0.2166668622444117
+            ],
+            [
+              0.5333331377555883,
+              1.0
+            ]
+          ]
+        },
+        "tested_pairs": 2,
+        "fixed_instances": 145
+      },
+      "pin-01-0": {
+        "status": "bounded_model",
+        "fixed_node": "rail-0",
+        "minimum_gap_mm": 0.0,
+        "time_s": 0.0,
+        "zero_bound_intervals_s": {
+          "rail-0": [
+            [
+              0.0,
+              0.4666668622444117
+            ],
+            [
+              0.7833331377555883,
+              1.0
+            ]
+          ],
+          "roller-01": [
+            [
+              0.0,
+              0.4666668622444117
+            ],
+            [
+              0.7833331377555883,
+              1.0
+            ]
+          ]
+        },
+        "tested_pairs": 2,
+        "fixed_instances": 145
+      }
+    },
+    "candidate": {
+      "pin-00-0": {
+        "status": "bounded_model",
+        "fixed_node": "rail-0",
+        "minimum_gap_mm": 0.0,
+        "time_s": 0.0,
+        "zero_bound_intervals_s": {
+          "rail-0": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "roller-00": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "tested_pairs": 2,
+        "fixed_instances": 145
+      },
+      "pin-01-0": {
+        "status": "bounded_model",
+        "fixed_node": "rail-0",
+        "minimum_gap_mm": 0.0,
+        "time_s": 0.0,
+        "zero_bound_intervals_s": {
+          "rail-0": [
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "roller-01": [
+            [
+              0.0,
+              1.0
+            ]
+          ]
+        },
+        "tested_pairs": 2,
+        "fixed_instances": 145
+      }
+    },
+    "service_provenance_verified": false,
+    "scope": "Continuous translation bounds using source instance AABBs only. Positive gaps lower-bound source surface separation. Zero bounds do not establish contact. Returned geometry, other motion and hardware are unverified."
+  }
+}

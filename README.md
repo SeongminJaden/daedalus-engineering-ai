@@ -3147,3 +3147,5 @@ The [payload decision screen](docs/physical_ai/key-tray-payload-decision.md) sel
 The [paired drive evaluation](docs/physical_ai/paired-drive-holdout.md) tests sealed development choices on two archived fixtures. The 3.50 N·m choice fails on one fixture.
 
 The [paired drive evaluation export](docs/physical_ai/paired-drive-evaluation-dataset.md) preserves sealed decisions, eight unique simulated marks and unassessed policy slots.
+
+The [drive budget boundary study](docs/physical_ai/drive-budget-boundaries.md) identifies inclusive torque thresholds on two archived fixtures.

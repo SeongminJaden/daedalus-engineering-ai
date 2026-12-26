@@ -3258,3 +3258,7 @@ The [two-fixture evaluation](paired-drive-holdout.md) seals four-family choices 
 ### Paired drive evaluation export
 
 The [paired drive evaluation dataset](paired-drive-evaluation-dataset.md) separates five sealed decisions from eight unique simulated marks and preserves four unassessed slots.
+
+### Drive budget boundaries
+
+The [drive budget boundary study](drive-budget-boundaries.md) recovers inclusive torque thresholds from paired archived fixtures. The adapted AK10 qualifies at 3.515254 N·m and the lighter AK80 at 3.675154 N·m under the other registered caps. Frozen-policy demand remains unknown.
