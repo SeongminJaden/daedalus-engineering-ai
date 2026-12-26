@@ -2902,3 +2902,8 @@ The [prospective stepped coupon](docs/physical_ai/stepped-datum-frontier-transfe
 ### Two-load stepped datum comparison
 
 The [paired follow-up](docs/physical_ai/stepped-datum-two-load.md) evaluates the reused stepped targets at 125 g and 150 g from payload-specific achieved approaches. Both gauges pass the original gates. Only the 4 mm wall stays under 95 kPa at both loads. Three frozen abstentions remain.
+
+
+### Wall manufacturing sensitivity
+
+The [sampled wall tolerance screen](docs/physical_ai/stepped-wall-tolerance.md) recomputes section mass, inertia, torque and beam response on the recorded two-load motions. The 4 mm family meets 95 kPa at all three sampled thicknesses. The 3.5 mm family exceeds it at two. Changed-plant tracking remains unassessed.

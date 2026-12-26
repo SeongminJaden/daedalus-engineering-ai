@@ -22,10 +22,24 @@ def cameras(baseline):
             camera.camera([x, y-.7, z+.4], CENTER)]
 
 
-def evaluate(baseline, pixel_error=PIXEL_ERROR):
+def resized_cameras(baseline, resolution):
+    width, height = resolution
+    if (type(width) is not int or type(height) is not int or width <= 0 or height <= 0
+            or width*9 != height*16):
+        raise ValueError("Expected a positive 16:9 image size")
+    cams = cameras(baseline)
+    for cam in cams:
+        k = np.asarray(cam["K"], float)
+        k[0, :] *= width/1280
+        k[1, :] *= height/720
+        cam["K"] = k.tolist()
+    return cams
+
+
+def evaluate(baseline, pixel_error=PIXEL_ERROR, resolution=None):
     if not np.isfinite(pixel_error) or pixel_error < 0:
         raise ValueError("Pixel error must be finite and nonnegative")
-    cams = cameras(baseline)
+    cams = cameras(baseline) if resolution is None else resized_cameras(baseline, resolution)
     errors, heldout = [], []
     worst = None
     for point in POINTS:

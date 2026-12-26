@@ -22862,3 +22862,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [WEB camera control](web-bushing-camera-controls-v1.json) retains all 147 sampled classifications after packing. A 3 mm bushing shift changes visible rays. This is a static source-projected comparison.
 - The [APP stereo screen](app-stereo-baseline-screen-v1.json) finds no tested baseline passing the 2 mm worst-case limit under all signed half-pixel perturbations. The 500 mm baseline reaches 2.206 mm. This is synthetic calibration evidence.
 - Official guides were reviewed and the refreshed organizer search returned no matches. The WEB session remains expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Wall tolerance and capture planning
+
+- The [fixed-motion wall screen](stepped-wall-tolerance.md) evaluates ±0.10 mm around both gauges over the two archived loads. The 4 mm family reaches 89.076 kPa at its worst sampled thickness. The 3.5 mm family reaches 98.125 kPa. Changed-plant tracking is unassessed. Archive SHA-256 `1bc377dfb7d07eaa4e8c5244468ee9ead6bf8390d9db8b384917539de83ff7a2`.
+- The [WEB camera choice](web-camera-bushing-choice-v1.json) retains the 1 mm grid. The 2 mm grid fails both bore and depth screens despite preserved topology.
+- The [APP capture plan](app-stereo-capture-plan-v1.json) selects 2560 × 1440 and a 500 mm baseline for the illustrative 2 mm limit. Worst synthetic error is 1.102 mm across the signed pixel perturbations.
+- Official guides were reviewed and the refreshed organizer search returned no matches. The WEB session remains expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

@@ -1,0 +1,148 @@
+{
+  "schema": "daedalus.app_stereo_capture_plan.v1",
+  "position_limit_mm": 2.0,
+  "pixel_error": 0.5,
+  "rows": [
+    {
+      "resolution": [
+        640,
+        360
+      ],
+      "baseline_m": 0.05,
+      "pixels_per_view": 230400,
+      "all_points_in_frame": true,
+      "max_position_error_mm": 34.98850947903761,
+      "max_heldout_reprojection_px": 3.238367277719633,
+      "within_position_limit": 96,
+      "trials": 192,
+      "eligible": false
+    },
+    {
+      "resolution": [
+        640,
+        360
+      ],
+      "baseline_m": 0.2,
+      "pixels_per_view": 230400,
+      "all_points_in_frame": true,
+      "max_position_error_mm": 9.245082494523718,
+      "max_heldout_reprojection_px": 1.1831123461524797,
+      "within_position_limit": 96,
+      "trials": 192,
+      "eligible": false
+    },
+    {
+      "resolution": [
+        640,
+        360
+      ],
+      "baseline_m": 0.5,
+      "pixels_per_view": 230400,
+      "all_points_in_frame": true,
+      "max_position_error_mm": 4.423688068559818,
+      "max_heldout_reprojection_px": 0.7725078643736354,
+      "within_position_limit": 96,
+      "trials": 192,
+      "eligible": false
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "baseline_m": 0.05,
+      "pixels_per_view": 921600,
+      "all_points_in_frame": true,
+      "max_position_error_mm": 17.123954023036504,
+      "max_heldout_reprojection_px": 3.235078442447339,
+      "within_position_limit": 96,
+      "trials": 192,
+      "eligible": false
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "baseline_m": 0.2,
+      "pixels_per_view": 921600,
+      "all_points_in_frame": true,
+      "max_position_error_mm": 4.596743509417787,
+      "max_heldout_reprojection_px": 1.1828041680650374,
+      "within_position_limit": 96,
+      "trials": 192,
+      "eligible": false
+    },
+    {
+      "resolution": [
+        1280,
+        720
+      ],
+      "baseline_m": 0.5,
+      "pixels_per_view": 921600,
+      "all_points_in_frame": true,
+      "max_position_error_mm": 2.206417477716345,
+      "max_heldout_reprojection_px": 0.772485511533687,
+      "within_position_limit": 176,
+      "trials": 192,
+      "eligible": false
+    },
+    {
+      "resolution": [
+        2560,
+        1440
+      ],
+      "baseline_m": 0.05,
+      "pixels_per_view": 3686400,
+      "all_points_in_frame": true,
+      "max_position_error_mm": 8.472310356681287,
+      "max_heldout_reprojection_px": 3.2334365284435016,
+      "within_position_limit": 96,
+      "trials": 192,
+      "eligible": false
+    },
+    {
+      "resolution": [
+        2560,
+        1440
+      ],
+      "baseline_m": 0.2,
+      "pixels_per_view": 3686400,
+      "all_points_in_frame": true,
+      "max_position_error_mm": 2.2919761600066595,
+      "max_heldout_reprojection_px": 1.1826501391862032,
+      "within_position_limit": 160,
+      "trials": 192,
+      "eligible": false
+    },
+    {
+      "resolution": [
+        2560,
+        1440
+      ],
+      "baseline_m": 0.5,
+      "pixels_per_view": 3686400,
+      "all_points_in_frame": true,
+      "max_position_error_mm": 1.1018570861783876,
+      "max_heldout_reprojection_px": 0.7724743319252572,
+      "within_position_limit": 192,
+      "trials": 192,
+      "eligible": true
+    }
+  ],
+  "selected": {
+    "resolution": [
+      2560,
+      1440
+    ],
+    "baseline_m": 0.5,
+    "pixels_per_view": 3686400,
+    "all_points_in_frame": true,
+    "max_position_error_mm": 1.1018570861783876,
+    "max_heldout_reprojection_px": 0.7724743319252572,
+    "within_position_limit": 192,
+    "trials": 192,
+    "eligible": true
+  },
+  "scope": "Synthetic fixed-FOV pinhole cameras with constant pixel noise and a held-out third view. Pixel count is a storage proxy. Occlusion, optics, calibration and APP execution remain unmeasured."
+}

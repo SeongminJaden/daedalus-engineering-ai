@@ -2000,3 +2000,12 @@ The [baseline screen](app-stereo-baseline-screen-v1.json) tests 12 synthetic wor
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_baselines
 ```
+
+
+### Stereo capture planning
+
+The [capture plan](app-stereo-capture-plan-v1.json) crosses three image sizes with three baselines at fixed field of view and half-pixel perturbations. Only 2560 × 1440 with a 500 mm baseline meets the illustrative 2 mm limit on all 192 trials, with 1.102 mm worst error. The plan minimizes pixels then baseline. Occlusion, optical performance and actual calibration remain unmeasured.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plan_app_stereo_capture
+```

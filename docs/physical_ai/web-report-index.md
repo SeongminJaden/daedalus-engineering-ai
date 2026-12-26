@@ -1461,3 +1461,12 @@ The [camera controls](web-bushing-camera-controls-v1.json) compare the packed wo
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bushing_camera RETURNED.glb
 ```
+
+
+### Camera-constrained bushing resolution
+
+The [joint screen](web-camera-bushing-choice-v1.json) ranks four packed candidates by file size under bore, topology and static camera limits. The 2 mm grid retains topology and visible ray labels but reaches 0.971 mm depth error, above the 0.5 mm screen. The 1 mm grid remains selected at 0.093 mm maximum paired visible depth error. These are local sparse-ray comparisons.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.choose_web_camera_bushing
+```

@@ -1,0 +1,74 @@
+{
+  "schema": "daedalus.web_camera_bushing_choice.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "source_bytes": 3346240,
+  "max_visible_depth_error_mm": 0.5,
+  "options": [
+    {
+      "grid_m": 0.00025,
+      "sha256": "95678cbf0d1f47e08c0d858c8fcc3dd09153cfa93d2d321290b3e91e5ede2858",
+      "bytes": 3475912,
+      "triangles": 10144,
+      "topology_preserved": true,
+      "bore_status": "within_screen",
+      "max_radial_error_mm": 0.0007355094750192137,
+      "lost_visible_rays": 0,
+      "max_visible_depth_error_mm": 0.0027563319958123778,
+      "camera_pass": true,
+      "eligible": true
+    },
+    {
+      "grid_m": 0.0005,
+      "sha256": "342e55e13394c2f8db086a9a487becafadc010c343abae9ffe8944ac7cb9fee8",
+      "bytes": 3398792,
+      "triangles": 6288,
+      "topology_preserved": true,
+      "bore_status": "within_screen",
+      "max_radial_error_mm": 0.004505292632384084,
+      "lost_visible_rays": 0,
+      "max_visible_depth_error_mm": 0.018767355138921138,
+      "camera_pass": true,
+      "eligible": true
+    },
+    {
+      "grid_m": 0.001,
+      "sha256": "a85bd5ab7cd55251874e14ccc4fe1b70d1217adfeefd29e6162341e5b71bda1e",
+      "bytes": 3340548,
+      "triangles": 3376,
+      "topology_preserved": true,
+      "bore_status": "within_screen",
+      "max_radial_error_mm": 0.010530321284258903,
+      "lost_visible_rays": 0,
+      "max_visible_depth_error_mm": 0.09279414485348358,
+      "camera_pass": true,
+      "eligible": true
+    },
+    {
+      "grid_m": 0.002,
+      "sha256": "a83d172b154d5459495fdad88864914a6396631c6a1d7ebd9017988b20d42fa6",
+      "bytes": 3301824,
+      "triangles": 1440,
+      "topology_preserved": true,
+      "bore_status": "outside_screen",
+      "max_radial_error_mm": 0.44615748884540096,
+      "lost_visible_rays": 0,
+      "max_visible_depth_error_mm": 0.9714787441681555,
+      "camera_pass": false,
+      "eligible": false
+    }
+  ],
+  "selected": {
+    "grid_m": 0.001,
+    "sha256": "a85bd5ab7cd55251874e14ccc4fe1b70d1217adfeefd29e6162341e5b71bda1e",
+    "bytes": 3340548,
+    "triangles": 3376,
+    "topology_preserved": true,
+    "bore_status": "within_screen",
+    "max_radial_error_mm": 0.010530321284258903,
+    "lost_visible_rays": 0,
+    "max_visible_depth_error_mm": 0.09279414485348358,
+    "camera_pass": true,
+    "eligible": true
+  },
+  "scope": "Local packed scene selection under sampled bore, topology and static camera screens. No WEB service execution, continuous visibility or detector performance."
+}
