@@ -22950,3 +22950,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB texture encoding](web-texture-encoding-v1.json) finds no smaller candidate meeting the illustrative edge and patch screens. PNG reductions save at most 360 bytes and fail edge retention. No upload was made.
 - [APP registration](app-fiducial-registration-v1.json) measures synthetic corner fitting across 16 noise seeds. At 4× minification the noiseless bias is 0.1243 source pixels. Flat and edge fits abstain.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Paired timing and synthetic appearance controls
+
+- [Matched spacer schedules](spacer-paired-schedule.md) pass both marks for both designs at 12, 16 and 20 ticks. Twelve ticks saves 0.25 s against control but exceeds the separate 3.70 N·m reserve on both designs. One route was executed in simulation. Archive SHA-256 `b12efb69d05538431f9a90b2047e1097730734735491248c7940d74eba88700c`.
+- [WEB UV control](web-uv-seam-control-v1.json) detects pre-interpolation wrapping on 288 seam triangles. Identity samples match exactly. This is a local synthetic RGB screen.
+- [APP forward-model control](app-fiducial-forward-model-v1.json) removes noiseless interpolation bias on the known synthetic corner. At 4×, 16-seed radial RMSE is 0.0380 pixels. This is not a detector or APP measurement.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

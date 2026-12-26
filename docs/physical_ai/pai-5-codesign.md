@@ -1425,3 +1425,8 @@ The [paired design selector](spacer-stepped-design-choice.md) compares the commi
 ### Sealed stepped-to-spacer selection
 
 The [sealed selector](stepped-spacer-sealed-choice.md) chooses from stepped evidence before opening spacer results. All four selected contexts pass on the one archived spacer route. The 88 kPa choice adds 8.185 g and the torque-reserve abstention misses a feasible candidate. This is a retrospective split with shared commissioning.
+
+
+### Matched spacer timing
+
+The [paired timing study](spacer-paired-schedule.md) compares 12, 16 and 20 ticks per mark on one archived simulated route. Both designs pass at 12 ticks, saving 0.25 s against the 16-tick control. Both exceed the separate 3.70 N·m reserve at 12 ticks. The remaining 55 ordered pairs have no timing evidence.

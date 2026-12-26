@@ -2099,3 +2099,12 @@ The [registration study](app-fiducial-registration-v1.json) fits a known synthet
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_fiducial_registration
 ```
+
+
+### Synthetic forward-model registration
+
+The [forward-model control](app-fiducial-forward-model-v1.json) integrates the known analytic template at each candidate translation. At 4× minification the noiseless error is below 1e-6 source pixels and 16-seed radial RMSE is 0.0380 pixels, compared with 0.1328 for bilinear fitting. Flat and edge patches remain unresolved. This is an oracle using a known synthetic template, with no measured detector or APP performance.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_fiducial_forward_model
+```

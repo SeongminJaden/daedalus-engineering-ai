@@ -1563,3 +1563,12 @@ The [encoding comparison](web-texture-encoding-v1.json) evaluates real GLB bytes
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_texture_encoding
 ```
+
+
+### UV seam interpolation control
+
+The [seam control](web-uv-seam-control-v1.json) samples bilinear RGB at triangle centroids and edge midpoints on the synthetic textured bank. Identity error is zero. Wrapping vertices before interpolation damages 288 seam triangles and reaches 41.67 RGB levels mean absolute channel error at a sample. This is a local texture control, with no renderer or WEB result.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_uv_seams
+```

@@ -1,0 +1,227 @@
+{
+  "schema": "daedalus.web_uv_seam_control.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "textured_sha256": "539e12cfb0f9477069f0ae24ef4641738e972da48d6067d5b2a71eef3a081f8e",
+  "control_sha256": "940fe9f9143961df66b78c6035f91c6fd0648a741a94197f27bc0ef534c5fd31",
+  "identity": [
+    {
+      "node": "bushing-3-8",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-7",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-6",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-5",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-4",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-3",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-2",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-1",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-0",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-2-8",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-2-7",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-2-6",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.0,
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0.0,
+      "invalid_reference_spans": 0
+    }
+  ],
+  "wrapped": [
+    {
+      "node": "bushing-3-8",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-7",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-6",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-5",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-4",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-3",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-2",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-1",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-3-0",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-2-8",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-2-7",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    },
+    {
+      "node": "bushing-2-6",
+      "triangles": 3376,
+      "seam_triangles": 24,
+      "mean_rgb_error": 0.16143365933306278,
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664,
+      "invalid_reference_spans": 0
+    }
+  ],
+  "scope": "Barycentric centroid and edge-midpoint bilinear RGB samples on identical triangles. The control wraps seam vertices before interpolation, creating a discontinuity. No renderer or WEB result is measured."
+}
