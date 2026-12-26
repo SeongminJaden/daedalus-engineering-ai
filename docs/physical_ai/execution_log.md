@@ -22942,3 +22942,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Textured WEB source](web-textured-bank-v1.json) preserves triangle geometry and checks UV seams and material bindings on 12 bushings. A local GLB was generated and hash-verified. It has not been uploaded.
 - [APP fiducial observability](app-fiducial-observability-v1.json) distinguishes flat, edge and corner information rank under a synthetic noise model. No detector or APP result is measured.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Sealed selection and texture encoding
+
+- [Sealed selection](stepped-spacer-sealed-choice.md) chooses from stepped evidence before scoring the archived spacer route. Four selected contexts pass, the 88 kPa selection costs 8.185 g, and the torque abstention misses a feasible option. This is retrospective and shares commissioning. Archive SHA-256 `e1d32e7cbb4adde754926cb218091b787b71f49f68c4d6c76994dacb55a9a33e`.
+- [WEB texture encoding](web-texture-encoding-v1.json) finds no smaller candidate meeting the illustrative edge and patch screens. PNG reductions save at most 360 bytes and fail edge retention. No upload was made.
+- [APP registration](app-fiducial-registration-v1.json) measures synthetic corner fitting across 16 noise seeds. At 4× minification the noiseless bias is 0.1243 source pixels. Flat and edge fits abstain.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No debit, cloud action or APP run occurred.

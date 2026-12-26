@@ -6185,3 +6185,8 @@ The [spacer protocol](spacer-grid-protocol.md) selects the first geometrically e
 ### Paired design and controller selection
 
 The [paired design selector](spacer-stepped-design-choice.md) compares the commissioned 3.9 mm corrected and 4 mm nominal arms across the executed spacer and stepped fixtures. The registered caps select 3.9 mm by mass. At an illustrative 88 kPa stress cap only 4 mm qualifies. Missing saddle-clip evidence forces abstention when required.
+
+
+### Sealed stepped-to-spacer selection
+
+The [sealed selector](stepped-spacer-sealed-choice.md) chooses from stepped evidence before opening spacer results. All four selected contexts pass on the one archived spacer route. The 88 kPa choice adds 8.185 g and the torque-reserve abstention misses a feasible candidate. This is a retrospective split with shared commissioning.

@@ -1,0 +1,73 @@
+{
+  "schema": "daedalus.web_texture_encoding.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "compact_source_sha256": "9e71f4e038d597a5706961701e6f6ce70e74e457036f0c0e538bd258400042d0",
+  "compact_source_bytes": 3359680,
+  "max_patch_mae_limit": 12.0,
+  "min_edge_retention_limit": 0.8,
+  "max_signed_edge_mae_limit": 12.0,
+  "rows": [
+    {
+      "codec": "png",
+      "width": 256,
+      "bytes": 3359680,
+      "sha256": "26837da672b9beb4298b295877f85e9da4d2ab5925c2d54ecb0f76af845005eb",
+      "bytes_saved": 0,
+      "max_patch_mae": 0.0,
+      "min_edge_retention": 1.0,
+      "max_signed_edge_mae": 0.0,
+      "mean_rgb_error": 0.0,
+      "passes": true
+    },
+    {
+      "codec": "jpeg90",
+      "width": 256,
+      "bytes": 3366980,
+      "sha256": "0a52432e3e25e53a8b8d16f6c5609b41acc637c32b9512156b73ee8b140a8a7d",
+      "bytes_saved": -7300,
+      "max_patch_mae": 1.6147635524798154,
+      "min_edge_retention": 0.9692307692307697,
+      "max_signed_edge_mae": 0.904411764705883,
+      "mean_rgb_error": 0.8746744791666666,
+      "passes": true
+    },
+    {
+      "codec": "jpeg70",
+      "width": 256,
+      "bytes": 3364032,
+      "sha256": "15f41a3e97c21c659d610fd09baaf50859ab496ff6b238e60d28e79fcf1c1f6a",
+      "bytes_saved": -4352,
+      "max_patch_mae": 4.965397923875432,
+      "min_edge_retention": 0.9538461538461539,
+      "max_signed_edge_mae": 3.4105392156862755,
+      "mean_rgb_error": 2.4723002115885415,
+      "passes": true
+    },
+    {
+      "codec": "png",
+      "width": 128,
+      "bytes": 3359460,
+      "sha256": "c37571be3d10a06a81f041f3ac60ace79931956baed66c67a75abac15c664731",
+      "bytes_saved": 220,
+      "max_patch_mae": 6.895040369088812,
+      "min_edge_retention": 0.7774122807017543,
+      "max_signed_edge_mae": 5.016544117647059,
+      "mean_rgb_error": 3.3365987141927085,
+      "passes": false
+    },
+    {
+      "codec": "png",
+      "width": 64,
+      "bytes": 3359320,
+      "sha256": "3ff7738cf5e0b9312f005af730ff5583df6a57de4d354e7d893c8e717899fda3",
+      "bytes_saved": 360,
+      "max_patch_mae": 11.453287197231834,
+      "min_edge_retention": 0.5971309827054564,
+      "max_signed_edge_mae": 5.743259803921569,
+      "mean_rgb_error": 5.762247721354167,
+      "passes": false
+    }
+  ],
+  "selected": null,
+  "scope": "Encoded RGB patch and edge screens on one synthetic texture. The comparison preserves geometry and other images. No WEB optimizer or detector is measured."
+}

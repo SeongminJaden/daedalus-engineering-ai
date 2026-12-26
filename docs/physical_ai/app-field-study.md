@@ -2090,3 +2090,12 @@ The [local information screen](app-fiducial-observability-v1.json) compares synt
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_fiducial_observability
 ```
+
+
+### Fiducial registration control
+
+The [registration study](app-fiducial-registration-v1.json) fits a known synthetic corner with bilinear interpolation and weighted least squares across 16 noise seeds. Radial RMSE increases from 0.0082 to 0.1328 source pixels between 1× and 4× minification. The noiseless 4× control already has 0.1243 pixel error, showing interpolation bias. Flat and edge patches abstain on rank deficiency. No real detector or APP output is measured.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_fiducial_registration
+```

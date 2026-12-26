@@ -1554,3 +1554,12 @@ The [textured bank candidate](web-textured-bank-v1.json) adds synthetic angular 
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_textured_bank --output artifacts/beta/web-textured-bank-001.glb
 ```
+
+
+### Textured bank encoding screen
+
+The [encoding comparison](web-texture-encoding-v1.json) evaluates real GLB bytes on the synthetic textured bank. JPEG variants grow the file. PNG at 128 and 64 pixels saves 220 and 360 bytes, but both fail the illustrative edge-retention threshold. No smaller encoding is selected. Geometry and unrelated images are checked. No WEB run was made.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_texture_encoding
+```
