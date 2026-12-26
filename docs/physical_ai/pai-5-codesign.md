@@ -1537,3 +1537,7 @@ The [sequence study](shim-equivariant-sequence.md) completes two simulated shim-
 ### Reed-switch transfer
 
 The [transfer study](reed-switch-transfer.md) passes the first of two simulated datums. The second is excluded by the fixed training-separation rule, leaving full-route success unknown.
+
+### Policy-conditioned wall selection
+
+The [wall decision](equivariant-wall-choice.md) selects 4.1 mm on reused manifold evidence under the frozen policy. The reed-switch route remains unknown after its second request is excluded.

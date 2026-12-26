@@ -23132,3 +23132,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Eccentric pin comparison](complex-workcell-bore-resolution.md#offset-pin-comparison) finds opposite 18 µm offset decisions in 001 and 002 across all sampled sites and headings. This is a source-only mid-plane calculation.
 - [APP field study](app-field-study.md) records the G2 L4 workstation candidate and Ubuntu 24.04 DRI3 caveat. No host approval, quote or cloud action was verified.
 - Six focused tests passed. The guide was unchanged, organizer search returned no matches and issue access remains signed out. No upload or debit occurred.
+
+## 2026-12-26 KST — Policy-conditioned wall choice and workcell connectivity
+
+- [Wall selection](equivariant-wall-choice.md) matches the frozen policy to both manifold trajectories. The 4.1 mm wall passes at 94.741 kPa against 95 kPa, while 4.0 mm reaches 96.361 kPa. Reed-switch transfer remains unknown after exclusion. Receipt SHA-256 `0e887cca6b100d9f16b3e88defafffb5af02f9ab0e5a38ed6b4507d6c55a8f5d`.
+- [WEB connectivity](complex-workcell-connectivity-v1.json) finds all 36 bushings closed and connected in both source variants and 111 unchanged static nodes on the weld grid. The 002 identity comparison passed. No service output was measured.
+- [APP source preflight](app-complex-workcell-preflight-v1.json) models packed payloads for both workcells. No GPU or APP run occurred.
+- Seven focused tests passed. The guide was unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

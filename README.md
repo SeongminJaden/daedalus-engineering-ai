@@ -3069,3 +3069,7 @@ The [sequence study](docs/physical_ai/shim-equivariant-sequence.md) completes tw
 ### Reed-switch transfer
 
 The [transfer study](docs/physical_ai/reed-switch-transfer.md) passes the first of two simulated datums. The second is excluded by the fixed training-separation rule, leaving full-route success unknown.
+
+### Policy-conditioned wall selection
+
+The [wall decision](docs/physical_ai/equivariant-wall-choice.md) selects 4.1 mm on reused manifold evidence under the frozen policy. The reed-switch route remains unknown after its second request is excluded.

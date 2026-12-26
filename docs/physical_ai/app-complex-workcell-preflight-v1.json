@@ -1,0 +1,47 @@
+{
+  "schema": "daedalus.app_complex_workcell_preflight.v1",
+  "cases": [
+    {
+      "file": "complex-workcell-001.glb",
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "unique_meshes": 147,
+      "unique_accessors": 161,
+      "packed_accessor_bytes": 1150776,
+      "rgba8_full_mip_bytes": 136520,
+      "hypothetical_payload_bytes": 1287296,
+      "input_limits": {
+        "triangles": 167370,
+        "texture_pixels": 25600,
+        "triangles_exclusive": 100000000,
+        "texture_pixels_exclusive": 4000000000,
+        "below_reference_limits": true
+      },
+      "glb_bytes": 1220000,
+      "one_copy_bytes": 1287296,
+      "two_independent_copies_bytes": 2574592
+    },
+    {
+      "file": "complex-workcell-002.glb",
+      "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "unique_meshes": 147,
+      "unique_accessors": 161,
+      "packed_accessor_bytes": 3270456,
+      "rgba8_full_mip_bytes": 136520,
+      "hypothetical_payload_bytes": 3406976,
+      "input_limits": {
+        "triangles": 499146,
+        "texture_pixels": 25600,
+        "triangles_exclusive": 100000000,
+        "texture_pixels_exclusive": 4000000000,
+        "below_reference_limits": true
+      },
+      "glb_bytes": 3344668,
+      "one_copy_bytes": 3406976,
+      "two_independent_copies_bytes": 6813952
+    }
+  ],
+  "host_verified": false,
+  "execution_verified": false,
+  "spending_authorized": false,
+  "scope": "Packed accessor and RGBA8 full-mip payload model only. No driver, allocator, application or runtime overhead is included. Published input limits do not establish desktop eligibility or GPU fit."
+}

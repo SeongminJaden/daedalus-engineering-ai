@@ -21,3 +21,17 @@ near the boundary. This is a mid-plane rigid-circle calculation. It does not
 establish full-depth insertion, deformation or WEB output.
 
 Reproduce with `.venv/bin/python -m scripts.compare_complex_bore_eccentricity`.
+
+## Scene connectivity across source variants
+
+The [connectivity audit](complex-workcell-connectivity-v1.json) checks all
+36 bushings in both sources. Each is one welded component with no boundary,
+nonmanifold edges or degenerate triangles at the 0.1 µm coordinate grid.
+The 111 other nodes retain the same quantized unordered world-space
+triangles. Winding and materials are not tested.
+
+To review a local returned GLB against the 002 source, run
+`.venv/bin/python -m scripts.compare_complex_workcell_connectivity LOCAL.glb`.
+Missing nodes, changed surface fingerprints and changed bushing topology
+are listed separately. Remeshing changes fingerprints even when geometry is
+close. Check radial margins separately before drawing a fit conclusion.

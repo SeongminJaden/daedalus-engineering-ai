@@ -2192,3 +2192,15 @@ lists NCv6 RTX PRO 6000 BSE with Ubuntu 24.04 and vGPU 20.2. Confirm
 the selected VM's driver and graphics entitlement in the actual quote.
 Neither provider has a verified account quote, credit balance or capacity.
 No application or provisioning was performed.
+
+## Complex workcell payload screen
+
+The [local preflight](app-complex-workcell-preflight-v1.json) verifies both
+registered workcell GLBs and screens their input counts. The 001 and 002
+sources contain 167,370 and 499,146 triangles. Packed accessor plus RGBA8
+full-mip payloads are 1,287,296 and 3,406,976 bytes respectively. These
+exclude application, driver and allocator overhead and are not GPU readings.
+Both are below the published input count limits. No APP run, entitlement,
+host capacity or spending authorization is established.
+
+Run `.venv/bin/python -m scripts.preflight_app_complex_workcell`.
