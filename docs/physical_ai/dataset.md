@@ -3497,3 +3497,7 @@ commissioning of the changed sections remains unassessed.
 ### Design-search evidence
 
 [The decision archive](observed-design-search.md) retains request, release, policy and schedule matches.
+
+### Operating-limit decisions
+
+[The decision archive](indicator-operating-envelope.md) retains per-scenario margins and missing execution evidence for reproducible design selection.

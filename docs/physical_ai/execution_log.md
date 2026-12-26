@@ -23820,3 +23820,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The design search](observed-design-search.md) selects the lighter indicator arm at its observed schedule. Both socket requests abstain and neither is selected.
 - [The APP preflight](app-workcell-motion-preflight.md) verifies the animated source and 140 additional animation accessor bytes. No APP execution is established.
 - Guide and organizer search reviewed. WEB session expired; APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Operating envelopes and motion camera gates
+
+- [The operating study](indicator-operating-envelope.md) selects the heavier 48-tick arm under combined stress and deadline limits. The lighter 48-tick execution remains unknown.
+- [The local motion reviewer](workcell-motion-camera-quality.md) passes source and 14-bit controls, rejects 12-bit geometry and frozen motion. Camera sampling does not establish full-scene quality.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

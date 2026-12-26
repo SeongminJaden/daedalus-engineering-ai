@@ -6649,3 +6649,7 @@ commissioning of the changed sections remains unassessed.
 ### Observed design search
 
 [The search](observed-design-search.md) joins exact policy requests to execution schedules. It retains abstentions and missing executions.
+
+### Operating envelopes
+
+[The study](indicator-operating-envelope.md) selects a design only when its exact observed execution satisfies every requested scenario. Missing executions remain unknown.

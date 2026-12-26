@@ -2314,3 +2314,7 @@ obtained and no category grants automatic approval.
 ### Animated source comparison
 
 [The APP preflight](app-workcell-motion-preflight.md) reuses pinned local source identity. It adds no WEB job or service result.
+
+### Local motion and camera reviewer
+
+[The reviewer](workcell-motion-camera-quality.md) tests local animated controls against motion, geometry and sampled camera gates. No service result is claimed.

@@ -3396,3 +3396,7 @@ intervals do not bound the changed-plant simulations.
 ### Evidence-based design search and APP preflight
 
 [The design search](docs/physical_ai/observed-design-search.md) requires matched physical evidence. [The local APP preflight](docs/physical_ai/app-workcell-motion-preflight.md) verifies animated input identity and payload.
+
+### Operating limits and motion quality
+
+[The operating-envelope study](docs/physical_ai/indicator-operating-envelope.md) selects among matched design schedules under multiple limits. [The motion and camera reviewer](docs/physical_ai/workcell-motion-camera-quality.md) checks local animated GLBs with independent geometry and sampled visibility gates.

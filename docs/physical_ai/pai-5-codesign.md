@@ -1883,3 +1883,7 @@ commissioning of the changed sections remains unassessed.
 ### Observed design search
 
 [The search](observed-design-search.md) selects the lighter indicator design at observed schedules and withholds selection on the socket.
+
+### Multi-scenario selection
+
+[The operating-envelope study](indicator-operating-envelope.md) compares exact observed schedules under stress, torque and deadline limits. Unexecuted alternatives remain unknown.

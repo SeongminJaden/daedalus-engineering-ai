@@ -2630,3 +2630,7 @@ obtained and no category grants automatic approval.
 ### Animated workcell preflight
 
 [The local preflight](app-workcell-motion-preflight.md) verifies input and animation payload. Host and cloud eligibility remain unverified.
+
+### Local animated quality controls
+
+[The motion and camera review](workcell-motion-camera-quality.md) provides local controls for an eventual authorized return. No APP execution or cloud resource was used.
