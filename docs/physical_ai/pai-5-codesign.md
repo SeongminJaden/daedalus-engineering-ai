@@ -1891,3 +1891,7 @@ commissioning of the changed sections remains unassessed.
 ### Accelerated schedule screen
 
 [The intermediate-wall trial](indicator-midwall-fast-trial.md) screens the previously missing fast schedule before plant execution.
+
+### Socket decomposition screen
+
+[The midpoint control](socket-midpoint-control.md) provides no physical basis for selecting either design because both requests are excluded.

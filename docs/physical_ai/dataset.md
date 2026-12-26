@@ -3505,3 +3505,7 @@ commissioning of the changed sections remains unassessed.
 ### Withheld schedule evidence
 
 [The trial archive](indicator-midwall-fast-trial.md) retains forecast samples and a matched control. Keep the withheld result separate from measured execution outcomes.
+
+### Socket midpoint exclusions
+
+[The control archive](socket-midpoint-control.md) preserves the paired historical-overlap exclusion and unexecuted successor for each design.

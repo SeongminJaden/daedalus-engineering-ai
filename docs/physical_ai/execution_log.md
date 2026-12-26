@@ -23832,3 +23832,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The accelerated trial](indicator-midwall-fast-trial.md) withholds the 3.60 mm / 48-tick option after a 92.717 kPa forecast exceeds the 92 kPa cap. No plant run was issued.
 - [The WEB receipt reviewer](web-workcell-quality-receipt.md) binds declared identities to local quality gates. The frozen synthetic control fails motion and camera checks.
 - The refreshed guide and organizer search showed no new actionable update. WEB session expired and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Socket midpoint and WEB motion draft
+
+- [The midpoint control](socket-midpoint-control.md) excludes both first waypoints at 10.160 mm historical separation. No policy or plant run occurs.
+- [The WEB draft generator](web-workcell-motion-issue-draft.md) prepares a single motion finding from the frozen synthetic control. No service issue was submitted.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

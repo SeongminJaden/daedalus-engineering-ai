@@ -2322,3 +2322,7 @@ obtained and no category grants automatic approval.
 ### Declared WEB quality receipt
 
 [The receipt reviewer](web-workcell-quality-receipt.md) binds local gates to a declared WEB output. The synthetic control is not a service result.
+
+### Motion issue drafting
+
+[The draft generator](web-workcell-motion-issue-draft.md) groups motion findings by observed status. Its synthetic control is not a service issue.

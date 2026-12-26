@@ -6657,3 +6657,7 @@ commissioning of the changed sections remains unassessed.
 ### Accelerated intermediate-wall trial
 
 [The forecast](indicator-midwall-fast-trial.md) rejects the unexecuted 48-tick option at the stress governor. Actual tracking remains unknown.
+
+### Two-stage socket control
+
+[The midpoint control](socket-midpoint-control.md) excludes both first waypoints before inference and retains blocked successor legs.
