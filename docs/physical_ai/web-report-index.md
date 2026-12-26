@@ -1608,3 +1608,12 @@ The [scene audit](web-instance-scene-v1.json) checks all 147 node geometries aft
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_instance_scene
 ```
+
+
+### Single-file instanced workcell export
+
+The [exporter](../../scripts/prepare_web_instanced_workcell.py) rebuilds the synthetic instanced candidate and checks its pinned scene evidence and SHA-256 before writing one new file. The verified local GLB is 2,532,896 bytes, SHA-256 `7225753bf73c1bd66a703ba9de086d3b25bd518e038c0e1acc37edfee86e9843`. No service submission was made. Check the authenticated job list, quote and live balance before any manual upload.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_instanced_workcell --output artifacts/beta/web-instanced-textured-workcell-001.glb
+```

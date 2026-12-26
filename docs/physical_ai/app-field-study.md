@@ -2144,3 +2144,8 @@ The [stress residency screen](app-stress-residency-v1.json) extends the packed-g
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stress_residency
 ```
+
+
+### Budgeted stress controls
+
+The [residency control plan](app-residency-controls.md) separates geometry and texture changes under an explicit hypothetical budget. Its completion declarations do not establish APP execution or host approval.

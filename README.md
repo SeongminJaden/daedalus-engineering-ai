@@ -2982,3 +2982,8 @@ The [200 g transfer study](docs/physical_ai/spacer-disjoint-payload.md) recommis
 ### Payload-aware design choice
 
 The [robust selector](docs/physical_ai/spacer-payload-robust-choice.md) requires the same arm and controller to pass commissioning and both marks at each observed payload. At 95 kPa, requiring both 150 and 200 g changes the choice from the corrected 3.9 mm arm to the nominal 4.0 mm arm. At 3.70 N·m neither qualifies. A required 250 g case remains unobserved.
+
+
+### Slower control at 200 g
+
+The [20-tick trial](docs/physical_ai/spacer-payload-20tick.md) restores the corrected arm's 95 kPa stress reserve on the reused spacer route. Peak stress falls from 95.534 to 93.497 kPa. The complete episode takes 3.75 s, exceeding the prior 3.50 s deadline by 0.25 s. Both arms remain above the separate 3.70 N·m torque reserve.

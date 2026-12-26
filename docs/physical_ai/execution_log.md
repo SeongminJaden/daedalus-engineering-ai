@@ -22990,3 +22990,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB scene audit](web-instance-scene-v1.json) checks 147 world-space nodes and 27 sampled camera combinations after instancing. Visibility classes remain unchanged on the sampled rays. No WEB processing was measured.
 - [APP stress residency](app-stress-residency-v1.json) estimates 115,461,480 bytes for the largest single synthetic scene under packed geometry and RGBA8 mip assumptions. No GPU or APP memory was measured.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Slower 200 g control and export preparation
+
+- [20-tick trial](spacer-payload-20tick.md) reduces the corrected arm's peak stress to 93.497 kPa. Both arms pass registered physical gates without clipping. The complete 3.75 s episode misses the 3.50 s deadline by 0.25 s. Both exceed the separate 3.70 N·m reserve. Archive SHA-256 `d32b2be3c5cffdd2276234459fdb393f2a5ac0adbe5c82a4ad591bd15507fbf5`.
+- [WEB export](web-report-index.md) writes one hash-verified synthetic instanced GLB locally. The source has not been submitted.
+- [APP control plan](app-residency-controls.md) gates single-axis stress comparisons on modeled residency and declared prerequisites. No GPU or APP run was made.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
