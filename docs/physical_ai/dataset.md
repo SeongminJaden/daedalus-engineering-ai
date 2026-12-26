@@ -3262,3 +3262,7 @@ The [paired drive evaluation dataset](paired-drive-evaluation-dataset.md) separa
 ### Drive budget boundaries
 
 The [drive budget boundary study](drive-budget-boundaries.md) recovers inclusive torque thresholds from paired archived fixtures. The adapted AK10 qualifies at 3.515254 N·m and the lighter AK80 at 3.675154 N·m under the other registered caps. Frozen-policy demand remains unknown.
+
+### Caller-supplied drive limits
+
+The [caller-cap selector](drive-caller-choice.md) bounds the possible mass benefit of unmeasured policies and abstains when the recorded evidence cannot establish feasibility.

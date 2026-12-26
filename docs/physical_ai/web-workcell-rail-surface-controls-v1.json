@@ -1,0 +1,898 @@
+{
+  "identical": {
+    "schema": "daedalus.workcell_rail_surface_samples.v1",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "candidate_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "times_s": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "rows": [
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.125,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.125,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 18
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.125,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.125,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 18
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.25,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.25,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.25,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.25,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.5,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.5,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.5,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.5,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.75,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.75,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.75,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.75,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 1.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 1.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 1.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 1.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.125,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.125,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.125,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.125,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.25,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.25,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.25,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.25,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.5,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.5,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.5,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.5,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.75,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.75,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.75,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.75,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 1.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 1.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 1.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 1.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      }
+    ],
+    "scope": "Unsigned source pin-to-selected-rail/roller surface distances at sampled times. Candidate translations are applied to source geometry only. No solid containment, continuous contact, returned mesh identity or service provenance is established."
+  },
+  "frozen": {
+    "schema": "daedalus.workcell_rail_surface_samples.v1",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "times_s": [
+      0.0,
+      0.125,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "rows": [
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.125,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.125,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 18
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.125,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.125,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.25,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.25,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.25,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.25,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.5,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.5,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.5,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.5,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.75,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.75,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 0.75,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 0.75,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 1.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 1.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "time_s": 1.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "time_s": 1.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.125,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.125,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.125,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.125,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.25,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.25,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.25,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.25,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.5,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.5,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.5,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.5,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.75,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 24
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.75,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 3.9999764412641525,
+        "tested_pairs": 42
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 0.75,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 0.75,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 1.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 1.0,
+        "branch": "source",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "time_s": 1.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 1
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "time_s": 1.0,
+        "branch": "candidate",
+        "status": "measured",
+        "surface_gap_mm": 0.0,
+        "tested_pairs": 40
+      }
+    ],
+    "scope": "Unsigned source pin-to-selected-rail/roller surface distances at sampled times. Candidate translations are applied to source geometry only. No solid containment, continuous contact, returned mesh identity or service provenance is established."
+  }
+}

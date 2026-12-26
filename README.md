@@ -3149,3 +3149,5 @@ The [paired drive evaluation](docs/physical_ai/paired-drive-holdout.md) tests se
 The [paired drive evaluation export](docs/physical_ai/paired-drive-evaluation-dataset.md) preserves sealed decisions, eight unique simulated marks and unassessed policy slots.
 
 The [drive budget boundary study](docs/physical_ai/drive-budget-boundaries.md) identifies inclusive torque thresholds on two archived fixtures.
+
+The [caller-cap selector](docs/physical_ai/drive-caller-choice.md) retains uncertainty from unmeasured policy modes.

@@ -2024,3 +2024,19 @@ remain unverified. No WEB job or issue was created.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_static_sweep
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_static_sweep RETURN.glb
 ```
+
+### Selected rail and roller surfaces
+
+The [surface controls](web-workcell-rail-surface-controls-v1.json) measure
+unsigned triangle distances for each pin against its roller and the rail.
+At 0.5 s both animated pins have approximately 4 mm surface separation
+from these selected obstacles. The frozen control remains at zero. At
+0.25 s only the first pin has the 4 mm separation.
+
+This is a sampled source-geometry calculation with candidate translations.
+It resolves the selected surface pairs at those times, with no claim about
+solid penetration, continuous contact, other obstacles or service output.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.measure_workcell_rail_surfaces RETURN.glb
+```

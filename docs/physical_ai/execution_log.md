@@ -23458,3 +23458,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Drive boundaries](drive-budget-boundaries.md) recover inclusive torque requirements and their limiting marks from the paired evaluation.
 - [Static sweep controls](web-workcell-static-sweep-controls-v1.json) distinguish animated and frozen overlap intervals against source instance bounds. Both minimum bounds are zero and do not establish contact.
 - WEB session expired, organizer search empty, and product notice and tester guide reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Caller-cap decisions and rail surfaces
+
+- [Caller-cap selection](drive-caller-choice.md) bounds mass regret and preserves unknown policy runs.
+- [Rail surface controls](web-workcell-rail-surface-controls-v1.json) distinguish sampled 4 mm separation from the frozen zero-gap control.
+- WEB session expired, organizer search empty, and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
