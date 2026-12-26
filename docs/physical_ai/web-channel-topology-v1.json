@@ -1,0 +1,34 @@
+{
+  "schema": "daedalus.web_channel_topology.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "supplied_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "control_sha256": "23bf3a7a6d54a7c6d40f514458409b542a2c974fb4f52dce908a237eed0fbfae",
+  "weld_grid_m": 1e-07,
+  "node_count": 147,
+  "placement_changes": {},
+  "open_pin_changes": {
+    "pin-01-0": {
+      "source": {
+        "triangles": 96,
+        "welded_used_vertices": 50,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "supplied": {
+        "triangles": 95,
+        "welded_used_vertices": 50,
+        "components": 1,
+        "boundary_edges": 3,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "changed_fields": [
+        "triangles",
+        "boundary_edges"
+      ]
+    }
+  },
+  "scope": "Per-node local welded mesh connectivity. Placement and animation do not establish physical attachment or continuous clearance. The missing-triangle control is synthetic and has no WEB output."
+}

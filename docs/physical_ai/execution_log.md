@@ -22629,3 +22629,17 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official guides were reviewed and the refreshed organizer mail search
   returned no matches. Live jobs, balance and APP approval remain
   unverified. No upload, debit, cloud action or APP run.
+
+## 2026-12-26 KST — Paired fixture decision and channel topology
+
+- The [paired fixture decision](triangular-fixture-decision.md) scores
+  six marks per gauge under five budgets. Both gauges are nondominated
+  at registered limits. The stress reserve selects 4 mm. Combined reserves
+  select neither. The decision rule is retrospective. Archive SHA-256
+  `9359ac3f4e5c5f5f3da8604aab426bf0a41a0baea5963d0744827b796435244a`.
+- The [WEB topology control](web-channel-topology-v1.json) preserves
+  per-node topology on all 147 nodes after placement changes. A removed
+  pin triangle creates three boundary edges without changing components.
+- The official WEB and Desktop guides were reviewed and the refreshed
+  organizer mail search returned no matches. Live jobs, balance and
+  APP approval remain unverified. No upload, debit, cloud action or APP run.

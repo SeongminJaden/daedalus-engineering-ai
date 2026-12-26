@@ -1345,3 +1345,16 @@ visibility or rendered detection. No service output was obtained.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_channel_capture_window
 ```
+
+### Channel topology control
+
+The [local topology comparison](web-channel-topology-v1.json) finds no
+per-node topology changes across 147 nodes after the coordinated placement
+offset. Removing one triangle from one pin adds three boundary edges while
+leaving its component count at one. The synthetic control isolates a hole
+that a component count alone would miss. Physical attachment and service
+output remain unverified.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_channel_topology
+```
