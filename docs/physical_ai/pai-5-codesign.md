@@ -1887,3 +1887,7 @@ commissioning of the changed sections remains unassessed.
 ### Multi-scenario selection
 
 [The operating-envelope study](indicator-operating-envelope.md) compares exact observed schedules under stress, torque and deadline limits. Unexecuted alternatives remain unknown.
+
+### Accelerated schedule screen
+
+[The intermediate-wall trial](indicator-midwall-fast-trial.md) screens the previously missing fast schedule before plant execution.

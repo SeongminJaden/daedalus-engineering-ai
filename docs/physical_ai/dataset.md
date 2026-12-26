@@ -3501,3 +3501,7 @@ commissioning of the changed sections remains unassessed.
 ### Operating-limit decisions
 
 [The decision archive](indicator-operating-envelope.md) retains per-scenario margins and missing execution evidence for reproducible design selection.
+
+### Withheld schedule evidence
+
+[The trial archive](indicator-midwall-fast-trial.md) retains forecast samples and a matched control. Keep the withheld result separate from measured execution outcomes.

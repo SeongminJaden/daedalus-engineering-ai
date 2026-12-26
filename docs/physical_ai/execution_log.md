@@ -23826,3 +23826,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The operating study](indicator-operating-envelope.md) selects the heavier 48-tick arm under combined stress and deadline limits. The lighter 48-tick execution remains unknown.
 - [The local motion reviewer](workcell-motion-camera-quality.md) passes source and 14-bit controls, rejects 12-bit geometry and frozen motion. Camera sampling does not establish full-scene quality.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Accelerated schedule and WEB quality receipt
+
+- [The accelerated trial](indicator-midwall-fast-trial.md) withholds the 3.60 mm / 48-tick option after a 92.717 kPa forecast exceeds the 92 kPa cap. No plant run was issued.
+- [The WEB receipt reviewer](web-workcell-quality-receipt.md) binds declared identities to local quality gates. The frozen synthetic control fails motion and camera checks.
+- The refreshed guide and organizer search showed no new actionable update. WEB session expired and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

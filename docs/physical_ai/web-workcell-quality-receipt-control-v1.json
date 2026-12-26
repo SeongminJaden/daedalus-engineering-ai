@@ -1,0 +1,190 @@
+{
+  "synthetic": true,
+  "review": {
+    "schema": "daedalus.web_workcell_quality_receipt.v1",
+    "track": "WEB",
+    "run_id": "synthetic-quality-control",
+    "build": "synthetic control",
+    "settings_sha256": "860d7863eec2d24ea2c99049cf043d1f8a60cbb33fa03edb53d186e5bde4e556",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "output_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "quality": {
+      "schema": "daedalus.workcell_motion_camera_quality.v1",
+      "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "limits": {
+        "times_s": [
+          0.375,
+          0.5
+        ],
+        "camera_depth_mm": 0.1
+      },
+      "motion_geometry": {
+        "schema": "daedalus.workcell_motion_return_quality.v1",
+        "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+        "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+        "limits": {
+          "track_error_mm": 0.1,
+          "metric_delta_um": 5.0
+        },
+        "tracks": {
+          "pin-00-0": {
+            "status": "static_without_channel",
+            "max_error_mm": 29.999999329447746,
+            "worst_time_s": 0.25
+          },
+          "pin-01-0": {
+            "status": "static_without_channel",
+            "max_error_mm": 29.999999329447746,
+            "worst_time_s": 0.5
+          }
+        },
+        "geometry": {
+          "changed_sign": 0,
+          "unresolved": 0,
+          "topology_changed": 0,
+          "max_metric_delta_um": 0.0
+        },
+        "motion_pass": false,
+        "geometry_pass": true,
+        "passed": false,
+        "scope": "Named root translation tracks and static bushing samples only. Other geometry, materials, playback and physical contact are unverified."
+      },
+      "camera_frames": [
+        {
+          "schema": "daedalus.workcell_camera_return.v1",
+          "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+          "output_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "grid": [
+            96,
+            64
+          ],
+          "time_s": 0.375,
+          "rows": [
+            {
+              "view": "original",
+              "target": "pin-00-0",
+              "status": "sampled",
+              "source_cells": 4102,
+              "output_cells": 0,
+              "retained_cells": 0,
+              "lost_cells": 4102,
+              "gained_cells": 0,
+              "retained_fraction": 0.0,
+              "max_paired_depth_error_mm": null
+            },
+            {
+              "view": "original",
+              "target": "pin-01-0",
+              "status": "sampled",
+              "source_cells": 786,
+              "output_cells": 0,
+              "retained_cells": 0,
+              "lost_cells": 786,
+              "gained_cells": 0,
+              "retained_fraction": 0.0,
+              "max_paired_depth_error_mm": null
+            },
+            {
+              "view": "elevated",
+              "target": "pin-00-0",
+              "status": "sampled",
+              "source_cells": 4560,
+              "output_cells": 0,
+              "retained_cells": 0,
+              "lost_cells": 4560,
+              "gained_cells": 0,
+              "retained_fraction": 0.0,
+              "max_paired_depth_error_mm": null
+            },
+            {
+              "view": "elevated",
+              "target": "pin-01-0",
+              "status": "sampled",
+              "source_cells": 2800,
+              "output_cells": 108,
+              "retained_cells": 108,
+              "lost_cells": 2692,
+              "gained_cells": 0,
+              "retained_fraction": 0.03857142857142857,
+              "max_paired_depth_error_mm": 16.039058898414062
+            }
+          ],
+          "scope": "Opaque triangle ownership at fixed crop cell centers. Named root translations only; no rendered detection or physical result.",
+          "status": "measured"
+        },
+        {
+          "schema": "daedalus.workcell_camera_return.v1",
+          "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+          "output_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "grid": [
+            96,
+            64
+          ],
+          "time_s": 0.5,
+          "rows": [
+            {
+              "view": "original",
+              "target": "pin-00-0",
+              "status": "sampled",
+              "source_cells": 4102,
+              "output_cells": 0,
+              "retained_cells": 0,
+              "lost_cells": 4102,
+              "gained_cells": 0,
+              "retained_fraction": 0.0,
+              "max_paired_depth_error_mm": null
+            },
+            {
+              "view": "original",
+              "target": "pin-01-0",
+              "status": "sampled",
+              "source_cells": 4102,
+              "output_cells": 0,
+              "retained_cells": 0,
+              "lost_cells": 4102,
+              "gained_cells": 0,
+              "retained_fraction": 0.0,
+              "max_paired_depth_error_mm": null
+            },
+            {
+              "view": "elevated",
+              "target": "pin-00-0",
+              "status": "sampled",
+              "source_cells": 4560,
+              "output_cells": 0,
+              "retained_cells": 0,
+              "lost_cells": 4560,
+              "gained_cells": 0,
+              "retained_fraction": 0.0,
+              "max_paired_depth_error_mm": null
+            },
+            {
+              "view": "elevated",
+              "target": "pin-01-0",
+              "status": "sampled",
+              "source_cells": 4560,
+              "output_cells": 0,
+              "retained_cells": 0,
+              "lost_cells": 4560,
+              "gained_cells": 0,
+              "retained_fraction": 0.0,
+              "max_paired_depth_error_mm": null
+            }
+          ],
+          "scope": "Opaque triangle ownership at fixed crop cell centers. Named root translations only; no rendered detection or physical result.",
+          "status": "measured"
+        }
+      ],
+      "gates": {
+        "motion": false,
+        "geometry": true,
+        "camera": "fail"
+      },
+      "decision": "fail",
+      "scope": "Local synthetic scene review. Camera thresholds are illustrative and sampled. No rendered detection, full-scene quality or service provenance is established."
+    },
+    "service_provenance_verified": false,
+    "scope": "Declared receipt fields and local quality checks only. No service execution, billing or physical performance is authenticated."
+  }
+}

@@ -2318,3 +2318,7 @@ obtained and no category grants automatic approval.
 ### Local motion and camera reviewer
 
 [The reviewer](workcell-motion-camera-quality.md) tests local animated controls against motion, geometry and sampled camera gates. No service result is claimed.
+
+### Declared WEB quality receipt
+
+[The receipt reviewer](web-workcell-quality-receipt.md) binds local gates to a declared WEB output. The synthetic control is not a service result.

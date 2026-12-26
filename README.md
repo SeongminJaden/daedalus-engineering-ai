@@ -3400,3 +3400,7 @@ intervals do not bound the changed-plant simulations.
 ### Operating limits and motion quality
 
 [The operating-envelope study](docs/physical_ai/indicator-operating-envelope.md) selects among matched design schedules under multiple limits. [The motion and camera reviewer](docs/physical_ai/workcell-motion-camera-quality.md) checks local animated GLBs with independent geometry and sampled visibility gates.
+
+### Accelerated design trial and WEB receipt review
+
+[The accelerated trial](docs/physical_ai/indicator-midwall-fast-trial.md) withholds a stress-limited schedule. [The WEB receipt reviewer](docs/physical_ai/web-workcell-quality-receipt.md) binds local quality gates to declared source and output identities.

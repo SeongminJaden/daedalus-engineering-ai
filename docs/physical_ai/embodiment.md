@@ -6653,3 +6653,7 @@ commissioning of the changed sections remains unassessed.
 ### Operating envelopes
 
 [The study](indicator-operating-envelope.md) selects a design only when its exact observed execution satisfies every requested scenario. Missing executions remain unknown.
+
+### Accelerated intermediate-wall trial
+
+[The forecast](indicator-midwall-fast-trial.md) rejects the unexecuted 48-tick option at the stress governor. Actual tracking remains unknown.
