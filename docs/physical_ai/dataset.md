@@ -3362,3 +3362,8 @@ in paired synthetic replays. Task completion remains zero of two.
 [The guide-rail study](guide-rail-gate-test.md) allows two feasible 1.0 s motions
 and withholds two failed 0.5 s motions in simulation. Generalization remains
 unverified.
+
+### Guide-rail section and schedule selection
+
+[The paired selector](guide-rail-section-schedule.md) retains the 40 × 80 mm section
+at 1.0 s. The lighter section has a false allowance at the upper mark.

@@ -23609,3 +23609,14 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Guide-rail evaluation](guide-rail-gate-test.md) allows both feasible 1.0 s motions and withholds both failed 0.5 s motions. Gated completion is 2/4.
 - [Local decode](gate-scene-decode.md) compares parent and gate CPU resources and hypothetical payload. GPU fit remains unverified.
 - The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Station surface fidelity
+
+- [Surface review](gate-surface-review.md) detects a 3.995 mm sampled gate surface deviation that passed the previous bounds and topology screen. The combined screen now rejects the dented control.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Section selection and station surfaces
+
+- [Joint selection](guide-rail-section-schedule.md) retains the 40 × 80 mm arm at 1.0 s. A false allowance on the lighter arm exceeds the simulated stress cap by 300.154 Pa.
+- [Surface review](gate-surface-review.md) detects a 3.995 mm dent that passed bounds and topology checks.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

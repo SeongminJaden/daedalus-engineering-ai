@@ -2493,3 +2493,8 @@ remain unverified.
 [Serial local decode](gate-scene-decode.md) measures CPU time and process RSS
 for the parent and gate candidate. The packed payload estimate is hypothetical.
 GPU fit and service costs remain unverified.
+
+### Station surface fidelity
+
+[Local surface controls](gate-surface-review.md) detect a dent that preserves
+bounds and topology. The combined task screen now checks sampled surfaces.

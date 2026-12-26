@@ -7,6 +7,7 @@ from pathlib import Path
 from scripts import review_workcell_gate_return as gate
 from scripts import review_gate_camera_return as camera
 from scripts import review_gate_connectivity as connectivity
+from scripts import review_gate_surfaces as surfaces
 from scripts.prepare_workcell_gate_transfer import build
 
 
@@ -25,6 +26,13 @@ def measure(candidate):
     except (ValueError, KeyError, IndexError, TypeError, AttributeError, OSError, struct.error):
         result["blockers"].append("unsupported_topology")
         return result
+    try:
+        surface = surfaces.measure(candidate)
+    except (ValueError, KeyError, IndexError, TypeError, AttributeError, OSError, struct.error):
+        result["blockers"].append("unsupported_surface")
+        return result
+    if surface["changed_nodes"]:
+        result["blockers"].append("sampled_station_surface")
     if topology["missing_nodes"] or topology["changed_nodes"]:
         result["blockers"].append("station_topology")
     if motion["max_local_bounds_error_mm"] > camera.BOUNDS_SCREEN_MM:
@@ -40,7 +48,10 @@ def measure(candidate):
                                  minimum_axis_gap_mm=worst["output_axis_gap_mm"], time_s=worst["time_s"]),
                   visibility=dict(view="raised", samples=len(visible),
                                   newly_occluded=sum(r["newly_occluded"] for r in visible)),
-                  topology=dict(missing=topology["missing_nodes"], changed=topology["changed_nodes"]))
+                  topology=dict(missing=topology["missing_nodes"], changed=topology["changed_nodes"]),
+                  surface=dict(tolerance_mm=surface["tolerance_mm"], changed=surface["changed_nodes"],
+                               max_sampled_mm=max(max(r["source_to_output_mm"],r["output_to_source_mm"])
+                                                  for r in surface["nodes"].values())))
     return result
 
 
@@ -60,7 +71,7 @@ def review_app(bundle, receipt, cloud, candidate, plan_as_of):
 def controls():
     return dict(schema="daedalus.gate_task_controls.v1", synthetic=True,
                 identity=measure(build("synchronized")), delayed=measure(build("late")),
-                open_gate=measure(connectivity.damaged_control()))
+                open_gate=measure(connectivity.damaged_control()), dented_gate=measure(surfaces.dented_control()))
 
 
 if __name__ == "__main__":

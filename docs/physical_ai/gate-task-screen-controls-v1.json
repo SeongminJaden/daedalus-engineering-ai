@@ -22,6 +22,11 @@
     "topology": {
       "missing": [],
       "changed": []
+    },
+    "surface": {
+      "tolerance_mm": 0.1,
+      "changed": [],
+      "max_sampled_mm": 8.777083671441753e-14
     }
   },
   "delayed": {
@@ -48,6 +53,11 @@
     "topology": {
       "missing": [],
       "changed": []
+    },
+    "surface": {
+      "tolerance_mm": 0.1,
+      "changed": [],
+      "max_sampled_mm": 8.777083671441753e-14
     }
   },
   "open_gate": {
@@ -56,6 +66,7 @@
     "output_sha256": "df2a1579b9b5022e57604c5d0035aa011088a6e351ad3aa8e48f943174cde8e5",
     "status": "screen_failed",
     "blockers": [
+      "sampled_station_surface",
       "station_topology"
     ],
     "scope": "Local sampled gate task screen. No continuous collision, rendered visibility, mesh contact, physical safety or service authenticity is established.",
@@ -75,6 +86,45 @@
       "changed": [
         "transfer-gate"
       ]
+    },
+    "surface": {
+      "tolerance_mm": 0.1,
+      "changed": [
+        "transfer-gate"
+      ],
+      "max_sampled_mm": 16.00000075995922
+    }
+  },
+  "dented_gate": {
+    "schema": "daedalus.gate_task_screen.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "3fb3c4d28474391e259224223007f0f53af8ae8b5151fce2495c81398b191537",
+    "status": "screen_failed",
+    "blockers": [
+      "sampled_station_surface"
+    ],
+    "scope": "Local sampled gate task screen. No continuous collision, rendered visibility, mesh contact, physical safety or service authenticity is established.",
+    "clearance": {
+      "samples": 201,
+      "overlapping": 0,
+      "minimum_axis_gap_mm": 92.0000005140901,
+      "time_s": 0.32
+    },
+    "visibility": {
+      "view": "raised",
+      "samples": 5,
+      "newly_occluded": 0
+    },
+    "topology": {
+      "missing": [],
+      "changed": []
+    },
+    "surface": {
+      "tolerance_mm": 0.1,
+      "changed": [
+        "transfer-gate"
+      ],
+      "max_sampled_mm": 3.9950095445682603
     }
   }
 }

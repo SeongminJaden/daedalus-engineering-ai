@@ -16,8 +16,13 @@ def test_distinct_failure_mechanisms(controls):
     assert set(delayed["blockers"]) == {"sampled_gate_overlap", "raised_view_new_occlusion"}
     assert delayed["clearance"]["overlapping"] == 13
     damaged = controls["open_gate"]
-    assert damaged["blockers"] == ["station_topology"]
+    assert set(damaged["blockers"]) == {"station_topology", "sampled_station_surface"}
     assert damaged["topology"]["changed"] == ["transfer-gate"]
+    dented = controls["dented_gate"]
+    assert dented["blockers"] == ["sampled_station_surface"]
+    assert dented["topology"]["changed"] == []
+    assert dented["surface"]["changed"] == ["transfer-gate"]
+    assert dented["surface"]["max_sampled_mm"] > 3
 
 
 def test_binding_fails_before_measurement(monkeypatch):
