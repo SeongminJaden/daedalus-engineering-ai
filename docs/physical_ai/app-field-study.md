@@ -2280,3 +2280,12 @@ rendered detection evidence.
 ```sh
 .venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --camera
 ```
+
+### Position precision control
+
+The [local rounding study](complex-bushing-quantization-v1.json) supplies
+source-relative precision controls for future paired review. At 12 bits,
+the high-detail source changes sampled ellipse signs in the synthetic
+rounding model. No APP codec, GPU performance or actual compression ratio
+was measured. Use `--ellipse` on verified returns for the corresponding
+source-relative check.

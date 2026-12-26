@@ -23223,3 +23223,16 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   Guide unchanged, organizer search empty and WEB signed out. No upload,
   debit, cloud action or APP run occurred. Live balance and APP approval
   remain unverified.
+
+## 2026-12-26 KST — Key-tray dataset and quantization control
+
+- [Paired dataset](key-tray-dataset.md) reconstructs the primary 4.1 mm
+  choice from three executed mark traces. The blocked 4.0 mm suffix remains
+  unmeasured. Historical full-route choice is null. SHA-256
+  `c01eacc620fd3190afa686964e356ae3b202821348d64d3bdd5cd9be42be9159`.
+- [Synthetic quantization](complex-bushing-quantization-v1.json) changes 864
+  sampled ellipse signs on 002 at 12 bits and none on 001. Neither source
+  changes a sampled sign at 14 or 16 bits. No service output was measured.
+- Six focused tests passed. The guide was accessible and the refreshed
+  organizer search had no matches. WEB remains signed out. APP approval
+  and live balance remain unverified. No upload, debit or cloud action occurred.

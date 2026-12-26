@@ -1,0 +1,1038 @@
+{
+  "schema": "daedalus.complex_bushing_quantization.v1",
+  "cases": [
+    {
+      "source": "complex-workcell-001.glb",
+      "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "bits_per_axis": 10,
+      "candidate_sha256": "c8a1b2586837eb2ac2e4c8b9686c662ba703afb8aae65be20216933ff661fca2",
+      "maximum_vertex_shift_um": 38.63415645721769,
+      "unresolved_sections": 0,
+      "summaries": [
+        {
+          "tilt_deg": 0.0,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 31.10732939554106
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 31.10735584243782
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 31.108301935409145
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 31.10735584243782
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 31.108301935409145
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.108141712048525
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.10872985254663
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.108141712048525
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.10872985254663
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.109070466864633
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.10858549103951
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.109070466864633
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.10858549103951
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.1124784176664
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.104917776665978
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.1124784176664
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 31.104917776665978
+        }
+      ]
+    },
+    {
+      "source": "complex-workcell-001.glb",
+      "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "bits_per_axis": 12,
+      "candidate_sha256": "2cdc27e79794a4456169677757001f80ad67984955ffce7d0ff99f6a8c114e6a",
+      "maximum_vertex_shift_um": 9.356600369418475,
+      "unresolved_sections": 0,
+      "summaries": [
+        {
+          "tilt_deg": 0.0,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9614942288359156
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.965018372070096
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.957968957972497
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.965018372070096
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.957968957972497
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9665689949796867
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.956417838961487
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9665689949796867
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.956417838961487
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9684015492321265
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9545846984436306
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9684015492321265
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9545846984436306
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9753551755891383
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9473931484960687
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9753551755891383
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 2.9473931484960687
+        }
+      ]
+    },
+    {
+      "source": "complex-workcell-001.glb",
+      "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "bits_per_axis": 14,
+      "candidate_sha256": "33bb25a7c5dcf6779664c382756de030c2200b15f308a06d4cdd7d2a993857c8",
+      "maximum_vertex_shift_um": 2.5252962308305333,
+      "unresolved_sections": 0,
+      "summaries": [
+        {
+          "tilt_deg": 0.0,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9304440558074276
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9305177941110898
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9303699632506905
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9305177941110898
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9303699632506905
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9305502389946732
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.930337362561179
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9305502389946732
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.930337362561179
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9305885829667702
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9302988344984939
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9305885829667702
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9302988344984939
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9307390094991099
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9301476861702653
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9307390094991099
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.9301476861702653
+        }
+      ]
+    },
+    {
+      "source": "complex-workcell-001.glb",
+      "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "bits_per_axis": 16,
+      "candidate_sha256": "25c05643ff9acdcc4e0f77f2bf4a0645aff844d3010f8f3ac0f48f9934748313",
+      "maximum_vertex_shift_um": 0.6610474888330351,
+      "unresolved_sections": 0,
+      "summaries": [
+        {
+          "tilt_deg": 0.0,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.28524695453585736
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.28606012238314804
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.28443367738363534
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.28606012238314804
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.28443367738363534
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.28657549563243734
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.28407583526138325
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.28657549563243734
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.28407583526138325
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.2884389783668766
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.2830028493511918
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.2884389783668766
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.2830028493511918
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.2955139393606707
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.27569207187300293
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.2955139393606707
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.27569207187300293
+        }
+      ]
+    },
+    {
+      "source": "complex-workcell-002.glb",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "bits_per_axis": 10,
+      "candidate_sha256": "dfb9179a135185c0876e538365fe25de409da230f43955621976c41c5f78e1df",
+      "maximum_vertex_shift_um": 38.63415645721769,
+      "unresolved_sections": 0,
+      "summaries": [
+        {
+          "tilt_deg": 0.0,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 34.24044309041294
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 34.24186079052996
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 34.239012351984165
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 34.24186079052996
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 34.239012351984165
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 34.242484578360376
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 34.238382826966976
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 34.242484578360376
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 180,
+          "maximum_metric_delta_um": 34.238382826966976
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 34.243221781984914
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 34.23763884277328
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 34.243221781984914
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 34.23763884277328
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 34.24438694715065
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 34.23472013467169
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 34.24438694715065
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 108,
+          "maximum_metric_delta_um": 34.23472013467169
+        }
+      ]
+    },
+    {
+      "source": "complex-workcell-002.glb",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "bits_per_axis": 12,
+      "candidate_sha256": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+      "maximum_vertex_shift_um": 9.531899056412842,
+      "unresolved_sections": 0,
+      "summaries": [
+        {
+          "tilt_deg": 0.0,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 7.241301578805178
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.241738060298486
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.240862339667059
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.241738060298486
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.240862339667059
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.2419301120271715
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.240669074351851
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.2419301120271715
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.240669074351851
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 7.242157082143487
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 7.240440669813513
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 7.242157082143487
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 7.240440669813513
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.242968624176713
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.2395446204433895
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.242968624176713
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 72,
+          "maximum_metric_delta_um": 7.2395446204433895
+        }
+      ]
+    },
+    {
+      "source": "complex-workcell-002.glb",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "bits_per_axis": 14,
+      "candidate_sha256": "a84023d185b47f32ee60dcf6f30b23c100b379afff1b48cc0e4390b8ff88ccd1",
+      "maximum_vertex_shift_um": 2.5252962308305333,
+      "unresolved_sections": 0,
+      "summaries": [
+        {
+          "tilt_deg": 0.0,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.6010015798859065
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.6037696979071647
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.59823285182312
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.6037696979071647
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.59823285182312
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.6049876695890113
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.5970146114499535
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.6049876695890113
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.5970146114499535
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.6064270904735807
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.595574872809145
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.6064270904735807
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.595574872809145
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.6077062606131847
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.5899266671750425
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.6077062606131847
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 1.5899266671750425
+        }
+      ]
+    },
+    {
+      "source": "complex-workcell-002.glb",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "bits_per_axis": 16,
+      "candidate_sha256": "dd072bae180bf55a44d0b5cafab7531dae4c5f5fdaff85a611a4fb564154a63f",
+      "maximum_vertex_shift_um": 0.6610474888330351,
+      "unresolved_sections": 0,
+      "summaries": [
+        {
+          "tilt_deg": 0.0,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.3663828681832477
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.3696259545885745
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.36313964251605313
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.3696259545885745
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.36313964251605313
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.37105291255875983
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.36171262343502875
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.37105291255875983
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.36171262343502875
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.3727393173853102
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.36002614650296394
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.3727393173853102
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.36002614650296394
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 0.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.3792763347155308
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 90.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.3534099694904569
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 180.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.3792763347155308
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 270.0,
+          "unresolved": 0,
+          "changed_sign": 0,
+          "maximum_metric_delta_um": 0.3534099694904569
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic per-accessor uniform position rounding on bushings only. GLB positions remain float32. This is not a codec, compression ratio, WEB result or APP result. Ellipse signs are sampled, not continuous contact."
+}

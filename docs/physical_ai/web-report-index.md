@@ -1758,3 +1758,16 @@ opaque rays do not establish rendered image quality or detector performance.
 .venv/bin/python -m scripts.compare_complex_camera_pair
 .venv/bin/python -m scripts.compare_complex_camera_pair SOURCE_NAME RETURN.glb
 ```
+
+### Bushing position quantization control
+
+The [synthetic rounding study](complex-bushing-quantization-v1.json) applies
+uniform per-accessor position rounding to the 36 bushings in each source.
+At 12 bits per axis, 001 has no changed sampled ellipse signs, while 002 has
+864 across the registered angles, directions and planes. At 14 and 16 bits
+neither source changes a sampled sign. Counts include repeated conditions
+and are not counts of unique physical collisions.
+
+The GLBs retain float32 positions. This control measures rounding effects,
+not compression ratio or WEB output. The same limitation applies to APP.
+Reproduce with `.venv/bin/python -m scripts.screen_complex_bushing_quantization`.

@@ -3101,3 +3101,7 @@ The [key-tray study](docs/physical_ai/key-tray-transfer.md) passes the selected 
 ### Paired key-tray evaluation
 
 The [4.0 mm comparator](docs/physical_ai/key-tray-paired.md) reaches the first mark but exceeds the stress cap. The 4.1 mm arm passes the primary mark and exploratory continuation in simulation.
+
+### Paired key-tray dataset
+
+The [evaluation export](docs/physical_ai/key-tray-dataset.md) reconstructs the first-mark choice and retains the blocked comparator suffix. The full-route historical choice remains null.
