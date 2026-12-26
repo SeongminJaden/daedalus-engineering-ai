@@ -2640,3 +2640,7 @@ obtained and no category grants automatic approval.
 The [APP return reviewer](app-workcell-quality-return.md) gates local motion, geometry and camera analysis on declared cloud-session closure. No APP run or cloud action occurred.
 
 The official [download page](https://greneta.ai/download), reviewed 27 December 2026 KST, lists Ubuntu 24.04 LTS and 1 TB workspace. Its detailed minimum is 12 cores, 64 GB RAM, 16 GB VRAM and driver 570.26 or later. Recommended specifications list 16 cores, 128 GB RAM, 32 GB VRAM and R580 LTS or later. Host approval is required. The page warns that quitting deletes unfinished jobs and signing out is required before switching PCs. No installation or host changes were performed.
+
+### Optional bushing witness
+
+[The local APP reviewer](workcell-bushing-witness.md) can measure a bushing sign-change witness after declared closed-session binding. No cloud resource or APP run was used.

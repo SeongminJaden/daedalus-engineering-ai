@@ -18,7 +18,20 @@ def test_unbound_cloud_never_runs_quality(monkeypatch):
     def forbidden(*args, **kwargs):
         raise AssertionError("Quality ran without bound cloud evidence")
     monkeypatch.setattr(study, "audit", forbidden)
-    result = study.review(b, r, cloud + b" ", candidate, NOW)
+    result = study.review(b, r, cloud + b" ", candidate, NOW, bushing_witness=True)
     assert result["status"] == "review_required"
     assert result["blockers"] == ["cloud_receipt_hash_mismatch"]
     assert result["quality"] is None
+
+
+def test_closed_quantized_control_retains_bushing_witness():
+    from scripts.prepare_complex_workcell_motion import build
+    from scripts.screen_complex_bushing_quantization import quantize
+    b, r, cloud, _ = fixture()
+    source, _ = build()
+    candidate, _ = quantize(source, 12)
+    r["output_sha256"] = study.sha(candidate)
+    result = study.review(b, r, cloud, candidate, NOW, bushing_witness=True)
+    assert result["status"] == "declared_bound"
+    assert result["quality"]["gates"]["geometry"] is False
+    assert result["bushing_witness"]["changed_sign_samples"] == 864

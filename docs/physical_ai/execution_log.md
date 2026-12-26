@@ -23844,3 +23844,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The connector selector](connector-dual-source.md) selects the supervisor with one teacher site per drive. The archived 150 g transfer passes 6/6 synthetic drive–site cases, including two teacher fallbacks.
 - [The APP reviewer](app-workcell-quality-return.md) checks declared closed-session binding before local quality gates. The official download requirements were reviewed. No APP execution or cloud action occurred.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload or debit occurred.
+
+## 2026-12-27 KST — Evaluation lineage and bushing witnesses
+
+- [The split audit](grouped-lineage-split.md) finds four fixture-disjoint folds across 12 episodes. Shared drive releases prevent any commissioning-independent fold.
+- [The workcell witness](workcell-bushing-witness.md) localizes 864 sampled sign changes in a synthetic 12-bit control. WEB and APP receipt review remain separate.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

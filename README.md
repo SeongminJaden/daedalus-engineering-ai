@@ -3412,3 +3412,7 @@ intervals do not bound the changed-plant simulations.
 ### Connector drive selection and APP return review
 
 [The dual-drive selector](docs/physical_ai/connector-dual-source.md) seals a command mode before payload transfer. [The APP quality reviewer](docs/physical_ai/app-workcell-quality-return.md) checks declared closed-session evidence before local quality evaluation.
+
+### Grouped evaluation and clearance witnesses
+
+[The split auditor](docs/physical_ai/grouped-lineage-split.md) exposes shared commissioning releases across evaluation folds. [The workcell witness](docs/physical_ai/workcell-bushing-witness.md) localizes sampled clearance changes in declared returns.

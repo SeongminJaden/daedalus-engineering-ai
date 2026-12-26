@@ -1899,3 +1899,7 @@ commissioning of the changed sections remains unassessed.
 ### Drive and command selection
 
 [The dual-drive study](connector-dual-source.md) requires a common command mode across both configurations and scores the sealed choice at a different payload.
+
+### Commissioning independence
+
+[The grouped evaluation](grouped-lineage-split.md) shows that the existing task-disjoint folds share both drive releases. Fresh independent commissioning is needed for the stricter evaluation.

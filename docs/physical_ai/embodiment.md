@@ -6665,3 +6665,7 @@ commissioning of the changed sections remains unassessed.
 ### Dual-drive connector selection
 
 [The selector](connector-dual-source.md) transfers one sealed command mode across two independently commissioned drive configurations.
+
+### Evaluation lineage
+
+[The grouped split audit](grouped-lineage-split.md) distinguishes fixture-disjoint evaluation from independent commissioning.

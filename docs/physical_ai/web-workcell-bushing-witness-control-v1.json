@@ -1,0 +1,27 @@
+{
+  "synthetic": true,
+  "review": {
+    "schema": "daedalus.web_workcell_bushing_witness.v1",
+    "track": "WEB",
+    "run_id": "synthetic-quality-control",
+    "build": "synthetic control",
+    "settings_sha256": "860d7863eec2d24ea2c99049cf043d1f8a60cbb33fa03edb53d186e5bde4e556",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "output_sha256": "8e46ad5c177ce00e1424ed9c607a89e5f6645916c733321ffbaa7a2ad435da41",
+    "static_source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "static_output_sha256": "18247f95bdda03af2106fdcdfe334a4cd3831ccb6f6de3bf1787871b6fef2bff",
+    "changed_sign_samples": 864,
+    "unresolved_samples": 0,
+    "affected_nodes": 36,
+    "witness": {
+      "node": "bushing-0-0",
+      "fraction": 0.1,
+      "tilt_deg": 0.05,
+      "azimuth_deg": 90.0,
+      "source_metric_um": 5.49288510269183,
+      "candidate_metric_um": -0.6074453627550463
+    },
+    "scope": "Sampled affine clearance signs on static bushings. A sign change does not establish physical contact or service provenance.",
+    "service_provenance_verified": false
+  }
+}

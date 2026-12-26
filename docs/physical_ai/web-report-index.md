@@ -2326,3 +2326,7 @@ obtained and no category grants automatic approval.
 ### Motion issue drafting
 
 [The draft generator](web-workcell-motion-issue-draft.md) groups motion findings by observed status. Its synthetic control is not a service issue.
+
+### Sampled bushing witness
+
+[The local reviewer](workcell-bushing-witness.md) binds a sampled sign-change witness to declared WEB receipt identities. The control is synthetic.

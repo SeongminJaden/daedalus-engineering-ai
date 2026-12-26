@@ -3513,3 +3513,7 @@ commissioning of the changed sections remains unassessed.
 ### Dual-drive paired evidence
 
 [The connector archive](connector-dual-source.md) retains drive-specific releases, shared trace identities and teacher fallback counts. Keep the reused fixture grouped across splits.
+
+### Cross-export split audit
+
+[The auditor](grouped-lineage-split.md) retains source roles and shared traces. Four fixture-disjoint folds exist, but no commissioning-independent fold exists in the archive. Training remains prohibited.
