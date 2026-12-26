@@ -1895,3 +1895,17 @@ is checked separately from texture contents.
 .venv/bin/python -m scripts.compare_complex_pbr_factors
 .venv/bin/python -m scripts.compare_complex_pbr_factors complex-workcell-001.glb RETURN.glb
 ```
+
+### Integrated workcell precision tradeoff
+
+The [local tradeoff](complex-workcell-precision-tradeoff-v1.json) compares
+12-bit and 14-bit synthetic position rounding on source 002. At the declared
+2 µm affine metric and 0.05 mm camera-depth bounds, 12 bits fails with 864
+sign changes, 7.243 µm metric error and 0.06410 mm depth error. 14 bits
+passes with zero sign changes, 1.608 µm and 0.01251 mm. Bushing topology
+is unchanged in both. This is a local control, not a WEB result or codec
+measurement. No new upload is justified without verified pricing and balance.
+
+```sh
+.venv/bin/python -m scripts.screen_workcell_precision_tradeoff
+```

@@ -1613,3 +1613,7 @@ The [mounting screen](probe-fixture-mounts.md) preserves both seat orientations 
 ### Mass-matched forearm redesign
 
 The [section comparison](probe-forearm-redesign.md) retains the frozen command and compares static stress and stock overlap for two equal-mass sections.
+
+### Probe base translation
+
+The [base translation comparison](probe-base-translation.md) preserves the world target and tests three mounts. No mount passes both static seat screens.

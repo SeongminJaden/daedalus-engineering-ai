@@ -3131,3 +3131,5 @@ The [probe-seat seed search](docs/physical_ai/probe-seat-seed-search.md) records
 The [fixture mounting screen](docs/physical_ai/probe-fixture-mounts.md) compares two alternative seat frames under static stress and stock constraints.
 
 The [mass-matched forearm study](docs/physical_ai/probe-forearm-redesign.md) compares stress and stock overlap at fixed oriented probe poses.
+
+The [probe base translation study](docs/physical_ai/probe-base-translation.md) compares fixed-world targets across three mounts. No tested mount passes both static seat screens.

@@ -1,0 +1,36 @@
+{
+  "schema": "daedalus.workcell_precision_tradeoff.v1",
+  "source": "complex-workcell-002.glb",
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "archived_control_sha256": "df4393261b66961c9e37b830c5ccf6ccbd1af78fee882347e80bbc271831c26c",
+  "precision_report_sha256": "4472b784a02b4c5f5f8db87bb17a2a9d2c54db92c9dbd258e213b38b3b98bb5d",
+  "candidate_sha256": "a84023d185b47f32ee60dcf6f30b23c100b379afff1b48cc0e4390b8ff88ccd1",
+  "caps": {
+    "max_metric_delta_um": 2.0,
+    "max_camera_depth_error_mm": 0.05
+  },
+  "scores": {
+    "12": {
+      "status": "fail",
+      "failures": [
+        "ellipse_sign",
+        "ellipse_metric",
+        "camera_depth"
+      ],
+      "max_camera_depth_error_mm": 0.06409775190775735,
+      "max_metric_delta_um": 7.242968624176713,
+      "changed_ellipse_signs": 864,
+      "changed_bushing_topology_count": 0
+    },
+    "14": {
+      "status": "pass",
+      "failures": [],
+      "max_camera_depth_error_mm": 0.012511570092618718,
+      "max_metric_delta_um": 1.6077062606131847,
+      "changed_ellipse_signs": 0,
+      "changed_bushing_topology_count": 0
+    }
+  },
+  "selected_bits": 14,
+  "scope": "Synthetic position rounding with sampled geometry and camera checks. No codec, service result or continuous contact is measured."
+}

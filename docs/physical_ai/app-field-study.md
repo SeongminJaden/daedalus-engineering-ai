@@ -2390,3 +2390,5 @@ quality, compression ratio or GPU performance.
 
 The paired local `--materials` review also compares declared metallic and
 roughness factors. It does not measure rendered appearance or APP execution.
+
+The [integrated precision control](complex-workcell-precision-tradeoff-v1.json) is synthetic and local. It establishes no APP output or performance result.

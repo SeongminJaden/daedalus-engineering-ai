@@ -23365,3 +23365,13 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Guide accessible, organizer search empty and WEB session expired.
   APP approval and live balance remain unverified. No upload, debit, cloud
   action or APP run occurred.
+
+## 2026-12-26 KST — Base translation and integrated precision
+
+- [Base translation](probe-base-translation.md) finds no mount eligible
+  at both seats. The +50 mm mount passes stress at 0° but overlaps stock.
+- [Precision tradeoff](complex-workcell-precision-tradeoff-v1.json) selects
+  14 bits over 12 on local synthetic source 002 under the declared bounds.
+- Four focused tests passed. Guide accessible, organizer search empty and
+  WEB session expired. APP approval and live balance remain unverified.
+  No upload, debit, cloud action or APP run occurred.
