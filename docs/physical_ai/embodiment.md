@@ -6454,3 +6454,7 @@ The [3.56 mm section](light-guide-intermediate.md) passes both simulated marks f
 ### Light-guide wall variation
 
 The [discrete wall study](light-guide-wall-variation.md) finds that both ±0.01 mm samples fail the route. The thinner wall exceeds entry stress and the thicker wall exceeds witness torque. Continuous tolerance remains unassessed.
+
+### Independent dowel-gauge retargeting
+
+The [paired position-IK study](dowel-gauge-retarget.md) preserves two fixed world targets and copied-command controls. Only the short arm passes both static screens. Approach and contact remain unassessed.

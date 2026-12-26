@@ -23517,3 +23517,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Wall variation](light-guide-wall-variation.md) tests two independently commissioned deviations. The thinner wall fails entry stress and the thicker wall fails witness torque.
 - [Crop resolution study](web-visibility-resolution.md) measures grid-dependent ownership. [APP memory scenario](app-workcell-memory-scenario.md) compares pinned sources under hypothetical overhead assumptions.
 - WEB session expired, organizer search empty and guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Independent dowel-gauge retargeting
+
+- [Position IK](dowel-gauge-retarget.md) reduces the nominal arm’s 20 mm copied-command errors below 0.005 mm. Its modeled mass exceeds the cap. The short arm passes both static screens.
+- [Camera receipt review](workcell-camera-receipt.md) distinguishes identity and frozen local controls in four crops. APP review requires declared closed-cloud evidence.
+- WEB session expired; organizer search returned no new messages. The tester guide was reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

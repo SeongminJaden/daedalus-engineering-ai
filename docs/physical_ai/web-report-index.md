@@ -2116,3 +2116,7 @@ centroid cap. No new WEB job was submitted.
 The [resolution study](web-visibility-resolution.md) compares frozen motion
 and a small projected target shift at three bounded grids. It records
 source ownership counts and retains the grid-dependent result.
+
+### Receipt-bound camera review
+
+The [camera review](workcell-camera-receipt.md) binds a declared return before checking source-crop ownership. Identity and frozen controls are local.

@@ -3181,3 +3181,7 @@ The [3.56 mm section](docs/physical_ai/light-guide-intermediate.md) passes both 
 ### Light-guide wall variation
 
 The [discrete wall study](docs/physical_ai/light-guide-wall-variation.md) finds that both ±0.01 mm samples fail the route. The thinner wall exceeds entry stress and the thicker wall exceeds witness torque. Continuous tolerance remains unassessed.
+
+### Independent dowel-gauge retargeting
+
+[Position IK per forearm length](docs/physical_ai/dowel-gauge-retarget.md) removes the nominal arm’s 20 mm copied-command error. The nominal arm still exceeds the modeled mass cap.

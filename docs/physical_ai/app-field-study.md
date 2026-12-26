@@ -2433,3 +2433,7 @@ each bound return against its own source and preserves unresolved sections.
 
 The [memory scenario](app-workcell-memory-scenario.md) compares pinned
 payloads under explicit overhead assumptions. It does not verify GPU fit.
+
+### Receipt-bound camera review
+
+The [camera review](workcell-camera-receipt.md) requires declared closed-cloud evidence before comparing an APP return. No APP run was performed.
