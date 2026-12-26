@@ -23850,3 +23850,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The split audit](grouped-lineage-split.md) finds four fixture-disjoint folds across 12 episodes. Shared drive releases prevent any commissioning-independent fold.
 - [The workcell witness](workcell-bushing-witness.md) localizes 864 sampled sign changes in a synthetic 12-bit control. WEB and APP receipt review remain separate.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Alternate reset and packed workcell
+
+- [The paired reset trial](independent-reset-pair.md) passes both 150 g simulated indicator tasks from separately commissioned releases. The task goal is reused.
+- [The packed workcell](workcell-bushing-packing.md) saves 882,036 bytes with a required glTF extension. Local decoded motion, geometry and camera gates pass. Service compatibility is unverified.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

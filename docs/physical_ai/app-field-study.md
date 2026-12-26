@@ -2644,3 +2644,7 @@ The official [download page](https://greneta.ai/download), reviewed 27 December 
 ### Optional bushing witness
 
 [The local APP reviewer](workcell-bushing-witness.md) can measure a bushing sign-change witness after declared closed-session binding. No cloud resource or APP run was used.
+
+### Packed workcell input control
+
+[The local packing audit](workcell-bushing-packing.md) measures a smaller synthetic input. Required-extension support, runtime GPU memory and APP eligibility remain unverified. No cloud resource or APP run was used.

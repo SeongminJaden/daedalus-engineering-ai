@@ -6669,3 +6669,7 @@ commissioning of the changed sections remains unassessed.
 ### Evaluation lineage
 
 [The grouped split audit](grouped-lineage-split.md) distinguishes fixture-disjoint evaluation from independent commissioning.
+
+### Alternate commissioning reset
+
+[The paired trial](independent-reset-pair.md) carries each design's achieved release into the reused indicator task after a fixed base-yaw offset.

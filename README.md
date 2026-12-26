@@ -3416,3 +3416,11 @@ intervals do not bound the changed-plant simulations.
 ### Grouped evaluation and clearance witnesses
 
 [The split auditor](docs/physical_ai/grouped-lineage-split.md) exposes shared commissioning releases across evaluation folds. [The workcell witness](docs/physical_ai/workcell-bushing-witness.md) localizes sampled clearance changes in declared returns.
+
+### Packed workcell positions
+
+[The local encoder](docs/physical_ai/workcell-bushing-packing.md) reduces the animated synthetic GLB by 882,036 bytes using a required glTF extension. Local decoded quality gates pass. Service compatibility remains unverified.
+
+### Alternate reset and packed workcell
+
+[The paired reset trial](docs/physical_ai/independent-reset-pair.md) commissions both designs from an alternate folded state. [The workcell encoder](docs/physical_ai/workcell-bushing-packing.md) measures an actual packed GLB and local decoded quality.

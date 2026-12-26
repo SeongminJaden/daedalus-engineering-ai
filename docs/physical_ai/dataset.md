@@ -3517,3 +3517,7 @@ commissioning of the changed sections remains unassessed.
 ### Cross-export split audit
 
 [The auditor](grouped-lineage-split.md) retains source roles and shared traces. Four fixture-disjoint folds exist, but no commissioning-independent fold exists in the archive. Training remains prohibited.
+
+### Paired reset evidence
+
+[The trace archive](independent-reset-pair.md) retains distinct commissioning and release hashes for both designs. Keep this reused goal grouped with its source task.

@@ -1903,3 +1903,7 @@ commissioning of the changed sections remains unassessed.
 ### Commissioning independence
 
 [The grouped evaluation](grouped-lineage-split.md) shows that the existing task-disjoint folds share both drive releases. Fresh independent commissioning is needed for the stricter evaluation.
+
+### Alternate reset comparison
+
+[The paired simulation](independent-reset-pair.md) passes both arms from the alternate reset. Fixture-independent generalization remains untested.

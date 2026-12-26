@@ -2330,3 +2330,7 @@ obtained and no category grants automatic approval.
 ### Sampled bushing witness
 
 [The local reviewer](workcell-bushing-witness.md) binds a sampled sign-change witness to declared WEB receipt identities. The control is synthetic.
+
+### Packed workcell candidate
+
+[The local packing audit](workcell-bushing-packing.md) tests an unsubmitted 16-bit position encoding against motion, bushing and sampled camera gates. The required extension needs service compatibility verification.
