@@ -1942,3 +1942,20 @@ includes the checksum and excludes network and service processing.
 ```sh
 .venv/bin/python -m scripts.benchmark_workcell_position_storage --repeats 3
 ```
+
+### Camera exposure on the animated workcell
+
+The [local exposure screen](complex-workcell-camera-exposure-v1.json)
+integrates projected pin centers over a 180° shutter at 30 and 60 fps.
+Across five prescribed frame centers, maximum RMS spread is 0.356 px at
+30 fps and 0.178 px at 60 fps. Exposure crossing a motion breakpoint shifts
+the centroid by up to 0.156 px and 0.078 px respectively. The frozen
+control is stationary to numerical precision.
+
+The calculation uses eight-point quadrature on each linear segment.
+It omits occlusion, rasterization, sensor response and physical camera
+behavior. It provides no new WEB result or service issue.
+
+```sh
+.venv/bin/python -m scripts.screen_workcell_camera_exposure
+```

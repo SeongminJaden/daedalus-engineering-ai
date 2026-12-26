@@ -3137,3 +3137,5 @@ The [probe base translation study](docs/physical_ai/probe-base-translation.md) c
 The [paired mount and section study](docs/physical_ai/probe-mount-section-pair.md) compares equal-mass rectangular and square forearms at two mounts. No option passes both static seats.
 
 The [key-tray payload step](docs/physical_ai/key-tray-payload-step.md) tests a 225 g load on two 200 g commissioned designs. Both track the first goal but fail torque and stress selection gates.
+
+The [loaded retiming study](docs/physical_ai/key-tray-payload-retime.md) finds separate torque and stress failures at 225 g despite improved final tracking.

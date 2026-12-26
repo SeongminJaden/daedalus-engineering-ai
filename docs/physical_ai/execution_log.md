@@ -23399,3 +23399,15 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Focused regressions pass. WEB and desktop guides reviewed. Organizer
   search empty and WEB session expired. APP approval and live balance
   remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Loaded retiming and camera exposure
+
+- [32-tick key-tray replay](key-tray-payload-retime.md) improves final
+  tracking but does not satisfy all torque and stress gates at 225 g.
+  Both walls miss the original deadline.
+- [Camera exposure](complex-workcell-camera-exposure-v1.json) estimates
+  projected center spread over a 180° shutter. It does not measure
+  rendered images or service output.
+- WEB and desktop guides reviewed. Organizer search empty, WEB session
+  expired, APP approval and live balance unverified. No upload, debit,
+  cloud action or APP run occurred.

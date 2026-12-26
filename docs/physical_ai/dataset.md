@@ -3238,3 +3238,7 @@ The [crossed comparison](probe-mount-section-pair.md) retains equal mass and fix
 ### Key-tray payload step
 
 The [paired payload replay](key-tray-payload-step.md) preserves the 200 g release and frozen command. At 225 g both walls track the first goal but fail torque and stress selection gates.
+
+### Loaded key-tray retiming
+
+The [32-tick replay](key-tray-payload-retime.md) separates torque and stress limits at 225 g. Neither wall passes all gates.

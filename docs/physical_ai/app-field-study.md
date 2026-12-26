@@ -2398,3 +2398,7 @@ The [packed-position experiment](complex-workcell-packed-positions-v1.json) meas
 The [position cost benchmark](complex-workcell-position-cost-v1.json)
 measures local CPU packing and lossless compression only. It provides no
 desktop GPU timing or optimizer result.
+
+The [camera exposure screen](complex-workcell-camera-exposure-v1.json)
+is a local projection of the synthetic animated workcell. It does not
+establish APP playback, rendered blur or GPU performance.
