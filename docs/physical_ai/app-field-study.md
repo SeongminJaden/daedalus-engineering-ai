@@ -2027,3 +2027,12 @@ The [lifted-jaw control](app-stereo-gripper-visibility-controls-v1.json) reduces
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_stereo_gripper_visibility
 ```
+
+
+### Camera layouts under jaw displacement
+
+The [layout comparison](app-occlusion-stereo-plan-v1.json) evaluates front, rear and elevated rigs with nominal and 20 mm lifted jaws. The front rig retains six of nine top landmarks when lifted and reaches 1.016 mm maximum center error. The elevated rig retains nine with 1.236 mm maximum error. All three pass the illustrative 2 mm and 0.1° limits. The front rig minimizes worst center error. These are synthetic visibility and rigid-fit results, with no measured detector or APP output.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plan_app_occlusion_robust_stereo
+```

@@ -1,0 +1,370 @@
+{
+  "schema": "daedalus.web_bank_motion_topology.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "topology_reference_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "candidate_sha256": "0e3a7118b2d5f660a1ae3fdad76e660f7c380c87dc0ab7859da41b0946a2f4c0",
+  "source_nodes": 147,
+  "candidate_nodes": 147,
+  "changed_nodes": {
+    "bushing-2-6": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-2-7": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-2-8": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-3-0": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-3-1": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-3-2": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-3-3": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-3-4": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-3-5": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-3-6": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-3-7": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "bushing-3-8": {
+      "source": {
+        "triangles": 12288,
+        "welded_used_vertices": 6144,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    }
+  },
+  "connectivity_pass": true,
+  "pin_pair": {
+    "schema": "daedalus.web_pin_pair_sweep.v1",
+    "status": "bounded",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "0e3a7118b2d5f660a1ae3fdad76e660f7c380c87dc0ab7859da41b0946a2f4c0",
+    "nodes": [
+      "pin-00-0",
+      "pin-01-0"
+    ],
+    "intervals": [
+      {
+        "start_s": 0.0,
+        "end_s": 0.0625,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 37.99999970942736,
+        "end_gap_mm": 38.65384898916206,
+        "lower_bound_mm": 34.57692343311374
+      },
+      {
+        "start_s": 0.0625,
+        "end_s": 0.125,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 38.65384898916206,
+        "end_gap_mm": 40.20838525023141,
+        "lower_bound_mm": 35.68111620351577
+      },
+      {
+        "start_s": 0.125,
+        "end_s": 0.1875,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 40.20838525023141,
+        "end_gap_mm": 42.907109191023544,
+        "lower_bound_mm": 37.80774630444651
+      },
+      {
+        "start_s": 0.1875,
+        "end_s": 0.25,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 42.907109191023544,
+        "end_gap_mm": 46.31166449378271,
+        "lower_bound_mm": 40.85938592622216
+      },
+      {
+        "start_s": 0.25,
+        "end_s": 0.3125,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 46.31166449378271,
+        "end_gap_mm": 42.907109191023544,
+        "lower_bound_mm": 40.85938592622216
+      },
+      {
+        "start_s": 0.3125,
+        "end_s": 0.375,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 42.907109191023544,
+        "end_gap_mm": 40.20838525023141,
+        "lower_bound_mm": 37.80774630444651
+      },
+      {
+        "start_s": 0.375,
+        "end_s": 0.4375,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 40.20838525023141,
+        "end_gap_mm": 38.65384898916206,
+        "lower_bound_mm": 35.68111620351577
+      },
+      {
+        "start_s": 0.4375,
+        "end_s": 0.5,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 38.65384898916206,
+        "end_gap_mm": 37.99999970942736,
+        "lower_bound_mm": 34.57692343311374
+      },
+      {
+        "start_s": 0.5,
+        "end_s": 0.5625,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 37.99999970942736,
+        "end_gap_mm": 38.65384937640259,
+        "lower_bound_mm": 34.57692362673401
+      },
+      {
+        "start_s": 0.5625,
+        "end_s": 0.625,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 38.65384937640259,
+        "end_gap_mm": 40.20838525023141,
+        "lower_bound_mm": 35.68111639713604
+      },
+      {
+        "start_s": 0.625,
+        "end_s": 0.6875,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 40.20838525023141,
+        "end_gap_mm": 42.907109191023544,
+        "lower_bound_mm": 37.80774630444651
+      },
+      {
+        "start_s": 0.6875,
+        "end_s": 0.75,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 42.907109191023544,
+        "end_gap_mm": 46.31166449378271,
+        "lower_bound_mm": 40.85938592622216
+      },
+      {
+        "start_s": 0.75,
+        "end_s": 0.8125,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 46.31166449378271,
+        "end_gap_mm": 42.907109191023544,
+        "lower_bound_mm": 40.85938592622216
+      },
+      {
+        "start_s": 0.8125,
+        "end_s": 0.875,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 42.907109191023544,
+        "end_gap_mm": 40.20838525023141,
+        "lower_bound_mm": 37.80774630444651
+      },
+      {
+        "start_s": 0.875,
+        "end_s": 0.9375,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 40.20838525023141,
+        "end_gap_mm": 38.65384937640259,
+        "lower_bound_mm": 35.68111639713604
+      },
+      {
+        "start_s": 0.9375,
+        "end_s": 1.0,
+        "relative_travel_mm": 7.499999832361937,
+        "start_gap_mm": 38.65384937640259,
+        "end_gap_mm": 37.99999970942736,
+        "lower_bound_mm": 34.57692362673401
+      }
+    ],
+    "minimum_lower_bound_mm": 34.57692343311374,
+    "scope": "Triangle-surface separation of the two named rigid pins only. Relative linear translation gives a conservative interval bound. Zero is inconclusive; solid containment, other pairs and service output remain unassessed."
+  },
+  "scope": "Welded per-node connectivity and linear moving-pin surface separation only. Static clearance is reported separately. Containment and contact are unassessed."
+}

@@ -22886,3 +22886,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [bank camera audit](web-bushing-bank-camera-v1.json) finds zero lost visible rays across 12 modified bushings. The [refined sweep](web-bushing-bank-sweep-v1.json) gives a 0.125 mm conservative pin-to-static-surface lower bound. It does not cover containment or other moving pairs.
 - The [APP visibility control](app-stereo-gripper-visibility-controls-v1.json) loses three of nine top landmarks with a 20 mm jaw lift. All other face landmarks remain unavailable in the selected camera arrangement.
 - Official guides were reviewed and the refreshed organizer search returned no matches. The WEB session remains expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Hold deadlines and bank motion
+
+- The [hold comparison](stepped-thin-hold-choice.md) fails the 3.9 mm release gate at 0.5, 1 and 2 s. Joint errors are 0.016692, 0.016741 and 0.016763 rad against 0.005 rad. No downstream marks were released. The 4 mm control passes.
+- The [WEB bank audit](web-bank-motion-topology-v1.json) preserves node identities and the changed nodes’ connectivity metrics. The moving-pin pair has a 34.577 mm conservative surface bound. The exporter checks report identity.
+- The [APP camera plan](app-occlusion-stereo-plan-v1.json) selects the front rig for lower worst-case center error. A lifted jaw leaves six landmarks and 1.016 mm maximum center error. This is synthetic planning only.
+- Official guides were reviewed and the refreshed organizer search returned no matches. The WEB session remains expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

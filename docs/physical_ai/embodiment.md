@@ -6150,3 +6150,8 @@ The [changed-plant replay](stepped-thin-plant.md) tests a 3.9 mm plant with the 
 ### Independent thin-wall commissioning
 
 The [3.9 mm commissioning replay](stepped-thin-commission.md) starts from folded rest at 150 g with the nominal 4 mm controller. The movement passes, but the hold ends with 0.016692 rad joint error against a 0.005 rad release limit. The approach and stepped mark are blocked. The earlier common-start result remains conditional.
+
+
+### Commissioning hold duration
+
+The [hold-duration comparison](stepped-thin-hold-choice.md) blocks the 3.9 mm arm at all three deadlines. The longest hold reaches 0.016763 rad against the 0.005 rad release limit. The terminal speed falls to 0.000008 rad/s. No downstream marks are released.

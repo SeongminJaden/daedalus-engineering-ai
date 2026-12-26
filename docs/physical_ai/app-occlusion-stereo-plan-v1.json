@@ -1,0 +1,138 @@
+{
+  "schema": "daedalus.app_occlusion_stereo_plan.v1",
+  "resolution": [
+    2560,
+    1440
+  ],
+  "pixel_error": 0.5,
+  "min_landmarks": 6,
+  "position_limit_mm": 2.0,
+  "rotation_limit_deg": 0.1,
+  "layouts": [
+    {
+      "layout": "front",
+      "offsets_m": [
+        [
+          -0.25,
+          -0.6,
+          0.5
+        ],
+        [
+          0.25,
+          -0.6,
+          0.5
+        ],
+        [
+          0.0,
+          -0.7,
+          0.4
+        ]
+      ],
+      "states": {
+        "nominal": {
+          "gripper_sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+          "landmark_count": 9,
+          "status": "measured",
+          "trials": 16,
+          "max_center_mm": 1.0162729464498286,
+          "max_rotation_deg": 0.04037176727361478,
+          "max_heldout_px": 0.7780075611228878
+        },
+        "lifted": {
+          "gripper_sha256": "d58aee6ab91341ded27d0284f71ce532872c9a0468bc9e63f0f0cecd53be24fb",
+          "landmark_count": 6,
+          "status": "measured",
+          "trials": 16,
+          "max_center_mm": 1.0163083100503414,
+          "max_rotation_deg": 0.04037356134737234,
+          "max_heldout_px": 0.7777185883891026
+        }
+      },
+      "passes": true
+    },
+    {
+      "layout": "rear",
+      "offsets_m": [
+        [
+          -0.25,
+          0.6,
+          0.5
+        ],
+        [
+          0.25,
+          0.6,
+          0.5
+        ],
+        [
+          0.0,
+          0.7,
+          0.4
+        ]
+      ],
+      "states": {
+        "nominal": {
+          "gripper_sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+          "landmark_count": 9,
+          "status": "measured",
+          "trials": 16,
+          "max_center_mm": 1.0391786594882784,
+          "max_rotation_deg": 0.040371791215103967,
+          "max_heldout_px": 0.7748060376753259
+        },
+        "lifted": {
+          "gripper_sha256": "d58aee6ab91341ded27d0284f71ce532872c9a0468bc9e63f0f0cecd53be24fb",
+          "landmark_count": 6,
+          "status": "measured",
+          "trials": 16,
+          "max_center_mm": 1.0392145488894702,
+          "max_rotation_deg": 0.040373574039771536,
+          "max_heldout_px": 0.7745153940188002
+        }
+      },
+      "passes": true
+    },
+    {
+      "layout": "elevated",
+      "offsets_m": [
+        [
+          -0.25,
+          -0.15,
+          0.8
+        ],
+        [
+          0.25,
+          -0.15,
+          0.8
+        ],
+        [
+          0.0,
+          0.2,
+          0.8
+        ]
+      ],
+      "states": {
+        "nominal": {
+          "gripper_sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+          "landmark_count": 9,
+          "status": "measured",
+          "trials": 16,
+          "max_center_mm": 1.2356628466552704,
+          "max_rotation_deg": 0.04836783812651237,
+          "max_heldout_px": 1.2286938196819854
+        },
+        "lifted": {
+          "gripper_sha256": "d58aee6ab91341ded27d0284f71ce532872c9a0468bc9e63f0f0cecd53be24fb",
+          "landmark_count": 9,
+          "status": "measured",
+          "trials": 16,
+          "max_center_mm": 1.2356628466552704,
+          "max_rotation_deg": 0.04836783812651237,
+          "max_heldout_px": 1.2286938196819854
+        }
+      },
+      "passes": true
+    }
+  ],
+  "selected_layout": "front",
+  "scope": "Synthetic opaque geometry, shared signed pixel offsets and rigid fits. No detector, calibration measurement or APP run is established."
+}

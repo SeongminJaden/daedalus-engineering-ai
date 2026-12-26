@@ -95,13 +95,19 @@ def local_checks(candidate_sha256, source_sha256):
     root = Path(__file__).resolve().parents[1] / "docs/physical_ai"
     reports = {}
     for label, filename in (("camera", "web-bushing-bank-camera-v1.json"),
-                            ("sweep", "web-bushing-bank-sweep-v1.json")):
+                            ("sweep", "web-bushing-bank-sweep-v1.json"),
+                            ("motion_topology", "web-bank-motion-topology-v1.json")):
         raw = (root / filename).read_bytes()
         report = json.loads(raw)
         if (report["candidate_sha256"] != candidate_sha256
                 or report["source_sha256"] != source_sha256):
             raise ValueError(f"{label} report identity mismatch")
         reports[label] = (report, hashlib.sha256(raw).hexdigest())
+    motion, motion_sha = reports["motion_topology"]
+    pair = motion["pin_pair"]
+    if (not motion["connectivity_pass"] or pair.get("status") != "bounded"
+            or pair.get("supplied_sha256") != candidate_sha256 or pair["minimum_lower_bound_mm"] <= 0):
+        raise ValueError("Local connectivity or moving-pair screen failed")
     camera, camera_sha = reports["camera"]
     sweep, sweep_sha = reports["sweep"]
     expected = {(name, view) for name in NAMES[:12] for view in ("axial", "oblique", "reverse")}
@@ -116,6 +122,7 @@ def local_checks(candidate_sha256, source_sha256):
     if lost or not depths or max(depths) > .5 or fine["subdivisions"] != 8 or fine["minimum_lower_bound_mm"] <= 0:
         raise ValueError("Local camera or sweep screen failed")
     return dict(camera_report_sha256=camera_sha, sweep_report_sha256=sweep_sha,
+                motion_topology_report_sha256=motion_sha, pin_pair_lower_bound_mm=pair["minimum_lower_bound_mm"],
                 lost_visible_rays=lost, max_visible_depth_error_mm=max(depths),
                 minimum_swept_lower_bound_mm=fine["minimum_lower_bound_mm"])
 

@@ -1491,3 +1491,12 @@ The [bank exporter](../../scripts/plan_web_bushing_bank.py) binds these local re
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bushing_bank_camera
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.bound_web_bushing_bank_motion
 ```
+
+
+### Bank connectivity and moving-pin separation
+
+The [bank audit](web-bank-motion-topology-v1.json) checks all 147 node identities and the 12 changed mesh connectivity records. The two moving pins retain a conservative 34.577 mm surface-separation bound at four subdivisions per keyframe interval. The [exporter](../../scripts/plan_web_bushing_bank.py) binds this report to the candidate hash alongside the camera and static sweep reports. Containment and contact remain unassessed.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bank_motion_topology
+```
