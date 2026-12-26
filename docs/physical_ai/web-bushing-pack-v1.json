@@ -1,0 +1,15 @@
+{
+  "schema": "daedalus.web_bushing_pack.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "selected_sha256": "2a081fe6f72ca32203f53e706408ad5d6d01fd42756246274c86ea64542bef12",
+  "packed_sha256": "a85bd5ab7cd55251874e14ccc4fe1b70d1217adfeefd29e6162341e5b71bda1e",
+  "grid_m": 0.001,
+  "source_bytes": 3346240,
+  "selected_bytes": 3414344,
+  "packed_bytes": 3340548,
+  "bytes_saved_vs_source": 5692,
+  "bore_audit_unchanged": true,
+  "service_result": null,
+  "credit_quote": null,
+  "scope": "Local GLB packing and sampled bore screen only. No service processing or upload."
+}

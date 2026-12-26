@@ -1355,3 +1355,8 @@ The [versioned dataset](payload-decision-dataset.md) links six budget contexts t
 ### Design decision receipt
 
 The [selection consumer](payload-decision-receipt.md) reconstructs six gauge choices from twelve authenticated selection marks, with limiting-mark witnesses and explicit abstentions. It excludes transfer metrics and is restricted to retrospective evaluation.
+
+
+### Gauge frontier and cap thresholds
+
+The [selection-only frontier](payload-cap-frontier.md) retains both gauges across mass, torque, stress and tracking. Exact stress and torque breakpoints identify when a gauge first qualifies. The twelve synthetic marks do not establish material or actuator limits.

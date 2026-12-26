@@ -2887,3 +2887,8 @@ The [versioned dataset](docs/physical_ai/payload-decision-dataset.md) links six 
 ### Design decision receipt
 
 The [selection consumer](docs/physical_ai/payload-decision-receipt.md) reconstructs six gauge choices from twelve authenticated selection marks, with limiting-mark witnesses and explicit abstentions. It excludes transfer metrics and is restricted to retrospective evaluation.
+
+
+### Gauge frontier sensitivity
+
+The [cap frontier](docs/physical_ai/payload-cap-frontier.md) reconstructs two nondominated gauges from twelve synthetic selection marks. It records full-precision stress and torque thresholds, including abstentions. Hardware limits remain unverified.

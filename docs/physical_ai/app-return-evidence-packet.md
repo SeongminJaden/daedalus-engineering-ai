@@ -51,3 +51,12 @@ The [subdivision study](app-gripper-detail-choice-v1.json) compares 180, 720, 2,
 ```sh
 .venv/bin/python -m scripts.choose_app_gripper_detail --output-dir artifacts/beta/gripper-detail-001
 ```
+
+
+### Selected gripper preflight
+
+The [local preflight](app-gripper-detail-preflight-v1.json) binds the 2,880-triangle, 37,880-byte candidate to its digest. All nine sampled poses remain within the local screen. Host entitlement, cloud eligibility and the live credit quote remain unverified. No APP output is recorded.
+
+```sh
+.venv/bin/python -m scripts.preflight_app_gripper_detail
+```

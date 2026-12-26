@@ -22838,3 +22838,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official guides were reviewed and the refreshed organizer mail search
   returned no matches. Live jobs, balance and APP approval remain
   unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Gauge thresholds and local candidate packing
+
+- The [gauge frontier](payload-cap-frontier.md) retains both gauges. The 4 mm wall enters at 89.793 kPa and the 3.5 mm wall at 98.588 kPa when varying only stress. Torque thresholds are 3.736157 and 3.839938 N·m. Full precision and boundary checks are archived. These are selection-only synthetic results.
+- The [WEB packing audit](web-bushing-pack-v1.json) reduces the selected GLB from 3,414,344 to 3,340,548 bytes, 5,692 below the source. Scene payload tests and the sampled bore audit pass. No service result is available.
+- The [APP detail preflight](app-gripper-detail-preflight-v1.json) binds the local 2,880-triangle candidate to its hash. All nine sampled poses pass. Approval, device eligibility and live quote remain unverified.
+- Official guides were reviewed and the refreshed organizer mail search returned no matches. Live jobs and balance remain unverified. No upload, debit, cloud action or APP run occurred.

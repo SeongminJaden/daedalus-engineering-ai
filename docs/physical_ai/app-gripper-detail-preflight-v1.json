@@ -1,0 +1,22 @@
+{
+  "schema": "daedalus.app_gripper_detail_preflight.v1",
+  "reference_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+  "selected": {
+    "level": 2,
+    "sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+    "bytes": 37880,
+    "triangles": 2880,
+    "topology_preserved": true,
+    "functional_pass": true,
+    "maximum_pose_metric_error_mm": 0.0,
+    "eligible": true
+  },
+  "pose_count": 9,
+  "lost_poses": [],
+  "local_screen_pass": true,
+  "app_entitlement_verified": false,
+  "device_eligibility_verified": false,
+  "live_credit_quote": null,
+  "app_result": null,
+  "scope": "Local preflight only. Entitlement, cloud authorization and live quote require independent verification."
+}

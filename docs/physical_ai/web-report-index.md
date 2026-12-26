@@ -1438,3 +1438,12 @@ The [local resolution study](web-bushing-resolution-v1.json) clusters vertices o
 ```sh
 .venv/bin/python -m scripts.choose_web_bushing_resolution --output-dir artifacts/beta/bushing-resolution-001
 ```
+
+
+### Local bushing packing
+
+The [packing audit](web-bushing-pack-v1.json) removes unused buffer data from the selected 1 mm bushing candidate. The packed scene is 3,340,548 bytes, 5,692 fewer than the source. The sampled bore audit is unchanged. This is a local candidate, with no service result or credit quote.
+
+```sh
+.venv/bin/python -m scripts.pack_web_bushing_candidate --output-dir artifacts/beta/bushing-packed-001
+```
