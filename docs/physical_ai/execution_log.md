@@ -23387,3 +23387,15 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Focused tests passed. Guide accessible, organizer search empty and
   WEB session expired. APP approval and live balance remain unverified.
   No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Payload step and local storage cost
+
+- [Key-tray payload step](key-tray-payload-step.md) preserves the 200 g
+  releases and frozen first action. At 225 g both walls meet the endpoint
+  position screen but fail the torque and stress selection gates.
+- [Local storage cost](complex-workcell-position-cost-v1.json) compares
+  lossless zlib with lossy packed bushing positions. The sidecar requires
+  the source GLB. Three timing repetitions were recorded.
+- Focused regressions pass. WEB and desktop guides reviewed. Organizer
+  search empty and WEB session expired. APP approval and live balance
+  remain unverified. No upload, debit, cloud action or APP run occurred.

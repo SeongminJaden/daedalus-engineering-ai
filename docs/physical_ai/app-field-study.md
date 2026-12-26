@@ -2394,3 +2394,7 @@ roughness factors. It does not measure rendered appearance or APP execution.
 The [integrated precision control](complex-workcell-precision-tradeoff-v1.json) is synthetic and local. It establishes no APP output or performance result.
 
 The [packed-position experiment](complex-workcell-packed-positions-v1.json) measures a local sidecar only. It establishes no APP compression or GPU result.
+
+The [position cost benchmark](complex-workcell-position-cost-v1.json)
+measures local CPU packing and lossless compression only. It provides no
+desktop GPU timing or optimizer result.

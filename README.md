@@ -3135,3 +3135,5 @@ The [mass-matched forearm study](docs/physical_ai/probe-forearm-redesign.md) com
 The [probe base translation study](docs/physical_ai/probe-base-translation.md) compares fixed-world targets across three mounts. No tested mount passes both static seat screens.
 
 The [paired mount and section study](docs/physical_ai/probe-mount-section-pair.md) compares equal-mass rectangular and square forearms at two mounts. No option passes both static seats.
+
+The [key-tray payload step](docs/physical_ai/key-tray-payload-step.md) tests a 225 g load on two 200 g commissioned designs. Both track the first goal but fail torque and stress selection gates.

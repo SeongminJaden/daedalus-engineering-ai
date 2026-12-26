@@ -1,0 +1,39 @@
+{
+  "schema": "daedalus.position_storage_cost.v1",
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "repeats": 3,
+  "python": "3.12.13",
+  "system": "Darwin",
+  "process_peak_rss_bytes": 128958464,
+  "float32_position_bytes": 2654208,
+  "lossless_zlib_position_bytes": 1168017,
+  "cases": [
+    {
+      "bits": 12,
+      "sidecar_bytes": 997415,
+      "deflated_sidecar_bytes": 35196,
+      "sidecar_sha256": "599b78b68568f7fbd15cfd4db232f27fc9578641c11bb9cb81da3d6115b912d7",
+      "restored_sha256": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+      "median_seconds": {
+        "pack": 0.05496645800303668,
+        "restore": 0.04901779198553413,
+        "deflate": 0.00730083289090544,
+        "inflate": 0.0005258329911157489
+      }
+    },
+    {
+      "bits": 14,
+      "sidecar_bytes": 1163303,
+      "deflated_sidecar_bytes": 42827,
+      "sidecar_sha256": "26ab0ffac3c3619b433ab5093a76041bee57ece21ff389c7006265e4f9839fdd",
+      "restored_sha256": "a84023d185b47f32ee60dcf6f30b23c100b379afff1b48cc0e4390b8ff88ccd1",
+      "median_seconds": {
+        "pack": 0.031576250097714365,
+        "restore": 0.04198212502524257,
+        "deflate": 0.006597083993256092,
+        "inflate": 0.0007099170470610261
+      }
+    }
+  ],
+  "scope": "Local CPU wall times, including sidecar checksum. Peak RSS covers the entire process. Lossless zlib preserves source positions; packed cases are lossy. The sidecar requires the source GLB. No whole-file savings or service costs are measured."
+}

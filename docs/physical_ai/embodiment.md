@@ -6386,3 +6386,7 @@ The [base translation comparison](probe-base-translation.md) preserves the world
 ### Paired mount and section comparison
 
 The [crossed comparison](probe-mount-section-pair.md) retains equal mass and fixed world goals. Neither section and mount pair passes both static stress screens.
+
+### Key-tray payload step
+
+The [paired payload replay](key-tray-payload-step.md) preserves the 200 g release and frozen command. At 225 g both walls track the first goal but fail torque and stress selection gates.

@@ -1923,3 +1923,22 @@ an AeroPyle result or a whole-file compression ratio.
 ```sh
 .venv/bin/python -m scripts.pack_workcell_positions
 ```
+
+### Local position storage cost
+
+The [bounded cost measurement](complex-workcell-position-cost-v1.json)
+compares raw float32 bushing positions, lossless zlib and the packed sidecar.
+On this highly repetitive source, lossless zlib uses 1,168,017 bytes for
+2,654,208 position bytes. The 14-bit sidecar uses 1,163,303 bytes before
+zlib and 42,827 bytes after it. The sidecar is lossy and requires the source
+GLB for reconstruction. These are position payload sizes, with different
+fidelity and reconstruction requirements. They cannot establish whole-asset
+or AeroPyle compression savings.
+
+The archive records one local three-repeat CPU timing sample and process
+peak RSS. Timing varies with the machine and other activity. The benchmark
+includes the checksum and excludes network and service processing.
+
+```sh
+.venv/bin/python -m scripts.benchmark_workcell_position_storage --repeats 3
+```
