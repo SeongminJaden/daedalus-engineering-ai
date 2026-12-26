@@ -1,0 +1,66 @@
+{
+  "schema": "daedalus.web_compact_animation.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "bank_sha256": "0e3a7118b2d5f660a1ae3fdad76e660f7c380c87dc0ab7859da41b0946a2f4c0",
+  "bank_bytes": 3277940,
+  "compact_baseline_sha256": "a9d74a7c843c6a36f26a6f7d6ecf342b18bb4960bc50d906ac1535a2ff551b29",
+  "compact_baseline_bytes": 3274992,
+  "error_limit_mm": 0.1,
+  "rows": [
+    {
+      "keys_per_track": 3,
+      "bytes": 3274936,
+      "bytes_saved": 56,
+      "sha256": "9977844abf836de10299fdddb6bed4453dc7a564d184af98f45b4927bf90bc99",
+      "errors": {
+        "pin-00-0": {
+          "max_error_mm": 14.999999664723873,
+          "worst_time_s": 0.25
+        },
+        "pin-01-0": {
+          "max_error_mm": 14.999999664723873,
+          "worst_time_s": 0.25
+        }
+      },
+      "static_surface_lower_bound_mm": 0.0,
+      "passes": false
+    },
+    {
+      "keys_per_track": 4,
+      "bytes": 3274964,
+      "bytes_saved": 28,
+      "sha256": "d243970f247d1f8ca2c23b2c706895102f94fc400e18ae81c1031b6ac06ac3ab",
+      "errors": {
+        "pin-00-0": {
+          "max_error_mm": 9.999998882412958,
+          "worst_time_s": 0.5
+        },
+        "pin-01-0": {
+          "max_error_mm": 10.000000670552206,
+          "worst_time_s": 0.5
+        }
+      },
+      "static_surface_lower_bound_mm": 0.0,
+      "passes": false
+    },
+    {
+      "keys_per_track": 5,
+      "bytes": 3274992,
+      "bytes_saved": 0,
+      "sha256": "8d5eb4a8ec12029bd8aa6b218bdda866f332071a4b60afbe8b945b62cd55b71e",
+      "errors": {
+        "pin-00-0": {
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        }
+      },
+      "static_surface_lower_bound_mm": 0.12499894691461325,
+      "passes": true
+    }
+  ],
+  "scope": "Restricted single-buffer GLB compaction preserves mesh accessor bytes and images. Savings compare with an equally compact baseline. No WEB result is measured."
+}

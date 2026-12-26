@@ -2072,3 +2072,12 @@ The [rolling-shutter screen](app-rolling-shutter-v1.json) solves each landmark�
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_rolling_shutter
 ```
+
+
+### Stereo calibration drift
+
+The [calibration drift screen](app-stereo-calibration-drift-v1.json) perturbs the right camera about its optical center or shifts its baseline. A 2 mm baseline shift produces up to 3.249 mm center error. A 0.1° world yaw produces up to 0.114° rotation error. Exact extrinsics remove the synthetic bias. The third view is held out. No physical calibration or APP output is measured.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_calibration_drift
+```

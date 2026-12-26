@@ -22926,3 +22926,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB keyframe reduction](web-keyframe-reduction-v1.json) finds five keys preserve the registered pin motion. Uniform grids with three, four or six keys fail the 0.1 mm error screen. Appended accessors make file-size savings unassessed.
 - [APP rolling-shutter screen](app-rolling-shutter-v1.json) finds 0.690° rotation bias for opposed 40 ms readouts at 0.2 m/s lateral motion. Exact row-time correction is an oracle.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Spacer protocol and calibration controls
+
+- [Spacer protocol](spacer-grid-protocol.md) sealed the first of 30 geometrically eligible pairs from 56. Both arms passed both simulated legs without clipping. Corrected/nominal peak torque was 3.652/3.672 N·m and stress 86.006/84.530 kPa. Only one pair was executed. Archive SHA-256 `7d6a7e0a4e5757010933ba362096080a6ba55605010da7c3a7f4c30b36a17162`.
+- [WEB compaction](web-compact-animation-v1.json) saves 56 or 28 bytes with three or four keys at 15 or 10 mm motion error. Five keys preserve motion. The comparison uses an equally compact baseline.
+- [APP calibration drift](app-stereo-calibration-drift-v1.json) gives up to 3.249 mm center error at 2 mm baseline drift. A 0.1° yaw exceeds the rotation limit. This is synthetic.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

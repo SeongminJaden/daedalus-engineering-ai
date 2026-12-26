@@ -1,0 +1,274 @@
+{
+  "schema": "daedalus.app_stereo_calibration_drift.v1",
+  "position_limit_mm": 2.0,
+  "rotation_limit_deg": 0.1,
+  "rows": [
+    {
+      "kind": "baseline_x_mm",
+      "drift": -2.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 3.2493806891944206,
+          "rotation_deg": 1.2074182697257333e-06,
+          "heldout_px": 2.415385183888808
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 7.593324368623453e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.547473508864641e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "kind": "baseline_x_mm",
+      "drift": -1.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 1.621434452123187,
+          "rotation_deg": 0.0,
+          "heldout_px": 1.2076847062080924
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 1.4459309315241728e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 2.5421149729252077e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "kind": "baseline_x_mm",
+      "drift": -0.5,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 0.809905697306858,
+          "rotation_deg": 0.0,
+          "heldout_px": 0.6038403816891441
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 1.4489854925026686e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 2.5421149729252077e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "kind": "baseline_x_mm",
+      "drift": 0.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 1.101272262611409e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.547473508864641e-13
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 1.676999574861319e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.410605131648481e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "kind": "baseline_x_mm",
+      "drift": 0.5,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 0.8082875041051676,
+          "rotation_deg": 1.2074182697257333e-06,
+          "heldout_px": 0.6038364388986108
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 7.344497621248577e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.2155493553843715e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "kind": "baseline_x_mm",
+      "drift": 1.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 1.6149616598987528,
+          "rotation_deg": 0.0,
+          "heldout_px": 1.2076689350450809
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 1.2761336907634282e-13,
+          "rotation_deg": 1.2074182697257333e-06,
+          "heldout_px": 3.2155493553843715e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "kind": "baseline_x_mm",
+      "drift": 2.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 3.2234892095989975,
+          "rotation_deg": 0.0,
+          "heldout_px": 2.4153220992359974
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 8.797818433515549e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 2.5421149729252077e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "kind": "world_yaw_deg",
+      "drift": -0.2,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 3.6979413019679135,
+          "rotation_deg": 0.22834585135912153,
+          "heldout_px": 2.6544247326901216
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 8.936964012183344e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.2155493553843715e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "kind": "world_yaw_deg",
+      "drift": -0.1,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 1.852361176874913,
+          "rotation_deg": 0.11415362466388874,
+          "heldout_px": 1.326972079130949
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 8.200362664210637e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.547473508864641e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "kind": "world_yaw_deg",
+      "drift": -0.05,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 0.9270312205220361,
+          "rotation_deg": 0.05707196822375174,
+          "heldout_px": 0.6634262895160946
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 1.180425577375686e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.0990372275064023e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "kind": "world_yaw_deg",
+      "drift": 0.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 1.101272262611409e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.547473508864641e-13
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 1.676999574861319e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.410605131648481e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "kind": "world_yaw_deg",
+      "drift": 0.05,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 0.9287385212020942,
+          "rotation_deg": 0.05706224274748774,
+          "heldout_px": 0.6633074328827988
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 5.32586815565816e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.2155493553843715e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "kind": "world_yaw_deg",
+      "drift": 0.1,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 1.8591904080567612,
+          "rotation_deg": 0.11411472263740376,
+          "heldout_px": 1.326496652578932
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 1.1415650434292573e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.0990372275064023e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "kind": "world_yaw_deg",
+      "drift": 0.2,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "nominal_calibration": {
+          "center_mm": 3.7252586817358657,
+          "rotation_deg": 0.22819024560195036,
+          "heldout_px": 2.6525230260589825
+        },
+        "exact_calibration_oracle": {
+          "center_mm": 4.2224455491118743e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 5.684341886080801e-13
+        }
+      },
+      "passes": false
+    }
+  ],
+  "scope": "Static synthetic scene with a displaced right camera. Observations use true extrinsics, reconstruction uses nominal or exact extrinsics. No calibration estimator, sensor or APP output is measured."
+}

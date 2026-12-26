@@ -1410,3 +1410,8 @@ The [corrected transfer](stepped-corrected-transfer.md) evaluates the two remain
 ### Independent saddle-clip fixture
 
 The [saddle-clip transfer](saddle-clip-transfer.md) preserves an exclusion before policy inference on both designs. The first requested displacement is 2.336 mm from a training example, below the 4 mm separation requirement. The second goal is blocked and no physical ranking is available.
+
+
+### Geometry-selected spacer route
+
+The [spacer protocol](spacer-grid-protocol.md) selects the first geometrically eligible pair before inference. Both designs complete that simulated route. Thirty of 56 pairs were eligible; only one was executed. The excluded saddle-clip goals remain unchanged.

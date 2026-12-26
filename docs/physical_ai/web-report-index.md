@@ -1536,3 +1536,12 @@ The [keyframe screen](web-keyframe-reduction-v1.json) compares uniform resamplin
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_keyframe_reduction
 ```
+
+
+### Animation compaction and byte cost
+
+The [compacted animation study](web-compact-animation-v1.json) compares equally compact GLBs and verifies identical mesh and image data. Three and four keys save 56 and 28 bytes while introducing 15 and 10 mm of pin motion error. Five keys preserve the motion and save no bytes against the compact baseline. The restricted compactor rejects extensions and unsupported structures. No WEB processing was measured.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compact_web_animation_keys
+```
