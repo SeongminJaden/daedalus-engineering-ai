@@ -6394,3 +6394,7 @@ The [paired payload replay](key-tray-payload-step.md) preserves the 200 g releas
 ### Loaded key-tray retiming
 
 The [32-tick replay](key-tray-payload-retime.md) separates torque and stress limits at 225 g. Neither wall passes all gates.
+
+### Midwall key-tray candidate
+
+The [midwall study](key-tray-midwall-payload.md) independently commissions a hypothetical 4.05 mm wall at 200 g. Its 225 g replay fails torque and stress limits.

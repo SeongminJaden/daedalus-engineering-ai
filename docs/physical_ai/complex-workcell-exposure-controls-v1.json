@@ -1,0 +1,17 @@
+{
+  "schema": "daedalus.workcell_exposure_controls.v1",
+  "identical": {
+    "candidate_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "sampled": 24,
+    "max_centroid_error_px": 0.0,
+    "max_absolute_rms_difference_px": 0.0
+  },
+  "frozen": {
+    "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "sampled": 24,
+    "max_centroid_error_px": 18.4858844937564,
+    "max_absolute_rms_difference_px": 0.3557474260731273
+  },
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "scope": "Translation tracks projected at source bounding-box centers. Candidate mesh identity, occlusion, rendering and service provenance require separate verification."
+}

@@ -1947,7 +1947,7 @@ includes the checksum and excludes network and service processing.
 
 The [local exposure screen](complex-workcell-camera-exposure-v1.json)
 integrates projected pin centers over a 180° shutter at 30 and 60 fps.
-Across five prescribed frame centers, maximum RMS spread is 0.356 px at
+Across six prescribed frame centers, maximum RMS spread is 0.356 px at
 30 fps and 0.178 px at 60 fps. Exposure crossing a motion breakpoint shifts
 the centroid by up to 0.156 px and 0.078 px respectively. The frozen
 control is stationary to numerical precision.
@@ -1958,4 +1958,16 @@ behavior. It provides no new WEB result or service issue.
 
 ```sh
 .venv/bin/python -m scripts.screen_workcell_camera_exposure
+```
+
+The [supplied-track comparison](complex-workcell-exposure-controls-v1.json)
+adds an offline return-file mode. The identical control has zero centroid
+and spread error across 24 samples. The frozen control differs by up to
+18.486 px in centroid and 0.356 px in RMS spread. The source bounding-box
+centers are reused, so changed mesh geometry remains unassessed. Unsupported
+pin rotations are rejected and missing correspondence remains unresolved.
+
+```sh
+.venv/bin/python -m scripts.compare_workcell_camera_exposure
+.venv/bin/python -m scripts.compare_workcell_camera_exposure RETURN.glb
 ```

@@ -3139,3 +3139,5 @@ The [paired mount and section study](docs/physical_ai/probe-mount-section-pair.m
 The [key-tray payload step](docs/physical_ai/key-tray-payload-step.md) tests a 225 g load on two 200 g commissioned designs. Both track the first goal but fail torque and stress selection gates.
 
 The [loaded retiming study](docs/physical_ai/key-tray-payload-retime.md) finds separate torque and stress failures at 225 g despite improved final tracking.
+
+The [midwall candidate](docs/physical_ai/key-tray-midwall-payload.md) is independently commissioned at 200 g and fails both selection limits at 225 g.

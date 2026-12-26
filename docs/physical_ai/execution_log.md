@@ -23411,3 +23411,15 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - WEB and desktop guides reviewed. Organizer search empty, WEB session
   expired, APP approval and live balance unverified. No upload, debit,
   cloud action or APP run occurred.
+
+## 2026-12-26 KST — Midwall candidate and exposure return comparison
+
+- [Midwall candidate](key-tray-midwall-payload.md) independently commissions
+  the 4.05 mm design at 200 g. At 225 g it reaches the first mark but
+  fails the torque and stress selection limits.
+- [Exposure return comparison](complex-workcell-exposure-controls-v1.json)
+  distinguishes identical and frozen tracks across 24 samples. The
+  previous exposure summary has been corrected to six frame centers.
+- WEB and desktop guides reviewed. Organizer search empty, WEB session
+  expired, APP approval and live balance unverified. No upload, debit,
+  cloud action or APP run occurred.

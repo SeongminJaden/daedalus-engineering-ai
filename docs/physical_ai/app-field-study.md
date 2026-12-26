@@ -2402,3 +2402,5 @@ desktop GPU timing or optimizer result.
 The [camera exposure screen](complex-workcell-camera-exposure-v1.json)
 is a local projection of the synthetic animated workcell. It does not
 establish APP playback, rendered blur or GPU performance.
+
+The [exposure comparison controls](complex-workcell-exposure-controls-v1.json) assess projected translation only. They establish no APP rendering or GPU result.
