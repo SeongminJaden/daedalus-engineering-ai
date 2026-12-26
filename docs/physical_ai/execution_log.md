@@ -23742,3 +23742,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [The selected arm](indicator-loaded-commission.md) passes its own 150 g movement and hold, then the 48-tick indicator task. The adapted policy passes with 351 Pa stress reserve. The baseline abstains. The load-step control has a different approach.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Paired loaded comparator and finite silhouettes
+
+- [The lighter arm](indicator-loaded-comparator.md) passes its own 150 g commissioning but is withheld at the task stress gate. The selected arm's achieved task passes. No lighter-arm task rollout is claimed.
+- [Finite silhouette sampling](complex-workcell-motion-silhouette.md) measures partial pin occlusion at two origins. This is a local geometric control.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

@@ -3344,3 +3344,7 @@ intervals do not bound the changed-plant simulations.
 ### Independent 150 g commissioning
 
 [The loaded commissioning study](docs/physical_ai/indicator-loaded-commission.md) passes the simulated indicator task from an independently achieved 150 g release. The adapted policy completes the task with 351 Pa of modeled stress reserve. The baseline abstains.
+
+### Paired loaded design comparison
+
+[The lighter-arm comparison](docs/physical_ai/indicator-loaded-comparator.md) passes commissioning but withholds the task at the stress gate. [Finite silhouette sampling](docs/physical_ai/complex-workcell-motion-silhouette.md) measures partial pin occlusion in the synthetic workcell.

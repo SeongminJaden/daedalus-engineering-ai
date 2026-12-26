@@ -2262,3 +2262,7 @@ obtained and no category grants automatic approval.
 ### Precision transfer to a second workcell
 
 [The transfer check](complex-precision-transfer.md) selects 14 bits for 36 bushings on 002. Uniform 12-bit rounding changes 864 sampled signs. No service output was evaluated.
+
+### Finite pin silhouette control
+
+[The local audit](complex-workcell-motion-silhouette.md) measures partial occlusion with a 7 × 7 ray grid. It provides no service result or rendered pixel measurement.

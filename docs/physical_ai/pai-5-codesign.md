@@ -1831,3 +1831,7 @@ commissioning of the changed sections remains unassessed.
 ### Independent 150 g commissioning
 
 [The loaded commissioning study](indicator-loaded-commission.md) passes the simulated indicator task from an independently achieved 150 g release. The adapted policy completes the task with 351 Pa of modeled stress reserve. The baseline abstains.
+
+### Paired loaded design comparison
+
+[The comparator](indicator-loaded-comparator.md) tests both registered sections under matched 150 g commissioning. The lighter arm is withheld at the task stress gate.

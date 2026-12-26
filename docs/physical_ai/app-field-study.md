@@ -2578,3 +2578,7 @@ obtained and no category grants automatic approval.
 ### Precision transfer to a second workcell
 
 [Local comparison](complex-precision-transfer.md) records GLB and zlib sizes alongside sampled clearance and camera evidence. No APP run occurred.
+
+### Finite silhouette control
+
+[Local silhouette sampling](complex-workcell-motion-silhouette.md) measures synthetic occlusion. No APP execution or cloud evidence is established.
