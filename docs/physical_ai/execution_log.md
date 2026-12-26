@@ -23030,3 +23030,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB hierarchy control](web-transform-hierarchy-v1.json) measures shear loss and a baked-mesh control. One synthetic GLB was generated locally and was not submitted.
 - [APP sampling jitter](app-sampling-jitter-v1.json) measures synthetic pulse detection under dropout. No GPU or APP run occurred.
 - Eight focused tests passed. Official guide reviewed, organizer search unchanged and WEB signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+
+## 2026-12-26 KST — Prospective third pair and facing controls
+
+- [Third-pair study](spacer-third-pair.md) validates the previously selected nominal arm at 86.413 kPa against an 87 kPa budget. The corrected arm reached 87.923 kPa. Both completed the simulated route. Shared commissioning limits generalization. Archive SHA-256 `3c9edd6a9ac7a7e88c8fc682572009cc0a68b80ee3d7b99134b9451c8b23912f`.
+- [Reflected winding](web-reflected-winding-v1.json) tests determinant-aware facing on 3,376 synthetic bushing faces. No WEB service output was measured.
+- [Process identity control](app-process-identity-control-v1.json) distinguishes two synthetic target peaks with equal device peaks. No APP or GPU run occurred.
+- Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

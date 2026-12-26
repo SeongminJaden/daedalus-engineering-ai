@@ -1,0 +1,18 @@
+{
+  "schema": "daedalus.app_process_identity_control.v1",
+  "rows": [
+    {
+      "device_peak_mib": 512.0,
+      "target_peak_mib": 384.0,
+      "known_samples": 2,
+      "unknown_samples": 1
+    },
+    {
+      "device_peak_mib": 512.0,
+      "target_peak_mib": 64.0,
+      "known_samples": 2,
+      "unknown_samples": 1
+    }
+  ],
+  "scope": "Synthetic snapshots with identical device peaks, different target memory, a reused PID and an incomplete snapshot. No GPU or APP was measured."
+}

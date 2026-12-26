@@ -3088,3 +3088,8 @@ The [fallback supervisor](spacer-budget-fallback.md) checks alternatives when th
 ### Design choice across disjoint pairs
 
 The [paired transfer study](spacer-pair-choice-transfer.md) tests a fixed design choice on a second simulated fixture pair. At 87 kPa the corrected 3.9 mm arm fails by 0.435 kPa, while the nominal arm passes at 85.938 kPa. Both pairs share commissioning and fixture family.
+
+
+### Prospective design check on a third pair
+
+The [third-pair study](spacer-third-pair.md) tests the nominal 4.0 mm arm selected from two previous pairs. It passed the 87 kPa budget at 86.413 kPa. The corrected 3.9 mm arm reached 87.923 kPa. The simulated pairs share commissioning and fixture family.

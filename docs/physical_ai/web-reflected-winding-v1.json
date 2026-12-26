@@ -1,0 +1,19 @@
+{
+  "schema": "daedalus.web_reflected_winding.v1",
+  "node": "bushing-3-7",
+  "base_sha256": "7225753bf73c1bd66a703ba9de086d3b25bd518e038c0e1acc37edfee86e9843",
+  "reflected_sha256": "1e5d16540e5e19c938a360b779ce1878ebc6cc967b729563f0bf6d7a47ebcf93",
+  "identity": {
+    "valid_faces": 3376,
+    "degenerate_faces": 0,
+    "naive_reversed": 0,
+    "corrected_reversed": 0
+  },
+  "reflection": {
+    "valid_faces": 3376,
+    "degenerate_faces": 0,
+    "naive_reversed": 3376,
+    "corrected_reversed": 0
+  },
+  "scope": "Local triangle facing relative to inverse-transpose normals. glTF front-face winding changes with the transform determinant. No renderer, culling or WEB behavior is measured."
+}

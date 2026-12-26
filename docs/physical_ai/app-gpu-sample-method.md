@@ -34,3 +34,8 @@ The [synthetic aliasing study](app-sampling-alias-v1.json) enumerates integer-mi
 ### Sampling jitter and dropout
 
 The [synthetic jitter study](app-sampling-jitter-v1.json) evaluates a 30 ms memory pulse over 1,000 phases and seeds per condition. At 100 ms and 250 ms intervals, ideal sampling detects 318 and 131 pulses. With ±20 ms timestamp jitter and 20% independent dropout it detects 266 and 89. These are synthetic observations, not GPU or APP results. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_sampling_jitter`.
+
+
+### Process lifetime and device memory
+
+The [identity control](app-process-identity-control-v1.json) constructs equal 512 MiB device peaks with target peaks of 384 and 64 MiB. Matching both PID and lifetime token prevents attribution to a reused PID. Incomplete snapshots remain unknown. Run `.venv/bin/python -m scripts.compare_app_process_identity` for the synthetic control or pass a private snapshot record for review. No APP or GPU was measured.
