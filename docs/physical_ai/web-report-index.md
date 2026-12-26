@@ -2234,3 +2234,7 @@ obtained and no category grants automatic approval.
 ### Stationary obstruction screening
 
 [Local controls](gate-scene-obstructions.md) detect an added obstruction against the moving gate. The bounds warning does not establish mesh contact or a service result.
+
+### Sampled mesh contact review
+
+[Triangle tests](gate-mesh-contacts.md) distinguish the synthetic obstruction from expected contacts and hollow-frame bounds overlap. No service return was evaluated.

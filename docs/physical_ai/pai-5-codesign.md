@@ -1803,3 +1803,7 @@ commissioning of the changed sections remains unassessed.
 ### Commissioned guide-rail release
 
 [Independent commissioning](guide-rail-wall-commission.md) preserves the first-mark result for the thicker arm. It does not establish full-task performance.
+
+### Ordered guide-rail evaluation
+
+[Both designs](guide-rail-wall-sequence.md) pass the two-mark simulated route. The thicker wall lowers peak stress with a small increase in requested torque.

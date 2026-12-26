@@ -3417,3 +3417,7 @@ commissioning of the changed sections remains unassessed.
 ### Commissioned guide-rail release
 
 [The commissioning archive](guide-rail-wall-commission.md) retains the changed arm’s achieved state and first-mark trace alongside matched controls. These are simulated outcomes.
+
+### Sequential release records
+
+[The guide-rail archive](guide-rail-wall-sequence.md) preserves first-to-second-leg state handoffs and separate design identities. The two marks are development data.

@@ -6569,3 +6569,7 @@ commissioning of the changed sections remains unassessed.
 ### Independent guide-rail commissioning
 
 [The 3.66 mm arm](guide-rail-wall-commission.md) completes its own simulated movement and hold, then passes the first mark. The task suffix remains unassessed.
+
+### Ordered guide-rail evaluation
+
+[The two-mark sequence](guide-rail-wall-sequence.md) carries each arm’s achieved state into the second leg. Both designs pass the registered synthetic route.

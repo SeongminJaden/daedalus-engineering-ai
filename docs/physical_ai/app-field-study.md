@@ -2550,3 +2550,7 @@ obtained and no category grants automatic approval.
 ### Stationary obstruction screening
 
 [Local controls](gate-scene-obstructions.md) detect an added obstruction. No APP execution or cloud evidence is established.
+
+### Sampled mesh contact review
+
+[Local controls](gate-mesh-contacts.md) identify a synthetic obstruction. No APP execution or cloud evidence is established.

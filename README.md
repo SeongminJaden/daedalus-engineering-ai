@@ -3304,3 +3304,7 @@ intervals do not bound the changed-plant simulations.
 ### Independent guide-rail commissioning
 
 [The thicker arm](docs/physical_ai/guide-rail-wall-commission.md) passes its own simulated commissioning and first mark. [The workcell screen](docs/physical_ai/gate-scene-obstructions.md) detects an added obstruction in sampled bounds.
+
+### Ordered guide-rail evaluation
+
+[Both commissioned arms](docs/physical_ai/guide-rail-wall-sequence.md) pass two sequential marks in simulation. [Mesh contact review](docs/physical_ai/gate-mesh-contacts.md) separates sampled triangle hits from bounding-box warnings.
