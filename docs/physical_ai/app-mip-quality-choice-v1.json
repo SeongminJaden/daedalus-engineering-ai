@@ -1,0 +1,155 @@
+{
+  "schema": "daedalus.app_mip_quality_choice_control.v1",
+  "synthetic": true,
+  "cases": [
+    {
+      "schema": "daedalus.app_mip_quality_choice.v1",
+      "report_sha256": "d3cba0417926582e505573a4fd6a8f6b01d63be6d05bf0faa71eeb0afab4f995",
+      "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "budget_mib": 35.0,
+      "rgb_limit": 1.0,
+      "edge_limit": 1.0,
+      "chosen_level": 2,
+      "scores": [
+        {
+          "first_level": 0,
+          "modeled_scene_bytes": 115461480.0,
+          "rgb_error": 0.0,
+          "edge_error": 0.0,
+          "failures": [
+            "memory"
+          ]
+        },
+        {
+          "first_level": 1,
+          "modeled_scene_bytes": 48352616.0,
+          "rgb_error": 0.0442708320915699,
+          "edge_error": 0.04398826979472141,
+          "failures": [
+            "memory"
+          ]
+        },
+        {
+          "first_level": 2,
+          "modeled_scene_bytes": 31575400.0,
+          "rgb_error": 0.0,
+          "edge_error": 0.0,
+          "failures": []
+        },
+        {
+          "first_level": 3,
+          "modeled_scene_bytes": 27381096.0,
+          "rgb_error": 32.04683303833008,
+          "edge_error": 32.05742913000977,
+          "failures": [
+            "rgb",
+            "edge"
+          ]
+        }
+      ],
+      "execution_authorized": false,
+      "scope": "Selection among modeled memory and image-space error observations only. APP support, GPU residency and task quality are unverified."
+    },
+    {
+      "schema": "daedalus.app_mip_quality_choice.v1",
+      "report_sha256": "d3cba0417926582e505573a4fd6a8f6b01d63be6d05bf0faa71eeb0afab4f995",
+      "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "budget_mib": 30.0,
+      "rgb_limit": 1.0,
+      "edge_limit": 1.0,
+      "chosen_level": null,
+      "scores": [
+        {
+          "first_level": 0,
+          "modeled_scene_bytes": 115461480.0,
+          "rgb_error": 0.0,
+          "edge_error": 0.0,
+          "failures": [
+            "memory"
+          ]
+        },
+        {
+          "first_level": 1,
+          "modeled_scene_bytes": 48352616.0,
+          "rgb_error": 0.0442708320915699,
+          "edge_error": 0.04398826979472141,
+          "failures": [
+            "memory"
+          ]
+        },
+        {
+          "first_level": 2,
+          "modeled_scene_bytes": 31575400.0,
+          "rgb_error": 0.0,
+          "edge_error": 0.0,
+          "failures": [
+            "memory"
+          ]
+        },
+        {
+          "first_level": 3,
+          "modeled_scene_bytes": 27381096.0,
+          "rgb_error": 32.04683303833008,
+          "edge_error": 32.05742913000977,
+          "failures": [
+            "rgb",
+            "edge"
+          ]
+        }
+      ],
+      "execution_authorized": false,
+      "scope": "Selection among modeled memory and image-space error observations only. APP support, GPU residency and task quality are unverified."
+    },
+    {
+      "schema": "daedalus.app_mip_quality_choice.v1",
+      "report_sha256": "d3cba0417926582e505573a4fd6a8f6b01d63be6d05bf0faa71eeb0afab4f995",
+      "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "budget_mib": 25.0,
+      "rgb_limit": 1.0,
+      "edge_limit": 1.0,
+      "chosen_level": null,
+      "scores": [
+        {
+          "first_level": 0,
+          "modeled_scene_bytes": 115461480.0,
+          "rgb_error": 0.0,
+          "edge_error": 0.0,
+          "failures": [
+            "memory"
+          ]
+        },
+        {
+          "first_level": 1,
+          "modeled_scene_bytes": 48352616.0,
+          "rgb_error": 0.0442708320915699,
+          "edge_error": 0.04398826979472141,
+          "failures": [
+            "memory"
+          ]
+        },
+        {
+          "first_level": 2,
+          "modeled_scene_bytes": 31575400.0,
+          "rgb_error": 0.0,
+          "edge_error": 0.0,
+          "failures": [
+            "memory"
+          ]
+        },
+        {
+          "first_level": 3,
+          "modeled_scene_bytes": 27381096.0,
+          "rgb_error": 32.04683303833008,
+          "edge_error": 32.05742913000977,
+          "failures": [
+            "memory",
+            "rgb",
+            "edge"
+          ]
+        }
+      ],
+      "execution_authorized": false,
+      "scope": "Selection among modeled memory and image-space error observations only. APP support, GPU residency and task quality are unverified."
+    }
+  ]
+}

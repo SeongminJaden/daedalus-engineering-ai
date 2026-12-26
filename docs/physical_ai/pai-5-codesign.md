@@ -1515,3 +1515,8 @@ The [versioned dataset](section-transfer-dataset.md) exports six design–fixtur
 ### Split-aware section decisions
 
 The [decision consumer](section-split-decision.md) selects on spacer evidence and scores transfer groups without changing the choice. A 1.315 kg cap selects 4.0 mm, which fails the manifold stress reserve and has no shim-carrier result. A 3.90 N·m cap produces abstention.
+
+
+### Section decisions under assumed error
+
+The [uncertainty study](section-uncertainty-decision.md) screens fixed simulated peaks against explicit error intervals. With ±0.5 kPa and ±0.05 N·m assumptions, the 4.1 mm manifold result becomes uncertain while shim carrier remains within limits. The error widths are illustrative and uncalibrated.

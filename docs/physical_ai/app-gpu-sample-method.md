@@ -67,3 +67,8 @@ The [mip control](app-mip-residency-control-v1.json) models dropping leading RGB
 ### Mip memory and image detail
 
 The [joint control](app-mip-quality-control-v1.json) pairs modeled mip residency with encoded-RGB and signed-edge error at a fixed 1024-pixel image scale. The 512-pixel mip is upsampled for that comparison. This does not measure rendered perception, GPU memory or APP behavior. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_mip_quality`.
+
+
+### Mip selection under explicit limits
+
+The [modeled selector](app-mip-quality-choice-v1.json) chooses the lowest-memory mip meeting declared image-error limits. With 35 MiB and unit RGB/edge limits it selects level 2. At 30 MiB it abstains. Run `.venv/bin/python -m scripts.choose_app_mip_quality --budget-mib 35 --rgb-limit 1 --edge-limit 1`. No APP execution is authorized or measured.

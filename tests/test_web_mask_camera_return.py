@@ -1,4 +1,5 @@
 from PIL import Image
+import pytest
 
 from scripts.compare_web_mask_camera import controls, preview, review
 
@@ -15,6 +16,9 @@ def test_identity_and_opaque_controls():
     shifted = result["shifted_3mm"]
     assert shifted["changes"]["axial"]["changed_rays"] > 0
     assert shifted["candidate_sha256"] != identity["candidate_sha256"]
+    assert opaque["geometry"]["ordered_corner_max_displacement_mm"] == 0
+    assert shifted["geometry"]["ordered_corner_max_displacement_mm"] == pytest.approx(3)
+    assert opaque["geometry"]["source"] == opaque["geometry"]["candidate"]
     assert not result["service_result"]
 
 

@@ -1682,3 +1682,6 @@ The [synthetic ray-state preview](web-mask-camera-controls.png) visualizes the s
 
 
 The [mask-return controls](web-mask-camera-return-controls-v1.json) now include a 3 mm translation alongside the opaque-material control. Reports retain changed-ray counts and source-grid bounds for locating differences.
+
+
+The [mask-return comparator](../../scripts/compare_web_mask_camera.py) also reports welded topology and ordered-corner displacement. The opaque control changes visibility with zero geometric displacement. A translated control moves the target by 3 mm. Ordered corners cannot establish correspondence after remeshing.

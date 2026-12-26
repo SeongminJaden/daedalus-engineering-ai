@@ -23095,3 +23095,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB return controls](web-mask-camera-return-controls-v1.json) include a translated target and changed-ray bounds. No WEB output was measured.
 - [Mip quality control](app-mip-quality-control-v1.json) compares modeled memory and image-space detail at a fixed scale. No GPU or APP run occurred.
 - Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+
+## 2026-12-26 KST — Uncertainty and modeled mip selection
+
+- [Section uncertainty](section-uncertainty-decision.md) applies illustrative demand intervals. The moderate box crosses the manifold stress and torque caps. Archive SHA-256 `397612e889b3c52b6e098da6483e73231528d4b54ff668ba7a99bdfd68549a47`.
+- [WEB controls](web-mask-camera-return-controls-v1.json) separate material visibility from welded topology and ordered-corner displacement. No service output was measured.
+- [Mip choice](app-mip-quality-choice-v1.json) screens modeled memory and image error with explicit limits. No GPU or APP run occurred.
+- Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

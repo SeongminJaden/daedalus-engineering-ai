@@ -9,8 +9,10 @@ import struct
 
 import numpy as np
 from PIL import Image, ImageDraw
+import trimesh
 
 from scripts import screen_web_mask_camera as camera
+from scripts.audit_workcell_topology import topology
 from scripts.prepare_animated_slide import encode, parse
 
 MAX_BYTES = 256 * 1024 * 1024
@@ -113,6 +115,19 @@ def ray_states(reference, candidate):
     return states
 
 
+def geometry_screen(reference, candidate):
+    a, *_ = surface(reference)
+    b, *_ = surface(candidate)
+    def inspect(triangles):
+        vertices = triangles.reshape(-1, 3)
+        faces = np.arange(len(vertices)).reshape(-1, 3)
+        return topology(trimesh.Trimesh(vertices=vertices, faces=faces, process=False))
+    return dict(source=inspect(a), candidate=inspect(b),
+                ordered_corner_max_displacement_mm=float(np.linalg.norm(a-b, axis=2).max()*1000)
+                if a.shape == b.shape else None,
+                correspondence_note="Ordered corners only. Reordering or remeshing invalidates displacement correspondence.")
+
+
 def compare(candidate):
     reference = camera.source_blob()
     views, changes = {}, {}
@@ -126,6 +141,7 @@ def compare(candidate):
     return dict(schema="daedalus.web_mask_camera_return.v1", status="measured",
                 source_sha256=hashlib.sha256(reference).hexdigest(),
                 candidate_sha256=hashlib.sha256(candidate).hexdigest(), views=views, changes=changes,
+                geometry=geometry_screen(reference, candidate),
                 scope="Fixed source-local orthographic rays on one named double-sided static target. "
                       "Other scene objects, shading and service provenance are not verified.")
 

@@ -28,6 +28,26 @@
         "grid_bounds_xy": null
       }
     },
+    "geometry": {
+      "source": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "ordered_corner_max_displacement_mm": 0.0,
+      "correspondence_note": "Ordered corners only. Reordering or remeshing invalidates displacement correspondence."
+    },
     "scope": "Fixed source-local orthographic rays on one named double-sided static target. Other scene objects, shading and service provenance are not verified."
   },
   "opaque": {
@@ -66,6 +86,26 @@
           ]
         ]
       }
+    },
+    "geometry": {
+      "source": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "ordered_corner_max_displacement_mm": 0.0,
+      "correspondence_note": "Ordered corners only. Reordering or remeshing invalidates displacement correspondence."
     },
     "scope": "Fixed source-local orthographic rays on one named double-sided static target. Other scene objects, shading and service provenance are not verified."
   },
@@ -107,6 +147,26 @@
         "total_rays": 1024,
         "grid_bounds_xy": null
       }
+    },
+    "geometry": {
+      "source": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "candidate": {
+        "triangles": 3376,
+        "welded_used_vertices": 1688,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "ordered_corner_max_displacement_mm": 3.0000000000000027,
+      "correspondence_note": "Ordered corners only. Reordering or remeshing invalidates displacement correspondence."
     },
     "scope": "Fixed source-local orthographic rays on one named double-sided static target. Other scene objects, shading and service provenance are not verified."
   },
