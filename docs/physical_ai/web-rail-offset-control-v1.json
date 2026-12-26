@@ -1,0 +1,86 @@
+{
+  "schema": "daedalus.web_rail_offset_control.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "supplied_sha256": "e23150c48a2366d5fb8daa36456b1697ff685c170fe43bf531e31ac536f45c2e",
+  "offset_z_m": 0.002,
+  "clearance": [
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "source_gap_mm": 3.9999764412641525,
+      "shifted_gap_mm": 3.9999764412641525,
+      "source_fixed_node": "rail-0",
+      "shifted_fixed_node": "roller-00"
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "source_gap_mm": 0.0,
+      "shifted_gap_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "shifted_fixed_node": "roller-01"
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-00-0",
+      "source_gap_mm": 0.0,
+      "shifted_gap_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "shifted_fixed_node": "roller-00"
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-01-0",
+      "source_gap_mm": 3.9999764412641525,
+      "shifted_gap_mm": 3.9999764412641525,
+      "source_fixed_node": "rail-0",
+      "shifted_fixed_node": "roller-01"
+    }
+  ],
+  "camera_rows": [
+    {
+      "time_s": 0.4375,
+      "node": "pin-00-0",
+      "source_visible": 25,
+      "supplied_visible": 25,
+      "source_displacement_mm": 29.999999329447746,
+      "supplied_displacement_mm": 29.999999329447746,
+      "source_ready": true,
+      "supplied_ready": true
+    },
+    {
+      "time_s": 0.4375,
+      "node": "pin-01-0",
+      "source_visible": 20,
+      "supplied_visible": 25,
+      "source_displacement_mm": 22.49999949708581,
+      "supplied_displacement_mm": 22.49999949708581,
+      "source_ready": true,
+      "supplied_ready": true
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "source_visible": 25,
+      "supplied_visible": 25,
+      "source_displacement_mm": 29.999999329447746,
+      "supplied_displacement_mm": 29.999999329447746,
+      "source_ready": true,
+      "supplied_ready": true
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "source_visible": 25,
+      "supplied_visible": 25,
+      "source_displacement_mm": 29.999999329447746,
+      "supplied_displacement_mm": 29.999999329447746,
+      "source_ready": true,
+      "supplied_ready": true
+    }
+  ],
+  "camera_lost_times_s": [],
+  "camera_added_times_s": [],
+  "service_result": null,
+  "scope": "Diagnostic source modification only. Sampled pin-to-static surface gaps and source-projected camera rays. Rail-to-other-part contact, solid containment, continuous clearance and service behavior remain unassessed."
+}

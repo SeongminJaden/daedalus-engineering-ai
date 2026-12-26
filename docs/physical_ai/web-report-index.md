@@ -1306,3 +1306,16 @@ Live job novelty, quote and balance remain unverified.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.preflight_web_workcell_motion
 ```
+
+### Rail offset diagnostic
+
+The [local rail control](web-rail-offset-control-v1.json) shifts the fixed rail
+2 mm along Z in the animated workcell. Both previously zero-gap pin samples
+still have zero surface gap, now attributed to rollers. At 0.4375 s the
+second pin's visible source rays change from 20 to 25. Moving the rail alone
+does not resolve the scene's contact question. Other rail contacts and
+continuous clearance remain unassessed.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_workcell_rail_offset
+```

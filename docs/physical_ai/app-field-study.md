@@ -1907,3 +1907,16 @@ authorization remain outstanding. No APP run was started.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.preflight_app_gripper
 ```
+
+### Workpiece tolerance screen
+
+The [local workpiece controls](app-gripper-workpiece-control-v1.json) compare
+a centered rigid 37.5–38.5 mm wide, 12 mm high section against the sampled
+jaw gaps and height overlap. At maximum width the source has a minimum
+−0.5 mm projected clearance. Closing each jaw by 0.5 mm gives −1.5 mm.
+The lifted jaw fails the 2 mm height-engagement screen. These illustrative
+dimensions do not establish contact force or actual APP behavior.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_gripper_workpiece
+```

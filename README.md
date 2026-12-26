@@ -2823,3 +2823,11 @@ approach. Both policies passed all three at both clocks. The longer clock
 improved two errors and worsened one. Each policy issued identical commands,
 so there was no coverage advantage. The approach shares commissioning lineage
 with development and the moves are independent continuations.
+
+### Triangular gauge choice
+
+The [triangular gauge choice](docs/physical_ai/triangular-gauge-choice.md) screens 3.5 and
+4.0 mm forearm walls on the same achieved motion. Both pass the fixed-motion
+limits. The thicker wall adds 41.2 g and reduces peak modeled stress by 8.8%,
+while requiring 0.101 N·m more peak torque. Its closed-loop tracking and
+commissioning remain unassessed.

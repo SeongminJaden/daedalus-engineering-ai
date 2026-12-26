@@ -1,0 +1,527 @@
+{
+  "schema": "daedalus.app_gripper_workpiece.v1",
+  "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+  "workpiece": {
+    "width_mm": [
+      37.5,
+      38.5
+    ],
+    "height_mm": 12.0,
+    "min_engagement_mm": 2.0
+  },
+  "cases": {
+    "identity": {
+      "sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "sections": [
+        {
+          "y_m": 0.025,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.035,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.045,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.055,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.065,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.07500000000000001,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.085,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.095,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.105,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.11499999999999999,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.125,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        }
+      ],
+      "all_sampled_clearance_pass": false,
+      "all_sampled_engagement_pass": true
+    },
+    "closed": {
+      "sha256": "987e5c0acf930e9964e9fa1ba40e695307eea57ea73703bfcdb05682a8c63f24",
+      "sections": [
+        {
+          "y_m": 0.025,
+          "gap_mm": 37.00000047683716,
+          "worst_width_clearance_mm": -1.4999995231628418,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.035,
+          "gap_mm": 41.00000113248825,
+          "worst_width_clearance_mm": 2.5000011324882507,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.045,
+          "gap_mm": 37.00000047683716,
+          "worst_width_clearance_mm": -1.4999995231628418,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.055,
+          "gap_mm": 41.00000113248825,
+          "worst_width_clearance_mm": 2.5000011324882507,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.065,
+          "gap_mm": 37.00000047683716,
+          "worst_width_clearance_mm": -1.4999995231628418,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.07500000000000001,
+          "gap_mm": 41.00000113248825,
+          "worst_width_clearance_mm": 2.5000011324882507,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.085,
+          "gap_mm": 37.00000047683716,
+          "worst_width_clearance_mm": -1.4999995231628418,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.095,
+          "gap_mm": 41.00000113248825,
+          "worst_width_clearance_mm": 2.5000011324882507,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.105,
+          "gap_mm": 37.00000047683716,
+          "worst_width_clearance_mm": -1.4999995231628418,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.11499999999999999,
+          "gap_mm": 41.00000113248825,
+          "worst_width_clearance_mm": 2.5000011324882507,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.125,
+          "gap_mm": 37.00000047683716,
+          "worst_width_clearance_mm": -1.4999995231628418,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        }
+      ],
+      "all_sampled_clearance_pass": false,
+      "all_sampled_engagement_pass": true
+    },
+    "lifted": {
+      "sha256": "441580f3f017825576594bcbd7359f45070b5060e3c0ca7e529178f0a4bc1cbe",
+      "sections": [
+        {
+          "y_m": 0.025,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": false
+        },
+        {
+          "y_m": 0.035,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": false
+        },
+        {
+          "y_m": 0.045,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": false
+        },
+        {
+          "y_m": 0.055,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": false
+        },
+        {
+          "y_m": 0.065,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": false
+        },
+        {
+          "y_m": 0.07500000000000001,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": false
+        },
+        {
+          "y_m": 0.085,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": false
+        },
+        {
+          "y_m": 0.095,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": false
+        },
+        {
+          "y_m": 0.105,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": false
+        },
+        {
+          "y_m": 0.11499999999999999,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": false
+        },
+        {
+          "y_m": 0.125,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            0.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": false
+        }
+      ],
+      "all_sampled_clearance_pass": false,
+      "all_sampled_engagement_pass": false
+    },
+    "missing_tooth": {
+      "sha256": "f24d946eaa18a9b54b079000f4a8cef0127aa3588e68072203c96e304f47f437",
+      "sections": [
+        {
+          "y_m": 0.025,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.035,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.045,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.055,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.065,
+          "gap_mm": 39.99999910593033,
+          "worst_width_clearance_mm": 1.4999991059303284,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.07500000000000001,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.085,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.095,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.105,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.11499999999999999,
+          "gap_mm": 41.999999433755875,
+          "worst_width_clearance_mm": 3.4999994337558746,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": true,
+          "engagement_pass": true
+        },
+        {
+          "y_m": 0.125,
+          "gap_mm": 37.99999877810478,
+          "worst_width_clearance_mm": -0.5000012218952179,
+          "jaw_height_overlap_mm": [
+            12.0,
+            12.0
+          ],
+          "clearance_pass": false,
+          "engagement_pass": true
+        }
+      ],
+      "all_sampled_clearance_pass": false,
+      "all_sampled_engagement_pass": true
+    }
+  },
+  "scope": "Centered rigid rectangular section, sampled planes only. Negative clearance indicates projected interference at maximum width. No compliance, insertion path, contact force or APP result is established."
+}

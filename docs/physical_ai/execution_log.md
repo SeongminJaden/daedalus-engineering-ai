@@ -22570,3 +22570,22 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official WEB and Desktop guidance was reviewed. Organizer mail search
   returned no matches. The last verified WEB session expired. No upload,
   charge, APP run or cloud action.
+
+## 2026-12-26 KST — Policy-conditioned gauge choice and contact diagnostics
+
+- The [triangular gauge choice](triangular-gauge-choice.md) replays 144
+  achieved-motion load samples for 3.5 and 4.0 mm walls. Both pass the fixed
+  motion screen. The thicker wall adds 41.2 g, reduces peak modeled stress
+  from 90.456 to 82.466 kPa and raises peak required torque from 3.492 to
+  3.593 N·m. The changed plant has no commissioned closed-loop result.
+  Archive SHA-256 `28fbc4f53ba87285d69494dfbfee240bfe3627a98325c258a409d44f026d1c63`.
+- The [rail offset control](web-rail-offset-control-v1.json) leaves two
+  zero-gap samples at rollers after a 2 mm rail shift. One sampled camera
+  count increases from 20 to 25. This is a local diagnostic.
+- The [gripper workpiece control](app-gripper-workpiece-control-v1.json)
+  screens illustrative width and height bounds. Source worst projected
+  clearance is −0.5 mm. No contact or APP performance was measured.
+- Official guides were reviewed and organizer mail search returned no
+  matches. The last verified WEB session expired. Live jobs, balance and APP
+  approval remain unverified. No upload, charge, APP run or cloud action.
+- Five focused tests passed, including byte-exact gauge reproduction.
