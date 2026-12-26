@@ -3121,3 +3121,5 @@ The [20-tick comparison](docs/physical_ai/key-tray-paired-timing.md) passes both
 The [key-tray schedule frontier](docs/physical_ai/key-tray-schedule-frontier.md) compares wall and timing choices under joint torque and stress caps.
 
 The [joint-work transfer](docs/physical_ai/mark-work-transfer.md) scores a work-based wall choice against a separate task’s stress gate.
+
+The [post-task handoff](docs/physical_ai/key-tray-stationary-handoff.md) checks the achieved key-tray endpoints during a fixed hold.

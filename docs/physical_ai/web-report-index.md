@@ -1824,3 +1824,14 @@ The reader requires flat, untransformed, named GLB nodes and supported
 non-interleaved accessors. Missing colors, unmatched positions and conflicting
 colors at a coincident position remain unassessed. Material and texture
 appearance are outside the check. No WEB return was measured.
+
+### Integrated color review
+
+The [workcell review](../../scripts/review_complex_workcell_return.py) accepts
+`--colors` for a supplied GLB. This adds matched bushing vertex RGBA
+comparisons to the topology, ellipse and camera report. Unsupported layouts
+remain unresolved. No WEB output has been measured.
+
+```sh
+.venv/bin/python -m scripts.review_complex_workcell_return complex-workcell-001.glb RETURN.glb --colors
+```

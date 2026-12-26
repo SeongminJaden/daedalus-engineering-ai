@@ -8,9 +8,10 @@ from scripts.check_complex_workcell_bore_resolution import PINS
 from scripts.compare_complex_camera_pair import source_bytes, compare as camera
 from scripts.compare_complex_workcell_connectivity import inspect_blob, compare_rows, WELD_M
 from scripts.screen_complex_pin_ellipse import compare as ellipse
+from scripts.compare_complex_bushing_colors import compare as colors
 
 
-def review(name, blob):
+def review(name, blob, include_colors=False):
     raw = source_bytes(name)
     if len(blob) > 256 * 1024 * 1024:
         raise ValueError("GLB exceeds local size limit")
@@ -32,7 +33,7 @@ def review(name, blob):
         camera_result = dict(status="sampled", views=views)
     except (ValueError, KeyError) as exc:
         camera_result = dict(status="unresolved", reason=str(exc))
-    return dict(schema="daedalus.complex_workcell_review.v1", source=name,
+    result = dict(schema="daedalus.complex_workcell_review.v1", source=name,
                 source_sha256=PINS[name], supplied_sha256=hashlib.sha256(blob).hexdigest(),
                 topology=dict(weld_grid_m=WELD_M, **topology),
                 ellipse=dict(unresolved_sections=angular["unresolved_sections"],
@@ -41,6 +42,14 @@ def review(name, blob):
                 scope="Source-relative local topology, sampled pin ellipse and sparse camera "
                       "checks. Surface fingerprints change under remeshing. No continuous "
                       "contact, rendering, codec identity or service provenance is certified.")
+    if include_colors:
+        try:
+            color = colors(name, blob)
+            result["colors"] = dict(status="sampled", **{k: color[k] for k in
+                ("missing_nodes", "added_nodes", "changed_points", "unassessed_nodes", "nodes")})
+        except (ValueError, KeyError) as exc:
+            result["colors"] = dict(status="unresolved", reason=str(exc))
+    return result
 
 
 def control():
@@ -65,8 +74,11 @@ if __name__ == "__main__":
     parser.add_argument("source", choices=tuple(PINS), nargs="?")
     parser.add_argument("candidate", type=Path, nargs="?")
     parser.add_argument("--control", action="store_true")
+    parser.add_argument("--colors", action="store_true")
     args = parser.parse_args()
     if (args.control and (args.source or args.candidate)) or (not args.control and not (args.source and args.candidate)):
         parser.error("Provide source and candidate, or --control")
-    print(json.dumps(control() if args.control else review(args.source, args.candidate.read_bytes()),
+    if args.control and args.colors:
+        parser.error("--colors requires a supplied GLB")
+    print(json.dumps(control() if args.control else review(args.source, args.candidate.read_bytes(), args.colors),
                      indent=2, allow_nan=False))

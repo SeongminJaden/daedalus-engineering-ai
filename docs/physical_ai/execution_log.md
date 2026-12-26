@@ -23302,3 +23302,16 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The guide was accessible, organizer search empty and WEB session expired.
   No service output, upload, debit, cloud action or APP run was observed.
   APP approval and live balance remain unverified.
+
+## 2026-12-26 KST — Post-task handoff and bound APP review
+
+- [Key-tray hold](key-tray-stationary-handoff.md) passes eight sampled hold
+  ticks for both walls from their achieved endpoints, ending at 4.00 s.
+  Peak hold stress is 89.867 and 88.350 kPa for 4.0 and 4.1 mm.
+  This is a reused synthetic simulation.
+- The WEB return review optionally checks vertex colors alongside geometry.
+  The APP session bundle screen cross-binds host and quote declarations,
+  including evidence validity through the planned session.
+- Guide accessible, organizer search empty and WEB session expired.
+  APP approval and live balance remain unverified. No upload, debit, cloud
+  action or APP run occurred.

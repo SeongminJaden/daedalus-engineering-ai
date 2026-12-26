@@ -20,3 +20,13 @@ def test_integrated_precision_control():
 def test_reject_unknown_source():
     with pytest.raises(ValueError, match="Unknown source"):
         review("unregistered.glb", b"")
+
+
+def test_optional_color_review_on_identity():
+    from scripts.compare_complex_camera_pair import source_bytes
+    name = "complex-workcell-001.glb"
+    result = review(name, source_bytes(name), include_colors=True)
+    assert result["colors"]["status"] == "sampled"
+    assert result["colors"]["changed_points"] == 0
+    assert result["colors"]["unassessed_nodes"] == []
+    assert len(result["colors"]["nodes"]) == 36

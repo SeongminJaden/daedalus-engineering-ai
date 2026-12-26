@@ -1593,3 +1593,7 @@ The [joint wall and timing screen](key-tray-schedule-frontier.md) retains unknow
 ### Joint-work transfer
 
 The [first-mark comparison](mark-work-transfer.md) preserves applied torque, achieved displacement and stress-gate failure when transferring a wall choice.
+
+### Key-tray post-task hold
+
+The [paired handoff replay](key-tray-stationary-handoff.md) checks eight hold ticks from each achieved endpoint. Both walls pass the sampled gates.

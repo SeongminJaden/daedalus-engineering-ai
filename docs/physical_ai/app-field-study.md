@@ -2350,3 +2350,15 @@ This source-relative screen does not verify APP execution or rendered quality.
 ```sh
 .venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --colors
 ```
+
+### Bound host and quote review
+
+The [session bundle screen](../../scripts/check_app_session_bundle.py)
+cross-checks declared host eligibility with the quoted provider, host and
+storage IDs. It checks evidence and quote validity across the planned
+session. Passing permits manual review only. It does not verify an account,
+authorize spending or launch resources. Keep real evidence private.
+
+```sh
+.venv/bin/python -m scripts.check_app_session_bundle PRIVATE_BUNDLE.json --as-of ISO_TIMESTAMP_WITH_TIMEZONE
+```
