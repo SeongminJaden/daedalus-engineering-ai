@@ -23796,3 +23796,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The design consumer](indicator-plunger-coverage.md) selects 3.60 mm at 2 s or 3.66 mm at 1.5 s for one observed pass. Neither qualifies for two observed passes.
 - [The topology audit](complex-workcell-precision-topology.md) preserves all 36 bushing counts for both precision controls. The 12-bit gauge still intrudes.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Heavier-arm coverage and return review
+
+- [The 3.66 mm release](plunger-heavy-coverage.md) also abstains on the plunger query. Both designs have one autonomous pass out of two tasks.
+- [The local return reviewer](workcell-gauge-return.md) reproduces the registered gauge envelope on synthetic controls. No service return was evaluated.
+- Guide and organizer search reviewed. WEB session expired; APP approval unverified. No upload, debit, cloud action or APP run occurred.

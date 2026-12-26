@@ -2614,3 +2614,7 @@ obtained and no category grants automatic approval.
 ### Local topology control
 
 [The audit](complex-workcell-precision-topology.md) compares synthetic precision controls. No APP execution is established.
+
+### Local return gauge control
+
+[The reviewer](workcell-gauge-return.md) tests local static GLBs. No APP execution is established.

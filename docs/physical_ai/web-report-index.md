@@ -2298,3 +2298,7 @@ obtained and no category grants automatic approval.
 ### Precision and connectivity
 
 [The local topology control](complex-workcell-precision-topology.md) preserves all 36 bushing connectivity counts at 12 and 14 bits. Clearance remains a separate test.
+
+### Static return gauge reviewer
+
+[The reviewer](workcell-gauge-return.md) accepts a local GLB and reports a registered sweep. Only synthetic controls were tested.

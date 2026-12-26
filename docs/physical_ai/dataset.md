@@ -3481,3 +3481,7 @@ commissioning of the changed sections remains unassessed.
 ### Cross-task coverage record
 
 [The decision](indicator-plunger-coverage.md) preserves abstained and unassessed outcomes across two task families.
+
+### Heavier-arm query record
+
+[The record](plunger-heavy-coverage.md) preserves the design-specific release and policy abstention without physical imputation.

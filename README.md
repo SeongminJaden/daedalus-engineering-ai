@@ -3380,3 +3380,7 @@ intervals do not bound the changed-plant simulations.
 ### Cross-task design coverage and topology
 
 [The design consumer](docs/physical_ai/indicator-plunger-coverage.md) retains unknown task outcomes. [The local topology audit](docs/physical_ai/complex-workcell-precision-topology.md) finds unchanged connectivity counts despite a gauge intrusion.
+
+### Design coverage and return review
+
+[The heavier-arm study](docs/physical_ai/plunger-heavy-coverage.md) closes the missing policy query. [The local return reviewer](docs/physical_ai/workcell-gauge-return.md) checks a static GLB against the registered gauge.

@@ -1867,3 +1867,7 @@ commissioning of the changed sections remains unassessed.
 ### Cross-task selection
 
 [The consumer](indicator-plunger-coverage.md) selects by mass only after the required observed task coverage is met.
+
+### Completed coverage comparison
+
+[The heavier-arm query](plunger-heavy-coverage.md) resolves autonomous coverage to 1/2. Neither design qualifies for both tasks.

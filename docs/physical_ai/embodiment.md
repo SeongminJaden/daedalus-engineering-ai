@@ -6633,3 +6633,7 @@ commissioning of the changed sections remains unassessed.
 ### Cross-task design coverage
 
 [The consumer](indicator-plunger-coverage.md) bounds observed and possible task coverage before selecting a design.
+
+### Heavier-arm task coverage
+
+[The independent release](plunger-heavy-coverage.md) gives one autonomous pass out of two tasks for the 3.66 mm design.
