@@ -1,0 +1,188 @@
+{
+  "identical": {
+    "schema": "daedalus.workcell_transition_return.v1",
+    "source_motion_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "candidate_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "track": null,
+    "run_id": null,
+    "tolerance_s": 0.005,
+    "rows": [
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "directed_window_s": [
+          0.25,
+          0.0
+        ],
+        "source_status": "bracketed_first_below",
+        "candidate_status": "bracketed_first_below",
+        "source_interval_s": [
+          0.224609375,
+          0.2255859375
+        ],
+        "candidate_interval_s": [
+          0.224609375,
+          0.2255859375
+        ],
+        "delta_interval_s": [
+          -0.0009765625,
+          0.0009765625
+        ],
+        "status": "within_tolerance"
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "directed_window_s": [
+          0.25,
+          0.0
+        ],
+        "source_status": "bracketed_first_below",
+        "candidate_status": "bracketed_first_below",
+        "source_interval_s": [
+          0.224609375,
+          0.2255859375
+        ],
+        "candidate_interval_s": [
+          0.224609375,
+          0.2255859375
+        ],
+        "delta_interval_s": [
+          -0.0009765625,
+          0.0009765625
+        ],
+        "status": "within_tolerance"
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "directed_window_s": [
+          0.5,
+          0.25
+        ],
+        "source_status": "bracketed_first_below",
+        "candidate_status": "bracketed_first_below",
+        "source_interval_s": [
+          0.474609375,
+          0.4755859375
+        ],
+        "candidate_interval_s": [
+          0.474609375,
+          0.4755859375
+        ],
+        "delta_interval_s": [
+          -0.0009765625,
+          0.0009765625
+        ],
+        "status": "within_tolerance"
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "directed_window_s": [
+          0.5,
+          0.25
+        ],
+        "source_status": "bracketed_first_below",
+        "candidate_status": "bracketed_first_below",
+        "source_interval_s": [
+          0.474609375,
+          0.4755859375
+        ],
+        "candidate_interval_s": [
+          0.474609375,
+          0.4755859375
+        ],
+        "delta_interval_s": [
+          -0.0009765625,
+          0.0009765625
+        ],
+        "status": "within_tolerance"
+      }
+    ],
+    "service_provenance_verified": false,
+    "app_cloud_review_required": false,
+    "scope": "Source geometry with supplied translation tracks. Time intervals bound selected unsigned surface-gap threshold crossings. No returned mesh, contact, service or cloud provenance is authenticated."
+  },
+  "frozen": {
+    "schema": "daedalus.workcell_transition_return.v1",
+    "source_motion_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "track": null,
+    "run_id": null,
+    "tolerance_s": 0.005,
+    "rows": [
+      {
+        "node": "pin-00-0",
+        "obstacle": "rail-0",
+        "directed_window_s": [
+          0.25,
+          0.0
+        ],
+        "source_status": "bracketed_first_below",
+        "candidate_status": "already_below",
+        "source_interval_s": [
+          0.224609375,
+          0.2255859375
+        ],
+        "candidate_interval_s": null,
+        "delta_interval_s": null,
+        "status": "event_outside_window_or_missing"
+      },
+      {
+        "node": "pin-00-0",
+        "obstacle": "roller-00",
+        "directed_window_s": [
+          0.25,
+          0.0
+        ],
+        "source_status": "bracketed_first_below",
+        "candidate_status": "already_below",
+        "source_interval_s": [
+          0.224609375,
+          0.2255859375
+        ],
+        "candidate_interval_s": null,
+        "delta_interval_s": null,
+        "status": "event_outside_window_or_missing"
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "rail-0",
+        "directed_window_s": [
+          0.5,
+          0.25
+        ],
+        "source_status": "bracketed_first_below",
+        "candidate_status": "already_below",
+        "source_interval_s": [
+          0.474609375,
+          0.4755859375
+        ],
+        "candidate_interval_s": null,
+        "delta_interval_s": null,
+        "status": "event_outside_window_or_missing"
+      },
+      {
+        "node": "pin-01-0",
+        "obstacle": "roller-01",
+        "directed_window_s": [
+          0.5,
+          0.25
+        ],
+        "source_status": "bracketed_first_below",
+        "candidate_status": "already_below",
+        "source_interval_s": [
+          0.474609375,
+          0.4755859375
+        ],
+        "candidate_interval_s": null,
+        "delta_interval_s": null,
+        "status": "event_outside_window_or_missing"
+      }
+    ],
+    "service_provenance_verified": false,
+    "app_cloud_review_required": false,
+    "scope": "Source geometry with supplied translation tracks. Time intervals bound selected unsigned surface-gap threshold crossings. No returned mesh, contact, service or cloud provenance is authenticated."
+  }
+}

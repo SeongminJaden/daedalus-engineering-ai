@@ -3155,3 +3155,5 @@ The [caller-cap selector](docs/physical_ai/drive-caller-choice.md) retains uncer
 The [light-guide preflight](docs/physical_ai/light-guide-preflight.md) records an entry abstention and a blocked witness on a new authored fixture.
 
 The [axial adapter study](docs/physical_ai/light-guide-axial-adapter.md) evaluates synthetic support augmentation on the reused light-guide entry.
+
+The [light-guide entry replay](docs/physical_ai/light-guide-entry-replay.md) records a simulated stress-budget failure and blocks the witness handoff.

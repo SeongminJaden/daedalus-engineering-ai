@@ -2075,3 +2075,22 @@ establish contact, returned mesh identity or service behavior.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.bracket_workcell_clearance_transition RETURN.glb
 ```
+
+### Comparing returned clearance-transition timing
+
+The [synthetic return controls](web-workcell-transition-return-controls-v1.json)
+compare threshold-crossing intervals for the selected rail and roller
+surfaces. Interval subtraction retains uncertainty in both source and
+candidate brackets. A frozen track is already below threshold at the
+window start, so no crossing-time difference is assigned.
+
+A manually supplied WEB receipt binds source and candidate hashes before
+review. The APP path additionally binds the declared closed cloud session
+and reviewed plan. Both paths use source surfaces with the supplied
+translations. Neither authenticates service provenance or returned geometry.
+No new service job or issue is recorded.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_workcell_transition_return PRIVATE_RECEIPT.json RETURN.glb
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_app_transition_return BUNDLE.json MOTION.json CLOUD.json RETURN.glb --plan-as-of 2026-12-26T12:00:00+09:00
+```

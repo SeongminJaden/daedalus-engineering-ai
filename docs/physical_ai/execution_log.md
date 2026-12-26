@@ -23476,3 +23476,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Axial adapter](light-guide-axial-adapter.md) issues the reused entry command after training-only augmentation. Physical performance and the witness remain unassessed.
 - [Rail transition controls](web-workcell-rail-transition-controls-v1.json) bracket the 1 mm threshold on source surfaces. Frozen controls start below threshold.
 - WEB session expired, organizer search empty, and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Entry replay and transition return review
+
+- [Entry replay](light-guide-entry-replay.md) reaches the target but fails the selected stress budget. No witness is issued.
+- [Transition return controls](web-workcell-transition-return-controls-v1.json) compare bounded timing intervals. APP review requires declared cloud closure before local comparison.
+- WEB session expired, organizer search empty, and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

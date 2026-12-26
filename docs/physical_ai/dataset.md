@@ -3274,3 +3274,7 @@ The [light-guide preflight](light-guide-preflight.md) tests a sealed design and 
 ### Light-guide axial augmentation
 
 The [axial adapter](light-guide-axial-adapter.md) adds six training-only synthetic rotations after the light-guide entry abstention. The reused entry receives a command; tracking and the second mark remain unassessed.
+
+### Light-guide physical feasibility
+
+The [light-guide entry replay](light-guide-entry-replay.md) reaches the entry in simulation but exceeds the selected stress budget by 0.986 kPa. The achieved-state handoff and witness are blocked.
