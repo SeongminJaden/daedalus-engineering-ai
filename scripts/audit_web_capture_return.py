@@ -38,12 +38,12 @@ def visible_count(scene, name, eye, rays):
     return count
 
 
-def compare(candidate, times=TIMES):
+def compare(candidate, times=TIMES, reference=None):
     times = tuple(times)
     if (not times or len(times) > 9 or len(set(times)) != len(times)
             or any(not np.isfinite(t) or not 0 <= t <= 1 for t in times)):
         raise ValueError("Expected up to nine distinct times in [0, 1]")
-    source, _ = build()
+    source = build()[0] if reference is None else reference
     report = dict(schema="daedalus.web_capture_return.v1", source_sha256=digest(source),
                   supplied_sha256=digest(candidate), view=VIEW, times_s=sorted(times),
                   criteria=dict(min_visible_rays=15, grid_rays=25, min_displacement_mm=10),

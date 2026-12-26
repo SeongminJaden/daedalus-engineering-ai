@@ -1974,3 +1974,15 @@ device approval or cloud billing has been verified.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.export_app_gripper_refinement --output-dir artifacts/beta/gripper-refined-001
 ```
+
+### Return audit against the refined gripper
+
+The [local controls](app-gripper-candidate-controls-v1.json) compare a
+supplied GLB to the 11,520-triangle input. The coarse 180-triangle control
+retains the sampled functional and topology checks. A missing tooth changes
+the aperture screen. These checks cannot establish APP execution or
+grasp stability.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_gripper_candidate RETURNED.glb
+```

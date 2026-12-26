@@ -1384,3 +1384,16 @@ submission.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.export_web_channel_candidate --output-dir artifacts/beta/channel-candidate-004
 ```
+
+### Return audit against selected channel placement
+
+The [local controls](web-channel-candidate-controls-v1.json) compare a
+supplied GLB against the selected 4/2 mm input. The original unshifted source
+differs by 2 mm in both pin tracks. Dropping one channel triggers contract
+review and a 30.067 mm maximum track error. The audit also records sampled
+clearances, topology and camera readiness against the selected reference.
+These controls are synthetic, with no service return.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_channel_candidate RETURNED.glb
+```

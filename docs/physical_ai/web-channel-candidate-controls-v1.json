@@ -1,0 +1,107 @@
+{
+  "schema": "daedalus.web_channel_candidate_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_channel_candidate_audit.v1",
+    "reference_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+    "supplied_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+    "motion_tolerance_mm": 0.1,
+    "contract": {
+      "status": "within_contract",
+      "missing": [],
+      "extra": [],
+      "invalid": []
+    },
+    "motion": {
+      "pin-00-0": {
+        "status": "within_screen",
+        "channel": "linear",
+        "max_error_mm": 0.0,
+        "worst_time_s": 0.0
+      },
+      "pin-01-0": {
+        "status": "within_screen",
+        "channel": "linear",
+        "max_error_mm": 0.0,
+        "worst_time_s": 0.0
+      }
+    },
+    "scope": "Local comparison to the selected synthetic input. Sampled surface gaps and source-projected rays do not establish continuous clearance or rendered detection.",
+    "topology": {
+      "missing_nodes": [],
+      "added_nodes": [],
+      "changed_nodes": []
+    },
+    "clearance": [
+      {
+        "time_s": 0.25,
+        "node": "pin-00-0",
+        "reference_mm": 4.472114840954851,
+        "supplied_mm": 4.472114840954851
+      },
+      {
+        "time_s": 0.25,
+        "node": "pin-01-0",
+        "reference_mm": 1.9999999050050974,
+        "supplied_mm": 1.9999999050050974
+      },
+      {
+        "time_s": 0.75,
+        "node": "pin-00-0",
+        "reference_mm": 1.9999999050050974,
+        "supplied_mm": 1.9999999050050974
+      },
+      {
+        "time_s": 0.75,
+        "node": "pin-01-0",
+        "reference_mm": 4.472114840954851,
+        "supplied_mm": 4.472114840954851
+      }
+    ],
+    "camera": {
+      "status": "measured",
+      "lost_ready_times_s": [],
+      "added_ready_times_s": []
+    },
+    "status": "measured"
+  },
+  "dropped_contract": {
+    "status": "review_contract",
+    "missing": [
+      {
+        "node": "pin-01-0",
+        "path": "translation",
+        "count": 1
+      }
+    ],
+    "extra": [],
+    "invalid": []
+  },
+  "dropped_motion": {
+    "pin-00-0": {
+      "status": "within_screen",
+      "channel": "linear",
+      "max_error_mm": 0.0,
+      "worst_time_s": 0.0
+    },
+    "pin-01-0": {
+      "status": "outside_screen",
+      "channel": "static",
+      "max_error_mm": 30.0665920939977,
+      "worst_time_s": 0.5
+    }
+  },
+  "original_motion": {
+    "pin-00-0": {
+      "status": "outside_screen",
+      "channel": "linear",
+      "max_error_mm": 2.0000000949949026,
+      "worst_time_s": 0.0
+    },
+    "pin-01-0": {
+      "status": "outside_screen",
+      "channel": "linear",
+      "max_error_mm": 2.0000000949949026,
+      "worst_time_s": 0.0
+    }
+  }
+}

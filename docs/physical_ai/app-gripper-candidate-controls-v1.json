@@ -1,0 +1,42 @@
+{
+  "schema": "daedalus.app_gripper_candidate_controls.v1",
+  "identity": {
+    "schema": "daedalus.app_gripper_candidate_audit.v1",
+    "reference_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+    "supplied_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+    "functional": {
+      "aperture": "within_screen",
+      "height": "within_screen",
+      "faces": "within_screen"
+    },
+    "missing_nodes": [],
+    "added_nodes": [],
+    "changed_invariants": {},
+    "reference_faces": 11520,
+    "supplied_faces": 11520,
+    "minimum_sampled_clearance_mm": 0.4999987781047821,
+    "scope": "Local file comparison to the refined input. Topology invariants and sampled functional geometry do not establish contact force, GPU execution or APP provenance."
+  },
+  "coarse_control": {
+    "schema": "daedalus.app_gripper_candidate_audit.v1",
+    "reference_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+    "supplied_sha256": "1160a77953f287527bd4f6a086e34dde4a4946004b328e86193579792af511c6",
+    "functional": {
+      "aperture": "within_screen",
+      "height": "within_screen",
+      "faces": "within_screen"
+    },
+    "missing_nodes": [],
+    "added_nodes": [],
+    "changed_invariants": {},
+    "reference_faces": 11520,
+    "supplied_faces": 180,
+    "minimum_sampled_clearance_mm": 0.4999987781047821,
+    "scope": "Local file comparison to the refined input. Topology invariants and sampled functional geometry do not establish contact force, GPU execution or APP provenance."
+  },
+  "missing_tooth_function": {
+    "aperture": "outside_screen",
+    "height": "within_screen",
+    "faces": "within_screen"
+  }
+}

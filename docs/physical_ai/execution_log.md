@@ -22678,3 +22678,22 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official WEB and Desktop guides were reviewed and the refreshed organizer
   mail search returned no matches. Live jobs, balance and APP approval
   remain unverified. No debit occurred.
+
+## 2026-12-26 KST — Ordered route and reference-specific return audits
+
+- The [ordered route](raised-triangle-route.md) reuses the first mark for
+  each gauge and carries its achieved state forward. The second request is
+  excluded at 3.589 mm from axial training, below the 4 mm threshold.
+  The third is blocked. No second command or physical failure is observed.
+  Archive SHA-256 `29267a0a257f62a78c13f9cdb53289676e7eae028134f8d28920149feeff0c96`.
+- The [WEB return controls](web-channel-candidate-controls-v1.json) compare
+  against the selected placement and detect a missing channel. The
+  unshifted source differs by 2 mm in both tracks.
+- The [APP return controls](app-gripper-candidate-controls-v1.json) compare
+  against the refined gripper. The coarse control preserves the sampled
+  geometry while using 64 times fewer triangles. A missing tooth fails
+  aperture screening.
+- Official guides were reviewed. The existing WEB workspace displayed
+  Session Expired. Organizer mail search returned no matches. Live jobs,
+  balance and APP approval remain unverified. No login was attempted,
+  upload, debit, cloud action or APP run occurred.

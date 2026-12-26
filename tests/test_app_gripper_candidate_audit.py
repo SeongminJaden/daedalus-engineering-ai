@@ -1,0 +1,16 @@
+import json
+from pathlib import Path
+
+from scripts import audit_app_gripper_candidate as audit
+
+
+def test_refined_and_coarse_controls():
+    data = audit.controls()
+    assert data == json.loads(Path("docs/physical_ai/app-gripper-candidate-controls-v1.json").read_text())
+    identity, coarse = data["identity"], data["coarse_control"]
+    assert identity["reference_sha256"] == identity["supplied_sha256"]
+    assert set(identity["functional"].values()) == {"within_screen"}
+    assert set(coarse["functional"].values()) == {"within_screen"}
+    assert coarse["supplied_faces"] * 64 == coarse["reference_faces"]
+    assert coarse["changed_invariants"] == {}
+    assert data["missing_tooth_function"]["aperture"] == "outside_screen"

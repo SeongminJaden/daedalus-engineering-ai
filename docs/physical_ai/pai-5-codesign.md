@@ -1319,3 +1319,7 @@ The [versioned dataset](triangular-paired-dataset.md) links twelve simulated exe
 ### Budget-conditioned design selection
 
 The [sealed selector](triangular-sealed-choice.md) chooses gauges using development evidence. The [context policy comparison](triangular-context-policy.md) passes four of five retrospective budgets on the raised fixture, compared with three for one fixed gauge. The contexts reuse the same six simulated evaluation marks.
+
+### Ordered fixture traversal
+
+The [ordered route](raised-triangle-route.md) carries achieved state between marks. Both gauges pass the first mark. The second request falls inside the training-separation exclusion, blocking the third. The remaining physical motions are unassessed.
