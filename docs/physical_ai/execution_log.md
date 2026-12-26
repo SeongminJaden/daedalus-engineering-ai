@@ -23653,3 +23653,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [A separate offset fixture](offset-bore-gate.md) selects the first eligible translation from 24 geometry-only candidates. The frozen policy abstains on all four requests.
 - No rollout or demand-gate score is available. The original exclusion remains archived. Commission support on separate training data before a new held-out test.
+
+## 2026-12-27 KST — Teacher support and tag surface sampling
+
+- [Rotated-cube lessons](offset-bore-lessons.md) expand synthetic support on an axial control. Both policies still abstain on all four reused bore requests; dynamics and gate accuracy remain unassessed.
+- [Tag surface diagnostics](gate-tag-surface.md) pass benign subdivision and reject blank texture and changed UVs. No service return is established.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

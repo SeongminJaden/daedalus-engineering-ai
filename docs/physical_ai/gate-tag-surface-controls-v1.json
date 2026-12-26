@@ -1,0 +1,56 @@
+{
+  "schema": "daedalus.gate_tag_surface_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.gate_tag_surface.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "grid": 64,
+    "status": "measured",
+    "missing_samples": 0,
+    "mean_rgb_error": 0.0,
+    "max_patch_mae": 0.0,
+    "material_unchanged": true,
+    "passes": true,
+    "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+  },
+  "subdivided": {
+    "schema": "daedalus.gate_tag_surface.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "59a2925f16412b448128fabc8cb6af429399d04e1d078b6d3fb8e6e724e17471",
+    "grid": 64,
+    "status": "measured",
+    "missing_samples": 0,
+    "mean_rgb_error": 0.00027310554342703237,
+    "max_patch_mae": 0.0003777906361313865,
+    "material_unchanged": true,
+    "passes": true,
+    "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+  },
+  "blank": {
+    "schema": "daedalus.gate_tag_surface.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "594920706c91a3e62f8b31b7f656d07e3a267efacf845fbf5c807bdfd27ca8ab",
+    "grid": 64,
+    "status": "measured",
+    "missing_samples": 0,
+    "mean_rgb_error": 135.4570770263673,
+    "max_patch_mae": 167.71105957031256,
+    "material_unchanged": true,
+    "passes": false,
+    "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+  },
+  "shifted_uv": {
+    "schema": "daedalus.gate_tag_surface.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "fd9ee0a69a43d0ca55ad78b1224302dcc2a2e78ee5bbc0755320a253f883badf",
+    "grid": 64,
+    "status": "measured",
+    "missing_samples": 0,
+    "mean_rgb_error": 41.83019342422486,
+    "max_patch_mae": 127.13043365478508,
+    "material_unchanged": true,
+    "passes": false,
+    "scope": "Planar tag coverage and encoded RGB bilinear samples. No lighting or rendered visibility."
+  }
+}

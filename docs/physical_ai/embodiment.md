@@ -6536,3 +6536,9 @@ Both withhold the observed stress failure and allow three successes.
 The [offset-bore study](offset-bore-gate.md) selects a separated fixture
 using geometry alone. The frozen policy abstains on all four requests.
 No dynamic or demand-gate outcome is available.
+
+### Training-only support expansion
+
+[Rotated-cube lessons](offset-bore-lessons.md) expand synthetic policy support.
+The reused offset-bore fixture still produces four abstentions. No dynamic
+outcomes are available.

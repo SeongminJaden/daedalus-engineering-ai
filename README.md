@@ -3269,3 +3269,10 @@ Both withhold the observed stress failure and allow three successes.
 The [offset-bore study](docs/physical_ai/offset-bore-gate.md) selects a
 geometrically separated fixture before querying the frozen policy. All four
 requests were abstentions, leaving demand-gate accuracy unassessed.
+
+### Policy support and tag surface diagnostics
+
+[Separate teacher lessons](docs/physical_ai/offset-bore-lessons.md) expand
+the synthetic policy support but leave all four offset-bore requests unserved.
+[Tag surface sampling](docs/physical_ai/gate-tag-surface.md) distinguishes
+benign subdivision from texture and UV damage in local controls.

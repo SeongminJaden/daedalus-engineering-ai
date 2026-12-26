@@ -2200,3 +2200,9 @@ return was obtained.
 The [packet builder](gate-test-packet.md) verifies a pinned synthetic GLB
 against archived inputs and local preflight. No archived match was found.
 Live novelty, quote and balance remain unverified. No upload occurred.
+
+### Planar tag surface diagnostics
+
+[Local surface samples](gate-tag-surface.md) distinguish harmless subdivision
+from blank texture and changed UVs. This diagnostic does not override the
+strict preflight or establish a service result.

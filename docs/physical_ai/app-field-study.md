@@ -2516,3 +2516,9 @@ texture and UV failures. No APP run or cloud action was performed.
 The [packet builder](gate-test-packet.md) prepares a single synthetic GLB
 without launching APP or cloud resources. Eligibility and cloud authorization
 remain unverified.
+
+### Planar tag surface diagnostics
+
+[Local surface samples](gate-tag-surface.md) distinguish harmless subdivision
+from blank texture and changed UVs. This diagnostic does not override the
+strict preflight or establish a service result.
