@@ -35,3 +35,11 @@ The [pose envelope](app-gripper-pose-envelope-v1.json) brackets the first sample
 ### Coupled pose screen
 
 The [combined pose control](app-gripper-combined-pose-v1.json) clips a rotated rectangular slab against sampled jaw height spans using Rz(yaw) Rx(pitch). All nine combinations of ±0.05° yaw and ±14.7° pitch, including zero, pass the projected 0.2 mm gap and 2 mm overlap screens. The smallest reported gap is 0.206 mm and overlap 2.086 mm. The slab has no finite ends and no contact simulation is performed.
+
+### Coupled pose return audit
+
+The [return controls](app-gripper-pose-return-controls-v1.json) compare the nine registered yaw/pitch screens against the selected gripper. An inward jaw shift loses all nine passing poses. The audit accepts one local GLB and does not establish APP provenance or contact stability.
+
+```sh
+.venv/bin/python -m scripts.audit_app_gripper_pose_return RETURNED.glb
+```

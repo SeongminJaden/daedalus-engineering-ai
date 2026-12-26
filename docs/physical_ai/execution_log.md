@@ -22804,3 +22804,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official guides were reviewed and the refreshed organizer mail search
   returned no matches. Live jobs, balance and APP approval remain
   unverified. No login, upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Paired decision dataset and local return audits
+
+- The [payload decision dataset](payload-decision-dataset.md) exports six
+  contexts, twelve selection marks and six transfer marks. Both 150 g
+  transfer groups remain unobserved. Split reading verifies provenance
+  and prevents context duplication from inflating the evidence count.
+  Archive SHA-256 `7ee3e4314f904cf1d9ac4c9f8525f1262749783db8a257ed5b60b2475146026f`.
+- The [WEB bore control](web-bushing-bore-controls-v1.json) preserves
+  topology while a 5% radial shrink changes sampled gauge clearance
+  from +0.250 to −0.250 mm.
+- The [APP pose return control](app-gripper-pose-return-controls-v1.json)
+  loses all nine sampled poses after an inward jaw shift. Both audits
+  accept one local GLB for future comparison.
+- Official guides were reviewed and the refreshed organizer mail search
+  returned no matches. Live jobs, balance and APP approval remain
+  unverified. No login, upload, debit, cloud action or APP run occurred.

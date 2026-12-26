@@ -1347,3 +1347,7 @@ The [two-load decision](raised-triangle-payload-choice.md) scores each gauge at 
 ### Gauge selection on another fixture
 
 The [archived transfer](raised-payload-choice-transfer.md) applies the two-load selector to independent 125 g triangular marks. It passes the three contexts it selected and retains three abstentions. The fixed 3.5 mm gauge passes all six. A two-load target result remains unassessed.
+
+### Paired payload decision dataset
+
+The [versioned dataset](payload-decision-dataset.md) links six budget contexts to 18 unique simulated marks. It separates design selection from transfer evaluation and retains the two unobserved 150 g transfer groups. Neither split permits policy training.

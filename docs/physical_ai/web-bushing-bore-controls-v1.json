@@ -1,0 +1,829 @@
+{
+  "schema": "daedalus.web_bushing_bore_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_bushing_bore.v1",
+    "reference_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+    "supplied_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+    "node": "bushing-3-8",
+    "gauge_radius_mm": 9.75,
+    "reference_topology": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "supplied_topology": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "max_radial_error_mm": 0.0,
+    "minimum_sampled_clearance_mm": 0.24999046325683594,
+    "status": "within_screen",
+    "rows": [
+      {
+        "depth_m": -0.015,
+        "angle_deg": 0.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 22.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 45.0,
+        "reference_radius_mm": 10.000014158785785,
+        "supplied_radius_mm": 10.000014158785785,
+        "clearance_mm": 0.2500141587857847,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 67.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 90.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 112.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 135.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 10.000014158785783,
+        "clearance_mm": 0.2500141587857829,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 157.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 180.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 202.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 225.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 10.000014158785783,
+        "clearance_mm": 0.2500141587857829,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 247.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 270.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 292.5,
+        "reference_radius_mm": 9.999993784565484,
+        "supplied_radius_mm": 9.999993784565484,
+        "clearance_mm": 0.2499937845654845,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 315.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 10.000014158785783,
+        "clearance_mm": 0.2500141587857829,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 337.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 0.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 22.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 45.0,
+        "reference_radius_mm": 10.000014158785785,
+        "supplied_radius_mm": 10.000014158785785,
+        "clearance_mm": 0.2500141587857847,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 67.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 90.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 112.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 135.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 10.000014158785783,
+        "clearance_mm": 0.2500141587857829,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 157.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 180.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 202.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 225.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 10.000014158785783,
+        "clearance_mm": 0.2500141587857829,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 247.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 270.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 292.5,
+        "reference_radius_mm": 9.999993784565484,
+        "supplied_radius_mm": 9.999993784565484,
+        "clearance_mm": 0.2499937845654845,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 315.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 10.000014158785783,
+        "clearance_mm": 0.2500141587857829,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 337.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 0.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 22.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 45.0,
+        "reference_radius_mm": 10.000014158785785,
+        "supplied_radius_mm": 10.000014158785785,
+        "clearance_mm": 0.2500141587857847,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 67.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 90.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 112.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 135.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 10.000014158785783,
+        "clearance_mm": 0.2500141587857829,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 157.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 180.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 202.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 225.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 10.000014158785783,
+        "clearance_mm": 0.2500141587857829,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 247.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 270.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.999990463256836,
+        "clearance_mm": 0.24999046325683594,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 292.5,
+        "reference_radius_mm": 9.999993784565484,
+        "supplied_radius_mm": 9.999993784565484,
+        "clearance_mm": 0.2499937845654845,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 315.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 10.000014158785783,
+        "clearance_mm": 0.2500141587857829,
+        "error_mm": 0.0
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 337.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.999993784565483,
+        "clearance_mm": 0.2499937845654827,
+        "error_mm": 0.0
+      }
+    ],
+    "scope": "Fixed reference-axis radial rays at three depths. The pin gauge is illustrative. No continuous insertion, solid containment or WEB result is measured."
+  },
+  "radial_shrink": {
+    "schema": "daedalus.web_bushing_bore.v1",
+    "reference_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+    "supplied_sha256": "ec02e238ec5829de12561606ec20d66107e6a98d4c210eb0336234880c8f3393",
+    "node": "bushing-3-8",
+    "gauge_radius_mm": 9.75,
+    "reference_topology": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "supplied_topology": {
+      "triangles": 12288,
+      "welded_used_vertices": 6144,
+      "components": 1,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "degenerate_triangles": 0
+    },
+    "max_radial_error_mm": 0.5000007079393214,
+    "minimum_sampled_clearance_mm": -0.2500090599060947,
+    "status": "outside_screen",
+    "rows": [
+      {
+        "depth_m": -0.015,
+        "angle_deg": 0.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940094015,
+        "clearance_mm": -0.25000905990598454,
+        "error_mm": 0.4999995231628205
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 22.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337186,
+        "clearance_mm": -0.2500059046628138,
+        "error_mm": 0.4999996892282965
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 45.0,
+        "reference_radius_mm": 10.000014158785785,
+        "supplied_radius_mm": 9.500013450846541,
+        "clearance_mm": -0.24998654915345853,
+        "error_mm": 0.5000007079392432
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 67.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337247,
+        "clearance_mm": -0.2500059046627534,
+        "error_mm": 0.4999996892282361
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 90.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940094015,
+        "clearance_mm": -0.25000905990598454,
+        "error_mm": 0.4999995231628205
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 112.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337286,
+        "clearance_mm": -0.25000590466271433,
+        "error_mm": 0.49999968922819704
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 135.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 9.500013450846541,
+        "clearance_mm": -0.24998654915345853,
+        "error_mm": 0.5000007079392415
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 157.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337287,
+        "clearance_mm": -0.25000590466271255,
+        "error_mm": 0.49999968922819527
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 180.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940094015,
+        "clearance_mm": -0.25000905990598454,
+        "error_mm": 0.4999995231628205
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 202.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337247,
+        "clearance_mm": -0.2500059046627534,
+        "error_mm": 0.4999996892282361
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 225.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 9.500013450846462,
+        "clearance_mm": -0.24998654915353846,
+        "error_mm": 0.5000007079393214
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 247.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337186,
+        "clearance_mm": -0.2500059046628138,
+        "error_mm": 0.4999996892282965
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 270.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940093907,
+        "clearance_mm": -0.2500090599060929,
+        "error_mm": 0.49999952316292884
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 292.5,
+        "reference_radius_mm": 9.999993784565484,
+        "supplied_radius_mm": 9.499994095337144,
+        "clearance_mm": -0.25000590466285644,
+        "error_mm": 0.4999996892283409
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 315.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 9.500013450846463,
+        "clearance_mm": -0.24998654915353669,
+        "error_mm": 0.5000007079393196
+      },
+      {
+        "depth_m": -0.015,
+        "angle_deg": 337.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337142,
+        "clearance_mm": -0.2500059046628582,
+        "error_mm": 0.4999996892283409
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 0.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940094015,
+        "clearance_mm": -0.25000905990598454,
+        "error_mm": 0.4999995231628205
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 22.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337186,
+        "clearance_mm": -0.2500059046628138,
+        "error_mm": 0.4999996892282965
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 45.0,
+        "reference_radius_mm": 10.000014158785785,
+        "supplied_radius_mm": 9.500013450846541,
+        "clearance_mm": -0.24998654915345853,
+        "error_mm": 0.5000007079392432
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 67.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337247,
+        "clearance_mm": -0.2500059046627534,
+        "error_mm": 0.4999996892282361
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 90.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940094015,
+        "clearance_mm": -0.25000905990598454,
+        "error_mm": 0.4999995231628205
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 112.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337286,
+        "clearance_mm": -0.25000590466271433,
+        "error_mm": 0.49999968922819704
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 135.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 9.500013450846541,
+        "clearance_mm": -0.24998654915345853,
+        "error_mm": 0.5000007079392415
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 157.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337287,
+        "clearance_mm": -0.25000590466271255,
+        "error_mm": 0.49999968922819527
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 180.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940094015,
+        "clearance_mm": -0.25000905990598454,
+        "error_mm": 0.4999995231628205
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 202.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337247,
+        "clearance_mm": -0.2500059046627534,
+        "error_mm": 0.4999996892282361
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 225.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 9.500013450846462,
+        "clearance_mm": -0.24998654915353846,
+        "error_mm": 0.5000007079393214
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 247.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337186,
+        "clearance_mm": -0.2500059046628138,
+        "error_mm": 0.4999996892282965
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 270.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940093905,
+        "clearance_mm": -0.2500090599060947,
+        "error_mm": 0.4999995231629306
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 292.5,
+        "reference_radius_mm": 9.999993784565484,
+        "supplied_radius_mm": 9.499994095337144,
+        "clearance_mm": -0.25000590466285644,
+        "error_mm": 0.4999996892283409
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 315.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 9.500013450846463,
+        "clearance_mm": -0.24998654915353669,
+        "error_mm": 0.5000007079393196
+      },
+      {
+        "depth_m": 0.0,
+        "angle_deg": 337.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337144,
+        "clearance_mm": -0.25000590466285644,
+        "error_mm": 0.49999968922833915
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 0.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940094015,
+        "clearance_mm": -0.25000905990598454,
+        "error_mm": 0.4999995231628205
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 22.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337186,
+        "clearance_mm": -0.2500059046628138,
+        "error_mm": 0.4999996892282965
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 45.0,
+        "reference_radius_mm": 10.000014158785785,
+        "supplied_radius_mm": 9.500013450846541,
+        "clearance_mm": -0.24998654915345853,
+        "error_mm": 0.5000007079392432
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 67.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337245,
+        "clearance_mm": -0.2500059046627552,
+        "error_mm": 0.4999996892282379
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 90.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940094015,
+        "clearance_mm": -0.25000905990598454,
+        "error_mm": 0.4999995231628205
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 112.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337286,
+        "clearance_mm": -0.25000590466271433,
+        "error_mm": 0.49999968922819704
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 135.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 9.500013450846541,
+        "clearance_mm": -0.24998654915345853,
+        "error_mm": 0.5000007079392415
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 157.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337286,
+        "clearance_mm": -0.25000590466271433,
+        "error_mm": 0.49999968922819704
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 180.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940094015,
+        "clearance_mm": -0.25000905990598454,
+        "error_mm": 0.4999995231628205
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 202.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337247,
+        "clearance_mm": -0.2500059046627534,
+        "error_mm": 0.4999996892282361
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 225.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 9.500013450846462,
+        "clearance_mm": -0.24998654915353846,
+        "error_mm": 0.5000007079393214
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 247.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337186,
+        "clearance_mm": -0.2500059046628138,
+        "error_mm": 0.4999996892282965
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 270.0,
+        "reference_radius_mm": 9.999990463256836,
+        "supplied_radius_mm": 9.499990940093905,
+        "clearance_mm": -0.2500090599060947,
+        "error_mm": 0.4999995231629306
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 292.5,
+        "reference_radius_mm": 9.999993784565484,
+        "supplied_radius_mm": 9.499994095337144,
+        "clearance_mm": -0.25000590466285644,
+        "error_mm": 0.4999996892283409
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 315.0,
+        "reference_radius_mm": 10.000014158785783,
+        "supplied_radius_mm": 9.500013450846463,
+        "clearance_mm": -0.24998654915353669,
+        "error_mm": 0.5000007079393196
+      },
+      {
+        "depth_m": 0.015,
+        "angle_deg": 337.5,
+        "reference_radius_mm": 9.999993784565483,
+        "supplied_radius_mm": 9.499994095337142,
+        "clearance_mm": -0.2500059046628582,
+        "error_mm": 0.4999996892283409
+      }
+    ],
+    "scope": "Fixed reference-axis radial rays at three depths. The pin gauge is illustrative. No continuous insertion, solid containment or WEB result is measured."
+  }
+}

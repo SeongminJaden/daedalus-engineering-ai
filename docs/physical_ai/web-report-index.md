@@ -1422,3 +1422,11 @@ The [swept bounds](web-pin-swept-bounds-v1.json) give a 38.0 mm minimum AABB dis
 ### Continuous static-scene bound
 
 The [static swept bound](web-static-swept-bounds-v1.json) checks the pin AABBs against each of 498,954 static triangle AABBs over every linear interval. The minimum is 2.0 mm. This conservative bound covers the registered translations and static triangles, with no rotation or solid-containment test.
+
+### High-detail bushing bore
+
+The [bore controls](web-bushing-bore-controls-v1.json) measure 48 radial rays on the named 12,288-triangle bushing. An illustrative 9.75 mm radius gauge has 0.250 mm sampled clearance in the reference. A 5% radial shrink preserves topology but changes the clearance to −0.250 mm. This local control provides no WEB result or continuous insertion guarantee.
+
+```sh
+.venv/bin/python -m scripts.audit_web_bushing_bore RETURNED.glb
+```

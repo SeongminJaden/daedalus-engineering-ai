@@ -1,0 +1,249 @@
+{
+  "schema": "daedalus.app_gripper_pose_return_controls.v1",
+  "identity": {
+    "schema": "daedalus.app_gripper_pose_return.v1",
+    "status": "measured",
+    "reference_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+    "supplied_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+    "lost_poses": [],
+    "rows": {
+      "-0.05,-14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        }
+      },
+      "-0.05,0.0": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 12.0,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 12.0,
+          "passes": true
+        }
+      },
+      "-0.05,14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        }
+      },
+      "0.0,-14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.24999938905239175,
+          "minimum_overlap_mm": 2.0857845877772707,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": 0.24999938905239175,
+          "minimum_overlap_mm": 2.0857845877772707,
+          "passes": true
+        }
+      },
+      "0.0,0.0": {
+        "reference": {
+          "minimum_gap_mm": 0.24999938905239175,
+          "minimum_overlap_mm": 12.0,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": 0.24999938905239175,
+          "minimum_overlap_mm": 12.0,
+          "passes": true
+        }
+      },
+      "0.0,14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.24999938905239175,
+          "minimum_overlap_mm": 2.0857845877772707,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": 0.24999938905239175,
+          "minimum_overlap_mm": 2.0857845877772707,
+          "passes": true
+        }
+      },
+      "0.05,-14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        }
+      },
+      "0.05,0.0": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 12.0,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 12.0,
+          "passes": true
+        }
+      },
+      "0.05,14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        }
+      }
+    },
+    "scope": "Sampled rigid slab projection in the registered frame. No contact mechanics, finite ends or APP execution is established."
+  },
+  "inward_jaw": {
+    "schema": "daedalus.app_gripper_pose_return.v1",
+    "status": "measured",
+    "reference_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+    "supplied_sha256": "b697f744aec1baeb28bb9d2ff1cf58a84fa6f06ad69d1025fc645be201b4ef57",
+    "lost_poses": [
+      "-0.05,-14.7",
+      "-0.05,0.0",
+      "-0.05,14.7",
+      "0.0,-14.7",
+      "0.0,0.0",
+      "0.0,14.7",
+      "0.05,-14.7",
+      "0.05,0.0",
+      "0.05,14.7"
+    ],
+    "rows": {
+      "-0.05,-14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": -0.543641183182661,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": false
+        }
+      },
+      "-0.05,0.0": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 12.0,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": -0.543641183182661,
+          "minimum_overlap_mm": 12.0,
+          "passes": false
+        }
+      },
+      "-0.05,14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": -0.543641183182661,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": false
+        }
+      },
+      "0.0,-14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.24999938905239175,
+          "minimum_overlap_mm": 2.0857845877772707,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": -0.500000610947609,
+          "minimum_overlap_mm": 2.0857845877772707,
+          "passes": false
+        }
+      },
+      "0.0,0.0": {
+        "reference": {
+          "minimum_gap_mm": 0.24999938905239175,
+          "minimum_overlap_mm": 12.0,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": -0.500000610947609,
+          "minimum_overlap_mm": 12.0,
+          "passes": false
+        }
+      },
+      "0.0,14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.24999938905239175,
+          "minimum_overlap_mm": 2.0857845877772707,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": -0.500000610947609,
+          "minimum_overlap_mm": 2.0857845877772707,
+          "passes": false
+        }
+      },
+      "0.05,-14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": -0.543641183182661,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": false
+        }
+      },
+      "0.05,0.0": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 12.0,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": -0.543641183182661,
+          "minimum_overlap_mm": 12.0,
+          "passes": false
+        }
+      },
+      "0.05,14.7": {
+        "reference": {
+          "minimum_gap_mm": 0.2063588168173397,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": true
+        },
+        "supplied": {
+          "minimum_gap_mm": -0.543641183182661,
+          "minimum_overlap_mm": 2.0901866753326117,
+          "passes": false
+        }
+      }
+    },
+    "scope": "Sampled rigid slab projection in the registered frame. No contact mechanics, finite ends or APP execution is established."
+  }
+}
