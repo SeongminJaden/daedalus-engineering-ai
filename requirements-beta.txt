@@ -5,3 +5,6 @@ pytest==9.2.0
 Pillow==13.0.0
 # Decode Draco-compressed optimizer exports before measuring vertices.
 DracoPy==2.2.0
+
+# Independent local glTF animation reader and provisional validator.
+pygltflib==1.16.5

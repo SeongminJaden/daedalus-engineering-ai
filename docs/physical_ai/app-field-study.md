@@ -2660,3 +2660,7 @@ The official [download page](https://greneta.ai/download), reviewed 27 December 
 ### Independent static decoder comparison
 
 [The local decoder check](packed-workcell-decoder.md) compares world geometry through trimesh. Service support remains unverified.
+
+### Packed animation accessors
+
+[The local reader check](packed-workcell-animation.md) finds unchanged keyframes and sampled translations. Service playback remains unverified.

@@ -1923,3 +1923,7 @@ commissioning of the changed sections remains unassessed.
 ### Repeated-visit shoulder duty
 
 [The budget screen](shoulder-duty-budget.md) evaluates recorded motion and retains unknown returns.
+
+### Indicator-to-relay return
+
+[The return trial](indicator-return-trial.md) retains the failed 250 ms transition and achieved-state mismatch.

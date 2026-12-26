@@ -23879,3 +23879,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The duty screen](shoulder-duty-budget.md) identifies conditional return RMS limits for four visits. Actual return motion remains unknown.
 - [The decoder comparison](packed-workcell-decoder.md) retains 147 nodes and 499,146 triangles with a maximum 0.689905 µm difference.
 - WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Return transition and animation reader
+
+- [The 250 ms return](indicator-return-trial.md) fails tracking, stress and torque gates. The achieved state does not match the archived relay release.
+- [The animation reader](packed-workcell-animation.md) finds unchanged keyframes and sampled translations in the packed GLB.
+- WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

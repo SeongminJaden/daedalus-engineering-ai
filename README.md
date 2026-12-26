@@ -3440,3 +3440,7 @@ intervals do not bound the changed-plant simulations.
 ### Repeated-visit shoulder duty
 
 [The budget screen](docs/physical_ai/shoulder-duty-budget.md) evaluates recorded motion and retains unknown returns.
+
+### Indicator-to-relay return
+
+[The return trial](docs/physical_ai/indicator-return-trial.md) retains the failed 250 ms transition and achieved-state mismatch.

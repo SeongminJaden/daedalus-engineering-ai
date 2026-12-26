@@ -1,0 +1,32 @@
+{
+  "schema": "daedalus.packed_workcell_animation.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "candidate_sha256": "8abd33848400c3d30388bbcea67b0f4c4fc7cf55ebad11e67d96e0952d3dc5af",
+  "decoder_version": "1.16.5",
+  "sample_times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "rows": [
+    {
+      "node": "pin-00-0",
+      "keyframes": 5,
+      "travel_m": 0.029999999329447746,
+      "max_sample_error_m": 0.0
+    },
+    {
+      "node": "pin-01-0",
+      "keyframes": 5,
+      "travel_m": 0.029999999329447746,
+      "max_sample_error_m": 0.0
+    }
+  ],
+  "scope": "Local glTF accessor and translation interpolation check. Rendering, service compatibility and playback remain unverified."
+}
