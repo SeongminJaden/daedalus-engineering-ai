@@ -1851,3 +1851,7 @@ commissioning of the changed sections remains unassessed.
 ### Coverage-aware design choice
 
 [The decision](indicator-tolerance-choice.md) compares task deadlines and observed wall samples. The full interval remains unqualified.
+
+### Paired design dataset
+
+[The export](indicator-tolerance-dataset.md) reconstructs the registered decision from trace-linked design and evaluation rows.

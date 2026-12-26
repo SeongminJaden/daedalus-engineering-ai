@@ -2598,3 +2598,7 @@ obtained and no category grants automatic approval.
 ### Local full-depth gauge
 
 [The local control](complex-workcell-full-depth-gauge.md) records axial surface clearance. No APP execution is established.
+
+### Local tilted gauge control
+
+[The local audit](complex-workcell-tilted-gauge.md) measures radial surface clearance. No APP execution is established.

@@ -23772,3 +23772,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The decision consumer](indicator-tolerance-choice.md) selects by deadline and observed wall samples. Requiring both offsets leaves both designs unknown.
 - [The full-depth gauge](complex-workcell-full-depth-gauge.md) finds positive zero-tilt clearance on all 36 bushings for both precision controls. The 12-bit tilted screen remains a separate failure.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Paired dataset and tilted gauge
+
+- [The dataset](indicator-tolerance-dataset.md) exports three observed and three missing wall samples in one synthetic evaluation group. The decision is reproducible from the export.
+- [The full-depth tilted gauge](complex-workcell-tilted-gauge.md) finds 36 sign reversals per azimuth at 0.05° for 12-bit rounding. The 14-bit controls preserve the sampled signs.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

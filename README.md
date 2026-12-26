@@ -3364,3 +3364,7 @@ intervals do not bound the changed-plant simulations.
 ### Sampled design decisions and axial gauge
 
 [The design consumer](docs/physical_ai/indicator-tolerance-choice.md) selects under explicit deadlines and wall coverage. [The axial gauge](docs/physical_ai/complex-workcell-full-depth-gauge.md) measures full-depth zero-tilt clearance.
+
+### Paired design dataset and tilted gauge
+
+[The dataset export](docs/physical_ai/indicator-tolerance-dataset.md) preserves observed and missing design samples. [The tilted gauge](docs/physical_ai/complex-workcell-tilted-gauge.md) measures full-depth radial surface clearance.

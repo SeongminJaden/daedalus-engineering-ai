@@ -3465,3 +3465,7 @@ commissioning of the changed sections remains unassessed.
 ### Sampled decision records
 
 [The consumer](indicator-tolerance-choice.md) binds archived traces and records missing wall samples as unknown.
+
+### Paired design and evaluation export
+
+[The versioned dataset](indicator-tolerance-dataset.md) contains three observed and three missing wall samples. Budget contexts share one synthetic task group.

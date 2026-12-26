@@ -2282,3 +2282,7 @@ obtained and no category grants automatic approval.
 ### Full-depth axial gauge
 
 [The static gauge audit](complex-workcell-full-depth-gauge.md) records triangle witnesses at zero tilt. Both precision controls retain positive clearance at this pose.
+
+### Full-depth tilted gauge
+
+[The local audit](complex-workcell-tilted-gauge.md) finds 36 sign reversals per azimuth at 0.05° for 12-bit rounding. No service result is claimed.

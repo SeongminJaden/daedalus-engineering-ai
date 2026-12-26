@@ -6617,3 +6617,7 @@ commissioning of the changed sections remains unassessed.
 ### Sampled design decisions
 
 [The consumer](indicator-tolerance-choice.md) selects 3.60 mm for a 2.00 s deadline with nominal and lower samples. Requiring both wall offsets leaves the choice unknown.
+
+### Paired design dataset
+
+[The exporter](indicator-tolerance-dataset.md) retains design inputs, observed outcomes and missing samples in one evaluation group.
