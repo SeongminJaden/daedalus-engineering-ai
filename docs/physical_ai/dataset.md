@@ -3489,3 +3489,7 @@ commissioning of the changed sections remains unassessed.
 ### Excluded switch datum
 
 [The record](switch-datum-pair.md) retains the excluded task and both release identities.
+
+### Socket registration record
+
+[The record](socket-registration.md) preserves excluded candidates, release identities and null physical outcomes.

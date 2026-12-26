@@ -1,0 +1,101 @@
+{
+  "schema": "daedalus.workcell_gauge_camera_gate_controls.v1",
+  "cases": {
+    "source": {
+      "schema": "daedalus.workcell_gauge_camera_gate.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "node": "bushing-2-2",
+      "limits": {
+        "paired_depth_mm": 0.02,
+        "required_views": [
+          "axial",
+          "oblique"
+        ],
+        "allowed_visibility_changes": 0
+      },
+      "gates": {
+        "gauge": "pass",
+        "camera": "pass",
+        "views": {
+          "axial": "pass",
+          "oblique": "pass"
+        },
+        "decision": "pass"
+      },
+      "scope": "Local one-bushing screen with illustrative limits. Reverse view is diagnostic. A pass does not verify service origin, full-scene quality or contact."
+    },
+    "12": {
+      "schema": "daedalus.workcell_gauge_camera_gate.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+      "node": "bushing-2-2",
+      "limits": {
+        "paired_depth_mm": 0.02,
+        "required_views": [
+          "axial",
+          "oblique"
+        ],
+        "allowed_visibility_changes": 0
+      },
+      "gates": {
+        "gauge": "fail",
+        "camera": "fail",
+        "views": {
+          "axial": "fail",
+          "oblique": "pass"
+        },
+        "decision": "fail"
+      },
+      "scope": "Local one-bushing screen with illustrative limits. Reverse view is diagnostic. A pass does not verify service origin, full-scene quality or contact."
+    },
+    "14": {
+      "schema": "daedalus.workcell_gauge_camera_gate.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "a84023d185b47f32ee60dcf6f30b23c100b379afff1b48cc0e4390b8ff88ccd1",
+      "node": "bushing-2-2",
+      "limits": {
+        "paired_depth_mm": 0.02,
+        "required_views": [
+          "axial",
+          "oblique"
+        ],
+        "allowed_visibility_changes": 0
+      },
+      "gates": {
+        "gauge": "pass",
+        "camera": "pass",
+        "views": {
+          "axial": "pass",
+          "oblique": "pass"
+        },
+        "decision": "pass"
+      },
+      "scope": "Local one-bushing screen with illustrative limits. Reverse view is diagnostic. A pass does not verify service origin, full-scene quality or contact."
+    },
+    "shifted": {
+      "schema": "daedalus.workcell_gauge_camera_gate.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "44cf6f4afad1281b68d687377e00ded0ac8239933d5c7605b832cfae21117e59",
+      "node": "bushing-2-2",
+      "limits": {
+        "paired_depth_mm": 0.02,
+        "required_views": [
+          "axial",
+          "oblique"
+        ],
+        "allowed_visibility_changes": 0
+      },
+      "gates": {
+        "gauge": "fail",
+        "camera": "fail",
+        "views": {
+          "axial": "fail",
+          "oblique": "fail"
+        },
+        "decision": "fail"
+      },
+      "scope": "Local one-bushing screen with illustrative limits. Reverse view is diagnostic. A pass does not verify service origin, full-scene quality or contact."
+    }
+  }
+}

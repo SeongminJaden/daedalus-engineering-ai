@@ -6641,3 +6641,7 @@ commissioning of the changed sections remains unassessed.
 ### Switch datum pair
 
 [The task](switch-datum-pair.md) fails historical separation before either policy is queried.
+
+### Geometry-first socket registration
+
+[The paired study](socket-registration.md) selects a separated socket before inference. Both designs abstain.

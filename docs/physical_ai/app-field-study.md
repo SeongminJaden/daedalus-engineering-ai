@@ -2622,3 +2622,7 @@ obtained and no category grants automatic approval.
 ### Local gauge and camera control
 
 [The synthetic study](workcell-gauge-camera.md) measures visibility and gauge evidence. No APP execution is established.
+
+### Local acceptance controls
+
+[The gauge and camera screen](workcell-gauge-camera-gate.md) is a local control. No APP execution is established.

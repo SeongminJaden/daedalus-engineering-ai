@@ -3388,3 +3388,7 @@ intervals do not bound the changed-plant simulations.
 ### Paired task exclusion and camera review
 
 [The switch datum study](docs/physical_ai/switch-datum-pair.md) retains a historical overlap exclusion. [The local camera review](docs/physical_ai/workcell-gauge-camera.md) compares visibility with gauge evidence.
+
+### Socket registration and local acceptance
+
+[The socket study](docs/physical_ai/socket-registration.md) seals a geometry-selected target before policy inference. [The gauge and camera screen](docs/physical_ai/workcell-gauge-camera-gate.md) retains independent local gates.

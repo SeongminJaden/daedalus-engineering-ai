@@ -2306,3 +2306,7 @@ obtained and no category grants automatic approval.
 ### Paired gauge and camera review
 
 [The local reviewer](workcell-gauge-camera.md) records fixed-ray visibility and gauge intrusion on one bushing. No service output was tested.
+
+### Local gauge and camera gates
+
+[The screen](workcell-gauge-camera-gate.md) separates gauge intrusion from visibility and depth checks. Only synthetic controls were evaluated.

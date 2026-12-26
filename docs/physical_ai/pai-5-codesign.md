@@ -1875,3 +1875,7 @@ commissioning of the changed sections remains unassessed.
 ### Independent task screening
 
 [The switch datum](switch-datum-pair.md) is excluded for historical overlap. No design is selected.
+
+### Socket policy comparison
+
+[The geometry-selected task](socket-registration.md) produces two policy abstentions. No design is selected.

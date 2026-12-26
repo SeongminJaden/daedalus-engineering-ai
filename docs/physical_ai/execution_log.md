@@ -23808,3 +23808,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The switch datum](switch-datum-pair.md) is 10.630 mm from a historical goal and is excluded before inference on both arms.
 - [The gauge and camera review](workcell-gauge-camera.md) finds 12-bit intrusion without sampled visibility changes. A shifted control changes visibility.
 - Guide and organizer search reviewed. WEB session expired; APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Socket registration and gauge/camera gates
+
+- [The socket study](socket-registration.md) selects the fourth geometric candidate before inference. Both policies abstain. No dynamics are assessed.
+- [The local gate](workcell-gauge-camera-gate.md) rejects 12-bit and shifted controls. The 14-bit control passes the illustrative limits.
+- Guide and organizer search reviewed. WEB session expired; APP approval unverified. No upload, debit, cloud action or APP run occurred.
