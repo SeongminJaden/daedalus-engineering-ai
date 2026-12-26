@@ -23720,3 +23720,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 ## 2026-12-27 KST — Frozen indicator-plate transfer
 
 - [Indicator-plate transfer](indicator-plate-transfer.md) tests the frozen policies on one newly authored target. The baseline abstains; both adapted runs pass with narrow physical margins. The archive was independently reproduced byte for byte.
+
+## 2026-12-27 KST — Payload choice and per-bushing witnesses
+
+- [The design choice](indicator-payload-choice.md) selects the 3.66 mm wall at 125 g. Both 150 g forecasts withhold motion. No loaded rollout was performed. The archive was independently reproduced.
+- [Bushing witnesses](complex-pin-clearance-witness.md) localize 864 sampled sign changes in a synthetic 12-bit control. Camera classes remain unchanged at the three sampled nodes.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

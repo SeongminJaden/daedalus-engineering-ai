@@ -1819,3 +1819,7 @@ commissioning of the changed sections remains unassessed.
 ### Indicator-plate transfer
 
 [The transfer study](indicator-plate-transfer.md) passes one new synthetic target on both arms with the adapted policy. The thinner arm approaches its stress cap and the thicker arm its torque cap.
+
+### Payload-aware design choice
+
+[The sealed choice](indicator-payload-choice.md) selects the 3.66 mm wall on 125 g evidence. Both designs fail the 150 g forecast screen.

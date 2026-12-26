@@ -2250,3 +2250,7 @@ obtained and no category grants automatic approval.
 ### Receipt-bound contact witnesses
 
 [The return renderer](gate-return-witness.md) binds a declared WEB receipt and compares source and candidate contact states. A synthetic CLI control was checked locally.
+
+### Per-bushing clearance witnesses
+
+[The local witness](complex-pin-clearance-witness.md) identifies 864 sampled sign changes in a synthetic 12-bit control. Sparse camera checks on three selected nodes show no visibility-class changes. No service result was obtained.

@@ -3433,3 +3433,7 @@ commissioning of the changed sections remains unassessed.
 ### Indicator-plate evaluation record
 
 [The transfer archive](indicator-plate-transfer.md) records geometry-only selection, frozen model hashes, paired starts and physical traces. No training uses this target.
+
+### Payload forecast records
+
+[The payload archive](indicator-payload-choice.md) separates the 125 g selection from 150 g forecast withholding. No achieved 150 g trace exists.

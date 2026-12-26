@@ -2566,3 +2566,7 @@ obtained and no category grants automatic approval.
 ### Receipt-bound contact witnesses
 
 [The return renderer](gate-return-witness.md) requires declared APP closure evidence. No APP run or cloud closure was verified.
+
+### Per-bushing clearance witnesses
+
+[The local control](complex-pin-clearance-witness.md) identifies sampled clearance changes. No APP run or cloud closure is established.

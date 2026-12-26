@@ -6585,3 +6585,7 @@ commissioning of the changed sections remains unassessed.
 ### Indicator-plate transfer
 
 [One new target](indicator-plate-transfer.md) tests both frozen policies from the same achieved guide-rail starts. Only the adapted policy issues commands.
+
+### Payload-aware design choice
+
+[The sealed choice](indicator-payload-choice.md) maximizes minimum fractional reserve on the indicator task. Both designs exceed forecast limits at 150 g.

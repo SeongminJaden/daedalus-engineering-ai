@@ -3328,3 +3328,7 @@ intervals do not bound the changed-plant simulations.
 ### Indicator-plate transfer
 
 [The frozen-policy study](docs/physical_ai/indicator-plate-transfer.md) passes one newly authored target on both arms in simulation. The designs approach different physical limits.
+
+### Payload-aware design selection
+
+[The design choice](docs/physical_ai/indicator-payload-choice.md) selects the thicker arm at 125 g and withholds both 150 g forecasts. [Per-bushing witnesses](docs/physical_ai/complex-pin-clearance-witness.md) localize sampled clearance sign changes.

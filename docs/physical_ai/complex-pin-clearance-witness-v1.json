@@ -1,0 +1,613 @@
+{
+  "schema": "daedalus.complex_pin_clearance_witness_control.v1",
+  "synthetic": true,
+  "bits_per_axis": 12,
+  "max_vertex_shift_um": 9.531899056412842,
+  "measurement": {
+    "schema": "daedalus.complex_pin_clearance_witness.v1",
+    "source": "complex-workcell-002.glb",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "candidate_sha256": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+    "nodes": [
+      {
+        "node": "bushing-0-0",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.238924670969691,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.49288510269183,
+          "candidate_metric_um": -0.6074453627550463
+        }
+      },
+      {
+        "node": "bushing-0-1",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.238652342025574,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492905839879839,
+          "candidate_metric_um": -0.6070780125752573
+        }
+      },
+      {
+        "node": "bushing-0-2",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.237177658459341,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492663661704755,
+          "candidate_metric_um": -0.6056086111257825
+        }
+      },
+      {
+        "node": "bushing-0-3",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.238924670969691,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.49288510269183,
+          "candidate_metric_um": -0.6074453627550463
+        }
+      },
+      {
+        "node": "bushing-0-4",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.238652342025574,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492905839879839,
+          "candidate_metric_um": -0.6070780125752573
+        }
+      },
+      {
+        "node": "bushing-0-5",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.237177658459341,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492663661704755,
+          "candidate_metric_um": -0.6056086111257825
+        }
+      },
+      {
+        "node": "bushing-0-6",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.238924670969691,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.49288510269183,
+          "candidate_metric_um": -0.6074453627550463
+        }
+      },
+      {
+        "node": "bushing-0-7",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.238652342025574,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492905839879839,
+          "candidate_metric_um": -0.6070780125752573
+        }
+      },
+      {
+        "node": "bushing-0-8",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.237177658459341,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492663661704755,
+          "candidate_metric_um": -0.6056086111257825
+        }
+      },
+      {
+        "node": "bushing-1-0",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.242968624176713,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.49266366170649,
+          "candidate_metric_um": -0.611486209877235
+        }
+      },
+      {
+        "node": "bushing-1-1",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.234850337560843,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492982111719377,
+          "candidate_metric_um": -0.6026698047036094
+        }
+      },
+      {
+        "node": "bushing-1-2",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.234850337560843,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492982111719377,
+          "candidate_metric_um": -0.6026698047036094
+        }
+      },
+      {
+        "node": "bushing-1-3",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.242968624176713,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.49266366170649,
+          "candidate_metric_um": -0.611486209877235
+        }
+      },
+      {
+        "node": "bushing-1-4",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.234850337560843,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492982111719377,
+          "candidate_metric_um": -0.6026698047036094
+        }
+      },
+      {
+        "node": "bushing-1-5",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.234850337560843,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492982111719377,
+          "candidate_metric_um": -0.6026698047036094
+        }
+      },
+      {
+        "node": "bushing-1-6",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.242968624176713,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.49266366170649,
+          "candidate_metric_um": -0.611486209877235
+        }
+      },
+      {
+        "node": "bushing-1-7",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.234850337560843,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492982111719377,
+          "candidate_metric_um": -0.6026698047036094
+        }
+      },
+      {
+        "node": "bushing-1-8",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.234850337560843,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.492982111719377,
+          "candidate_metric_um": -0.6026698047036094
+        }
+      },
+      {
+        "node": "bushing-2-0",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.237724117538717,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.493619011750356,
+          "candidate_metric_um": -0.6085474128503243
+        }
+      },
+      {
+        "node": "bushing-2-1",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.237724117538717,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.493619011750356,
+          "candidate_metric_um": -0.6085474128503243
+        }
+      },
+      {
+        "node": "bushing-2-2",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-2-3",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.237724117538717,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.493619011750356,
+          "candidate_metric_um": -0.6085474128503243
+        }
+      },
+      {
+        "node": "bushing-2-4",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.237724117538717,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.493619011750356,
+          "candidate_metric_um": -0.6085474128503243
+        }
+      },
+      {
+        "node": "bushing-2-5",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-2-6",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.237724117538717,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.493619011750356,
+          "candidate_metric_um": -0.6085474128503243
+        }
+      },
+      {
+        "node": "bushing-2-7",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.237724117538717,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "source_metric_um": 5.493619011750356,
+          "candidate_metric_um": -0.6085474128503243
+        }
+      },
+      {
+        "node": "bushing-2-8",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-3-0",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-3-1",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-3-2",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-3-3",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-3-4",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-3-5",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-3-6",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-3-7",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      },
+      {
+        "node": "bushing-3-8",
+        "changed_sign": 24,
+        "resolved": 85,
+        "unresolved": 0,
+        "max_metric_delta_um": 7.2311210154007295,
+        "witness": {
+          "fraction": 0.1,
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "source_metric_um": 5.492345211688399,
+          "candidate_metric_um": -0.5967921777698393
+        }
+      }
+    ],
+    "camera": {
+      "status": "sampled",
+      "nodes": [
+        "bushing-0-0",
+        "bushing-0-1",
+        "bushing-0-2"
+      ],
+      "rows": [
+        {
+          "node": "bushing-0-0",
+          "view": "axial",
+          "transitions": {
+            "target_miss_to_target_miss": 17,
+            "visible_to_visible": 32
+          },
+          "max_paired_visible_depth_error_mm": 0.06378084099140091
+        },
+        {
+          "node": "bushing-0-0",
+          "view": "oblique",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "visible_to_visible": 36
+          },
+          "max_paired_visible_depth_error_mm": 0.029450720660822993
+        },
+        {
+          "node": "bushing-0-0",
+          "view": "reverse",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "occluded_to_occluded": 36
+          },
+          "max_paired_visible_depth_error_mm": null
+        },
+        {
+          "node": "bushing-0-1",
+          "view": "axial",
+          "transitions": {
+            "target_miss_to_target_miss": 17,
+            "visible_to_visible": 32
+          },
+          "max_paired_visible_depth_error_mm": 0.06378697568160119
+        },
+        {
+          "node": "bushing-0-1",
+          "view": "oblique",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "visible_to_visible": 36
+          },
+          "max_paired_visible_depth_error_mm": 0.029455281102500064
+        },
+        {
+          "node": "bushing-0-1",
+          "view": "reverse",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "occluded_to_occluded": 36
+          },
+          "max_paired_visible_depth_error_mm": null
+        },
+        {
+          "node": "bushing-0-2",
+          "view": "axial",
+          "transitions": {
+            "target_miss_to_target_miss": 17,
+            "visible_to_visible": 32
+          },
+          "max_paired_visible_depth_error_mm": 0.06378497156576957
+        },
+        {
+          "node": "bushing-0-2",
+          "view": "oblique",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "visible_to_visible": 21,
+            "occluded_to_occluded": 15
+          },
+          "max_paired_visible_depth_error_mm": 0.017245987004518848
+        },
+        {
+          "node": "bushing-0-2",
+          "view": "reverse",
+          "transitions": {
+            "target_miss_to_target_miss": 13,
+            "occluded_to_occluded": 36
+          },
+          "max_paired_visible_depth_error_mm": null
+        }
+      ]
+    },
+    "changed_sign_samples": 864,
+    "unresolved_samples": 0,
+    "scope": "Source-relative affine ellipse metric at sampled planes and tilts. Camera rays are sparse and selected on sign-change count. No continuous clearance, rendered detection or service provenance is established."
+  }
+}
