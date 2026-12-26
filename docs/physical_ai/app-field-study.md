@@ -2009,3 +2009,12 @@ The [capture plan](app-stereo-capture-plan-v1.json) crosses three image sizes wi
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plan_app_stereo_capture
 ```
+
+
+### Stereo gripper visibility and pose
+
+The [visibility screen](app-stereo-gripper-visibility-v1.json) finds 9 top landmarks visible in all three planned cameras. None of the 9 side or bottom landmarks are jointly visible. The [rigid fit](app-stereo-gripper-pose-v1.json) uses the nine top landmarks and shared half-pixel offsets. Maximum center error is 1.016 mm and rotation error 0.0404° over 16 signed offset combinations. Occlusion uses opaque static geometry. Feature detection, real calibration and APP processing remain unverified.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_gripper_pose
+```

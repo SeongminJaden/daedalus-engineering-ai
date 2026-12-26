@@ -1470,3 +1470,12 @@ The [joint screen](web-camera-bushing-choice-v1.json) ranks four packed candidat
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.choose_web_camera_bushing
 ```
+
+
+### Multi-bushing workcell candidates
+
+The [bank study](web-bushing-bank-v1.json) compares 1, 4 and 12 clustered bushings in the complex synthetic scene. All 36 bores retain their sampled topology and clearance screens. The 12-bushing candidate is 3,277,940 bytes, 68,300 below the source. Bank-wide camera performance and animated clearance remain unassessed. The local exporter records this limitation.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plan_web_bushing_bank --output-dir artifacts/beta/bushing-bank-001
+```

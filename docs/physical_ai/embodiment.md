@@ -6140,3 +6140,8 @@ The [paired follow-up](stepped-datum-two-load.md) evaluates the reused stepped t
 ### Wall manufacturing sensitivity
 
 The [sampled wall tolerance screen](stepped-wall-tolerance.md) recomputes section mass, inertia, torque and beam response on the recorded two-load motions. The 4 mm family meets 95 kPa at all three sampled thicknesses. The 3.5 mm family exceeds it at two. Changed-plant tracking remains unassessed.
+
+
+### Closed-loop thin-wall control
+
+The [changed-plant replay](stepped-thin-plant.md) tests a 3.9 mm plant with the nominal 4 mm controller on the governing 150 g mark. Tracking changes from 0.287 to 0.436 mm and stress from 87.548 to 89.054 kPa. Both pass without clipping. The common nominal start leaves independent commissioning unassessed.

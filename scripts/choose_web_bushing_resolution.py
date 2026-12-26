@@ -12,11 +12,11 @@ from scripts.prepare_animated_slide import encode, parse
 GRID_M = (0.00025, 0.0005, 0.001, 0.002)
 
 
-def clustered(blob, grid):
+def clustered(blob, grid, node_name=None):
     if grid not in GRID_M:
         raise ValueError("Unregistered cluster grid")
     doc, binary = parse(blob)
-    node, = [n for n in doc["nodes"] if n.get("name") == bore.NODE]
+    node, = [n for n in doc["nodes"] if n.get("name") == (bore.NODE if node_name is None else node_name)]
     mesh = doc["meshes"][node["mesh"]]
     primitive, = mesh["primitives"]
     attrs = primitive["attributes"]

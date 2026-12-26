@@ -1,0 +1,273 @@
+{
+  "schema": "daedalus.app_stereo_gripper_pose.v1",
+  "gripper_sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+  "landmark_count": 9,
+  "face_counts": {
+    "top": {
+      "total": 9,
+      "stereo_visible": 9,
+      "all_three_visible": 9
+    },
+    "bottom": {
+      "total": 3,
+      "stereo_visible": 0,
+      "all_three_visible": 0
+    },
+    "left": {
+      "total": 3,
+      "stereo_visible": 0,
+      "all_three_visible": 0
+    },
+    "right": {
+      "total": 3,
+      "stereo_visible": 0,
+      "all_three_visible": 0
+    }
+  },
+  "trials": [
+    {
+      "pixel_offsets": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5
+        ]
+      ],
+      "center_error_mm": 0.4140132605475049,
+      "rotation_error_deg": 0.03012189317240138,
+      "max_heldout_error_px": 0.7686113513057056
+    },
+    {
+      "pixel_offsets": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ],
+      "center_error_mm": 0.19560327658080837,
+      "rotation_error_deg": 0.018349546082373817,
+      "max_heldout_error_px": 0.3898590726165319
+    },
+    {
+      "pixel_offsets": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.5
+        ]
+      ],
+      "center_error_mm": 0.6667333963517393,
+      "rotation_error_deg": 0.00744149375073708,
+      "max_heldout_error_px": 0.4619895268408718
+    },
+    {
+      "pixel_offsets": [
+        [
+          -0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "center_error_mm": 0.7993396666968035,
+      "rotation_error_deg": 0.025755546337860886,
+      "max_heldout_error_px": 0.26530065557435173
+    },
+    {
+      "pixel_offsets": [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          -0.5
+        ]
+      ],
+      "center_error_mm": 0.3287559624232737,
+      "rotation_error_deg": 0.033537791468628834,
+      "max_heldout_error_px": 0.6605732209486169
+    },
+    {
+      "pixel_offsets": [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ],
+      "center_error_mm": 0.4140796623571444,
+      "rotation_error_deg": 0.030145025644368047,
+      "max_heldout_error_px": 0.7685885599905788
+    },
+    {
+      "pixel_offsets": [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0.5,
+          -0.5
+        ]
+      ],
+      "center_error_mm": 0.7993396666969123,
+      "rotation_error_deg": 0.02575554622465351,
+      "max_heldout_error_px": 0.26530065557409727
+    },
+    {
+      "pixel_offsets": [
+        [
+          -0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "center_error_mm": 1.0162729464498286,
+      "rotation_error_deg": 0.04037176727361478,
+      "max_heldout_error_px": 0.7779857405566757
+    },
+    {
+      "pixel_offsets": [
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          -0.5
+        ]
+      ],
+      "center_error_mm": 1.013901089235694,
+      "rotation_error_deg": 0.04032440909059151,
+      "max_heldout_error_px": 0.7780075611228878
+    },
+    {
+      "pixel_offsets": [
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ],
+      "center_error_mm": 0.7992723124593512,
+      "rotation_error_deg": 0.025795854829480717,
+      "max_heldout_error_px": 0.26593519807750093
+    },
+    {
+      "pixel_offsets": [
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          -0.5
+        ]
+      ],
+      "center_error_mm": 0.4140132605474096,
+      "rotation_error_deg": 0.030121893148202055,
+      "max_heldout_error_px": 0.7686113513057056
+    },
+    {
+      "pixel_offsets": [
+        [
+          0.5,
+          -0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "center_error_mm": 0.32875596242317257,
+      "rotation_error_deg": 0.0335377914903634,
+      "max_heldout_error_px": 0.6605732209483851
+    },
+    {
+      "pixel_offsets": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          -0.5
+        ]
+      ],
+      "center_error_mm": 0.7992723124593556,
+      "rotation_error_deg": 0.0257958548012231,
+      "max_heldout_error_px": 0.2659351980772469
+    },
+    {
+      "pixel_offsets": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          -0.5,
+          0.5
+        ]
+      ],
+      "center_error_mm": 0.6658033409754549,
+      "rotation_error_deg": 0.007439881535255465,
+      "max_heldout_error_px": 0.4621256991041094
+    },
+    {
+      "pixel_offsets": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          -0.5
+        ]
+      ],
+      "center_error_mm": 0.1956032765806302,
+      "rotation_error_deg": 0.018349546082373817,
+      "max_heldout_error_px": 0.38985907261630404
+    },
+    {
+      "pixel_offsets": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "center_error_mm": 0.41407966235707855,
+      "rotation_error_deg": 0.03014502569272956,
+      "max_heldout_error_px": 0.7685885599908165
+    }
+  ],
+  "max_center_error_mm": 1.0162729464498286,
+  "max_rotation_error_deg": 0.04037176727361478,
+  "max_heldout_error_px": 0.7780075611228878,
+  "scope": "Synthetic rigid fit to landmarks visible in all three views. Pixel offsets are shared within each camera across landmarks. No feature detector or APP run is measured."
+}

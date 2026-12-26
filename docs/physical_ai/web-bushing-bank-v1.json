@@ -1,0 +1,921 @@
+{
+  "schema": "daedalus.web_bushing_bank.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "source_bytes": 3346240,
+  "grid_m": 0.001,
+  "options": [
+    {
+      "count": 1,
+      "bytes": 3340548,
+      "sha256": "a85bd5ab7cd55251874e14ccc4fe1b70d1217adfeefd29e6162341e5b71bda1e",
+      "selected_nodes": [
+        "bushing-3-8"
+      ],
+      "all_bores_pass": true,
+      "checks": [
+        {
+          "node": "bushing-3-8",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-7",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-6",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-5",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-8",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-7",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-6",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-5",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-8",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-7",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-6",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-5",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-8",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-7",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-6",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-5",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        }
+      ]
+    },
+    {
+      "count": 4,
+      "bytes": 3323476,
+      "sha256": "e2c7475c987e9c244c205c3f6332870b00da1a72df7c9e11a13ee769604b9160",
+      "selected_nodes": [
+        "bushing-3-8",
+        "bushing-3-7",
+        "bushing-3-6",
+        "bushing-3-5"
+      ],
+      "all_bores_pass": true,
+      "checks": [
+        {
+          "node": "bushing-3-8",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-7",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-6",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-5",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-8",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-7",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-6",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-5",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-8",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-7",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-6",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-5",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-8",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-7",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-6",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-5",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        }
+      ]
+    },
+    {
+      "count": 12,
+      "bytes": 3277940,
+      "sha256": "0e3a7118b2d5f660a1ae3fdad76e660f7c380c87dc0ab7859da41b0946a2f4c0",
+      "selected_nodes": [
+        "bushing-3-8",
+        "bushing-3-7",
+        "bushing-3-6",
+        "bushing-3-5",
+        "bushing-3-4",
+        "bushing-3-3",
+        "bushing-3-2",
+        "bushing-3-1",
+        "bushing-3-0",
+        "bushing-2-8",
+        "bushing-2-7",
+        "bushing-2-6"
+      ],
+      "all_bores_pass": true,
+      "checks": [
+        {
+          "node": "bushing-3-8",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-7",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-6",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-5",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-4",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-3",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-2",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-1",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-3-0",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-8",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010530321284258903,
+          "min_clearance_mm": 0.23946346328122559,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-7",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010547290572111123,
+          "min_clearance_mm": 0.239474098914636,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-6",
+          "triangles": 3376,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.010547290572111123,
+          "min_clearance_mm": 0.239474098914636,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-5",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24999046325683594,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-2-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998254053094193,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-8",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-7",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-6",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-5",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998816804243518,
+          "passes": true
+        },
+        {
+          "node": "bushing-1-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-8",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-7",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-6",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-5",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-4",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-3",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-2",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.2499853597809114,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-1",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        },
+        {
+          "node": "bushing-0-0",
+          "triangles": 12288,
+          "topology_preserved": true,
+          "max_radial_error_mm": 0.0,
+          "min_clearance_mm": 0.24998535984935444,
+          "passes": true
+        }
+      ]
+    }
+  ],
+  "selected_count": 12,
+  "scope": "Local bounded bank clustering with sampled bore and topology checks on all 36 bushings. Camera performance for the bank, animated clearance and WEB execution remain unassessed."
+}

@@ -1,0 +1,309 @@
+{
+  "schema": "daedalus.app_stereo_gripper_visibility.v1",
+  "gripper_sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+  "resolution": [
+    2560,
+    1440
+  ],
+  "baseline_m": 0.5,
+  "workpiece_extents_m": [
+    0.0385,
+    0.12,
+    0.012
+  ],
+  "counts": {
+    "top": {
+      "total": 9,
+      "stereo_visible": 9,
+      "all_three_visible": 9
+    },
+    "bottom": {
+      "total": 3,
+      "stereo_visible": 0,
+      "all_three_visible": 0
+    },
+    "left": {
+      "total": 3,
+      "stereo_visible": 0,
+      "all_three_visible": 0
+    },
+    "right": {
+      "total": 3,
+      "stereo_visible": 0,
+      "all_three_visible": 0
+    }
+  },
+  "rows": [
+    {
+      "face": "top",
+      "point": [
+        -0.012,
+        0.025,
+        0.006
+      ],
+      "views": [
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "stereo_visible": true,
+      "heldout_visible": true
+    },
+    {
+      "face": "top",
+      "point": [
+        0.0,
+        0.025,
+        0.006
+      ],
+      "views": [
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "stereo_visible": true,
+      "heldout_visible": true
+    },
+    {
+      "face": "top",
+      "point": [
+        0.012,
+        0.025,
+        0.006
+      ],
+      "views": [
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "stereo_visible": true,
+      "heldout_visible": true
+    },
+    {
+      "face": "bottom",
+      "point": [
+        0.0,
+        0.025,
+        -0.006
+      ],
+      "views": [
+        "self_occluded",
+        "self_occluded",
+        "self_occluded"
+      ],
+      "stereo_visible": false,
+      "heldout_visible": false
+    },
+    {
+      "face": "left",
+      "point": [
+        -0.01925,
+        0.025,
+        0.0
+      ],
+      "views": [
+        "gripper_occluded",
+        "self_occluded",
+        "self_occluded"
+      ],
+      "stereo_visible": false,
+      "heldout_visible": false
+    },
+    {
+      "face": "right",
+      "point": [
+        0.01925,
+        0.025,
+        0.0
+      ],
+      "views": [
+        "self_occluded",
+        "gripper_occluded",
+        "self_occluded"
+      ],
+      "stereo_visible": false,
+      "heldout_visible": false
+    },
+    {
+      "face": "top",
+      "point": [
+        -0.012,
+        0.065,
+        0.006
+      ],
+      "views": [
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "stereo_visible": true,
+      "heldout_visible": true
+    },
+    {
+      "face": "top",
+      "point": [
+        0.0,
+        0.065,
+        0.006
+      ],
+      "views": [
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "stereo_visible": true,
+      "heldout_visible": true
+    },
+    {
+      "face": "top",
+      "point": [
+        0.012,
+        0.065,
+        0.006
+      ],
+      "views": [
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "stereo_visible": true,
+      "heldout_visible": true
+    },
+    {
+      "face": "bottom",
+      "point": [
+        0.0,
+        0.065,
+        -0.006
+      ],
+      "views": [
+        "self_occluded",
+        "self_occluded",
+        "self_occluded"
+      ],
+      "stereo_visible": false,
+      "heldout_visible": false
+    },
+    {
+      "face": "left",
+      "point": [
+        -0.01925,
+        0.065,
+        0.0
+      ],
+      "views": [
+        "gripper_occluded",
+        "self_occluded",
+        "self_occluded"
+      ],
+      "stereo_visible": false,
+      "heldout_visible": false
+    },
+    {
+      "face": "right",
+      "point": [
+        0.01925,
+        0.065,
+        0.0
+      ],
+      "views": [
+        "self_occluded",
+        "gripper_occluded",
+        "self_occluded"
+      ],
+      "stereo_visible": false,
+      "heldout_visible": false
+    },
+    {
+      "face": "top",
+      "point": [
+        -0.012,
+        0.105,
+        0.006
+      ],
+      "views": [
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "stereo_visible": true,
+      "heldout_visible": true
+    },
+    {
+      "face": "top",
+      "point": [
+        0.0,
+        0.105,
+        0.006
+      ],
+      "views": [
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "stereo_visible": true,
+      "heldout_visible": true
+    },
+    {
+      "face": "top",
+      "point": [
+        0.012,
+        0.105,
+        0.006
+      ],
+      "views": [
+        "visible",
+        "visible",
+        "visible"
+      ],
+      "stereo_visible": true,
+      "heldout_visible": true
+    },
+    {
+      "face": "bottom",
+      "point": [
+        0.0,
+        0.105,
+        -0.006
+      ],
+      "views": [
+        "self_occluded",
+        "self_occluded",
+        "self_occluded"
+      ],
+      "stereo_visible": false,
+      "heldout_visible": false
+    },
+    {
+      "face": "left",
+      "point": [
+        -0.01925,
+        0.105,
+        0.0
+      ],
+      "views": [
+        "gripper_occluded",
+        "self_occluded",
+        "self_occluded"
+      ],
+      "stereo_visible": false,
+      "heldout_visible": false
+    },
+    {
+      "face": "right",
+      "point": [
+        0.01925,
+        0.105,
+        0.0
+      ],
+      "views": [
+        "self_occluded",
+        "gripper_occluded",
+        "self_occluded"
+      ],
+      "stereo_visible": false,
+      "heldout_visible": false
+    }
+  ],
+  "scope": "Opaque static triangle rays to synthetic workpiece surface points. Visibility is necessary for correspondence, not a detector or APP result."
+}

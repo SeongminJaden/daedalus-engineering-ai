@@ -22870,3 +22870,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [WEB camera choice](web-camera-bushing-choice-v1.json) retains the 1 mm grid. The 2 mm grid fails both bore and depth screens despite preserved topology.
 - The [APP capture plan](app-stereo-capture-plan-v1.json) selects 2560 × 1440 and a 500 mm baseline for the illustrative 2 mm limit. Worst synthetic error is 1.102 mm across the signed pixel perturbations.
 - Official guides were reviewed and the refreshed organizer search returned no matches. The WEB session remains expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Changed-plant replay and bank-scale controls
+
+- The [thin plant replay](stepped-thin-plant.md) passes the governing 150 g mark from a common nominal start. The 3.9 mm plant reaches 0.436 mm error and 89.054 kPa without clipping. Independent commissioning is untested. Archive SHA-256 `e2fe5a427e0bf0b432144f982b9f441c4552f1229b1d0172c6722c93007de935`.
+- The [WEB bank study](web-bushing-bank-v1.json) screens 36 bores for each bounded candidate. Clustering 12 bushings saves 68,300 bytes relative to the source. Bank-wide camera and animated clearance remain unassessed.
+- The [APP pose screen](app-stereo-gripper-pose-v1.json) uses nine jointly visible top landmarks. Shared half-pixel offsets yield up to 1.016 mm center error and 0.0404° rotation error in the synthetic rigid fit.
+- Official guides were reviewed and the refreshed organizer search returned no matches. The WEB session remains expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
