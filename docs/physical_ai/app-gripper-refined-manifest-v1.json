@@ -1,0 +1,21 @@
+{
+  "schema": "daedalus.app_gripper_refinement.v1",
+  "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+  "opening_sha256": "1160a77953f287527bd4f6a086e34dde4a4946004b328e86193579792af511c6",
+  "decision_sha256": "b0a05b887d1e4ad91cd1e742b1bba294879b5132c1e906686ac7c39b2158a0bd",
+  "glb_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+  "bytes": 145028,
+  "subdivisions": 3,
+  "source_triangles": 180,
+  "refined_triangles": 11520,
+  "functional_screens": {
+    "aperture": "within_screen",
+    "height": "within_screen",
+    "faces": "within_screen"
+  },
+  "minimum_sampled_clearance_mm": 0.4999987781047821,
+  "provenance": "Synthetic rigid gripper with midpoint subdivision",
+  "app_result": null,
+  "cloud_session": null,
+  "credit_debit": null
+}

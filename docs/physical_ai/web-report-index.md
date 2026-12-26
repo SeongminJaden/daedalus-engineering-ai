@@ -1371,3 +1371,16 @@ clearance remain unassessed. This is a retrospective source study.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.choose_web_channel_spacing
 ```
+
+### Manual channel candidate export
+
+The [candidate manifest](web-channel-candidate-manifest-v1.json) binds the
+selected 4/2 mm placement to a single 3,346,240-byte animated GLB. Generate
+the local file for manual review with the command below. The exporter refuses
+to overwrite an existing candidate or manifest. No upload, quote or job
+receipt is recorded. Check the live job list, balance and quote before any
+submission.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.export_web_channel_candidate --output-dir artifacts/beta/channel-candidate-004
+```

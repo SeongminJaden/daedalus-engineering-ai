@@ -1315,3 +1315,7 @@ The [two-fixture decision](triangular-fixture-decision.md) compares commissioned
 ### Paired triangular dataset
 
 The [versioned dataset](triangular-paired-dataset.md) links twelve simulated executions to six paired goals, design lineage and budget decisions. Its reader isolates development and evaluation fixtures and validates the export against pinned sources. Training use is disallowed.
+
+### Budget-conditioned design selection
+
+The [sealed selector](triangular-sealed-choice.md) chooses gauges using development evidence. The [context policy comparison](triangular-context-policy.md) passes four of five retrospective budgets on the raised fixture, compared with three for one fixed gauge. The contexts reuse the same six simulated evaluation marks.

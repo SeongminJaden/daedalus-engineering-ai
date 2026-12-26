@@ -1,0 +1,14 @@
+{
+  "schema": "daedalus.web_channel_candidate.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "decision_sha256": "0c4df7b2ab7b0d4d33eaf0a86f5726c03b90f69e92166fd406e80cf8f9f84bbc",
+  "glb_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "bytes": 3346240,
+  "rail_z_m": 0.004,
+  "pin_z_m": 0.002,
+  "animation_channels": 2,
+  "provenance": "Synthetic workcell placement derived from the pinned repository source",
+  "service_job": null,
+  "credit_quote": null,
+  "service_result": null
+}

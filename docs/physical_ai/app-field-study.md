@@ -1961,3 +1961,16 @@ does not test sensing, approach clearance or grasp forces.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_gripper_recentering
 ```
+
+### Refined gripper candidate
+
+The [local candidate manifest](app-gripper-refined-manifest-v1.json) binds
+the selected opening to a midpoint-subdivided synthetic gripper. Three
+subdivisions increase the mesh from 180 to 11,520 triangles. Sampled aperture,
+height and face checks remain within the local screen. This prepares a
+resolution control for an authorized cloud APP session. No APP processing,
+device approval or cloud billing has been verified.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.export_app_gripper_refinement --output-dir artifacts/beta/gripper-refined-001
+```

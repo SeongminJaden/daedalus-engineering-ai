@@ -1,0 +1,7 @@
+# Sealing a gauge decision before scoring a second fixture
+
+The selector reads only the six development rows exposed by the validated paired dataset. For each of the five archived budget contexts it requires all three marks to pass, then selects the eligible gauge with minimum forearm-plus-drive mass. The serialized decision contains the caps, objective, per-gauge margins and row IDs, assembly identity and development evidence digest. The evaluator authenticates the entire decision against the pinned development split before loading evaluation rows. It scores only the chosen gauge and keeps a null choice when no development gauge qualifies.
+
+Use the module's `--select` option to write a JSON decision, then `--evaluate <decision.json>` to score it on the raised fixture. With neither option the module emits the canonical combined artifact. The registered, mass-reserve and torque-reserve contexts chose 3.5 mm; the stress-reserve context chose 4 mm. Each selected gauge passed three raised marks. Combined reserves yielded no development choice. These budget contexts reuse previously observed evidence. The raised fixture was held out during the original motion experiment, and shares preparation lineage with development. This export runs no additional simulations.
+
+Run `.venv/bin/python -m pytest -q tests/test_embodiment_triangular_sealed_choice.py` to verify regeneration, disjoint selection, missing evidence and forged decisions.

@@ -22661,3 +22661,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official WEB and Desktop guides were reviewed. The refreshed organizer
   mail search returned no matches. Live jobs, balance and APP approval
   remain unverified. No upload, debit, cloud action or APP run.
+
+## 2026-12-26 KST — Sealed design dispatch and candidate exports
+
+- The [sealed selector](triangular-sealed-choice.md) binds development-only
+  choices before evaluating the raised fixture. The [context comparison](triangular-context-policy.md)
+  passes four of five retrospective budgets with conditional gauge choice
+  and three with the fixed gauge. The remaining combined context has no
+  eligible conditional choice. All contexts reuse six evaluation marks.
+- The [WEB candidate](web-channel-candidate-manifest-v1.json) is locally
+  exported with two animation channels and the selected 4/2 mm placement.
+  No upload or live quote was obtained.
+- The [APP candidate](app-gripper-refined-manifest-v1.json) contains 11,520
+  triangles after midpoint subdivision. The local functional screens pass.
+  No APP processing or cloud action was performed.
+- Official WEB and Desktop guides were reviewed and the refreshed organizer
+  mail search returned no matches. Live jobs, balance and APP approval
+  remain unverified. No debit occurred.
