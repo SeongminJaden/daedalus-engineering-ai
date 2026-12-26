@@ -1714,3 +1714,9 @@ The [paired position-IK study](dowel-gauge-retarget.md) preserves two fixed worl
 
 The [new fixture](terminal-strip-transfer.md) tests the cartridge-selected
 section without reselection. It passes both pads under the frozen policy.
+
+### Sequential terminal-strip replay
+
+[Carried-state replay](terminal-strip-sequence.md) passes both arms on the reused two-pad route.
+The lighter arm passes the second stress screen by 0.495 kPa after failing
+the independent-start screen. The original selection remains frozen.

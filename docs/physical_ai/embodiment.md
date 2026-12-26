@@ -6480,3 +6480,9 @@ The [paired position-IK study](dowel-gauge-retarget.md) preserves two fixed worl
 The [frozen section transfer](terminal-strip-transfer.md) evaluates two new
 independent pads under the same policy. The selected section passes both,
 while the lighter comparator exceeds the stress cap on one.
+
+### Sequential terminal-strip replay
+
+[Carried-state replay](terminal-strip-sequence.md) passes both arms on the reused two-pad route.
+The lighter arm passes the second stress screen by 0.495 kPa after failing
+the independent-start screen. The original selection remains frozen.

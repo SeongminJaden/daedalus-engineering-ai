@@ -1,0 +1,218 @@
+{
+  "schema": "daedalus.gate_camera_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.gate_camera_return.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "bounds_screen_mm": 0.1,
+    "scope": "Gate oriented bounds only, fixed eyes and sampled pallet face cells. Matching bounds do not establish matching mesh surfaces or rendered visibility.",
+    "max_local_bounds_error_mm": 0.0,
+    "status": "measured",
+    "grid": [
+      7,
+      5
+    ],
+    "eyes_m": {
+      "low": [
+        1.8,
+        0.38,
+        -0.45
+      ],
+      "raised": [
+        1.8,
+        0.8,
+        -0.45
+      ]
+    },
+    "rows": [
+      {
+        "view": "low",
+        "time_s": 0.4,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "low",
+        "time_s": 0.5,
+        "source_occluded": 35,
+        "output_occluded": 35,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "low",
+        "time_s": 0.53,
+        "source_occluded": 35,
+        "output_occluded": 35,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "low",
+        "time_s": 0.6,
+        "source_occluded": 35,
+        "output_occluded": 35,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "low",
+        "time_s": 0.75,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "raised",
+        "time_s": 0.4,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "raised",
+        "time_s": 0.5,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "raised",
+        "time_s": 0.53,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "raised",
+        "time_s": 0.6,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "raised",
+        "time_s": 0.75,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      }
+    ]
+  },
+  "delayed": {
+    "schema": "daedalus.gate_camera_return.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+    "bounds_screen_mm": 0.1,
+    "scope": "Gate oriented bounds only, fixed eyes and sampled pallet face cells. Matching bounds do not establish matching mesh surfaces or rendered visibility.",
+    "max_local_bounds_error_mm": 0.0,
+    "status": "measured",
+    "grid": [
+      7,
+      5
+    ],
+    "eyes_m": {
+      "low": [
+        1.8,
+        0.38,
+        -0.45
+      ],
+      "raised": [
+        1.8,
+        0.8,
+        -0.45
+      ]
+    },
+    "rows": [
+      {
+        "view": "low",
+        "time_s": 0.4,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "low",
+        "time_s": 0.5,
+        "source_occluded": 35,
+        "output_occluded": 35,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "low",
+        "time_s": 0.53,
+        "source_occluded": 35,
+        "output_occluded": 33,
+        "newly_occluded": 0,
+        "newly_visible": 2
+      },
+      {
+        "view": "low",
+        "time_s": 0.6,
+        "source_occluded": 35,
+        "output_occluded": 19,
+        "newly_occluded": 0,
+        "newly_visible": 16
+      },
+      {
+        "view": "low",
+        "time_s": 0.75,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "raised",
+        "time_s": 0.4,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      },
+      {
+        "view": "raised",
+        "time_s": 0.5,
+        "source_occluded": 0,
+        "output_occluded": 24,
+        "newly_occluded": 24,
+        "newly_visible": 0
+      },
+      {
+        "view": "raised",
+        "time_s": 0.53,
+        "source_occluded": 0,
+        "output_occluded": 33,
+        "newly_occluded": 33,
+        "newly_visible": 0
+      },
+      {
+        "view": "raised",
+        "time_s": 0.6,
+        "source_occluded": 0,
+        "output_occluded": 20,
+        "newly_occluded": 20,
+        "newly_visible": 0
+      },
+      {
+        "view": "raised",
+        "time_s": 0.75,
+        "source_occluded": 0,
+        "output_occluded": 0,
+        "newly_occluded": 0,
+        "newly_visible": 0
+      }
+    ]
+  }
+}

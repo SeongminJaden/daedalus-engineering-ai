@@ -3207,3 +3207,9 @@ The [discrete wall study](docs/physical_ai/light-guide-wall-variation.md) finds 
 [Two independent terminal-strip pads](docs/physical_ai/terminal-strip-transfer.md)
 retain the frozen cartridge section choice in simulation. The lighter comparator
 exceeds the stress cap on the second pad.
+
+### Sequential terminal-strip replay
+
+[Carried-state replay](docs/physical_ai/terminal-strip-sequence.md) passes both arms on the reused two-pad route.
+The lighter arm passes the second stress screen by 0.495 kPa after failing
+the independent-start screen. The original selection remains frozen.

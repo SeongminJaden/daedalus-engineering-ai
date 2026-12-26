@@ -3328,3 +3328,9 @@ The [paired position-IK study](dowel-gauge-retarget.md) preserves two fixed worl
 The [transfer report](terminal-strip-transfer.md) records the authored fixture,
 frozen design choice, commissioning release hashes, exclusions and sampled
 traces. Each pad is an independent synthetic trial.
+
+### Sequential terminal-strip replay
+
+[Carried-state replay](terminal-strip-sequence.md) passes both arms on the reused two-pad route.
+The lighter arm passes the second stress screen by 0.495 kPa after failing
+the independent-start screen. The original selection remains frozen.

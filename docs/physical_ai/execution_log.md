@@ -23553,3 +23553,13 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Frozen section transfer](terminal-strip-transfer.md) passes two independent pads for the selected arm and one for the lighter comparator. The latter exceeds the stress cap on pad 2.
 - [Gate occlusion](gate-camera-occlusion.md) identifies a raised inspection position that reveals 33 newly occluded cells at 0.53 s. The low position is already fully occluded in the source.
 - Organizer correspondence and the tester guide were checked. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Receipt-bound gate visibility
+
+- [Gate camera review](gate-camera-return.md) compares fixed-view occlusion on a declared return. Synthetic identity and delayed controls distinguish 33 newly occluded cells at the raised view at 0.53 s.
+- WEB and APP use separate receipt requirements. APP additionally requires declared closed-cloud evidence. Neither track has a new service return.
+- The tester guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Sequential terminal-strip handoff
+
+- [Sequential replay](terminal-strip-sequence.md) passes both arms when the first achieved state is carried into the second leg. The lighter arm's pad 2 stress falls from 94.747 to 91.505 kPa. The frozen design choice remains unchanged.

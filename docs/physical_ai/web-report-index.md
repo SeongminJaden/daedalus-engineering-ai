@@ -2142,3 +2142,9 @@ The [local gate control](workcell-gate-transfer.md) adds articulated gate motion
 [Local geometric controls](gate-camera-occlusion.md) show that the raised
 inspection position reveals 33 newly occluded cells at 0.53 s. No service
 return or APP run was obtained.
+
+### Receipt-bound gate camera review
+
+[Local return controls](gate-camera-return.md) compare newly occluded and
+visible cells after receipt binding. APP additionally requires declared cloud
+closure. No service return was obtained.
