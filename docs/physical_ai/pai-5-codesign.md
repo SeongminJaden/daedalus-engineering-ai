@@ -1617,3 +1617,7 @@ The [section comparison](probe-forearm-redesign.md) retains the frozen command a
 ### Probe base translation
 
 The [base translation comparison](probe-base-translation.md) preserves the world target and tests three mounts. No mount passes both static seat screens.
+
+### Paired mount and section comparison
+
+The [crossed comparison](probe-mount-section-pair.md) retains equal mass and fixed world goals. Neither section and mount pair passes both static stress screens.

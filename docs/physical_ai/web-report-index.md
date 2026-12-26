@@ -1909,3 +1909,17 @@ measurement. No new upload is justified without verified pricing and balance.
 ```sh
 .venv/bin/python -m scripts.screen_workcell_precision_tradeoff
 ```
+
+### Packed position storage
+
+The [local packing experiment](complex-workcell-packed-positions-v1.json)
+round-trips source 002 bushing positions to the exact prior synthetic
+precision controls. A 14-bit sidecar occupies 1,163,303 bytes versus
+2,654,208 float32 position bytes. It includes metadata and a checksum.
+The source GLB is required for reconstruction. This ratio excludes the source,
+other geometry and runtime overhead. It is not a standalone GLB codec,
+an AeroPyle result or a whole-file compression ratio.
+
+```sh
+.venv/bin/python -m scripts.pack_workcell_positions
+```

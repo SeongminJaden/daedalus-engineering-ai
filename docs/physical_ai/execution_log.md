@@ -23375,3 +23375,15 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Four focused tests passed. Guide accessible, organizer search empty and
   WEB session expired. APP approval and live balance remain unverified.
   No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Paired mount and section, packed positions
+
+- [Crossed static comparison](probe-mount-section-pair.md) preserves mass,
+  world targets and joint configurations. The square section improves
+  neither stress gate. No pair passes both seats.
+- [Packed position sidecar](complex-workcell-packed-positions-v1.json)
+  reconstructs the 14-bit control exactly in 1,163,303 bytes of sidecar
+  data. The source GLB remains necessary. This is a local experiment.
+- Focused tests passed. Guide accessible, organizer search empty and
+  WEB session expired. APP approval and live balance remain unverified.
+  No upload, debit, cloud action or APP run occurred.

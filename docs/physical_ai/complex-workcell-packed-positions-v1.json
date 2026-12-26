@@ -1,0 +1,24 @@
+{
+  "schema": "daedalus.packed_positions.v1",
+  "source": "complex-workcell-002.glb",
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "cases": [
+    {
+      "bits": 12,
+      "position_float32_bytes": 2654208,
+      "sidecar_bytes": 997415,
+      "sidecar_sha256": "599b78b68568f7fbd15cfd4db232f27fc9578641c11bb9cb81da3d6115b912d7",
+      "reconstructed_sha256": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+      "position_storage_ratio": 0.37578629858699847
+    },
+    {
+      "bits": 14,
+      "position_float32_bytes": 2654208,
+      "sidecar_bytes": 1163303,
+      "sidecar_sha256": "26ab0ffac3c3619b433ab5093a76041bee57ece21ff389c7006265e4f9839fdd",
+      "reconstructed_sha256": "a84023d185b47f32ee60dcf6f30b23c100b379afff1b48cc0e4390b8ff88ccd1",
+      "position_storage_ratio": 0.43828629858699847
+    }
+  ],
+  "scope": "Packed bushing positions only, with source GLB required for reconstruction. Ratios include sidecar metadata and exclude the source, other geometry, transport and runtime overhead. Not a standalone GLB codec or service result."
+}

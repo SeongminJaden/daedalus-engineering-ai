@@ -3133,3 +3133,5 @@ The [fixture mounting screen](docs/physical_ai/probe-fixture-mounts.md) compares
 The [mass-matched forearm study](docs/physical_ai/probe-forearm-redesign.md) compares stress and stock overlap at fixed oriented probe poses.
 
 The [probe base translation study](docs/physical_ai/probe-base-translation.md) compares fixed-world targets across three mounts. No tested mount passes both static seat screens.
+
+The [paired mount and section study](docs/physical_ai/probe-mount-section-pair.md) compares equal-mass rectangular and square forearms at two mounts. No option passes both static seats.
