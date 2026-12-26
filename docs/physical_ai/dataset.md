@@ -3521,3 +3521,7 @@ commissioning of the changed sections remains unassessed.
 ### Paired reset evidence
 
 [The trace archive](independent-reset-pair.md) retains distinct commissioning and release hashes for both designs. Keep this reused goal grouped with its source task.
+
+### Relay-cover transfer evidence
+
+[The archive](relay-cover-transfer.md) preserves all eight geometric candidates, the selected target, the shared policy and paired execution traces.

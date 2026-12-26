@@ -1,0 +1,69 @@
+{
+  "schema": "daedalus.workcell_encoding_trial_plan.v1",
+  "sources": {
+    "workcell-bushing-packing-v1.json": "a7be948b7ea13b0744cdcc574e1b95c2fa0a2e625cfd16b4e78b37530ac61858",
+    "complex-workcell-motion-camera-quality-v1.json": "396b281da23d7cd5e6ab1b248a92a3ea90aeb2cd36169e720a7059579570233e"
+  },
+  "WEB": {
+    "track": "WEB",
+    "preferred_for_manual_review": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "options": [
+      {
+        "sha256": "8abd33848400c3d30388bbcea67b0f4c4fc7cf55ebad11e67d96e0952d3dc5af",
+        "bytes": 2463540,
+        "extension": "KHR_mesh_quantization",
+        "local_pass": true,
+        "blockers": [
+          "extension_support_unverified"
+        ]
+      },
+      {
+        "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+        "bytes": 3345576,
+        "extension": null,
+        "local_pass": true,
+        "blockers": []
+      }
+    ],
+    "live_job_list_verified": false,
+    "quote_verified": false,
+    "host_approved": false,
+    "submission_authorized": false,
+    "required_checks": [
+      "live duplicate and job review",
+      "live quote and balance"
+    ]
+  },
+  "APP": {
+    "track": "APP",
+    "preferred_for_manual_review": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "options": [
+      {
+        "sha256": "8abd33848400c3d30388bbcea67b0f4c4fc7cf55ebad11e67d96e0952d3dc5af",
+        "bytes": 2463540,
+        "extension": "KHR_mesh_quantization",
+        "local_pass": true,
+        "blockers": [
+          "extension_support_unverified"
+        ]
+      },
+      {
+        "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+        "bytes": 3345576,
+        "extension": null,
+        "local_pass": true,
+        "blockers": []
+      }
+    ],
+    "live_job_list_verified": false,
+    "quote_verified": false,
+    "host_approved": false,
+    "submission_authorized": false,
+    "required_checks": [
+      "live duplicate and job review",
+      "live quote and balance",
+      "APP approval, cloud host and billing"
+    ]
+  },
+  "scope": "Local ranking only. APP history is not inferred from WEB. Declared capability evidence is not authenticated; no run is authorized."
+}

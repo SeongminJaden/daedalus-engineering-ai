@@ -2334,3 +2334,7 @@ obtained and no category grants automatic approval.
 ### Packed workcell candidate
 
 [The local packing audit](workcell-bushing-packing.md) tests an unsubmitted 16-bit position encoding against motion, bushing and sampled camera gates. The required extension needs service compatibility verification.
+
+### Packed input selection
+
+[The local planner](packed-workcell-trial-plan.md) checks archived input identity and per-track extension evidence. Live WEB jobs and quotes remain unverified.

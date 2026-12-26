@@ -3424,3 +3424,7 @@ intervals do not bound the changed-plant simulations.
 ### Alternate reset and packed workcell
 
 [The paired reset trial](docs/physical_ai/independent-reset-pair.md) commissions both designs from an alternate folded state. [The workcell encoder](docs/physical_ai/workcell-bushing-packing.md) measures an actual packed GLB and local decoded quality.
+
+### Relay-cover transfer and encoding selection
+
+[The relay-cover study](docs/physical_ai/relay-cover-transfer.md) evaluates a geometry-selected target on both commissioned arms. [The encoding planner](docs/physical_ai/packed-workcell-trial-plan.md) separates WEB and APP capability evidence before ranking local candidates.

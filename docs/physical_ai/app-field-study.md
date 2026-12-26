@@ -2648,3 +2648,7 @@ The official [download page](https://greneta.ai/download), reviewed 27 December 
 ### Packed workcell input control
 
 [The local packing audit](workcell-bushing-packing.md) measures a smaller synthetic input. Required-extension support, runtime GPU memory and APP eligibility remain unverified. No cloud resource or APP run was used.
+
+### Conditional packed input
+
+[The local planner](packed-workcell-trial-plan.md) retains the standard source until APP-specific extension support is documented. No cloud host or APP execution is approved.

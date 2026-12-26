@@ -6673,3 +6673,7 @@ commissioning of the changed sections remains unassessed.
 ### Alternate commissioning reset
 
 [The paired trial](independent-reset-pair.md) carries each design's achieved release into the reused indicator task after a fixed base-yaw offset.
+
+### Relay-cover target
+
+[The transfer](relay-cover-transfer.md) selects one eligible corner before policy inference and scores both arms from their own releases.

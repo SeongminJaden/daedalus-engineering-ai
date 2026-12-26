@@ -1907,3 +1907,7 @@ commissioning of the changed sections remains unassessed.
 ### Alternate reset comparison
 
 [The paired simulation](independent-reset-pair.md) passes both arms from the alternate reset. Fixture-independent generalization remains untested.
+
+### Geometry-first design selection
+
+[The relay-cover study](relay-cover-transfer.md) selects the lighter of two passing simulated designs on one registered target.
