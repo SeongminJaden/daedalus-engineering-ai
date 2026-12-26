@@ -1,0 +1,442 @@
+{
+  "schema": "daedalus.app_stereo_time_skew.v1",
+  "gripper_sha256": "c3af99d74b679badff836c9f560b434d1aa18eb408a78ef35fb6ea7a642a1053",
+  "position_limit_mm": 2.0,
+  "rotation_limit_deg": 0.1,
+  "min_landmarks": 6,
+  "rows": [
+    {
+      "direction": "lateral",
+      "velocity_m_s": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "skew_s": -0.04,
+      "result": {
+        "status": "measured",
+        "landmarks": 6,
+        "uncompensated": {
+          "center_mm": 12.771177792434123,
+          "rotation_deg": 0.0,
+          "heldout_px": 9.477811692882812
+        },
+        "known_velocity_oracle": {
+          "center_mm": 2.4671680859734694e-13,
+          "rotation_deg": 1.2074182697257333e-06,
+          "heldout_px": 3.2155493553843715e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "velocity_m_s": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "skew_s": -0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 6.421395171502871,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.830581116290434
+        },
+        "known_velocity_oracle": {
+          "center_mm": 7.959882522939455e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 2.5421149729252077e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "velocity_m_s": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "skew_s": -0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 3.22348920959901,
+          "rotation_deg": 0.0,
+          "heldout_px": 2.4153220992358584
+        },
+        "known_velocity_oracle": {
+          "center_mm": 7.258292973178903e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.2155493553843715e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "velocity_m_s": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "skew_s": -0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 1.6149616598987866,
+          "rotation_deg": 0.0,
+          "heldout_px": 1.207668935044896
+        },
+        "known_velocity_oracle": {
+          "center_mm": 1.6577621119093345e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 6.12222357532858e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "lateral",
+      "velocity_m_s": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "skew_s": 0.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.2155493553843715e-13
+        },
+        "known_velocity_oracle": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.2155493553843715e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "lateral",
+      "velocity_m_s": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "skew_s": 0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 1.6214344521227941,
+          "rotation_deg": 0.0,
+          "heldout_px": 1.2076847062082312
+        },
+        "known_velocity_oracle": {
+          "center_mm": 1.1384497508874132e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.687428401686771e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "lateral",
+      "velocity_m_s": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "skew_s": 0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 3.2493806891942505,
+          "rotation_deg": 0.0,
+          "heldout_px": 2.415385183888693
+        },
+        "known_velocity_oracle": {
+          "center_mm": 9.595324055695517e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 7.958078640513122e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "velocity_m_s": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "skew_s": 0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 6.5249660613660225,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.83083345490184
+        },
+        "known_velocity_oracle": {
+          "center_mm": 2.377124721765105e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 1.048140854583481e-12
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "lateral",
+      "velocity_m_s": [
+        0.2,
+        0.0,
+        0.0
+      ],
+      "skew_s": 0.04,
+      "result": {
+        "status": "measured",
+        "landmarks": 6,
+        "uncompensated": {
+          "center_mm": 13.12621202018347,
+          "rotation_deg": 1.7075472925031877e-06,
+          "heldout_px": 9.477600760693337
+        },
+        "known_velocity_oracle": {
+          "center_mm": 1.6776768651212689e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 5.084229945850415e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "velocity_m_s": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "skew_s": -0.04,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 4.209663660336945,
+          "rotation_deg": 0.45492713078394326,
+          "heldout_px": 4.935235196164689
+        },
+        "known_velocity_oracle": {
+          "center_mm": 8.054840707714443e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 1.2710574864626038e-12
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "velocity_m_s": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "skew_s": -0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 2.086008143363551,
+          "rotation_deg": 0.22707103154785224,
+          "heldout_px": 2.4660198325416838
+        },
+        "known_velocity_oracle": {
+          "center_mm": 4.829247584291189e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 1.048140854583481e-12
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "velocity_m_s": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "skew_s": -0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 1.0383288803631845,
+          "rotation_deg": 0.11343357524455314,
+          "heldout_px": 1.2326050123761154
+        },
+        "known_velocity_oracle": {
+          "center_mm": 1.4414674319526805e-13,
+          "rotation_deg": 1.7075472925031877e-06,
+          "heldout_px": 4.547473508864641e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "velocity_m_s": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "skew_s": -0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 0.5179994934059715,
+          "rotation_deg": 0.05669083143530947,
+          "heldout_px": 0.616200609824795
+        },
+        "known_velocity_oracle": {
+          "center_mm": 2.3169679320605517e-13,
+          "rotation_deg": 1.7075472925031877e-06,
+          "heldout_px": 3.2155493553843715e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "velocity_m_s": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "skew_s": 0.0,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.2155493553843715e-13
+        },
+        "known_velocity_oracle": {
+          "center_mm": 3.038763555707613e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.2155493553843715e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "velocity_m_s": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "skew_s": 0.005,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 0.5156773151452321,
+          "rotation_deg": 0.05663798392088581,
+          "heldout_px": 0.6159954938417814
+        },
+        "known_velocity_oracle": {
+          "center_mm": 1.1668593598931471e-13,
+          "rotation_deg": 0.0,
+          "heldout_px": 3.2155493553843715e-13
+        }
+      },
+      "passes": true
+    },
+    {
+      "direction": "longitudinal",
+      "velocity_m_s": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "skew_s": 0.01,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 1.0290401774768334,
+          "rotation_deg": 0.11322219078626439,
+          "heldout_px": 1.2317845623412882
+        },
+        "known_velocity_oracle": {
+          "center_mm": 8.743690601752254e-14,
+          "rotation_deg": 1.2074182697257333e-06,
+          "heldout_px": 2.5421149729252077e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "velocity_m_s": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "skew_s": 0.02,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 2.0488534943395895,
+          "rotation_deg": 0.22622558300365658,
+          "heldout_px": 2.4627382547654504
+        },
+        "known_velocity_oracle": {
+          "center_mm": 5.703287439089057e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.547473508864641e-13
+        }
+      },
+      "passes": false
+    },
+    {
+      "direction": "longitudinal",
+      "velocity_m_s": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "skew_s": 0.04,
+      "result": {
+        "status": "measured",
+        "landmarks": 9,
+        "uncompensated": {
+          "center_mm": 4.061047667129103,
+          "rotation_deg": 0.451546767240386,
+          "heldout_px": 4.922112443017947
+        },
+        "known_velocity_oracle": {
+          "center_mm": 4.226164087274706e-14,
+          "rotation_deg": 0.0,
+          "heldout_px": 4.0990372275064023e-13
+        }
+      },
+      "passes": false
+    }
+  ],
+  "scope": "Noise-free synthetic moving workpiece with fixed gripper and calibrated cameras. The oracle uses exact velocity and timestamps. No APP or hardware result."
+}

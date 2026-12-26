@@ -2922,3 +2922,8 @@ The [3.9 mm commissioning replay](docs/physical_ai/stepped-thin-commission.md) s
 ### Commissioning hold duration
 
 The [hold-duration comparison](docs/physical_ai/stepped-thin-hold-choice.md) blocks the 3.9 mm arm at all three deadlines. The longest hold reaches 0.016763 rad against the 0.005 rad release limit. The terminal speed falls to 0.000008 rad/s. No downstream marks are released.
+
+
+### Wall-specific gravity correction
+
+The [wall-specific gravity correction](docs/physical_ai/stepped-gravity-correction.md) releases the 3.9 mm simulated arm at 2.5 s with 0.000888 rad maximum joint error. The frozen controller fails at 0.016692 rad. The downstream mark remains unassessed.

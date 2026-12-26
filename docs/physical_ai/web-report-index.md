@@ -1500,3 +1500,12 @@ The [bank audit](web-bank-motion-topology-v1.json) checks all 147 node identitie
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bank_motion_topology
 ```
+
+
+### Pin and bushing containment
+
+The [containment screen](web-bank-containment-v1.json) checks 72 initial pin-to-bushing pairs on welded, closed surfaces. All 72 are clear. Positive swept surface bounds support the no-crossing inference for these pairs. Self-intersection, other solids and contact remain unassessed. No WEB service run was made.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bank_containment
+```

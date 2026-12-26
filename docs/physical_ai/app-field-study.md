@@ -2036,3 +2036,12 @@ The [layout comparison](app-occlusion-stereo-plan-v1.json) evaluates front, rear
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plan_app_occlusion_robust_stereo
 ```
+
+
+### Stereo exposure timing
+
+The [time-skew screen](app-stereo-time-skew-v1.json) moves the synthetic workpiece at 0.2 m/s while the gripper remains fixed. A 5 ms lateral skew passes the illustrative center and rotation limits, while 10 ms fails. At 10 ms the center bias is about 3.2 mm. Longitudinal motion has a different response. Exact velocity and timestamps remove the simulated bias in an oracle control. Real synchronization, calibration and APP behavior remain unverified.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_time_skew
+```

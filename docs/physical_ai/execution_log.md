@@ -22894,3 +22894,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [WEB bank audit](web-bank-motion-topology-v1.json) preserves node identities and the changed nodes’ connectivity metrics. The moving-pin pair has a 34.577 mm conservative surface bound. The exporter checks report identity.
 - The [APP camera plan](app-occlusion-stereo-plan-v1.json) selects the front rig for lower worst-case center error. A lifted jaw leaves six landmarks and 1.016 mm maximum center error. This is synthetic planning only.
 - Official guides were reviewed and the refreshed organizer search returned no matches. The WEB session remains expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Gravity correction and timing sensitivity
+
+- [Wall-specific gravity correction](stepped-gravity-correction.md) releases the 3.9 mm plant in simulation at 2.5 s, with 0.000888 rad terminal error and no clipping. The downstream mark remains unassessed. Archive SHA-256 `e7372da5a2a9ab7dbe5bbf2af2fa224940ea1a3cdc48789368b44ef0131aecad`.
+- [WEB containment](web-bank-containment-v1.json) clears 72 initial pin-to-bushing pairs under the closed-surface assumptions. Other solids and contact are unassessed.
+- [APP timing](app-stereo-time-skew-v1.json) finds a 10 ms lateral skew causes about 3.2 mm center bias at 0.2 m/s. The exact-velocity oracle removes the bias. These are synthetic controls.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
