@@ -1726,3 +1726,8 @@ the independent-start screen. The original selection remains frozen.
 [The frozen section transfer](ferrule-nest-transfer.md) passes both sequential marks
 for the selected arm. The lighter arm exceeds the stress cap at the first
 mark, blocking the second. This is a synthetic fixture study.
+
+### Separated inspection-rack targets
+
+[The rack study](inspection-rack-transfer.md) finds static endpoints for both designs while
+the frozen policy abstains at entry. The second leg is blocked.

@@ -1,0 +1,80 @@
+{
+  "schema": "daedalus.gate_task_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.gate_task_screen.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "status": "screen_passed",
+    "blockers": [],
+    "scope": "Local sampled gate task screen. No continuous collision, rendered visibility, mesh contact, physical safety or service authenticity is established.",
+    "clearance": {
+      "samples": 201,
+      "overlapping": 0,
+      "minimum_axis_gap_mm": 92.0000005140901,
+      "time_s": 0.32
+    },
+    "visibility": {
+      "view": "raised",
+      "samples": 5,
+      "newly_occluded": 0
+    },
+    "topology": {
+      "missing": [],
+      "changed": []
+    }
+  },
+  "delayed": {
+    "schema": "daedalus.gate_task_screen.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+    "status": "screen_failed",
+    "blockers": [
+      "sampled_gate_overlap",
+      "raised_view_new_occlusion"
+    ],
+    "scope": "Local sampled gate task screen. No continuous collision, rendered visibility, mesh contact, physical safety or service authenticity is established.",
+    "clearance": {
+      "samples": 201,
+      "overlapping": 13,
+      "minimum_axis_gap_mm": -9.893186588704639,
+      "time_s": 0.53
+    },
+    "visibility": {
+      "view": "raised",
+      "samples": 5,
+      "newly_occluded": 77
+    },
+    "topology": {
+      "missing": [],
+      "changed": []
+    }
+  },
+  "open_gate": {
+    "schema": "daedalus.gate_task_screen.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "df2a1579b9b5022e57604c5d0035aa011088a6e351ad3aa8e48f943174cde8e5",
+    "status": "screen_failed",
+    "blockers": [
+      "station_topology"
+    ],
+    "scope": "Local sampled gate task screen. No continuous collision, rendered visibility, mesh contact, physical safety or service authenticity is established.",
+    "clearance": {
+      "samples": 201,
+      "overlapping": 0,
+      "minimum_axis_gap_mm": 92.0000005140901,
+      "time_s": 0.32
+    },
+    "visibility": {
+      "view": "raised",
+      "samples": 5,
+      "newly_occluded": 0
+    },
+    "topology": {
+      "missing": [],
+      "changed": [
+        "transfer-gate"
+      ]
+    }
+  }
+}

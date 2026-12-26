@@ -23572,3 +23572,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 ## 2026-12-27 KST — Stepped ferrule nest transfer
 
 - [Frozen section transfer](ferrule-nest-transfer.md) passes both sequential marks for the selected arm. The lighter arm exceeds 92 kPa on mark 1 and its second leg is blocked. The nearest historical goal is 3.742 mm away.
+
+## 2026-12-27 KST — Combined gate task screen
+
+- [Combined screen](gate-task-screen.md) passes the identity and rejects delayed motion for overlap and visibility. The open-gate control fails topology alone.
+- WEB and APP retain separate receipt requirements. The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Separated inspection-rack targets
+
+- [Rack transfer](inspection-rack-transfer.md) places two targets 63.095 and 81.277 mm from the nearest pinned historical goals. Both designs pass static endpoint checks. The frozen policy abstains at entry and the second leg is blocked.

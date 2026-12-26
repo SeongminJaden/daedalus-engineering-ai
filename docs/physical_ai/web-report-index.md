@@ -2153,3 +2153,8 @@ closure. No service return was obtained.
 
 [Local topology controls](gate-connectivity.md) detect an open gate with
 unchanged bounds. No WEB or APP return was obtained.
+
+### Combined gate task screen
+
+[The local screen](gate-task-screen.md) separates sampled overlap, raised-view
+occlusion and station topology blockers. No service result was obtained.
