@@ -1,0 +1,308 @@
+{
+  "schema": "daedalus.app_gripper_closing_screen.v1",
+  "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+  "initial_sha256": "1160a77953f287527bd4f6a086e34dde4a4946004b328e86193579792af511c6",
+  "travel_bound_mm": 2.0,
+  "contact_band_mm": 0.1,
+  "insertion_margin_mm": 0.2,
+  "cases": [
+    {
+      "width_mm": 37.5,
+      "center_mm": -0.2,
+      "initial_gaps_mm": [
+        0.5499993890523918,
+        0.9499993890523903
+      ],
+      "insertion_margin_pass": true,
+      "fixed": {
+        "strokes_mm": [
+          0.5,
+          0.5
+        ],
+        "minimum_signed_gaps_mm": [
+          0.04999938905239176,
+          0.44999938905239034
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": false
+      },
+      "independent": {
+        "strokes_mm": [
+          0.5499993890523918,
+          0.9499993890523903
+        ],
+        "minimum_signed_gaps_mm": [
+          0.0,
+          0.0
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": true
+      }
+    },
+    {
+      "width_mm": 37.5,
+      "center_mm": 0.0,
+      "initial_gaps_mm": [
+        0.749999389052391,
+        0.749999389052391
+      ],
+      "insertion_margin_pass": true,
+      "fixed": {
+        "strokes_mm": [
+          0.5,
+          0.5
+        ],
+        "minimum_signed_gaps_mm": [
+          0.24999938905239105,
+          0.24999938905239105
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": false
+      },
+      "independent": {
+        "strokes_mm": [
+          0.749999389052391,
+          0.749999389052391
+        ],
+        "minimum_signed_gaps_mm": [
+          0.0,
+          0.0
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": true
+      }
+    },
+    {
+      "width_mm": 37.5,
+      "center_mm": 0.2,
+      "initial_gaps_mm": [
+        0.9499993890523903,
+        0.5499993890523918
+      ],
+      "insertion_margin_pass": true,
+      "fixed": {
+        "strokes_mm": [
+          0.5,
+          0.5
+        ],
+        "minimum_signed_gaps_mm": [
+          0.44999938905239034,
+          0.04999938905239176
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": false
+      },
+      "independent": {
+        "strokes_mm": [
+          0.9499993890523903,
+          0.5499993890523918
+        ],
+        "minimum_signed_gaps_mm": [
+          0.0,
+          0.0
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": true
+      }
+    },
+    {
+      "width_mm": 38.0,
+      "center_mm": -0.2,
+      "initial_gaps_mm": [
+        0.29999938905239176,
+        0.6999993890523903
+      ],
+      "insertion_margin_pass": true,
+      "fixed": {
+        "strokes_mm": [
+          0.5,
+          0.5
+        ],
+        "minimum_signed_gaps_mm": [
+          -0.20000061094760824,
+          0.19999938905239034
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": false
+      },
+      "independent": {
+        "strokes_mm": [
+          0.29999938905239176,
+          0.6999993890523903
+        ],
+        "minimum_signed_gaps_mm": [
+          0.0,
+          0.0
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": true
+      }
+    },
+    {
+      "width_mm": 38.0,
+      "center_mm": 0.0,
+      "initial_gaps_mm": [
+        0.49999938905239105,
+        0.49999938905239105
+      ],
+      "insertion_margin_pass": true,
+      "fixed": {
+        "strokes_mm": [
+          0.5,
+          0.5
+        ],
+        "minimum_signed_gaps_mm": [
+          -6.109476089477539e-07,
+          -6.109476089477539e-07
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": true
+      },
+      "independent": {
+        "strokes_mm": [
+          0.49999938905239105,
+          0.49999938905239105
+        ],
+        "minimum_signed_gaps_mm": [
+          0.0,
+          0.0
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": true
+      }
+    },
+    {
+      "width_mm": 38.0,
+      "center_mm": 0.2,
+      "initial_gaps_mm": [
+        0.6999993890523903,
+        0.29999938905239176
+      ],
+      "insertion_margin_pass": true,
+      "fixed": {
+        "strokes_mm": [
+          0.5,
+          0.5
+        ],
+        "minimum_signed_gaps_mm": [
+          0.19999938905239034,
+          -0.20000061094760824
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": false
+      },
+      "independent": {
+        "strokes_mm": [
+          0.6999993890523903,
+          0.29999938905239176
+        ],
+        "minimum_signed_gaps_mm": [
+          0.0,
+          0.0
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": true
+      }
+    },
+    {
+      "width_mm": 38.5,
+      "center_mm": -0.2,
+      "initial_gaps_mm": [
+        0.04999938905239176,
+        0.44999938905239034
+      ],
+      "insertion_margin_pass": false,
+      "fixed": {
+        "strokes_mm": [
+          0.5,
+          0.5
+        ],
+        "minimum_signed_gaps_mm": [
+          -0.45000061094760824,
+          -0.05000061094760966
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": false
+      },
+      "independent": {
+        "strokes_mm": [
+          0.04999938905239176,
+          0.44999938905239034
+        ],
+        "minimum_signed_gaps_mm": [
+          0.0,
+          0.0
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": true
+      }
+    },
+    {
+      "width_mm": 38.5,
+      "center_mm": 0.0,
+      "initial_gaps_mm": [
+        0.24999938905239105,
+        0.24999938905239105
+      ],
+      "insertion_margin_pass": true,
+      "fixed": {
+        "strokes_mm": [
+          0.5,
+          0.5
+        ],
+        "minimum_signed_gaps_mm": [
+          -0.25000061094760895,
+          -0.25000061094760895
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": false
+      },
+      "independent": {
+        "strokes_mm": [
+          0.24999938905239105,
+          0.24999938905239105
+        ],
+        "minimum_signed_gaps_mm": [
+          0.0,
+          0.0
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": true
+      }
+    },
+    {
+      "width_mm": 38.5,
+      "center_mm": 0.2,
+      "initial_gaps_mm": [
+        0.44999938905239034,
+        0.04999938905239176
+      ],
+      "insertion_margin_pass": false,
+      "fixed": {
+        "strokes_mm": [
+          0.5,
+          0.5
+        ],
+        "minimum_signed_gaps_mm": [
+          -0.05000061094760966,
+          -0.45000061094760824
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": false
+      },
+      "independent": {
+        "strokes_mm": [
+          0.44999938905239034,
+          0.04999938905239176
+        ],
+        "minimum_signed_gaps_mm": [
+          0.0,
+          0.0
+        ],
+        "travel_within_bound": true,
+        "bilateral_projection_pass": true
+      }
+    }
+  ],
+  "scope": "Rigid projected jaw sections and illustrative centered or offset workpieces. Independent strokes are an idealized calculation. No contact forces, actuator feasibility, grasp stability or APP results are established."
+}

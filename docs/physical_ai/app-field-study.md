@@ -1933,3 +1933,18 @@ This local geometry screen is not an APP result.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.choose_app_gripper_opening
 ```
+
+### Illustrative closing and placement offsets
+
+The [closing screen](app-gripper-closing-screen-v1.json) evaluates three
+widths and three lateral offsets from the 0.5 mm opening choice. A fixed
+0.5 mm stroke per jaw meets the bilateral projected contact band in 1/9
+cases. Ideal independent strokes meet it in 9/9 within the assumed 2 mm
+travel bound. Only 7/9 meet the initial 0.2 mm insertion margin. The other
+two have 0.05 mm minimum initial clearance. Stroke calculation uses the
+known workpiece pose and rigid sampled surfaces. It does not establish
+sensing, contact force, grasp stability or APP performance.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_gripper_closing
+```

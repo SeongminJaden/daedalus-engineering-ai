@@ -22609,3 +22609,23 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official guides were reviewed and organizer mail search returned no
   matches. The last verified WEB session expired. Live jobs, balance and APP
   approval remain unverified. No upload, debit, cloud action or APP run.
+
+## 2026-12-26 KST — Raised fixture transfer and beta capture controls
+
+- The [paired raised fixture](raised-triangle-transfer.md) tests three new
+  authored datums from each gauge's achieved handoff. Both gauges pass 3/3
+  with zero clipped commands. Peak stress changes from 90.875 to 82.855 kPa
+  and peak requested torque from 3.495 to 3.597 N·m. The exclusion bank
+  contains 187 goals and 592 displacements. This is simulated transfer
+  within the existing policy and approach lineage. Archive SHA-256
+  `9bc2881fa9eeca2af1e33a7df2c2ef252e7188ed82da6cef4d09beccae65fc54`.
+- The [WEB camera grid](web-channel-capture-window-v1.json) adds one
+  jointly ready sample at 0.34375 s and loses none on the nine-time grid.
+  Continuous visibility and service processing remain unverified.
+- The [APP closing screen](app-gripper-closing-screen-v1.json) meets the
+  bilateral projected contact band in 1/9 fixed-stroke cases and 9/9
+  ideal independent-stroke cases. Only 7/9 meet the initial insertion
+  margin. Forces and grasp stability remain untested.
+- Official guides were reviewed and the refreshed organizer mail search
+  returned no matches. Live jobs, balance and APP approval remain
+  unverified. No upload, debit, cloud action or APP run.

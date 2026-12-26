@@ -1332,3 +1332,16 @@ and continuous clearance remain unassessed. No service output is available.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_workcell_channel_spacing
 ```
+
+### Channel capture window
+
+The [nine-time camera screen](web-channel-capture-window-v1.json) evaluates
+the coordinated rail and pin offset using the elevated source-projected rays.
+The first jointly ready sample moves from 0.375 s to 0.34375 s. No previously
+ready sample is lost on this grid. The first pin has 18 visible rays after
+the offset, down from 25. Adjacent passing samples do not establish continuous
+visibility or rendered detection. No service output was obtained.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_channel_capture_window
+```
