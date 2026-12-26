@@ -1293,3 +1293,16 @@ hashes before attaching the channel inventory.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.build_web_motion_evidence RETURNED.glb --motion-tolerance-mm 0.1 --bore-tolerance-um 1 --motion-contract
 ```
+
+### Animated workcell preflight
+
+The [local preflight](web-workcell-motion-preflight-v1.json) binds the
+499,146-triangle source to its motion, capture and sampled clearance records.
+The animated GLB preserves the static geometry and has no exact or canonical
+match in the checked local archive. Two of six sampled surface gaps are zero
+at the rail. Review those contacts before interpreting any returned clearance.
+Live job novelty, quote and balance remain unverified.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.preflight_web_workcell_motion
+```

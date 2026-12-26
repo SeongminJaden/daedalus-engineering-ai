@@ -1895,3 +1895,15 @@ review for any unresolved screen and does not establish grasp stability.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_gripper_function RETURNED.glb
 ```
+
+### Gripper source preflight
+
+The [gripper preflight](app-gripper-preflight-v1.json) verifies the pinned
+procedural input, reference limits and functional identity screens. Its
+180 triangles and hypothetical payload describe the source only. Host
+approval, cloud workstation eligibility, live billing and explicit cloud
+authorization remain outstanding. No APP run was started.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.preflight_app_gripper
+```

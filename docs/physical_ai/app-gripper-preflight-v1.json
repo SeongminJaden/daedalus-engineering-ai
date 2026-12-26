@@ -1,0 +1,43 @@
+{
+  "schema": "daedalus.app_gripper_preflight.v1",
+  "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+  "provenance": "Procedural Daedalus gripper fixture",
+  "limits": {
+    "triangles": 180,
+    "texture_pixels": 0,
+    "image_dimensions": [],
+    "texture_count": 0,
+    "scene_nodes": 3,
+    "below_reference_limits": true
+  },
+  "resource_profile": {
+    "bytes": 4356,
+    "triangles": 180,
+    "scene_nodes": 3,
+    "texture_count": 0,
+    "texture_pixels": 0,
+    "image_dimensions": [],
+    "unique_meshes": 3,
+    "unique_accessors": 5,
+    "packed_accessor_bytes": 2592,
+    "rgba8_full_mip_bytes": 0,
+    "hypothetical_payload_bytes": 2592
+  },
+  "functional_identity": {
+    "aperture": "within_screen",
+    "height": "within_screen",
+    "faces": "within_screen"
+  },
+  "host_approval_verified": false,
+  "cloud_device_verified": false,
+  "live_quote": null,
+  "live_balance_verified": false,
+  "submission_authorized": false,
+  "required_external_checks": [
+    "host approval",
+    "eligible cloud workstation",
+    "billing and credit quote",
+    "explicit cloud authorization"
+  ],
+  "scope": "Local source integrity only. Payload is hypothetical; no APP output or GPU measurement."
+}

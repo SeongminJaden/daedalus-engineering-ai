@@ -22551,3 +22551,22 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   returned no matches. The last verified WEB session expired. Live jobs,
   balance and APP approval remain unverified. No upload, charge, APP run
   or cloud action.
+
+## 2026-12-26 KST — Triangular-plate validation and source preflights
+
+- The [triangular-plate validation](triangular-plate-validation.md) evaluates
+  three new datums from an achieved keyed-plate approach. Both policies pass
+  all three at both clocks with identical commands. The longer clock improves
+  two errors and worsens one. The approach shares commissioning lineage;
+  trials are independent continuations. Archive SHA-256
+  `6145bd35d0aca2ec5c7179ed0cf5de7ea53062fda2082b157dda809271b3008a`.
+- The [WEB source preflight](web-workcell-motion-preflight-v1.json) binds
+  motion, capture and sampled clearance evidence. Two source gaps are zero
+  at the rail. No exact or canonical match was found in the checked local
+  archive. Live novelty remains unverified.
+- The [APP gripper preflight](app-gripper-preflight-v1.json) verifies source
+  identity and functional screens. Cloud eligibility, approval and billing
+  remain unverified.
+- Official WEB and Desktop guidance was reviewed. Organizer mail search
+  returned no matches. The last verified WEB session expired. No upload,
+  charge, APP run or cloud action.

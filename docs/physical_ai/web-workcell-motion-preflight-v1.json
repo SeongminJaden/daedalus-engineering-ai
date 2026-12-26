@@ -1,0 +1,124 @@
+{
+  "schema": "daedalus.web_workcell_motion_preflight.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "static_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "bytes": 3345576,
+  "input": {
+    "triangles": 499146,
+    "texture_pixels": 25600,
+    "image_dimensions": [
+      [
+        160,
+        160
+      ]
+    ],
+    "texture_count": 1,
+    "scene_nodes": 147,
+    "below_reference_limits": true
+  },
+  "source_geometry_preserved": true,
+  "channel_contract": {
+    "status": "within_contract",
+    "missing": [],
+    "extra": [],
+    "invalid": []
+  },
+  "archived_exact_jobs": [],
+  "archived_scene_check": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "indexed_job_count": 23,
+  "source_evidence": {
+    "complex-workcell-motion-source-v1.json": "62c786ab951b36e48143c7de9ddd793c90f3cc886186e0330c380affc28d1005",
+    "complex-workcell-capture-screen-v1.json": "d26d0036223f329504376589da6485ff3ba996b2da8526162e9cd394eab97c38",
+    "web-workcell-static-clearance-v1.json": "ddf867a8bf7cf362f3ea4a84728e989e94b46d42f878a903c188527bc044edd5"
+  },
+  "source_capture_times_s": {
+    "original": [
+      0.4375,
+      0.46875,
+      0.5
+    ],
+    "elevated": [
+      0.375,
+      0.40625,
+      0.4375,
+      0.46875,
+      0.5
+    ],
+    "reverse": [
+      0.4375,
+      0.46875,
+      0.5
+    ]
+  },
+  "source_sampled_clearances": [
+    {
+      "time_s": 0.25,
+      "node": "pin-00-0",
+      "source_gap_mm": 3.9999764412641525,
+      "supplied_gap_mm": 3.9999764412641525,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.25,
+      "node": "pin-01-0",
+      "source_gap_mm": 0.0,
+      "supplied_gap_mm": 0.0,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-00-0",
+      "source_gap_mm": 3.9999764412641525,
+      "supplied_gap_mm": 3.9999764412641525,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.5,
+      "node": "pin-01-0",
+      "source_gap_mm": 3.9999764412641525,
+      "supplied_gap_mm": 3.9999764412641525,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-00-0",
+      "source_gap_mm": 0.0,
+      "supplied_gap_mm": 0.0,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    },
+    {
+      "time_s": 0.75,
+      "node": "pin-01-0",
+      "source_gap_mm": 3.9999764412641525,
+      "supplied_gap_mm": 3.9999764412641525,
+      "difference_mm": 0.0,
+      "source_fixed_node": "rail-0",
+      "supplied_fixed_node": "rail-0"
+    }
+  ],
+  "live_jobs_verified": false,
+  "live_quote": null,
+  "live_balance_verified": false,
+  "submission_authorized": false,
+  "scope": "Synthetic source evidence only. Archived hashes do not establish live novelty. Zero surface gap requires contact review; no solid or swept collision claim."
+}

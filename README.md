@@ -2814,3 +2814,12 @@ fallback passed 8/8, compared with 7/8 at 16 ticks. The frozen policy retained
 two abstentions. The previously failed corner reached 0.594 mm at the later
 deadline and remained 4.672 mm away at the original deadline. This is a
 retrospective development choice requiring independent validation.
+
+### Triangular-plate timing validation
+
+The [triangular-plate validation](docs/physical_ai/triangular-plate-validation.md) tests the
+sealed 24-tick choice on three new datums from an achieved keyed-plate
+approach. Both policies passed all three at both clocks. The longer clock
+improved two errors and worsened one. Each policy issued identical commands,
+so there was no coverage advantage. The approach shares commissioning lineage
+with development and the moves are independent continuations.
