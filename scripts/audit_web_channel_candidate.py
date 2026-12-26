@@ -61,7 +61,12 @@ def audit(blob):
     reference, manifest = export.candidate()
     digest = export.spacing.digest
     contract = inspect(blob)
-    motion_rows = motion(reference, blob)
+    try:
+        motion_rows = motion(reference, blob)
+    except ValueError as exc:
+        return dict(schema="daedalus.web_channel_candidate_audit.v1",
+                    reference_sha256=manifest["glb_sha256"], supplied_sha256=digest(blob),
+                    contract=contract, status="unresolved_motion", reason=str(exc))
     result = dict(schema="daedalus.web_channel_candidate_audit.v1",
                   reference_sha256=manifest["glb_sha256"], supplied_sha256=digest(blob),
                   motion_tolerance_mm=MOTION_TOLERANCE_MM, contract=contract, motion=motion_rows,

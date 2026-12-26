@@ -22750,3 +22750,21 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official guides were reviewed and the refreshed organizer mail search
   returned no matches. Live job status, balance and APP approval remain
   unverified. No login, upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Loaded route and beta interpolation and engagement controls
+
+- The [150 g route](raised-triangle-loaded.md) starts from each gauge's
+  own loaded commissioning release and passes all three marks at 16 ticks
+  without clipping. The 3.5/4 mm walls reach 3.736/3.840 N·m and
+  98.588/89.793 kPa respectively. The thinner wall has 1.412 kPa of
+  stress margin. This is a reused synthetic development route.
+  Archive SHA-256 `cd1dca07e658f87c42601b0fabe9fa6f4b6ab797c23765d4ad0a82bd5e436e51`.
+- The [WEB STEP control](web-channel-step-control-v1.json) retains channel
+  inventory but is rejected by the motion audit. The sampled midpoint
+  discrepancy reaches 15 mm.
+- The [APP pitch control](app-gripper-pitch-control-v1.json) reduces
+  sampled height overlap from 12 mm to 1.814 mm at ±15°. The rigid
+  slab approximation excludes end geometry and contact mechanics.
+- Official guides were reviewed and the refreshed organizer search
+  returned no matches. Live jobs, balance and APP approval remain
+  unverified. No login, upload, debit, cloud action or APP run occurred.

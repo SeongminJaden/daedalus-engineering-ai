@@ -2948,3 +2948,7 @@ The [paired schedule comparison](raised-triangle-schedule.md) tests 20 against 2
 ### Sixteen-tick fixture schedule
 
 The [paired replay](raised-triangle-16.md) completes the reused simulated route in 1.50 s for both gauges. Final tracking margins narrow to 0.047 and 0.041 mm. The result covers two tested clocks and has no hardware validation.
+
+### Loaded fixture replay
+
+The [150 g comparison](raised-triangle-loaded.md) carries each gauge from its own loaded release through the 16-tick route. Both pass in simulation, with the 3.5 mm wall reaching 98.588 kPa against a 100 kPa stress screen. This is a reused development task.

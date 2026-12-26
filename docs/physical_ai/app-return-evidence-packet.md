@@ -23,3 +23,7 @@ The refined gripper has 11,520 declared triangles in 145,028 bytes. The coarse c
 ### Workpiece yaw
 
 The [yaw control](app-gripper-yaw-control-v1.json) screens a 38.5 mm rigid workpiece at sampled jaw sections. The centered pose has 0.250 mm minimum projected clearance. At either ±1° about the registered pivot, the minimum becomes −0.626 mm. The strip model omits end geometry and contact mechanics. No APP run is implied.
+
+### Workpiece pitch
+
+The [pitch control](app-gripper-pitch-control-v1.json) screens a 12 mm rigid slab at sampled jaw sections. Minimum projected height overlap falls from 12 mm centered to 1.814 mm at ±15°, below the 2 mm screen. Finite ends and contact mechanics remain unassessed. No APP result is implied.

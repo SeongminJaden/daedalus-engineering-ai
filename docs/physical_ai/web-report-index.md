@@ -1410,3 +1410,7 @@ The candidate audit records declared mesh and node triangle counts, file bytes a
 ### One-pin timing delay
 
 The [phase control](web-channel-phase-control-v1.json) delays the second pin's interior keyframes by 100 ms. The channel contract remains intact, but the maximum translation error is 12 mm and the sampled joint capture window loses the 0.375 s observation. Geometry is unchanged. This is a local control for temporal distortion, not a WEB result.
+
+### Step interpolation
+
+The [STEP control](web-channel-step-control-v1.json) preserves both translation channels but changes one sampler from LINEAR to STEP. The return audit marks motion unresolved. Analytic midpoint error reaches 15 mm at the sampled times. This synthetic control tests interpolation compatibility and contains no WEB output.

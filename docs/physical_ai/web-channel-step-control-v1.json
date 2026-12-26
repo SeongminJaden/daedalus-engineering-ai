@@ -1,0 +1,99 @@
+{
+  "schema": "daedalus.web_channel_step_control.v1",
+  "reference_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "supplied_sha256": "d60bff48f37f370cffef047543176f02b4987c3a7d1da81937076d286c3aab69",
+  "channel_contract": {
+    "status": "within_contract",
+    "missing": [],
+    "extra": [],
+    "invalid": []
+  },
+  "rows": [
+    {
+      "time_s": 0.0,
+      "linear_xyz_m": [
+        0.0,
+        0.0,
+        0.0020000000949949026
+      ],
+      "step_xyz_m": [
+        0.0,
+        0.0,
+        0.0020000000949949026
+      ],
+      "error_mm": 0.0
+    },
+    {
+      "time_s": 0.125,
+      "linear_xyz_m": [
+        0.0,
+        0.014999999664723873,
+        0.0020000000949949026
+      ],
+      "step_xyz_m": [
+        0.0,
+        0.0,
+        0.0020000000949949026
+      ],
+      "error_mm": 14.999999664723873
+    },
+    {
+      "time_s": 0.25,
+      "linear_xyz_m": [
+        0.0,
+        0.029999999329447746,
+        0.0020000000949949026
+      ],
+      "step_xyz_m": [
+        0.0,
+        0.029999999329447746,
+        0.0020000000949949026
+      ],
+      "error_mm": 0.0
+    },
+    {
+      "time_s": 0.625,
+      "linear_xyz_m": [
+        0.0,
+        0.014999999664723873,
+        0.0020000000949949026
+      ],
+      "step_xyz_m": [
+        0.0,
+        0.029999999329447746,
+        0.0020000000949949026
+      ],
+      "error_mm": 14.999999664723873
+    },
+    {
+      "time_s": 0.75,
+      "linear_xyz_m": [
+        0.0,
+        0.0,
+        0.0020000000949949026
+      ],
+      "step_xyz_m": [
+        0.0,
+        0.0,
+        0.0020000000949949026
+      ],
+      "error_mm": 0.0
+    },
+    {
+      "time_s": 1.0,
+      "linear_xyz_m": [
+        0.0,
+        0.0,
+        0.0020000000949949026
+      ],
+      "step_xyz_m": [
+        0.0,
+        0.0,
+        0.0020000000949949026
+      ],
+      "error_mm": 0.0
+    }
+  ],
+  "candidate_status": "unresolved_motion",
+  "scope": "Analytic samples of glTF STEP versus LINEAR translation. The general return audit rejects unsupported interpolation. No rendered or service result is measured."
+}
