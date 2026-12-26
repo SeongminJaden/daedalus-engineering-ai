@@ -1815,3 +1815,7 @@ commissioning of the changed sections remains unassessed.
 ### Policy support adaptation
 
 [The adaptation study](terminal-block-adaptation.md) compares the frozen abstentions with a bounded synthetic support extension. Both designs pass one reused target under the physical gates.
+
+### Indicator-plate transfer
+
+[The transfer study](indicator-plate-transfer.md) passes one new synthetic target on both arms with the adapted policy. The thinner arm approaches its stress cap and the thicker arm its torque cap.

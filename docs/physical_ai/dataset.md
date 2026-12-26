@@ -3429,3 +3429,7 @@ commissioning of the changed sections remains unassessed.
 ### Synthetic curriculum and reused evaluation
 
 [The adaptation archive](terminal-block-adaptation.md) preserves twelve training labels, the support hull and paired evaluation traces. The reused terminal-block target cannot establish fresh generalization.
+
+### Indicator-plate evaluation record
+
+[The transfer archive](indicator-plate-transfer.md) records geometry-only selection, frozen model hashes, paired starts and physical traces. No training uses this target.

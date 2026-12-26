@@ -2246,3 +2246,7 @@ obtained and no category grants automatic approval.
 ### Contact evidence visualization
 
 [The local witness](gate-contact-witness.md) pairs top-view frames with three-dimensional triangle tests and source hashes. It is available for future verified reports.
+
+### Receipt-bound contact witnesses
+
+[The return renderer](gate-return-witness.md) binds a declared WEB receipt and compares source and candidate contact states. A synthetic CLI control was checked locally.

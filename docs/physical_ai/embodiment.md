@@ -6581,3 +6581,7 @@ commissioning of the changed sections remains unassessed.
 ### Policy support adaptation
 
 [The fixed icosahedral curriculum](terminal-block-adaptation.md) extends a linear action adapter using twelve synthetic teacher labels. Both arms pass the reused target in simulation.
+
+### Indicator-plate transfer
+
+[One new target](indicator-plate-transfer.md) tests both frozen policies from the same achieved guide-rail starts. Only the adapted policy issues commands.

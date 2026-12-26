@@ -3320,3 +3320,11 @@ intervals do not bound the changed-plant simulations.
 ### Policy support adaptation
 
 [The synthetic curriculum](docs/physical_ai/terminal-block-adaptation.md) extends action support and passes one reused terminal-block target on two designs. Generalization remains untested.
+
+### Receipt-bound contact witnesses
+
+[The return witness](docs/physical_ai/gate-return-witness.md) compares sampled gate contact with the source and renders a local SVG.
+
+### Indicator-plate transfer
+
+[The frozen-policy study](docs/physical_ai/indicator-plate-transfer.md) passes one newly authored target on both arms in simulation. The designs approach different physical limits.

@@ -2562,3 +2562,7 @@ obtained and no category grants automatic approval.
 ### Contact evidence visualization
 
 [The local witness](gate-contact-witness.md) is a synthetic control. It supplies no APP or cloud result.
+
+### Receipt-bound contact witnesses
+
+[The return renderer](gate-return-witness.md) requires declared APP closure evidence. No APP run or cloud closure was verified.
