@@ -1839,3 +1839,7 @@ commissioning of the changed sections remains unassessed.
 ### Lighter-arm timing screen
 
 [The fixed roster](indicator-light-retiming.md) finds no stress-eligible schedule up to 2.00 s.
+
+### Intermediate loaded design
+
+[The intermediate section](indicator-intermediate-wall.md) trades 0.50 s for a modeled 4.971 g mass reduction on the reused task.

@@ -23754,3 +23754,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The lighter-arm timing screen](indicator-light-retiming.md) finds no eligible schedule at 32, 48 or 64 ticks. The 64-tick forecast exceeds the stress cap by 540 Pa. No task rollout is claimed.
 - [The animated precision audit](complex-workcell-motion-precision.md) preserves both translation tracks at 12 and 14 bits. Only 14 bits preserves all sampled clearance signs.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Intermediate wall and return quality gates
+
+- [The 3.60 mm candidate](indicator-intermediate-wall.md) passes independent 150 g commissioning and the 64-tick task. It saves 4.971 g against the retained 48-tick control at a 0.50 s cost. Simulated stress reserve is 205 Pa.
+- [The local return auditor](complex-workcell-motion-return-quality.md) separates motion and bushing geometry. The frozen control fails motion, while 12-bit rounding fails geometry.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

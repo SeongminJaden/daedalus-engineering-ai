@@ -2270,3 +2270,7 @@ obtained and no category grants automatic approval.
 ### Animated workcell precision control
 
 [The local audit](complex-workcell-motion-precision.md) checks sampled clearance and both translation tracks after rounding. No service result is claimed.
+
+### Independent return quality gates
+
+[The local auditor](complex-workcell-motion-return-quality.md) separates motion preservation from bushing geometry. The synthetic frozen control fails motion and the 12-bit control fails geometry.

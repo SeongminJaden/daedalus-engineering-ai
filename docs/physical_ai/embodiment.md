@@ -6605,3 +6605,7 @@ commissioning of the changed sections remains unassessed.
 ### Lighter-arm timing screen
 
 [The fixed roster](indicator-light-retiming.md) leaves all three schedules above the stress cap. No task replay is selected.
+
+### Intermediate loaded design
+
+[The intermediate candidate](indicator-intermediate-wall.md) passes at 2.00 s with 205 Pa of simulated stress reserve. The original choice remains frozen.

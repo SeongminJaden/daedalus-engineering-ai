@@ -3352,3 +3352,7 @@ intervals do not bound the changed-plant simulations.
 ### Loaded timing and animated precision
 
 [The lighter arm timing screen](docs/physical_ai/indicator-light-retiming.md) withholds all three schedules. [The animated workcell audit](docs/physical_ai/complex-workcell-motion-precision.md) checks clearance and translation after position rounding.
+
+### Intermediate loaded design
+
+[The 3.60 mm candidate](docs/physical_ai/indicator-intermediate-wall.md) passes a 2.00 s simulated task at 150 g, saving 4.971 g against the retained 1.50 s control. [Return quality gates](docs/physical_ai/complex-workcell-motion-return-quality.md) check motion and geometry independently.

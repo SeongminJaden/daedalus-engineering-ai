@@ -2586,3 +2586,7 @@ obtained and no category grants automatic approval.
 ### Animated precision control
 
 [The local study](complex-workcell-motion-precision.md) measures local stream size and track preservation. No APP run occurred.
+
+### Local return quality control
+
+[The auditor](complex-workcell-motion-return-quality.md) can inspect a local GLB against separate motion and bushing gates. No APP execution is established.

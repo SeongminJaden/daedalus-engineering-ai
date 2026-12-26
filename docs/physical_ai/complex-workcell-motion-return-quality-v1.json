@@ -1,0 +1,129 @@
+{
+  "schema": "daedalus.workcell_motion_return_controls.v1",
+  "cases": {
+    "source": {
+      "schema": "daedalus.workcell_motion_return_quality.v1",
+      "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "candidate_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "limits": {
+        "track_error_mm": 0.1,
+        "metric_delta_um": 5.0
+      },
+      "tracks": {
+        "pin-00-0": {
+          "status": "channel_present",
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "status": "channel_present",
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        }
+      },
+      "geometry": {
+        "changed_sign": 0,
+        "unresolved": 0,
+        "topology_changed": 0,
+        "max_metric_delta_um": 0.0
+      },
+      "motion_pass": true,
+      "geometry_pass": true,
+      "passed": true,
+      "scope": "Named root translation tracks and static bushing samples only. Other geometry, materials, playback and physical contact are unverified."
+    },
+    "rounded12": {
+      "schema": "daedalus.workcell_motion_return_quality.v1",
+      "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "candidate_sha256": "8e46ad5c177ce00e1424ed9c607a89e5f6645916c733321ffbaa7a2ad435da41",
+      "limits": {
+        "track_error_mm": 0.1,
+        "metric_delta_um": 5.0
+      },
+      "tracks": {
+        "pin-00-0": {
+          "status": "channel_present",
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "status": "channel_present",
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        }
+      },
+      "geometry": {
+        "changed_sign": 864,
+        "unresolved": 0,
+        "topology_changed": 0,
+        "max_metric_delta_um": 7.242968624176713
+      },
+      "motion_pass": true,
+      "geometry_pass": false,
+      "passed": false,
+      "scope": "Named root translation tracks and static bushing samples only. Other geometry, materials, playback and physical contact are unverified."
+    },
+    "rounded14": {
+      "schema": "daedalus.workcell_motion_return_quality.v1",
+      "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "candidate_sha256": "f6ec42c23918f2e23cae662764ba6665a45793947edea3e35f5dfc93e795b094",
+      "limits": {
+        "track_error_mm": 0.1,
+        "metric_delta_um": 5.0
+      },
+      "tracks": {
+        "pin-00-0": {
+          "status": "channel_present",
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "status": "channel_present",
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        }
+      },
+      "geometry": {
+        "changed_sign": 0,
+        "unresolved": 0,
+        "topology_changed": 0,
+        "max_metric_delta_um": 1.6077062606131847
+      },
+      "motion_pass": true,
+      "geometry_pass": true,
+      "passed": true,
+      "scope": "Named root translation tracks and static bushing samples only. Other geometry, materials, playback and physical contact are unverified."
+    },
+    "frozen": {
+      "schema": "daedalus.workcell_motion_return_quality.v1",
+      "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "limits": {
+        "track_error_mm": 0.1,
+        "metric_delta_um": 5.0
+      },
+      "tracks": {
+        "pin-00-0": {
+          "status": "static_without_channel",
+          "max_error_mm": 29.999999329447746,
+          "worst_time_s": 0.25
+        },
+        "pin-01-0": {
+          "status": "static_without_channel",
+          "max_error_mm": 29.999999329447746,
+          "worst_time_s": 0.5
+        }
+      },
+      "geometry": {
+        "changed_sign": 0,
+        "unresolved": 0,
+        "topology_changed": 0,
+        "max_metric_delta_um": 0.0
+      },
+      "motion_pass": false,
+      "geometry_pass": true,
+      "passed": false,
+      "scope": "Named root translation tracks and static bushing samples only. Other geometry, materials, playback and physical contact are unverified."
+    }
+  }
+}

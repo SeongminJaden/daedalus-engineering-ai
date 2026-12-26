@@ -3453,3 +3453,7 @@ commissioning of the changed sections remains unassessed.
 ### Lighter-arm timing records
 
 [The timing record](indicator-light-retiming.md) preserves three forecasts and an unassessed task outcome.
+
+### Intermediate wall record
+
+[The record](indicator-intermediate-wall.md) retains the independent commissioning and task traces alongside the faster control.
