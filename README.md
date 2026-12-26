@@ -3201,3 +3201,9 @@ The [discrete wall study](docs/physical_ai/light-guide-wall-variation.md) finds 
 ### Cartridge section selection
 
 [Paired design selection](docs/physical_ai/cartridge-section-choice.md) retains the 40 × 80 mm section. The lighter alternative exceeds the stress cap on both simulated marks.
+
+### Terminal-strip design transfer
+
+[Two independent terminal-strip pads](docs/physical_ai/terminal-strip-transfer.md)
+retain the frozen cartridge section choice in simulation. The lighter comparator
+exceeds the stress cap on the second pad.

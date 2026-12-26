@@ -1,0 +1,105 @@
+{
+  "schema": "daedalus.gate_camera_occlusion.v1",
+  "synthetic": true,
+  "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+  "delayed_sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+  "eyes_m": {
+    "low": [
+      1.8,
+      0.38,
+      -0.45
+    ],
+    "raised": [
+      1.8,
+      0.8,
+      -0.45
+    ]
+  },
+  "grid": [
+    7,
+    5
+  ],
+  "rows": [
+    {
+      "view": "low",
+      "time_s": 0.4,
+      "source_occluded": 0,
+      "delayed_occluded": 0,
+      "newly_occluded": 0,
+      "newly_visible": 0
+    },
+    {
+      "view": "low",
+      "time_s": 0.5,
+      "source_occluded": 35,
+      "delayed_occluded": 35,
+      "newly_occluded": 0,
+      "newly_visible": 0
+    },
+    {
+      "view": "low",
+      "time_s": 0.53,
+      "source_occluded": 35,
+      "delayed_occluded": 33,
+      "newly_occluded": 0,
+      "newly_visible": 2
+    },
+    {
+      "view": "low",
+      "time_s": 0.6,
+      "source_occluded": 35,
+      "delayed_occluded": 19,
+      "newly_occluded": 0,
+      "newly_visible": 16
+    },
+    {
+      "view": "low",
+      "time_s": 0.75,
+      "source_occluded": 0,
+      "delayed_occluded": 0,
+      "newly_occluded": 0,
+      "newly_visible": 0
+    },
+    {
+      "view": "raised",
+      "time_s": 0.4,
+      "source_occluded": 0,
+      "delayed_occluded": 0,
+      "newly_occluded": 0,
+      "newly_visible": 0
+    },
+    {
+      "view": "raised",
+      "time_s": 0.5,
+      "source_occluded": 0,
+      "delayed_occluded": 24,
+      "newly_occluded": 24,
+      "newly_visible": 0
+    },
+    {
+      "view": "raised",
+      "time_s": 0.53,
+      "source_occluded": 0,
+      "delayed_occluded": 33,
+      "newly_occluded": 33,
+      "newly_visible": 0
+    },
+    {
+      "view": "raised",
+      "time_s": 0.6,
+      "source_occluded": 0,
+      "delayed_occluded": 20,
+      "newly_occluded": 20,
+      "newly_visible": 0
+    },
+    {
+      "view": "raised",
+      "time_s": 0.75,
+      "source_occluded": 0,
+      "delayed_occluded": 0,
+      "newly_occluded": 0,
+      "newly_visible": 0
+    }
+  ],
+  "scope": "Segments to cell centers on the pallet's local negative-Z face, blocked by the gate's oriented bounding box only. No camera lens, other occluders, rendered pixels or continuous visibility is assessed."
+}

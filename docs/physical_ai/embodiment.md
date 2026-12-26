@@ -6474,3 +6474,9 @@ The [paired position-IK study](dowel-gauge-retarget.md) preserves two fixed worl
 ### Cartridge section selection
 
 [The paired selector](cartridge-section-choice.md) compares independently commissioned designs under the same frozen policy. Stress excludes the lighter alternative.
+
+### Terminal-strip transfer
+
+The [frozen section transfer](terminal-strip-transfer.md) evaluates two new
+independent pads under the same policy. The selected section passes both,
+while the lighter comparator exceeds the stress cap on one.

@@ -3322,3 +3322,9 @@ The [paired position-IK study](dowel-gauge-retarget.md) preserves two fixed worl
 ### Cartridge section selection
 
 [The paired selector](cartridge-section-choice.md) compares independently commissioned designs under the same frozen policy. Stress excludes the lighter alternative.
+
+### Terminal-strip fixture provenance
+
+The [transfer report](terminal-strip-transfer.md) records the authored fixture,
+frozen design choice, commissioning release hashes, exclusions and sampled
+traces. Each pad is an independent synthetic trial.

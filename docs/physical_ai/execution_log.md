@@ -23547,3 +23547,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Paired section selection](cartridge-section-choice.md) retains the 40 × 80 mm design. The lighter alternative tracks both targets but exceeds the stress cap on both.
 - [Gate return review](workcell-gate-return.md) decodes the generated GLB animations and bounds. The delayed control has 13 changed overlap samples. No WEB or APP return was obtained.
 - Organizer search returned no new messages and the guide was unchanged. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Terminal-strip transfer and gate occlusion
+
+- [Frozen section transfer](terminal-strip-transfer.md) passes two independent pads for the selected arm and one for the lighter comparator. The latter exceeds the stress cap on pad 2.
+- [Gate occlusion](gate-camera-occlusion.md) identifies a raised inspection position that reveals 33 newly occluded cells at 0.53 s. The low position is already fully occluded in the source.
+- Organizer correspondence and the tester guide were checked. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

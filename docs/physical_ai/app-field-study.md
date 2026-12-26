@@ -2453,3 +2453,9 @@ The [local gate control](workcell-gate-transfer.md) adds articulated gate motion
 ### Gate return review
 
 [The gate reviewer](workcell-gate-return.md) binds declared evidence and compares sampled rigid motion and oriented bounds. Local controls distinguish synchronized and delayed motion.
+
+### Gate camera occlusion
+
+[Local geometric controls](gate-camera-occlusion.md) show that the raised
+inspection position reveals 33 newly occluded cells at 0.53 s. No service
+return or APP run was obtained.
