@@ -23732,3 +23732,13 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Retiming](indicator-load-retiming.md) selects 48 ticks and passes one simulated 150 g load step. The 64-tick schedule remains forecast-only. The archive was independently reproduced.
 - [Local precision selection](complex-bushing-precision-choice.md) selects 12 bits for all 36 bushings in the 001 control and preserves sampled signs. This is not a service result.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Precision rule transfer
+
+- [The local transfer](complex-precision-transfer.md) applies the pinned 001 rule to previously inspected 002. It selects 14 bits for all 36 bushings, preserving sampled signs. No blind or service result is claimed.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Independent 150 g commissioning
+
+- [The selected arm](indicator-loaded-commission.md) passes its own 150 g movement and hold, then the 48-tick indicator task. The adapted policy passes with 351 Pa stress reserve. The baseline abstains. The load-step control has a different approach.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

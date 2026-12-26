@@ -2258,3 +2258,7 @@ obtained and no category grants automatic approval.
 ### Local precision selection
 
 [The selector](complex-bushing-precision-choice.md) verifies the assembled workcell against sampled sign and topology constraints. No service output was evaluated.
+
+### Precision transfer to a second workcell
+
+[The transfer check](complex-precision-transfer.md) selects 14 bits for 36 bushings on 002. Uniform 12-bit rounding changes 864 sampled signs. No service output was evaluated.

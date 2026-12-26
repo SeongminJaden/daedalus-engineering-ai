@@ -1,0 +1,99 @@
+{
+  "schema": "daedalus.complex_precision_transfer.v1",
+  "synthetic": true,
+  "calibration": {
+    "source": "complex-workcell-001.glb",
+    "sha256": "bb795b037bfecb9286ad25e7161cb6fbb2cf94bcfd4677a3109ec88d66b30bb5",
+    "rule": {
+      "bits": [
+        10,
+        12,
+        14,
+        16
+      ],
+      "max_metric_delta_um": 5.0,
+      "constraints": "zero sampled sign changes, no unresolved samples, unchanged welded topology",
+      "fallback": "retain source positions"
+    }
+  },
+  "source": "complex-workcell-002.glb",
+  "source_metrics": {
+    "glb_bytes": 3344668,
+    "zlib9_bytes": 1357550,
+    "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032"
+  },
+  "selected_metrics": {
+    "glb_bytes": 3344664,
+    "zlib9_bytes": 1349840,
+    "sha256": "a84023d185b47f32ee60dcf6f30b23c100b379afff1b48cc0e4390b8ff88ccd1"
+  },
+  "uniform_12_metrics": {
+    "glb_bytes": 3344664,
+    "zlib9_bytes": 1318880,
+    "sha256": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137"
+  },
+  "selected_bits": {
+    "10": 0,
+    "12": 0,
+    "14": 36,
+    "16": 0
+  },
+  "retained_source": 0,
+  "fixed_controls": {
+    "10": {
+      "bits": 10,
+      "ineligible_nodes": 36,
+      "changed_sign": 2484,
+      "unresolved": 0,
+      "topology_changed": 0,
+      "max_metric_delta_um": 34.24438694715065
+    },
+    "12": {
+      "bits": 12,
+      "ineligible_nodes": 36,
+      "changed_sign": 864,
+      "unresolved": 0,
+      "topology_changed": 0,
+      "max_metric_delta_um": 7.242968624176713
+    },
+    "14": {
+      "bits": 14,
+      "ineligible_nodes": 0,
+      "changed_sign": 0,
+      "unresolved": 0,
+      "topology_changed": 0,
+      "max_metric_delta_um": 1.6077062606131847
+    },
+    "16": {
+      "bits": 16,
+      "ineligible_nodes": 0,
+      "changed_sign": 0,
+      "unresolved": 0,
+      "topology_changed": 0,
+      "max_metric_delta_um": 0.3792763347155308
+    }
+  },
+  "selected_changed_sign": 0,
+  "selected_unresolved": 0,
+  "selected_max_metric_delta_um": 1.6077062606131847,
+  "camera_nodes": [
+    "bushing-0-0",
+    "bushing-0-1",
+    "bushing-0-2"
+  ],
+  "camera": {
+    "selected": {
+      "node_views": 9,
+      "changed_classes": 0,
+      "lost_visible": 0,
+      "max_paired_depth_error_mm": 0.012510966563780701
+    },
+    "uniform_12": {
+      "node_views": 9,
+      "changed_classes": 0,
+      "lost_visible": 0,
+      "max_paired_depth_error_mm": 0.06378697568160119
+    }
+  },
+  "scope": "Frozen rule applied to a second previously inspected source. Camera is sparse and selected by 12-bit sign changes. No blind generalization, service result or GLB codec is established."
+}

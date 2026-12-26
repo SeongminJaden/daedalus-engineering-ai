@@ -6593,3 +6593,7 @@ commissioning of the changed sections remains unassessed.
 ### Load-aware retiming
 
 [The retiming study](indicator-load-retiming.md) selects the shortest forecast-eligible schedule for the sealed arm choice. The 1.50 s run passes from the retained handoff.
+
+### Independent 150 g commissioning
+
+[The loaded commissioning study](indicator-loaded-commission.md) passes the simulated indicator task from an independently achieved 150 g release. The adapted policy completes the task with 351 Pa of modeled stress reserve. The baseline abstains.

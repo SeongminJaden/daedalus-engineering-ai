@@ -1827,3 +1827,7 @@ commissioning of the changed sections remains unassessed.
 ### Load-aware retiming
 
 [The fixed schedule roster](indicator-load-retiming.md) selects 48 ticks after a 150 g load step. This adds 0.50 s to the task deadline.
+
+### Independent 150 g commissioning
+
+[The loaded commissioning study](indicator-loaded-commission.md) passes the simulated indicator task from an independently achieved 150 g release. The adapted policy completes the task with 351 Pa of modeled stress reserve. The baseline abstains.

@@ -3336,3 +3336,11 @@ intervals do not bound the changed-plant simulations.
 ### Retiming and precision selection
 
 [Retiming](docs/physical_ai/indicator-load-retiming.md) recovers a simulated 150 g target at 1.50 s. [Local precision selection](docs/physical_ai/complex-bushing-precision-choice.md) preserves sampled clearance signs on the workcell control.
+
+### Precision transfer
+
+[The second-workcell check](docs/physical_ai/complex-precision-transfer.md) applies the frozen precision rule and compares clearance, camera samples and local stream size.
+
+### Independent 150 g commissioning
+
+[The loaded commissioning study](docs/physical_ai/indicator-loaded-commission.md) passes the simulated indicator task from an independently achieved 150 g release. The adapted policy completes the task with 351 Pa of modeled stress reserve. The baseline abstains.

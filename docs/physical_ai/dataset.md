@@ -3441,3 +3441,7 @@ commissioning of the changed sections remains unassessed.
 ### Retimed load-step record
 
 [The retiming archive](indicator-load-retiming.md) retains all forecast schedules and one achieved trace. The 2.00 s schedule remains forecast-only.
+
+### Independent 150 g commissioning
+
+[The loaded commissioning study](indicator-loaded-commission.md) passes the simulated indicator task from an independently achieved 150 g release. The adapted policy completes the task with 351 Pa of modeled stress reserve. The baseline abstains.

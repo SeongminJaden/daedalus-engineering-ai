@@ -2574,3 +2574,7 @@ obtained and no category grants automatic approval.
 ### Local precision selection
 
 [The precision control](complex-bushing-precision-choice.md) measures local GLB and zlib stream sizes. No APP execution or cloud evidence is established.
+
+### Precision transfer to a second workcell
+
+[Local comparison](complex-precision-transfer.md) records GLB and zlib sizes alongside sampled clearance and camera evidence. No APP run occurred.
