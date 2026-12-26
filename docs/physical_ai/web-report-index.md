@@ -1865,3 +1865,19 @@ rendered pixels are outside this screen.
 .venv/bin/python -m scripts.compare_complex_bushing_materials
 .venv/bin/python -m scripts.review_complex_workcell_return complex-workcell-001.glb RETURN.glb --materials
 ```
+
+### Position precision selection
+
+The [local precision selector](complex-position-precision-choice-v1.json)
+uses the pinned synthetic rounding study. With zero sampled sign changes and
+a 1 µm maximum affine metric difference, source 001 selects 14 bits and
+002 selects 16 bits per axis. A common setting selects 16 bits. At 2 µm
+both select 14 bits. Missing conditions remain unknown.
+
+These are retrospective precision choices. The controls retain float32 GLB
+positions and do not measure codec size, compression ratio or service cost.
+
+```sh
+.venv/bin/python -m scripts.select_complex_position_precision --max-delta-um 1
+.venv/bin/python -m scripts.select_complex_position_precision --max-delta-um 2
+```

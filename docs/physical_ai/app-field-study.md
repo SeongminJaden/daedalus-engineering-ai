@@ -2378,3 +2378,10 @@ ray checks. No APP rendering, GPU performance or detector output is measured.
 The paired local APP review accepts `--materials` to screen uniform
 vertex colors multiplied by glTF base-color factors. Textured surfaces
 remain unassessed. This check does not establish an APP result.
+
+### Local precision decision
+
+The [precision selector](complex-position-precision-choice-v1.json) can inform
+a future paired source review when position precision is configurable. It
+uses archived synthetic rounding and cannot establish APP settings, output
+quality, compression ratio or GPU performance.

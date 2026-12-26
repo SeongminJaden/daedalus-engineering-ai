@@ -6370,3 +6370,7 @@ The [pose screen](probe-seat-transfer.md) retains position-only orientation fail
 ### Probe-seat seed search
 
 The [bounded IK search](probe-seat-seed-search.md) retains all 16 endpoint attempts and abstains when none passes stress and stock checks.
+
+### Probe fixture mounting alternatives
+
+The [mounting screen](probe-fixture-mounts.md) preserves both seat orientations and tests bounded alternative frames. No tested mounting passes all static gates.

@@ -3127,3 +3127,5 @@ The [post-task handoff](docs/physical_ai/key-tray-stationary-handoff.md) checks 
 The [oriented probe-seat screen](docs/physical_ai/probe-seat-transfer.md) evaluates position-only and pose-planned endpoints under static engineering constraints.
 
 The [probe-seat seed search](docs/physical_ai/probe-seat-seed-search.md) records failed alternative IK starts and preserves the static feasibility gates.
+
+The [fixture mounting screen](docs/physical_ai/probe-fixture-mounts.md) compares two alternative seat frames under static stress and stock constraints.

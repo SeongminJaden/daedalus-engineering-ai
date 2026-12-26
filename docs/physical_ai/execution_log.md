@@ -23341,3 +23341,15 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Guide accessible, organizer search empty and WEB session expired.
   APP approval and live balance remain unverified. No upload, debit, cloud
   action or APP run occurred.
+
+## 2026-12-26 KST — Fixture mounts and precision selection
+
+- [Fixture mounts](probe-fixture-mounts.md) test two alternative seat frames.
+  All eight new endpoints meet pose and torque limits and fail static stress
+  and nonadjacent stock clearance. No mounting qualifies.
+- [Position precision choice](complex-position-precision-choice-v1.json)
+  selects 14 bits for source 001 and 16 for 002 at a 1 µm affine metric bound
+  with zero changed signs. This is a synthetic rounding decision.
+- Guide accessible, organizer search empty and WEB session expired.
+  APP approval and live balance remain unverified. No upload, debit, cloud
+  action or APP run occurred.
