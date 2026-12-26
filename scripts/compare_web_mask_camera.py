@@ -8,7 +8,7 @@ from pathlib import Path
 import struct
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from scripts import screen_web_mask_camera as camera
 from scripts.prepare_animated_slide import encode, parse
@@ -98,11 +98,10 @@ def surface(blob):
     return p[f], uv[f], alpha, cutoff, factor
 
 
-def compare(candidate):
-    reference = camera.source_blob()
+def ray_states(reference, candidate):
     a, au, aa, ac, af = surface(reference)
     b, bu, ba, bc, bf = surface(candidate)
-    views = {}
+    states = {}
     grid = (np.arange(32)+.5)/32
     for name, axis in (("axial",1), ("side",0)):
         projected = a[:, :, [i for i in range(3) if i != axis]]
@@ -110,7 +109,14 @@ def compare(candidate):
         rays = np.array([low+(high-low)*[x,y] for x in grid for y in grid])
         _, before = camera.trace(a, au, aa, rays, ac, axis, af, True)
         _, after = camera.trace(b, bu, ba, rays, bc, axis, bf, True)
-        views[name] = dict(sorted(Counter(x+"_to_"+y for x,y in zip(before, after, strict=True)).items()))
+        states[name] = before, after
+    return states
+
+
+def compare(candidate):
+    reference = camera.source_blob()
+    views = {name: dict(sorted(Counter(x+"_to_"+y for x,y in zip(before, after, strict=True)).items()))
+             for name, (before, after) in ray_states(reference, candidate).items()}
     return dict(schema="daedalus.web_mask_camera_return.v1", status="measured",
                 source_sha256=hashlib.sha256(reference).hexdigest(),
                 candidate_sha256=hashlib.sha256(candidate).hexdigest(), views=views,
@@ -126,21 +132,57 @@ def review(candidate):
                     candidate_sha256=hashlib.sha256(candidate).hexdigest(), reason=str(exc), views={})
 
 
-def controls():
+def opaque_control():
     reference = camera.source_blob()
     doc, data = parse(reference)
     node, = [n for n in doc["nodes"] if n.get("name") == camera.mask.NAME]
     primitive, = doc["meshes"][node["mesh"]]["primitives"]
     doc["materials"][primitive["material"]]["alphaMode"] = "OPAQUE"
-    opaque = encode(doc, data)
+    return reference, encode(doc, data)
+
+
+def controls():
+    reference, opaque = opaque_control()
     return dict(schema="daedalus.web_mask_camera_controls.v1", identity=review(reference),
                 opaque=review(opaque), service_result=False)
+
+
+def preview(path, candidate=None):
+    reference, opaque = opaque_control()
+    states = ray_states(reference, opaque if candidate is None else candidate)
+    colors = {"blocked": (38, 65, 91), "through_mask": (239, 171, 54),
+              "outside_geometry": (222, 229, 234), "changed": (193, 48, 61)}
+    canvas = Image.new("RGB", (554, 448), "white")
+    draw = ImageDraw.Draw(canvas)
+    draw.text((12, 8), "Synthetic orthographic ray states | not a rendered image", fill="black")
+    for row, (view, (before, after)) in enumerate(states.items()):
+        y = 49+row*181
+        for col, (title, values) in enumerate((("Source", before), ("Candidate", after),
+                                                ("Changed rays", ["changed" if a != b else "outside_geometry"
+                                                                  for a,b in zip(before, after, strict=True)]))):
+            x = 12+col*181
+            draw.text((x, y-17), view+" / "+title, fill="black")
+            # Ray order is x-major, with the second projected coordinate increasing upward.
+            pixels = np.array([colors[v] for v in values], dtype=np.uint8).reshape(32,32,3)
+            tile = Image.fromarray(pixels.transpose(1,0,2)[::-1]).resize((160,160), Image.Resampling.NEAREST)
+            canvas.paste(tile, (x,y))
+    for i, key in enumerate(("blocked", "through_mask", "outside_geometry", "changed")):
+        x = (12, 122, 254, 418)[i]
+        draw.rectangle((x, 421, x+11, 432), fill=colors[key])
+        draw.text((x+16, 420), key.replace("_", " "), fill="black")
+    with path.open("xb") as stream:
+        canvas.save(stream, format="PNG")
+    return dict(path=str(path), sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
+                service_result=False)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("candidate", type=Path, nargs="?", help="Local candidate GLB; omit for synthetic controls")
+    parser.add_argument("--preview", type=Path, help="Write a new ray-state PNG")
     args = parser.parse_args()
     if args.candidate and args.candidate.stat().st_size > MAX_BYTES:
         parser.error("GLB exceeds local size budget")
-    print(json.dumps(review(args.candidate.read_bytes()) if args.candidate else controls(), indent=2, allow_nan=False))
+    candidate = args.candidate.read_bytes() if args.candidate else None
+    result = preview(args.preview, candidate) if args.preview else review(candidate) if candidate is not None else controls()
+    print(json.dumps(result, indent=2, allow_nan=False))

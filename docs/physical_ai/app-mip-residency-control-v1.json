@@ -1,0 +1,94 @@
+{
+  "schema": "daedalus.app_mip_residency_control.v1",
+  "synthetic": true,
+  "rows": [
+    {
+      "schema": "daedalus.app_mip_residency.v1",
+      "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "source_file": "surface-768-4096.glb",
+      "first_resident_level": 0,
+      "textures": [
+        {
+          "width": 4096,
+          "height": 4096,
+          "levels": 13,
+          "full_bytes": 89478484,
+          "modeled_resident_bytes": 89478484
+        }
+      ],
+      "geometry_bytes": 25982996,
+      "full_texture_bytes": 89478484,
+      "modeled_texture_bytes": 89478484,
+      "modeled_scene_bytes": 115461480,
+      "modeled_texture_savings_bytes": 0,
+      "execution_authorized": false,
+      "scope": "Hypothetical RGBA8 mip residency. No evidence that APP streams mips or that reduced detail preserves task quality. Driver, caches and scratch are excluded."
+    },
+    {
+      "schema": "daedalus.app_mip_residency.v1",
+      "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "source_file": "surface-768-4096.glb",
+      "first_resident_level": 1,
+      "textures": [
+        {
+          "width": 4096,
+          "height": 4096,
+          "levels": 13,
+          "full_bytes": 89478484,
+          "modeled_resident_bytes": 22369620
+        }
+      ],
+      "geometry_bytes": 25982996,
+      "full_texture_bytes": 89478484,
+      "modeled_texture_bytes": 22369620,
+      "modeled_scene_bytes": 48352616,
+      "modeled_texture_savings_bytes": 67108864,
+      "execution_authorized": false,
+      "scope": "Hypothetical RGBA8 mip residency. No evidence that APP streams mips or that reduced detail preserves task quality. Driver, caches and scratch are excluded."
+    },
+    {
+      "schema": "daedalus.app_mip_residency.v1",
+      "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "source_file": "surface-768-4096.glb",
+      "first_resident_level": 2,
+      "textures": [
+        {
+          "width": 4096,
+          "height": 4096,
+          "levels": 13,
+          "full_bytes": 89478484,
+          "modeled_resident_bytes": 5592404
+        }
+      ],
+      "geometry_bytes": 25982996,
+      "full_texture_bytes": 89478484,
+      "modeled_texture_bytes": 5592404,
+      "modeled_scene_bytes": 31575400,
+      "modeled_texture_savings_bytes": 83886080,
+      "execution_authorized": false,
+      "scope": "Hypothetical RGBA8 mip residency. No evidence that APP streams mips or that reduced detail preserves task quality. Driver, caches and scratch are excluded."
+    },
+    {
+      "schema": "daedalus.app_mip_residency.v1",
+      "source_sha256": "955e7c2d910fa95b860b96c03e4803e6c253b13461f01b1ed0560e9fcfa6844a",
+      "source_file": "surface-768-4096.glb",
+      "first_resident_level": 3,
+      "textures": [
+        {
+          "width": 4096,
+          "height": 4096,
+          "levels": 13,
+          "full_bytes": 89478484,
+          "modeled_resident_bytes": 1398100
+        }
+      ],
+      "geometry_bytes": 25982996,
+      "full_texture_bytes": 89478484,
+      "modeled_texture_bytes": 1398100,
+      "modeled_scene_bytes": 27381096,
+      "modeled_texture_savings_bytes": 88080384,
+      "execution_authorized": false,
+      "scope": "Hypothetical RGBA8 mip residency. No evidence that APP streams mips or that reduced detail preserves task quality. Driver, caches and scratch are excluded."
+    }
+  ]
+}

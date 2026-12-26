@@ -3118,3 +3118,8 @@ The [section study](manifold-geometry-research.md) selects a 4.1 mm inward wall 
 ### Frozen section on a new fixture
 
 The [shim-carrier study](shim-carrier-transfer.md) tests the frozen 4.1 mm arm on two newly authored locator centers. Both simulated marks passed, with 91.319 kPa peak sampled stress and 3.900 N·m requested torque. The experiment shares commissioning and policy lineage and does not establish physical inspection performance.
+
+
+### Paired section-transfer dataset
+
+The [versioned dataset](section-transfer-dataset.md) exports six design–fixture records from four pinned archives. Five episodes are observed. The untested 4.0 mm shim-carrier case remains unassessed. Split roles keep the two designs for each fixture together and preserve the shared commissioning histories.

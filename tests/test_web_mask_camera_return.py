@@ -1,4 +1,6 @@
-from scripts.compare_web_mask_camera import controls, review
+from PIL import Image
+
+from scripts.compare_web_mask_camera import controls, preview, review
 
 
 def test_identity_and_opaque_controls():
@@ -14,3 +16,11 @@ def test_invalid_candidate_stays_unresolved():
     result = review(b"invalid")
     assert result["status"] == "unresolved"
     assert result["views"] == {}
+
+
+def test_synthetic_preview_renders(tmp_path):
+    path = tmp_path / "control.png"
+    assert preview(path)["service_result"] is False
+    with Image.open(path) as image:
+        assert image.size == (554, 448)
+        assert image.getpixel((375, 231)) != (255, 255, 255)

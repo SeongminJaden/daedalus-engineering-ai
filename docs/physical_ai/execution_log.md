@@ -23079,3 +23079,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB mask-return controls](web-mask-camera-return-controls-v1.json) compare identity and an opaque material change on fixed source rays. No service output was measured.
 - [APP source allocation controls](app-source-allocation-control-v1.json) bind modeled memory schedules to pinned source sizes. No GPU or APP run occurred.
 - Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+
+## 2026-12-26 KST — Paired dataset and diagnostic views
+
+- [Section transfer dataset](section-transfer-dataset.md) exports six paired records, including one unassessed design–fixture case. Five episodes share two commissioning histories. Dataset SHA-256 `a6b30cb2ba48aee9221fee57a5726a1902aae30e62ec3ca6759f70b5579d8f73`.
+- [Ray-state preview](web-mask-camera-controls.png) visualizes the synthetic identity and opaque controls. No WEB service output was measured.
+- [Mip residency](app-mip-residency-control-v1.json) models partial texture chains. No GPU or APP run occurred.
+- Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

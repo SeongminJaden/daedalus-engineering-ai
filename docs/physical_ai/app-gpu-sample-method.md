@@ -57,3 +57,8 @@ The [allocation model](app-allocation-control-v1.json) can screen declared lifet
 ### Source-bound allocation schedules
 
 The [source allocation control](app-source-allocation-control-v1.json) checks declared geometry and texture allocations against a pinned synthetic source. Two copies overlap or run sequentially under a 150 MiB modeled budget. Missing or undersized source allocations are rejected. Run `.venv/bin/python -m scripts.screen_app_source_allocations` for the control or pass a private declared schedule. This model cannot establish actual GPU residency or authorize a run.
+
+
+### Partial mip residency
+
+The [mip control](app-mip-residency-control-v1.json) models dropping leading RGBA8 mip levels for a pinned synthetic source. Geometry remains fixed. Run `.venv/bin/python -m scripts.screen_app_mip_residency` or pass a source SHA-256 and first level. APP streaming support and visual quality remain unverified.

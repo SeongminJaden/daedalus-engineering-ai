@@ -1676,3 +1676,6 @@ The [camera control](web-mask-camera-v1.json) compares axial and side views of a
 ### Local mask-return comparison
 
 The [return comparator](../../scripts/compare_web_mask_camera.py) reads a local GLB and compares fixed source rays for the named double-sided bushing. The [controls](web-mask-camera-return-controls-v1.json) distinguish identity from an opaque material change. Unsupported transforms, material modes or missing embedded data remain unresolved. Other scene objects and shading require separate checks. Run `.venv/bin/python -m scripts.compare_web_mask_camera LOCAL.glb`. No service result is included.
+
+
+The [synthetic ray-state preview](web-mask-camera-controls.png) visualizes the source and opaque control. Colors represent sampled ray states and changes. This is a local diagnostic, not a WEB screenshot. Reproduce with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compare_web_mask_camera --preview NEW.png`.
