@@ -22513,3 +22513,21 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   or cloud action.
 - Five focused tests passed, including exact regeneration with fitting
   disabled and missing named-jaw handling.
+
+## 2026-12-26 KST — Four-hole plate and functional contract controls
+
+- The [four-hole plate](four-hole-plate.md) evaluates all four corners from
+  two achieved approaches. Frozen passed 6/8 and abstained twice. Rotated
+  fallback passed 7/8 and missed one 1 mm tracking gate at 1.050014 mm.
+  The missed case passed other gates. The starts share commissioning history;
+  no insertion or contact was simulated. Archive SHA-256
+  `43c80acb7231fb15edb35d36d859ed1e7722429b4a9b203ad747ad2fe3b996f3`.
+- The [WEB channel contract](web-motion-contract-controls-v1.json) detects
+  an extra rotation despite zero translation error. The
+  [APP face control](app-gripper-faces-controls-v1.json) detects reversed
+  left-jaw winding at 11 sampled planes despite unchanged aperture.
+  These are local controls, not service results.
+- Official WEB and Desktop guidance was reviewed. Organizer mail search
+  returned no matches. The last verified WEB session expired. Live jobs,
+  balance and APP approval remain unverified. No upload, charge, APP run
+  or cloud action.

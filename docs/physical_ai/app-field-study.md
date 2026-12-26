@@ -1871,3 +1871,15 @@ The [qualification controls](beta-qualification-controls-v1.json) distinguish
 projected aperture from jaw height overlap. A lifted jaw passes aperture and
 fails height. A missing tooth fails aperture and passes height. Resource
 deltas are local proxies. No APP result or grasp stability is established.
+
+### Inward gripper surface orientation
+
+The [local face controls](app-gripper-faces-controls-v1.json) sample the first
+surface hit on each named jaw along the closing axis. Reversing left-jaw
+winding changes all 11 left normal screens while the projected aperture
+remains unchanged. The right jaw remains within screen. This checks sampled
+normal direction and winding, not contact force or APP processing.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_gripper_faces RETURNED.glb
+```

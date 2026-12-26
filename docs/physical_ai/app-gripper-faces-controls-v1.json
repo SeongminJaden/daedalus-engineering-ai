@@ -1,0 +1,331 @@
+{
+  "schema": "daedalus.app_gripper_faces_controls.v1",
+  "identity": {
+    "schema": "daedalus.app_gripper_faces.v1",
+    "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+    "supplied_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+    "normal_tolerance": 0.01,
+    "scope": "First named-jaw hits from the midplane at fixed y and z=0. Winding and local normal direction only; no contact mechanics.",
+    "status": "measured",
+    "rows": [
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.025,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.035,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.045,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.055,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.065,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.07500000000000001,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.085,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.095,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.105,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.11499999999999999,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.125,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.025,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.035,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.045,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.055,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.065,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.07500000000000001,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.085,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.095,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.105,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.11499999999999999,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.125,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      }
+    ]
+  },
+  "reversed_left": {
+    "schema": "daedalus.app_gripper_faces.v1",
+    "source_sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+    "supplied_sha256": "7b9fc1f82c29590a02252b4a8bf0283897bd5a668dc4440ab78dcc133e92db08",
+    "normal_tolerance": 0.01,
+    "scope": "First named-jaw hits from the midplane at fixed y and z=0. Winding and local normal direction only; no contact mechanics.",
+    "status": "measured",
+    "rows": [
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.025,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": -0.9999999999999999,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.035,
+        "source_cosine": 1.0,
+        "supplied_cosine": -1.0,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.045,
+        "source_cosine": 1.0,
+        "supplied_cosine": -1.0,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.055,
+        "source_cosine": 1.0,
+        "supplied_cosine": -1.0,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.065,
+        "source_cosine": 1.0,
+        "supplied_cosine": -1.0,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.07500000000000001,
+        "source_cosine": 1.0,
+        "supplied_cosine": -1.0,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.085,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": -0.9999999999999999,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.095,
+        "source_cosine": 1.0,
+        "supplied_cosine": -1.0,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.105,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": -0.9999999999999999,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.11499999999999999,
+        "source_cosine": 1.0,
+        "supplied_cosine": -1.0,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-left",
+        "y_m": 0.125,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": -0.9999999999999999,
+        "status": "outside_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.025,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.035,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.045,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.055,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.065,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.07500000000000001,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.085,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.095,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.105,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.11499999999999999,
+        "source_cosine": 1.0,
+        "supplied_cosine": 1.0,
+        "status": "within_screen"
+      },
+      {
+        "jaw": "jaw-right",
+        "y_m": 0.125,
+        "source_cosine": 0.9999999999999999,
+        "supplied_cosine": 0.9999999999999999,
+        "status": "within_screen"
+      }
+    ]
+  }
+}

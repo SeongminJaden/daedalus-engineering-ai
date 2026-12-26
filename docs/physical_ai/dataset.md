@@ -2878,3 +2878,11 @@ targets with two nearby commissioned drive states. The frozen cascade abstains
 errors range from 0.711 to 0.903 mm, with no clipping. The targets probe the
 added support region and the starts are correlated. Arbitrary fixture transfer
 and hardware performance remain unassessed.
+
+### Four-hole plate evaluation
+
+The [four-hole plate](four-hole-plate.md) evaluates every corner from two
+achieved approaches. The frozen policy passed 6/8 and abstained twice.
+The rotated fallback passed 7/8 and failed one 1 mm tracking gate at
+1.050 mm. The six inherited passes share executions. The approaches share
+commissioning history, and the study simulates positioning without contact.

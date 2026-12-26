@@ -1,0 +1,86 @@
+{
+  "schema": "daedalus.web_motion_contract_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_motion_contract.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "source": {
+      "status": "within_contract",
+      "missing": [],
+      "extra": [],
+      "invalid": []
+    },
+    "supplied": {
+      "status": "within_contract",
+      "missing": [],
+      "extra": [],
+      "invalid": []
+    },
+    "scope": "Channel inventory and root identity only. Keyframe values, static geometry and rendering require separate checks."
+  },
+  "frozen": {
+    "schema": "daedalus.web_motion_contract.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "source": {
+      "status": "within_contract",
+      "missing": [],
+      "extra": [],
+      "invalid": []
+    },
+    "supplied": {
+      "status": "review_contract",
+      "missing": [
+        {
+          "node": "pin-00-0",
+          "path": "translation",
+          "count": 1
+        },
+        {
+          "node": "pin-01-0",
+          "path": "translation",
+          "count": 1
+        }
+      ],
+      "extra": [],
+      "invalid": []
+    },
+    "scope": "Channel inventory and root identity only. Keyframe values, static geometry and rendering require separate checks."
+  },
+  "rotated": {
+    "schema": "daedalus.web_motion_contract.v1",
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "70a7b65191587b3fe1717ee95fa317685c5adba5c393e8442efe5c22acdebde4",
+    "source": {
+      "status": "within_contract",
+      "missing": [],
+      "extra": [],
+      "invalid": []
+    },
+    "supplied": {
+      "status": "review_contract",
+      "missing": [],
+      "extra": [
+        {
+          "node": "pin-00-0",
+          "path": "rotation",
+          "count": 1
+        }
+      ],
+      "invalid": []
+    },
+    "scope": "Channel inventory and root identity only. Keyframe values, static geometry and rendering require separate checks."
+  },
+  "rotated_translation_only": {
+    "pin-00-0": {
+      "status": "channel_present",
+      "max_error_mm": 0.0,
+      "worst_time_s": 0.0
+    },
+    "pin-01-0": {
+      "status": "channel_present",
+      "max_error_mm": 0.0,
+      "worst_time_s": 0.0
+    }
+  }
+}

@@ -1274,3 +1274,14 @@ and camera are unresolved. No service processing or defect is inferred.
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.qualify_beta_controls
 ```
+
+### Workcell animation channel contract
+
+The [local contract controls](web-motion-contract-controls-v1.json) flag
+an added pin rotation even when the translation-only audit reports zero
+error. The frozen control has two missing translation channels. The contract
+checks channel inventory and target frames, not keyframe fidelity or playback.
+
+```sh
+.venv/bin/python -m scripts.audit_web_motion_contract RETURNED.glb
+```

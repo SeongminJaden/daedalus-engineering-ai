@@ -1,0 +1,11 @@
+# Exhaustive four-hole fixture positioning from two achieved approaches
+
+The fixture drawing defines a rectangular four-hole pattern centered at (452, 180, 30.5) mm in the base frame, with X and Y pitches of 28 and 24 mm. Each corner receives equal weight. The drawing, both approach origins and the 0.5 s deadline were declared before inference. Neither candidate targets nor outcome-based substitutions are selected from a support grid.
+
+The same 3.5 mm AK10 short arm and 125 g payload begin from the verified terminal states of two earlier two-leg approaches, gauge strip and clip seat. Both came from one commissioning release. Within each new trial the achieved joint coordinates, velocity and reference are carried without reset. Each corner is an alternative continuation from that approach, not a four-leg route. The two origins probe posture change without being statistically independent restarts.
+
+The frozen cascade and rotated fallback share each request. All historical exclusions include the prior offset panel, and both goal and displacement require 4 mm separation from all five registered training groups. Excluded, abstained and failed cases remain in the fixed denominator of eight per policy. Identical commands within a case share one execution. Issued commands use position IK, 32 Hz control and 256 Hz plant, with unchanged travel, clipping, tracking, stock and structural gates. The fixtures are positioning datums; no tool insertion or contact is simulated.
+
+Regenerate with `.venv/bin/python -m projects.manipulator.embodiment_four_hole_plate`. Verify with `.venv/bin/python -m pytest -q tests/test_embodiment_four_hole_plate.py`.
+
+The two achieved starts were 13.543 mm apart in TCP position. From the gauge-strip endpoint both policies passed all four corners. From the clip-seat endpoint both passed the two negative-X corners. At positive X the frozen cascade abstained twice; the rotated fallback passed the positive-Y corner (0.601796 mm error) and missed the negative-Y corner (1.050014 mm against 1 mm). The missed trial passed every other gate and reached 3.613574 N·m and 95.5572 kPa. Across eight retained cases the frozen policy passed six and abstained twice. The adapted policy passed seven and failed once. Six identical commands shared executions.
