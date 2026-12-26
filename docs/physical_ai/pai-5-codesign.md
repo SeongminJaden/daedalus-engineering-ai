@@ -1343,3 +1343,7 @@ The [150 g comparison](raised-triangle-loaded.md) carries each gauge from its ow
 ### Gauge selection across payloads
 
 The [two-load decision](raised-triangle-payload-choice.md) scores each gauge at 125 g and 150 g. A 95 kPa stress cap changes the minimum-mass choice from 3.5 to 4 mm. The combined mass and stress caps leave no feasible design. These decisions reuse the simulated development route.
+
+### Gauge selection on another fixture
+
+The [archived transfer](raised-payload-choice-transfer.md) applies the two-load selector to independent 125 g triangular marks. It passes the three contexts it selected and retains three abstentions. The fixed 3.5 mm gauge passes all six. A two-load target result remains unassessed.

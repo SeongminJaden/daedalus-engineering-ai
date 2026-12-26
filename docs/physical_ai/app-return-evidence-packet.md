@@ -31,3 +31,7 @@ The [pitch control](app-gripper-pitch-control-v1.json) screens a 12 mm rigid sla
 ### Single-axis pose limits
 
 The [pose envelope](app-gripper-pose-envelope-v1.json) brackets the first sampled failure for each sign of yaw and pitch. For this rigid slab model the 0.2 mm insertion margin crosses near 0.0573° yaw and the 2 mm height overlap crosses near 14.795° pitch. The calculation checks a coarse grid before refining the crossing. Combined rotations and continuous geometric clearance remain unassessed.
+
+### Coupled pose screen
+
+The [combined pose control](app-gripper-combined-pose-v1.json) clips a rotated rectangular slab against sampled jaw height spans using Rz(yaw) Rx(pitch). All nine combinations of ±0.05° yaw and ±14.7° pitch, including zero, pass the projected 0.2 mm gap and 2 mm overlap screens. The smallest reported gap is 0.206 mm and overlap 2.086 mm. The slab has no finite ends and no contact simulation is performed.

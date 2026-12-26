@@ -1,0 +1,81 @@
+{
+  "schema": "daedalus.web_static_swept_bounds.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "static_triangles": 498954,
+  "intervals": [
+    {
+      "pin": "pin-00-0",
+      "start_s": 0.0,
+      "end_s": 0.25,
+      "lower_bound_mm": 1.9999999050050974,
+      "witness_triangle": 496412,
+      "witness_s": 0.11666665971279144,
+      "tested_triangle_bounds": 4
+    },
+    {
+      "pin": "pin-00-0",
+      "start_s": 0.25,
+      "end_s": 0.5,
+      "lower_bound_mm": 4.472114840954851,
+      "witness_triangle": 496417,
+      "witness_s": 0.25,
+      "tested_triangle_bounds": 4
+    },
+    {
+      "pin": "pin-00-0",
+      "start_s": 0.5,
+      "end_s": 0.75,
+      "lower_bound_mm": 1.9999999050050974,
+      "witness_triangle": 496412,
+      "witness_s": 0.5333331227302551,
+      "tested_triangle_bounds": 4
+    },
+    {
+      "pin": "pin-00-0",
+      "start_s": 0.75,
+      "end_s": 1.0,
+      "lower_bound_mm": 1.9999999050050974,
+      "witness_triangle": 496415,
+      "witness_s": 0.75,
+      "tested_triangle_bounds": 2
+    },
+    {
+      "pin": "pin-01-0",
+      "start_s": 0.0,
+      "end_s": 0.25,
+      "lower_bound_mm": 1.9999999050050974,
+      "witness_triangle": 496417,
+      "witness_s": 0.0,
+      "tested_triangle_bounds": 2
+    },
+    {
+      "pin": "pin-01-0",
+      "start_s": 0.25,
+      "end_s": 0.5,
+      "lower_bound_mm": 1.9999999050050974,
+      "witness_triangle": 496412,
+      "witness_s": 0.36666667461395264,
+      "tested_triangle_bounds": 4
+    },
+    {
+      "pin": "pin-01-0",
+      "start_s": 0.5,
+      "end_s": 0.75,
+      "lower_bound_mm": 4.472114840954851,
+      "witness_triangle": 496412,
+      "witness_s": 0.5,
+      "tested_triangle_bounds": 4
+    },
+    {
+      "pin": "pin-01-0",
+      "start_s": 0.75,
+      "end_s": 1.0,
+      "lower_bound_mm": 1.9999999050050974,
+      "witness_triangle": 496412,
+      "witness_s": 0.7833331227302551,
+      "tested_triangle_bounds": 4
+    }
+  ],
+  "minimum_lower_bound_mm": 1.9999999050050974,
+  "scope": "Pin AABB against each static triangle AABB over linear translation. Positive bounds certify modeled separation. Zero is inconclusive. Witnesses identify bounding boxes, not surface contact. Rotation and containment are unassessed."
+}

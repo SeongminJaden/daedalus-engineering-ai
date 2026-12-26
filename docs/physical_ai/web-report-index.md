@@ -1418,3 +1418,7 @@ The [STEP control](web-channel-step-control-v1.json) preserves both translation 
 ### Continuous pin separation bound
 
 The [swept bounds](web-pin-swept-bounds-v1.json) give a 38.0 mm minimum AABB distance between the two translating pins over the full registered linear clip. The distance is a conservative lower bound on pin surface separation. A zero bound would be inconclusive. Static obstacles and rotation remain unassessed. The implementation checks interval breakpoints and quadratic minima, including interior overlap.
+
+### Continuous static-scene bound
+
+The [static swept bound](web-static-swept-bounds-v1.json) checks the pin AABBs against each of 498,954 static triangle AABBs over every linear interval. The minimum is 2.0 mm. This conservative bound covers the registered translations and static triangles, with no rotation or solid-containment test.

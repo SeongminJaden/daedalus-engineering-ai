@@ -22785,3 +22785,22 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official guides were reviewed and the refreshed organizer mail search
   returned no matches. Live jobs, balance and APP approval remain
   unverified. No login, upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Archived fixture transfer and coupled beta geometry
+
+- The [gauge transfer](raised-payload-choice-transfer.md) freezes choices
+  from the two-load raised route before reading the original triangular
+  fixture. The selected gauge passes all three covered contexts at 125 g,
+  with three abstentions. Fixed 3.5 mm passes all six. Target 150 g
+  evidence is absent. Different clocks and shared commissioning limit
+  the transfer claim. Archive SHA-256
+  `4cb44e834996c064fcae568d98211e4abb6023bfee51fec71ea6859746b0db50`.
+- The [WEB static swept bound](web-static-swept-bounds-v1.json) is 2 mm
+  over the modeled linear pin translations against static triangle boxes.
+- The [APP combined pose screen](app-gripper-combined-pose-v1.json)
+  passes nine sampled yaw/pitch combinations with a minimum projected
+  gap of 0.206 mm and overlap of 2.086 mm. Finite ends and forces
+  remain unassessed.
+- Official guides were reviewed and the refreshed organizer mail search
+  returned no matches. Live jobs, balance and APP approval remain
+  unverified. No login, upload, debit, cloud action or APP run occurred.
