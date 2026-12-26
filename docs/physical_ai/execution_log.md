@@ -23620,3 +23620,12 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Joint selection](guide-rail-section-schedule.md) retains the 40 × 80 mm arm at 1.0 s. A false allowance on the lighter arm exceeds the simulated stress cap by 300.154 Pa.
 - [Surface review](gate-surface-review.md) detects a 3.995 mm dent that passed bounds and topology checks.
 - The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Tag texture and UV preflight
+
+- [Full-scene preflight](gate-scene-preflight.md) now rejects blank tag texture and changed UV pairing independently of unchanged geometry and gate motion. The blank control has 137.7 mean RGB error.
+- No service result or cloud run was obtained.
+
+## 2026-12-27 KST — Spring-clip demand calibration
+
+- [Calibration](clip-tower-gate-calibration.md) uses three dedicated axis jogs. Original and adjusted gates each complete one of two marks. The second remains outside policy support. No improvement on this fixture was observed.

@@ -5,16 +5,22 @@ synchronized synthetic gate scene against its full pinned reference. The
 3,348,936-byte GLB contains 151 geometry nodes and 499,194 triangles.
 The four transfer-station nodes use the [task screen](gate-task-screen.md).
 The other 147 nodes are compared by named, world-space, quantized triangle
-fingerprints and bushing topology.
+fingerprints and bushing topology. The tag's base-color image, position/UV
+pairs and material factors are checked separately.
 
 | Local control | Static scene | Gate task | Preflight |
 | --- | --- | --- | --- |
 | Identity | Unchanged | Pass | Pass |
 | Delayed gate | Unchanged | Overlap and visibility fail | Fail |
 | Plate shifted 10 mm | Plate changed | Pass | Fail |
+| Blank tag texture | Unchanged | Pass | Fail |
+| Shifted tag UV | Unchanged | Pass | Fail |
 
 The [report](gate-scene-preflight-v1.json) records source identity, input
-limits and archived exact-match lookup. Remeshing can change fingerprints
+limits and archived exact-match lookup. The blank control has 137.7 mean RGB error and 255 maximum 16 × 16 patch
+MAE. The UV control preserves the image while changing the position/UV pairs.
+The tag screen uses a maximum patch MAE of 12 and exact quantized UV pairing.
+It does not measure rendered legibility or lighting. Remeshing can change fingerprints
 without changing the intended surface. Winding, materials and continuous
 collision are outside this screen. A changed fingerprint requires review.
 

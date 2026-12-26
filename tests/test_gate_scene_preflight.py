@@ -14,6 +14,10 @@ def test_full_scene_controls_separate_static_and_task_failures():
     assert "sampled_gate_overlap" in delayed["task_blockers"]
     assert shifted["task_status"] == "screen_passed" and not shifted["local_preflight_passed"]
     assert shifted["static_comparison"]["changed_surface_nodes"] == ["plate"]
+    for name in ("blank_texture", "shifted_uv"):
+        control = result["controls"][name]
+        assert control["static_scene_unchanged"] and control["task_status"] == "screen_passed"
+        assert not control["texture"]["passes"] and not control["local_preflight_passed"]
 
 
 def test_external_resource_is_rejected():

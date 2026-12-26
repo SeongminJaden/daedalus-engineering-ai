@@ -3367,3 +3367,8 @@ unverified.
 
 [The paired selector](guide-rail-section-schedule.md) retains the 40 × 80 mm section
 at 1.0 s. The lighter section has a false allowance at the upper mark.
+
+### Spring-clip demand calibration
+
+[Training-only demand offsets](clip-tower-gate-calibration.md) changed no decisions on the two
+new marks. One passed in simulation and the other was outside policy support.

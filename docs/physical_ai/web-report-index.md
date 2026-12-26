@@ -2181,3 +2181,9 @@ GPU fit and service costs remain unverified.
 
 [Local surface controls](gate-surface-review.md) detect a dent that preserves
 bounds and topology. The combined task screen now checks sampled surfaces.
+
+### Tag texture and UV checks
+
+[Full-scene preflight](gate-scene-preflight.md) detects blank base-color
+texture and changed UV pairing with unchanged geometry. The checks use
+local synthetic controls.
