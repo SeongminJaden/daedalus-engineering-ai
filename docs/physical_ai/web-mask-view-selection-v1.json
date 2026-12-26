@@ -1,0 +1,120 @@
+{
+  "schema": "daedalus.web_mask_view_selection.v1",
+  "source_sha256": "d1acc9c7124582fb59ed038aba9eaa40ccde398f5594742de96f0095174fb529",
+  "target": "bushing-3-7",
+  "grid_size": 24,
+  "views": {
+    "azimuth_000": {
+      "direction": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "rays": 576,
+      "through_target_mask": 96,
+      "blocked_by_scene": 96,
+      "exposed_to_virtual_plane": 0
+    },
+    "azimuth_045": {
+      "direction": [
+        0.7071067811865476,
+        0.0,
+        0.7071067811865475
+      ],
+      "rays": 576,
+      "through_target_mask": 96,
+      "blocked_by_scene": 96,
+      "exposed_to_virtual_plane": 0
+    },
+    "azimuth_090": {
+      "direction": [
+        6.123233995736766e-17,
+        0.0,
+        1.0
+      ],
+      "rays": 576,
+      "through_target_mask": 96,
+      "blocked_by_scene": 96,
+      "exposed_to_virtual_plane": 0
+    },
+    "azimuth_135": {
+      "direction": [
+        -0.7071067811865475,
+        0.0,
+        0.7071067811865476
+      ],
+      "rays": 576,
+      "through_target_mask": 96,
+      "blocked_by_scene": 96,
+      "exposed_to_virtual_plane": 0
+    },
+    "azimuth_180": {
+      "direction": [
+        -1.0,
+        0.0,
+        1.2246467991473532e-16
+      ],
+      "rays": 576,
+      "through_target_mask": 96,
+      "blocked_by_scene": 96,
+      "exposed_to_virtual_plane": 0
+    },
+    "azimuth_225": {
+      "direction": [
+        -0.7071067811865477,
+        0.0,
+        -0.7071067811865475
+      ],
+      "rays": 576,
+      "through_target_mask": 96,
+      "blocked_by_scene": 96,
+      "exposed_to_virtual_plane": 0
+    },
+    "azimuth_270": {
+      "direction": [
+        -1.8369701987210297e-16,
+        0.0,
+        -1.0
+      ],
+      "rays": 576,
+      "through_target_mask": 96,
+      "blocked_by_scene": 96,
+      "exposed_to_virtual_plane": 0
+    },
+    "azimuth_315": {
+      "direction": [
+        0.7071067811865474,
+        0.0,
+        -0.7071067811865477
+      ],
+      "rays": 576,
+      "through_target_mask": 96,
+      "blocked_by_scene": 96,
+      "exposed_to_virtual_plane": 0
+    },
+    "axial_positive": {
+      "direction": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "rays": 576,
+      "through_target_mask": 0,
+      "blocked_by_scene": 0,
+      "exposed_to_virtual_plane": 0
+    },
+    "axial_negative": {
+      "direction": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "rays": 576,
+      "through_target_mask": 0,
+      "blocked_by_scene": 0,
+      "exposed_to_virtual_plane": 0
+    }
+  },
+  "best_sampled_views": [],
+  "scope": "Orthographic local source screen with other surfaces treated as opaque. Counts depend on grid and view. No rendering, service output or physical visibility is verified."
+}

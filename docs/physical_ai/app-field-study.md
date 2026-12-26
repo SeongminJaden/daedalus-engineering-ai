@@ -2159,3 +2159,18 @@ The [sample method](app-gpu-sample-method.md) summarizes manually supplied devic
 ### Source-bound GPU sample review
 
 The [sample comparison](app-gpu-sample-method.md) binds a private observation record to a pinned stress source and shows the modeled residency beside sampled memory. It cannot establish APP execution or true peak memory.
+
+## Provider offer recheck, 26 December 2026
+
+- [Nebius Builder](https://dev.nebius.com/builders) still advertises USD 25
+  AI Cloud credit at Spot prices without a credit card. Verify redemption
+  terms, graphics licensing, desktop access, storage and interruption handling
+  before considering it usable for AeroPyle. No credit was claimed.
+- [Microsoft technical benefits](https://learn.microsoft.com/en-us/startups/investor-network-benefits/technical-benefits/technical-benefits-overview)
+  confirms GPU VM availability varies by region. A startup benefit does not
+  establish quota or a compatible desktop host. No resource was requested.
+- [Google AI Transformation](https://cloud.google.com/resources/mid-market-offer-landing-page)
+  advertises up to USD 3,000 for selected AI proof-of-concept participants.
+  Eligibility for this two-person company, GPU coverage and regional access
+  remain unverified. This is a secondary lead, not a credit balance or an
+  application. The existing startup shortlist remains the primary path.

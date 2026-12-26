@@ -23118,3 +23118,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB depth order](web-mask-depth-order-v1.json) identifies the first opaque owner on all 192 sampled side rays. No service output was measured.
 - [APP repeat control](app-factorial-repeats-v1.json) preserves observed interaction ranges and rejects incomplete blocks. No GPU or APP run occurred.
 - Twelve focused tests passed. The guide was unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+## 2026-12-26 KST — Equivariant sequence and scene-view selection
+
+- [Equivariant policy](shim-equivariant-sequence.md) completes 2/2 simulated shim marks from the commissioned release, with 0.302 and 0.374 mm endpoint errors. The training-only gain reproduces the deployed traces. Policy selection was informed by the earlier shim failure. Receipt SHA-256 `634a9ffc8450a2c1198035b2ac1122211a17da8d81cf8c144a9b7699e4e251dd`.
+- [WEB view screen](web-mask-view-selection-v1.json) finds no exposed virtual plane across eight radial views. All 96 mask-through rays per radial view are blocked in the local full-scene model. No service output was measured.
+- [APP field study](app-field-study.md) rechecks public provider offers. Google AI Transformation is a secondary unverified lead. No applications, resources or credits were used.
+- Five focused tests passed. Official guide unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

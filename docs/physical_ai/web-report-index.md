@@ -1697,3 +1697,14 @@ The [depth-order control](web-mask-depth-order-v1.json) resolves the first
 opaque owner instead of counting every intersected object. All 192 side-view
 mask-through rays first encounter `rim-x-3-0`, with at least 23.335 mm between
 the first two owners in the sampled depth window. No WEB output was measured.
+
+### View selection for masked workcell evidence
+
+The [view screen](web-mask-view-selection-v1.json) tests eight radial and two
+axial directions on a 24 × 24 grid. All 96 mask-through rays per radial view
+are blocked by other scene geometry. Neither axial view has mask-through rays.
+No sampled view exposes the virtual plane in this full scene. Use the isolated
+target control for mask diagnostics and retain the full scene for context.
+This local opaque-blocker model does not establish WEB rendering behavior.
+
+Reproduce with `.venv/bin/python -m scripts.screen_web_mask_view_selection`.

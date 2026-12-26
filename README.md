@@ -3061,3 +3061,7 @@ The [interpolator study](docs/physical_ai/shim-demo-interpolator.md) fits two fr
 ### Conditional demonstration-adapter replay
 
 The [conditional exit replay](docs/physical_ai/shim-adapter-conditional-exit.md) passes from the deployed controller's achieved handoff. Both adapters still abstain at entry, so autonomous route execution remains unverified.
+
+### Family-validated equivariant policy
+
+The [sequence study](docs/physical_ai/shim-equivariant-sequence.md) completes two simulated shim-carrier marks from commissioning release. The gain is fitted on other synthetic families; the policy choice followed inspection of the shim failure. Both traces match the deployed controller.

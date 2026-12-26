@@ -6294,3 +6294,7 @@ The [interpolator study](shim-demo-interpolator.md) fits two frozen local polici
 ### Conditional demonstration-adapter replay
 
 The [conditional exit replay](shim-adapter-conditional-exit.md) passes from the deployed controller's achieved handoff. Both adapters still abstain at entry, so autonomous route execution remains unverified.
+
+### Family-validated equivariant policy
+
+The [sequence study](shim-equivariant-sequence.md) completes two simulated shim-carrier marks from commissioning release. The gain is fitted on other synthetic families; the policy choice followed inspection of the shim failure. Both traces match the deployed controller.
