@@ -2294,3 +2294,7 @@ obtained and no category grants automatic approval.
 ### Gauge encounter envelope
 
 [The local sweep](complex-workcell-gauge-envelope.md) bounds first and last surface encounters without assuming continuous contact. No service result is claimed.
+
+### Precision and connectivity
+
+[The local topology control](complex-workcell-precision-topology.md) preserves all 36 bushing connectivity counts at 12 and 14 bits. Clearance remains a separate test.

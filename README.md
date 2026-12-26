@@ -3376,3 +3376,7 @@ intervals do not bound the changed-plant simulations.
 ### Policy support and gauge encounter extent
 
 [The curriculum](docs/physical_ai/cap-plunger-curriculum.md) retains a second abstention on the reused target. [The gauge envelope](docs/physical_ai/complex-workcell-gauge-envelope.md) bounds surface encounters in the local 12-bit control.
+
+### Cross-task design coverage and topology
+
+[The design consumer](docs/physical_ai/indicator-plunger-coverage.md) retains unknown task outcomes. [The local topology audit](docs/physical_ai/complex-workcell-precision-topology.md) finds unchanged connectivity counts despite a gauge intrusion.

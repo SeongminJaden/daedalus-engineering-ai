@@ -1863,3 +1863,7 @@ commissioning of the changed sections remains unassessed.
 ### Cap-plunger support boundary
 
 [The separate curriculum](cap-plunger-curriculum.md) still withholds the reused target. Physical feasibility remains unknown.
+
+### Cross-task selection
+
+[The consumer](indicator-plunger-coverage.md) selects by mass only after the required observed task coverage is met.

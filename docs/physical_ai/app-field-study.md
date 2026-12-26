@@ -2610,3 +2610,7 @@ obtained and no category grants automatic approval.
 ### Local gauge envelope
 
 [The synthetic control](complex-workcell-gauge-envelope.md) bounds surface encounters. No APP execution is established.
+
+### Local topology control
+
+[The audit](complex-workcell-precision-topology.md) compares synthetic precision controls. No APP execution is established.

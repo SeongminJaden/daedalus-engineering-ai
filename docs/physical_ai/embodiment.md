@@ -6629,3 +6629,7 @@ commissioning of the changed sections remains unassessed.
 ### Separate cap-plunger curriculum
 
 [The adapter](cap-plunger-curriculum.md) fits 18 synthetic teacher labels and abstains on the reused target. No dynamics are assessed.
+
+### Cross-task design coverage
+
+[The consumer](indicator-plunger-coverage.md) bounds observed and possible task coverage before selecting a design.

@@ -3477,3 +3477,7 @@ commissioning of the changed sections remains unassessed.
 ### Synthetic support-shell labels
 
 [The curriculum record](cap-plunger-curriculum.md) retains 18 training labels, model provenance and the reused query outcome.
+
+### Cross-task coverage record
+
+[The decision](indicator-plunger-coverage.md) preserves abstained and unassessed outcomes across two task families.
