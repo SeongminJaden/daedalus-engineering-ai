@@ -1,0 +1,1491 @@
+{
+  "schema": "daedalus.complex_bushing_precision_choice.v1",
+  "synthetic": true,
+  "source": "complex-workcell-001.glb",
+  "source_metrics": {
+    "glb_bytes": 1220000,
+    "zlib9_bytes": 425058,
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
+  },
+  "candidate_metrics": {
+    "glb_bytes": 1219996,
+    "zlib9_bytes": 423191,
+    "sha256": "2cdc27e79794a4456169677757001f80ad67984955ffce7d0ff99f6a8c114e6a"
+  },
+  "rule": {
+    "bits": [
+      10,
+      12,
+      14,
+      16
+    ],
+    "max_metric_delta_um": 5.0,
+    "constraints": "zero sampled sign changes, no unresolved samples, unchanged welded topology",
+    "fallback": "retain source positions"
+  },
+  "decisions": [
+    {
+      "node": "bushing-0-0",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.110201061832974,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.969586269958164,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9307390094991099,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2920647937439824,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-0-1",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.109923473798816,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9692973057444956,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9302041919078512,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.29192286977140824,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-0-2",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.109070466864633,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.966717585050487,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9284276860435661,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2882326151192025,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-0-3",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.110201061832974,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.969586269958164,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9307390094991099,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2920647937439824,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-0-4",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.11103502867821,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.970408860623886,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9303546149724831,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.29303442465079854,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-0-5",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.109070466864633,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.966717585050487,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9284276860435661,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2882326151192025,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-0-6",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.110201061832974,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.969586269958164,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9307390094991099,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2920647937439824,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-0-7",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.11103502867821,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.970408860623886,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9303546149724831,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.29303442465079854,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-0-8",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.1124784176664,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9703653645421486,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9284276860435661,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2918803946108639,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-1-0",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.109070466864633,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9710614137899025,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9301638717942886,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2912201775614349,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-1-1",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.105076041969618,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.969148222564664,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9297950473458769,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2846552395862467,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-1-2",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.101519818515012,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9658386416619305,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9295949735151048,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.281345658683513,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-1-3",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.109070466864633,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.971707396097477,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9301638717942886,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2918661598690093,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-1-4",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.105076041969618,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.969236711317448,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9297950473458769,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2847437283390306,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-1-5",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.101524161622486,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9658386416619305,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.929599316619111,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.281345658683513,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-1-6",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.1124784176664,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9753551755891383,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9301638717942886,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2955139393606707,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-1-7",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.105076041969618,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.969236711317448,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9297950473458769,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2847437283390306,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-1-8",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.101524161622486,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9658386416619305,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.929599316619111,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.281345658683513,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-2-0",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.10872985254663,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.950797226636965,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.92931626446968,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.28557882096776055,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-2-1",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.10872985254663,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.950797226636965,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.92931626446968,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.28557882096776055,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-2-2",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.079467816202275,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.92173837994174,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9251630332472054,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2562865940060348,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-2-3",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.10872985254663,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9537180269312984,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.92931626446968,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.28849962126209405,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-2-4",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.10872985254663,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9537180269312984,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.92931626446968,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.28849962126209405,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-2-5",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.088224895184368,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9262411644637183,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9296949667302066,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2606680543047766,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-2-6",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.10872985254663,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9537180269312984,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.92931626446968,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.28849962126209405,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-2-7",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.10872985254663,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9537180269312984,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.92931626446968,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.28849962126209405,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-2-8",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.088224895184368,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.9262411644637183,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9296949667302066,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.2606680543047766,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-3-0",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.09094675797855,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.926298619960674,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9297661394142693,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.26066841595471857,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-3-1",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.090946757999365,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.926298619960674,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9297661394142693,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.26066841595471857,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-3-2",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.090946757999365,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.926298619960674,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9297661394142693,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.26066841595471857,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-3-3",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.090946757999365,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.926298619960674,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9297661394142693,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.26066841595471857,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-3-4",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.091040226381704,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.926358469537359,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9298402777330175,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.26066879269329135,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-3-5",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.091040226381704,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.926358469537359,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9298402777330175,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.26066879269329135,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-3-6",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.090946757999365,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.926298619960674,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9297661394142693,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.26066841595471857,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-3-7",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.091040226381704,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.926358469537359,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9298402777330175,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.26066879269329135,
+          "topology_unchanged": true
+        }
+      ]
+    },
+    {
+      "node": "bushing-3-8",
+      "selected_bits": 12,
+      "candidates": [
+        {
+          "bits": 10,
+          "eligible": false,
+          "changed_sign": 61,
+          "unresolved": 0,
+          "max_metric_delta_um": 31.091040226381704,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 12,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 2.926358469537359,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 14,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.9298402777330175,
+          "topology_unchanged": true
+        },
+        {
+          "bits": 16,
+          "eligible": true,
+          "changed_sign": 0,
+          "unresolved": 0,
+          "max_metric_delta_um": 0.26066879269329135,
+          "topology_unchanged": true
+        }
+      ]
+    }
+  ],
+  "verified_changed_sign": 0,
+  "verified_unresolved": 0,
+  "max_metric_delta_um": 2.9753551755891383,
+  "camera": {
+    "status": "sampled",
+    "nodes": [
+      "bushing-1-6",
+      "bushing-1-3",
+      "bushing-1-0"
+    ],
+    "rows": [
+      {
+        "node": "bushing-1-6",
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 17,
+          "visible_to_visible": 32
+        },
+        "max_paired_visible_depth_error_mm": 0.06386236001709733
+      },
+      {
+        "node": "bushing-1-6",
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "visible_to_visible": 36
+        },
+        "max_paired_visible_depth_error_mm": 0.012944680199258873
+      },
+      {
+        "node": "bushing-1-6",
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "occluded_to_occluded": 36
+        },
+        "max_paired_visible_depth_error_mm": null
+      },
+      {
+        "node": "bushing-1-3",
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 17,
+          "visible_to_visible": 32
+        },
+        "max_paired_visible_depth_error_mm": 0.06386236001709733
+      },
+      {
+        "node": "bushing-1-3",
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "visible_to_visible": 36
+        },
+        "max_paired_visible_depth_error_mm": 0.012944680199258873
+      },
+      {
+        "node": "bushing-1-3",
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "occluded_to_occluded": 36
+        },
+        "max_paired_visible_depth_error_mm": null
+      },
+      {
+        "node": "bushing-1-0",
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 17,
+          "visible_to_visible": 32
+        },
+        "max_paired_visible_depth_error_mm": 0.06386236001709733
+      },
+      {
+        "node": "bushing-1-0",
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "visible_to_visible": 36
+        },
+        "max_paired_visible_depth_error_mm": 0.012944680199258873
+      },
+      {
+        "node": "bushing-1-0",
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "occluded_to_occluded": 36
+        },
+        "max_paired_visible_depth_error_mm": null
+      }
+    ]
+  },
+  "scope": "Local per-position float32 rounding and zlib stream sizes. The GLB is not a quantization codec. No service result, continuous fit or rendered detection is established."
+}

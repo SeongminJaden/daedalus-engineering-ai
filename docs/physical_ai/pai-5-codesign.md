@@ -1823,3 +1823,7 @@ commissioning of the changed sections remains unassessed.
 ### Payload-aware design choice
 
 [The sealed choice](indicator-payload-choice.md) selects the 3.66 mm wall on 125 g evidence. Both designs fail the 150 g forecast screen.
+
+### Load-aware retiming
+
+[The fixed schedule roster](indicator-load-retiming.md) selects 48 ticks after a 150 g load step. This adds 0.50 s to the task deadline.

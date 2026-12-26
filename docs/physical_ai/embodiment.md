@@ -6589,3 +6589,7 @@ commissioning of the changed sections remains unassessed.
 ### Payload-aware design choice
 
 [The sealed choice](indicator-payload-choice.md) maximizes minimum fractional reserve on the indicator task. Both designs exceed forecast limits at 150 g.
+
+### Load-aware retiming
+
+[The retiming study](indicator-load-retiming.md) selects the shortest forecast-eligible schedule for the sealed arm choice. The 1.50 s run passes from the retained handoff.

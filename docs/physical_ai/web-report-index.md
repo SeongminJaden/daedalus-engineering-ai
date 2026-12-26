@@ -2254,3 +2254,7 @@ obtained and no category grants automatic approval.
 ### Per-bushing clearance witnesses
 
 [The local witness](complex-pin-clearance-witness.md) identifies 864 sampled sign changes in a synthetic 12-bit control. Sparse camera checks on three selected nodes show no visibility-class changes. No service result was obtained.
+
+### Local precision selection
+
+[The selector](complex-bushing-precision-choice.md) verifies the assembled workcell against sampled sign and topology constraints. No service output was evaluated.

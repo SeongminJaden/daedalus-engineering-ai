@@ -23726,3 +23726,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The design choice](indicator-payload-choice.md) selects the 3.66 mm wall at 125 g. Both 150 g forecasts withhold motion. No loaded rollout was performed. The archive was independently reproduced.
 - [Bushing witnesses](complex-pin-clearance-witness.md) localize 864 sampled sign changes in a synthetic 12-bit control. Camera classes remain unchanged at the three sampled nodes.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Load-aware retiming and precision selection
+
+- [Retiming](indicator-load-retiming.md) selects 48 ticks and passes one simulated 150 g load step. The 64-tick schedule remains forecast-only. The archive was independently reproduced.
+- [Local precision selection](complex-bushing-precision-choice.md) selects 12 bits for all 36 bushings in the 001 control and preserves sampled signs. This is not a service result.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

@@ -2570,3 +2570,7 @@ obtained and no category grants automatic approval.
 ### Per-bushing clearance witnesses
 
 [The local control](complex-pin-clearance-witness.md) identifies sampled clearance changes. No APP run or cloud closure is established.
+
+### Local precision selection
+
+[The precision control](complex-bushing-precision-choice.md) measures local GLB and zlib stream sizes. No APP execution or cloud evidence is established.

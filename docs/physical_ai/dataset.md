@@ -3437,3 +3437,7 @@ commissioning of the changed sections remains unassessed.
 ### Payload forecast records
 
 [The payload archive](indicator-payload-choice.md) separates the 125 g selection from 150 g forecast withholding. No achieved 150 g trace exists.
+
+### Retimed load-step record
+
+[The retiming archive](indicator-load-retiming.md) retains all forecast schedules and one achieved trace. The 2.00 s schedule remains forecast-only.

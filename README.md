@@ -3332,3 +3332,7 @@ intervals do not bound the changed-plant simulations.
 ### Payload-aware design selection
 
 [The design choice](docs/physical_ai/indicator-payload-choice.md) selects the thicker arm at 125 g and withholds both 150 g forecasts. [Per-bushing witnesses](docs/physical_ai/complex-pin-clearance-witness.md) localize sampled clearance sign changes.
+
+### Retiming and precision selection
+
+[Retiming](docs/physical_ai/indicator-load-retiming.md) recovers a simulated 150 g target at 1.50 s. [Local precision selection](docs/physical_ai/complex-bushing-precision-choice.md) preserves sampled clearance signs on the workcell control.
