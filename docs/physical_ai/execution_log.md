@@ -23603,3 +23603,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Demand screening](drawer-demand-gate.md) withholds two commands whose ungated simulations fail stress and tracking. No task completes and false withholding remains unmeasured.
 - [Full-scene preflight](gate-scene-preflight.md) separates static plate changes from gate-task failures across 151 nodes.
 - The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Guide-rail gate and local decode
+
+- [Guide-rail evaluation](guide-rail-gate-test.md) allows both feasible 1.0 s motions and withholds both failed 0.5 s motions. Gated completion is 2/4.
+- [Local decode](gate-scene-decode.md) compares parent and gate CPU resources and hypothetical payload. GPU fit remains unverified.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

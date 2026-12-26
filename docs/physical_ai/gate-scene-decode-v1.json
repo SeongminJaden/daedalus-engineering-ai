@@ -1,0 +1,196 @@
+{
+  "schema": "daedalus.gate_scene_decode.v1",
+  "cases": {
+    "parent": {
+      "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "payload_estimate": {
+        "file": "parent",
+        "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+        "unique_meshes": 147,
+        "unique_accessors": 161,
+        "packed_accessor_bytes": 3270456,
+        "rgba8_full_mip_bytes": 136520,
+        "hypothetical_payload_bytes": 3406976
+      },
+      "samples": [
+        {
+          "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "bytes": 3344668,
+          "triangles": 499146,
+          "nodes": 147,
+          "rest_bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              1.2400000095367432,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.051542541943490505,
+          "peak_process_rss_bytes": 115851264,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        },
+        {
+          "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "bytes": 3344668,
+          "triangles": 499146,
+          "nodes": 147,
+          "rest_bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              1.2400000095367432,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.04253870795946568,
+          "peak_process_rss_bytes": 115654656,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        },
+        {
+          "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "bytes": 3344668,
+          "triangles": 499146,
+          "nodes": 147,
+          "rest_bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              1.2400000095367432,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.04294770897831768,
+          "peak_process_rss_bytes": 116146176,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        }
+      ],
+      "status": "measured",
+      "median_seconds": 0.04294770897831768,
+      "max_peak_rss_bytes": 116146176
+    },
+    "gate": {
+      "sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "payload_estimate": {
+        "file": "gate",
+        "sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+        "unique_meshes": 151,
+        "unique_accessors": 169,
+        "packed_accessor_bytes": 3271416,
+        "rgba8_full_mip_bytes": 136520,
+        "hypothetical_payload_bytes": 3407936
+      },
+      "samples": [
+        {
+          "sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+          "bytes": 3348936,
+          "triangles": 499194,
+          "nodes": 151,
+          "rest_bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              2.2500000059604646,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.06688687496352941,
+          "peak_process_rss_bytes": 115802112,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        },
+        {
+          "sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+          "bytes": 3348936,
+          "triangles": 499194,
+          "nodes": 151,
+          "rest_bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              2.2500000059604646,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.05444504099432379,
+          "peak_process_rss_bytes": 115703808,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        },
+        {
+          "sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+          "bytes": 3348936,
+          "triangles": 499194,
+          "nodes": 151,
+          "rest_bounds_m": [
+            [
+              -0.07999999821186066,
+              0.0,
+              -0.8399999737739563
+            ],
+            [
+              2.2500000059604646,
+              0.8259999752044678,
+              0.11999999731779099
+            ]
+          ],
+          "elapsed_seconds": 0.035523499944247305,
+          "peak_process_rss_bytes": 115916800,
+          "environment": {
+            "system": "Darwin",
+            "machine": "arm64",
+            "python": "3.12.13",
+            "trimesh": "5.2.2"
+          }
+        }
+      ],
+      "status": "measured",
+      "median_seconds": 0.05444504099432379,
+      "max_peak_rss_bytes": 115916800
+    }
+  },
+  "scope": "Local serial CPU decode, metadata and rest bounds. Time excludes imports and source generation. Peak process RSS includes imports. No GPU, service runtime or cloud cost is measured."
+}

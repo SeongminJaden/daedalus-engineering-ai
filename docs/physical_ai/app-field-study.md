@@ -2487,3 +2487,9 @@ output was obtained.
 [Local scene controls](gate-scene-preflight.md) separate a shifted static
 plate from gate-task failures. Live novelty, quote, balance and APP eligibility
 remain unverified.
+
+### Full gate-scene resource comparison
+
+[Serial local decode](gate-scene-decode.md) measures CPU time and process RSS
+for the parent and gate candidate. The packed payload estimate is hypothetical.
+GPU fit and service costs remain unverified.

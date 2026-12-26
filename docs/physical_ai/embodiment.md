@@ -6508,3 +6508,9 @@ stress gates. No hardware performance was measured.
 
 [Prospective demand screening](drawer-demand-gate.md) withholds two commands that fail
 in paired synthetic replays. Task completion remains zero of two.
+
+### Guide-rail gate evaluation
+
+[The guide-rail study](guide-rail-gate-test.md) allows two feasible 1.0 s motions
+and withholds two failed 0.5 s motions in simulation. Generalization remains
+unverified.
