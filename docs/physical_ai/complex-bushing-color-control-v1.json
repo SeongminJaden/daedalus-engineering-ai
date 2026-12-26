@@ -1,0 +1,21 @@
+{
+  "schema": "daedalus.complex_bushing_color_control.v1",
+  "synthetic": true,
+  "cases": {
+    "complex-workcell-001.glb": {
+      "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "target": "bushing-0-0",
+      "identity_changed": 0,
+      "mutation_changed": 1536,
+      "mutation_unassessed": []
+    },
+    "complex-workcell-002.glb": {
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "target": "bushing-0-0",
+      "identity_changed": 0,
+      "mutation_changed": 6144,
+      "mutation_unassessed": []
+    }
+  },
+  "scope": "In-memory red-channel mutation, not a WEB or APP return."
+}

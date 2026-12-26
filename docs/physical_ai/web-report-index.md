@@ -1806,3 +1806,21 @@ and altered retained attributes. No editor output has been measured.
 The [local projection](web-3dgs-projection-control-v1.json) checks how
 unchanged, wrong-region and opacity controls differ from the expected edit
 under two synthetic orthographic views. No WEB output was measured.
+
+### Bushing vertex-color preservation
+
+The [local control](complex-bushing-color-control-v1.json) checks vertex RGBA
+on 36 named bushings in both complex source scenes. A red-channel mutation
+at one bushing changes 1,536 unique source points in 001 and 6,144 in 002.
+The identity controls have no changes. This detects color changes that a
+triangle fingerprint alone can miss. It does not assess rendered perception.
+
+```sh
+.venv/bin/python -m scripts.compare_complex_bushing_colors
+.venv/bin/python -m scripts.compare_complex_bushing_colors complex-workcell-001.glb RETURN.glb
+```
+
+The reader requires flat, untransformed, named GLB nodes and supported
+non-interleaved accessors. Missing colors, unmatched positions and conflicting
+colors at a coincident position remain unassessed. Material and texture
+appearance are outside the check. No WEB return was measured.

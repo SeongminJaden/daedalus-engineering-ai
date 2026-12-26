@@ -2340,3 +2340,13 @@ conversion workflow.
 APP approval, device eligibility and live billing remain unverified. The
 local 3DGS projection control is not an APP test. No cloud resources were
 started and no APP credits were used.
+
+### Optional vertex-color review
+
+The paired local review accepts `--colors` to compare vertex RGBA at matched
+bushing positions. It reports unmatched and ambiguous points separately.
+This source-relative screen does not verify APP execution or rendered quality.
+
+```sh
+.venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --colors
+```

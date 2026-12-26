@@ -23290,3 +23290,15 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Guide accessible, refreshed organizer search empty and WEB session expired.
   APP approval and live balance remain unverified. No upload, debit, cloud
   action or APP run occurred.
+
+## 2026-12-26 KST — Joint-work transfer and bushing color control
+
+- [Joint-work transfer](mark-work-transfer.md) selects 4.0 mm on the
+  reed-switch first mark. The key-tray transfer fails the 95 kPa cap at
+  96.134 kPa. The 4.1 mm comparator passes. Feasible regret is undefined.
+- [Bushing color control](complex-bushing-color-control-v1.json) detects a
+  synthetic channel change on 1,536 / 6,144 unique points in sources 001 /
+  002. The optional APP review uses the same source-relative check.
+- The guide was accessible, organizer search empty and WEB session expired.
+  No service output, upload, debit, cloud action or APP run was observed.
+  APP approval and live balance remain unverified.

@@ -3202,3 +3202,7 @@ The [20-tick comparison](key-tray-paired-timing.md) passes both walls at the rev
 ### Key-tray schedule frontier
 
 The [joint wall and timing screen](key-tray-schedule-frontier.md) retains unknown suffixes and compares duration, mass, torque and stress under explicit caps.
+
+### Joint-work transfer
+
+The [first-mark comparison](mark-work-transfer.md) preserves applied torque, achieved displacement and stress-gate failure when transferring a wall choice.
