@@ -23263,3 +23263,17 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Public cloud offer sources were rechecked. Nebius GPU credit redemption
   remains unverified. No signup, provisioning, upload, debit or APP run
   occurred. Guide accessible, organizer search empty and WEB signed out.
+
+## 2026-12-26 KST — Paired key-tray timing and 3DGS return audit
+
+- [20-tick comparator](key-tray-paired-timing.md) passes both marks at
+  3.75 s. The 4.0 mm arm requests 3.933 N·m and reaches 94.443 kPa peak
+  stress, while 4.1 mm requests 3.953 N·m and reaches 92.852 kPa.
+  This is exploratory simulation on a reused fixture. Report SHA-256
+  `e8c67cb3cfc6c527db9f98e718fdba80c57209bf6a01913950730fc8e90d3134`.
+- [3DGS return audit](web-3dgs-editor.md#local-return-audit) checks
+  synthetic guard deletion and rejects wrong-region and modified-attribute
+  controls. No WEB editor output was measured.
+- APP approval and live balance remain unverified. Guide accessible,
+  organizer search empty and WEB session expired. No upload, debit,
+  cloud action or APP run occurred.

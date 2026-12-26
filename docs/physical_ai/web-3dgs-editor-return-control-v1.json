@@ -1,0 +1,64 @@
+{
+  "schema": "daedalus.3dgs_editor_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.3dgs_editor_return.v1",
+    "source_sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
+    "supplied_sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
+    "supplied_count": 378,
+    "matched_count": 378,
+    "unmatched_count": 0,
+    "duplicate_matches": 0,
+    "missing_by_group": {
+      "guard": 0,
+      "plate": 0,
+      "rail": 0
+    },
+    "missing_attributes": [],
+    "changed_attribute_counts": {},
+    "expected_guard_deletion_matches": false,
+    "position_tolerance_m": 1e-06,
+    "attribute_tolerance": 1e-05,
+    "scope": "Local scalar PLY correspondence only. No editor execution, visual quality or service provenance is established."
+  },
+  "expected": {
+    "schema": "daedalus.3dgs_editor_return.v1",
+    "source_sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
+    "supplied_sha256": "966fa156e0d90beeb2dba2b7ade14214f0cbe756a0105f4e206ae28eccb573c2",
+    "supplied_count": 280,
+    "matched_count": 280,
+    "unmatched_count": 0,
+    "duplicate_matches": 0,
+    "missing_by_group": {
+      "guard": 98,
+      "plate": 0,
+      "rail": 0
+    },
+    "missing_attributes": [],
+    "changed_attribute_counts": {},
+    "expected_guard_deletion_matches": true,
+    "position_tolerance_m": 1e-06,
+    "attribute_tolerance": 1e-05,
+    "scope": "Local scalar PLY correspondence only. No editor execution, visual quality or service provenance is established."
+  },
+  "wrong_region": {
+    "schema": "daedalus.3dgs_editor_return.v1",
+    "source_sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
+    "supplied_sha256": "7693a1918fa98e2e99475b50dd034e81c2e3cca97df164ec590058858c2f2165",
+    "supplied_count": 338,
+    "matched_count": 338,
+    "unmatched_count": 0,
+    "duplicate_matches": 0,
+    "missing_by_group": {
+      "guard": 0,
+      "plate": 0,
+      "rail": 40
+    },
+    "missing_attributes": [],
+    "changed_attribute_counts": {},
+    "expected_guard_deletion_matches": false,
+    "position_tolerance_m": 1e-06,
+    "attribute_tolerance": 1e-05,
+    "scope": "Local scalar PLY correspondence only. No editor execution, visual quality or service provenance is established."
+  }
+}

@@ -1794,3 +1794,9 @@ rounding controls. Identity review took about 2.55 s and 8.01 s respectively
 on this machine. Peak process RSS was about 184 and 346 MiB, including
 imports. These are local CPU observations and do not measure WEB latency.
 Run `.venv/bin/python -m scripts.profile_complex_workcell_review`.
+
+### 3DGS editor return control
+
+The [local audit](web-3dgs-editor.md#local-return-audit) distinguishes
+the expected guard deletion from unchanged input, wrong-region deletion
+and altered retained attributes. No editor output has been measured.

@@ -2326,3 +2326,11 @@ No signup, acceptance, application or provisioning was performed.
 The [integrated local review profile](complex-workcell-local-review-profile-v1.json)
 records CPU time and process peak RSS for identity and synthetic rounding
 controls. It excludes APP execution, GPU memory and cloud costs.
+
+### 3DGS return control
+
+The [local PLY audit](web-3dgs-editor.md#local-return-audit) checks
+retained splat positions and attributes against the synthetic source.
+It can inspect a supplied export independently of the platform. The
+control does not establish APP import, GPU rendering or a camera-file
+conversion workflow.

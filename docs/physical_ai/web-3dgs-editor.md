@@ -28,3 +28,21 @@ Reproduce the fixture and tests with:
 .venv/bin/python scripts/prepare_web_3dgs_fixture.py
 .venv/bin/python -m pytest -q tests/test_web_3dgs_fixture.py
 ```
+
+## Local return audit
+
+The [synthetic controls](web-3dgs-editor-return-control-v1.json) verify
+the expected guard deletion, unchanged input and deletion of the wrong
+region. The auditor matches positions within 1 µm, checks retained scalar
+attributes within 0.00001 and detects duplicate matches. Missing attributes
+or unrecognized PLY layouts do not establish a successful edit. It accepts
+scalar vertex-only ASCII or little-endian binary PLY.
+
+This is a local check for a future exported file. The WEB editor remains
+unverified after the reported opening error. No new issue, upload or save
+was made.
+
+```sh
+.venv/bin/python -m scripts.audit_3dgs_editor_return --control
+.venv/bin/python -m scripts.audit_3dgs_editor_return RETURN.ply
+```

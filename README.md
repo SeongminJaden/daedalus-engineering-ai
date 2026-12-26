@@ -3113,3 +3113,7 @@ The [transfer study](docs/physical_ai/key-tray-budget-transfer.md) scores a froz
 ### Key-tray timing sensitivity
 
 The [20-tick replay](docs/physical_ai/key-tray-timing.md) reduces modeled torque and stress at a 0.25 s route cost. The original deadline is missed.
+
+### Paired key-tray timing
+
+The [20-tick comparison](docs/physical_ai/key-tray-paired-timing.md) passes both walls at the revised deadline. The lighter wall requests less torque; the thicker wall has lower peak stress.
