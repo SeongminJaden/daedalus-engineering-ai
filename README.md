@@ -3193,3 +3193,7 @@ The [discrete wall study](docs/physical_ai/light-guide-wall-variation.md) finds 
 ### Cartridge-retainer policy coverage
 
 [Training-only face diagonals](docs/physical_ai/cartridge-diagonal-adapter.md) extend command coverage from one to two authored cartridge marks. The reused dowel fixture remains at one of two. Physical outcomes remain unassessed.
+
+### Cartridge dynamic replay
+
+[Independent simulated trials](docs/physical_ai/cartridge-diagonal-replay.md) pass both marks with the adapted policy. The parent abstains on the second. Hardware and sequential motion remain unassessed.

@@ -2128,3 +2128,7 @@ The [camera review](workcell-camera-receipt.md) binds a declared return before c
 ### Local workcell resource measurements
 
 [Isolated CPU measurements](workcell-local-resources.md) compare pinned mesh decoding and world bounds. They do not establish service or GPU performance.
+
+### Hinged transfer gate candidate
+
+The [local gate control](workcell-gate-transfer.md) adds articulated gate motion beside the high-detail workcell. The synchronized candidate and delayed positive control differ in sampled clearance. No service run occurred.

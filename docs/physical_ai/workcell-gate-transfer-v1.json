@@ -1,0 +1,25 @@
+{
+  "schema": "daedalus.workcell_gate_transfer.v1",
+  "source": "complex-workcell-002.glb",
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "samples": 201,
+  "rows": [
+    {
+      "variant": "synchronized",
+      "sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "bytes": 3348936,
+      "minimum_axis_gap_mm": 92.0,
+      "worst_time_s": 0.32,
+      "overlapping_samples": 0
+    },
+    {
+      "variant": "late",
+      "sha256": "0dbec17b538f5ee2e73b66149a326f03ed72ec94e5a09f4a2795d232bf38282e",
+      "bytes": 3348936,
+      "minimum_axis_gap_mm": -9.89316923961888,
+      "worst_time_s": 0.53,
+      "overlapping_samples": 13
+    }
+  ],
+  "scope": "Synthetic gate and pallet horizontal separating-axis screen at 5 ms intervals. Vertical ranges overlap. No continuous collision, contact dynamics or service result is established."
+}

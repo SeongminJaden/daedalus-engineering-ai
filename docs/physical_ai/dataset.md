@@ -3314,3 +3314,7 @@ The [paired position-IK study](dowel-gauge-retarget.md) preserves two fixed worl
 ### Cartridge-retainer command coverage
 
 [Face-diagonal augmentation](cartridge-diagonal-adapter.md) adds 12 synthetic training directions. The new cartridge fixture gains one command; the reused dowel fixture gains none. No dynamics were evaluated.
+
+### Cartridge dynamic replay
+
+[Paired replay](cartridge-diagonal-replay.md) evaluates the shared first command once and the adapted second command separately. Both pass simulated gates.

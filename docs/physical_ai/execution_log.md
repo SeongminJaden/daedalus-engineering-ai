@@ -23535,3 +23535,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Face-diagonal adapter](cartridge-diagonal-adapter.md) increases authored cartridge command coverage from 1/2 to 2/2. Reused dowel coverage stays at 1/2. No physical outcomes were assessed.
 - [Local resource benchmark](workcell-local-resources.md) measures three isolated CPU decodes per workcell. WEB 001 matches the archived parent and 002 already has an unquoted draft. No duplicate submission is warranted.
 - Organizer search returned no new messages and the guide was unchanged. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Cartridge dynamic replay and gate candidate
+
+- [Paired replay](cartridge-diagonal-replay.md) passes 2/2 simulated marks for the adapted policy versus 1/2 and one abstention for the parent. Two unique rollouts preserve common starts.
+- [Gate transfer](workcell-gate-transfer.md) adds an articulated synthetic station to the high-detail workcell. Synchronized motion has no sampled overlap; the delayed control overlaps at 13 of 201 samples.
+- Organizer search returned no new messages and the guide was unchanged. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
