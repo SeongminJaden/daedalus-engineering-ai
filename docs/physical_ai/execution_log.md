@@ -23482,3 +23482,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Entry replay](light-guide-entry-replay.md) reaches the target but fails the selected stress budget. No witness is issued.
 - [Transition return controls](web-workcell-transition-return-controls-v1.json) compare bounded timing intervals. APP review requires declared cloud closure before local comparison.
 - WEB session expired, organizer search empty, and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Revised light-guide forearm
+
+- [Section replay](light-guide-midgauge-entry.md) passes the simulated entry budget at 91.160 kPa with a transferred release. Independent commissioning and the witness remain unassessed.
+- WEB session expired, organizer search empty and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

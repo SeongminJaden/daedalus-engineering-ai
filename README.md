@@ -3157,3 +3157,7 @@ The [light-guide preflight](docs/physical_ai/light-guide-preflight.md) records a
 The [axial adapter study](docs/physical_ai/light-guide-axial-adapter.md) evaluates synthetic support augmentation on the reused light-guide entry.
 
 The [light-guide entry replay](docs/physical_ai/light-guide-entry-replay.md) records a simulated stress-budget failure and blocks the witness handoff.
+
+### Revised light-guide forearm
+
+The [3.6 mm section replay](docs/physical_ai/light-guide-midgauge-entry.md) passes the simulated entry budget from the donor release. Independent commissioning and the witness remain unassessed.

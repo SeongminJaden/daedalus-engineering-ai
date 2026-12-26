@@ -6430,3 +6430,7 @@ The [axial adapter](light-guide-axial-adapter.md) adds six training-only synthet
 ### Light-guide physical feasibility
 
 The [light-guide entry replay](light-guide-entry-replay.md) reaches the entry in simulation but exceeds the selected stress budget by 0.986 kPa. The achieved-state handoff and witness are blocked.
+
+### Revised light-guide forearm
+
+The [3.6 mm section replay](light-guide-midgauge-entry.md) passes the simulated entry budget from the donor release. Independent commissioning and the witness remain unassessed.
