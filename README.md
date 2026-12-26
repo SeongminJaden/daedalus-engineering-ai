@@ -3372,3 +3372,7 @@ intervals do not bound the changed-plant simulations.
 ### Independent target and gauge entry
 
 [The cap-plunger transfer](docs/physical_ai/cap-plunger-transfer.md) records a frozen-policy abstention on a new target. [The gauge sweep](docs/physical_ai/complex-workcell-gauge-entry.md) locates the first surface intrusion in a synthetic 12-bit control.
+
+### Policy support and gauge encounter extent
+
+[The curriculum](docs/physical_ai/cap-plunger-curriculum.md) retains a second abstention on the reused target. [The gauge envelope](docs/physical_ai/complex-workcell-gauge-envelope.md) bounds surface encounters in the local 12-bit control.

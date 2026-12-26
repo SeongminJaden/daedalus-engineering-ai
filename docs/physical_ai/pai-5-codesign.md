@@ -1859,3 +1859,7 @@ commissioning of the changed sections remains unassessed.
 ### Independent target transfer
 
 [The cap-plunger target](cap-plunger-transfer.md) falls outside frozen policy support. No dynamic result is claimed.
+
+### Cap-plunger support boundary
+
+[The separate curriculum](cap-plunger-curriculum.md) still withholds the reused target. Physical feasibility remains unknown.

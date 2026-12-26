@@ -6625,3 +6625,7 @@ commissioning of the changed sections remains unassessed.
 ### Independent cap-plunger target
 
 [The frozen transfer](cap-plunger-transfer.md) abstains on one new target from the 3.60 mm loaded release. Dynamic feasibility remains unknown.
+
+### Separate cap-plunger curriculum
+
+[The adapter](cap-plunger-curriculum.md) fits 18 synthetic teacher labels and abstains on the reused target. No dynamics are assessed.

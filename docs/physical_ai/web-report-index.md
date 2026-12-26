@@ -2290,3 +2290,7 @@ obtained and no category grants automatic approval.
 ### Gauge entry witness
 
 [The local sweep](complex-workcell-gauge-entry.md) locates first surface intrusion on one preselected bushing in the 12-bit control.
+
+### Gauge encounter envelope
+
+[The local sweep](complex-workcell-gauge-envelope.md) bounds first and last surface encounters without assuming continuous contact. No service result is claimed.

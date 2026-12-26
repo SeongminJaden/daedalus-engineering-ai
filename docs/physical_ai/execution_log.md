@@ -23784,3 +23784,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The cap-plunger target](cap-plunger-transfer.md) passes separation checks, but both frozen policies abstain. No task dynamics are assessed.
 - [The gauge sweep](complex-workcell-gauge-entry.md) locates first surface intrusion for the 12-bit control at 2.006 mm from the registered approach plane. Source and 14-bit controls have no intrusion.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Cap-plunger curriculum and gauge envelope
+
+- [The curriculum](cap-plunger-curriculum.md) fits 18 synthetic labels. Both policies abstain on the reused target; dynamics remain unassessed.
+- [The gauge envelope](complex-workcell-gauge-envelope.md) spans 2.006–41.026 mm from the datum for the local 12-bit control. The span may contain gaps.
+- Guide and organizer search reviewed. WEB session expired; APP approval unverified. No upload, debit, cloud action or APP run occurred.

@@ -2606,3 +2606,7 @@ obtained and no category grants automatic approval.
 ### Local gauge entry witness
 
 [The sweep](complex-workcell-gauge-entry.md) records a geometric intrusion point. No APP execution is established.
+
+### Local gauge envelope
+
+[The synthetic control](complex-workcell-gauge-envelope.md) bounds surface encounters. No APP execution is established.

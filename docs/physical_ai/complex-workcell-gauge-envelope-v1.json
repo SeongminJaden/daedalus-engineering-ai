@@ -1,0 +1,41 @@
+{
+  "schema": "daedalus.workcell_gauge_envelope.v1",
+  "entry_sha256": "f4736382dafdc7729a051623cbb4007da6e33f6006cfdbc18025f88e19b41b3a",
+  "node": "bushing-2-2",
+  "hashes": {
+    "source": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "12": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+    "14": "a84023d185b47f32ee60dcf6f30b23c100b379afff1b48cc0e4390b8ff88ccd1"
+  },
+  "results": {
+    "source": {
+      "status": "no_surface_intrusion",
+      "first_m": null,
+      "last_m": null,
+      "span_m": null,
+      "last_witness_m": null,
+      "last_face_index": null
+    },
+    "12": {
+      "status": "surface_encounter_envelope",
+      "first_m": 0.0020058541118769986,
+      "last_m": 0.04102555479374663,
+      "span_m": 0.039019700681869635,
+      "last_witness_m": [
+        0.6608125829847992,
+        0.7469981559659981,
+        -0.5539375175160715
+      ],
+      "last_face_index": 5351
+    },
+    "14": {
+      "status": "no_surface_intrusion",
+      "first_m": null,
+      "last_m": null,
+      "span_m": null,
+      "last_witness_m": null,
+      "last_face_index": null
+    }
+  },
+  "scope": "Axial range of surface encounters for the registered swept cylinder. The envelope may contain gaps and does not measure force, volume or service output."
+}

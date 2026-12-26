@@ -3473,3 +3473,7 @@ commissioning of the changed sections remains unassessed.
 ### Independent target record
 
 [The transfer record](cap-plunger-transfer.md) retains the authored target, policy abstentions and null dynamic outcome.
+
+### Synthetic support-shell labels
+
+[The curriculum record](cap-plunger-curriculum.md) retains 18 training labels, model provenance and the reused query outcome.
