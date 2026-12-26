@@ -46,9 +46,11 @@ def section_values(mesh,center,y):
     return values if all(v is not None for v in values) else None
 
 
-def compare(blob):
-    original=(ROOT/SOURCE).read_bytes()
-    if hashlib.sha256(original).hexdigest()!=PINS[SOURCE]:
+def compare(blob, source_name=SOURCE):
+    if source_name not in PINS:
+        raise ValueError("Unknown reference")
+    original=(ROOT/source_name).read_bytes()
+    if hashlib.sha256(original).hexdigest()!=PINS[source_name]:
         raise ValueError("Changed reference")
     source,candidate=load(original),load(blob)
     names=sorted(n for n in source.graph.nodes_geometry if n.startswith("bushing-"))
@@ -73,12 +75,12 @@ def compare(blob):
                                 fit_decision_changed=(before>0)!=(after>0)))
         rows.append(dict(node=name,status="measured",samples=samples))
     known=[s for r in rows for s in r["samples"]]
-    return dict(schema="daedalus.complex_bore_return.v1",source_sha256=PINS[SOURCE],
+    return dict(schema="daedalus.complex_bore_return.v1",source_sha256=PINS[source_name],
                 candidate_sha256=hashlib.sha256(blob).hexdigest(),
                 unresolved_nodes=[r["node"] for r in rows if r["status"]!="measured"],
                 changed_decisions=sum(s["fit_decision_changed"] for s in known),
                 maximum_absolute_delta_um=max((abs(s["delta_um"]) for s in known),default=None),
-                rows=rows,scope="Fixed 002 source axes and mid-plane rigid-circle margins at "
+                rows=rows,scope="Fixed source axes and mid-plane rigid-circle margins at "
                     "sampled offsets and headings. Missing or open sections are unresolved. "
                     "No full-depth fit, contact or service provenance is established.")
 

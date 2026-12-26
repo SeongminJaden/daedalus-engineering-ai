@@ -23153,3 +23153,18 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Depth control](complex-bore-depth-control-v1.json) finds 32 changed sampled fit decisions in a synthetic taper despite a nearly unchanged middle plane. No WEB output was measured.
 - [APP pair plan](app-workcell-pair-plan-v1.json) requires a measured baseline and matched settings before considering the high-detail source. It authorizes no run.
 - Seven focused tests passed. Guide unchanged, organizer search empty and WEB signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+## 2026-12-26 KST — Independent reed-switch comparator and paired return review
+
+- [Paired design](reed-switch-paired-design.md) verifies the 4.0 mm arm's own
+  loaded release. Its first simulated mark passes at 0.272 mm, 91.728 kPa and
+  3.817 N·m. The second request is excluded at 1.160 mm from training.
+  Both complete routes remain unknown. Report SHA-256
+  `582f683c6d18dafe71e0cba00ba5b58fa196e0c61ac40db878c14178dcd07adc`.
+- [APP pair review](app-workcell-pair-review-control-v1.json) verifies the
+  local identity controls for both sources, with zero changed mid-plane
+  decisions and no unresolved nodes. Matched receipts and output hashes
+  are required for supplied returns. No APP or cloud run occurred.
+- Guide unchanged, organizer search empty and WEB signed out. No upload,
+  debit or cloud action occurred. Live balance and APP approval remain
+  unverified.

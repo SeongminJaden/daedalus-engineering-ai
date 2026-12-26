@@ -2232,3 +2232,17 @@ all external requirements before any run.
 .venv/bin/python -m scripts.plan_app_workcell_pair
 .venv/bin/python -m scripts.plan_app_workcell_pair PRIVATE_RECEIPTS.json
 ```
+
+## Paired return review
+
+The [local identity control](app-workcell-pair-review-control-v1.json)
+compares each supplied workcell against its own source. Both identity
+controls have zero changed mid-plane decisions and no unresolved nodes.
+The review requires two completed manual receipts with matched build and
+settings and checks each local output hash. Receipt claims are not
+independently authenticated. This is a local control, with no APP run,
+GPU measurement, or cloud charge.
+
+```sh
+.venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb
+```

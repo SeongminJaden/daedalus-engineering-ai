@@ -1,0 +1,48 @@
+"""Review two manually supplied APP returns against their pinned source meshes."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+from scripts.compare_complex_bore_return import compare
+from scripts.plan_app_workcell_pair import CASES, plan
+
+
+def review(receipts, outputs):
+    validation = plan(receipts)
+    if any(validation["declared_status"][name] != "completed" for name in CASES):
+        raise ValueError("Two completed manual receipts are required")
+    if set(outputs) != set(CASES):
+        raise ValueError("One local output per source is required")
+    by_source = {row["file"]: row for row in receipts}
+    for name in CASES:
+        if hashlib.sha256(outputs[name]).hexdigest() != by_source[name]["output_sha256"]:
+            raise ValueError("Output does not match its receipt")
+    cases = []
+    for name in CASES:
+        result = compare(outputs[name], name)
+        cases.append(dict(file=name, source_sha256=result["source_sha256"],
+                          output_sha256=result["candidate_sha256"],
+                          run_id=by_source[name]["run_id"],
+                          unresolved_nodes=result["unresolved_nodes"],
+                          changed_decisions=result["changed_decisions"],
+                          maximum_absolute_delta_um=result["maximum_absolute_delta_um"]))
+    return dict(schema="daedalus.app_workcell_pair_review.v1",
+                build=by_source[CASES[0]]["build"],
+                settings_sha256=by_source[CASES[0]]["settings_sha256"],
+                cases=cases, service_provenance_verified=False,
+                scope="Local comparison of supplied returns to each source at sampled mid-plane "
+                      "pin offsets. Receipt claims are not independently authenticated. "
+                      "No full-depth fit, GPU performance or causal effect is established.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("receipts", type=Path)
+    parser.add_argument("baseline", type=Path)
+    parser.add_argument("high_detail", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(review(json.loads(args.receipts.read_text()),
+                            dict(zip(CASES, (args.baseline.read_bytes(),
+                                             args.high_detail.read_bytes()), strict=True))),
+                     indent=2, allow_nan=False))

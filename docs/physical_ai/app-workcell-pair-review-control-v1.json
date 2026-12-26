@@ -1,0 +1,28 @@
+{
+  "schema": "daedalus.app_workcell_pair_review.v1",
+  "build": "synthetic-identity",
+  "settings_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "cases": [
+    {
+      "file": "complex-workcell-001.glb",
+      "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "output_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "run_id": "local-identity-0",
+      "unresolved_nodes": [],
+      "changed_decisions": 0,
+      "maximum_absolute_delta_um": 0.0
+    },
+    {
+      "file": "complex-workcell-002.glb",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "output_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "run_id": "local-identity-1",
+      "unresolved_nodes": [],
+      "changed_decisions": 0,
+      "maximum_absolute_delta_um": 0.0
+    }
+  ],
+  "service_provenance_verified": false,
+  "scope": "Local comparison of supplied returns to each source at sampled mid-plane pin offsets. Receipt claims are not independently authenticated. No full-depth fit, GPU performance or causal effect is established.",
+  "synthetic_control": true
+}

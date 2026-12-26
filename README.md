@@ -3081,3 +3081,7 @@ The [versioned dataset](docs/physical_ai/equivariant-wall-dataset.md) exposes se
 ### Budget-conditioned wall selection
 
 The [budget consumer](docs/physical_ai/wall-budget-consumer.md) changes the selected wall under explicit caps and ranking objectives, while preserving failed and missing evidence.
+
+### Paired reed-switch design
+
+The [independent 4.0 mm comparator](docs/physical_ai/reed-switch-paired-design.md) passes the first simulated mark. Both designs remain unassessed on the complete route after the fixed exclusion gate.
