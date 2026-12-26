@@ -1414,3 +1414,7 @@ The [phase control](web-channel-phase-control-v1.json) delays the second pin's i
 ### Step interpolation
 
 The [STEP control](web-channel-step-control-v1.json) preserves both translation channels but changes one sampler from LINEAR to STEP. The return audit marks motion unresolved. Analytic midpoint error reaches 15 mm at the sampled times. This synthetic control tests interpolation compatibility and contains no WEB output.
+
+### Continuous pin separation bound
+
+The [swept bounds](web-pin-swept-bounds-v1.json) give a 38.0 mm minimum AABB distance between the two translating pins over the full registered linear clip. The distance is a conservative lower bound on pin surface separation. A zero bound would be inconclusive. Static obstacles and rotation remain unassessed. The implementation checks interval breakpoints and quadratic minima, including interior overlap.

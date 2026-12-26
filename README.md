@@ -2871,3 +2871,7 @@ The [paired replay](docs/physical_ai/raised-triangle-16.md) completes the reused
 ### Loaded fixture replay
 
 The [150 g comparison](docs/physical_ai/raised-triangle-loaded.md) carries each gauge from its own loaded release through the 16-tick route. Both pass in simulation, with the 3.5 mm wall reaching 98.588 kPa against a 100 kPa stress screen. This is a reused development task.
+
+### Gauge selection across payloads
+
+The [two-load decision](docs/physical_ai/raised-triangle-payload-choice.md) scores each gauge at 125 g and 150 g. A 95 kPa stress cap changes the minimum-mass choice from 3.5 to 4 mm. The combined mass and stress caps leave no feasible design. These decisions reuse the simulated development route.

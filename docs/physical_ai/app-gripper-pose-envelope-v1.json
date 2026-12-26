@@ -1,0 +1,27 @@
+{
+  "schema": "daedalus.app_gripper_pose_envelope.v1",
+  "source_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+  "limits": {
+    "-1": {
+      "yaw": {
+        "passing_deg": 0.05728403539978899,
+        "failing_deg": 0.057284035414340906
+      },
+      "pitch": {
+        "passing_deg": 14.794828646190581,
+        "failing_deg": 14.79482864640886
+      }
+    },
+    "1": {
+      "yaw": {
+        "passing_deg": 0.05728403539978899,
+        "failing_deg": 0.057284035414340906
+      },
+      "pitch": {
+        "passing_deg": 14.794828646190581,
+        "failing_deg": 14.79482864640886
+      }
+    }
+  },
+  "scope": "Independent single-axis rigid slab screens at sampled jaw planes. First sampled failure on 17 points per direction is refined after a local monotonicity check. No continuous guarantee. Combined rotations, finite ends, contact and APP results are unassessed."
+}

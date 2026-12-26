@@ -22768,3 +22768,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Official guides were reviewed and the refreshed organizer search
   returned no matches. Live jobs, balance and APP approval remain
   unverified. No login, upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Robust gauge choice and local beta envelopes
+
+- The [two-load gauge decision](raised-triangle-payload-choice.md) scores
+  both 125 g and 150 g traces. At a 95 kPa stress cap the choice shifts
+  from 3.5 mm on nominal load to 4 mm across both loads. The combined
+  mass and stress cap admits neither. Six contexts reuse twelve simulated
+  marks. Archive SHA-256 `1c3e09579ef1074078c7e3140601d8c4382743f35305e42e03a0f3db00a1f26c`.
+- The [WEB swept AABB bound](web-pin-swept-bounds-v1.json) is 38 mm
+  between the two translating pins across the clip. It excludes static
+  obstacles and rotations.
+- The [APP pose envelope](app-gripper-pose-envelope-v1.json) brackets
+  independent yaw and pitch screen crossings near 0.0573° and 14.795°.
+  It uses sampled sections and does not establish a combined pose envelope.
+- Official guides were reviewed and the refreshed organizer mail search
+  returned no matches. Live jobs, balance and APP approval remain
+  unverified. No login, upload, debit, cloud action or APP run occurred.

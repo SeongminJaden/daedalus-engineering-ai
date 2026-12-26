@@ -27,3 +27,7 @@ The [yaw control](app-gripper-yaw-control-v1.json) screens a 38.5 mm rigid workp
 ### Workpiece pitch
 
 The [pitch control](app-gripper-pitch-control-v1.json) screens a 12 mm rigid slab at sampled jaw sections. Minimum projected height overlap falls from 12 mm centered to 1.814 mm at ±15°, below the 2 mm screen. Finite ends and contact mechanics remain unassessed. No APP result is implied.
+
+### Single-axis pose limits
+
+The [pose envelope](app-gripper-pose-envelope-v1.json) brackets the first sampled failure for each sign of yaw and pitch. For this rigid slab model the 0.2 mm insertion margin crosses near 0.0573° yaw and the 2 mm height overlap crosses near 14.795° pitch. The calculation checks a coarse grid before refining the crossing. Combined rotations and continuous geometric clearance remain unassessed.

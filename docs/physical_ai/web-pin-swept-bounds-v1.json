@@ -1,0 +1,36 @@
+{
+  "schema": "daedalus.web_pin_swept_bounds.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "pins": [
+    "pin-00-0",
+    "pin-01-0"
+  ],
+  "intervals": [
+    {
+      "start_s": 0.0,
+      "end_s": 0.25,
+      "lower_bound_mm": 37.99999970942736,
+      "witness_s": 0.0
+    },
+    {
+      "start_s": 0.25,
+      "end_s": 0.5,
+      "lower_bound_mm": 37.99999970942736,
+      "witness_s": 0.399999795109029
+    },
+    {
+      "start_s": 0.5,
+      "end_s": 0.75,
+      "lower_bound_mm": 37.99999970942736,
+      "witness_s": 0.5
+    },
+    {
+      "start_s": 0.75,
+      "end_s": 1.0,
+      "lower_bound_mm": 37.99999970942736,
+      "witness_s": 0.899999795109029
+    }
+  ],
+  "minimum_lower_bound_mm": 37.99999970942736,
+  "scope": "Continuous AABB lower bound for the two linearly translating pins only. Positive bounds exclude pin-to-pin surface contact in this model. Zero is inconclusive. Static obstacles, rotation and service output are unassessed."
+}
