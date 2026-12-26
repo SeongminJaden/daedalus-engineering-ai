@@ -23778,3 +23778,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The dataset](indicator-tolerance-dataset.md) exports three observed and three missing wall samples in one synthetic evaluation group. The decision is reproducible from the export.
 - [The full-depth tilted gauge](complex-workcell-tilted-gauge.md) finds 36 sign reversals per azimuth at 0.05° for 12-bit rounding. The 14-bit controls preserve the sampled signs.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Independent target and gauge entry
+
+- [The cap-plunger target](cap-plunger-transfer.md) passes separation checks, but both frozen policies abstain. No task dynamics are assessed.
+- [The gauge sweep](complex-workcell-gauge-entry.md) locates first surface intrusion for the 12-bit control at 2.006 mm from the registered approach plane. Source and 14-bit controls have no intrusion.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

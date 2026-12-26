@@ -2286,3 +2286,7 @@ obtained and no category grants automatic approval.
 ### Full-depth tilted gauge
 
 [The local audit](complex-workcell-tilted-gauge.md) finds 36 sign reversals per azimuth at 0.05° for 12-bit rounding. No service result is claimed.
+
+### Gauge entry witness
+
+[The local sweep](complex-workcell-gauge-entry.md) locates first surface intrusion on one preselected bushing in the 12-bit control.

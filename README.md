@@ -3368,3 +3368,7 @@ intervals do not bound the changed-plant simulations.
 ### Paired design dataset and tilted gauge
 
 [The dataset export](docs/physical_ai/indicator-tolerance-dataset.md) preserves observed and missing design samples. [The tilted gauge](docs/physical_ai/complex-workcell-tilted-gauge.md) measures full-depth radial surface clearance.
+
+### Independent target and gauge entry
+
+[The cap-plunger transfer](docs/physical_ai/cap-plunger-transfer.md) records a frozen-policy abstention on a new target. [The gauge sweep](docs/physical_ai/complex-workcell-gauge-entry.md) locates the first surface intrusion in a synthetic 12-bit control.

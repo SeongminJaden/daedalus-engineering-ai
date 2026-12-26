@@ -2602,3 +2602,7 @@ obtained and no category grants automatic approval.
 ### Local tilted gauge control
 
 [The local audit](complex-workcell-tilted-gauge.md) measures radial surface clearance. No APP execution is established.
+
+### Local gauge entry witness
+
+[The sweep](complex-workcell-gauge-entry.md) records a geometric intrusion point. No APP execution is established.

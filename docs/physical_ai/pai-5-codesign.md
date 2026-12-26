@@ -1855,3 +1855,7 @@ commissioning of the changed sections remains unassessed.
 ### Paired design dataset
 
 [The export](indicator-tolerance-dataset.md) reconstructs the registered decision from trace-linked design and evaluation rows.
+
+### Independent target transfer
+
+[The cap-plunger target](cap-plunger-transfer.md) falls outside frozen policy support. No dynamic result is claimed.

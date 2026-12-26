@@ -3469,3 +3469,7 @@ commissioning of the changed sections remains unassessed.
 ### Paired design and evaluation export
 
 [The versioned dataset](indicator-tolerance-dataset.md) contains three observed and three missing wall samples. Budget contexts share one synthetic task group.
+
+### Independent target record
+
+[The transfer record](cap-plunger-transfer.md) retains the authored target, policy abstentions and null dynamic outcome.

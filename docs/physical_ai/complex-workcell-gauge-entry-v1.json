@@ -1,0 +1,49 @@
+{
+  "schema": "daedalus.workcell_gauge_entry.v1",
+  "reference_sha256": "b6b320e9875809cf8fc0dbaad762cc461fe56525fe9c7cd5b63fbe6a3e85e3c1",
+  "node": "bushing-2-2",
+  "tilt_deg": 0.05,
+  "azimuth_deg": 0,
+  "radius_m": 0.00998,
+  "origin_m": [
+    0.6700000166893005,
+    0.7664999961853027,
+    -0.550000011920929
+  ],
+  "axis": [
+    0.0008726645152351496,
+    0.9999996192282494,
+    0.0
+  ],
+  "start_coordinate_m": -0.021515704452811802,
+  "hashes": {
+    "source": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "12": "33bc7c5489bb4500e2bb29e5b10ea01d6d3438af4654b434c5c84d75967b6137",
+    "14": "a84023d185b47f32ee60dcf6f30b23c100b379afff1b48cc0e4390b8ff88ccd1"
+  },
+  "results": {
+    "source": {
+      "status": "no_surface_intrusion",
+      "depth_m": null,
+      "witness_m": null,
+      "face_index": null
+    },
+    "12": {
+      "status": "surface_intrusion",
+      "depth_m": 0.0020058541118769986,
+      "witness_m": [
+        0.6791874503938018,
+        0.7860018364046074,
+        -0.5539375175160715
+      ],
+      "face_index": 787
+    },
+    "14": {
+      "status": "no_surface_intrusion",
+      "depth_m": null,
+      "witness_m": null,
+      "face_index": null
+    }
+  },
+  "scope": "Swept solid cylinder from a common approach plane to first surface intrusion. One preselected bushing and orientation. No contact forces or service result."
+}

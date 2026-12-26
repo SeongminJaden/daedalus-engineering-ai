@@ -6621,3 +6621,7 @@ commissioning of the changed sections remains unassessed.
 ### Paired design dataset
 
 [The exporter](indicator-tolerance-dataset.md) retains design inputs, observed outcomes and missing samples in one evaluation group.
+
+### Independent cap-plunger target
+
+[The frozen transfer](cap-plunger-transfer.md) abstains on one new target from the 3.60 mm loaded release. Dynamic feasibility remains unknown.
