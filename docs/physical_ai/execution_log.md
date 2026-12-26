@@ -22878,3 +22878,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [WEB bank study](web-bushing-bank-v1.json) screens 36 bores for each bounded candidate. Clustering 12 bushings saves 68,300 bytes relative to the source. Bank-wide camera and animated clearance remain unassessed.
 - The [APP pose screen](app-stereo-gripper-pose-v1.json) uses nine jointly visible top landmarks. Shared half-pixel offsets yield up to 1.016 mm center error and 0.0404° rotation error in the synthetic rigid fit.
 - Official guides were reviewed and the refreshed organizer search returned no matches. The WEB session remains expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Independent commissioning and bank-wide checks
+
+- [Independent commissioning](stepped-thin-commission.md) blocks the 3.9 mm arm before the task. The 0.5 s hold misses the joint release limit at 0.016692 versus 0.005 rad. The previous common-start pass does not establish independent readiness. Archive SHA-256 `1012d55c8ec8e18f45ea5ca956ce53be259938567dac6809b8a617d5654460f5`.
+- The [bank camera audit](web-bushing-bank-camera-v1.json) finds zero lost visible rays across 12 modified bushings. The [refined sweep](web-bushing-bank-sweep-v1.json) gives a 0.125 mm conservative pin-to-static-surface lower bound. It does not cover containment or other moving pairs.
+- The [APP visibility control](app-stereo-gripper-visibility-controls-v1.json) loses three of nine top landmarks with a 20 mm jaw lift. All other face landmarks remain unavailable in the selected camera arrangement.
+- Official guides were reviewed and the refreshed organizer search returned no matches. The WEB session remains expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

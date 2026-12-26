@@ -9,6 +9,7 @@ import trimesh
 from scripts import audit_app_selected_gripper as gripper
 from scripts import screen_app_stereo_baselines as stereo
 from scripts.check_complex_workcell_motion_visibility import first_hit
+from scripts.prepare_animated_slide import encode, parse
 
 RESOLUTION = (2560, 1440)
 BASELINE = .5
@@ -54,8 +55,8 @@ def classify(point, eye, blockers, workpiece):
     return "visible"
 
 
-def audit():
-    blob = gripper.reference()
+def audit(blob=None):
+    blob = gripper.reference() if blob is None else blob
     blockers, workpiece = geometry(blob)
     cams = stereo.resized_cameras(BASELINE, RESOLUTION)
     eyes = [-np.asarray(c["R"]).T @ np.asarray(c["t"]) for c in cams]
@@ -78,5 +79,20 @@ def audit():
                       "Visibility is necessary for correspondence, not a detector or APP result.")
 
 
+def lifted_jaw(blob):
+    doc, binary = parse(blob)
+    node, = [n for n in doc["nodes"] if n.get("name") == "jaw-left"]
+    if "matrix" not in node or any(k in node for k in ("translation", "rotation", "scale")):
+        raise ValueError("Unexpected jaw transform")
+    node["matrix"][14] += .02
+    return encode(doc, binary)
+
+
+def controls():
+    source = gripper.reference()
+    return dict(schema="daedalus.app_stereo_visibility_controls.v1",
+                selected=audit(source), lifted_jaw=audit(lifted_jaw(source)))
+
+
 if __name__ == "__main__":
-    print(json.dumps(audit(), indent=2, allow_nan=False))
+    print(json.dumps(controls(), indent=2, allow_nan=False))

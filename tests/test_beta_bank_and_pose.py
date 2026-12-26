@@ -62,3 +62,21 @@ def test_bank_preserves_unrelated_scene_payloads():
             assert {k: v for k, v in x.items() if k != "bufferView"} == {
                 k: v for k, v in y.items() if k != "bufferView"}
             assert payload(a, ab, x) == payload(b, bb, y)
+
+
+def test_bank_local_checks_bind_exact_candidate():
+    report = json.loads((BASE / "web-bushing-bank-v1.json").read_text())
+    candidate = report["options"][-1]["sha256"]
+    checks = bank.local_checks(candidate, report["source_sha256"])
+    assert checks["lost_visible_rays"] == 0
+    assert checks["minimum_swept_lower_bound_mm"] > 0
+    with pytest.raises(ValueError):
+        bank.local_checks("wrong", report["source_sha256"])
+
+
+def test_lifted_jaw_loses_stereo_landmarks():
+    from scripts import audit_app_stereo_gripper_visibility as visibility
+    result = visibility.controls()
+    assert result == json.loads((BASE / "app-stereo-gripper-visibility-controls-v1.json").read_text())
+    assert result["selected"]["counts"]["top"]["all_three_visible"] == 9
+    assert result["lifted_jaw"]["counts"]["top"]["all_three_visible"] == 6

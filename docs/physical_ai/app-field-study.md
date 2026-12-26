@@ -2018,3 +2018,12 @@ The [visibility screen](app-stereo-gripper-visibility-v1.json) finds 9 top landm
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_gripper_pose
 ```
+
+
+### Stereo visibility control
+
+The [lifted-jaw control](app-stereo-gripper-visibility-controls-v1.json) reduces jointly visible top landmarks from nine to six when the left jaw rises 20 mm. Side and bottom landmarks remain unavailable to the three-view fit. This synthetic occlusion test does not measure camera detection or APP output.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_stereo_gripper_visibility
+```

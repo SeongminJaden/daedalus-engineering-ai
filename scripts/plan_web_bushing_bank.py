@@ -1,6 +1,7 @@
 """Screen bounded multi-bushing compression on the synthetic workcell."""
 import argparse
 import io
+import hashlib
 import json
 from pathlib import Path
 
@@ -90,6 +91,35 @@ def audit():
                       "Camera performance for the bank, animated clearance and WEB execution remain unassessed.")
 
 
+def local_checks(candidate_sha256, source_sha256):
+    root = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    reports = {}
+    for label, filename in (("camera", "web-bushing-bank-camera-v1.json"),
+                            ("sweep", "web-bushing-bank-sweep-v1.json")):
+        raw = (root / filename).read_bytes()
+        report = json.loads(raw)
+        if (report["candidate_sha256"] != candidate_sha256
+                or report["source_sha256"] != source_sha256):
+            raise ValueError(f"{label} report identity mismatch")
+        reports[label] = (report, hashlib.sha256(raw).hexdigest())
+    camera, camera_sha = reports["camera"]
+    sweep, sweep_sha = reports["sweep"]
+    expected = {(name, view) for name in NAMES[:12] for view in ("axial", "oblique", "reverse")}
+    rows = camera["rows"]
+    if len(rows) != len(expected) or {(r["node"], r["view"]) for r in rows} != expected:
+        raise ValueError("Incomplete camera roster")
+    lost = sum(n for r in rows for k, n in r["transitions"].items()
+               if k.startswith("visible_to_") and k != "visible_to_visible")
+    depths = [r["max_paired_visible_depth_error_mm"] for r in rows
+              if r["max_paired_visible_depth_error_mm"] is not None]
+    fine = sweep["refinements"][-1]
+    if lost or not depths or max(depths) > .5 or fine["subdivisions"] != 8 or fine["minimum_lower_bound_mm"] <= 0:
+        raise ValueError("Local camera or sweep screen failed")
+    return dict(camera_report_sha256=camera_sha, sweep_report_sha256=sweep_sha,
+                lost_visible_rays=lost, max_visible_depth_error_mm=max(depths),
+                minimum_swept_lower_bound_mm=fine["minimum_lower_bound_mm"])
+
+
 def export_selected(directory):
     decision = audit()
     count = decision["selected_count"]
@@ -100,6 +130,7 @@ def export_selected(directory):
     blob = build(source, count)
     if choose.export.spacing.digest(blob) != row["sha256"]:
         raise ValueError("Selected bank changed")
+    checks = local_checks(row["sha256"], decision["source_sha256"])
     directory = Path(directory)
     glb, manifest = directory / "bushing-bank.glb", directory / "bank-manifest.json"
     if glb.exists() or manifest.exists():
@@ -109,7 +140,7 @@ def export_selected(directory):
         f.write(blob)
     record = dict(source_sha256=decision["source_sha256"], selected_count=count,
                   selected_sha256=row["sha256"], selected_nodes=row["selected_nodes"],
-                  camera_validated=False, service_result=None, credit_quote=None)
+                  local_checks=checks, service_result=None, credit_quote=None)
     with manifest.open("x") as f:
         json.dump(record, f, indent=2)
         f.write("\n")

@@ -1479,3 +1479,15 @@ The [bank study](web-bushing-bank-v1.json) compares 1, 4 and 12 clustered bushin
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plan_web_bushing_bank --output-dir artifacts/beta/bushing-bank-001
 ```
+
+
+### Multi-bushing camera and motion checks
+
+The [bank camera screen](web-bushing-bank-camera-v1.json) covers 12 modified bushings at three static views. No visible rays are lost and maximum paired visible depth error is 0.093 mm. The [motion bound](web-bushing-bank-sweep-v1.json) refines two linear pin paths against static surfaces. At eight subdivisions per keyframe interval the conservative minimum is 0.125 mm. Coarser bounds are inconclusive. Solid containment and other moving pairs remain unassessed.
+
+The [bank exporter](../../scripts/plan_web_bushing_bank.py) binds these local reports to the exact candidate hash. Live service results and quotes remain unknown.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bushing_bank_camera
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.bound_web_bushing_bank_motion
+```

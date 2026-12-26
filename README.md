@@ -2912,3 +2912,8 @@ The [sampled wall tolerance screen](docs/physical_ai/stepped-wall-tolerance.md) 
 ### Closed-loop thin-wall control
 
 The [changed-plant replay](docs/physical_ai/stepped-thin-plant.md) tests a 3.9 mm plant with the nominal 4 mm controller on the governing 150 g mark. Tracking changes from 0.287 to 0.436 mm and stress from 87.548 to 89.054 kPa. Both pass without clipping. The common nominal start leaves independent commissioning unassessed.
+
+
+### Independent thin-wall commissioning
+
+The [3.9 mm commissioning replay](docs/physical_ai/stepped-thin-commission.md) starts from folded rest at 150 g with the nominal 4 mm controller. The movement passes, but the hold ends with 0.016692 rad joint error against a 0.005 rad release limit. The approach and stepped mark are blocked. The earlier common-start result remains conditional.

@@ -1,0 +1,33 @@
+{
+  "schema": "daedalus.web_bushing_bank_sweep.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "candidate_sha256": "0e3a7118b2d5f660a1ae3fdad76e660f7c380c87dc0ab7859da41b0946a2f4c0",
+  "minimum_sampled_gap_mm": 1.9999999050050974,
+  "refinements": [
+    {
+      "subdivisions": 1,
+      "pose_count": 5,
+      "minimum_lower_bound_mm": 0.0,
+      "inconclusive_intervals": 4
+    },
+    {
+      "subdivisions": 2,
+      "pose_count": 9,
+      "minimum_lower_bound_mm": 0.0,
+      "inconclusive_intervals": 8
+    },
+    {
+      "subdivisions": 4,
+      "pose_count": 17,
+      "minimum_lower_bound_mm": 0.0,
+      "inconclusive_intervals": 16
+    },
+    {
+      "subdivisions": 8,
+      "pose_count": 33,
+      "minimum_lower_bound_mm": 0.12499894691461325,
+      "inconclusive_intervals": 0
+    }
+  ],
+  "scope": "Conservative surface-distance bounds for the two registered linear pin translations against static triangles. No solid containment, other moving pairs, physical contact or WEB execution is established."
+}
