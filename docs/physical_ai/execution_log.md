@@ -23487,3 +23487,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Section replay](light-guide-midgauge-entry.md) passes the simulated entry budget at 91.160 kPa with a transferred release. Independent commissioning and the witness remain unassessed.
 - WEB session expired, organizer search empty and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Independent light-guide release and local beta checks
+
+- [Own-release replay](light-guide-own-release.md) passes the simulated entry at 91.160112 kPa. The witness remains unassessed.
+- [Directed delay screen](web-transition-delay-screen.md) preserves unresolved frozen controls. [APP input binding](app-workcell-byte-binding.md) checks local source and settings bytes.
+- WEB session expired, organizer search empty and both guides reviewed. APP approval and live balance remain unverified. No upload, debit, cloud action or APP run occurred.

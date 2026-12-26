@@ -3161,3 +3161,7 @@ The [light-guide entry replay](docs/physical_ai/light-guide-entry-replay.md) rec
 ### Revised light-guide forearm
 
 The [3.6 mm section replay](docs/physical_ai/light-guide-midgauge-entry.md) passes the simulated entry budget from the donor release. Independent commissioning and the witness remain unassessed.
+
+### Light-guide independent release
+
+The [own-release replay](docs/physical_ai/light-guide-own-release.md) passes the simulated entry from the revised arm’s independently commissioned release. The witness and hardware remain unassessed.

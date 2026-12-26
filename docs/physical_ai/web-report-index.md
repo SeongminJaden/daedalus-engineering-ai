@@ -2094,3 +2094,7 @@ No new service job or issue is recorded.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_workcell_transition_return PRIVATE_RECEIPT.json RETURN.glb
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_app_transition_return BUNDLE.json MOTION.json CLOUD.json RETURN.glb --plan-as-of 2026-12-26T12:00:00+09:00
 ```
+
+### Directed delay screening
+
+The [local delay screen](web-transition-delay-screen.md) retains unresolved frozen controls and applies a directional delay cap to archived synthetic crossing intervals. No new WEB run was submitted.

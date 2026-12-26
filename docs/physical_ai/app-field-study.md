@@ -2417,3 +2417,7 @@ is synthetic. Neither receipt declarations nor the local control establish
 APP execution, GPU time, billing or authorization.
 
 [APP motion return review](app-motion-return.md) binds declared closed-session evidence to a motion receipt without authorizing spending or authenticating the service.
+
+### Local workcell input binding
+
+The [byte-binding check](app-workcell-byte-binding.md) verifies pinned local GLBs and binds paired manual receipts to the exact settings bytes and build. It does not establish host eligibility, live pricing or an APP result.
