@@ -3141,3 +3141,5 @@ The [key-tray payload step](docs/physical_ai/key-tray-payload-step.md) tests a 2
 The [loaded retiming study](docs/physical_ai/key-tray-payload-retime.md) finds separate torque and stress failures at 225 g despite improved final tracking.
 
 The [midwall candidate](docs/physical_ai/key-tray-midwall-payload.md) is independently commissioned at 200 g and fails both selection limits at 225 g.
+
+The [payload decision screen](docs/physical_ai/key-tray-payload-decision.md) selects an observed 200 g option and abstains for the 225 g and paired-load requirements.

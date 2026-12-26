@@ -1971,3 +1971,19 @@ pin rotations are rejected and missing correspondence remains unresolved.
 .venv/bin/python -m scripts.compare_workcell_camera_exposure
 .venv/bin/python -m scripts.compare_workcell_camera_exposure RETURN.glb
 ```
+
+### Moving-pin relative separation
+
+The [bounded separation control](complex-workcell-pin-separation-v1.json)
+computes the continuous minimum distance between translated source AABBs.
+Both the animated and frozen controls have a 38.000 mm minimum gap.
+The frozen control nevertheless differs by 30.000 mm in relative pin
+translation at 0.25 s. The minimum gap alone misses that coordination
+error. A positive AABB gap lower-bounds separation of the source shapes.
+Overlapping boxes do not establish contact. Returned geometry, other
+obstacles and service provenance require separate checks.
+
+```sh
+.venv/bin/python -m scripts.screen_workcell_pin_separation
+.venv/bin/python -m scripts.screen_workcell_pin_separation RETURN.glb
+```

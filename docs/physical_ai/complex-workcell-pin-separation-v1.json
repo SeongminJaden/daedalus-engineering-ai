@@ -1,0 +1,45 @@
+{
+  "schema": "daedalus.workcell_pin_separation_controls.v1",
+  "identical": {
+    "schema": "daedalus.workcell_pin_separation.v1",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "candidate_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "pins": [
+      "pin-00-0",
+      "pin-01-0"
+    ],
+    "status": "bounded_model",
+    "source": {
+      "minimum_gap_mm": 37.99999970942736,
+      "time_s": 0.0
+    },
+    "candidate": {
+      "minimum_gap_mm": 37.99999970942736,
+      "time_s": 0.0
+    },
+    "max_relative_translation_error_mm": 0.0,
+    "worst_relative_time_s": 0.0,
+    "scope": "Continuous AABB separation for translated source boxes only. Positive gap is a lower bound on source-shape separation. Overlap is inconclusive. Candidate geometry, other obstacles, contact and service provenance are unverified."
+  },
+  "frozen": {
+    "schema": "daedalus.workcell_pin_separation.v1",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "pins": [
+      "pin-00-0",
+      "pin-01-0"
+    ],
+    "status": "bounded_model",
+    "source": {
+      "minimum_gap_mm": 37.99999970942736,
+      "time_s": 0.0
+    },
+    "candidate": {
+      "minimum_gap_mm": 37.99999970942736,
+      "time_s": 0.0
+    },
+    "max_relative_translation_error_mm": 29.999999329447746,
+    "worst_relative_time_s": 0.25,
+    "scope": "Continuous AABB separation for translated source boxes only. Positive gap is a lower bound on source-shape separation. Overlap is inconclusive. Candidate geometry, other obstacles, contact and service provenance are unverified."
+  }
+}

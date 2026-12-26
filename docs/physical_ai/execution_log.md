@@ -23423,3 +23423,14 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - WEB and desktop guides reviewed. Organizer search empty, WEB session
   expired, APP approval and live balance unverified. No upload, debit,
   cloud action or APP run occurred.
+
+## 2026-12-26 KST — Payload decision and relative pin motion
+
+- [Payload decision](key-tray-payload-decision.md) selects 4.0 mm / 20 ticks
+  at 200 g and abstains for 225 g and paired-load requirements.
+- [Pin separation](complex-workcell-pin-separation-v1.json) shows the
+  frozen control retains the 38 mm minimum AABB gap while losing 30 mm
+  of relative motion. No contact or service outcome is established.
+- WEB and desktop guides reviewed. Organizer search empty, WEB session
+  expired, APP approval and live balance unverified. No upload, debit,
+  cloud action or APP run occurred.

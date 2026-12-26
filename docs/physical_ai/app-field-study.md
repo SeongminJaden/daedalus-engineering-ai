@@ -2404,3 +2404,5 @@ is a local projection of the synthetic animated workcell. It does not
 establish APP playback, rendered blur or GPU performance.
 
 The [exposure comparison controls](complex-workcell-exposure-controls-v1.json) assess projected translation only. They establish no APP rendering or GPU result.
+
+The [pin separation control](complex-workcell-pin-separation-v1.json) measures source-relative translation only. It supplies no APP result.

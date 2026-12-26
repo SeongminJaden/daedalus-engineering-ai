@@ -1633,3 +1633,7 @@ The [32-tick replay](key-tray-payload-retime.md) separates torque and stress lim
 ### Midwall key-tray candidate
 
 The [midwall study](key-tray-midwall-payload.md) independently commissions a hypothetical 4.05 mm wall at 200 g. Its 225 g replay fails torque and stress limits.
+
+### Key-tray payload decision
+
+The [decision screen](key-tray-payload-decision.md) selects the lighter passing 200 g option and abstains for the 225 g and paired-load requirements. Unobserved commissioning remains unknown.
