@@ -2230,3 +2230,7 @@ the same minimum. No service result was obtained.
 [Local triage](gate-scene-triage.md) separates potential harmless remeshing
 from texture, hinge, geometry and motion failures. No service return was
 obtained and no category grants automatic approval.
+
+### Stationary obstruction screening
+
+[Local controls](gate-scene-obstructions.md) detect an added obstruction against the moving gate. The bounds warning does not establish mesh contact or a service result.

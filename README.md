@@ -3300,3 +3300,7 @@ It leaves changed-plant tracking and torque unassessed.
 [Three guide-rail replays](docs/physical_ai/guide-rail-wall-replay.md)
 compare changed wall thicknesses under a common initial state. The fixed-wrench
 intervals do not bound the changed-plant simulations.
+
+### Independent guide-rail commissioning
+
+[The thicker arm](docs/physical_ai/guide-rail-wall-commission.md) passes its own simulated commissioning and first mark. [The workcell screen](docs/physical_ai/gate-scene-obstructions.md) detects an added obstruction in sampled bounds.

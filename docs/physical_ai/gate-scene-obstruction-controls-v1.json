@@ -1,0 +1,109 @@
+{
+  "schema": "daedalus.gate_scene_obstruction_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.gate_scene_obstructions.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "samples": 201,
+    "margin_mm": 20.0,
+    "scope": "Sampled moving oriented bounds against stationary world AABBs. Zero distance indicates possible bounds overlap only. Mesh contact, penetration and continuous motion are unassessed.",
+    "stationary_bounds_comparison": {
+      "missing": [],
+      "added": [],
+      "moved_or_resized": [],
+      "tolerance_mm": 0.1
+    },
+    "status": "measured",
+    "stationary_nodes": 149,
+    "pairs": [
+      {
+        "moving": "transfer-gate",
+        "stationary": "transfer-deck",
+        "expected_contact": false,
+        "near_samples": 201,
+        "zero_samples": 0,
+        "minimum_mm": 10.0000012293458,
+        "minimum_time_s": 0.0
+      },
+      {
+        "moving": "transfer-gate",
+        "stationary": "transfer-pivot",
+        "expected_contact": true,
+        "near_samples": 201,
+        "zero_samples": 201,
+        "minimum_mm": 0.0,
+        "minimum_time_s": 0.0
+      },
+      {
+        "moving": "transfer-pallet",
+        "stationary": "transfer-deck",
+        "expected_contact": true,
+        "near_samples": 201,
+        "zero_samples": 201,
+        "minimum_mm": 0.0,
+        "minimum_time_s": 0.0
+      }
+    ],
+    "unexpected_pairs": 1,
+    "unexpected_zero_pairs": 0
+  },
+  "obstruction": {
+    "schema": "daedalus.gate_scene_obstructions.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "2cc16066e4628a3a7a615799ffdae7617008dcbe250fd9e90f8f9d8a5169830d",
+    "samples": 201,
+    "margin_mm": 20.0,
+    "scope": "Sampled moving oriented bounds against stationary world AABBs. Zero distance indicates possible bounds overlap only. Mesh contact, penetration and continuous motion are unassessed.",
+    "stationary_bounds_comparison": {
+      "missing": [],
+      "added": [
+        "synthetic-obstruction"
+      ],
+      "moved_or_resized": [],
+      "tolerance_mm": 0.1
+    },
+    "status": "measured",
+    "stationary_nodes": 150,
+    "pairs": [
+      {
+        "moving": "transfer-gate",
+        "stationary": "synthetic-obstruction",
+        "expected_contact": false,
+        "near_samples": 149,
+        "zero_samples": 134,
+        "minimum_mm": 0.0,
+        "minimum_time_s": 0.165
+      },
+      {
+        "moving": "transfer-gate",
+        "stationary": "transfer-deck",
+        "expected_contact": false,
+        "near_samples": 201,
+        "zero_samples": 0,
+        "minimum_mm": 10.0000012293458,
+        "minimum_time_s": 0.0
+      },
+      {
+        "moving": "transfer-gate",
+        "stationary": "transfer-pivot",
+        "expected_contact": true,
+        "near_samples": 201,
+        "zero_samples": 201,
+        "minimum_mm": 0.0,
+        "minimum_time_s": 0.0
+      },
+      {
+        "moving": "transfer-pallet",
+        "stationary": "transfer-deck",
+        "expected_contact": true,
+        "near_samples": 201,
+        "zero_samples": 201,
+        "minimum_mm": 0.0,
+        "minimum_time_s": 0.0
+      }
+    ],
+    "unexpected_pairs": 2,
+    "unexpected_zero_pairs": 1
+  }
+}

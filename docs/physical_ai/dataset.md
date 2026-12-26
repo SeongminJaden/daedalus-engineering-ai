@@ -3413,3 +3413,7 @@ bounds at fixed archived wrenches. Changed-plant dynamics remain unassessed.
 [The replay](guide-rail-wall-replay.md) recomputes the plant and controller
 for three wall thicknesses from the nominal achieved state. Independent
 commissioning of the changed sections remains unassessed.
+
+### Commissioned guide-rail release
+
+[The commissioning archive](guide-rail-wall-commission.md) retains the changed arm’s achieved state and first-mark trace alongside matched controls. These are simulated outcomes.
