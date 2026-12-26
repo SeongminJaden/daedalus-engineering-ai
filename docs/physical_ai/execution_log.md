@@ -23139,3 +23139,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB connectivity](complex-workcell-connectivity-v1.json) finds all 36 bushings closed and connected in both source variants and 111 unchanged static nodes on the weld grid. The 002 identity comparison passed. No service output was measured.
 - [APP source preflight](app-complex-workcell-preflight-v1.json) models packed payloads for both workcells. No GPU or APP run occurred.
 - Seven focused tests passed. The guide was unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.
+
+## 2026-12-26 KST — Paired dataset and local return controls
+
+- [Paired policy dataset](equivariant-wall-dataset.md) reconstructs the sealed manifold choice without simulation. Reed-switch remains evaluation-only with the missing 4.0 mm outcome and excluded second mark preserved. Dataset SHA-256 `409f844e14e02919c52074dc6c624711a8938846479bb84208a40ff60a0ceb08`.
+- [Bore-return control](complex-bore-return-control-v1.json) detects six changed sampled fit decisions after a synthetic 5 µm shift and leaves a renamed node unresolved. No WEB output was measured.
+- [Local APP preflight profile](app-workcell-local-profile-v1.json) records CPU time and peak process RSS in bounded workers. No APP or GPU run occurred.
+- Eight focused tests passed. The guide was unchanged, organizer search returned no matches and WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit or cloud action occurred.

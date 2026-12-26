@@ -2204,3 +2204,16 @@ Both are below the published input count limits. No APP run, entitlement,
 host capacity or spending authorization is established.
 
 Run `.venv/bin/python -m scripts.preflight_app_complex_workcell`.
+
+## Local preflight resource profile
+
+The [local profile](app-workcell-local-profile-v1.json) records two isolated
+CPU preflight runs per source. On the machine used for this check, preflight
+took approximately 7–8 ms for 001 and 9–10 ms for 002. Process peak RSS was
+about 85 MB and 87 MB respectively, including interpreter and imports.
+These machine-dependent observations exclude GPU execution, APP runtime
+and cloud billing. They do not establish that either desktop run will fit.
+
+Run `.venv/bin/python -m scripts.profile_app_workcell_preflight` to measure
+the current environment. Each worker has a 30-second timeout and runs
+sequentially.

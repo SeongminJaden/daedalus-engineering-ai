@@ -1,0 +1,38 @@
+{
+  "schema": "daedalus.app_workcell_local_profile.v1",
+  "runs": [
+    {
+      "trial": 1,
+      "file": "complex-workcell-001.glb",
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "preflight_seconds": 0.00797162507660687,
+      "process_peak_rss_bytes": 84885504,
+      "triangles": 167370
+    },
+    {
+      "trial": 2,
+      "file": "complex-workcell-001.glb",
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "preflight_seconds": 0.007115666987374425,
+      "process_peak_rss_bytes": 85065728,
+      "triangles": 167370
+    },
+    {
+      "trial": 1,
+      "file": "complex-workcell-002.glb",
+      "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "preflight_seconds": 0.010196208953857422,
+      "process_peak_rss_bytes": 87343104,
+      "triangles": 499146
+    },
+    {
+      "trial": 2,
+      "file": "complex-workcell-002.glb",
+      "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "preflight_seconds": 0.009207541006617248,
+      "process_peak_rss_bytes": 87326720,
+      "triangles": 499146
+    }
+  ],
+  "scope": "Local CPU preflight timing and process peak RSS, including interpreter and imports. Machine-dependent observations, not APP runtime, GPU memory or cloud cost."
+}

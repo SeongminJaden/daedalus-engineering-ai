@@ -35,3 +35,18 @@ To review a local returned GLB against the 002 source, run
 Missing nodes, changed surface fingerprints and changed bushing topology
 are listed separately. Remeshing changes fingerprints even when geometry is
 close. Check radial margins separately before drawing a fit conclusion.
+
+## Local return comparison
+
+The [return comparator](../../scripts/compare_complex_bore_return.py) evaluates
+a supplied local GLB against the 002 source at fixed source axes and mid-plane.
+It checks centered, 18 µm and 20 µm offsets over the registered headings.
+Missing or unclosed sections remain unresolved. The [synthetic control](complex-bore-return-control-v1.json)
+moves one bushing by 5 µm and removes another node identity. Six sampled
+fit decisions change and the renamed node is unresolved. This is not a
+WEB result. Use separate connectivity and full-depth checks for further review.
+
+```sh
+.venv/bin/python -m scripts.compare_complex_bore_return --control
+.venv/bin/python -m scripts.compare_complex_bore_return LOCAL.glb
+```

@@ -3073,3 +3073,7 @@ The [transfer study](docs/physical_ai/reed-switch-transfer.md) passes the first 
 ### Policy-conditioned wall selection
 
 The [wall decision](docs/physical_ai/equivariant-wall-choice.md) selects 4.1 mm on reused manifold evidence under the frozen policy. The reed-switch route remains unknown after its second request is excluded.
+
+### Paired policy-conditioned dataset
+
+The [versioned dataset](docs/physical_ai/equivariant-wall-dataset.md) exposes sealed design-selection inputs and separate transfer evidence. A standalone consumer reconstructs the 4.1 mm choice while preserving missing outcomes.

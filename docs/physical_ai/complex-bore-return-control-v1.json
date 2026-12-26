@@ -1,0 +1,62 @@
+{
+  "schema": "daedalus.complex_bore_return_control.v1",
+  "synthetic": true,
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "candidate_sha256": "9f52bbf5fa946f52003569a1b84f6d174fc9945c8e845a096689399b592c09da",
+  "unresolved_nodes": [
+    "bushing-0-1"
+  ],
+  "changed_decisions": 6,
+  "maximum_absolute_delta_um": 4.999906010825714,
+  "changed_samples": [
+    {
+      "offset_um": 18,
+      "heading_deg": 135,
+      "source_um": 1.8097785980195762,
+      "supplied_um": -2.0087102804971364,
+      "delta_um": -3.8184888785167126,
+      "fit_decision_changed": true
+    },
+    {
+      "offset_um": 18,
+      "heading_deg": 180,
+      "source_um": 1.8121364953795767,
+      "supplied_um": -3.187769515446137,
+      "delta_um": -4.999906010825714,
+      "fit_decision_changed": true
+    },
+    {
+      "offset_um": 18,
+      "heading_deg": 225,
+      "source_um": 1.8097785980195762,
+      "supplied_um": -2.0087102804971364,
+      "delta_um": -3.8184888785167126,
+      "fit_decision_changed": true
+    },
+    {
+      "offset_um": 20,
+      "heading_deg": 0,
+      "source_um": -0.18783827672973208,
+      "supplied_um": 4.812067615917945,
+      "delta_um": 4.999905892647677,
+      "fit_decision_changed": true
+    },
+    {
+      "offset_um": 20,
+      "heading_deg": 45,
+      "source_um": -0.18969306211924497,
+      "supplied_um": 2.961302005588182,
+      "delta_um": 3.1509950677074268,
+      "fit_decision_changed": true
+    },
+    {
+      "offset_um": 20,
+      "heading_deg": 315,
+      "source_um": -0.18969306211924497,
+      "supplied_um": 2.961302005588182,
+      "delta_um": 3.1509950677074268,
+      "fit_decision_changed": true
+    }
+  ],
+  "scope": "Synthetic 5 \u00b5m shift and renamed node. No WEB output was measured."
+}
