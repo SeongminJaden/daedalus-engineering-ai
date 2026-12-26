@@ -23195,3 +23195,17 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   Eight focused tests passed. Guide unchanged, organizer search empty and
   WEB signed out. No upload, debit, cloud action or APP run occurred.
   Live balance and APP approval remain unverified.
+
+## 2026-12-26 KST — Key-tray transfer and ellipse screening
+
+- [Key-tray transfer](key-tray-transfer.md) passes the primary mark on the
+  selected 4.1 mm design. An exploratory continuation also passes, with
+  0.0057 N·m modeled torque reserve. The 4.0 mm comparator was not tested.
+  Report SHA-256 `842ea6ceb5d7f9f3ec238e559e3d2df6c825751c545a37cc98bad58c24a8490b`.
+- [Ellipse screen](complex-pin-ellipse-v1.json) finds 72 nonpositive
+  sampled sections per direction in 001 at 0.06°, versus zero in 002.
+  This is a source-only geometric screen, not a WEB result.
+- APP paired review optionally checks the affine ellipse metric locally.
+  Guide unchanged, organizer search empty and WEB signed out. No upload,
+  debit, cloud action or APP run occurred. Live balance and APP approval
+  remain unverified.

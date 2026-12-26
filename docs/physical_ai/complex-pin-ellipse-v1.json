@@ -1,0 +1,528 @@
+{
+  "schema": "daedalus.complex_pin_ellipse.v1",
+  "cases": [
+    {
+      "file": "complex-workcell-001.glb",
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "summaries": [
+        {
+          "tilt_deg": 0.0,
+          "azimuth_deg": 0.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": 16.95285398972679,
+            "circular_lower_um": 16.95285398972679
+          }
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.1,
+            "ellipse_um": 2.669945254165154,
+            "circular_lower_um": 2.669943960713697
+          }
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.1,
+            "ellipse_um": 2.669963047549975,
+            "circular_lower_um": 2.6699617773507516
+          }
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 180.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.9,
+            "ellipse_um": 2.669945254165154,
+            "circular_lower_um": 2.669943960713697
+          }
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 270.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "fraction": 0.1,
+            "ellipse_um": 2.669963047549975,
+            "circular_lower_um": 2.6699617773507516
+          }
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 0.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.1,
+            "ellipse_um": -0.19319795994607314,
+            "circular_lower_um": -0.19320139145462267
+          }
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 90.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.1,
+            "ellipse_um": -0.19318893150488403,
+            "circular_lower_um": -0.19319232954367882
+          }
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 180.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.9,
+            "ellipse_um": -0.19319795994607314,
+            "circular_lower_um": -0.19320139145462267
+          }
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 270.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "fraction": 0.1,
+            "ellipse_um": -0.19318893150488403,
+            "circular_lower_um": -0.19319232954367882
+          }
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 0.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.1,
+            "ellipse_um": -3.0566449922362486,
+            "circular_lower_um": -3.0566517986319734
+          }
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 90.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.1,
+            "ellipse_um": -3.056644730593111,
+            "circular_lower_um": -3.0566514914523446
+          }
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 180.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.9,
+            "ellipse_um": -3.0566449922362486,
+            "circular_lower_um": -3.0566517986319734
+          }
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 270.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "fraction": 0.1,
+            "ellipse_um": -3.056644730593111,
+            "circular_lower_um": -3.0566514914523446
+          }
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 0.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": -11.648831751099806,
+            "circular_lower_um": -11.648858629786583
+          }
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 90.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.1,
+            "ellipse_um": -11.6488341773361,
+            "circular_lower_um": -11.64886105380937
+          }
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 180.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": -11.648831751099806,
+            "circular_lower_um": -11.648858629786583
+          }
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 270.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "fraction": 0.1,
+            "ellipse_um": -11.6488341773361,
+            "circular_lower_um": -11.64886105380937
+          }
+        }
+      ]
+    },
+    {
+      "file": "complex-workcell-002.glb",
+      "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "summaries": [
+        {
+          "tilt_deg": 0.0,
+          "azimuth_deg": 0.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "fraction": 0.1,
+            "ellipse_um": 19.78446912225852,
+            "circular_lower_um": 19.78446912225852
+          }
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 0.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": 5.492345211688399,
+            "circular_lower_um": 5.492340356984954
+          }
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 90.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": 5.492345211688399,
+            "circular_lower_um": 5.492340356984954
+          }
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 180.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": 5.492345211688399,
+            "circular_lower_um": 5.492340356984954
+          }
+        },
+        {
+          "tilt_deg": 0.05,
+          "azimuth_deg": 270.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": 5.492345211688399,
+            "circular_lower_um": 5.492340356984954
+          }
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 0.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "fraction": 0.1,
+            "ellipse_um": 2.6303718158003644,
+            "circular_lower_um": 2.630371392539979
+          }
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 90.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": 2.630949379776176,
+            "circular_lower_um": 2.6309408229299724
+          }
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 180.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "fraction": 0.1,
+            "ellipse_um": 2.6303718158003644,
+            "circular_lower_um": 2.630371392539979
+          }
+        },
+        {
+          "tilt_deg": 0.06,
+          "azimuth_deg": 270.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 0,
+          "nonpositive_circular": 0,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": 2.630949379776176,
+            "circular_lower_um": 2.6309408229299724
+          }
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 0.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-0-2",
+            "fraction": 0.1,
+            "ellipse_um": -0.23352956214292564,
+            "circular_lower_um": -0.23353001644098315
+          }
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 90.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": -0.23074998685597425,
+            "circular_lower_um": -0.23076376549392708
+          }
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 180.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-0-2",
+            "fraction": 0.9,
+            "ellipse_um": -0.23352956214292564,
+            "circular_lower_um": -0.23353001644098315
+          }
+        },
+        {
+          "tilt_deg": 0.07,
+          "azimuth_deg": 270.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-2",
+            "fraction": 0.1,
+            "ellipse_um": -0.23074998685597425,
+            "circular_lower_um": -0.23076376549392708
+          }
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 0.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-0-2",
+            "fraction": 0.1,
+            "ellipse_um": -8.828147617523028,
+            "circular_lower_um": -8.828161634536272
+          }
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 90.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "fraction": 0.1,
+            "ellipse_um": -8.817673217169016,
+            "circular_lower_um": -8.817687163100233
+          }
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 180.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-0-2",
+            "fraction": 0.9,
+            "ellipse_um": -8.828147617523028,
+            "circular_lower_um": -8.828161634536272
+          }
+        },
+        {
+          "tilt_deg": 0.1,
+          "azimuth_deg": 270.0,
+          "samples": 180,
+          "unresolved": 0,
+          "nonpositive_ellipse": 72,
+          "nonpositive_circular": 72,
+          "circular_only_nonpositive": 0,
+          "worst": {
+            "node": "bushing-2-1",
+            "fraction": 0.1,
+            "ellipse_um": -8.817673217169016,
+            "circular_lower_um": -8.817687163100233
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Source-only five-plane rigid-cylinder screen. The affine metric preserves ellipse intersection signs, not world-space distances. Between-plane clearance, contact mechanics and WEB behavior remain unverified."
+}

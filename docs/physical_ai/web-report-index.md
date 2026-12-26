@@ -1733,3 +1733,14 @@ directions. A changed bound is a diagnostic, not proof of collision.
 No WEB output was measured. The same source-relative screen can be applied
 to one authorized returned GLB using
 `.venv/bin/python -m scripts.compare_complex_tilt_return SOURCE_NAME RETURN.glb`.
+
+### Elliptical pin sections near the angular threshold
+
+The [source ellipse screen](complex-pin-ellipse-v1.json) resolves sampled
+tilted-cylinder intersection signs using an affine transform. At 0.06°,
+001 has 72 nonpositive sections per direction out of 180, while 002 has
+none. At 0.05° neither has a nonpositive sampled section. The metric is
+not a world-space clearance distance. These are source-only results and
+do not establish continuous insertion or WEB behavior.
+
+Reproduce with `.venv/bin/python -m scripts.screen_complex_pin_ellipse`.

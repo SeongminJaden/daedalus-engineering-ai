@@ -2258,3 +2258,14 @@ GPU measurement is implied.
 ```sh
 .venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --tilt
 ```
+
+### Optional ellipse review
+
+The paired local review also accepts `--ellipse` for source-relative
+sampled tilted-cylinder intersection signs. This uses an affine metric
+and preserves unresolved sections. It does not measure GPU performance
+or establish APP execution.
+
+```sh
+.venv/bin/python -m scripts.review_app_workcell_pair RECEIPTS.json BASELINE.glb HIGH_DETAIL.glb --ellipse
+```

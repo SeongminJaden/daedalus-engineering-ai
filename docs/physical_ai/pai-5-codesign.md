@@ -1561,3 +1561,7 @@ The [paired consumer](reed-horizon-choice.md) selects 4.0 mm for the first mark 
 ### Two-fixture design choice
 
 The [paired decision](two-fixture-horizons.md) selects 4.1 mm for the first mark across both fixtures at 95 kPa. Both full-route outcomes remain incomplete.
+
+### Key-tray transfer
+
+The [key-tray study](key-tray-transfer.md) passes the selected 4.1 mm arm's primary mark and exploratory continuation in simulation. The second mark approaches the torque limit. The 4.0 mm comparator remains untested on this fixture.
