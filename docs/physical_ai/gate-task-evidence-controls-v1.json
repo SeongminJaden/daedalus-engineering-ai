@@ -1,0 +1,174 @@
+{
+  "schema": "daedalus.gate_task_evidence_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.gate_task_evidence.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "scope": "Local sampled task and mesh checks with stationary triangle fingerprints. Fingerprint changes may be benign remeshing. A pass does not certify continuous clearance, physical safety or service provenance.",
+    "static_nodes": 147,
+    "static_comparison": {
+      "missing_nodes": [],
+      "added_nodes": [],
+      "changed_surface_nodes": [],
+      "changed_bushing_topology": {}
+    },
+    "task": {
+      "schema": "daedalus.gate_task_screen.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "status": "screen_passed",
+      "blockers": [],
+      "scope": "Local sampled gate task screen. No continuous collision, rendered visibility, mesh contact, physical safety or service authenticity is established.",
+      "clearance": {
+        "samples": 201,
+        "overlapping": 0,
+        "minimum_axis_gap_mm": 92.0000005140901,
+        "time_s": 0.32
+      },
+      "visibility": {
+        "view": "raised",
+        "samples": 5,
+        "newly_occluded": 0
+      },
+      "topology": {
+        "missing": [],
+        "changed": []
+      },
+      "surface": {
+        "tolerance_mm": 0.1,
+        "changed": [],
+        "max_sampled_mm": 8.777083671441753e-14
+      }
+    },
+    "mesh": {
+      "schema": "daedalus.gate_mesh_contacts.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "samples": 201,
+      "scope": "Sampled moving rectangular solids against stationary triangles. Surface hits include touching. Open meshes have unknown containment. No penetration depth, continuous collision or dynamics is established.",
+      "status": "measured",
+      "triangle_tests": 4824,
+      "pairs": [
+        {
+          "moving": "transfer-gate",
+          "stationary": "transfer-pivot",
+          "expected_contact": true,
+          "broadphase_samples": 201,
+          "surface_samples": 201,
+          "containment_samples": 0,
+          "unknown_samples": 0,
+          "first_hit_s": 0.0
+        },
+        {
+          "moving": "transfer-pallet",
+          "stationary": "transfer-deck",
+          "expected_contact": true,
+          "broadphase_samples": 201,
+          "surface_samples": 201,
+          "containment_samples": 0,
+          "unknown_samples": 0,
+          "first_hit_s": 0.0
+        }
+      ],
+      "unexpected_hit_pairs": 0,
+      "unknown_pairs": 0
+    },
+    "status": "screen_passed",
+    "blockers": [],
+    "review_items": []
+  },
+  "obstruction": {
+    "schema": "daedalus.gate_task_evidence.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "2cc16066e4628a3a7a615799ffdae7617008dcbe250fd9e90f8f9d8a5169830d",
+    "scope": "Local sampled task and mesh checks with stationary triangle fingerprints. Fingerprint changes may be benign remeshing. A pass does not certify continuous clearance, physical safety or service provenance.",
+    "static_nodes": 147,
+    "static_comparison": {
+      "missing_nodes": [],
+      "added_nodes": [
+        "synthetic-obstruction"
+      ],
+      "changed_surface_nodes": [],
+      "changed_bushing_topology": {}
+    },
+    "task": {
+      "schema": "daedalus.gate_task_screen.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "2cc16066e4628a3a7a615799ffdae7617008dcbe250fd9e90f8f9d8a5169830d",
+      "status": "screen_passed",
+      "blockers": [],
+      "scope": "Local sampled gate task screen. No continuous collision, rendered visibility, mesh contact, physical safety or service authenticity is established.",
+      "clearance": {
+        "samples": 201,
+        "overlapping": 0,
+        "minimum_axis_gap_mm": 92.0000005140901,
+        "time_s": 0.32
+      },
+      "visibility": {
+        "view": "raised",
+        "samples": 5,
+        "newly_occluded": 0
+      },
+      "topology": {
+        "missing": [],
+        "changed": []
+      },
+      "surface": {
+        "tolerance_mm": 0.1,
+        "changed": [],
+        "max_sampled_mm": 8.777083671441753e-14
+      }
+    },
+    "mesh": {
+      "schema": "daedalus.gate_mesh_contacts.v1",
+      "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+      "output_sha256": "2cc16066e4628a3a7a615799ffdae7617008dcbe250fd9e90f8f9d8a5169830d",
+      "samples": 201,
+      "scope": "Sampled moving rectangular solids against stationary triangles. Surface hits include touching. Open meshes have unknown containment. No penetration depth, continuous collision or dynamics is established.",
+      "status": "measured",
+      "triangle_tests": 6960,
+      "pairs": [
+        {
+          "moving": "transfer-gate",
+          "stationary": "synthetic-obstruction",
+          "expected_contact": false,
+          "broadphase_samples": 178,
+          "surface_samples": 134,
+          "containment_samples": 0,
+          "unknown_samples": 0,
+          "first_hit_s": 0.165
+        },
+        {
+          "moving": "transfer-gate",
+          "stationary": "transfer-pivot",
+          "expected_contact": true,
+          "broadphase_samples": 201,
+          "surface_samples": 201,
+          "containment_samples": 0,
+          "unknown_samples": 0,
+          "first_hit_s": 0.0
+        },
+        {
+          "moving": "transfer-pallet",
+          "stationary": "transfer-deck",
+          "expected_contact": true,
+          "broadphase_samples": 201,
+          "surface_samples": 201,
+          "containment_samples": 0,
+          "unknown_samples": 0,
+          "first_hit_s": 0.0
+        }
+      ],
+      "unexpected_hit_pairs": 1,
+      "unknown_pairs": 0
+    },
+    "status": "screen_failed",
+    "blockers": [
+      "unexpected_sampled_mesh_contact"
+    ],
+    "review_items": [
+      "stationary_added_nodes"
+    ]
+  }
+}

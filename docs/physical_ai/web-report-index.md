@@ -2238,3 +2238,7 @@ obtained and no category grants automatic approval.
 ### Sampled mesh contact review
 
 [Triangle tests](gate-mesh-contacts.md) distinguish the synthetic obstruction from expected contacts and hollow-frame bounds overlap. No service return was evaluated.
+
+### Combined gate evidence
+
+[The combined review](gate-task-evidence.md) joins task, stationary geometry and mesh contact checks. Its synthetic obstruction fails the screen. No service return was evaluated.

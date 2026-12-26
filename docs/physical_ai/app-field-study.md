@@ -2554,3 +2554,7 @@ obtained and no category grants automatic approval.
 ### Sampled mesh contact review
 
 [Local controls](gate-mesh-contacts.md) identify a synthetic obstruction. No APP execution or cloud evidence is established.
+
+### Combined gate evidence
+
+[Local controls](gate-task-evidence.md) distinguish a sampled obstruction from the source. APP closure and cloud evidence remain unverified.

@@ -3308,3 +3308,7 @@ intervals do not bound the changed-plant simulations.
 ### Ordered guide-rail evaluation
 
 [Both commissioned arms](docs/physical_ai/guide-rail-wall-sequence.md) pass two sequential marks in simulation. [Mesh contact review](docs/physical_ai/gate-mesh-contacts.md) separates sampled triangle hits from bounding-box warnings.
+
+### Independent terminal-block target
+
+[The station study](docs/physical_ai/terminal-block-station.md) records paired policy abstention on a new synthetic target. [The combined gate review](docs/physical_ai/gate-task-evidence.md) detects an added obstruction.

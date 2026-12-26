@@ -23699,3 +23699,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Both commissioned arms](guide-rail-wall-sequence.md) pass two ordered marks with continuous state handoffs. The sequence archive was independently reproduced byte for byte.
 - [Mesh controls](gate-mesh-contacts.md) identify 134 sampled intersections with an added obstruction. A hollow-frame test rejects a bounding-box false positive.
 - Guide and organizer search reviewed. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Independent target support and combined gate evidence
+
+- [Terminal-block study](terminal-block-station.md) selects one target before inference. Both designs abstain, leaving dynamics unassessed. The report was reproduced byte for byte.
+- [Combined gate review](gate-task-evidence.md) passes the synthetic source and fails the added obstruction. No service result is established.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

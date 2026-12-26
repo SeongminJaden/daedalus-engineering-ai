@@ -6573,3 +6573,7 @@ commissioning of the changed sections remains unassessed.
 ### Ordered guide-rail evaluation
 
 [The two-mark sequence](guide-rail-wall-sequence.md) carries each arm’s achieved state into the second leg. Both designs pass the registered synthetic route.
+
+### Independent terminal-block target
+
+[The new target](terminal-block-station.md) is selected by geometry before inference. Both designs abstain, leaving physical feasibility unassessed.

@@ -1807,3 +1807,7 @@ commissioning of the changed sections remains unassessed.
 ### Ordered guide-rail evaluation
 
 [Both designs](guide-rail-wall-sequence.md) pass the two-mark simulated route. The thicker wall lowers peak stress with a small increase in requested torque.
+
+### Independent target support
+
+[The terminal-block study](terminal-block-station.md) finds both commissioned designs outside frozen policy support. Separate adaptation data is needed to test recovery.

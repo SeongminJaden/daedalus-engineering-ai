@@ -3421,3 +3421,7 @@ commissioning of the changed sections remains unassessed.
 ### Sequential release records
 
 [The guide-rail archive](guide-rail-wall-sequence.md) preserves first-to-second-leg state handoffs and separate design identities. The two marks are development data.
+
+### Terminal-block abstention record
+
+[The station archive](terminal-block-station.md) preserves the fixed target roster, paired achieved states and unsupported policy requests. No dynamics rows are fabricated.
