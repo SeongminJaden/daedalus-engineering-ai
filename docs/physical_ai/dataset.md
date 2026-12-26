@@ -3390,3 +3390,9 @@ No dynamic or demand-gate outcome is available.
 [Rotated-cube lessons](offset-bore-lessons.md) expand synthetic policy support.
 The reused offset-bore fixture still produces four abstentions. No dynamic
 outcomes are available.
+
+### Section choice with policy coverage
+
+[The coverage decision](coverage-section-choice.md) requires successful,
+allowed traces for every requested mark. Neither section qualifies for the
+complete roster, which includes policy abstentions.

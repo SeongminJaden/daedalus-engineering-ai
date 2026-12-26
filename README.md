@@ -3276,3 +3276,8 @@ requests were abstentions, leaving demand-gate accuracy unassessed.
 the synthetic policy support but leave all four offset-bore requests unserved.
 [Tag surface sampling](docs/physical_ai/gate-tag-surface.md) distinguishes
 benign subdivision from texture and UV damage in local controls.
+
+### Section choice with policy coverage
+
+[Task coverage](docs/physical_ai/coverage-section-choice.md) changes the
+minimum-mass section choice. Neither arm qualifies when every mark is required.

@@ -23659,3 +23659,13 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Rotated-cube lessons](offset-bore-lessons.md) expand synthetic support on an axial control. Both policies still abstain on all four reused bore requests; dynamics and gate accuracy remain unassessed.
 - [Tag surface diagnostics](gate-tag-surface.md) pass benign subdivision and reject blank texture and changed UVs. No service return is established.
 - The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Projected tag camera controls
+
+- [Idealized camera projection](gate-tag-camera.md) preserves the distinction between benign subdivision and UV damage at 100, 50 and 25 pixels per side. No detector or service result was measured.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Section choice with policy coverage
+
+- [Coverage-based selection](coverage-section-choice.md) chooses the lighter section for the first marks of two families and the heavier section for both guide-rail marks. Neither qualifies for the complete roster.
+- One new lighter-arm clip-tower simulation passes. The second clip mark and both bore marks remain unassessed after policy abstention.

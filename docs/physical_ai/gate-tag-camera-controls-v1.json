@@ -1,0 +1,212 @@
+{
+  "schema": "daedalus.gate_tag_camera_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.gate_tag_camera.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "focal_px": 800,
+    "supersample": 4,
+    "rows": [
+      {
+        "distance_m": 0.8,
+        "pixels": [
+          100,
+          100
+        ],
+        "source_luminance_std": 124.45711367337027,
+        "output_luminance_std": 124.45711367337027,
+        "mean_rgb_error": 0.0,
+        "max_pixel_mae": 0.0,
+        "changed_pixels_over_12": 0,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      },
+      {
+        "distance_m": 1.6,
+        "pixels": [
+          50,
+          50
+        ],
+        "source_luminance_std": 125.24187478884602,
+        "output_luminance_std": 125.24187478884602,
+        "mean_rgb_error": 0.0,
+        "max_pixel_mae": 0.0,
+        "changed_pixels_over_12": 0,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      },
+      {
+        "distance_m": 3.2,
+        "pixels": [
+          25,
+          25
+        ],
+        "source_luminance_std": 113.86827916500714,
+        "output_luminance_std": 113.86827916500714,
+        "mean_rgb_error": 0.0,
+        "max_pixel_mae": 0.0,
+        "changed_pixels_over_12": 0,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      }
+    ],
+    "scope": "Ideal fronto-parallel pinhole, base-color encoded RGB and box averaging. No lens blur, noise, lighting, detector, scene occlusion or rendered service output."
+  },
+  "subdivided": {
+    "schema": "daedalus.gate_tag_camera.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "59a2925f16412b448128fabc8cb6af429399d04e1d078b6d3fb8e6e724e17471",
+    "focal_px": 800,
+    "supersample": 4,
+    "rows": [
+      {
+        "distance_m": 0.8,
+        "pixels": [
+          100,
+          100
+        ],
+        "source_luminance_std": 124.45711367337027,
+        "output_luminance_std": 124.45711376714968,
+        "mean_rgb_error": 0.00017530147862887034,
+        "max_pixel_mae": 0.005018560296008445,
+        "changed_pixels_over_12": 0,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      },
+      {
+        "distance_m": 1.6,
+        "pixels": [
+          50,
+          50
+        ],
+        "source_luminance_std": 125.24187478884602,
+        "output_luminance_std": 125.24187516717004,
+        "mean_rgb_error": 0.00034384181870412533,
+        "max_pixel_mae": 0.005247118460715683,
+        "changed_pixels_over_12": 0,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      },
+      {
+        "distance_m": 3.2,
+        "pixels": [
+          25,
+          25
+        ],
+        "source_luminance_std": 113.86827916500714,
+        "output_luminance_std": 113.86827916500714,
+        "mean_rgb_error": 2.2737367544323207e-17,
+        "max_pixel_mae": 1.4210854715202004e-14,
+        "changed_pixels_over_12": 0,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      }
+    ],
+    "scope": "Ideal fronto-parallel pinhole, base-color encoded RGB and box averaging. No lens blur, noise, lighting, detector, scene occlusion or rendered service output."
+  },
+  "blank": {
+    "schema": "daedalus.gate_tag_camera.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "594920706c91a3e62f8b31b7f656d07e3a267efacf845fbf5c807bdfd27ca8ab",
+    "focal_px": 800,
+    "supersample": 4,
+    "rows": [
+      {
+        "distance_m": 0.8,
+        "pixels": [
+          100,
+          100
+        ],
+        "source_luminance_std": 124.45711367337027,
+        "output_luminance_std": 0.0,
+        "mean_rgb_error": 137.70000000000024,
+        "max_pixel_mae": 255.0,
+        "changed_pixels_over_12": 6125,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      },
+      {
+        "distance_m": 1.6,
+        "pixels": [
+          50,
+          50
+        ],
+        "source_luminance_std": 125.24187478884602,
+        "output_luminance_std": 0.0,
+        "mean_rgb_error": 137.70000000000013,
+        "max_pixel_mae": 255.0,
+        "changed_pixels_over_12": 1365,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      },
+      {
+        "distance_m": 3.2,
+        "pixels": [
+          25,
+          25
+        ],
+        "source_luminance_std": 113.86827916500714,
+        "output_luminance_std": 0.0,
+        "mean_rgb_error": 137.7,
+        "max_pixel_mae": 255.0,
+        "changed_pixels_over_12": 399,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      }
+    ],
+    "scope": "Ideal fronto-parallel pinhole, base-color encoded RGB and box averaging. No lens blur, noise, lighting, detector, scene occlusion or rendered service output."
+  },
+  "shifted_uv": {
+    "schema": "daedalus.gate_tag_camera.v1",
+    "source_sha256": "82c481d6a66053731e2b3de0df088d6dba9e0a589acbfd1839d7a0378562b22d",
+    "output_sha256": "fd9ee0a69a43d0ca55ad78b1224302dcc2a2e78ee5bbc0755320a253f883badf",
+    "focal_px": 800,
+    "supersample": 4,
+    "rows": [
+      {
+        "distance_m": 0.8,
+        "pixels": [
+          100,
+          100
+        ],
+        "source_luminance_std": 124.45711367337027,
+        "output_luminance_std": 124.19367778302052,
+        "mean_rgb_error": 42.72543328124983,
+        "max_pixel_mae": 255.0,
+        "changed_pixels_over_12": 2376,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      },
+      {
+        "distance_m": 1.6,
+        "pixels": [
+          50,
+          50
+        ],
+        "source_luminance_std": 125.24187478884602,
+        "output_luminance_std": 123.15310250255406,
+        "mean_rgb_error": 42.65059874999978,
+        "max_pixel_mae": 255.0,
+        "changed_pixels_over_12": 500,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      },
+      {
+        "distance_m": 3.2,
+        "pixels": [
+          25,
+          25
+        ],
+        "source_luminance_std": 113.86827916500714,
+        "output_luminance_std": 114.82297864687166,
+        "mean_rgb_error": 41.427299999999754,
+        "max_pixel_mae": 255.0,
+        "changed_pixels_over_12": 168,
+        "minimum_coverage": 1.0,
+        "source_minimum_coverage": 1.0
+      }
+    ],
+    "scope": "Ideal fronto-parallel pinhole, base-color encoded RGB and box averaging. No lens blur, noise, lighting, detector, scene occlusion or rendered service output."
+  }
+}

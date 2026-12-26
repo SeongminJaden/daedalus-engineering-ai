@@ -2206,3 +2206,9 @@ Live novelty, quote and balance remain unverified. No upload occurred.
 [Local surface samples](gate-tag-surface.md) distinguish harmless subdivision
 from blank texture and changed UVs. This diagnostic does not override the
 strict preflight or establish a service result.
+
+### Projected tag camera controls
+
+[An idealized camera study](gate-tag-camera.md) compares source and candidate
+tag appearance at 100, 50 and 25 pixels per side. UV damage persists at all
+three distances. No detector or service output was measured.
