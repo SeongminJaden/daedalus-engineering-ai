@@ -1919,3 +1919,7 @@ commissioning of the changed sections remains unassessed.
 ### Joint mechanical duty
 
 [The evaluator](station-joint-work.md) compares signed work and RMS torque across recorded station tasks.
+
+### Repeated-visit shoulder duty
+
+[The budget screen](shoulder-duty-budget.md) evaluates recorded motion and retains unknown returns.

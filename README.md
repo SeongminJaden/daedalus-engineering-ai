@@ -3436,3 +3436,7 @@ intervals do not bound the changed-plant simulations.
 ### Joint mechanical duty
 
 [The evaluator](docs/physical_ai/station-joint-work.md) compares signed work and RMS torque across recorded station tasks.
+
+### Repeated-visit shoulder duty
+
+[The budget screen](docs/physical_ai/shoulder-duty-budget.md) evaluates recorded motion and retains unknown returns.

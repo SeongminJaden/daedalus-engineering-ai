@@ -2656,3 +2656,7 @@ The official [download page](https://greneta.ai/download), reviewed 27 December 
 ### Packed input layout audit
 
 [The local audit](packed-workcell-layout.md) checks the restricted packed layout and vertex displacement. Service support remains unverified.
+
+### Independent static decoder comparison
+
+[The local decoder check](packed-workcell-decoder.md) compares world geometry through trimesh. Service support remains unverified.

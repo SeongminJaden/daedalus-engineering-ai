@@ -23873,3 +23873,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Joint work](station-joint-work.md) evaluates eight unique simulated traces, including shared commissioning. Electrical and thermal behavior remain unassessed.
 - [The layout audit](packed-workcell-layout.md) checks 165 buffer views and 36 packed bushings. Maximum displacement is 0.689905 µm.
 - Guide reviewed. WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Repeated-visit duty and independent decoding
+
+- [The duty screen](shoulder-duty-budget.md) identifies conditional return RMS limits for four visits. Actual return motion remains unknown.
+- [The decoder comparison](packed-workcell-decoder.md) retains 147 nodes and 499,146 triangles with a maximum 0.689905 µm difference.
+- WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
