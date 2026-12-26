@@ -2534,3 +2534,9 @@ three distances. No detector or service output was measured.
 [Local hinge controls](gate-hinge.md) distinguish a detached gate from a
 jointly shifted gate and pivot. Both fail full-scene preflight. No service
 return or APP run was obtained.
+
+### Sampled Euclidean gate clearance
+
+[Box distance controls](gate-box-clearance.md) compare all 201 sampled
+distances. A detached gate changes individual distances despite retaining
+the same minimum. No service result was obtained.

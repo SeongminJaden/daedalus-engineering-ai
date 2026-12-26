@@ -1788,3 +1788,8 @@ complete roster, which includes policy abstentions.
 [The section consumer](coverage-budget-transfer.md) seals a guide-rail
 decision before scoring separate fixtures. Missing physical outcomes remain
 unknown and cannot qualify a section.
+
+### Wall uncertainty in section choice
+
+[The interval screen](coverage-wall-interval.md) compares section stress
+bounds at fixed archived wrenches. Changed-plant dynamics remain unassessed.

@@ -3288,3 +3288,9 @@ minimum-mass section choice. Neither arm qualifies when every mark is required.
 selects a section on guide-rail evidence and scores the frozen choice on
 separate fixtures. [Hinge checks](docs/physical_ai/gate-hinge.md) detect
 detachment and station displacement in local scene controls.
+
+### Wall uncertainty in section choice
+
+[The fixed-wrench interval screen](docs/physical_ai/coverage-wall-interval.md)
+changes the conditional section choice under an illustrative wall deviation.
+It leaves changed-plant tracking and torque unassessed.

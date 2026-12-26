@@ -23675,3 +23675,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Budgeted section selection](coverage-budget-transfer.md) seals the guide-rail choice before scoring transfer fixtures. The default choice passes one clip mark and abstains on the remaining clip and bore marks.
 - [Hinge controls](gate-hinge.md) detect a 30 mm detached gate and a jointly displaced gate and pivot. Both pass the task-only screen and fail full-scene preflight.
 - The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Wall intervals and Euclidean clearance
+
+- [Fixed-wrench wall intervals](coverage-wall-interval.md) switch the conditional first-mark section choice under ±0.10 mm deviations. Changed-plant dynamics remain unassessed.
+- [Euclidean gate clearance](gate-box-clearance.md) detects a 30 mm change in individual distances even when the minimum remains 92 mm. The delayed control intersects at 13 samples.
+- The guide and organizer search were reviewed. WEB session and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
