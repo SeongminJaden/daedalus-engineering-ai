@@ -1811,3 +1811,7 @@ commissioning of the changed sections remains unassessed.
 ### Independent target support
 
 [The terminal-block study](terminal-block-station.md) finds both commissioned designs outside frozen policy support. Separate adaptation data is needed to test recovery.
+
+### Policy support adaptation
+
+[The adaptation study](terminal-block-adaptation.md) compares the frozen abstentions with a bounded synthetic support extension. Both designs pass one reused target under the physical gates.

@@ -6577,3 +6577,7 @@ commissioning of the changed sections remains unassessed.
 ### Independent terminal-block target
 
 [The new target](terminal-block-station.md) is selected by geometry before inference. Both designs abstain, leaving physical feasibility unassessed.
+
+### Policy support adaptation
+
+[The fixed icosahedral curriculum](terminal-block-adaptation.md) extends a linear action adapter using twelve synthetic teacher labels. Both arms pass the reused target in simulation.

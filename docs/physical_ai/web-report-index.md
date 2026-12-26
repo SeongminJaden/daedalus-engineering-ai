@@ -2242,3 +2242,7 @@ obtained and no category grants automatic approval.
 ### Combined gate evidence
 
 [The combined review](gate-task-evidence.md) joins task, stationary geometry and mesh contact checks. Its synthetic obstruction fails the screen. No service return was evaluated.
+
+### Contact evidence visualization
+
+[The local witness](gate-contact-witness.md) pairs top-view frames with three-dimensional triangle tests and source hashes. It is available for future verified reports.

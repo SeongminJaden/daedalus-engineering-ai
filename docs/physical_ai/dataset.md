@@ -3425,3 +3425,7 @@ commissioning of the changed sections remains unassessed.
 ### Terminal-block abstention record
 
 [The station archive](terminal-block-station.md) preserves the fixed target roster, paired achieved states and unsupported policy requests. No dynamics rows are fabricated.
+
+### Synthetic curriculum and reused evaluation
+
+[The adaptation archive](terminal-block-adaptation.md) preserves twelve training labels, the support hull and paired evaluation traces. The reused terminal-block target cannot establish fresh generalization.

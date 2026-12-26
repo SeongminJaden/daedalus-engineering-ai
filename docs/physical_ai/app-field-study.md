@@ -2558,3 +2558,7 @@ obtained and no category grants automatic approval.
 ### Combined gate evidence
 
 [Local controls](gate-task-evidence.md) distinguish a sampled obstruction from the source. APP closure and cloud evidence remain unverified.
+
+### Contact evidence visualization
+
+[The local witness](gate-contact-witness.md) is a synthetic control. It supplies no APP or cloud result.

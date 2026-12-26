@@ -3312,3 +3312,11 @@ intervals do not bound the changed-plant simulations.
 ### Independent terminal-block target
 
 [The station study](docs/physical_ai/terminal-block-station.md) records paired policy abstention on a new synthetic target. [The combined gate review](docs/physical_ai/gate-task-evidence.md) detects an added obstruction.
+
+### Contact evidence visualization
+
+[The contact witness](docs/physical_ai/gate-contact-witness.md) renders sampled gate contact in a synthetic workcell detail view.
+
+### Policy support adaptation
+
+[The synthetic curriculum](docs/physical_ai/terminal-block-adaptation.md) extends action support and passes one reused terminal-block target on two designs. Generalization remains untested.

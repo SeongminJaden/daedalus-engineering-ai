@@ -23705,3 +23705,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Terminal-block study](terminal-block-station.md) selects one target before inference. Both designs abstain, leaving dynamics unassessed. The report was reproduced byte for byte.
 - [Combined gate review](gate-task-evidence.md) passes the synthetic source and fails the added obstruction. No service result is established.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Contact witness and policy adaptation study
+
+- [Contact witness](gate-contact-witness.md) renders four local synthetic samples with numeric evidence. The 0.160 s sample has no surface hit and the 0.165 s sample has a hit.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+- [Policy adaptation](terminal-block-adaptation.md) fits twelve synthetic teacher labels and passes the reused target for both designs. The archive was independently reproduced byte for byte. The paired results are one task, with narrow tracking margins.
