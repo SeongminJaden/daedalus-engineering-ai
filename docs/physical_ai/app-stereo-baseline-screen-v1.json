@@ -1,0 +1,89 @@
+{
+  "schema": "daedalus.app_stereo_baseline_screen.v1",
+  "input_sha256": "5063f28a662074aad28ac8ff18b1ca36df998e1a0743a6fddc95bc37b463f073",
+  "pixel_error": 0.5,
+  "position_limit_mm": 2.0,
+  "point_count": 12,
+  "rows": [
+    {
+      "baseline_m": 0.05,
+      "trials": 192,
+      "max_position_error_mm": 17.123954023036504,
+      "rms_position_error_mm": 10.637445267637935,
+      "max_heldout_reprojection_px": 3.235078442447339,
+      "within_position_limit": 96,
+      "all_within_limit": false,
+      "worst": {
+        "point_m": [
+          0.01925,
+          0.105,
+          -0.006
+        ],
+        "pixel_offsets": [
+          [
+            -0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "baseline_m": 0.2,
+      "trials": 192,
+      "max_position_error_mm": 4.596743509417787,
+      "rms_position_error_mm": 2.7416136226813737,
+      "max_heldout_reprojection_px": 1.1828041680650374,
+      "within_position_limit": 96,
+      "all_within_limit": false,
+      "worst": {
+        "point_m": [
+          0.01925,
+          0.105,
+          -0.006
+        ],
+        "pixel_offsets": [
+          [
+            -0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      }
+    },
+    {
+      "baseline_m": 0.5,
+      "trials": 192,
+      "max_position_error_mm": 2.206417477716345,
+      "rms_position_error_mm": 1.2822234477859704,
+      "max_heldout_reprojection_px": 0.772485511533687,
+      "within_position_limit": 176,
+      "all_within_limit": false,
+      "worst": {
+        "point_m": [
+          -0.01925,
+          0.105,
+          -0.006
+        ],
+        "pixel_offsets": [
+          [
+            -0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.5
+          ]
+        ]
+      }
+    }
+  ],
+  "smallest_passing_baseline_m": null,
+  "scope": "Synthetic pinhole cameras and all signed half-pixel corners at fixed standoff. The third view is held out. No measured calibration, visibility or APP result."
+}

@@ -22854,3 +22854,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [packed WEB return screen](web-packed-workcell-controls-v1.json) passes the local identity control and rejects radial shrink at −0.260 mm sampled clearance. The full scene controls were run locally.
 - The [selected APP return screen](app-selected-gripper-controls-v1.json) passes the local identity and detects nine lost poses after an inward jaw shift. These are synthetic controls.
 - Official guides were reviewed. The refreshed organizer mail search returned no matches. The existing WEB session is expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Two-load stepped comparison and camera controls
+
+- The [two-load follow-up](stepped-datum-two-load.md) adds six 125 g simulated marks to the pinned 150 g comparison. The 3.5 mm wall reaches 91.525/96.101 kPa at 125/150 g; the 4 mm wall reaches 83.452/87.548 kPa. Only 4 mm meets the 95 kPa cap at both loads. Three original abstentions remain. Targets are reused. Archive SHA-256 `3cec693c18e957c3073d4c3d4437a1b0f3a0be784566224a6aedebc00753f533`.
+- The [WEB camera control](web-bushing-camera-controls-v1.json) retains all 147 sampled classifications after packing. A 3 mm bushing shift changes visible rays. This is a static source-projected comparison.
+- The [APP stereo screen](app-stereo-baseline-screen-v1.json) finds no tested baseline passing the 2 mm worst-case limit under all signed half-pixel perturbations. The 500 mm baseline reaches 2.206 mm. This is synthetic calibration evidence.
+- Official guides were reviewed and the refreshed organizer search returned no matches. The WEB session remains expired; no login was retried. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

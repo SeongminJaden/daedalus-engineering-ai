@@ -1991,3 +1991,12 @@ The [inward jaw control](app-gripper-candidate-controls-v1.json) retains
 the topology invariants while reducing the minimum projected clearance from
 0.5 to −0.25 mm. The aperture and insertion margin screens detect the change.
 This is a synthetic placement control.
+
+
+### Stereo placement sensitivity
+
+The [baseline screen](app-stereo-baseline-screen-v1.json) tests 12 synthetic workpiece points under all 16 signed half-pixel error corners at each baseline. The worst position errors are 17.124, 4.597 and 2.206 mm for 50, 200 and 500 mm baselines. None meets the illustrative 2 mm limit in every trial. The third view is held out for reprojection. Camera visibility, calibration measurements and APP processing remain unverified.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_stereo_baselines
+```

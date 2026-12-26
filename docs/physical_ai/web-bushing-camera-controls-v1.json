@@ -1,0 +1,78 @@
+{
+  "schema": "daedalus.web_bushing_camera_controls.v1",
+  "packed": {
+    "schema": "daedalus.web_bushing_camera.v1",
+    "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+    "supplied_sha256": "a85bd5ab7cd55251874e14ccc4fe1b70d1217adfeefd29e6162341e5b71bda1e",
+    "grid": 7,
+    "rows": [
+      {
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 17,
+          "visible_to_visible": 32
+        },
+        "max_paired_visible_depth_error_mm": 0.09279414485348358
+      },
+      {
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "visible_to_visible": 21,
+          "occluded_to_occluded": 15
+        },
+        "max_paired_visible_depth_error_mm": 0.0393941384311397
+      },
+      {
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 13,
+          "occluded_to_occluded": 36
+        },
+        "max_paired_visible_depth_error_mm": null
+      }
+    ],
+    "scope": "Source-projected sparse rays with opaque static geometry at the registered rest pose. No shading, detector, animation or WEB result is measured."
+  },
+  "shifted": {
+    "schema": "daedalus.web_bushing_camera.v1",
+    "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+    "supplied_sha256": "a3f402d43608e051499a771f7fd5a6b79bba958e8627d75129f7b0f8ef6aa2d8",
+    "grid": 7,
+    "rows": [
+      {
+        "view": "axial",
+        "transitions": {
+          "target_miss_to_target_miss": 12,
+          "target_miss_to_visible": 5,
+          "visible_to_visible": 28,
+          "visible_to_target_miss": 4
+        },
+        "max_paired_visible_depth_error_mm": 34.49962137182812
+      },
+      {
+        "view": "oblique",
+        "transitions": {
+          "target_miss_to_target_miss": 10,
+          "target_miss_to_visible": 1,
+          "visible_to_visible": 19,
+          "target_miss_to_occluded": 2,
+          "occluded_to_occluded": 15,
+          "visible_to_target_miss": 2
+        },
+        "max_paired_visible_depth_error_mm": 29.86068476845008
+      },
+      {
+        "view": "reverse",
+        "transitions": {
+          "target_miss_to_target_miss": 9,
+          "occluded_to_occluded": 33,
+          "target_miss_to_occluded": 4,
+          "occluded_to_target_miss": 3
+        },
+        "max_paired_visible_depth_error_mm": null
+      }
+    ],
+    "scope": "Source-projected sparse rays with opaque static geometry at the registered rest pose. No shading, detector, animation or WEB result is measured."
+  }
+}

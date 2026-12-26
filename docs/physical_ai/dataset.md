@@ -2978,3 +2978,8 @@ The [selection-only frontier](payload-cap-frontier.md) retains both gauges acros
 ### Stepped datum transfer
 
 The [prospective stepped coupon](stepped-datum-frontier-transfer.md) tests frozen gauge choices on three new synthetic 150 g targets. The 4 mm choice passes the 95 kPa cap at 87.548 kPa; the 3.5 mm comparator reaches 96.101 kPa. Three contexts retain abstentions. The 125 g target remains unassessed.
+
+
+### Two-load stepped datum comparison
+
+The [paired follow-up](stepped-datum-two-load.md) evaluates the reused stepped targets at 125 g and 150 g from payload-specific achieved approaches. Both gauges pass the original gates. Only the 4 mm wall stays under 95 kPa at both loads. Three frozen abstentions remain.

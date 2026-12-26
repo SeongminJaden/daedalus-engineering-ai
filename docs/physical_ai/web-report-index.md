@@ -1452,3 +1452,12 @@ The [packing audit](web-bushing-pack-v1.json) removes unused buffer data from th
 ### Packed workcell return screen
 
 The [local controls](web-packed-workcell-controls-v1.json) combine motion, topology, sampled clearance, camera readiness and bushing bore checks. The packed candidate passes; a radial shrink produces −0.260 mm sampled gauge clearance and requires review. Run the screen on a local return with `.venv/bin/python -m scripts.audit_web_packed_workcell RETURNED.glb`. This control is synthetic and has no service receipt.
+
+
+### Bushing camera comparison
+
+The [camera controls](web-bushing-camera-controls-v1.json) compare the packed workcell with the source at three fixed views. All 147 sampled ray classifications agree for the packed candidate. A 3 mm bushing shift loses four visible axial rays and two oblique rays. The static, sparse-ray screen does not measure rendered detection or WEB output.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_bushing_camera RETURNED.glb
+```
