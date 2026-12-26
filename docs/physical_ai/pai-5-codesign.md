@@ -1835,3 +1835,7 @@ commissioning of the changed sections remains unassessed.
 ### Paired loaded design comparison
 
 [The comparator](indicator-loaded-comparator.md) tests both registered sections under matched 150 g commissioning. The lighter arm is withheld at the task stress gate.
+
+### Lighter-arm timing screen
+
+[The fixed roster](indicator-light-retiming.md) finds no stress-eligible schedule up to 2.00 s.

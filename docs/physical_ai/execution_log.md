@@ -23748,3 +23748,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The lighter arm](indicator-loaded-comparator.md) passes its own 150 g commissioning but is withheld at the task stress gate. The selected arm's achieved task passes. No lighter-arm task rollout is claimed.
 - [Finite silhouette sampling](complex-workcell-motion-silhouette.md) measures partial pin occlusion at two origins. This is a local geometric control.
 - Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Loaded timing and animated precision
+
+- [The lighter-arm timing screen](indicator-light-retiming.md) finds no eligible schedule at 32, 48 or 64 ticks. The 64-tick forecast exceeds the stress cap by 540 Pa. No task rollout is claimed.
+- [The animated precision audit](complex-workcell-motion-precision.md) preserves both translation tracks at 12 and 14 bits. Only 14 bits preserves all sampled clearance signs.
+- Guide and organizer search reviewed. WEB session expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

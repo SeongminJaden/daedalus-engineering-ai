@@ -2266,3 +2266,7 @@ obtained and no category grants automatic approval.
 ### Finite pin silhouette control
 
 [The local audit](complex-workcell-motion-silhouette.md) measures partial occlusion with a 7 × 7 ray grid. It provides no service result or rendered pixel measurement.
+
+### Animated workcell precision control
+
+[The local audit](complex-workcell-motion-precision.md) checks sampled clearance and both translation tracks after rounding. No service result is claimed.

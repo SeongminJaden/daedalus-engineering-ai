@@ -3449,3 +3449,7 @@ commissioning of the changed sections remains unassessed.
 ### Paired loaded commissioning records
 
 [The comparator](indicator-loaded-comparator.md) preserves the lighter arm's commissioning traces and withheld task, alongside the selected arm's separately achieved result.
+
+### Lighter-arm timing records
+
+[The timing record](indicator-light-retiming.md) preserves three forecasts and an unassessed task outcome.

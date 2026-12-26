@@ -6601,3 +6601,7 @@ commissioning of the changed sections remains unassessed.
 ### Paired loaded design comparison
 
 [The lighter arm](indicator-loaded-comparator.md) passes commissioning at 150 g but its task forecast exceeds the stress cap. The selected thicker arm completes the task.
+
+### Lighter-arm timing screen
+
+[The fixed roster](indicator-light-retiming.md) leaves all three schedules above the stress cap. No task replay is selected.

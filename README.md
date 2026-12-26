@@ -3348,3 +3348,7 @@ intervals do not bound the changed-plant simulations.
 ### Paired loaded design comparison
 
 [The lighter-arm comparison](docs/physical_ai/indicator-loaded-comparator.md) passes commissioning but withholds the task at the stress gate. [Finite silhouette sampling](docs/physical_ai/complex-workcell-motion-silhouette.md) measures partial pin occlusion in the synthetic workcell.
+
+### Loaded timing and animated precision
+
+[The lighter arm timing screen](docs/physical_ai/indicator-light-retiming.md) withholds all three schedules. [The animated workcell audit](docs/physical_ai/complex-workcell-motion-precision.md) checks clearance and translation after position rounding.

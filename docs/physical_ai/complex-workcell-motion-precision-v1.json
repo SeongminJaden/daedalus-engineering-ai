@@ -1,0 +1,52 @@
+{
+  "schema": "daedalus.workcell_motion_precision.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "transfer_sha256": "4ab0de34443244e90093be86ff95321432cc1c16b5db6c997a5facbd9c371e2c",
+  "source_glb_bytes": 3345576,
+  "source_zlib9_bytes": 1357648,
+  "candidates": {
+    "12": {
+      "sha256": "8e46ad5c177ce00e1424ed9c607a89e5f6645916c733321ffbaa7a2ad435da41",
+      "glb_bytes": 3345576,
+      "zlib9_bytes": 1319049,
+      "max_vertex_shift_um": 9.531899056412842,
+      "tracks": {
+        "pin-00-0": {
+          "status": "channel_present",
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "status": "channel_present",
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        }
+      },
+      "changed_sign": 864,
+      "unresolved": 0,
+      "max_metric_delta_um": 7.242968624176713
+    },
+    "14": {
+      "sha256": "f6ec42c23918f2e23cae662764ba6665a45793947edea3e35f5dfc93e795b094",
+      "glb_bytes": 3345576,
+      "zlib9_bytes": 1349991,
+      "max_vertex_shift_um": 2.5252962308305333,
+      "tracks": {
+        "pin-00-0": {
+          "status": "channel_present",
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        },
+        "pin-01-0": {
+          "status": "channel_present",
+          "max_error_mm": 0.0,
+          "worst_time_s": 0.0
+        }
+      },
+      "changed_sign": 0,
+      "unresolved": 0,
+      "max_metric_delta_um": 1.6077062606131847
+    }
+  },
+  "scope": "Local position rounding on static bushings of an animated synthetic scene. Translation tracks and sampled bushing metrics only. No service output or playback verified."
+}

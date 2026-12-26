@@ -2582,3 +2582,7 @@ obtained and no category grants automatic approval.
 ### Finite silhouette control
 
 [Local silhouette sampling](complex-workcell-motion-silhouette.md) measures synthetic occlusion. No APP execution or cloud evidence is established.
+
+### Animated precision control
+
+[The local study](complex-workcell-motion-precision.md) measures local stream size and track preservation. No APP run occurred.
