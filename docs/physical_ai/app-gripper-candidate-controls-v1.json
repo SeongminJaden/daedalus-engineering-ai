@@ -4,6 +4,29 @@
     "schema": "daedalus.app_gripper_candidate_audit.v1",
     "reference_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
     "supplied_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
+    "local_resources": {
+      "reference": {
+        "file_bytes": 145028,
+        "declared_meshes": 3,
+        "mesh_nodes": 3,
+        "unique_mesh_triangles": 11520,
+        "declared_node_triangles": 11520,
+        "animation_channels": 0
+      },
+      "supplied": {
+        "file_bytes": 145028,
+        "declared_meshes": 3,
+        "mesh_nodes": 3,
+        "unique_mesh_triangles": 11520,
+        "declared_node_triangles": 11520,
+        "animation_channels": 0
+      },
+      "byte_ratio": 1.0,
+      "node_triangle_ratio": 1.0,
+      "service_gpu_seconds": null,
+      "service_credits": null,
+      "scope": "All declared meshes and mesh nodes, including unreferenced nodes. No scene traversal, GPU timing, or service billing inference."
+    },
     "functional": {
       "aperture": "within_screen",
       "height": "within_screen",
@@ -22,6 +45,29 @@
     "schema": "daedalus.app_gripper_candidate_audit.v1",
     "reference_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
     "supplied_sha256": "1160a77953f287527bd4f6a086e34dde4a4946004b328e86193579792af511c6",
+    "local_resources": {
+      "reference": {
+        "file_bytes": 145028,
+        "declared_meshes": 3,
+        "mesh_nodes": 3,
+        "unique_mesh_triangles": 11520,
+        "declared_node_triangles": 11520,
+        "animation_channels": 0
+      },
+      "supplied": {
+        "file_bytes": 4408,
+        "declared_meshes": 3,
+        "mesh_nodes": 3,
+        "unique_mesh_triangles": 180,
+        "declared_node_triangles": 180,
+        "animation_channels": 0
+      },
+      "byte_ratio": 0.030394130788537387,
+      "node_triangle_ratio": 0.015625,
+      "service_gpu_seconds": null,
+      "service_credits": null,
+      "scope": "All declared meshes and mesh nodes, including unreferenced nodes. No scene traversal, GPU timing, or service billing inference."
+    },
     "functional": {
       "aperture": "within_screen",
       "height": "within_screen",
@@ -40,6 +86,29 @@
     "schema": "daedalus.app_gripper_candidate_audit.v1",
     "reference_sha256": "5907fb79324a55281b90492b6a44e0c958ddaf14d6578c08eb7604d90abd50e6",
     "supplied_sha256": "b697f744aec1baeb28bb9d2ff1cf58a84fa6f06ad69d1025fc645be201b4ef57",
+    "local_resources": {
+      "reference": {
+        "file_bytes": 145028,
+        "declared_meshes": 3,
+        "mesh_nodes": 3,
+        "unique_mesh_triangles": 11520,
+        "declared_node_triangles": 11520,
+        "animation_channels": 0
+      },
+      "supplied": {
+        "file_bytes": 145028,
+        "declared_meshes": 3,
+        "mesh_nodes": 3,
+        "unique_mesh_triangles": 11520,
+        "declared_node_triangles": 11520,
+        "animation_channels": 0
+      },
+      "byte_ratio": 1.0,
+      "node_triangle_ratio": 1.0,
+      "service_gpu_seconds": null,
+      "service_credits": null,
+      "scope": "All declared meshes and mesh nodes, including unreferenced nodes. No scene traversal, GPU timing, or service billing inference."
+    },
     "functional": {
       "aperture": "outside_screen",
       "height": "within_screen",

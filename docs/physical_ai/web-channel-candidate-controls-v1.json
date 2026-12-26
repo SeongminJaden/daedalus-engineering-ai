@@ -25,6 +25,29 @@
         "worst_time_s": 0.0
       }
     },
+    "local_resources": {
+      "reference": {
+        "file_bytes": 3346240,
+        "declared_meshes": 147,
+        "mesh_nodes": 147,
+        "unique_mesh_triangles": 499146,
+        "declared_node_triangles": 499146,
+        "animation_channels": 2
+      },
+      "supplied": {
+        "file_bytes": 3346240,
+        "declared_meshes": 147,
+        "mesh_nodes": 147,
+        "unique_mesh_triangles": 499146,
+        "declared_node_triangles": 499146,
+        "animation_channels": 2
+      },
+      "byte_ratio": 1.0,
+      "node_triangle_ratio": 1.0,
+      "service_gpu_seconds": null,
+      "service_credits": null,
+      "scope": "All declared meshes and mesh nodes, including unreferenced nodes. No scene traversal, GPU timing, or service billing inference."
+    },
     "scope": "Local comparison to the selected synthetic input. Sampled surface gaps and source-projected rays do not establish continuous clearance or rendered detection.",
     "topology": {
       "missing_nodes": [],

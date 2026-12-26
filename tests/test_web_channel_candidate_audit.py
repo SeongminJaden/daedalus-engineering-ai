@@ -8,6 +8,9 @@ def test_candidate_controls_reproduce():
     data = audit.controls()
     assert data == json.loads(Path("docs/physical_ai/web-channel-candidate-controls-v1.json").read_text())
     identity = data["identity"]
+    assert identity["local_resources"]["byte_ratio"] == 1
+    assert identity["local_resources"]["supplied"]["declared_node_triangles"] == 499146
+    assert identity["local_resources"]["service_gpu_seconds"] is None
     assert identity["status"] == "measured"
     assert all(r["max_error_mm"] == 0 for r in identity["motion"].values())
     assert identity["topology"]["changed_nodes"] == []

@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+from scripts import glb_resource_inventory as resources
 from scripts import audit_web_capture_return as capture
 from scripts import audit_web_workcell_static_clearance as clearance
 from scripts import audit_workcell_topology as topology
@@ -64,6 +65,7 @@ def audit(blob):
     result = dict(schema="daedalus.web_channel_candidate_audit.v1",
                   reference_sha256=manifest["glb_sha256"], supplied_sha256=digest(blob),
                   motion_tolerance_mm=MOTION_TOLERANCE_MM, contract=contract, motion=motion_rows,
+                  local_resources=resources.compare(reference, blob),
                   scope="Local comparison to the selected synthetic input. Sampled surface gaps and "
                         "source-projected rays do not establish continuous clearance or rendered detection.")
     if contract["status"] != "within_contract":

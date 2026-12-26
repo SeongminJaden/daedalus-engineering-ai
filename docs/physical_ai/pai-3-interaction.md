@@ -1590,3 +1590,7 @@ The [ordered route](raised-triangle-route.md) carries achieved state between mar
 ### Alternative ordered traversal
 
 The [alternative order](raised-triangle-reorder.md) visits marks 1, 3, 2 and completes all three simulated legs for both gauges. The original order stopped at a training-separation exclusion. This comparison reuses the development fixture.
+
+### Raised fixture timing
+
+The [paired schedule comparison](raised-triangle-schedule.md) tests 20 against 24 controller ticks per leg. Both gauges complete the reused simulated route at 20 ticks in 1.875 s, with higher peak torque and stress. The archive retains achieved handoffs and traces. This is development evidence without hardware validation.

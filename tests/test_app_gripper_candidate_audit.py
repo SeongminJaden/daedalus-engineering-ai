@@ -11,6 +11,9 @@ def test_refined_and_coarse_controls():
     assert identity["reference_sha256"] == identity["supplied_sha256"]
     assert set(identity["functional"].values()) == {"within_screen"}
     assert set(coarse["functional"].values()) == {"within_screen"}
+    assert coarse["local_resources"]["node_triangle_ratio"] == 1 / 64
+    assert coarse["local_resources"]["byte_ratio"] < .04
+    assert coarse["local_resources"]["service_credits"] is None
     assert coarse["supplied_faces"] * 64 == coarse["reference_faces"]
     assert coarse["changed_invariants"] == {}
     assert identity["insertion_margin_pass"]

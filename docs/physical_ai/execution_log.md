@@ -22714,3 +22714,20 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
   returned no matches. The last observed WEB session was expired. Live
   jobs, balance and APP approval remain unverified. No login, upload,
   debit, cloud action or APP run occurred.
+
+## 2026-12-26 KST — Paired schedule and local beta resource inventory
+
+- The [raised fixture schedule](raised-triangle-schedule.md) tests 20 versus
+  24 ticks per leg on the reused 1–3–2 route. Both gauges complete all
+  three simulated legs at 20 ticks in 1.875 s without clipping. Peak
+  requested torque is 3.555/3.658 N·m and peak stress is 92.083/83.948 kPa
+  for 3.5/4 mm. The shorter schedule increases torque and stress.
+  The [trace archive](embodiment-raised-triangle-schedule-v1.json) has SHA-256
+  `bfe0fe69815ea4003b7e74203933461ab1fd4283ad2f2c51a08d76dd7a1b9f70`.
+- Local WEB inventory records 499,146 declared triangles and 3,346,240 bytes
+  for the selected workcell. APP's refined and coarse controls contain
+  11,520 and 180 triangles respectively. These counts do not measure
+  GPU seconds or service credits.
+- Official guides were reviewed and the refreshed organizer mail search
+  returned no matches. Live jobs, balance and APP approval remain
+  unverified. No login, upload, debit, cloud action or APP run occurred.

@@ -15,3 +15,7 @@ The packet retains the local measurements and file hashes. Service provenance,
 elapsed time and credit debit remain empty until independently documented.
 Keep the actual build, preset, receipt and screenshots with the manual report.
 The builder does not upload files or authorize an APP run.
+
+### Local resource inventory
+
+The refined gripper has 11,520 declared triangles in 145,028 bytes. The coarse control has 180 triangles in 4,408 bytes. The audit counts declared meshes and nodes, including unreferenced nodes. These file measurements do not predict GPU time or service credits.

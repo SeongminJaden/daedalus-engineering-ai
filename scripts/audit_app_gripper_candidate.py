@@ -6,6 +6,7 @@ from pathlib import Path
 
 import trimesh
 
+from scripts import glb_resource_inventory as resources
 from scripts import app_gripper_aperture as aperture
 from scripts import choose_app_gripper_opening as opening
 from scripts import export_app_gripper_refinement as export
@@ -54,6 +55,7 @@ def audit(blob):
                if all(r["worst_width_clearance_mm"] is not None for r in section["sections"]) else None)
     return dict(schema="daedalus.app_gripper_candidate_audit.v1",
                 reference_sha256=manifest["glb_sha256"], supplied_sha256=aperture.digest(blob),
+                local_resources=resources.compare(reference, blob),
                 functional=functional["screens"], missing_nodes=sorted(a.keys()-b.keys()),
                 added_nodes=sorted(b.keys()-a.keys()), changed_invariants=changed,
                 reference_faces=sum(r["faces"] for r in a.values()),
