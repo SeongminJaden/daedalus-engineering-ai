@@ -1,0 +1,149 @@
+{
+  "schema": "daedalus.web_uv_weld.v1",
+  "source_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "base_sha256": "9e71f4e038d597a5706961701e6f6ce70e74e457036f0c0e538bd258400042d0",
+  "base_bytes": 3359680,
+  "rows": [
+    {
+      "mode": "position_uv",
+      "bytes": 3359680,
+      "bytes_saved": 0,
+      "sha256": "0e657e43e92d752f6c67b47637ce36201ddafbc7be36c7ef944ef234163cc6cd",
+      "vertices": [
+        {
+          "node": "bushing-3-8",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-3-7",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-3-6",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-3-5",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-3-4",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-3-3",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-3-2",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-3-1",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-3-0",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-2-8",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-2-7",
+          "before": 1700,
+          "after": 1700
+        },
+        {
+          "node": "bushing-2-6",
+          "before": 1700,
+          "after": 1700
+        }
+      ],
+      "max_rgb_error": 0.0,
+      "max_seam_rgb_error": 0
+    },
+    {
+      "mode": "position",
+      "bytes": 3356980,
+      "bytes_saved": 2700,
+      "sha256": "b446cb802fcbf850d0df71d2ccc5c885d3c0a2bb1d0d9a7f85dac7d42af4ee09",
+      "vertices": [
+        {
+          "node": "bushing-3-8",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-3-7",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-3-6",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-3-5",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-3-4",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-3-3",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-3-2",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-3-1",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-3-0",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-2-8",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-2-7",
+          "before": 1700,
+          "after": 1688
+        },
+        {
+          "node": "bushing-2-6",
+          "before": 1700,
+          "after": 1688
+        }
+      ],
+      "max_rgb_error": 41.666666666666664,
+      "max_seam_rgb_error": 41.666666666666664
+    }
+  ],
+  "scope": "Exact position and UV keys on 12 synthetic textured bushings. Position-only welding is a deliberately unsafe control. Triangle order and positions are checked and bilinear RGB sampled at centroids and edge midpoints. No WEB optimization or renderer result is measured."
+}

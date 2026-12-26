@@ -3043,3 +3043,8 @@ The [sealed selector](stepped-spacer-sealed-choice.md) chooses from stepped evid
 ### Matched spacer timing
 
 The [paired timing study](spacer-paired-schedule.md) compares 12, 16 and 20 ticks per mark on one archived simulated route. Both designs pass at 12 ticks, saving 0.25 s against the 16-tick control. Both exceed the separate 3.70 N·m reserve at 12 ticks. The remaining 55 ordered pairs have no timing evidence.
+
+
+### Sealed timing transfer
+
+The [sealed schedule study](spacer-sealed-schedule.md) selects using stepped evidence before scoring one archived spacer route. Four selected contexts pass. The registered choice takes 0.25 s longer than the best observed spacer option. The 3.70 N·m reserve causes abstention despite a feasible spacer option. The other 55 spacer pairs remain untested for timing.

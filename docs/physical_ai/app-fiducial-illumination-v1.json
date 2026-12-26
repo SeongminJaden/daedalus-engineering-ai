@@ -1,0 +1,2758 @@
+{
+  "schema": "daedalus.app_fiducial_illumination.v1",
+  "shift_source_px": [
+    0.37,
+    -0.28
+  ],
+  "gain": 0.85,
+  "offset": 0.07,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "noise_std": 0.00784313725490196,
+  "rows": [
+    {
+      "kind": "flat",
+      "scale": 1,
+      "affine": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "flat",
+      "scale": 1,
+      "affine": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "flat",
+      "scale": 2,
+      "affine": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "flat",
+      "scale": 2,
+      "affine": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "flat",
+      "scale": 4,
+      "affine": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "flat",
+      "scale": 4,
+      "affine": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 0
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 0
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 0
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 1,
+      "affine": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 1,
+      "affine": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 2,
+      "affine": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 2,
+      "affine": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 4,
+      "affine": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "edge",
+      "scale": 4,
+      "affine": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 1,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 2,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 3,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 4,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 5,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 6,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 7,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 8,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 9,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 10,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 11,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 12,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 13,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 14,
+          "status": "unresolved",
+          "rank": 1
+        },
+        {
+          "seed": 15,
+          "status": "unresolved",
+          "rank": 1
+        }
+      ],
+      "noiseless_control": {
+        "status": "unresolved",
+        "rank": 1
+      },
+      "radial_rmse_source_px": null
+    },
+    {
+      "kind": "corner",
+      "scale": 1,
+      "affine": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.39356256866987377,
+            -0.25722758998906936
+          ],
+          "error_source_px": [
+            0.023562568669873774,
+            0.022772410010930666
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.40510300921709325,
+            -0.2544553009707758
+          ],
+          "error_source_px": [
+            0.03510300921709325,
+            0.025544699029224238
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.3990031008760542,
+            -0.2516755137187505
+          ],
+          "error_source_px": [
+            0.029003100876054178,
+            0.028324486281249506
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.40007704822864637,
+            -0.24879610196522736
+          ],
+          "error_source_px": [
+            0.030077048228646375,
+            0.031203898034772665
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4057368533999851,
+            -0.24799184063399282
+          ],
+          "error_source_px": [
+            0.03573685339998511,
+            0.032008159366007205
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.39318686265210456,
+            -0.24882635513343068
+          ],
+          "error_source_px": [
+            0.023186862652104567,
+            0.031173644866569344
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4018898145528087,
+            -0.25483997827629895
+          ],
+          "error_source_px": [
+            0.031889814552808704,
+            0.025160021723701076
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.38982555083870346,
+            -0.2522941235228281
+          ],
+          "error_source_px": [
+            0.019825550838703465,
+            0.02770587647717193
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.3876145277505737,
+            -0.2560325662128418
+          ],
+          "error_source_px": [
+            0.017614527750573705,
+            0.02396743378715821
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4040567626090322,
+            -0.24971602163019888
+          ],
+          "error_source_px": [
+            0.03405676260903223,
+            0.03028397836980115
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.39664492628058606,
+            -0.2507066827690807
+          ],
+          "error_source_px": [
+            0.026644926280586068,
+            0.029293317230919325
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.39219739549760124,
+            -0.25930631226004724
+          ],
+          "error_source_px": [
+            0.022197395497601247,
+            0.020693687739952782
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.40058963473063497,
+            -0.2610807443864825
+          ],
+          "error_source_px": [
+            0.030589634730634974,
+            0.018919255613517538
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.39228137691519305,
+            -0.2490271956043195
+          ],
+          "error_source_px": [
+            0.022281376915193052,
+            0.030972804395680537
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.39916987865402015,
+            -0.24924461754557495
+          ],
+          "error_source_px": [
+            0.029169878654020154,
+            0.03075538245442508
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4002361904602496,
+            -0.2513786206770715
+          ],
+          "error_source_px": [
+            0.030236190460249612,
+            0.02862137932292852
+          ],
+          "illumination": null
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 2,
+        "estimate_source_px": [
+          0.3983676535994507,
+          -0.2519102749739389
+        ],
+        "error_source_px": [
+          0.028367653599450704,
+          0.028089725026061108
+        ],
+        "illumination": null
+      },
+      "radial_rmse_source_px": 0.03939570501958744
+    },
+    {
+      "kind": "corner",
+      "scale": 1,
+      "affine": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3657309803155017,
+            -0.28486921743522914
+          ],
+          "error_source_px": [
+            -0.004269019684498276,
+            -0.004869217435229112
+          ],
+          "illumination": [
+            0.8501015435892789,
+            0.07002506120611353
+          ]
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.376511096601909,
+            -0.2825788940389396
+          ],
+          "error_source_px": [
+            0.006511096601909017,
+            -0.002578894038939572
+          ],
+          "illumination": [
+            0.8501129082307907,
+            0.06992447352437586
+          ]
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3708371816902395,
+            -0.2796916963631017
+          ],
+          "error_source_px": [
+            0.0008371816902394968,
+            0.00030830363689832163
+          ],
+          "illumination": [
+            0.8488708504475339,
+            0.07057395221038358
+          ]
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.37408232625385374,
+            -0.27472514271107895
+          ],
+          "error_source_px": [
+            0.004082326253853741,
+            0.005274857288921075
+          ],
+          "illumination": [
+            0.8518301443039907,
+            0.06941163700618527
+          ]
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.37941243617500703,
+            -0.2740961788194474
+          ],
+          "error_source_px": [
+            0.009412436175007033,
+            0.005903821180552604
+          ],
+          "illumination": [
+            0.8493810937543261,
+            0.07058093570731916
+          ]
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.36518552505633833,
+            -0.27629082770128316
+          ],
+          "error_source_px": [
+            -0.004814474943661662,
+            0.0037091722987168674
+          ],
+          "illumination": [
+            0.8499048980971592,
+            0.07011711235811309
+          ]
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.37184437933564474,
+            -0.2846259056707357
+          ],
+          "error_source_px": [
+            0.0018443793356447413,
+            -0.004625905670735675
+          ],
+          "illumination": [
+            0.8496773412443662,
+            0.06992989209741597
+          ]
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.36098015210185463,
+            -0.2809758085889529
+          ],
+          "error_source_px": [
+            -0.009019847898145361,
+            -0.0009758085889528534
+          ],
+          "illumination": [
+            0.8499311359854385,
+            0.06995023340536946
+          ]
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3591972925108504,
+            -0.2843287262614363
+          ],
+          "error_source_px": [
+            -0.010802707489149577,
+            -0.0043287262614362665
+          ],
+          "illumination": [
+            0.8497965506923234,
+            0.07008062286046544
+          ]
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.37647002493767556,
+            -0.27695105391571606
+          ],
+          "error_source_px": [
+            0.006470024937675567,
+            0.0030489460842839655
+          ],
+          "illumination": [
+            0.8500542144588952,
+            0.07009072893476581
+          ]
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3667051110435111,
+            -0.280417686643413
+          ],
+          "error_source_px": [
+            -0.003294888956488884,
+            -0.00041768664341296224
+          ],
+          "illumination": [
+            0.8500167925715906,
+            0.06974921081990271
+          ]
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.36540446891386075,
+            -0.28576135436801325
+          ],
+          "error_source_px": [
+            -0.004595531086139248,
+            -0.005761354368013227
+          ],
+          "illumination": [
+            0.8503085037593011,
+            0.0700849298656599
+          ]
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3736233068733733,
+            -0.28775947542883024
+          ],
+          "error_source_px": [
+            0.003623306873373311,
+            -0.007759475428830209
+          ],
+          "illumination": [
+            0.8502405808827499,
+            0.07011075531725254
+          ]
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.36171155343605405,
+            -0.2790603882515643
+          ],
+          "error_source_px": [
+            -0.00828844656394595,
+            0.0009396117484357092
+          ],
+          "illumination": [
+            0.8489687372634748,
+            0.0702245613162038
+          ]
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.37269493699729306,
+            -0.2753062380926097
+          ],
+          "error_source_px": [
+            0.0026949369972930626,
+            0.004693761907390348
+          ],
+          "illumination": [
+            0.8499012951359295,
+            0.0703331926235193
+          ]
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3711866070868898,
+            -0.28019559610014855
+          ],
+          "error_source_px": [
+            0.0011866070868897793,
+            -0.0001955961001485207
+          ],
+          "illumination": [
+            0.8498347942116441,
+            0.06996397235621853
+          ]
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 4,
+        "estimate_source_px": [
+          0.37,
+          -0.28000000000000025
+        ],
+        "error_source_px": [
+          0.0,
+          -2.220446049250313e-16
+        ],
+        "illumination": [
+          0.8499999999999999,
+          0.07000000000000002
+        ]
+      },
+      "radial_rmse_source_px": 0.007199639860578169
+    },
+    {
+      "kind": "corner",
+      "scale": 2,
+      "affine": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4175343362103403,
+            -0.27878219574797225
+          ],
+          "error_source_px": [
+            0.04753433621034031,
+            0.0012178042520277765
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4141428473826913,
+            -0.2803451666237453
+          ],
+          "error_source_px": [
+            0.04414284738269131,
+            -0.0003451666237452855
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4262270930982894,
+            -0.27467178466221803
+          ],
+          "error_source_px": [
+            0.05622709309828938,
+            0.005328215337781994
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4152445710781663,
+            -0.259460906996415
+          ],
+          "error_source_px": [
+            0.04524457107816632,
+            0.02053909300358503
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4204363083793983,
+            -0.2517924956292516
+          ],
+          "error_source_px": [
+            0.05043630837939833,
+            0.028207504370748426
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4042871279547588,
+            -0.234917345395997
+          ],
+          "error_source_px": [
+            0.0342871279547588,
+            0.045082654604003014
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4285156341983375,
+            -0.25894151967408086
+          ],
+          "error_source_px": [
+            0.058515634198337496,
+            0.02105848032591917
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.43495725485070563,
+            -0.27353134225327286
+          ],
+          "error_source_px": [
+            0.06495725485070564,
+            0.006468657746727169
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.43774124907209283,
+            -0.24547432581007983
+          ],
+          "error_source_px": [
+            0.06774124907209284,
+            0.0345256741899202
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.40036181194319487,
+            -0.24864300165691966
+          ],
+          "error_source_px": [
+            0.030361811943194872,
+            0.03135699834308037
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.42064340399166295,
+            -0.25408469815944706
+          ],
+          "error_source_px": [
+            0.05064340399166295,
+            0.025915301840552962
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.416598956012851,
+            -0.25800066161642676
+          ],
+          "error_source_px": [
+            0.04659895601285102,
+            0.021999338383573264
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4150014752092111,
+            -0.2530303434842772
+          ],
+          "error_source_px": [
+            0.045001475209211106,
+            0.026969656515722806
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.40790446557284593,
+            -0.2712629361989801
+          ],
+          "error_source_px": [
+            0.037904465572845936,
+            0.008737063801019906
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.4372942935991348,
+            -0.27392363124584246
+          ],
+          "error_source_px": [
+            0.0672942935991348,
+            0.006076368754157568
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.42541760415010565,
+            -0.24469131529485433
+          ],
+          "error_source_px": [
+            0.05541760415010566,
+            0.0353086847051457
+          ],
+          "illumination": null
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 2,
+        "estimate_source_px": [
+          0.41955019040955543,
+          -0.26046736457780767
+        ],
+        "error_source_px": [
+          0.04955019040955544,
+          0.019532635422192357
+        ],
+        "illumination": null
+      },
+      "radial_rmse_source_px": 0.05660802816860876
+    },
+    {
+      "kind": "corner",
+      "scale": 2,
+      "affine": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3627180373169418,
+            -0.30262012019742507
+          ],
+          "error_source_px": [
+            -0.007281962683058196,
+            -0.022620120197425042
+          ],
+          "illumination": [
+            0.8489199329947941,
+            0.0699065406706069
+          ]
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3668647367131437,
+            -0.29727209480691874
+          ],
+          "error_source_px": [
+            -0.0031352632868563157,
+            -0.017272094806918714
+          ],
+          "illumination": [
+            0.8497593124364228,
+            0.07034025279975588
+          ]
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.37612621532501966,
+            -0.2943021798530088
+          ],
+          "error_source_px": [
+            0.006126215325019668,
+            -0.0143021798530088
+          ],
+          "illumination": [
+            0.8512856053198175,
+            0.06930809839203488
+          ]
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3689769769749378,
+            -0.27603919953591644
+          ],
+          "error_source_px": [
+            -0.0010230230250621863,
+            0.003960800464083591
+          ],
+          "illumination": [
+            0.8512763746983385,
+            0.0697608801947176
+          ]
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3716518180759281,
+            -0.2703515855584779
+          ],
+          "error_source_px": [
+            0.0016518180759281242,
+            0.009648414441522146
+          ],
+          "illumination": [
+            0.8502380558231454,
+            0.07004648825327388
+          ]
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.35988130571860266,
+            -0.25058880248190735
+          ],
+          "error_source_px": [
+            -0.010118694281397334,
+            0.02941119751809268
+          ],
+          "illumination": [
+            0.8490012609118763,
+            0.07111183016181186
+          ]
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.38330262216312966,
+            -0.27450642092214794
+          ],
+          "error_source_px": [
+            0.013302622163129663,
+            0.005493579077852084
+          ],
+          "illumination": [
+            0.8491498427616572,
+            0.07089321713329028
+          ]
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.38472432117874034,
+            -0.2936180144879054
+          ],
+          "error_source_px": [
+            0.01472432117874034,
+            -0.013618014487905394
+          ],
+          "illumination": [
+            0.8495837935179664,
+            0.0700497018283085
+          ]
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.38940586992154985,
+            -0.26467782981706367
+          ],
+          "error_source_px": [
+            0.019405869921549856,
+            0.015322170182936357
+          ],
+          "illumination": [
+            0.850806865444976,
+            0.06973453293859652
+          ]
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3463916025568447,
+            -0.272157063038303
+          ],
+          "error_source_px": [
+            -0.023608397443155293,
+            0.007842936961697022
+          ],
+          "illumination": [
+            0.8479040649740971,
+            0.07059278599044677
+          ]
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3678010071748693,
+            -0.27731718481859624
+          ],
+          "error_source_px": [
+            -0.0021989928251306967,
+            0.002682815181403786
+          ],
+          "illumination": [
+            0.849787599529651,
+            0.06973876113687898
+          ]
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3653978821465505,
+            -0.27903423421162465
+          ],
+          "error_source_px": [
+            -0.004602117853449494,
+            0.0009657657883753723
+          ],
+          "illumination": [
+            0.8482056140090686,
+            0.07072296409977805
+          ]
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3649835351934797,
+            -0.27373405516937727
+          ],
+          "error_source_px": [
+            -0.005016464806520293,
+            0.0062659448306227605
+          ],
+          "illumination": [
+            0.8499448368425607,
+            0.06997232731270711
+          ]
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3599185702243856,
+            -0.28839784205016944
+          ],
+          "error_source_px": [
+            -0.010081429775614381,
+            -0.008397842050169413
+          ],
+          "illumination": [
+            0.8502672167601077,
+            0.07009948716672765
+          ]
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.38746261277781335,
+            -0.2931449973631777
+          ],
+          "error_source_px": [
+            0.017462612777813358,
+            -0.013144997363177646
+          ],
+          "illumination": [
+            0.8503445816037308,
+            0.06978056846563357
+          ]
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3802169341994048,
+            -0.26093954115953155
+          ],
+          "error_source_px": [
+            0.010216934199404781,
+            0.019060458840468475
+          ],
+          "illumination": [
+            0.8503056994564754,
+            0.07032501969801568
+          ]
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 4,
+        "estimate_source_px": [
+          0.37000000000000016,
+          -0.2799999999999999
+        ],
+        "error_source_px": [
+          1.6653345369377348e-16,
+          1.1102230246251565e-16
+        ],
+        "illumination": [
+          0.85,
+          0.07
+        ]
+      },
+      "radial_rmse_source_px": 0.0181153733113262
+    },
+    {
+      "kind": "corner",
+      "scale": 4,
+      "affine": false,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5340374174297977,
+            -0.3487362454244047
+          ],
+          "error_source_px": [
+            0.16403741742979772,
+            -0.06873624542440465
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5891261986931603,
+            -0.2698605867060587
+          ],
+          "error_source_px": [
+            0.2191261986931603,
+            0.010139413293941302
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5434672669127482,
+            -0.2966689660030214
+          ],
+          "error_source_px": [
+            0.17346726691274816,
+            -0.016668966003021368
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5354555163580595,
+            -0.39046709840514987
+          ],
+          "error_source_px": [
+            0.16545551635805955,
+            -0.11046709840514984
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5324334878496307,
+            -0.31961007273655095
+          ],
+          "error_source_px": [
+            0.16243348784963074,
+            -0.03961007273655093
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5712308856745607,
+            -0.31689642328593615
+          ],
+          "error_source_px": [
+            0.2012308856745607,
+            -0.03689642328593612
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5000615804839498,
+            -0.24315251467256838
+          ],
+          "error_source_px": [
+            0.13006158048394978,
+            0.03684748532743165
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5776920540085169,
+            -0.24644282708545018
+          ],
+          "error_source_px": [
+            0.20769205400851687,
+            0.03355717291454985
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5361145901297746,
+            -0.3230237086620003
+          ],
+          "error_source_px": [
+            0.1661145901297746,
+            -0.04302370866200028
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5449774274906811,
+            -0.35108721921217284
+          ],
+          "error_source_px": [
+            0.17497742749068113,
+            -0.07108721921217281
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.545886803425027,
+            -0.3437976798921461
+          ],
+          "error_source_px": [
+            0.17588680342502705,
+            -0.06379767989214608
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.6360372072033387,
+            -0.32309928700402835
+          ],
+          "error_source_px": [
+            0.2660372072033387,
+            -0.04309928700402832
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5403494758395205,
+            -0.3679924461986305
+          ],
+          "error_source_px": [
+            0.17034947583952054,
+            -0.08799244619863045
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5194761505527177,
+            -0.39049031970618103
+          ],
+          "error_source_px": [
+            0.14947615055271768,
+            -0.110490319706181
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5400813088643918,
+            -0.34972661820837875
+          ],
+          "error_source_px": [
+            0.17008130886439177,
+            -0.06972661820837872
+          ],
+          "illumination": null
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 2,
+          "estimate_source_px": [
+            0.5222349612643188,
+            -0.3100446139282307
+          ],
+          "error_source_px": [
+            0.1522349612643188,
+            -0.030044613928230657
+          ],
+          "illumination": null
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 2,
+        "estimate_source_px": [
+          0.5549777856927055,
+          -0.33006943201366284
+        ],
+        "error_source_px": [
+          0.1849777856927055,
+          -0.05006943201366282
+        ],
+        "illumination": null
+      },
+      "radial_rmse_source_px": 0.19104640154681224
+    },
+    {
+      "kind": "corner",
+      "scale": 4,
+      "affine": true,
+      "trials": [
+        {
+          "seed": 0,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.35008690177838553,
+            -0.2954368519008593
+          ],
+          "error_source_px": [
+            -0.019913098221614467,
+            -0.01543685190085925
+          ],
+          "illumination": [
+            0.8510262370898839,
+            0.06950742000450312
+          ]
+        },
+        {
+          "seed": 1,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.39438349550709106,
+            -0.23733459848579208
+          ],
+          "error_source_px": [
+            0.02438349550709107,
+            0.042665401514207946
+          ],
+          "illumination": [
+            0.8485597758586817,
+            0.07038191205592534
+          ]
+        },
+        {
+          "seed": 2,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3577970004455153,
+            -0.25485952170241843
+          ],
+          "error_source_px": [
+            -0.012202999554484673,
+            0.025140478297581592
+          ],
+          "illumination": [
+            0.851707325219971,
+            0.06923081916765789
+          ]
+        },
+        {
+          "seed": 3,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.35989126551906747,
+            -0.323556172057974
+          ],
+          "error_source_px": [
+            -0.010108734480932524,
+            -0.04355617205797396
+          ],
+          "illumination": [
+            0.8489627624843689,
+            0.07076813041176148
+          ]
+        },
+        {
+          "seed": 4,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3468912540497846,
+            -0.27223580878469866
+          ],
+          "error_source_px": [
+            -0.023108745950215392,
+            0.007764191215301364
+          ],
+          "illumination": [
+            0.8493476154419616,
+            0.07020647896934887
+          ]
+        },
+        {
+          "seed": 5,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.398323053388651,
+            -0.26069230221764356
+          ],
+          "error_source_px": [
+            0.028323053388650987,
+            0.01930769778235647
+          ],
+          "illumination": [
+            0.8511327517650018,
+            0.07022391358192885
+          ]
+        },
+        {
+          "seed": 6,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.32306440449545515,
+            -0.21024826684823078
+          ],
+          "error_source_px": [
+            -0.04693559550454485,
+            0.06975173315176925
+          ],
+          "illumination": [
+            0.8488819124108956,
+            0.0707260449781905
+          ]
+        },
+        {
+          "seed": 7,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.38273702459371545,
+            -0.22328993371593023
+          ],
+          "error_source_px": [
+            0.012737024593715451,
+            0.0567100662840698
+          ],
+          "illumination": [
+            0.8515266275568539,
+            0.06876951726288869
+          ]
+        },
+        {
+          "seed": 8,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.32698372905210293,
+            -0.2984564816406729
+          ],
+          "error_source_px": [
+            -0.04301627094789706,
+            -0.018456481640672873
+          ],
+          "illumination": [
+            0.8442652999069884,
+            0.07102188195452902
+          ]
+        },
+        {
+          "seed": 9,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.35772045375517936,
+            -0.3024297031575702
+          ],
+          "error_source_px": [
+            -0.012279546244820638,
+            -0.022429703157570147
+          ],
+          "illumination": [
+            0.8506740640847701,
+            0.06934439803647485
+          ]
+        },
+        {
+          "seed": 10,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3495587664480765,
+            -0.30106019490829833
+          ],
+          "error_source_px": [
+            -0.02044123355192351,
+            -0.021060194908298302
+          ],
+          "illumination": [
+            0.8470213783095552,
+            0.07061975044064676
+          ]
+        },
+        {
+          "seed": 11,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.4499562718226461,
+            -0.2727359074615716
+          ],
+          "error_source_px": [
+            0.07995627182264609,
+            0.007264092538428413
+          ],
+          "illumination": [
+            0.8498606457674053,
+            0.07012323090302726
+          ]
+        },
+        {
+          "seed": 12,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3517967929680399,
+            -0.31317406004583886
+          ],
+          "error_source_px": [
+            -0.0182032070319601,
+            -0.03317406004583884
+          ],
+          "illumination": [
+            0.849236367058174,
+            0.0700857600166995
+          ]
+        },
+        {
+          "seed": 13,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3473033621990786,
+            -0.318657162530659
+          ],
+          "error_source_px": [
+            -0.022696637800921404,
+            -0.038657162530658984
+          ],
+          "illumination": [
+            0.8510171007729391,
+            0.07017900162704889
+          ]
+        },
+        {
+          "seed": 14,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.34326485586084393,
+            -0.311866207636943
+          ],
+          "error_source_px": [
+            -0.026735144139156064,
+            -0.03186620763694298
+          ],
+          "illumination": [
+            0.8495232182942168,
+            0.0690472441387438
+          ]
+        },
+        {
+          "seed": 15,
+          "status": "measured",
+          "rank": 4,
+          "estimate_source_px": [
+            0.3465621246513134,
+            -0.2599497283648564
+          ],
+          "error_source_px": [
+            -0.023437875348686577,
+            0.020050271635143613
+          ],
+          "illumination": [
+            0.8488340825478392,
+            0.07082706193423555
+          ]
+        }
+      ],
+      "noiseless_control": {
+        "status": "measured",
+        "rank": 4,
+        "estimate_source_px": [
+          0.37000000000000005,
+          -0.2799999999999997
+        ],
+        "error_source_px": [
+          5.551115123125783e-17,
+          3.3306690738754696e-16
+        ],
+        "illumination": [
+          0.8499999999999999,
+          0.07000000000000005
+        ]
+      },
+      "radial_rmse_source_px": 0.04631470296785606
+    }
+  ],
+  "scope": "Known analytic synthetic template with a global gain and offset. Paired noise tests fixed illumination against joint estimation. No real lighting, detector or APP performance is measured."
+}

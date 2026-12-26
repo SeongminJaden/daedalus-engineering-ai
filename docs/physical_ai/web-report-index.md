@@ -1572,3 +1572,12 @@ The [seam control](web-uv-seam-control-v1.json) samples bilinear RGB at triangle
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_uv_seams
 ```
+
+
+### Attribute-aware vertex welding
+
+The [weld control](web-uv-weld-v1.json) compares actual compact GLB bytes and sampled texture appearance. Exact position and UV welding saves no bytes. Position-only welding removes 144 vertices and saves 2,700 bytes, but changes seam appearance by up to 41.67 mean absolute RGB levels. No WEB optimizer was run.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_uv_weld
+```

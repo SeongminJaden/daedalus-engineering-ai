@@ -22958,3 +22958,11 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB UV control](web-uv-seam-control-v1.json) detects pre-interpolation wrapping on 288 seam triangles. Identity samples match exactly. This is a local synthetic RGB screen.
 - [APP forward-model control](app-fiducial-forward-model-v1.json) removes noiseless interpolation bias on the known synthetic corner. At 4×, 16-seed radial RMSE is 0.0380 pixels. This is not a detector or APP measurement.
 - Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-26 KST — Sealed timing transfer and appearance sensitivity
+
+- [Sealed timing](spacer-sealed-schedule.md) scores stepped-only choices on one archived spacer route. Four selected contexts pass. The registered choice loses 0.25 s to the retrospective best. The torque-reserve abstention misses a feasible option. Archive SHA-256 `491c1f9056c75bef002f81abb9ba47aa004e6ac256f818a619202935aec3de7f`.
+- [UV weld control](web-uv-weld-v1.json) finds 2,700 bytes saved by unsafe position-only welding, with seam color error. Attribute-aware welding preserves appearance and saves no bytes. No WEB job was run.
+- [Illumination control](app-fiducial-illumination-v1.json) reduces 4× synthetic corner radial RMSE from 0.1910 to 0.0463 source pixels by fitting gain and offset. No real detector or APP result is available.
+- Official guide reviewed and refreshed organizer search returned no matches. WEB remains signed out. Live balance and APP approval remain unverified. No upload, debit, cloud action or APP run occurred.

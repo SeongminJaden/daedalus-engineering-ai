@@ -2108,3 +2108,12 @@ The [forward-model control](app-fiducial-forward-model-v1.json) integrates the k
 ```sh
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_fiducial_forward_model
 ```
+
+
+### Synthetic illumination sensitivity
+
+The [illumination study](app-fiducial-illumination-v1.json) applies a known global gain of 0.85 and offset of 0.07 to synthetic corners. At 4× minification, fixed illumination gives 0.1910 source-pixel radial RMSE over 16 seeds. Joint gain and offset estimation gives 0.0463 pixels. Flat and edge cases remain unresolved. The analytic template and illumination model are known. No real detector or APP result is measured.
+
+```sh
+OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_app_fiducial_illumination
+```
