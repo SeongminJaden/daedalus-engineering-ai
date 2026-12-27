@@ -16,6 +16,7 @@
         "state": "seated",
         "bottom_area_mm2": 1743.5402197663625,
         "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
         "supported_fraction": 0.9999999999999959
       },
       "candidate": {
@@ -23,11 +24,12 @@
         "state": "seated",
         "bottom_area_mm2": 1743.5402197663625,
         "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
         "supported_fraction": 0.9999999999999959
       },
       "supported_fraction_change": 0.0,
       "service_provenance_verified": false,
-      "scope": "Horizontal downward bottom faces clipped to a static box top. No contact pressure, fastening, friction or dynamic stability is established."
+      "scope": "Horizontal downward bottom faces clipped to a static box top. Signed COM margin uses the convex hull of contact footprints under gravity. No contact pressure, fastening, friction or dynamic stability is established."
     },
     "floating": {
       "schema": "daedalus.workcell_bushing_support.v1",
@@ -43,6 +45,7 @@
         "state": "seated",
         "bottom_area_mm2": 1743.5402197663625,
         "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
         "supported_fraction": 0.9999999999999959
       },
       "candidate": {
@@ -50,11 +53,12 @@
         "state": "floating",
         "bottom_area_mm2": 1743.5402197663625,
         "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": null,
         "supported_fraction": 0.0
       },
       "supported_fraction_change": -0.9999999999999959,
       "service_provenance_verified": false,
-      "scope": "Horizontal downward bottom faces clipped to a static box top. No contact pressure, fastening, friction or dynamic stability is established."
+      "scope": "Horizontal downward bottom faces clipped to a static box top. Signed COM margin uses the convex hull of contact footprints under gravity. No contact pressure, fastening, friction or dynamic stability is established."
     },
     "penetrating": {
       "schema": "daedalus.workcell_bushing_support.v1",
@@ -70,6 +74,7 @@
         "state": "seated",
         "bottom_area_mm2": 1743.5402197663625,
         "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
         "supported_fraction": 0.9999999999999959
       },
       "candidate": {
@@ -77,11 +82,12 @@
         "state": "penetrating",
         "bottom_area_mm2": 1743.5402197663625,
         "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": null,
         "supported_fraction": 0.0
       },
       "supported_fraction_change": -0.9999999999999959,
       "service_provenance_verified": false,
-      "scope": "Horizontal downward bottom faces clipped to a static box top. No contact pressure, fastening, friction or dynamic stability is established."
+      "scope": "Horizontal downward bottom faces clipped to a static box top. Signed COM margin uses the convex hull of contact footprints under gravity. No contact pressure, fastening, friction or dynamic stability is established."
     },
     "edge": {
       "schema": "daedalus.workcell_bushing_support.v1",
@@ -97,6 +103,7 @@
         "state": "seated",
         "bottom_area_mm2": 1743.5402197663625,
         "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
         "supported_fraction": 0.9999999999999959
       },
       "candidate": {
@@ -104,11 +111,41 @@
         "state": "partial_seat",
         "bottom_area_mm2": 1743.5402197663627,
         "footprint_overlap_mm2": 1194.747220319859,
+        "projected_com_support_margin_mm": 9.99999889593188,
         "supported_fraction": 0.6852421336629431
       },
       "supported_fraction_change": -0.3147578663370528,
       "service_provenance_verified": false,
-      "scope": "Horizontal downward bottom faces clipped to a static box top. No contact pressure, fastening, friction or dynamic stability is established."
+      "scope": "Horizontal downward bottom faces clipped to a static box top. Signed COM margin uses the convex hull of contact footprints under gravity. No contact pressure, fastening, friction or dynamic stability is established."
+    },
+    "overhang": {
+      "schema": "daedalus.workcell_bushing_support.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "496e92df4e466af63b9e5901bc67e06c046db1b825bd3a5c0402aa636b0e9fc8",
+      "nodes": [
+        "bushing-0-0",
+        "bin-0"
+      ],
+      "tolerance_mm": 0.01,
+      "source": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
+        "supported_fraction": 0.9999999999999959
+      },
+      "candidate": {
+        "signed_gap_mm": 0.0,
+        "state": "partial_seat",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 548.7929075231046,
+        "projected_com_support_margin_mm": -10.000001104068096,
+        "supported_fraction": 0.3147578136147865
+      },
+      "supported_fraction_change": -0.6852421863852094,
+      "service_provenance_verified": false,
+      "scope": "Horizontal downward bottom faces clipped to a static box top. Signed COM margin uses the convex hull of contact footprints under gravity. No contact pressure, fastening, friction or dynamic stability is established."
     }
   }
 }

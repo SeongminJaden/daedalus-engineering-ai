@@ -6,14 +6,22 @@ the static 002 workcell. It checks the support is a closed axis-aligned box
 and clips the downward horizontal bushing faces to its top rectangle.
 The default 0.01 mm seating tolerance is illustrative.
 
+The screen also projects the uniform-density solid center of mass onto the
+convex hull of the clipped contact footprints. The signed margin is positive
+inside the hull and negative outside. This is a gravity-only support test.
+
 The [synthetic controls](workcell-bushing-support-controls-v1.json) retain
 1,743.540 mm² of bottom area in the identity control. A 0.5 mm vertical
 shift produces floating or penetration. A 40 mm lateral shift leaves
-68.524% of the bottom area over the bin top. These are authored changes,
+68.524% of the bottom area over the bin top. Its projected COM margin is
+10 mm, versus 26 mm for identity. A 60 mm shift retains 31.476% overlap
+but has a -10 mm margin. Floating and penetrating controls have no margin.
+These are authored changes,
 not observed service defects.
 
 The screen requires closed, consistently wound bushing geometry and a
-horizontal bottom. It does not measure contact pressure, fastening,
+horizontal bottom. The hull permits separated contact patches and assumes
+uniform density. It does not measure contact pressure, fastening,
 friction or stability. Unsupported geometry or animation requires review.
 For WEB or APP, verify the run, source and output receipts separately.
 

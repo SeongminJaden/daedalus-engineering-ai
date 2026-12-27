@@ -3550,3 +3550,5 @@ intervals do not bound the changed-plant simulations.
 [Grating posture alternatives](docs/physical_ai/grating-posture-choice.md) test eight seeded IK solutions. None passes the stationary stress cap; other postures remain open.
 
 [Grating section redesign](docs/physical_ai/grating-deep-section.md) meets the sampled stress cap with a deeper section but exceeds the holding-torque cap.
+
+[Shoulder drive requirements](docs/physical_ai/grating-drive-requirements.md) compares catalog mass and torque with the unchanged controller cap. A signed assistance interval is derived for four stationary holds.

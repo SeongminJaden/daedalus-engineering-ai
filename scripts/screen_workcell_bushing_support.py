@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
+from scipy.spatial import ConvexHull
 
 from scripts.compare_complex_camera_pair import source_bytes
 from scripts.prepare_animated_slide import parse, encode
@@ -27,13 +28,13 @@ def mesh_at(scene, name):
     return mesh
 
 
-def clipped_area(triangle, lo, hi):
-    """Area of a triangle clipped to an axis-aligned rectangle in XZ."""
+def clipped_polygon(triangle, lo, hi):
+    """Clip a triangle to an axis-aligned rectangle in XZ."""
     polygon = [p.copy() for p in np.asarray(triangle, float)]
     for axis, bound, sign in ((0, lo[0], 1), (0, hi[0], -1),
                               (1, lo[1], 1), (1, hi[1], -1)):
         if not polygon:
-            return 0.
+            return []
         clipped = []
         for a, b in zip(polygon, polygon[1:] + polygon[:1]):
             da, db = sign*(a[axis]-bound), sign*(b[axis]-bound)
@@ -42,6 +43,12 @@ def clipped_area(triangle, lo, hi):
             if (da < 0) != (db < 0):
                 clipped.append(a + (b-a)*da/(da-db))
         polygon = clipped
+    return polygon
+
+
+def clipped_area(triangle, lo, hi):
+    """Area of a triangle clipped to an axis-aligned rectangle in XZ."""
+    polygon = clipped_polygon(triangle, lo, hi)
     if len(polygon) < 3:
         return 0.
     p = np.asarray(polygon)
@@ -92,8 +99,17 @@ def inspect(blob, tolerance_mm):
     else:
         state = ("unsupported" if overlap <= 1e-15 else
                  "partial_seat" if overlap < area*(1-1e-8) else "seated")
+    margin = None
+    if abs(gap) <= tolerance_mm and overlap > 1e-15:
+        if closed_part.volume <= 0:
+            raise ValueError("Bushing signed volume unresolved")
+        points = [p for t in triangles for p in clipped_polygon(t, lo[[0, 2]], hi[[0, 2]])]
+        hull = ConvexHull(np.unique(points, axis=0))
+        center = closed_part.center_mass[[0, 2]]
+        margin = float(-np.max(hull.equations[:, :2] @ center + hull.equations[:, 2])*1000)
     return dict(signed_gap_mm=gap, state=state, bottom_area_mm2=area*1e6,
                 footprint_overlap_mm2=overlap*1e6,
+                projected_com_support_margin_mm=margin,
                 supported_fraction=min(1., overlap/area) if abs(gap) <= tolerance_mm else 0.)
 
 
@@ -107,6 +123,7 @@ def compare(candidate, tolerance_mm=.01):
                 supported_fraction_change=b["supported_fraction"]-a["supported_fraction"],
                 service_provenance_verified=False,
                 scope="Horizontal downward bottom faces clipped to a static box top. "
+                      "Signed COM margin uses the convex hull of contact footprints under gravity. "
                       "No contact pressure, fastening, friction or dynamic stability is established.")
 
 
@@ -123,7 +140,8 @@ def controls():
     return dict(schema="daedalus.workcell_bushing_support_controls.v1", synthetic=True,
                 cases={name: compare(blob) for name, blob in (
                     ("identity", source_bytes(SOURCE)), ("floating", shifted([0, .0005, 0])),
-                    ("penetrating", shifted([0, -.0005, 0])), ("edge", shifted([-.04, 0, 0])))})
+                    ("penetrating", shifted([0, -.0005, 0])), ("edge", shifted([-.04, 0, 0])),
+                    ("overhang", shifted([-.06, 0, 0])))})
 
 
 if __name__ == "__main__":

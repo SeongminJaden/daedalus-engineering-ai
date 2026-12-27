@@ -77,3 +77,5 @@ synthetic display fields, and do not constitute APP results.
 The APP motion review can also request the [same-time clearance screen](web-motion-evidence-packet.md#same-time-clearance-change). The motion receipt must declare the matching `cloud_run_id` and cloud receipt hash. These checks bind declarations only. No APP output was evaluated.
 
 The [static bushing support screen](workcell-bushing-support.md) can review a separately verified APP return of the registered 002 source. No APP output was evaluated.
+
+The [bushing support screen](workcell-bushing-support.md) also measures signed projected COM margin. A synthetic overhang retains contact area while placing the COM outside the support hull. No service return was evaluated.

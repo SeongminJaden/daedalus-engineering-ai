@@ -2433,3 +2433,5 @@ The [volume screen](beta-volume-report-screen.md#numeric-display-check) now chec
 [Same-time clearance controls](web-motion-evidence-packet.md#same-time-clearance-change) distinguish timing errors from interval-minimum changes. No WEB result was produced.
 
 [Bushing support controls](workcell-bushing-support.md) distinguish seated, floating, penetrating and partially supported synthetic geometry. No service result was evaluated.
+
+The [bushing support screen](workcell-bushing-support.md) also measures signed projected COM margin. A synthetic overhang retains contact area while placing the COM outside the support hull. No service return was evaluated.

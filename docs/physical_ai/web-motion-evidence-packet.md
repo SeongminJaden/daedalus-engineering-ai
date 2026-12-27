@@ -85,3 +85,5 @@ possible exceedance fractions. Sum seconds only within a node's disjoint
 intervals. Overlapping nodes must not be summed as wall-clock duration.
 The frozen control gives about 0.315 to 0.748 seconds per pin above the
 illustrative 0.1 mm cap. These are bounds, not measured continuous durations.
+
+The [bushing support screen](workcell-bushing-support.md) also measures signed projected COM margin. A synthetic overhang retains contact area while placing the COM outside the support hull. No service return was evaluated.

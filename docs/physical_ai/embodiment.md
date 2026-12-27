@@ -6799,3 +6799,5 @@ commissioning of the changed sections remains unassessed.
 [Grating posture alternatives](grating-posture-choice.md) test eight seeded IK solutions. None passes the stationary stress cap; other postures remain open.
 
 [Grating section redesign](grating-deep-section.md) meets the sampled stress cap with a deeper section but exceeds the holding-torque cap.
+
+[Shoulder drive requirements](grating-drive-requirements.md) compares catalog mass and torque with the unchanged controller cap. A signed assistance interval is derived for four stationary holds.
