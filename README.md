@@ -3600,3 +3600,5 @@ intervals do not bound the changed-plant simulations.
 [Continuation evidence bounds](docs/physical_ai/continuation-evidence-bounds.md) screens fixed-prefix and historical exclusions without inventing missing physical outcomes.
 
 [Micrometer wall pair](docs/physical_ai/micrometer-wall-pair.md) adds a 3.59 mm endpoint rollout at 72 ticks. Both sampled walls pass 92 kPa; the lower wall fails 91.5 kPa. The center remains unknown.
+
+[Micrometer center admission](docs/physical_ai/micrometer-center-entry.md) verifies the center commissioning state and identifies two missing dynamic prefix legs. Center performance remains unknown.

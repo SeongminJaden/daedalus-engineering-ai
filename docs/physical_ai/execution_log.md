@@ -24305,3 +24305,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Wall pair](micrometer-wall-pair.md) adds one lower-wall simulation. Both endpoints pass at 92 kPa, but the lower wall exceeds 91.5 kPa. The center remains untested.
 - [Normal return review](beta-normal-hierarchy-inputs.md#source-relative-return-review) checks sampled world-space normals after receipt binding. Synthetic controls pass; no service return was evaluated.
 - Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Center admission and beta access review
+
+- [Center admission](micrometer-center-entry.md) verifies the 3.60 mm commissioning hold and both endpoint handoffs. The center lacks both dynamic prefix legs. At least three new rollouts are required if all gates pass. No simulation ran.
+- Both tester guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -1,0 +1,232 @@
+{
+  "center_commissioned_start": {
+    "identity": {
+      "arm_sha256": "405e9c0e95aa871fbde56055b846f08341c3ee0f1af53a9dad66a31ea3cac850",
+      "drive": "cubemars_ak80_64_kv80",
+      "inertia_kg_m2": 0.23121919999999999,
+      "mass_kg": 1.1689727163076922
+    },
+    "release_sha256": "d5c832870dbcec0dc612b4c8e91cc1b2d37cf7823069ed1192c52029dc8622ee"
+  },
+  "center_prefix": {
+    "high_records": 0,
+    "identity": {
+      "arm_sha256": "405e9c0e95aa871fbde56055b846f08341c3ee0f1af53a9dad66a31ea3cac850",
+      "drive": "cubemars_ak80_64_kv80",
+      "inertia_kg_m2": 0.23121919999999999,
+      "mass_kg": 1.1689727163076922
+    },
+    "lattice_records": 0,
+    "release": null,
+    "status": "missing_lattice_predecessor",
+    "traces": []
+  },
+  "center_suffix": {
+    "action": null,
+    "physical_passed": null,
+    "run": null,
+    "status": "blocked_predecessor"
+  },
+  "discrete_decisions": {
+    "joint_reserve": {
+      "per_wall": {
+        "3.59": "fail",
+        "3.61": "pass"
+      },
+      "required_walls_mm": [
+        "3.59",
+        "3.61"
+      ],
+      "status": "fail",
+      "stress_pa": 91500,
+      "torque_nm": 3.58
+    },
+    "registered": {
+      "per_wall": {
+        "3.59": "pass",
+        "3.61": "pass"
+      },
+      "required_walls_mm": [
+        "3.59",
+        "3.61"
+      ],
+      "status": "pass",
+      "stress_pa": 92000,
+      "torque_nm": 3.7
+    },
+    "torque_reserve": {
+      "per_wall": {
+        "3.59": "pass",
+        "3.61": "pass"
+      },
+      "required_walls_mm": [
+        "3.59",
+        "3.61"
+      ],
+      "status": "pass",
+      "stress_pa": 92000,
+      "torque_nm": 3.58
+    },
+    "with_center": {
+      "per_wall": {
+        "3.59": "pass",
+        "3.60": "unknown",
+        "3.61": "pass"
+      },
+      "required_walls_mm": [
+        "3.59",
+        "3.60",
+        "3.61"
+      ],
+      "status": "unknown",
+      "stress_pa": 92000,
+      "torque_nm": 3.7
+    }
+  },
+  "endpoint_controls": {
+    "3.59": {
+      "prefix": {
+        "high_records": 1,
+        "identity": {
+          "arm_sha256": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+          "drive": "cubemars_ak80_64_kv80",
+          "inertia_kg_m2": 0.23121919999999999,
+          "mass_kg": 1.1681430793323078
+        },
+        "lattice_records": 1,
+        "release": {
+          "identity": {
+            "arm_sha256": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+            "drive": "cubemars_ak80_64_kv80",
+            "inertia_kg_m2": 0.23121919999999999,
+            "mass_kg": 1.1681430793323078
+          },
+          "release_sha256": "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc"
+        },
+        "status": "verified_high_handoff",
+        "traces": [
+          "a170dbfc015df44fee5895a08d42a563552032c2a3a3247fe7ab11d3492f07bf",
+          "0553ca194ae796c757be3227b3b0cc59662bcef39f301163c89c1db35903b372"
+        ]
+      },
+      "route": {
+        "action": {
+          "branch": "icosahedral_linear",
+          "command_m": [
+            0.39,
+            0.23,
+            0.12
+          ],
+          "margin_m": -0.0013528064559485825,
+          "status": "issued"
+        },
+        "identity": {
+          "arm_sha256": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+          "drive": "cubemars_ak80_64_kv80",
+          "inertia_kg_m2": 0.23121919999999999,
+          "mass_kg": 1.1681430793323078
+        },
+        "peak_stress_pa": 91782.28781143427,
+        "peak_torque_nm": 3.565141912541903,
+        "prefix_traces": [
+          "a170dbfc015df44fee5895a08d42a563552032c2a3a3247fe7ab11d3492f07bf",
+          "0553ca194ae796c757be3227b3b0cc59662bcef39f301163c89c1db35903b372"
+        ],
+        "route_native_pass": true,
+        "start": {
+          "identity": {
+            "arm_sha256": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+            "drive": "cubemars_ak80_64_kv80",
+            "inertia_kg_m2": 0.23121919999999999,
+            "mass_kg": 1.1681430793323078
+          },
+          "release_sha256": "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc"
+        },
+        "suffix_trace": "c3f86da2f99078da832d04966fd26759fda477c97353e6df70185763ef10235e"
+      }
+    },
+    "3.61": {
+      "prefix": {
+        "high_records": 1,
+        "identity": {
+          "arm_sha256": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+          "drive": "cubemars_ak80_64_kv80",
+          "inertia_kg_m2": 0.23121919999999999,
+          "mass_kg": 1.1698020390861537
+        },
+        "lattice_records": 1,
+        "release": {
+          "identity": {
+            "arm_sha256": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+            "drive": "cubemars_ak80_64_kv80",
+            "inertia_kg_m2": 0.23121919999999999,
+            "mass_kg": 1.1698020390861537
+          },
+          "release_sha256": "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8"
+        },
+        "status": "verified_high_handoff",
+        "traces": [
+          "7664feba22c77d34e9ff1bb30497686add793b3bf820528d9e706f5138a73817",
+          "9a313c79588e3d31462aef072bb2527296307036b1b6c9cf046f7bdc1f95f420"
+        ]
+      },
+      "route": {
+        "action": {
+          "branch": "icosahedral_linear",
+          "command_m": [
+            0.39,
+            0.23,
+            0.12
+          ],
+          "margin_m": -0.001352814582479947,
+          "status": "issued"
+        },
+        "identity": {
+          "arm_sha256": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+          "drive": "cubemars_ak80_64_kv80",
+          "inertia_kg_m2": 0.23121919999999999,
+          "mass_kg": 1.1698020390861537
+        },
+        "peak_stress_pa": 91420.34296046798,
+        "peak_torque_nm": 3.569127179559334,
+        "prefix_traces": [
+          "7664feba22c77d34e9ff1bb30497686add793b3bf820528d9e706f5138a73817",
+          "9a313c79588e3d31462aef072bb2527296307036b1b6c9cf046f7bdc1f95f420"
+        ],
+        "route_native_pass": true,
+        "start": {
+          "identity": {
+            "arm_sha256": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+            "drive": "cubemars_ak80_64_kv80",
+            "inertia_kg_m2": 0.23121919999999999,
+            "mass_kg": 1.1698020390861537
+          },
+          "release_sha256": "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8"
+        },
+        "suffix_trace": "ee5a01507934b652beb2d8f7d07bebe2fa67327fd1ff642346180f32c0e24ecc"
+      }
+    }
+  },
+  "goal_m": [
+    0.39,
+    0.23,
+    0.12
+  ],
+  "minimum_new_rollouts_for_passing_center": 3,
+  "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+  "payload_kg": 0.15,
+  "schema": "daedalus.micrometer_center_entry.v1",
+  "scope": "Authenticated route archives contain neither center prefix leg. Lower and upper endpoint controls are matched to their own verified handoffs. A three-rollout minimum assumes that every preceding gate passes. No center policy query, simulation, interval certificate or hardware result.",
+  "sources": {
+    "embodiment-independent-reset-pair-v1.json": "f6c1f915fb7add178ed569c113a840ce17c10c004f16b7777969528138134406",
+    "embodiment-lattice-datum-execution-v1.json": "5c1331c25f7676509920c20d939567c396b50f4bc3185349330e19c7fd9ff051",
+    "embodiment-micrometer-strip-transfer-v1.json": "1f9b8f59fd0fd283f8ba80b18273437631f9737c675c9b92a4347245ef7031f8",
+    "embodiment-micrometer-wall-pair-v1.json": "e8846b791a5a477db73dfeba8fe635e7ac18b58064a8874e554920f9b274e9c0",
+    "embodiment-route-equivariant-adapter-v1.json": "7af55cbe24aa1ec3b8a37244bc789c4f0702c7d29e21a1bc22ecf03841d126bc"
+  },
+  "ticks": [
+    64,
+    64,
+    72
+  ]
+}
