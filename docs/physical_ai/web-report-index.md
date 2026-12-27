@@ -2541,3 +2541,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Texture mip and visible cue screen](workcell-label-roll-texture-motion.md#texture-mip-and-visible-cue-screen) models source-only cue attenuation and spool mip bytes. No service result or GPU residency is verified.
 
 [Candidate texture contrast review](workcell-label-roll-texture-motion.md#candidate-texture-contrast-review) adds receipt-bound static cue measurements. Only synthetic controls were evaluated.
+
+[Contrast finding preparation](workcell-label-roll-texture-motion.md#local-contrast-finding-preparation) creates a local draft from bound evidence. No service issue was filed.

@@ -3797,3 +3797,5 @@ commissioning of the changed sections remains unassessed.
 [Loaded encoder light gauge](encoder-light-gauge.md) records the mass and stress tradeoff of a 3.0 mm wall. The target stress gate blocks task motion.
 
 [Loaded encoder actuator substitution](encoder-ak70-commission.md) passes nine simulated gates with the AK70-10 at the original deadline. Torque margin is 0.001163 N·m; installed qualification remains open.
+
+[AK70 drain-collar transfer](ak70-drain-transfer.md) passes nine simulated gates on a previously studied synthetic fixture. This is not a new held-out family.

@@ -106,3 +106,12 @@ python -m scripts.review_label_roll_texture_mips --controls
 python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb --mips
 python -m pytest -q tests/test_label_roll_texture_mip_return.py tests/test_label_roll_texture_receipt.py
 ```
+
+## Local contrast finding preparation
+
+The [WEB draft helper](../../scripts/draft_web_label_roll_mip_issue.py) requires a declared completed receipt and matching source and return hashes. It prepares one contrast-attenuation draft with registered RGB witnesses. Identity produces no draft. Candidate occlusion and rendered detection must be checked separately before submitting. Synthetic controls do not establish a service defect.
+
+```sh
+python -m scripts.draft_web_label_roll_mip_issue /path/to/receipt.json /path/to/returned.glb
+python -m pytest -q tests/test_web_label_roll_mip_issue.py
+```

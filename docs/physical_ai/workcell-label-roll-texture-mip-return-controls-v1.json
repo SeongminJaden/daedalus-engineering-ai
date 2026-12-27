@@ -107,7 +107,8 @@
         }
       ]
     },
-    "registered_probes": 32
+    "registered_probes": 32,
+    "attenuated_probes": {}
   },
   "reduced": {
     "schema": "daedalus.label_roll_texture_mip_return.v1",
@@ -232,6 +233,78 @@
         }
       ]
     },
-    "registered_probes": 32
+    "registered_probes": 32,
+    "attenuated_probes": {
+      "2": {
+        "source_rgb": [
+          225,
+          75,
+          35
+        ],
+        "candidate_rgb": [
+          112,
+          65,
+          68
+        ],
+        "source_contrast": 198.80895352071042,
+        "candidate_contrast": 80.66597795849252
+      },
+      "3": {
+        "source_rgb": [
+          225,
+          75,
+          35
+        ],
+        "candidate_rgb": [
+          112,
+          65,
+          68
+        ],
+        "source_contrast": 198.80895352071042,
+        "candidate_contrast": 80.66597795849252
+      },
+      "8": {
+        "source_rgb": [
+          35,
+          195,
+          125
+        ],
+        "candidate_rgb": [
+          35,
+          88,
+          98
+        ],
+        "source_contrast": 141.15594213493105,
+        "candidate_contrast": 30.805843601498726
+      },
+      "13": {
+        "source_rgb": [
+          245,
+          190,
+          45
+        ],
+        "candidate_rgb": [
+          87,
+          92,
+          85
+        ],
+        "source_contrast": 252.26969695149674,
+        "candidate_contrast": 62.41794613730894
+      },
+      "19": {
+        "source_rgb": [
+          245,
+          245,
+          235
+        ],
+        "candidate_rgb": [
+          110,
+          125,
+          143
+        ],
+        "source_contrast": 315.9192934912333,
+        "candidate_contrast": 113.21660655575224
+      }
+    }
   }
 }

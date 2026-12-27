@@ -24594,3 +24594,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [AK70 commissioning](encoder-ak70-commission.md) passes nine sampled task gates at the original 64-tick deadline after independent 100 g commissioning. Peak requested torque is 3.698837 N·m against 3.700 N·m. The AK80 control fails at 3.706570 N·m. Installed performance remains unverified.
 - [Candidate texture review](workcell-label-roll-texture-motion.md#candidate-texture-contrast-review) identifies attenuated source-visible probes in a synthetic level-5 control. Receipt binding is required for service returns. No service output was evaluated.
 - Eight focused tests pass and the actuator and synthetic cue reports replay byte-identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — AK70 task transfer and contrast finding preparation
+
+- [Drain-collar transfer](ak70-drain-transfer.md) passes nine sampled gates from the achieved 100 g commissioning release. Error is 0.747 mm, torque 3.342279 N·m and stress 70.594 kPa. The synthetic fixture was previously studied and is not a fresh held-out family.
+- [Contrast finding preparation](workcell-label-roll-texture-motion.md#local-contrast-finding-preparation) creates one local draft with RGB witnesses from declared bound evidence. Identity creates no draft. No service output was evaluated or issue filed.
+- Eight focused tests pass and the transfer report replays byte-identically. Synthetic contrast controls also replay identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

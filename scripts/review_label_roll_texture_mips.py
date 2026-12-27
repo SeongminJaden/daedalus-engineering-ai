@@ -62,8 +62,13 @@ def compare(candidate):
                                  attenuated_probe_ids=[i for i in known
                                                        if measured[i] < CONTRAST_FRACTION * baseline[i]]))
             views[name] = rows
+        attenuated = [int(i) for i in np.flatnonzero(valid & (baseline > 0) &
+                      (measured < CONTRAST_FRACTION * baseline))]
+        witnesses = {str(i): dict(source_rgb=rgb[i].tolist(), candidate_rgb=actual[i].tolist(),
+                                  source_contrast=float(baseline[i]), candidate_contrast=float(measured[i]))
+                     for i in attenuated}
         return dict(result, status="compared" if valid.all() else "partial", views=views,
-                    registered_probes=int(valid.sum()))
+                    registered_probes=int(valid.sum()), attenuated_probes=witnesses)
     except (ValueError, KeyError, IndexError, TypeError) as exc:
         return dict(result, status="unresolved", reason=str(exc), views={})
 
