@@ -1,0 +1,127 @@
+{
+  "experiment": {
+    "admission": {
+      "admitted": false,
+      "historical_goal_gap_m": 0.017804493814764812,
+      "history_separate": true,
+      "training_delta_gap_m": 0.04466651897889695,
+      "training_goal_gap_m": 0.06863057178456869
+    },
+    "checks": null,
+    "command_m": null,
+    "ik": null,
+    "plan": {
+      "caps": {
+        "mass_kg": 1.2,
+        "requested_torque_nm": 3.7,
+        "stress_pa": 92000.0
+      },
+      "design": {
+        "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+        "drive": "cubemars_ak70_10_kv100",
+        "inertia_kg_m2": 0.007534787999999999,
+        "mass_kg": 0.8591544384615386
+      },
+      "geometry": {
+        "axial_standoff_mm": 15,
+        "base_center_mm": [
+          420,
+          80,
+          25
+        ],
+        "family": "bellows crown standoff",
+        "frame": "robot base",
+        "free_height_mm": 45,
+        "goal_m": [
+          0.42,
+          0.08,
+          0.085
+        ],
+        "normal": "+Z"
+      },
+      "historical_min_m": 0.02,
+      "history_sha256": "2a21fce9b46df7d3a66af8219403d63afa3a45093c17b67b540b03b5fad55a21",
+      "hold_trace": "a59a96aa318f88e6f7dfe81ff0a0938a60e8e345248b68b688e09c2bb6b5fdc9",
+      "limits": {
+        "displacement_limit_m": 5e-07,
+        "goal_limit_m": 0.001,
+        "stress_limit_pa": 100000.0,
+        "torque_cap_nm": 4.0
+      },
+      "max_runs": 1,
+      "model": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+      "payload_kg": 0.1,
+      "rates_hz": [
+        32,
+        256
+      ],
+      "release_sha256": "ce54234c33e60ece30672aa1cebd20f5343848874e1e7cd84bf86e349aa049aa",
+      "selection_sha256": [
+        "574392c75e92c00250c841220bd3366eaa5269d8248c4c3213ee3d299ba2bfd6",
+        "d4e2da31f63bdb952288a7f0bc897dd90e544717c21d8acf60c6d2407333e73f"
+      ],
+      "sources": {
+        "embodiment-ak70-drain-transfer-v1.json": "f20353e2ccdef7f36cf810168046c6a315c9a2f8c758c1bbbbef5daf2932ffbb",
+        "embodiment-encoder-ak70-v1.json": "18e92fffb562c7886b03183a5bdb3c673a3d3740b25db5454fb4dc008fcc598d",
+        "embodiment-encoder-index-target-v1.json": "5026f8d9e8b197e2563a428e019353a17a326fdea96cff08a912a6dda0f3c103",
+        "embodiment-frame-cam-follower-choice-v1.json": "187b27ffc9bba06662dff3f4d4e486fa28f0284fea1bbd46c35d3c04b04360cb",
+        "embodiment-sealed-drive-dataset-v1.json": "0afe943550f344ab71eac466cadf0bddd9cd34e1f8f94b5232cc3c540cc5be27"
+      },
+      "ticks": 64,
+      "training_min_m": 0.004,
+      "training_sha256": "5f1a73f34121f2fb5c0f02cb6bf1cc94e2a7b4528f976cd98339a0273a58f770"
+    },
+    "plan_sha256": "9fd89821e6affde66afa3ecdad8fdb6eba7eb23b363394a03ef177164469984e",
+    "run": null,
+    "start": {
+      "q_rad": [
+        -0.03963202476607595,
+        0.013927169934818085,
+        0.7554608520383589,
+        -0.013459670355183086,
+        -1.7072614987233898,
+        1.2342815659501267e-06
+      ],
+      "qd_rad_s": [
+        -2.955662727034474e-05,
+        3.681785193684669e-05,
+        0.00010795642456620555,
+        -0.00012096550091817782,
+        -0.003655871350785585,
+        -7.442594061811839e-06
+      ],
+      "reference_q_rad": [
+        -0.03963789801966516,
+        0.01396737639473667,
+        0.7554037320864857,
+        -0.013493533796148142,
+        -1.7081835940368868,
+        -7.646217510164158e-19
+      ]
+    },
+    "start_static": null,
+    "status": "excluded",
+    "target_static": null,
+    "tool_m": [
+      0.45011940449818655,
+      0.18008462130543368,
+      0.01999697190475652
+    ]
+  },
+  "schema": "daedalus.ak70_bellows_transfer.v1",
+  "scope": "Single new geometry-authored synthetic fixture. Fixed before inference; shared commissioning and benchmark lineage. Point motion only, no bellows deformation or physical inspection.",
+  "scores": [
+    {
+      "choice": "ak70",
+      "decision_sha256": "574392c75e92c00250c841220bd3366eaa5269d8248c4c3213ee3d299ba2bfd6",
+      "status": "excluded",
+      "trace_sha256": null
+    },
+    {
+      "choice": null,
+      "decision_sha256": "d4e2da31f63bdb952288a7f0bc897dd90e544717c21d8acf60c6d2407333e73f",
+      "status": "abstained_on_encoder",
+      "trace_sha256": null
+    }
+  ]
+}

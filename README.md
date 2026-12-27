@@ -3716,3 +3716,7 @@ intervals do not bound the changed-plant simulations.
 The [sealed drive dataset](docs/physical_ai/sealed-drive-dataset.md) exports
 encoder-only selection inputs and separate retrospective drain outcomes. Three
 of four drive–task slots have synthetic traces; AK80 drain remains unobserved.
+
+[Bellows crown admission](docs/physical_ai/ak70-bellows-transfer.md) excludes
+the preregistered point for historical overlap before policy inference.
+The frozen drive decisions retain unknown motion outcomes.

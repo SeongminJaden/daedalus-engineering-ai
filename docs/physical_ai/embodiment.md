@@ -6959,3 +6959,7 @@ commissioning of the changed sections remains unassessed.
 [Sealed drive dataset](sealed-drive-dataset.md) reproduces encoder-only drive
 selection and scores the previously studied drain fixture separately. The
 unobserved AK80 drain slot remains null.
+
+[Bellows crown admission](ak70-bellows-transfer.md) checks the new fixture
+against historical and training goals before inference. Historical overlap
+excludes the target and no motion is evaluated.

@@ -2191,3 +2191,6 @@ commissioning of the changed sections remains unassessed.
 The [sealed drive dataset](sealed-drive-dataset.md) exposes authenticated
 encoder-only selection inputs and separate retrospective transfer outcomes.
 It preserves three observed traces and one unobserved comparator.
+
+[Bellows crown admission](ak70-bellows-transfer.md) retains the sealed drive
+choices and excludes a historically overlapping target before execution.

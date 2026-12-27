@@ -24618,3 +24618,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Dataset export](sealed-drive-dataset.md) links four drive–task slots to three unique synthetic traces. The AK80 drain outcome is null. Two fixture groups retain shared commissioning lineage.
 - The development reader reconstructs AK70 at 3.70 N·m and abstention at 3.69 N·m without opening drain archives. Separate evaluation matches the prior transfer scores. This is retrospective evidence, with no new simulation or hardware test.
 - Seven focused tests pass and the export replays byte-identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Bellows admission and local packet integrity
+
+- [Bellows crown admission](ak70-bellows-transfer.md) fixes a geometry-derived target. Its 17.804 mm historical gap fails the 20 mm gate. AK70 remains selected at 3.70 N·m, but no inference or motion runs; the 3.69 N·m choice remains abstained.
+- [Local packet verification](workcell-label-roll-texture-motion.md#local-packet-integrity-check) binds the 006 GLB, regenerated manifest and hypothetical APP payload. The 23 indexed WEB jobs have no matching source or scene. Live history and billing remain unverified.
+- Five focused tests pass and the bellows record replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

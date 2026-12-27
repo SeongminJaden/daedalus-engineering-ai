@@ -1,0 +1,15 @@
+{
+  "schema": "daedalus.label_roll_candidate_verification.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "glb_bytes": 3831904,
+  "indexed_web_jobs": 23,
+  "archived_exact_matches": [],
+  "archived_scene_matches": [],
+  "hypothetical_app_payload_bytes": 3969796,
+  "runtime_vram_measured": false,
+  "live_job_list_verified": false,
+  "host_approval_verified": false,
+  "device_eligibility_verified": false,
+  "billing_verified": false,
+  "submission_authorized": false
+}

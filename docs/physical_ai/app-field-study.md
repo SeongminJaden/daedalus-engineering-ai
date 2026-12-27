@@ -2838,3 +2838,7 @@ No application, credit redemption, billing change or resource launch was perform
 [Rest-pose scale diagnosis](workcell-label-roll-texture-motion.md#rest-pose-scale-diagnosis) separates synthetic shared scale changes from local anchor drift. No service result was evaluated.
 
 [Matched WEB and APP comparison](workcell-label-roll-texture-motion.md#matched-web-and-app-comparison) requires declared matched settings and closed APP evidence. Only synthetic controls were tested.
+
+[Local packet integrity verification](workcell-label-roll-texture-motion.md#local-packet-integrity-check)
+binds the hypothetical APP payload to the exact candidate GLB. Runtime VRAM,
+host approval, device eligibility and billing remain unverified.

@@ -138,3 +138,21 @@ The following command reads local evidence only. Keep receipts and cloud details
 python -m scripts.compare_label_roll_tracks --web-receipt /path/web.json --web-glb /path/web.glb --app-receipt /path/app.json --app-glb /path/app.glb --app-bundle /path/bundle.json --cloud-receipt /path/cloud.json --plan-as-of "<verified ISO timestamp>"
 python -m pytest -q tests/test_compare_label_roll_tracks.py
 ```
+
+## Local packet integrity check
+
+The [verification report](workcell-label-roll-candidate-verification-v1.json)
+checks the actual GLB against the registered source hash, regenerates the
+manifest and compares the APP payload estimate for the same bytes. The local
+index contained 23 WEB jobs with no exact or canonical scene match. This is
+an offline check and does not establish live job history or pricing.
+
+```sh
+.venv/bin/python -m scripts.verify_label_roll_candidate_packet artifacts/beta/complex-workcell-label-roll-texture-006
+.venv/bin/python -m pytest -q tests/test_verify_label_roll_candidate_packet.py
+```
+
+A changed GLB or manifest is rejected. Before any manual WEB submission,
+verify the current job list, quote and balance. APP host approval, device
+eligibility, runtime VRAM and billing remain unverified. No upload or run
+is authorized by this report.
