@@ -3692,3 +3692,5 @@ intervals do not bound the changed-plant simulations.
 [Encoder index-face target](docs/physical_ai/embodiment-encoder-index-target.md) tests four stationary design-policy combinations. All exceed torque and stress limits; no rollout is authorized.
 
 [Encoder payload attribution](docs/physical_ai/encoder-payload-attribution.md) isolates stress at a 100 g hypothetical load on the short radial posture.
+
+[Encoder load qualification](docs/physical_ai/encoder-load-qualification.md) selects a stationary candidate under explicit load requirements and preserves unknown motion outcomes.

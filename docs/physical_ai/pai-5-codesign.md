@@ -2167,3 +2167,5 @@ commissioning of the changed sections remains unassessed.
 [Encoder index-face target](embodiment-encoder-index-target.md) tests a registered independent point. All four stationary combinations exceed torque and stress limits; no rollout is authorized.
 
 [Encoder payload attribution](encoder-payload-attribution.md) isolates stress as a limiting constraint at 100 g for the short radial posture. No motion or hardware is qualified.
+
+[Encoder load qualification](encoder-load-qualification.md) retains sixteen stationary observations and null motion labels. The short radial candidate qualifies at 0 g only among the registered load requirements.

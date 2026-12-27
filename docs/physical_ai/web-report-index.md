@@ -2531,3 +2531,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Textured return review](workcell-label-roll-texture-motion.md#declared-return-review) binds declared input and output hashes. APP requires closed cloud evidence. No service return was evaluated.
 
 [Textured return review](workcell-label-roll-texture-motion.md#declared-return-review) now checks root translation channels alongside static UV samples. A frozen synthetic control requires review. No service result was evaluated.
+
+[Paired cue visibility](workcell-label-roll-texture-motion.md#paired-cue-visibility) compares registered cue identities as well as visible counts. Synthetic controls only.

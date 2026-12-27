@@ -1,0 +1,305 @@
+{
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.label_roll_texture_visibility_return.v1",
+    "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "candidate_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "service_provenance_verified": false,
+    "views": {
+      "overhead": [
+        {
+          "time_s": 0.0,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 0.5,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 1.0,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 1.5,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 2.0,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        }
+      ],
+      "oblique": [
+        {
+          "time_s": 0.0,
+          "unresolved": 0,
+          "source_visible_cues": 1,
+          "candidate_visible_cues": 1,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 0.5,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 1.0,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 1.5,
+          "unresolved": 0,
+          "source_visible_cues": 2,
+          "candidate_visible_cues": 2,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 2.0,
+          "unresolved": 0,
+          "source_visible_cues": 2,
+          "candidate_visible_cues": 2,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        }
+      ],
+      "along_slot": [
+        {
+          "time_s": 0.0,
+          "unresolved": 0,
+          "source_visible_cues": 3,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 0.5,
+          "unresolved": 0,
+          "source_visible_cues": 3,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 1.0,
+          "unresolved": 0,
+          "source_visible_cues": 3,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 1.5,
+          "unresolved": 0,
+          "source_visible_cues": 3,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        },
+        {
+          "time_s": 2.0,
+          "unresolved": 0,
+          "source_visible_cues": 3,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 0
+        }
+      ]
+    },
+    "scope": "Registered static texels moved along root translations, with fixed pinhole cameras and fixture triangle occlusion. No rendered recognition or physical measurement.",
+    "status": "compared"
+  },
+  "shifted_uv": {
+    "schema": "daedalus.label_roll_texture_visibility_return.v1",
+    "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "candidate_sha256": "c2f067e5d321b62757c5a3dc320a56a616a74db7366f820db249931519edbb50",
+    "service_provenance_verified": false,
+    "views": {
+      "overhead": [
+        {
+          "time_s": 0.0,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 0.5,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 1.0,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 1.5,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 2.0,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 15
+        }
+      ],
+      "oblique": [
+        {
+          "time_s": 0.0,
+          "unresolved": 0,
+          "source_visible_cues": 1,
+          "candidate_visible_cues": 1,
+          "lost_visible_cues": 1,
+          "gained_visible_cues": 1,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 0.5,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 1.0,
+          "unresolved": 0,
+          "source_visible_cues": 0,
+          "candidate_visible_cues": 0,
+          "lost_visible_cues": 0,
+          "gained_visible_cues": 0,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 1.5,
+          "unresolved": 0,
+          "source_visible_cues": 2,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 1,
+          "gained_visible_cues": 2,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 2.0,
+          "unresolved": 0,
+          "source_visible_cues": 2,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 1,
+          "gained_visible_cues": 2,
+          "changed_rgb": 15
+        }
+      ],
+      "along_slot": [
+        {
+          "time_s": 0.0,
+          "unresolved": 0,
+          "source_visible_cues": 3,
+          "candidate_visible_cues": 4,
+          "lost_visible_cues": 2,
+          "gained_visible_cues": 3,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 0.5,
+          "unresolved": 0,
+          "source_visible_cues": 3,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 2,
+          "gained_visible_cues": 2,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 1.0,
+          "unresolved": 0,
+          "source_visible_cues": 3,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 2,
+          "gained_visible_cues": 2,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 1.5,
+          "unresolved": 0,
+          "source_visible_cues": 3,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 2,
+          "gained_visible_cues": 2,
+          "changed_rgb": 15
+        },
+        {
+          "time_s": 2.0,
+          "unresolved": 0,
+          "source_visible_cues": 3,
+          "candidate_visible_cues": 3,
+          "lost_visible_cues": 2,
+          "gained_visible_cues": 2,
+          "changed_rgb": 15
+        }
+      ]
+    },
+    "scope": "Registered static texels moved along root translations, with fixed pinhole cameras and fixture triangle occlusion. No rendered recognition or physical measurement.",
+    "status": "compared"
+  }
+}

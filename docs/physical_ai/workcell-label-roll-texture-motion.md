@@ -49,3 +49,15 @@ python -m pytest -q tests/test_label_roll_texture_receipt.py
 ```
 
 The declared return reviewer also compares the three root translation channels over the source clip. A frozen animation control requires review even when static texture samples match. Geometry, contact and rendered detection remain separate checks.
+
+## Paired cue visibility
+
+The [synthetic controls](workcell-label-roll-texture-visibility-controls-v1.json) compare 32 source flank probes at five times in three fixed views. Candidate surface registration, root translation and fixture occlusion are evaluated separately from texel color. At 1 s the along-slot view has three visible cues for both identity and shifted UV controls, but two source cue identities are lost in the shifted control. Equal counts can therefore conceal changed cue locations.
+
+The optional receipt-bound review accepts `--visibility` after the normal WEB or APP evidence arguments. A missing channel contract or unsupported geometry remains unresolved. These geometric samples do not measure rendered recognition, lighting or physical camera performance.
+
+```sh
+python -m scripts.review_label_roll_texture_visibility --controls
+python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb --visibility
+python -m pytest -q tests/test_label_roll_texture_visibility_return.py
+```

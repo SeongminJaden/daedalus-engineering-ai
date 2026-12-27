@@ -24552,3 +24552,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Payload attribution](encoder-payload-attribution.md) reproduces all four 150 g controls. At 100 g the short radial posture passes holding torque but fails stress at 99.595 kPa. No motion is assessed.
 - [Textured return review](workcell-label-roll-texture-motion.md#declared-return-review) now compares root translation channels as well as static UV samples. A frozen synthetic control requires review.
 - Thirteen focused tests pass and the payload report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Load qualification and paired cue visibility
+
+- [Encoder qualification](encoder-load-qualification.md) exports four candidates and sixteen stationary observations. The short radial candidate is selected for 0 g static holding; motion remains unknown. No candidate qualifies for all registered loaded cases.
+- [Paired cue visibility](workcell-label-roll-texture-motion.md#paired-cue-visibility) detects two lost cue identities at 1 s along the slot despite unchanged visible cue counts in the shifted UV control.
+- Eight focused tests pass and the qualification report replays byte-identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

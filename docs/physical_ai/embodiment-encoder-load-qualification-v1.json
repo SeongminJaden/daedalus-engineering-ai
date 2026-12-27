@@ -1,0 +1,924 @@
+{
+  "dataset": {
+    "candidates": [
+      {
+        "command_m": [
+          0.539456898316612,
+          0.2205410881808027,
+          0.09531206315491764
+        ],
+        "design": "short",
+        "design_sha256": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+        "donor_start_kind": "achieved",
+        "id": "0f2c97acca4a042d9e5c570086cb53b0b4773b94cb64297ce2fdf6a1426c5131",
+        "mass_kg": 1.1656522832246154,
+        "point_error_m": 0.0008380241056664748,
+        "policy": "regression",
+        "policy_sha256": "b349876eebd2357b3a92ccc8bf29288f57de18e2c84e4b93d6866bab65556293",
+        "pose_sha256": "fb370e2dd8299c4d22d6ba89e55aad2b0011f6f2bdaaf8a1bdaec75f28d3560e"
+      },
+      {
+        "command_m": [
+          0.54,
+          0.22,
+          0.095
+        ],
+        "design": "short",
+        "design_sha256": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+        "donor_start_kind": "achieved",
+        "id": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+        "mass_kg": 1.1656522832246154,
+        "point_error_m": 3.1890446628049134e-05,
+        "policy": "radial",
+        "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+        "pose_sha256": "7203113a06035c663359e58ee8f0ef5160a1cd62317976bc4ae7f76de8d0221d"
+      },
+      {
+        "command_m": [
+          0.5394544257842246,
+          0.22027801893105886,
+          0.09532844150785785
+        ],
+        "design": "nominal",
+        "design_sha256": "81cebf5d6e7eb64559216c6413303c1d9d1c0f22bc3b6a3c8fc2c85d87272b50",
+        "donor_start_kind": "prescribed_same_joint_angles",
+        "id": "ac256cff7b9127e0328b7f2c5c2fe7f23c97d9dd62685284d7dd9dfb0c128bf1",
+        "mass_kg": 1.2090523856246154,
+        "point_error_m": 0.0006983391419222457,
+        "policy": "regression",
+        "policy_sha256": "b349876eebd2357b3a92ccc8bf29288f57de18e2c84e4b93d6866bab65556293",
+        "pose_sha256": "0839c427878caaab0b7c887240cbd1d2988a777b6287f060d8fd01baad8688cf"
+      },
+      {
+        "command_m": [
+          0.54,
+          0.21999999999999997,
+          0.09499999999999999
+        ],
+        "design": "nominal",
+        "design_sha256": "81cebf5d6e7eb64559216c6413303c1d9d1c0f22bc3b6a3c8fc2c85d87272b50",
+        "donor_start_kind": "prescribed_same_joint_angles",
+        "id": "b433f0d3a6c217f66e21a58d5637b60031db1f3214ee268e32670c79fb5f1586",
+        "mass_kg": 1.2090523856246154,
+        "point_error_m": 6.101856773236985e-06,
+        "policy": "radial",
+        "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+        "pose_sha256": "81644969244c49435f0965b42cd9ed5adbce1abd7062cf6219646ee0d67c5ef4"
+      }
+    ],
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "fixture_group": "311cb8d58c2144ca0b946ee4c0880fcfcb39016a8f9affac21ed23858e96f0bc",
+    "goal_m": [
+      0.54,
+      0.22,
+      0.095
+    ],
+    "observations": [
+      {
+        "candidate_id": "0f2c97acca4a042d9e5c570086cb53b0b4773b94cb64297ce2fdf6a1426c5131",
+        "holding_torque_nm": 3.0986628245132595,
+        "load_g": 0,
+        "motion_outcome": null,
+        "source_pointer": "/rows/0/samples/0",
+        "static_checks": {
+          "displacement": true,
+          "holding": true,
+          "mass": true,
+          "nonadjacent_stock": true,
+          "position": false,
+          "stress": true,
+          "travel": true
+        },
+        "stress_pa": 77144.37995377024,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "0f2c97acca4a042d9e5c570086cb53b0b4773b94cb64297ce2fdf6a1426c5131",
+        "holding_torque_nm": 3.635844178476168,
+        "load_g": 100,
+        "motion_outcome": null,
+        "source_pointer": "/rows/0/samples/1",
+        "static_checks": {
+          "displacement": true,
+          "holding": true,
+          "mass": true,
+          "nonadjacent_stock": true,
+          "position": false,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 99481.43460258996,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "0f2c97acca4a042d9e5c570086cb53b0b4773b94cb64297ce2fdf6a1426c5131",
+        "holding_torque_nm": 3.7701395169668954,
+        "load_g": 125,
+        "motion_outcome": null,
+        "source_pointer": "/rows/0/samples/2",
+        "static_checks": {
+          "displacement": true,
+          "holding": false,
+          "mass": true,
+          "nonadjacent_stock": true,
+          "position": false,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 105065.6982647949,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "0f2c97acca4a042d9e5c570086cb53b0b4773b94cb64297ce2fdf6a1426c5131",
+        "holding_torque_nm": 3.9044348554576227,
+        "load_g": 150,
+        "motion_outcome": null,
+        "source_pointer": "/rows/0/samples/3",
+        "static_checks": {
+          "displacement": true,
+          "holding": false,
+          "mass": true,
+          "nonadjacent_stock": true,
+          "position": false,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 110649.96192699984,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+        "holding_torque_nm": 3.100685866008751,
+        "load_g": 0,
+        "motion_outcome": null,
+        "source_pointer": "/rows/1/samples/0",
+        "static_checks": {
+          "displacement": true,
+          "holding": true,
+          "mass": true,
+          "nonadjacent_stock": true,
+          "position": true,
+          "stress": true,
+          "travel": true
+        },
+        "stress_pa": 77237.20078980985,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+        "holding_torque_nm": 3.6383284067637405,
+        "load_g": 100,
+        "motion_outcome": null,
+        "source_pointer": "/rows/1/samples/1",
+        "static_checks": {
+          "displacement": true,
+          "holding": true,
+          "mass": true,
+          "nonadjacent_stock": true,
+          "position": true,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 99595.12570328695,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+        "holding_torque_nm": 3.7727390419524873,
+        "load_g": 125,
+        "motion_outcome": null,
+        "source_pointer": "/rows/1/samples/2",
+        "static_checks": {
+          "displacement": true,
+          "holding": false,
+          "mass": true,
+          "nonadjacent_stock": true,
+          "position": true,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 105184.60693165626,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+        "holding_torque_nm": 3.907149677141235,
+        "load_g": 150,
+        "motion_outcome": null,
+        "source_pointer": "/rows/1/samples/3",
+        "static_checks": {
+          "displacement": true,
+          "holding": false,
+          "mass": true,
+          "nonadjacent_stock": true,
+          "position": true,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 110774.08816002554,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "ac256cff7b9127e0328b7f2c5c2fe7f23c97d9dd62685284d7dd9dfb0c128bf1",
+        "holding_torque_nm": 3.253932623824662,
+        "load_g": 0,
+        "motion_outcome": null,
+        "source_pointer": "/rows/2/samples/0",
+        "static_checks": {
+          "displacement": true,
+          "holding": true,
+          "mass": false,
+          "nonadjacent_stock": true,
+          "position": false,
+          "stress": true,
+          "travel": true
+        },
+        "stress_pa": 82664.3533918649,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "ac256cff7b9127e0328b7f2c5c2fe7f23c97d9dd62685284d7dd9dfb0c128bf1",
+        "holding_torque_nm": 3.7911152481260486,
+        "load_g": 100,
+        "motion_outcome": null,
+        "source_pointer": "/rows/2/samples/1",
+        "static_checks": {
+          "displacement": true,
+          "holding": false,
+          "mass": false,
+          "nonadjacent_stock": true,
+          "position": false,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 105180.96814934915,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "ac256cff7b9127e0328b7f2c5c2fe7f23c97d9dd62685284d7dd9dfb0c128bf1",
+        "holding_torque_nm": 3.9254109042013954,
+        "load_g": 125,
+        "motion_outcome": null,
+        "source_pointer": "/rows/2/samples/2",
+        "static_checks": {
+          "displacement": true,
+          "holding": false,
+          "mass": false,
+          "nonadjacent_stock": true,
+          "position": false,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 110810.12183872022,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "ac256cff7b9127e0328b7f2c5c2fe7f23c97d9dd62685284d7dd9dfb0c128bf1",
+        "holding_torque_nm": 4.059706560276743,
+        "load_g": 150,
+        "motion_outcome": null,
+        "source_pointer": "/rows/2/samples/3",
+        "static_checks": {
+          "displacement": true,
+          "holding": false,
+          "mass": false,
+          "nonadjacent_stock": true,
+          "position": false,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 116439.27552809127,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "b433f0d3a6c217f66e21a58d5637b60031db1f3214ee268e32670c79fb5f1586",
+        "holding_torque_nm": 3.255798859242104,
+        "load_g": 0,
+        "motion_outcome": null,
+        "source_pointer": "/rows/3/samples/0",
+        "static_checks": {
+          "displacement": true,
+          "holding": true,
+          "mass": false,
+          "nonadjacent_stock": true,
+          "position": true,
+          "stress": true,
+          "travel": true
+        },
+        "stress_pa": 82756.36034293658,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "b433f0d3a6c217f66e21a58d5637b60031db1f3214ee268e32670c79fb5f1586",
+        "holding_torque_nm": 3.7934524342339064,
+        "load_g": 100,
+        "motion_outcome": null,
+        "source_pointer": "/rows/3/samples/1",
+        "static_checks": {
+          "displacement": true,
+          "holding": false,
+          "mass": false,
+          "nonadjacent_stock": true,
+          "position": true,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 105295.76201981891,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "b433f0d3a6c217f66e21a58d5637b60031db1f3214ee268e32670c79fb5f1586",
+        "holding_torque_nm": 3.927865827981857,
+        "load_g": 125,
+        "motion_outcome": null,
+        "source_pointer": "/rows/3/samples/2",
+        "static_checks": {
+          "displacement": true,
+          "holding": false,
+          "mass": false,
+          "nonadjacent_stock": true,
+          "position": true,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 110930.61243903948,
+        "trace_sha256": null
+      },
+      {
+        "candidate_id": "b433f0d3a6c217f66e21a58d5637b60031db1f3214ee268e32670c79fb5f1586",
+        "holding_torque_nm": 4.062279221729807,
+        "load_g": 150,
+        "motion_outcome": null,
+        "source_pointer": "/rows/3/samples/3",
+        "static_checks": {
+          "displacement": true,
+          "holding": false,
+          "mass": false,
+          "nonadjacent_stock": true,
+          "position": true,
+          "stress": false,
+          "travel": true
+        },
+        "stress_pa": 116565.46285826009,
+        "trace_sha256": null
+      }
+    ],
+    "role": "reused_development",
+    "schema": "daedalus.encoder_load_qualification.v1",
+    "sources": {
+      "embodiment-encoder-index-target-v1.json": "5026f8d9e8b197e2563a428e019353a17a326fdea96cff08a912a6dda0f3c103",
+      "embodiment-encoder-payload-attribution-v1.json": "508de054aba76ce066958e9f9f899cc2a8df8fcaac4e2d0b68edf1329ef4f4fa",
+      "embodiment-light-guide-intermediate-v1.json": "f8674cdf037aa256f09af3a696d75d690148c2138e7388ba064e26fc69caa8d6"
+    }
+  },
+  "dataset_sha256": "c90de99716ab40654b07dc3e1fa3ee5ae4ca4f80e9821ce4f9a183f538b66fe9",
+  "decisions": [
+    {
+      "candidates": [
+        {
+          "candidate_id": "0f2c97acca4a042d9e5c570086cb53b0b4773b94cb64297ce2fdf6a1426c5131",
+          "design": "short",
+          "failed": [
+            {
+              "gates": [
+                "position"
+              ],
+              "load_g": 0
+            }
+          ],
+          "mass_kg": 1.1656522832246154,
+          "policy": "regression",
+          "status": "ineligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+          "design": "short",
+          "failed": [],
+          "mass_kg": 1.1656522832246154,
+          "policy": "radial",
+          "status": "eligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "ac256cff7b9127e0328b7f2c5c2fe7f23c97d9dd62685284d7dd9dfb0c128bf1",
+          "design": "nominal",
+          "failed": [
+            {
+              "gates": [
+                "mass",
+                "position"
+              ],
+              "load_g": 0
+            }
+          ],
+          "mass_kg": 1.2090523856246154,
+          "policy": "regression",
+          "status": "ineligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "b433f0d3a6c217f66e21a58d5637b60031db1f3214ee268e32670c79fb5f1586",
+          "design": "nominal",
+          "failed": [
+            {
+              "gates": [
+                "mass"
+              ],
+              "load_g": 0
+            }
+          ],
+          "mass_kg": 1.2090523856246154,
+          "policy": "radial",
+          "status": "ineligible",
+          "unknown": []
+        }
+      ],
+      "horizon": "static",
+      "required_loads_g": [
+        0
+      ],
+      "selected": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+      "status": "selected"
+    },
+    {
+      "candidates": [
+        {
+          "candidate_id": "0f2c97acca4a042d9e5c570086cb53b0b4773b94cb64297ce2fdf6a1426c5131",
+          "design": "short",
+          "failed": [
+            {
+              "gates": [
+                "position"
+              ],
+              "load_g": 0
+            }
+          ],
+          "mass_kg": 1.1656522832246154,
+          "policy": "regression",
+          "status": "ineligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+          "design": "short",
+          "failed": [],
+          "mass_kg": 1.1656522832246154,
+          "policy": "radial",
+          "status": "unknown",
+          "unknown": [
+            {
+              "load_g": 0,
+              "reason": "unobserved_motion"
+            }
+          ]
+        },
+        {
+          "candidate_id": "ac256cff7b9127e0328b7f2c5c2fe7f23c97d9dd62685284d7dd9dfb0c128bf1",
+          "design": "nominal",
+          "failed": [
+            {
+              "gates": [
+                "mass",
+                "position"
+              ],
+              "load_g": 0
+            }
+          ],
+          "mass_kg": 1.2090523856246154,
+          "policy": "regression",
+          "status": "ineligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "b433f0d3a6c217f66e21a58d5637b60031db1f3214ee268e32670c79fb5f1586",
+          "design": "nominal",
+          "failed": [
+            {
+              "gates": [
+                "mass"
+              ],
+              "load_g": 0
+            }
+          ],
+          "mass_kg": 1.2090523856246154,
+          "policy": "radial",
+          "status": "ineligible",
+          "unknown": []
+        }
+      ],
+      "horizon": "motion",
+      "required_loads_g": [
+        0
+      ],
+      "selected": null,
+      "status": "insufficient_evidence"
+    },
+    {
+      "candidates": [
+        {
+          "candidate_id": "0f2c97acca4a042d9e5c570086cb53b0b4773b94cb64297ce2fdf6a1426c5131",
+          "design": "short",
+          "failed": [
+            {
+              "gates": [
+                "position"
+              ],
+              "load_g": 0
+            },
+            {
+              "gates": [
+                "position",
+                "stress"
+              ],
+              "load_g": 100
+            },
+            {
+              "gates": [
+                "holding",
+                "position",
+                "stress"
+              ],
+              "load_g": 125
+            },
+            {
+              "gates": [
+                "holding",
+                "position",
+                "stress"
+              ],
+              "load_g": 150
+            }
+          ],
+          "mass_kg": 1.1656522832246154,
+          "policy": "regression",
+          "status": "ineligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+          "design": "short",
+          "failed": [
+            {
+              "gates": [
+                "stress"
+              ],
+              "load_g": 100
+            },
+            {
+              "gates": [
+                "holding",
+                "stress"
+              ],
+              "load_g": 125
+            },
+            {
+              "gates": [
+                "holding",
+                "stress"
+              ],
+              "load_g": 150
+            }
+          ],
+          "mass_kg": 1.1656522832246154,
+          "policy": "radial",
+          "status": "ineligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "ac256cff7b9127e0328b7f2c5c2fe7f23c97d9dd62685284d7dd9dfb0c128bf1",
+          "design": "nominal",
+          "failed": [
+            {
+              "gates": [
+                "mass",
+                "position"
+              ],
+              "load_g": 0
+            },
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "position",
+                "stress"
+              ],
+              "load_g": 100
+            },
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "position",
+                "stress"
+              ],
+              "load_g": 125
+            },
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "position",
+                "stress"
+              ],
+              "load_g": 150
+            }
+          ],
+          "mass_kg": 1.2090523856246154,
+          "policy": "regression",
+          "status": "ineligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "b433f0d3a6c217f66e21a58d5637b60031db1f3214ee268e32670c79fb5f1586",
+          "design": "nominal",
+          "failed": [
+            {
+              "gates": [
+                "mass"
+              ],
+              "load_g": 0
+            },
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "stress"
+              ],
+              "load_g": 100
+            },
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "stress"
+              ],
+              "load_g": 125
+            },
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "stress"
+              ],
+              "load_g": 150
+            }
+          ],
+          "mass_kg": 1.2090523856246154,
+          "policy": "radial",
+          "status": "ineligible",
+          "unknown": []
+        }
+      ],
+      "horizon": "static",
+      "required_loads_g": [
+        0,
+        100,
+        125,
+        150
+      ],
+      "selected": null,
+      "status": "no_feasible_option"
+    },
+    {
+      "candidates": [
+        {
+          "candidate_id": "0f2c97acca4a042d9e5c570086cb53b0b4773b94cb64297ce2fdf6a1426c5131",
+          "design": "short",
+          "failed": [
+            {
+              "gates": [
+                "position",
+                "stress"
+              ],
+              "load_g": 100
+            },
+            {
+              "gates": [
+                "holding",
+                "position",
+                "stress"
+              ],
+              "load_g": 125
+            },
+            {
+              "gates": [
+                "holding",
+                "position",
+                "stress"
+              ],
+              "load_g": 150
+            }
+          ],
+          "mass_kg": 1.1656522832246154,
+          "policy": "regression",
+          "status": "ineligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+          "design": "short",
+          "failed": [
+            {
+              "gates": [
+                "stress"
+              ],
+              "load_g": 100
+            },
+            {
+              "gates": [
+                "holding",
+                "stress"
+              ],
+              "load_g": 125
+            },
+            {
+              "gates": [
+                "holding",
+                "stress"
+              ],
+              "load_g": 150
+            }
+          ],
+          "mass_kg": 1.1656522832246154,
+          "policy": "radial",
+          "status": "ineligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "ac256cff7b9127e0328b7f2c5c2fe7f23c97d9dd62685284d7dd9dfb0c128bf1",
+          "design": "nominal",
+          "failed": [
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "position",
+                "stress"
+              ],
+              "load_g": 100
+            },
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "position",
+                "stress"
+              ],
+              "load_g": 125
+            },
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "position",
+                "stress"
+              ],
+              "load_g": 150
+            }
+          ],
+          "mass_kg": 1.2090523856246154,
+          "policy": "regression",
+          "status": "ineligible",
+          "unknown": []
+        },
+        {
+          "candidate_id": "b433f0d3a6c217f66e21a58d5637b60031db1f3214ee268e32670c79fb5f1586",
+          "design": "nominal",
+          "failed": [
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "stress"
+              ],
+              "load_g": 100
+            },
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "stress"
+              ],
+              "load_g": 125
+            },
+            {
+              "gates": [
+                "holding",
+                "mass",
+                "stress"
+              ],
+              "load_g": 150
+            }
+          ],
+          "mass_kg": 1.2090523856246154,
+          "policy": "radial",
+          "status": "ineligible",
+          "unknown": []
+        }
+      ],
+      "horizon": "motion",
+      "required_loads_g": [
+        100,
+        125,
+        150
+      ],
+      "selected": null,
+      "status": "no_feasible_option"
+    },
+    {
+      "candidates": [
+        {
+          "candidate_id": "0f2c97acca4a042d9e5c570086cb53b0b4773b94cb64297ce2fdf6a1426c5131",
+          "design": "short",
+          "failed": [
+            {
+              "gates": [
+                "position"
+              ],
+              "load_g": 0
+            }
+          ],
+          "mass_kg": 1.1656522832246154,
+          "policy": "regression",
+          "status": "ineligible",
+          "unknown": [
+            {
+              "load_g": 50,
+              "reason": "unobserved_load"
+            }
+          ]
+        },
+        {
+          "candidate_id": "5cd07dbb7e16595b144011f2a47a6d99ac51cbeb1bbbe881975c44f69ae9d32d",
+          "design": "short",
+          "failed": [],
+          "mass_kg": 1.1656522832246154,
+          "policy": "radial",
+          "status": "unknown",
+          "unknown": [
+            {
+              "load_g": 50,
+              "reason": "unobserved_load"
+            }
+          ]
+        },
+        {
+          "candidate_id": "ac256cff7b9127e0328b7f2c5c2fe7f23c97d9dd62685284d7dd9dfb0c128bf1",
+          "design": "nominal",
+          "failed": [
+            {
+              "gates": [
+                "mass",
+                "position"
+              ],
+              "load_g": 0
+            }
+          ],
+          "mass_kg": 1.2090523856246154,
+          "policy": "regression",
+          "status": "ineligible",
+          "unknown": [
+            {
+              "load_g": 50,
+              "reason": "unobserved_load"
+            }
+          ]
+        },
+        {
+          "candidate_id": "b433f0d3a6c217f66e21a58d5637b60031db1f3214ee268e32670c79fb5f1586",
+          "design": "nominal",
+          "failed": [
+            {
+              "gates": [
+                "mass"
+              ],
+              "load_g": 0
+            }
+          ],
+          "mass_kg": 1.2090523856246154,
+          "policy": "radial",
+          "status": "ineligible",
+          "unknown": [
+            {
+              "load_g": 50,
+              "reason": "unobserved_load"
+            }
+          ]
+        }
+      ],
+      "horizon": "static",
+      "required_loads_g": [
+        0,
+        50
+      ],
+      "selected": null,
+      "status": "insufficient_evidence"
+    }
+  ],
+  "scope": "One reused fixed encoder target. Stationary point-load counterfactuals share each design-policy posture. The achieved donor release belongs to 150 g on the short arm. No motion or load-specific commissioning is imputed."
+}

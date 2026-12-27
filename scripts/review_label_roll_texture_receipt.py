@@ -9,7 +9,7 @@ from scripts.review_label_roll_texture_motion import compare
 from scripts.review_workcell_label_roll import MAX_BYTES, bind_receipt, bind_app_cloud, sha
 
 
-def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=None):
+def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=None, visibility=False):
     bind_receipt(receipt, candidate, track, expected_input=SOURCE_SHA)
     result = dict(schema="daedalus.label_roll_texture_return.v1", track=track,
                   run_id=receipt["run_id"], build=receipt["build"],
@@ -25,8 +25,12 @@ def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=
     source = build()
     if sha(source) != SOURCE_SHA:
         raise ValueError("Changed textured reference")
-    return dict(result, status="declared_bound", review=compare(candidate),
-                motion=compare_motion(candidate, source=source))
+    result = dict(result, status="declared_bound", review=compare(candidate),
+                  motion=compare_motion(candidate, source=source))
+    if visibility:
+        from scripts.review_label_roll_texture_visibility import compare as compare_visibility
+        result["visibility"] = compare_visibility(candidate)
+    return result
 
 
 def pair(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of):
@@ -50,10 +54,11 @@ if __name__ == "__main__":
     p.add_argument("--app-bundle", type=Path)
     p.add_argument("--cloud-receipt", type=Path)
     p.add_argument("--plan-as-of")
+    p.add_argument("--visibility", action="store_true")
     a = p.parse_args()
     if a.candidate.stat().st_size > MAX_BYTES:
         p.error("Candidate exceeds local size limit")
     out = review(json.loads(a.receipt.read_text()), a.candidate.read_bytes(), a.track,
                  json.loads(a.app_bundle.read_text()) if a.app_bundle else None,
-                 a.cloud_receipt.read_bytes() if a.cloud_receipt else None, a.plan_as_of)
+                 a.cloud_receipt.read_bytes() if a.cloud_receipt else None, a.plan_as_of, a.visibility)
     print(json.dumps(out, indent=2, allow_nan=False))
