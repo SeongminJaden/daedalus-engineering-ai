@@ -24417,3 +24417,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Retiming](frame-carton-retime.md) passes torque and stress at 32 ticks but misses the 1 mm tracking limit at 1.194 mm. No qualified handoff.
 - [3DGS mesh control](web-3dgs-camera-calibration.md#paired-mesh-surface-control) adds an area-weighted centroid proxy. A synthetic extra triangle leaves center coverage unchanged and flags 0.5 m² of distant surface.
 - Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Terminal hold and paired conversion receipts
+
+- [Terminal settling](frame-carton-settle.md) continues the achieved state for eight ticks. All task gates pass at 1.25 s with 0.648 mm tracking error. The original deadline remains missed.
+- [3DGS paired review](web-3dgs-camera-calibration.md#declared-paired-conversion-review) checks synthetic WEB and APP receipt bindings, including changed camera and cloud files. No service conversion evaluated.
+- Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

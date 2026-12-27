@@ -3644,3 +3644,5 @@ intervals do not bound the changed-plant simulations.
 [Closed-loop carton replay](docs/physical_ai/frame-carton-replay.md) fails tracking, torque and stress budgets despite a passing static endpoint. No qualified handoff is produced.
 
 [Carton retiming](docs/physical_ai/frame-carton-retime.md) reduces simulated torque and stress below budget while tracking remains outside tolerance.
+
+[Terminal settling](docs/physical_ai/frame-carton-settle.md) passes the synthetic carton task gates at 1.25 s. The original deadline remains missed.

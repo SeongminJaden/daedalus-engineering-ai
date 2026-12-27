@@ -32,3 +32,5 @@ position errors despite a small reprojection residual. This is a synthetic
 calibration check and supplies no APP conversion result.
 
 The [paired mesh comparator](web-3dgs-camera-calibration.md#paired-mesh-surface-control) can score declared camera-present and camera-absent meshes locally after source-frame and provenance checks. Its synthetic control does not establish an APP conversion result.
+
+[Declared paired conversion review](web-3dgs-camera-calibration.md#declared-paired-conversion-review) requires distinct closed cloud receipts. No APP run is claimed.

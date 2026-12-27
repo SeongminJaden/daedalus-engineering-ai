@@ -2493,3 +2493,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Pin tolerance drafts](workcell-pin-tolerance.md#bound-review-and-local-drafts) require a bound receipt and one source-positive, candidate-lost margin witness. APP review also requires declared cloud closure. No service result evaluated.
 
 [3DGS mesh pair controls](web-3dgs-camera-calibration.md#paired-mesh-surface-control) assess center coverage and a face-centroid surface proxy. Synthetic meshes only; no WEB result.
+
+[3DGS paired receipt review](web-3dgs-camera-calibration.md#declared-paired-conversion-review) checks declared camera and output identities before local comparison. No service conversion evaluated.

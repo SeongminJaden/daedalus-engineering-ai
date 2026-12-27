@@ -59,3 +59,14 @@ OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_compare_3dgs_mesh_pair.py
 ```
 
 A synthetic extra-triangle test preserves all center coverage while flagging 0.5 m² of distant surface with the centroid proxy. This sampled proxy is not a certified surface distance.
+
+## Declared paired conversion review
+
+The [receipt reviewer](../../scripts/review_3dgs_mesh_pair.py) checks the source and output hashes, distinct run IDs, matching build, preset and settings, declared world frame and camera-file identity before running the mesh comparison. APP additionally requires distinct declared closed cloud receipts. This does not authenticate the service or establish that the supplied camera format is supported.
+
+The private manifest contains `receipts` keyed by `present` and `absent`, `meshes` mapping those keys to GLB paths, `camera_file` pointing to the supplied camera file, and for APP a `clouds` mapping from session IDs to receipt paths. Paths are relative to the manifest. Each declared receipt uses the beta receipt schema and adds `camera_mode`, `camera_sha256` (null for absent), `frame=fixture_world_m` and `units=m`. APP receipts also identify the cloud session, run and receipt hash. Check real frame conversion and provenance manually before interpreting results. The [tests](../../tests/test_review_3dgs_mesh_pair.py) use synthetic receipts and local meshes only.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_3dgs_mesh_pair PRIVATE_MANIFEST.json
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_3dgs_mesh_pair.py
+```
