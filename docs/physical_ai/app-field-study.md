@@ -2890,3 +2890,6 @@ GPU quota, credit coverage and authorization remain unverified.
 
 The [local OBJ conversion control](workcell-label-roll-texture-motion.md#local-obj-conversion-control)
 provides a source-only format baseline. APP approval and execution remain unverified.
+
+The [local winding control](workcell-label-roll-texture-motion.md#local-obj-winding-control)
+checks the source format baseline. It is not an APP result.

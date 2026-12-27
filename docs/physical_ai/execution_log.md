@@ -24697,3 +24697,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [AK70 torque attribution](ak70-task-torque-terms.md) reconstructs 768 archived scalar requests. At the encoder peak, arm and payload gravity sum to 3.694199 N·m against a 3.698837 N·m request. This is ideal model evidence.
 - [Local OBJ control](workcell-label-roll-texture-motion.md#local-obj-conversion-control) matches all 505,338 rest triangles. The source animation is not represented in OBJ. Material fidelity and service behavior remain unmeasured.
 - Four focused tests pass and both reports replay byte-identically. Organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Fixed-motion payload envelope and winding
+
+- [AK70 payload envelope](ak70-payload-envelope.md) intersects all 768 signed sample constraints. The encoder limits the fixed-motion screen to 100.217 g at 3.700 N·m. Changed-load dynamics and hardware capacity remain unassessed.
+- [Local OBJ winding](workcell-label-roll-texture-motion.md#local-obj-winding-control) matches 505,338 oriented triangles. Shading, material fidelity and service output remain unmeasured.
+- Three focused tests pass. Official WEB and APP guides reviewed; organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

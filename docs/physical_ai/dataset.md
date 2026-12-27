@@ -3847,3 +3847,6 @@ task-specific evidence, release lineage and unobserved combinations.
 
 [AK70 torque attribution](ak70-task-torque-terms.md) retains signed component
 terms and source hashes for the two archived synthetic tasks.
+
+[The fixed-motion payload envelope](ak70-payload-envelope.md) records signed
+sample constraints and limiting witnesses. Changed-load execution is unassessed.

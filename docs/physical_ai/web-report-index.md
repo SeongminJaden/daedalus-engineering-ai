@@ -2590,3 +2590,6 @@ No live job or issue was created.
 
 [Local OBJ conversion control](workcell-label-roll-texture-motion.md#local-obj-conversion-control)
 checks rest geometry and records animation loss. No service output was measured.
+
+The [local winding control](workcell-label-roll-texture-motion.md#local-obj-winding-control)
+matches oriented rest triangles. No service conversion was evaluated.

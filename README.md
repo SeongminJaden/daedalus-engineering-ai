@@ -3767,3 +3767,8 @@ encoder torque margin. The tighter cap produces abstention.
 [AK70 torque attribution](docs/physical_ai/ak70-task-torque-terms.md)
 reconstructs signed ideal requests for both tasks and identifies gravity as the
 dominant contribution at the encoder peak.
+
+[The AK70 payload envelope](docs/physical_ai/ak70-payload-envelope.md)
+intersects sampled signed torque limits for two fixed synthetic motions.
+The encoder task limits the joint envelope to 100.217 g at 3.700 N·m.
+Changed-load dynamics remain unassessed.

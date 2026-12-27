@@ -334,3 +334,14 @@ fidelity and GRENETA conversion behavior remain unmeasured.
 geometry checks. Reproduce locally with
 `.venv/bin/python -m scripts.check_label_roll_obj_conversion`. This is a
 format control, not a WEB or APP result.
+
+## Local OBJ winding control
+
+The [oriented comparison](label-roll-obj-winding-v1.json) extends the local
+conversion control to cyclic triangle orientation. All 505,338 triangles
+match with the same winding after nearest-vertex mapping at 0.02 µm tolerance.
+No degenerate triangles were found under that mapping. The source and OBJ
+hashes match the earlier local control. This does not establish shading-normal
+or material fidelity, animation preservation, or GRENETA behavior.
+
+Reproduce with `.venv/bin/python -m scripts.check_label_roll_obj_winding`.

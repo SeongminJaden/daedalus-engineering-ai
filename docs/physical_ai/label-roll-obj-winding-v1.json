@@ -1,0 +1,19 @@
+{
+  "schema": "daedalus.label_roll_obj_winding.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "obj_sha256": "f8006364eeb7dada889f0202126dbba3e462ce3dbd78d8fee768ff93838981b0",
+  "tolerance_m": 2e-08,
+  "geometry": {
+    "source_triangles": 505338,
+    "obj_triangles": 505338,
+    "source_degenerate": 0,
+    "obj_degenerate": 0,
+    "unoriented_matches": 505338,
+    "same_winding": 505338,
+    "opposite_winding": 0,
+    "reverse_overlap_upper_bound": 0,
+    "unmatched_source": 0,
+    "unmatched_obj": 0
+  },
+  "scope": "Local rest triangles after nearest-vertex mapping. Winding is compared cyclically; degenerate triangles are excluded. Opposite count is unoriented minus same-winding matches. Does not verify shading normals, materials or service output."
+}

@@ -1,0 +1,115 @@
+{
+  "cap_order_nm": [
+    3.7,
+    3.69
+  ],
+  "design": {
+    "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+    "drive": "cubemars_ak70_10_kv100",
+    "inertia_kg_m2": 0.007534787999999999,
+    "mass_kg": 0.8591544384615386
+  },
+  "direct_110g_max_residual_nm": 8.881784197001252e-16,
+  "joint_intervals": [
+    {
+      "feasible": true,
+      "lower_witness": null,
+      "max_kg": 0.10021738655640064,
+      "min_kg": 0.0,
+      "upper_witness": {
+        "joint": "j2_shoulder",
+        "slope_nm_per_kg": 5.348328354171954,
+        "task": "encoder",
+        "tick": 58,
+        "zero_nm": 3.1640045098993914
+      }
+    },
+    {
+      "feasible": true,
+      "lower_witness": null,
+      "max_kg": 0.0983476434632714,
+      "min_kg": 0.0,
+      "upper_witness": {
+        "joint": "j2_shoulder",
+        "slope_nm_per_kg": 5.348328354171954,
+        "task": "encoder",
+        "tick": 58,
+        "zero_nm": 3.1640045098993914
+      }
+    }
+  ],
+  "peak_nm_by_load_kg": {
+    "0.09": 3.645354061774867,
+    "0.1": 3.698837345316587,
+    "0.11": 3.7523206288583064
+  },
+  "per_task_intervals": {
+    "drain": [
+      {
+        "feasible": true,
+        "lower_witness": null,
+        "max_kg": 0.18095614853071487,
+        "min_kg": 0.0,
+        "upper_witness": {
+          "joint": "j2_shoulder",
+          "slope_nm_per_kg": 4.418697483764394,
+          "task": "drain",
+          "tick": 0,
+          "zero_nm": 2.9004095218156345
+        }
+      },
+      {
+        "feasible": true,
+        "lower_witness": null,
+        "max_kg": 0.17869303818275753,
+        "min_kg": 0.0,
+        "upper_witness": {
+          "joint": "j2_shoulder",
+          "slope_nm_per_kg": 4.418697483764394,
+          "task": "drain",
+          "tick": 0,
+          "zero_nm": 2.9004095218156345
+        }
+      }
+    ],
+    "encoder": [
+      {
+        "feasible": true,
+        "lower_witness": null,
+        "max_kg": 0.10021738655640064,
+        "min_kg": 0.0,
+        "upper_witness": {
+          "joint": "j2_shoulder",
+          "slope_nm_per_kg": 5.348328354171954,
+          "task": "encoder",
+          "tick": 58,
+          "zero_nm": 3.1640045098993914
+        }
+      },
+      {
+        "feasible": true,
+        "lower_witness": null,
+        "max_kg": 0.0983476434632714,
+        "min_kg": 0.0,
+        "upper_witness": {
+          "joint": "j2_shoulder",
+          "slope_nm_per_kg": 5.348328354171954,
+          "task": "encoder",
+          "tick": 58,
+          "zero_nm": 3.1640045098993914
+        }
+      }
+    ]
+  },
+  "schema": "daedalus.ak70_payload_envelope.v1",
+  "scope": "Ideal known TCP point mass on two fixed 100 g trajectories, all sampled requested torques. Changed-load commissioning, tracking, stress, thermal duty and hardware capacity unassessed.",
+  "sources": {
+    "embodiment-ak70-drain-transfer-v1.json": "f20353e2ccdef7f36cf810168046c6a315c9a2f8c758c1bbbbef5daf2932ffbb",
+    "embodiment-ak70-task-torque-terms-v1.json": "2b3e0a73f629edebda55bdd4a74bb07e2025de29ad90d2fcbad97324886ff82b",
+    "embodiment-encoder-ak70-v1.json": "18e92fffb562c7886b03183a5bdb3c673a3d3740b25db5454fb4dc008fcc598d"
+  },
+  "trace_hashes": {
+    "drain": "f22ce256d532b79e648f29200e616c7c7f65e227b07fa9ee8360ac6509259534",
+    "encoder": "37f850b60be422497a3af80a20cf020e65664ef0b5702e20fee5a6a194b41e9d"
+  }
+}
