@@ -24,9 +24,8 @@ def test_web_bound_geometry_shift_and_identity():
     assert web_draft.draft(receipt(source, source), source, [.5, .25, .25]) is None
 
 
-def test_app_bound_geometry_shift_and_cloud_tamper(monkeypatch):
-    # Pair-wide review is covered separately. Keep real cloud binding and bore measurement.
-    monkeypatch.setattr(app.app, "pair_review", lambda *a, **kw: dict(local_control=True))
+def test_app_bound_geometry_shift_and_cloud_tamper():
+    # Run the complete paired review with declared synthetic receipts and real GLBs.
     args = fixture()
     _, shifted = web.control_candidate(True)
     name = app.bore.SOURCE

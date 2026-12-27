@@ -24399,3 +24399,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Support diagnosis](frame-support-diagnosis.md) identifies carton requests beyond the frozen training radius on both designs. Neither arm qualifies across all admitted marks. No new motion or training was run.
 - [Tolerance integration](workcell-pin-tolerance.md#local-integration-controls) tests synthetic WEB and APP receipt binding with real GLB comparisons. A cloud receipt mutation blocks review. No service result evaluated.
 - Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Signed-axis curriculum
+
+- [Curriculum](frame-axis-curriculum.md) adds 12 independent synthetic slide labels. The adapted radial gate issues both reused carton requests. The short arm passes static checks; the nominal arm fails mass. The hull still abstains. No motion evaluated.
+- [Tolerance integration](workcell-pin-tolerance.md#local-integration-controls) now exercises the complete APP paired review using synthetic receipts and GLBs. No service result evaluated.
+- Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
