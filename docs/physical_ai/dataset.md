@@ -3623,3 +3623,5 @@ commissioning of the changed sections remains unassessed.
 [Stratified design choice](stratified-design-choice.md) selects only designs with executed passing evidence for every required task.
 
 [Stratified episode evidence](stratified-episode-dataset.md) preserves eight records, two unique traces and censored outcomes.
+
+[Sequential handoff](high-to-lattice.md) retains achieved state and abstention evidence in its registered replay. It adds no new plant episodes.

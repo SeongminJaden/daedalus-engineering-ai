@@ -24074,3 +24074,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Design choice](stratified-design-choice.md) selects 3.59 mm for three mandatory tasks under registered caps, 3.61 mm at 91 kPa, and abstains when all four tasks are mandatory.
 - [Episode evidence](stratified-episode-dataset.md) retains eight records, two unique traces, four forecast withholdings and two abstentions. The grouped export is evaluation-only.
 - Official desktop requirements and release index reviewed. WEB session expired, organizer search returned no actionable reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Sequential handoff and local review cost
+
+- [Sequential handoff](high-to-lattice.md) carries achieved joint position, velocity and reference from the passing datum leg. The combined adapter abstains at the lattice target. No suffix plant run occurred.
+- [WEB local profile](web-high-detail-preflight.md#local-review-cost) measures two isolated CPU controls at about 10 s each. No service cost is inferred.
+- Official requirements and notice index reviewed. WEB session expired, organizer search found no actionable reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

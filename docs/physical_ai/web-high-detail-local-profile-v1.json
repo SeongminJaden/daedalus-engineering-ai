@@ -1,0 +1,36 @@
+{
+  "schema": "daedalus.web_high_detail_local_profile.v1",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.13",
+    "blas_threads": 1
+  },
+  "runs": [
+    {
+      "status": "measured",
+      "case": "identity",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "output_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "source_bytes": 3344668,
+      "wall_seconds": 10.129999957978725,
+      "cpu_seconds": 8.456863,
+      "process_peak_rss_bytes": 365166592,
+      "changed_fit_decisions": 0,
+      "camera_status": "sampled"
+    },
+    {
+      "status": "measured",
+      "case": "shifted",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "output_sha256": "c60ccb6e9514f745845cc33ba40b57b7c0d96b54b2e46c5f557d44f3887c9f98",
+      "source_bytes": 3344668,
+      "wall_seconds": 10.045446916949004,
+      "cpu_seconds": 8.273828,
+      "process_peak_rss_bytes": 381648896,
+      "changed_fit_decisions": 6,
+      "camera_status": "sampled"
+    }
+  ],
+  "scope": "One isolated local CPU review per synthetic control. Wall and CPU times include reviewer imports and source loading. Peak RSS covers the worker process. No WEB service, GPU or credit cost is measured."
+}

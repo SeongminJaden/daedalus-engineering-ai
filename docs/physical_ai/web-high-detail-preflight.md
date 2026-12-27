@@ -74,3 +74,17 @@ retains the source identities and a witness.
 ```sh
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.study_workcell_source_confusion
 ```
+
+## Local review cost
+
+The [local profile](web-high-detail-local-profile-v1.json) runs one isolated
+CPU worker per synthetic control on an Apple arm64 machine. Identity took
+10.130 s wall and 8.457 s CPU with 365,166,592 bytes peak RSS. The shifted
+control took 10.045 s wall and 8.274 s CPU with 381,648,896 bytes peak RSS.
+The controls changed zero and six fit decisions respectively. Timings include
+reviewer imports and source loading. One run per control is not a benchmark
+distribution. These are local measurements, with no service, GPU or credit cost.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.profile_web_high_detail_review
+```

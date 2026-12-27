@@ -2009,3 +2009,5 @@ commissioning of the changed sections remains unassessed.
 [Stratified design choice](stratified-design-choice.md) selects only designs with executed passing evidence for every required task.
 
 [Stratified episode evidence](stratified-episode-dataset.md) preserves eight records, two unique traces and censored outcomes.
+
+[Sequential datum-to-lattice handoff](high-to-lattice.md) records a passing first leg and a withheld second action for the combined adapter. The suffix physical outcome is unknown.
