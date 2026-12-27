@@ -29,3 +29,7 @@ mechanism yields no draft. Multiple local findings do not prove independent
 service causes. Verify each against the actual receipt before reporting.
 
 [Compact bushing isolation](web-bushing-isolation.md) preserves a single static leaf for local clearance and material review. The dual-fault control is synthetic.
+
+[Derived witness verification](web-bushing-isolation.md#verify-the-derived-witness)
+checks local clearance and material findings independently before proposing a
+smaller reproducer. Service reproduction on the extracted input is unverified.

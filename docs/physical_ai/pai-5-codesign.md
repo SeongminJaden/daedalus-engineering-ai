@@ -1985,3 +1985,5 @@ commissioning of the changed sections remains unassessed.
 [Upper-wall relay](upper-wall-relay.md) adds the tenth discrete case. Both upper yaw cases remain unobserved.
 
 [Upper-wall yaw indicator](upper-wall-yaw-indicator.md) adds the eleventh discrete case. The upper yaw relay remains unobserved.
+
+[Complete discrete wall selection](upper-wall-yaw-relay.md) records all 12 simulated cells and their limiting margins.

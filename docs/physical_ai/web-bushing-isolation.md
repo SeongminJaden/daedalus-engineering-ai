@@ -21,3 +21,15 @@ For a declared return, run
 The optional `--output-dir NEW_DIRECTORY` writes two local GLBs. Verify the
 actual WEB receipt and settings before using the pair in a report. The tool
 cannot authenticate service provenance and does not upload or submit anything.
+
+## Verify the derived witness
+
+The [verification tool](../../scripts/verify_web_bushing_isolation.py)
+remeasures the derived pair and checks it against the full-scene local
+measurements. Select one mechanism with `--mechanism bore_clearance` or
+`--mechanism material`. An unchanged pair yields no supported witness.
+A preserved local witness does not establish that the optimizer reproduces
+the fault on the isolated source. That requires a separately authorized
+service run with a verified quote and receipt.
+
+`env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.verify_web_bushing_isolation RECEIPT.json RETURNED.glb --node NAME --mechanism bore_clearance`

@@ -1,0 +1,117 @@
+{
+  "schema": "daedalus.app_bushing_isolation_plan.v1",
+  "node": "bushing-3-8",
+  "cases": [
+    {
+      "case": "full_workcell",
+      "input": {
+        "schema": "daedalus.app_input_limits.v1",
+        "sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+        "bytes": 4180784,
+        "mesh_instances": 147,
+        "triangle_instances": 392202,
+        "image_sizes": [
+          {
+            "width": 160,
+            "height": 160,
+            "pixels": 25600
+          },
+          {
+            "width": 256,
+            "height": 128,
+            "pixels": 32768
+          },
+          {
+            "width": 256,
+            "height": 128,
+            "pixels": 32768
+          }
+        ],
+        "used_image_indices": [
+          0,
+          2
+        ],
+        "material_bindings": [
+          {
+            "material": 0,
+            "slot": "baseColor",
+            "image": 0
+          },
+          {
+            "material": 2,
+            "slot": "metallicRoughness",
+            "image": 2
+          },
+          {
+            "material": 2,
+            "slot": "occlusion",
+            "image": 2
+          }
+        ],
+        "embedded_pixels": 91136,
+        "bound_slot_pixels": 91136,
+        "conservative_pixels": 91136,
+        "polygon_limit_exclusive": 100000000,
+        "pixel_limit_exclusive": 4000000000,
+        "within_conservative_limits": true,
+        "scope": "Local triangle and texture count only. The guide's deduplication convention is unspecified. Hardware, memory, license and service eligibility remain unverified."
+      },
+      "blockers": [
+        "app_history_unverified"
+      ]
+    },
+    {
+      "case": "static_bushing",
+      "input": {
+        "schema": "daedalus.app_input_limits.v1",
+        "sha256": "547b4aa86c39f88f1d8419f3b408db27fb04cca49f1ffc30f7cbc55fe506f535",
+        "bytes": 76412,
+        "mesh_instances": 1,
+        "triangle_instances": 3376,
+        "image_sizes": [
+          {
+            "width": 256,
+            "height": 128,
+            "pixels": 32768
+          }
+        ],
+        "used_image_indices": [
+          0
+        ],
+        "material_bindings": [
+          {
+            "material": 0,
+            "slot": "metallicRoughness",
+            "image": 0
+          },
+          {
+            "material": 0,
+            "slot": "occlusion",
+            "image": 0
+          }
+        ],
+        "embedded_pixels": 32768,
+        "bound_slot_pixels": 65536,
+        "conservative_pixels": 65536,
+        "polygon_limit_exclusive": 100000000,
+        "pixel_limit_exclusive": 4000000000,
+        "within_conservative_limits": true,
+        "scope": "Local triangle and texture count only. The guide's deduplication convention is unspecified. Hardware, memory, license and service eligibility remain unverified."
+      },
+      "blockers": [
+        "app_history_unverified"
+      ]
+    }
+  ],
+  "track": "APP",
+  "execution_verified": false,
+  "spending_authorized": false,
+  "required_checks": [
+    "host approval and desktop license",
+    "eligible cloud GPU and driver",
+    "current quote, credit balance and explicit cloud authorization",
+    "verified shutdown and residual cost plan",
+    "live APP history and preset"
+  ],
+  "scope": "Authored synthetic inputs only. The isolated leaf excludes scene animation and context. Input counts do not establish GPU memory, optimizer quality or APP execution."
+}

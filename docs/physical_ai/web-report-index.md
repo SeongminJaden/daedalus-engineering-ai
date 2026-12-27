@@ -2407,3 +2407,7 @@ result is established.
 [Local WEB issue drafts](web-bushing-issue-draft.md) separate supported findings and require a declared hash-bound receipt. No service issue was submitted.
 
 [Compact bushing isolation](web-bushing-isolation.md) preserves a single static leaf for local clearance and material review. The dual-fault control is synthetic.
+
+[Derived witness verification](web-bushing-isolation.md#verify-the-derived-witness)
+checks local measurement preservation for one selected mechanism. No isolated
+service rerun or new WEB result is claimed.

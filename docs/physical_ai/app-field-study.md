@@ -2730,3 +2730,5 @@ differ, so use the stated minimums for screening and confirm the chosen host
 with GRENETA. The page says sign out before switching PCs. Quitting deletes
 unfinished jobs and returns the license. No host approval or cloud
 authorization was verified in this review. No installation or launch occurred.
+
+[APP bushing input plan](app-bushing-isolation.md) compares authored full-scene and static inputs locally. Host approval and execution remain unverified.

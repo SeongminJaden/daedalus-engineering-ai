@@ -20,3 +20,5 @@ Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m projects.manipulator.embodiment_upper_wall_yaw_indicator`.
 Rebuild the coverage with
 `env -u PYTHONPATH .venv/bin/python -m projects.manipulator.embodiment_upper_yaw_coverage`.
+
+[Complete discrete wall selection](upper-wall-yaw-relay.md) records all 12 simulated cells and their limiting margins.

@@ -3502,3 +3502,5 @@ intervals do not bound the changed-plant simulations.
 [Upper-wall relay](docs/physical_ai/upper-wall-relay.md) extends discrete coverage to 10/12 cases.
 
 [Upper-wall yaw indicator](docs/physical_ai/upper-wall-yaw-indicator.md) extends discrete coverage to 11/12 cases.
+
+[Complete discrete wall selection](docs/physical_ai/upper-wall-yaw-relay.md) records all 12 sampled cases and their bottlenecks. [APP input planning](docs/physical_ai/app-bushing-isolation.md) remains local.
