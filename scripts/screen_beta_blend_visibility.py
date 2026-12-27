@@ -32,13 +32,15 @@ def source():
     return encode(doc, data)
 
 
-def transmission(triangles, uv, alpha, rays, axis, factor):
+def transmission(triangles, uv, alpha, rays, axis, factor, mode="BLEND", cutoff=.5):
     triangles, uv, rays = (np.asarray(v, dtype=float) for v in (triangles, uv, rays))
     if (axis not in (0, 1, 2) or triangles.ndim != 3 or triangles.shape[1:] != (3, 3)
             or uv.shape != triangles.shape[:2]+(2,) or rays.ndim != 2 or rays.shape[1] != 2
             or not all(np.isfinite(x).all() for x in (triangles, uv, rays))
             or not np.isfinite(factor) or not 0 <= factor <= 1):
         raise ValueError("Invalid blend inputs")
+    if mode not in ("BLEND", "MASK", "OPAQUE") or not np.isfinite(cutoff) or not 0 <= cutoff <= 1:
+        raise ValueError("Invalid alpha mode or cutoff")
     xy = triangles[:, :, [i for i in range(3) if i != axis]]
     a, e, f = xy[:, 0], xy[:, 1]-xy[:, 0], xy[:, 2]-xy[:, 0]
     det = e[:, 0]*f[:, 1]-e[:, 1]*f[:, 0]
@@ -58,6 +60,10 @@ def transmission(triangles, uv, alpha, rays, axis, factor):
         opacity = mask.sample_repeat(alpha, coords)/255*factor
         if not np.isfinite(opacity).all() or np.any((opacity < 0) | (opacity > 1)):
             raise ValueError("Invalid sampled alpha")
+        if mode == "MASK":
+            opacity = (opacity >= cutoff).astype(float)
+        elif mode == "OPAQUE":
+            opacity = np.ones_like(opacity)
         depths = np.einsum("ij,ij->i", weights, triangles[hit, :, axis])
         order = np.argsort(depths)
         layers = []

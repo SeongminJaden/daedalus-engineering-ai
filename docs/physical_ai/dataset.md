@@ -3705,3 +3705,5 @@ commissioning of the changed sections remains unassessed.
 [Frame-tagged dowel screen](frame-dowel-screen.md) evaluates two morphologies on reused targets. Both policies select the short arm under the modeled mass cap. Motion and contact remain unassessed.
 
 [Ordered dowel simulation](frame-dowel-sequence.md) carries achieved state across two marks on the selected short arm. Both policies share the same commands; the second leg has 0.007915 N·m torque headroom.
+
+[Ceramic-nest transfer](frame-ceramic-transfer.md) reaches the authored target but fails the 92 kPa stress gate by 0.872 kPa. Both frozen methods issue the same command.

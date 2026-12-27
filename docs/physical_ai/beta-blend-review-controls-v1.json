@@ -1,0 +1,50 @@
+{
+  "schema": "daedalus.beta_blend_review_controls.v1",
+  "service_result": false,
+  "identity": {
+    "source_sha256": "7ad596258ce2b7fc11c15ad497a4f42b0d86b17f167a1baba2f8b9a05edb3b8a",
+    "output_sha256": "7ad596258ce2b7fc11c15ad497a4f42b0d86b17f167a1baba2f8b9a05edb3b8a",
+    "source_mode": "BLEND",
+    "output_mode": "BLEND",
+    "grid": 24,
+    "views": {
+      "axial": {
+        "rays": 576,
+        "mean_absolute_background_change": 0.0,
+        "max_absolute_background_change": 0.0,
+        "geometric_hit_changes": 0
+      },
+      "side": {
+        "rays": 576,
+        "mean_absolute_background_change": 0.0,
+        "max_absolute_background_change": 0.0,
+        "geometric_hit_changes": 0
+      }
+    },
+    "evidence_authenticity_verified": false,
+    "scope": "Fixed source-world rays on one static target. Background coefficient changes can reflect geometry or alpha changes. No renderer or detector is measured."
+  },
+  "opaque": {
+    "source_sha256": "7ad596258ce2b7fc11c15ad497a4f42b0d86b17f167a1baba2f8b9a05edb3b8a",
+    "output_sha256": "b24dda63683e74ce5da0f4102c426373dac681a73bd2467229c8765d6e615b2d",
+    "source_mode": "BLEND",
+    "output_mode": "OPAQUE",
+    "grid": 24,
+    "views": {
+      "axial": {
+        "rays": 576,
+        "mean_absolute_background_change": 0.21719922771097566,
+        "max_absolute_background_change": 0.5,
+        "geometric_hit_changes": 0
+      },
+      "side": {
+        "rays": 576,
+        "mean_absolute_background_change": 0.27425467875124343,
+        "max_absolute_background_change": 1.0,
+        "geometric_hit_changes": 0
+      }
+    },
+    "evidence_authenticity_verified": false,
+    "scope": "Fixed source-world rays on one static target. Background coefficient changes can reflect geometry or alpha changes. No renderer or detector is measured."
+  }
+}

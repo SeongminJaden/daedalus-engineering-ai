@@ -2481,3 +2481,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Local tilt finding](beta-bushing-axis-tilt.md#local-clearance-finding) selects one margin-qualified clearance-sign witness from a bound review. Synthetic controls only. No service finding was submitted.
 
 [Blended visibility control](beta-blend-visibility.md) measures synthetic straight-alpha background contribution through an isolated bushing. No service output was evaluated.
+
+[Blended return comparison](beta-blend-visibility.md#return-comparison) distinguishes synthetic alpha-mode changes from geometric hit changes. No service return was evaluated.

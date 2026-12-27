@@ -11,3 +11,15 @@ python -m pytest -q tests/test_screen_beta_blend_visibility.py
 ```
 
 Export verifies the pinned source hash and refuses to overwrite an existing file. The synthetic candidate has no live job, quote or submission authorization.
+
+## Return comparison
+
+The [reviewer](../../scripts/review_beta_blend_visibility.py) compares source-world rays against one named static target in a returned GLB. It requires a matching declared WEB receipt and supports the bounded embedded-texture, double-sided material subset. Animated targets, unsupported samplers and vertex alpha are rejected. The comparison reports background-coefficient changes alongside geometric-hit changes. It does not establish the cause or authenticate the receipt.
+
+The [synthetic controls](beta-blend-review-controls-v1.json) show zero change for identity. Changing only BLEND to OPAQUE produces mean absolute coefficient changes of 0.2172 and 0.2743 over the axial and side grids, with zero geometric-hit changes. These are local controls, not a service finding.
+
+```sh
+python -m scripts.review_beta_blend_visibility --controls
+python -m scripts.review_beta_blend_visibility --web RECEIPT.json RETURN.glb
+python -m pytest -q tests/test_review_beta_blend_visibility.py
+```

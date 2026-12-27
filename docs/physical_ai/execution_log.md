@@ -24328,3 +24328,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Ordered motion](frame-dowel-sequence.md) passes both marks with achieved-state handoff on the short arm. The second leg has 0.007915 N·m torque headroom. Two unique motions serve four policy decisions. The nominal arm remains dynamically unassessed.
 - [Blend control](beta-blend-visibility.md) measures synthetic background compositing through a bushing. No service output was evaluated.
 - Both guides reviewed. WEB sign-in required, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Ceramic target transfer and blend review
+
+- [Ceramic transfer](frame-ceramic-transfer.md) admits a predeclared synthetic target. Position passes at 0.714 mm, but stress exceeds the cap by 0.872 kPa. Both methods share one failed simulation.
+- [Blend return review](beta-blend-visibility.md#return-comparison) compares source-world alpha compositing and geometric hits. Identity and opaque controls are synthetic.
+- Both guides reviewed. WEB sign-in required, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
