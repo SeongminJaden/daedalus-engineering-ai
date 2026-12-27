@@ -10,7 +10,7 @@ from scripts.review_workcell_label_roll import MAX_BYTES, bind_receipt, bind_app
 
 
 def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=None, visibility=False, mips=False,
-           scale=False, jaw_clearance=False):
+           scale=False, jaw_clearance=False, connectivity=False):
     bind_receipt(receipt, candidate, track, expected_input=SOURCE_SHA)
     result = dict(schema="daedalus.label_roll_texture_return.v1", track=track,
                   run_id=receipt["run_id"], build=receipt["build"],
@@ -40,13 +40,16 @@ def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=
     if jaw_clearance:
         from scripts.review_label_roll_jaw_clearance import compare as compare_clearance
         result["jaw_clearance"] = compare_clearance(candidate)
+    if connectivity:
+        from scripts.review_label_roll_connectivity import compare as compare_connectivity
+        result["connectivity"] = compare_connectivity(candidate)
     return result
 
 
 def pair(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of,
-         visibility=False, mips=False, scale=False, jaw_clearance=False):
-    web = review(web_receipt, web_candidate, "web", visibility=visibility, mips=mips, scale=scale, jaw_clearance=jaw_clearance)
-    app = review(app_receipt, app_candidate, "app", bundle, cloud_bytes, plan_as_of, visibility, mips, scale, jaw_clearance)
+         visibility=False, mips=False, scale=False, jaw_clearance=False, connectivity=False):
+    web = review(web_receipt, web_candidate, "web", visibility=visibility, mips=mips, scale=scale, jaw_clearance=jaw_clearance, connectivity=connectivity)
+    app = review(app_receipt, app_candidate, "app", bundle, cloud_bytes, plan_as_of, visibility, mips, scale, jaw_clearance, connectivity)
     if web["run_id"] == app["run_id"]:
         raise ValueError("Distinct track run IDs required")
     for key in ("build", "preset", "settings_sha256"):
@@ -69,11 +72,12 @@ if __name__ == "__main__":
     p.add_argument("--mips", action="store_true")
     p.add_argument("--scale", action="store_true")
     p.add_argument("--jaw-clearance", action="store_true")
+    p.add_argument("--connectivity", action="store_true")
     a = p.parse_args()
     if a.candidate.stat().st_size > MAX_BYTES:
         p.error("Candidate exceeds local size limit")
     out = review(json.loads(a.receipt.read_text()), a.candidate.read_bytes(), a.track,
                  json.loads(a.app_bundle.read_text()) if a.app_bundle else None,
                  a.cloud_receipt.read_bytes() if a.cloud_receipt else None, a.plan_as_of, a.visibility, a.mips,
-                 a.scale, a.jaw_clearance)
+                 a.scale, a.jaw_clearance, a.connectivity)
     print(json.dumps(out, indent=2, allow_nan=False))

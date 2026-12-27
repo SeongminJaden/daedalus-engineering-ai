@@ -24636,3 +24636,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Calibrated AK70 replay](calibrated-ak70-replay.md) passes nine sampled gates from the achieved 100 g release. Final error is 0.449 mm and torque reserve is 0.001163 N·m. The entry command matches the clean command to numerical precision. Continuous distorted feedback remains unmeasured.
 - [Local jaw finding](workcell-label-roll-texture-motion.md#local-jaw-separation-finding) prepares one receipt-bound draft for a lost X-separation bound. Identity creates no draft. The synthetic control does not establish contact or a service defect.
 - Six focused tests pass and the replay report is byte-identical. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.
+
+## 2026-12-28 KST — Closed-loop TCP feedback and named connectivity
+
+- [TCP feedback](tcp-scale-feedback.md) compares three matched 64-tick simulations. Clean and calibrated feedback pass nine gates at 0.449 mm. Uncorrected distortion fails tracking and torque at 3.575 mm and 3.710631 N·m. All 192 observations are retained.
+- [Named connectivity](workcell-label-roll-texture-motion.md#named-surface-connectivity) welds UV seam vertices before counting components. A synthetic cut splits the spool into two components with 128 boundary edges.
+- Twelve focused tests pass and both reports replay byte-identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.

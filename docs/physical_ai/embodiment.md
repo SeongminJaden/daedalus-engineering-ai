@@ -6971,3 +6971,7 @@ passes the stationary gates after calibration. New motion is unmeasured.
 [Calibrated AK70 replay](calibrated-ak70-replay.md) carries the adapted radial
 IK target into one 64-tick movement from the achieved release. It compares
 with the archived clean replay using simulated joint feedback.
+
+[Closed-loop TCP scale feedback](tcp-scale-feedback.md) evaluates a sealed
+calibration at every controller tick on the same achieved AK70 release.
+The uncorrected distortion fails tracking and torque limits.

@@ -3729,3 +3729,8 @@ dynamics remain unmeasured.
 [Calibrated AK70 replay](docs/physical_ai/calibrated-ak70-replay.md) passes
 nine sampled motion gates after a single corrected entry command. Continuous
 distorted sensor feedback and hardware performance remain unmeasured.
+
+[Closed-loop TCP scale feedback](docs/physical_ai/tcp-scale-feedback.md)
+compares clean, distorted and calibrated observations at every controller
+tick. Calibration restores the passing simulated AK70 movement under the
+declared noiseless distortion.

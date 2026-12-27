@@ -2202,3 +2202,7 @@ Only the adapted radial cases pass all stationary gates.
 [Calibrated AK70 replay](calibrated-ak70-replay.md) passes nine simulated
 motion gates from the achieved 100 g release. The torque reserve is
 0.001163 N·m and continuous sensor distortion remains untested.
+
+[Closed-loop TCP scale feedback](tcp-scale-feedback.md) compares three
+matched simulated feedback modes. The calibrated mode passes nine gates
+with a narrow torque reserve.

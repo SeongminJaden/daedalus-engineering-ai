@@ -187,3 +187,22 @@ frame, service provenance and matched capture before submitting.
 python -m scripts.draft_web_label_roll_jaw_issue /path/to/receipt.json /path/to/returned.glb
 python -m pytest -q tests/test_web_label_roll_jaw_issue.py
 ```
+
+## Named surface connectivity
+
+The [synthetic connectivity controls](workcell-label-roll-connectivity-controls-v1.json)
+weld coincident vertices on a 0.1 µm grid before counting edge-connected
+components. The textured spool has one closed component despite split UV
+vertices. Removing two narrow strips yields two components and 128 boundary
+edges. The other named parts remain separate.
+
+The receipt reviewer accepts `--connectivity` for WEB and for APP after
+closed cloud evidence is bound. A missing named part is unresolved. Counts
+can change during remeshing and do not establish physical contact or a
+service defect. No service return was evaluated.
+
+```sh
+python -m scripts.review_label_roll_connectivity --controls
+python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb --connectivity
+python -m pytest -q tests/test_label_roll_connectivity.py
+```

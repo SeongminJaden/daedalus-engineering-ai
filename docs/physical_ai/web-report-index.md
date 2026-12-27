@@ -2555,3 +2555,7 @@ controls are synthetic. No service issue was filed.
 [Local jaw separation finding](workcell-label-roll-texture-motion.md#local-jaw-separation-finding)
 prepares a bound draft for a lost geometric separation bound. Synthetic
 controls only. No service issue was filed.
+
+[Named surface connectivity](workcell-label-roll-texture-motion.md#named-surface-connectivity)
+compares welded components and boundary edges on synthetic controls.
+No service issue was filed.

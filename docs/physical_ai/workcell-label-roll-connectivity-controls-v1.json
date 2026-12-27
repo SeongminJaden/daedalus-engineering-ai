@@ -1,0 +1,167 @@
+{
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.label_roll_connectivity.v1",
+    "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "candidate_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "weld_grid_m": 1e-07,
+    "source": {
+      "label-roll-spool": {
+        "triangles": 5120,
+        "welded_used_vertices": 2560,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-arbor": {
+        "triangles": 1024,
+        "welded_used_vertices": 514,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-jaw-left": {
+        "triangles": 12,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-jaw-right": {
+        "triangles": 12,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "service_provenance_verified": false,
+    "scope": "Named rest-surface edge connectivity after coordinate welding. Remeshing can change counts. This does not establish physical contact.",
+    "status": "compared",
+    "candidate": {
+      "label-roll-spool": {
+        "triangles": 5120,
+        "welded_used_vertices": 2560,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-arbor": {
+        "triangles": 1024,
+        "welded_used_vertices": 514,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-jaw-left": {
+        "triangles": 12,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-jaw-right": {
+        "triangles": 12,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "component_increases": [],
+    "boundary_increases": [],
+    "nonmanifold_increases": []
+  },
+  "cut": {
+    "schema": "daedalus.label_roll_connectivity.v1",
+    "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "candidate_sha256": "f6631b25823a9f62a170a82ba95221e54c2ff88cc183ec4214036fe784e85dd1",
+    "weld_grid_m": 1e-07,
+    "source": {
+      "label-roll-spool": {
+        "triangles": 5120,
+        "welded_used_vertices": 2560,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-arbor": {
+        "triangles": 1024,
+        "welded_used_vertices": 514,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-jaw-left": {
+        "triangles": 12,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-jaw-right": {
+        "triangles": 12,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "service_provenance_verified": false,
+    "scope": "Named rest-surface edge connectivity after coordinate welding. Remeshing can change counts. This does not establish physical contact.",
+    "status": "compared",
+    "candidate": {
+      "label-roll-spool": {
+        "triangles": 4848,
+        "welded_used_vertices": 2488,
+        "components": 2,
+        "boundary_edges": 128,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-arbor": {
+        "triangles": 1024,
+        "welded_used_vertices": 514,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-jaw-left": {
+        "triangles": 12,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      },
+      "label-roll-jaw-right": {
+        "triangles": 12,
+        "welded_used_vertices": 8,
+        "components": 1,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "degenerate_triangles": 0
+      }
+    },
+    "component_increases": [
+      "label-roll-spool"
+    ],
+    "boundary_increases": [
+      "label-roll-spool"
+    ],
+    "nonmanifold_increases": []
+  }
+}

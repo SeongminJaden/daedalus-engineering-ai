@@ -3815,3 +3815,7 @@ eight stationary assessments.
 [Calibrated AK70 replay](calibrated-ak70-replay.md) links the stationary
 calibration record to a distinct simulated motion trace. The clean trace
 remains a separate control and continuous sensor robustness is unmeasured.
+
+[Closed-loop TCP scale feedback](tcp-scale-feedback.md) records matched
+clean, distorted and calibrated traces with 192 observation samples.
+The fixture and controller are shared across the three modes.
