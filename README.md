@@ -3476,3 +3476,7 @@ intervals do not bound the changed-plant simulations.
 ### Design choice across horizons
 
 [The decision screen](docs/physical_ai/return-horizon-choice.md) selects 3.66 mm for the first return and withholds full-batch selection.
+
+### Task and reset transfer
+
+[The sealed selection study](docs/physical_ai/task-reset-transfer.md) evaluates a distinct relay reset. Tighter limits expose a torque violation in the selected arm.

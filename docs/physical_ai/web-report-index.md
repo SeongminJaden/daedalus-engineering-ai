@@ -2381,3 +2381,9 @@ at three image sampling densities. No service result is established.
 
 [The synthetic workcell control](workcell-packed-material.md) distinguishes
 channel swaps from missing occlusion. No WEB output has been evaluated.
+
+### Per-node material review
+
+[The packed material reviewer](workcell-packed-material.md) reports
+per-node channel errors and detects missing material bindings. No service
+result is established.

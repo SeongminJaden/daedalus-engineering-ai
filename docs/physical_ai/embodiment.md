@@ -6725,3 +6725,7 @@ commissioning of the changed sections remains unassessed.
 ### Design choice across horizons
 
 [The decision screen](return-horizon-choice.md) selects 3.66 mm for the first return and withholds full-batch selection.
+
+### Task and reset transfer
+
+[The sealed selection study](task-reset-transfer.md) evaluates a distinct relay reset. Tighter limits expose a torque violation in the selected arm.

@@ -2698,3 +2698,9 @@ projected visibility. APP execution and device eligibility remain unverified.
 [The synthetic fixture](workcell-packed-material.md) provides a local
 channel-level reviewer. APP execution, compatibility and device eligibility
 remain unverified.
+
+### Input limit preflight
+
+[The local preflight](app-input-limits.md) counts scene triangles and
+texture pixels against the guide's reference limits. It does not establish
+device eligibility or APP execution.

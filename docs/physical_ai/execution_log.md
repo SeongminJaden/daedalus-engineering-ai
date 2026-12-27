@@ -23933,3 +23933,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The design screen](return-horizon-choice.md) selects 3.66 mm for the first return. Both designs are nondominated on the observed metrics. No full-batch design is selected.
 - [The material reviewer](workcell-packed-material.md) now accepts exact triangle and cyclic corner reorderings while rejecting changed winding, transforms or UV correspondence. Synthetic controls passed locally.
 - Guide reviewed and organizer search refreshed. WEB session expired; APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Task and reset transfer
+
+- [The transfer screen](task-reset-transfer.md) seals choices before reading relay records. The tighter stress and torque context selects 3.66 mm, which exceeds the relay torque cap by 0.00884 N·m. No reselection occurs.
+- [The APP input preflight](app-input-limits.md) counts 392,202 triangle instances and 91,136 conservative texture pixels in the packed material fixture. The official guide was reviewed. Hardware and host approval remain unverified.
+- The local material reviewer reports per-node errors and detects missing material bindings. Organizer search refreshed; WEB session expired. No upload, debit, cloud action or APP run occurred.

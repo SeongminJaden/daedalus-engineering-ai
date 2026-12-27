@@ -1,0 +1,52 @@
+{
+  "schema": "daedalus.app_input_limits.v1",
+  "sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "bytes": 4180784,
+  "mesh_instances": 147,
+  "triangle_instances": 392202,
+  "image_sizes": [
+    {
+      "width": 160,
+      "height": 160,
+      "pixels": 25600
+    },
+    {
+      "width": 256,
+      "height": 128,
+      "pixels": 32768
+    },
+    {
+      "width": 256,
+      "height": 128,
+      "pixels": 32768
+    }
+  ],
+  "used_image_indices": [
+    0,
+    2
+  ],
+  "material_bindings": [
+    {
+      "material": 0,
+      "slot": "baseColor",
+      "image": 0
+    },
+    {
+      "material": 2,
+      "slot": "metallicRoughness",
+      "image": 2
+    },
+    {
+      "material": 2,
+      "slot": "occlusion",
+      "image": 2
+    }
+  ],
+  "embedded_pixels": 91136,
+  "bound_slot_pixels": 91136,
+  "conservative_pixels": 91136,
+  "polygon_limit_exclusive": 100000000,
+  "pixel_limit_exclusive": 4000000000,
+  "within_conservative_limits": true,
+  "scope": "Local triangle and texture count only. The guide's deduplication convention is unspecified. Hardware, memory, license and service eligibility remain unverified."
+}

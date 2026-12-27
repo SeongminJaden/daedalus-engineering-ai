@@ -81,20 +81,21 @@ def binding(doc, binary, name):
         raise ValueError("Expected an identity scene-root leaf")
     prim, = doc["meshes"][node["mesh"]]["primitives"]
     attrs = prim["attributes"]
-    if "TEXCOORD_0" not in attrs:
-        raise ValueError("Missing UV coordinates")
+    mat = doc["materials"][prim["material"]] if "material" in prim else {}
+    pbr = mat.get("pbrMetallicRoughness", {})
+    has_maps = "metallicRoughnessTexture" in pbr or "occlusionTexture" in mat
+    if "TEXCOORD_0" not in attrs and has_maps:
+        raise ValueError("Missing UV coordinates for material maps")
     acc = texture.accessor
     pos = acc(doc, binary, attrs["POSITION"], 5126, "VEC3", 3, "<f4")
-    uv = acc(doc, binary, attrs["TEXCOORD_0"], 5126, "VEC2", 2, "<f4")
+    uv = acc(doc, binary, attrs["TEXCOORD_0"], 5126, "VEC2", 2, "<f4") if "TEXCOORD_0" in attrs else None
     component = doc["accessors"][prim["indices"]]["componentType"]
     types = {5121: "u1", 5123: "<u2", 5125: "<u4"}
     if component not in types or prim.get("mode", 4) != 4:
         raise ValueError("Expected indexed triangles")
     faces = acc(doc, binary, prim["indices"], component, "SCALAR", 1, types[component]).reshape(-1, 3)
-    if faces.max() >= len(pos) or len(uv) != len(pos):
+    if faces.max() >= len(pos) or (uv is not None and len(uv) != len(pos)):
         raise ValueError("Invalid triangle attributes")
-    mat = doc["materials"][prim["material"]]
-    pbr = mat.get("pbrMetallicRoughness", {})
 
     def image(info):
         if info.get("texCoord", 0) != 0 or info.get("extensions"):
@@ -115,7 +116,7 @@ def binding(doc, binary, name):
                mat.get("occlusionTexture", {}).get("strength", 1.))
     if not all(np.isfinite(x) and 0 <= x <= 1 for x in factors):
         raise ValueError("Invalid material factors")
-    return pos[faces], uv[faces], mr, occ, factors
+    return pos[faces], uv[faces] if uv is not None else None, mr, occ, factors
 
 
 def sample(uv, mr, occ, factors):
@@ -146,18 +147,23 @@ def canonical_triangles(pos, uv):
     return rotated[np.lexsort(tuple(flat[:, i] for i in reversed(range(15))))]
 
 
-def compare(source, candidate):
+def compare(source, candidate, *, per_node=False):
     a, ab = parse(source)
     b, bb = parse(candidate)
     weights = np.array([[.6, .2, .2], [.2, .6, .2], [.2, .2, .6]])
     totals = np.zeros(3)
     maxima = np.zeros(3)
     changed, count = np.zeros(3, dtype=np.int64), 0
+    nodes = {}
     for name in texture.bank.NAMES[:12]:
         pa, ua, ma, oa, fa = binding(a, ab, name)
         pb, ub, mb, ob, fb = binding(b, bb, name)
-        if not np.array_equal(pa, pb) or not np.array_equal(ua, ub):
-            if not np.array_equal(canonical_triangles(pa, ua), canonical_triangles(pb, ub)):
+        if ua is None:
+            raise ValueError("Source requires UV coordinates")
+        # A map-free candidate may omit UVs. Match geometry alone in that case.
+        ca, cb = (np.zeros_like(ua), np.zeros((*pb.shape[:2], 2))) if ub is None else (ua, ub)
+        if not np.array_equal(pa, pb) or not np.array_equal(ca, cb):
+            if not np.array_equal(canonical_triangles(pa, ca), canonical_triangles(pb, cb)):
                 raise ValueError("Geometry or UV correspondence changed")
         uv = np.einsum("ij,njk->nik", weights, ua).reshape(-1, 2)
         delta = np.abs(sample(uv, ma, oa, fa)-sample(uv, mb, ob, fb))
@@ -165,8 +171,15 @@ def compare(source, candidate):
         maxima = np.maximum(maxima, delta.max(axis=0))
         changed += (delta > 1/255+1e-12).sum(axis=0)
         count += len(delta)
-    return dict(samples=count, mean_absolute_error=(totals/count).tolist(),
-                max_absolute_error=maxima.tolist(), changed_samples=changed.tolist())
+        if per_node:
+            nodes[name] = dict(samples=len(delta), mean_absolute_error=delta.mean(axis=0).tolist(),
+                               max_absolute_error=delta.max(axis=0).tolist(),
+                               changed_samples=(delta > 1/255+1e-12).sum(axis=0).tolist())
+    result = dict(samples=count, mean_absolute_error=(totals/count).tolist(),
+                  max_absolute_error=maxima.tolist(), changed_samples=changed.tolist())
+    if per_node:
+        result["nodes"] = nodes
+    return result
 
 
 def audit():
@@ -203,7 +216,7 @@ def plan():
 def review(candidate):
     source, _ = build()
     try:
-        metrics = compare(source, candidate)
+        metrics = compare(source, candidate, per_node=True)
     except (ValueError, KeyError, IndexError, TypeError, OSError, struct.error) as exc:
         return dict(status="unresolved", source_sha256=digest(source),
                     candidate_sha256=digest(candidate), reason=str(exc))

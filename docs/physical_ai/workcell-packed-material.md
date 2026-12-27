@@ -17,6 +17,8 @@ change. Changed winding, transforms or geometry remain unresolved.
 | Swap G and B | 0.3992 | 0.3992 | 0 |
 | Remove occlusion binding | 0 | 0 | 0.3273 |
 
+The reviewer also reports per-node errors and measures default material values when maps and UVs are removed.
+
 The [local report](workcell-packed-material-v1.json) covers 121,536 samples.
 The [input plan](workcell-packed-material-plan-v1.json) records the 4,180,784
 byte source and checks six archived source scenes without a match. Live

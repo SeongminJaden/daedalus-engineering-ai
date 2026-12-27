@@ -52,3 +52,16 @@ def test_reordered_triangles_preserve_material_correspondence():
     node["translation"] = [1., 0., 0.]
     with pytest.raises(ValueError, match="identity scene-root"):
         study.compare(source, study.encode(doc, binary))
+
+
+def test_missing_material_and_uv_are_measured_per_node():
+    source, _ = study.build()
+    doc, binary = study.parse(source)
+    name = study.texture.bank.NAMES[0]
+    node, = [n for n in doc["nodes"] if n.get("name") == name]
+    prim, = doc["meshes"][node["mesh"]]["primitives"]
+    del prim["material"]
+    del prim["attributes"]["TEXCOORD_0"]
+    result = study.compare(source, study.encode(doc, binary), per_node=True)
+    assert result["nodes"][name]["changed_samples"][2] > 0
+    assert all(not any(row["changed_samples"]) for key, row in result["nodes"].items() if key != name)
