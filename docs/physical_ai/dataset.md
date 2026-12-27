@@ -3793,3 +3793,5 @@ commissioning of the changed sections remains unassessed.
 [Loaded encoder commissioning](encoder-deep-commission.md) carries the achieved 100 g release into one task movement. Peak requested torque exceeds the design budget by 0.006570 N·m.
 
 [Loaded encoder retiming](encoder-deep-retime.md) preserves a failed 100 g task. A single 2.5 s replay reduces peak requested torque to 3.701486 N·m, still above the 3.700 N·m budget.
+
+[Loaded encoder light gauge](encoder-light-gauge.md) records the mass and stress tradeoff of a 3.0 mm wall. The target stress gate blocks task motion.

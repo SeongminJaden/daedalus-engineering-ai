@@ -24582,3 +24582,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Retiming](encoder-deep-retime.md) compares one 80-tick replay to the failed 64-tick control from the same achieved 100 g release. Peak torque falls from 3.706570 to 3.701486 N·m and still fails the 3.700 N·m budget. Eight other gates pass. The retimed error at the original deadline is 6.406 mm.
 - The local textured WEB packet now checks exact hashes against all 23 indexed receipts as well as canonical fingerprints of available verified archived GLBs. No match was found. Live history and pricing remain unverified.
 - Eight focused tests pass and the retiming report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Light-gauge encoder and texture mip screen
+
+- [Light-gauge study](encoder-light-gauge.md) independently commissions a 3.0 mm wall at 100 g. Mass drops by 45.951 g and holding torque to 3.57928 N·m. Target stress is 95.9773 kPa against 92 kPa, so the task is withheld.
+- [Texture mip screen](workcell-label-roll-texture-motion.md#texture-mip-and-visible-cue-screen) binds source visibility and models seven spool mip levels. Level 4 attenuates one unique oblique cue; level 5 attenuates two oblique cues and one along-slot cue. These are encoded-RGB source proxies.
+- Seven focused tests pass and both reports replay byte-identically. WEB session expired, APP approval remains unverified, and organizer search showed no match. No upload, debit, cloud action or APP run occurred.

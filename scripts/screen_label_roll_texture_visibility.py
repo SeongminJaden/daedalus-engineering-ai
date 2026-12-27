@@ -15,7 +15,7 @@ BACKGROUND = (35,58,91)
 COUNT = 32
 
 
-def probes(blob):
+def probe_coordinates(blob):
     triangles, uv, image = binding(blob)
     centers = triangles.mean(axis=1)
     radius = np.linalg.norm(centers[:,[0,2]]-CENTER[[0,2]],axis=1)
@@ -25,7 +25,12 @@ def probes(blob):
     angle = np.arctan2(centers[ids,2]-CENTER[2],centers[ids,0]-CENTER[0])
     ids = ids[np.argsort(angle,kind="stable")]
     ids = ids[np.linspace(0,len(ids)-1,COUNT,dtype=int)]
-    return centers[ids],sample(uv[ids].mean(axis=1),image)
+    return centers[ids],uv[ids].mean(axis=1),image
+
+
+def probes(blob):
+    points, uv, image = probe_coordinates(blob)
+    return points,sample(uv,image)
 
 
 def audit():

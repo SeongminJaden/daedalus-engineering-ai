@@ -83,3 +83,14 @@ python -m scripts.prepare_label_roll_texture_motion --manifest > /path/to/new/ma
 ```
 
 The output command refuses to overwrite an existing file. Before a WEB run, inspect the authenticated job list and quote. APP additionally requires verified host approval, device eligibility and explicit cloud authorization.
+
+## Texture mip and visible cue screen
+
+The [paired screen](workcell-label-roll-texture-mips-v1.json) uses the pinned source visibility record and registered spool UV probes. It models encoded-RGB box filtering and the remaining RGBA8 mip chain for levels 0–6. A cue is attenuated when its contrast against the background falls below half its source contrast. At level 4 one unique oblique probe is attenuated. At level 5 two oblique probes and one along-slot probe are attenuated. The same probe may occur in multiple frames.
+
+The modeled spool chain falls from 174,764 bytes at level 0 to 684 bytes at level 4. This does not establish GPU residency, actual mip selection or rendered detection. It is a source-only control for a future bound service return.
+
+```sh
+python -m scripts.screen_label_roll_texture_mips
+python -m pytest -q tests/test_label_roll_texture_mips.py tests/test_screen_label_roll_texture_visibility.py
+```

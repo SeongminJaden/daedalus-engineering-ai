@@ -3702,3 +3702,5 @@ intervals do not bound the changed-plant simulations.
 [Loaded encoder commissioning](docs/physical_ai/encoder-deep-commission.md) exposes a 0.006570 N·m dynamic torque-budget excess after stationary qualification.
 
 [Loaded encoder retiming](docs/physical_ai/encoder-deep-retime.md) preserves a failed 100 g task. A single 2.5 s replay reduces peak requested torque to 3.701486 N·m, still above the 3.700 N·m budget.
+
+[Loaded encoder light gauge](docs/physical_ai/encoder-light-gauge.md) records the mass and stress tradeoff of a 3.0 mm wall. The target stress gate blocks task motion.
