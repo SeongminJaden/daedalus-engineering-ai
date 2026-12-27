@@ -65,3 +65,7 @@ The [local preflight](app-gripper-detail-preflight-v1.json) binds the 2,880-tria
 ### Selected gripper return screen
 
 The [local controls](app-selected-gripper-controls-v1.json) combine topology, functional geometry, insertion margin and coupled-pose checks. The selected input passes. Moving one jaw inward causes all nine poses to fail. Run `.venv/bin/python -m scripts.audit_app_selected_gripper RETURNED.glb` for a local comparison. No APP result has been verified.
+
+The [motion clearance-change screen](web-motion-evidence-packet.md#interval-minimum-clearance-change)
+can be included in a declared APP motion receipt review. It uses local
+surface bounds and does not verify cloud execution or licensing.

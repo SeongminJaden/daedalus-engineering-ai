@@ -30,7 +30,7 @@ def rigid_scene(blob):
             raise ValueError("Moving pin descendants are unsupported")
 
 
-def bound(blob, subdivisions=1):
+def bound(blob, subdivisions=1, times_override=None):
     if type(subdivisions) is not int or subdivisions not in (1, 2, 4):
         raise ValueError("Expected 1, 2 or 4 subdivisions")
     source, _ = build()
@@ -45,6 +45,14 @@ def bound(blob, subdivisions=1):
         scene = geometry(blob)
         fixed, _, motion = scene
         times = sample_times(motion, subdivisions)
+        if times_override is not None:
+            override = list(times_override)
+            if (times is None or not 2 <= len(override) <= 17 or override != sorted(set(override))
+                    or override[0] != 0 or override[-1] != 1
+                    or not all(np.isfinite(t) and 0 <= t <= 1 for t in override)
+                    or not set(times) <= set(override)):
+                raise ValueError("Invalid aligned time grid")
+            times = override
         if times is None or len(fixed) > 600_000:
             raise ValueError("Keyframe or static triangle budget exceeded")
         tree = SurfaceTree(fixed)

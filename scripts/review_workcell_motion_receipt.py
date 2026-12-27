@@ -37,7 +37,7 @@ def bind(receipt, candidate):
     return source
 
 
-def review(receipt, candidate, geometry=False):
+def review(receipt, candidate, geometry=False, clearance_change_mm=None):
     bind(receipt, candidate)
     motion = motion_review(candidate)
     exposure = exposure_review(candidate)
@@ -49,6 +49,9 @@ def review(receipt, candidate, geometry=False):
                   service_provenance_verified=False,
                   scope="Declared manual receipt and source-relative motion checks. "
                         "No service, GPU, credit or physical result is authenticated.")
+    if clearance_change_mm is not None:
+        from scripts.screen_workcell_clearance_change import compare, screen
+        result["clearance_change"] = screen(compare(candidate), clearance_change_mm)
     if geometry:
         from scripts.review_complex_workcell_return import review as geometry_review
         result["geometry"] = geometry_review("complex-workcell-002.glb", candidate)
@@ -76,8 +79,9 @@ if __name__ == "__main__":
     parser.add_argument("receipt", type=Path, nargs="?")
     parser.add_argument("candidate", type=Path, nargs="?")
     parser.add_argument("--geometry", action="store_true")
+    parser.add_argument("--clearance-change-mm", type=float, help="Optional interval-minimum surface clearance change cap")
     args = parser.parse_args()
-    if bool(args.receipt) != bool(args.candidate) or (args.geometry and not args.receipt):
+    if bool(args.receipt) != bool(args.candidate) or ((args.geometry or args.clearance_change_mm is not None) and not args.receipt):
         parser.error("Provide both receipt and candidate for a return review")
-    result = review(json.loads(args.receipt.read_text()), args.candidate.read_bytes(), args.geometry) if args.receipt else control()
+    result = review(json.loads(args.receipt.read_text()), args.candidate.read_bytes(), args.geometry, args.clearance_change_mm) if args.receipt else control()
     print(json.dumps(result, indent=2, allow_nan=False))

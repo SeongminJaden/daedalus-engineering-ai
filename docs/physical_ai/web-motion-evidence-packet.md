@@ -37,3 +37,25 @@ or a detector accuracy estimate.
 For a slower camera-ray screen, add `--lift-visibility` to the packet
 command. The optional section binds the same supplied bytes to the raised-pin
 visibility audit.
+
+## Interval-minimum clearance change
+
+The [clearance-change screen](../../scripts/screen_workcell_clearance_change.py)
+aligns source and returned keyframes before comparing conservative ranges
+for each interval's minimum unsigned surface distance. It reports failure
+only when the lower bound on the change exceeds the cap. Overlapping ranges
+can remain unresolved. It does not certify solid contact or pointwise
+trajectory fidelity.
+
+The [synthetic controls](workcell-clearance-change-v1.json) use an illustrative
+0.1 mm cap. Identity passes all eight intervals. The frozen control fails
+two intervals, with a change of at least 3.999975 mm in the first witness.
+These controls do not establish a service defect.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_clearance_change --control frozen --max-change-mm 0.1
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_workcell_motion_receipt PRIVATE_RECEIPT.json PRIVATE_RETURN.glb --clearance-change-mm 0.1
+```
+
+The receipt review binds declared track and output identity before screening.
+The cap is illustrative and should be set for the task before review.

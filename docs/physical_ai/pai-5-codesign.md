@@ -2017,3 +2017,5 @@ commissioning of the changed sections remains unassessed.
 [Reversed route](lattice-to-high.md) passes the first lattice mark but both policies abstain on the second request. The suffix remains unmeasured.
 
 [Midpoint admission](lattice-midpoint-bridge.md) rejects the fixed bridge before policy inference because it is too close to a historical goal.
+
+[Training-only isotropic adapter](route-equivariant-adapter.md) passes the reused reverse transition on both simulated designs. The separate command-only check shows no additional coverage.

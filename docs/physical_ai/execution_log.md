@@ -24103,3 +24103,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Midpoint admission](lattice-midpoint-bridge.md) rejects the fixed bridge at 9.097 mm from a historical goal against a 20 mm minimum. Both designs pass the reach and training-separation checks. No inference or new plant run occurs.
 - [Camera sampling](web-high-detail-preflight.md#camera-grid-sensitivity) finds the synthetic depth discrepancy across all four grids. The sampled maximum changes from 0.044003 to 0.067169 mm with grid placement. No service defect is established.
 - WEB session remains expired. Organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Training-only adapter and clearance-change bounds
+
+- [Isotropic adapter](route-equivariant-adapter.md) passes the reused reverse transition on both designs with zero clips. The independent command-only check shows no additional coverage.
+- [Motion clearance controls](web-motion-evidence-packet.md#interval-minimum-clearance-change) pass identity and reject the frozen control on two intervals. These are local synthetic bounds.
+- WEB session remains expired. Refreshed organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
