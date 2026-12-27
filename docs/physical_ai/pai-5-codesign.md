@@ -2121,3 +2121,5 @@ commissioning of the changed sections remains unassessed.
 [Carton retiming](frame-carton-retime.md) reduces simulated torque and stress below budget while tracking remains outside tolerance.
 
 [Terminal settling](frame-carton-settle.md) passes the synthetic carton task gates at 1.25 s. The original deadline remains missed.
+
+[Weigh-pan transfer](frame-weigh-pan.md) passes the synthetic task gates with identical frozen and adapted commands.

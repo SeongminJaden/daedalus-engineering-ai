@@ -70,3 +70,14 @@ The private manifest contains `receipts` keyed by `present` and `absent`, `meshe
 OPENBLAS_NUM_THREADS=1 python -m scripts.review_3dgs_mesh_pair PRIVATE_MANIFEST.json
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_3dgs_mesh_pair.py
 ```
+
+## Synthetic camera bundle
+
+The [camera bundle](../../artifacts/beta/synthetic-camera-bundle/inspection-cell-colmap-v1.zip) contains the authored PLY, two synthetic PNG projections and a COLMAP text sparse model with 378 exact center tracks. The image poses use world-to-camera transforms. The [validation record](synthetic-camera-bundle-v1.json) reports a maximum reprojection residual below 4 × 10⁻¹⁴ px. These are ideal synthetic correspondences and approximate splat renderings.
+
+The bundle is a local format example. AeroPyle camera-file support and capture requirements remain unverified. No upload or conversion is claimed. The builder refuses to overwrite an existing output file.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.build_synthetic_camera_bundle
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_build_synthetic_camera_bundle.py
+```

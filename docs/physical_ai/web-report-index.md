@@ -2495,3 +2495,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [3DGS mesh pair controls](web-3dgs-camera-calibration.md#paired-mesh-surface-control) assess center coverage and a face-centroid surface proxy. Synthetic meshes only; no WEB result.
 
 [3DGS paired receipt review](web-3dgs-camera-calibration.md#declared-paired-conversion-review) checks declared camera and output identities before local comparison. No service conversion evaluated.
+
+[Synthetic camera bundle](web-3dgs-camera-calibration.md#synthetic-camera-bundle) provides a local format example. No WEB conversion evaluated.
