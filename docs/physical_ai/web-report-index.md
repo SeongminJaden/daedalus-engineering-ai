@@ -2387,3 +2387,5 @@ channel swaps from missing occlusion. No WEB output has been evaluated.
 [The packed material reviewer](workcell-packed-material.md) reports
 per-node channel errors and detects missing material bindings. No service
 result is established.
+
+[Material surface screening](workcell-material-surface.md) provides a sparse local control for changed tessellations. No service output was evaluated.

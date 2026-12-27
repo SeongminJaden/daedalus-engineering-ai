@@ -32,3 +32,5 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.study_workc
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.study_workcell_packed_material --candidate RETURNED_FILE.glb
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_workcell_packed_material.py
 ```
+
+[Material surface screening](workcell-material-surface.md) provides a sparse local control for changed tessellations. No service output was evaluated.

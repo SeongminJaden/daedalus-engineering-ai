@@ -1,0 +1,352 @@
+{
+  "schema": "daedalus.workcell_material_surface.v1",
+  "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "candidate_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "probes_per_node": 32,
+  "distance_limit_m": 5e-05,
+  "minimum_normal_dot": 0.99,
+  "channels": [
+    "roughness",
+    "metalness",
+    "occlusion"
+  ],
+  "nodes": {
+    "bushing-3-8": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 2.91926675970621e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 2.91926675970621e-17
+      }
+    },
+    "bushing-3-7": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 3.960100845292294e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 3.960100845292294e-17
+      }
+    },
+    "bushing-3-6": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 2.91926675970621e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 2.91926675970621e-17
+      }
+    },
+    "bushing-3-5": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 3.960100845292294e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 3.960100845292294e-17
+      }
+    },
+    "bushing-3-4": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 5.0009349308783784e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 5.0009349308783784e-17
+      }
+    },
+    "bushing-3-3": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 3.960100845292294e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 3.960100845292294e-17
+      }
+    },
+    "bushing-3-2": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 2.5723220645108482e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 2.5723220645108482e-17
+      }
+    },
+    "bushing-3-1": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 3.613156150096933e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 3.613156150096933e-17
+      }
+    },
+    "bushing-3-0": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 2.5723220645108482e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 2.5723220645108482e-17
+      }
+    },
+    "bushing-2-8": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 1.531487978924764e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.5700924586837752e-16,
+        "mean_distance_m": 1.531487978924764e-17
+      }
+    },
+    "bushing-2-7": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.1102230246251565e-16,
+        "mean_distance_m": 1.734723475976807e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.1102230246251565e-16,
+        "mean_distance_m": 1.734723475976807e-17
+      }
+    },
+    "bushing-2-6": {
+      "source_to_candidate": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.1102230246251565e-16,
+        "mean_distance_m": 1.3877787807814457e-17,
+        "ambiguous": 0,
+        "scored": 32,
+        "mean_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_absolute_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "candidate_to_source": {
+        "probes": 32,
+        "within_distance": 32,
+        "oriented_matches": 32,
+        "max_distance_m": 1.1102230246251565e-16,
+        "mean_distance_m": 1.3877787807814457e-17
+      }
+    }
+  },
+  "scope": "Area-stratified deterministic surface probes in both directions. Material scores use only oriented, unambiguous source-to-candidate matches. This is a sparse local screen, not full geometry or rendered quality verification."
+}

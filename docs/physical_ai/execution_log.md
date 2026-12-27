@@ -23939,3 +23939,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The transfer screen](task-reset-transfer.md) seals choices before reading relay records. The tighter stress and torque context selects 3.66 mm, which exceeds the relay torque cap by 0.00884 N·m. No reselection occurs.
 - [The APP input preflight](app-input-limits.md) counts 392,202 triangle instances and 91,136 conservative texture pixels in the packed material fixture. The official guide was reviewed. Hardware and host approval remain unverified.
 - The local material reviewer reports per-node errors and detects missing material bindings. Organizer search refreshed; WEB session expired. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Matched task clocks and material surfaces
+
+- [The matched-clock study](matched-clock-transfer.md) adds the 64-tick 3.66 mm execution. The tighter-limit selection exceeds relay torque by 0.008839 N·m. Reset and fixture effects remain confounded.
+- [Surface screening](workcell-material-surface.md) matches 384 identity probes in each direction with zero material error. This is a local sparse control.
+- Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

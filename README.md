@@ -3480,3 +3480,5 @@ intervals do not bound the changed-plant simulations.
 ### Task and reset transfer
 
 [The sealed selection study](docs/physical_ai/task-reset-transfer.md) evaluates a distinct relay reset. Tighter limits expose a torque violation in the selected arm.
+
+[Matched-clock transfer](docs/physical_ai/matched-clock-transfer.md) compares equal-duration tasks and retains the relay torque violation. [Surface screening](docs/physical_ai/workcell-material-surface.md) covers changed workcell tessellations.

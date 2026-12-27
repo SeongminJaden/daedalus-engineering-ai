@@ -2704,3 +2704,5 @@ remain unverified.
 [The local preflight](app-input-limits.md) counts scene triangles and
 texture pixels against the guide's reference limits. It does not establish
 device eligibility or APP execution.
+
+[Material surface screening](workcell-material-surface.md) provides a sparse local control for changed tessellations. No service output was evaluated.
