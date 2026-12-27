@@ -2376,3 +2376,8 @@ densities with scene blockers included. No service result is established.
 
 [The depth raster](shutter-raster-visibility.md) measures silhouette samples
 at three image sampling densities. No service result is established.
+
+### Packed material channels
+
+[The synthetic workcell control](workcell-packed-material.md) distinguishes
+channel swaps from missing occlusion. No WEB output has been evaluated.

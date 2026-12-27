@@ -2692,3 +2692,9 @@ device eligibility remain unverified.
 
 [The shutter raster](shutter-raster-visibility.md) measures synthetic
 projected visibility. APP execution and device eligibility remain unverified.
+
+### Packed material input control
+
+[The synthetic fixture](workcell-packed-material.md) provides a local
+channel-level reviewer. APP execution, compatibility and device eligibility
+remain unverified.

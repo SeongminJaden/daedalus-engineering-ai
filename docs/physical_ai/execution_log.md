@@ -23921,3 +23921,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The second return](heavy-second-return.md) fails tracking and stress at 6.389 mm and 150.141 kPa. Operational continuation remains withheld. The conditional prefix RMS is 3.5063 N·m.
 - [The image raster](shutter-raster-visibility.md) confirms the sampled shutter failure at 1×, 2× and 4× image resolution. At 0.50 s the original view retains 977/977 supersamples and the elevated view retains 0/998.
 - Guide reviewed and organizer mail search refreshed. WEB session expired; APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Retimed return and packed material channels
+
+- [The retimed second return](heavy-second-return-retime.md) passes motion gates at 89.003 kPa and 0.660 mm. The conditional prefix RMS is 3.5104 N·m. Operational continuation remains withheld.
+- [The packed material control](workcell-packed-material.md) separates roughness, metalness and occlusion faults on 121,536 samples. No archived source match was found in six checked scenes.
+- Guide reviewed and organizer search refreshed. WEB session expired; APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

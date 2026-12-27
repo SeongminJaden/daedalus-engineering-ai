@@ -3468,3 +3468,7 @@ intervals do not bound the changed-plant simulations.
 ### Counterfactual second return
 
 [The registered trial](docs/physical_ai/heavy-second-return.md) fails stress and tracking after the fresh relay. Operational continuation remains withheld.
+
+### Retimed second return
+
+[The conditional trial](docs/physical_ai/heavy-second-return-retime.md) passes motion gates at 1.5 s. Prefix duty and exact successor state remain unresolved.

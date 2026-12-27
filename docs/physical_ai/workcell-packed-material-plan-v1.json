@@ -1,0 +1,22 @@
+{
+  "schema": "daedalus.workcell_packed_material_plan.v1",
+  "parent_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "bytes": 4180784,
+  "exact_matching_jobs": [],
+  "archived_scene_check": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "live_jobs_verified": false,
+  "quote_verified": false,
+  "submission_authorized": false,
+  "scope": "Historical input screening only. Live novelty, pricing and compatibility remain unverified."
+}

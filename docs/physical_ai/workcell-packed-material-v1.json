@@ -1,0 +1,76 @@
+{
+  "schema": "daedalus.workcell_packed_material.v1",
+  "parent_sha256": "42b0f81f3fd0ef3607f850f4f91ae8f92f1bee41552c7de8ab44816dc56c7f8d",
+  "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "channels": [
+    "roughness",
+    "metalness",
+    "occlusion"
+  ],
+  "rows": [
+    {
+      "control": "identity",
+      "sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+      "bytes": 4180784,
+      "samples": 121536,
+      "mean_absolute_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "max_absolute_error": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "changed_samples": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "control": "swap_rough_metal",
+      "sha256": "b3f6b1815702390b05bd87b17b8dea6ecd317a9b65ae373f620ed2a89697bf0c",
+      "bytes": 4181332,
+      "samples": 121536,
+      "mean_absolute_error": [
+        0.3992194034011009,
+        0.3992194034011009,
+        0.0
+      ],
+      "max_absolute_error": [
+        0.7450980392156863,
+        0.7450980392156863,
+        0.0
+      ],
+      "changed_samples": [
+        121536,
+        121536,
+        0
+      ]
+    },
+    {
+      "control": "remove_occlusion",
+      "sha256": "a01d8b1a5436a3057b694651641c121d1bb249cad5905fc6cdd0e0b570e53a33",
+      "bytes": 4180736,
+      "samples": 121536,
+      "mean_absolute_error": [
+        0.0,
+        0.0,
+        0.32725583124239355
+      ],
+      "max_absolute_error": [
+        0.0,
+        0.0,
+        0.5803921568627451
+      ],
+      "changed_samples": [
+        0,
+        0,
+        121536
+      ]
+    }
+  ],
+  "scope": "Synthetic source and authored fault controls. Nearest texel samples at three barycentric positions per triangle; no rendered lighting or optimizer output."
+}
