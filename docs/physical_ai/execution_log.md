@@ -24435,3 +24435,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Route selection](frame-carton-pan-choice.md) selects the adapted short arm at 1.25 s carton and 1 s pan. No registered option qualifies at 1 s per task. Three existing synthetic traces support the decision; no new dynamics or training ran.
 - Three focused tests pass and the decision report replays byte-identically.
 - Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Commissioning-release transfer and paired motion review
+
+- [Release transfer](frame-pan-release-transfer.md) reuses the pan goal from the original commissioning release. Both policies abstain at 151.413 mm displacement. Direct dynamics remain unknown. Three focused tests pass and replay is byte-identical.
+- [Paired motion review](paired-workcell-motion.md) binds declared WEB and APP returns under matching settings and checks APP cloud closure. Two synthetic tests pass. No service return was evaluated.
+- Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

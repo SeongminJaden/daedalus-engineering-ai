@@ -17,3 +17,5 @@ billing and session records private. A declared binding does not authenticate
 service output, verify a provider invoice or authorize spending. The regression
 uses synthetic receipts and a frozen control. No APP run or cloud action is
 performed by this tool.
+
+The [paired motion review](paired-workcell-motion.md) additionally compares a declared WEB return with the APP return when source, build and settings match. It does not authenticate either service.

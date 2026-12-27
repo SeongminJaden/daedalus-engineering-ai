@@ -2125,3 +2125,5 @@ commissioning of the changed sections remains unassessed.
 [Weigh-pan transfer](frame-weigh-pan.md) passes the synthetic task gates with identical frozen and adapted commands.
 
 [Deadline-conditioned route selection](frame-carton-pan-choice.md) selects the adapted short arm only when the 1.25 s carton deadline is permitted.
+
+[Commissioning-release transfer](frame-pan-release-transfer.md) shows both policies abstaining on the direct pan request.

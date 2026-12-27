@@ -1,0 +1,87 @@
+{
+  "checks": null,
+  "decisions": {
+    "adapted": {
+      "command_m": null,
+      "execution": null,
+      "status": "abstained"
+    },
+    "frozen": {
+      "command_m": null,
+      "execution": null,
+      "status": "abstained"
+    }
+  },
+  "gate": {
+    "admitted": true,
+    "historical_goal_gap_m": 0.023727621035409364,
+    "history_separate": true,
+    "training_delta_gap_m": 0.07015679829083504,
+    "training_goal_gap_m": 0.12539936203984453
+  },
+  "ik": null,
+  "post_carton_control": {
+    "checks": {
+      "completed": true,
+      "displacement_m": true,
+      "mass": true,
+      "stock": true,
+      "stress_budget": true,
+      "stress_pa": true,
+      "torque_budget": true,
+      "tracking": true,
+      "unclipped": true
+    },
+    "error_m": 0.0008035847604801196,
+    "trace_sha256": "5b8bb41ccb5403798547165f0cf5dce1862838adecc604ff592a5a67bc49096a"
+  },
+  "registration": {
+    "baseline": "cae1e58fc2826edbb817dfc2c38fb9411270bf17514e6f309c063fd00965503d",
+    "budget": "single adapted radial execution; share exact frozen command only",
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "checkpoint": "fff54923c9127f502daf18b72b0bb62f5b4b6e2d2788a66e08982a644664c310",
+    "commissioning_hold_trace": "dbc64ff163defee9b78834167df0899f4efd52b11527cdd58beb68a89b4bd78c",
+    "contrast": "direct from archived commissioning vs achieved post-carton",
+    "eligibility": "original registration bank plus previously evaluated pan displacement; exact goal reused by design",
+    "goal_m": [
+      0.39,
+      0.265,
+      0.13
+    ],
+    "history_sha256": "0f751e1980c28b3ad2ad1b19d9c225f05a8d43ce003b3b5a2c400fbd31e20b37",
+    "old_start_sha256": "73294b4c049eae0478a220761598372cd85be678542dc789bf5ac998ad8fe637",
+    "payload_kg": 0.125,
+    "rates_hz": [
+      32,
+      256
+    ],
+    "sources": {
+      "embodiment-arch-commissioning-dynamics-v1.json": "1ecf80d5b7a9a1b46adbb4624447699d0af74cb783db78922d918086fb0bad5c",
+      "embodiment-dowel-gauge-retarget-v1.json": "4a3cbca8f85693ff867ac88691f7eade4222679a88f7400dc1cb081b20723066",
+      "embodiment-frame-axis-curriculum-v1.json": "aa5c5a12177254d02e845dbcdb454e3bc09ed5cb33e639e722aa55a01cf00dea",
+      "embodiment-frame-carton-pan-choice-v1.json": "a5ef130a495db921589e57c71573d43b8926957b787f4d3b0568f0992a5ddef4",
+      "embodiment-frame-carton-rim-v1.json": "f79a900151c10b2beea19558790386b78b5611f172b8c548a20348205912264c",
+      "embodiment-frame-demo-transfer-v1.json": "7687399fa1e26c7cbe79fbbf0f3f67589a020cc1c3d3d5101dd2a2b2e4b81430",
+      "embodiment-frame-weigh-pan-v1.json": "93c8a7aae455d4f1728fa66e2128b9e8c6f0e917204a59dc79beb671c5d1b800",
+      "embodiment-light-guide-intermediate-v1.json": "f8674cdf037aa256f09af3a696d75d690148c2138e7388ba064e26fc69caa8d6"
+    },
+    "start_sha256": "5f7724f39043e76a2fe75f542e15f76d30332d097a2c9f8ecf58670d66692df3",
+    "ticks": 32,
+    "training_sha256": "2d7c3857749ceea21ad5cefdc72469091e81e3a18b40e67a7af24a195367160c"
+  },
+  "registration_sha256": "1eb6c1cf2e985fe3c3b19b17f73bcba490bdd3d7ae509b73d7cf73bca9149d00",
+  "run": null,
+  "schema": "daedalus.frame_pan_release_transfer.v1",
+  "scope": "Same previously observed pan goal. One achieved original commissioning state, no fresh commissioning. A direct approach tests a different task start, not completion of the two-task route.",
+  "static": null,
+  "tool_displacement_from_control_m": 0.10339883044458799,
+  "tool_m": [
+    0.4501187245234558,
+    0.18008266958003977,
+    0.019996935105091106
+  ]
+}

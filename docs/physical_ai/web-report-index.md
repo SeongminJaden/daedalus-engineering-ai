@@ -2497,3 +2497,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [3DGS paired receipt review](web-3dgs-camera-calibration.md#declared-paired-conversion-review) checks declared camera and output identities before local comparison. No service conversion evaluated.
 
 [Synthetic camera bundle](web-3dgs-camera-calibration.md#synthetic-camera-bundle) provides a local format example. No WEB conversion evaluated.
+
+The [paired motion reviewer](paired-workcell-motion.md) compares declared WEB and APP returns only under matching source, build and settings. Its synthetic controls do not constitute a service report.

@@ -3650,3 +3650,5 @@ intervals do not bound the changed-plant simulations.
 [Weigh-pan transfer](docs/physical_ai/frame-weigh-pan.md) passes the synthetic task gates with identical frozen and adapted commands.
 
 [Deadline-conditioned route selection](docs/physical_ai/frame-carton-pan-choice.md) selects the adapted short arm under the revised carton deadline.
+
+[Commissioning-release transfer](docs/physical_ai/frame-pan-release-transfer.md) tests policy admission for a direct pan approach.
