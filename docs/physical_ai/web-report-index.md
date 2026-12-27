@@ -2529,3 +2529,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Textured motion payload comparison](workcell-label-roll-texture-motion.md#app-input-payload-comparison) measures local packed data differences. Runtime VRAM and service cost remain unverified.
 
 [Textured return review](workcell-label-roll-texture-motion.md#declared-return-review) binds declared input and output hashes. APP requires closed cloud evidence. No service return was evaluated.
+
+[Textured return review](workcell-label-roll-texture-motion.md#declared-return-review) now checks root translation channels alongside static UV samples. A frozen synthetic control requires review. No service result was evaluated.

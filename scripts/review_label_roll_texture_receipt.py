@@ -3,7 +3,8 @@ import argparse
 import json
 from pathlib import Path
 
-from scripts.prepare_label_roll_texture_motion import SOURCE_SHA
+from scripts.prepare_label_roll_texture_motion import SOURCE_SHA, build
+from scripts.audit_label_roll_motion import compare as compare_motion
 from scripts.review_label_roll_texture_motion import compare
 from scripts.review_workcell_label_roll import MAX_BYTES, bind_receipt, bind_app_cloud, sha
 
@@ -21,7 +22,11 @@ def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=
         if plan["status"] != "declared_closed" or plan["blockers"]:
             return dict(result, status="review_required", blockers=plan["blockers"], review=None)
         result["cloud_receipt_sha256"] = sha(cloud_bytes)
-    return dict(result, status="declared_bound", review=compare(candidate))
+    source = build()
+    if sha(source) != SOURCE_SHA:
+        raise ValueError("Changed textured reference")
+    return dict(result, status="declared_bound", review=compare(candidate),
+                motion=compare_motion(candidate, source=source))
 
 
 def pair(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of):

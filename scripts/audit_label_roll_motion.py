@@ -30,10 +30,11 @@ def contract(blob):
     return "within_contract" if actual == expected else "review_contract"
 
 
-def compare(candidate):
+def compare(candidate, source=None):
     if len(candidate) > MAX_BYTES:
         raise ValueError("Candidate exceeds local size limit")
-    source, _ = build()
+    if source is None:
+        source, _ = build()
     state = contract(candidate)
     result = dict(schema="daedalus.label_roll_motion_review.v1", source_sha256=sha(source),
                   candidate_sha256=sha(candidate), channel_contract=state, tracks={},

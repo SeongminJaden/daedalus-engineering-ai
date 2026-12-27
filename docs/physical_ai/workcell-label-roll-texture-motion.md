@@ -47,3 +47,5 @@ python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/
 python -m scripts.review_label_roll_texture_receipt --track app --receipt /path/to/receipt.json --candidate /path/to/returned.glb --app-bundle /path/to/bundle.json --cloud-receipt /path/to/cloud.json --plan-as-of 2026-12-28T00:00:00+09:00
 python -m pytest -q tests/test_label_roll_texture_receipt.py
 ```
+
+The declared return reviewer also compares the three root translation channels over the source clip. A frozen animation control requires review even when static texture samples match. Geometry, contact and rendered detection remain separate checks.

@@ -3781,3 +3781,5 @@ commissioning of the changed sections remains unassessed.
 [Paired route dataset](route-policy-dataset.md) exports four design-policy candidates with censored dynamic labels and a shared development group.
 
 [Encoder index-face target](embodiment-encoder-index-target.md) tests a registered independent point. All four stationary combinations exceed torque and stress limits; no rollout is authorized.
+
+[Encoder payload attribution](encoder-payload-attribution.md) isolates stress as a limiting constraint at 100 g for the short radial posture. No motion or hardware is qualified.

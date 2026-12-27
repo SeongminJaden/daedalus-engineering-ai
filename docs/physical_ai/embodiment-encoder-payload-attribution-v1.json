@@ -1,0 +1,539 @@
+{
+  "caps": {
+    "mass_kg": 1.2,
+    "requested_torque_nm": 3.7,
+    "stress_pa": 92000.0
+  },
+  "goal_m": [
+    0.54,
+    0.22,
+    0.095
+  ],
+  "plan_sha256": "f151d880242c7a884e79e55dc774247f67e41776ebbaf0edc1edcd6f7ae236ee",
+  "rows": [
+    {
+      "affine_torque_only_range_kg": [
+        0.0,
+        0.11194304698972513
+      ],
+      "command_m": [
+        0.539456898316612,
+        0.2205410881808027,
+        0.09531206315491764
+      ],
+      "design": "short",
+      "design_sha256": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+      "largest_observed_static_pass_kg": null,
+      "policy": "regression",
+      "policy_sha256": "b349876eebd2357b3a92ccc8bf29288f57de18e2c84e4b93d6866bab65556293",
+      "pose_origin": "archived IK endpoint",
+      "pose_sha256": "fb370e2dd8299c4d22d6ba89e55aad2b0011f6f2bdaaf8a1bdaec75f28d3560e",
+      "samples": [
+        {
+          "checks": {
+            "displacement": true,
+            "holding": true,
+            "mass": true,
+            "nonadjacent_stock": true,
+            "position": false,
+            "stress": true,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 2.092165272850352e-07,
+            "elbow_residual_nm": 0.0,
+            "holding_nm": [
+              0.0,
+              3.0986628245132595,
+              1.1707269261439512,
+              -0.005052998342111933,
+              0.1994126806563453,
+              -1.0648858682349442e-18
+            ],
+            "stress_pa": 77144.37995377024,
+            "torque_nm": 3.0986628245132595
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": true,
+            "mass": true,
+            "nonadjacent_stock": true,
+            "position": false,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 2.80888303731642e-07,
+            "elbow_residual_nm": 0.0,
+            "holding_nm": [
+              0.0,
+              3.635844178476168,
+              1.5186338162428905,
+              -0.008953704639683445,
+              0.3533510448883661,
+              -2.7660684658037397e-18
+            ],
+            "stress_pa": 99481.43460258996,
+            "torque_nm": 3.635844178476168
+          },
+          "payload_kg": 0.1
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": false,
+            "mass": true,
+            "nonadjacent_stock": true,
+            "position": false,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 2.9880653610056043e-07,
+            "elbow_residual_nm": 2.220446049250313e-16,
+            "holding_nm": [
+              0.0,
+              3.7701395169668954,
+              1.6056105387676254,
+              -0.009928881214076323,
+              0.39183563594637133,
+              -3.1913641151959386e-18
+            ],
+            "stress_pa": 105065.6982647949,
+            "torque_nm": 3.7701395169668954
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": false,
+            "mass": true,
+            "nonadjacent_stock": true,
+            "position": false,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 3.1672484463404433e-07,
+            "elbow_residual_nm": 2.220446049250313e-16,
+            "holding_nm": [
+              0.0,
+              3.9044348554576227,
+              1.6925872612923603,
+              -0.010904057788469201,
+              0.43032022700437655,
+              -3.6166597645881376e-18
+            ],
+            "stress_pa": 110649.96192699984,
+            "torque_nm": 3.9044348554576227
+          },
+          "payload_kg": 0.15
+        }
+      ]
+    },
+    {
+      "affine_torque_only_range_kg": [
+        0.0,
+        0.1114707428377332
+      ],
+      "command_m": [
+        0.54,
+        0.22,
+        0.095
+      ],
+      "design": "short",
+      "design_sha256": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+      "largest_observed_static_pass_kg": 0.0,
+      "policy": "radial",
+      "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+      "pose_origin": "archived IK endpoint",
+      "pose_sha256": "7203113a06035c663359e58ee8f0ef5160a1cd62317976bc4ae7f76de8d0221d",
+      "samples": [
+        {
+          "checks": {
+            "displacement": true,
+            "holding": true,
+            "mass": true,
+            "nonadjacent_stock": true,
+            "position": true,
+            "stress": true,
+            "travel": true
+          },
+          "eligible": true,
+          "load": {
+            "displacement_m": 2.0956562542128502e-07,
+            "elbow_residual_nm": 0.0,
+            "holding_nm": [
+              0.0,
+              3.100685866008751,
+              1.1727773533097299,
+              -0.004998551534654309,
+              0.19950704547988798,
+              -7.45420107764461e-18
+            ],
+            "stress_pa": 77237.20078980985,
+            "torque_nm": 3.100685866008751
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": true,
+            "mass": true,
+            "nonadjacent_stock": true,
+            "position": true,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 2.8132582048707234e-07,
+            "elbow_residual_nm": 0.0,
+            "holding_nm": [
+              0.0,
+              3.6383284067637405,
+              1.5211481187797973,
+              -0.00885722714265235,
+              0.35351825546338955,
+              -1.5960114065488587e-17
+            ],
+            "stress_pa": 99595.12570328695,
+            "torque_nm": 3.6383284067637405
+          },
+          "payload_kg": 0.1
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": false,
+            "mass": true,
+            "nonadjacent_stock": true,
+            "position": true,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 2.992661462919798e-07,
+            "elbow_residual_nm": 2.220446049250313e-16,
+            "holding_nm": [
+              0.0,
+              3.7727390419524873,
+              1.6082408101473142,
+              -0.009821896044651862,
+              0.39202105795926495,
+              -1.8086592312449582e-17
+            ],
+            "stress_pa": 105184.60693165626,
+            "torque_nm": 3.7727390419524873
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": false,
+            "mass": true,
+            "nonadjacent_stock": true,
+            "position": true,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 3.172065453079761e-07,
+            "elbow_residual_nm": 4.440892098500626e-16,
+            "holding_nm": [
+              0.0,
+              3.907149677141235,
+              1.6953335015148312,
+              -0.010786564946651372,
+              0.43052386045514035,
+              -2.0213070559410574e-17
+            ],
+            "stress_pa": 110774.08816002554,
+            "torque_nm": 3.907149677141235
+          },
+          "payload_kg": 0.15
+        }
+      ]
+    },
+    {
+      "affine_torque_only_range_kg": [
+        0.0,
+        0.08303831062210074
+      ],
+      "command_m": [
+        0.5394544257842246,
+        0.22027801893105886,
+        0.09532844150785785
+      ],
+      "design": "nominal",
+      "design_sha256": "81cebf5d6e7eb64559216c6413303c1d9d1c0f22bc3b6a3c8fc2c85d87272b50",
+      "largest_observed_static_pass_kg": null,
+      "policy": "regression",
+      "policy_sha256": "b349876eebd2357b3a92ccc8bf29288f57de18e2c84e4b93d6866bab65556293",
+      "pose_origin": "archived IK endpoint",
+      "pose_sha256": "0839c427878caaab0b7c887240cbd1d2988a777b6287f060d8fd01baad8688cf",
+      "samples": [
+        {
+          "checks": {
+            "displacement": true,
+            "holding": true,
+            "mass": false,
+            "nonadjacent_stock": true,
+            "position": false,
+            "stress": true,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 2.8100332380998195e-07,
+            "elbow_residual_nm": 2.220446049250313e-16,
+            "holding_nm": [
+              0.0,
+              3.253932623824662,
+              1.2437997848166633,
+              -0.006422616238432182,
+              0.18910578425392693,
+              2.1297717364698883e-18
+            ],
+            "stress_pa": 82664.3533918649,
+            "torque_nm": 3.253932623824662
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": false,
+            "mass": false,
+            "nonadjacent_stock": true,
+            "position": false,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 3.7264837265489736e-07,
+            "elbow_residual_nm": 2.220446049250313e-16,
+            "holding_nm": [
+              0.0,
+              3.7911152481260486,
+              1.5917030836859156,
+              -0.011380611058922574,
+              0.33508764959492954,
+              -2.973776056236498e-18
+            ],
+            "stress_pa": 105180.96814934915,
+            "torque_nm": 3.7911152481260486
+          },
+          "payload_kg": 0.1
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": false,
+            "mass": false,
+            "nonadjacent_stock": true,
+            "position": false,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 3.9556053268820474e-07,
+            "elbow_residual_nm": 2.220446049250313e-16,
+            "holding_nm": [
+              0.0,
+              3.9254109042013954,
+              1.6786789084032285,
+              -0.012620109764045172,
+              0.3715831159301801,
+              -4.249663004413095e-18
+            ],
+            "stress_pa": 110810.12183872022,
+            "torque_nm": 3.9254109042013954
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": false,
+            "mass": false,
+            "nonadjacent_stock": true,
+            "position": false,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 4.1847293387397697e-07,
+            "elbow_residual_nm": 2.220446049250313e-16,
+            "holding_nm": [
+              0.0,
+              4.059706560276743,
+              1.7656547331205417,
+              -0.013859608469167771,
+              0.4080785822654308,
+              -5.525549952589691e-18
+            ],
+            "stress_pa": 116439.27552809127,
+            "torque_nm": 4.059706560276743
+          },
+          "payload_kg": 0.15
+        }
+      ]
+    },
+    {
+      "affine_torque_only_range_kg": [
+        0.0,
+        0.08261846687519359
+      ],
+      "command_m": [
+        0.54,
+        0.21999999999999997,
+        0.09499999999999999
+      ],
+      "design": "nominal",
+      "design_sha256": "81cebf5d6e7eb64559216c6413303c1d9d1c0f22bc3b6a3c8fc2c85d87272b50",
+      "largest_observed_static_pass_kg": null,
+      "policy": "radial",
+      "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+      "pose_origin": "archived IK endpoint",
+      "pose_sha256": "81644969244c49435f0965b42cd9ed5adbce1abd7062cf6219646ee0d67c5ef4",
+      "samples": [
+        {
+          "checks": {
+            "displacement": true,
+            "holding": true,
+            "mass": false,
+            "nonadjacent_stock": true,
+            "position": true,
+            "stress": true,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 2.8142090328648394e-07,
+            "elbow_residual_nm": 0.0,
+            "holding_nm": [
+              0.0,
+              3.255798859242104,
+              1.2456898585274205,
+              -0.006373582585464301,
+              0.18929610007966272,
+              5.324429341174721e-18
+            ],
+            "stress_pa": 82756.36034293658,
+            "torque_nm": 3.255798859242104
+          },
+          "payload_kg": 0.0
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": false,
+            "mass": false,
+            "nonadjacent_stock": true,
+            "position": true,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 3.731861218787445e-07,
+            "elbow_residual_nm": 2.220446049250313e-16,
+            "holding_nm": [
+              0.0,
+              3.7934524342339064,
+              1.5940663527626593,
+              -0.011293725448369304,
+              0.3354248813881193,
+              -6.583848841806848e-18
+            ],
+            "stress_pa": 105295.76201981891,
+            "torque_nm": 3.7934524342339064
+          },
+          "payload_kg": 0.1
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": false,
+            "mass": false,
+            "nonadjacent_stock": true,
+            "position": true,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 3.9612830020000567e-07,
+            "elbow_residual_nm": 2.220446049250313e-16,
+            "holding_nm": [
+              0.0,
+              3.927865827981857,
+              1.681160476321469,
+              -0.012523761164095554,
+              0.3719570767152335,
+              -9.560918387552239e-18
+            ],
+            "stress_pa": 110930.61243903948,
+            "torque_nm": 3.927865827981857
+          },
+          "payload_kg": 0.125
+        },
+        {
+          "checks": {
+            "displacement": true,
+            "holding": false,
+            "mass": false,
+            "nonadjacent_stock": true,
+            "position": true,
+            "stress": false,
+            "travel": true
+          },
+          "eligible": false,
+          "load": {
+            "displacement_m": 4.1907071320093707e-07,
+            "elbow_residual_nm": 2.220446049250313e-16,
+            "holding_nm": [
+              0.0,
+              4.062279221729807,
+              1.7682545998802786,
+              -0.013753796879821804,
+              0.40848927204234764,
+              -1.2537987933297634e-17
+            ],
+            "stress_pa": 116565.46285826009,
+            "torque_nm": 4.062279221729807
+          },
+          "payload_kg": 0.15
+        }
+      ]
+    }
+  ],
+  "scenario_payloads_kg": [
+    0.0,
+    0.1,
+    0.125,
+    0.15
+  ],
+  "schema": "daedalus.encoder_static_payload.v1",
+  "scope": "Reused encoder target and frozen command per design, same fixed posture. Hypothetical point payload at TCP, no added fixture geometry. Beam checks only at stated loads. No new commissioning, movement or hardware.",
+  "sources": {
+    "embodiment-encoder-index-target-v1.json": "5026f8d9e8b197e2563a428e019353a17a326fdea96cff08a912a6dda0f3c103",
+    "embodiment-light-guide-intermediate-v1.json": "f8674cdf037aa256f09af3a696d75d690148c2138e7388ba064e26fc69caa8d6"
+  }
+}

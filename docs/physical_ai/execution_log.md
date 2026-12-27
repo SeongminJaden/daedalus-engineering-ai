@@ -24546,3 +24546,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Encoder index-face target](embodiment-encoder-index-target.md) admits all four design-policy pairs. Radial position errors are 0.032 and 0.006 mm; all endpoints exceed torque and stress limits. No rollout is authorized.
 - [Textured return review](workcell-label-roll-texture-motion.md#declared-return-review) binds declared input/output and APP cloud evidence. Synthetic controls cover shifted UV, mismatched settings and unverified host approval.
 - Four focused tests pass and the encoder report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Encoder payload attribution and motion review
+
+- [Payload attribution](encoder-payload-attribution.md) reproduces all four 150 g controls. At 100 g the short radial posture passes holding torque but fails stress at 99.595 kPa. No motion is assessed.
+- [Textured return review](workcell-label-roll-texture-motion.md#declared-return-review) now compares root translation channels as well as static UV samples. A frozen synthetic control requires review.
+- Thirteen focused tests pass and the payload report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

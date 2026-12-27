@@ -3690,3 +3690,5 @@ intervals do not bound the changed-plant simulations.
 [Paired route dataset](docs/physical_ai/route-policy-dataset.md) exports four design-policy candidates with censored dynamic labels and a shared development group.
 
 [Encoder index-face target](docs/physical_ai/embodiment-encoder-index-target.md) tests four stationary design-policy combinations. All exceed torque and stress limits; no rollout is authorized.
+
+[Encoder payload attribution](docs/physical_ai/encoder-payload-attribution.md) isolates stress at a 100 g hypothetical load on the short radial posture.

@@ -23,6 +23,8 @@ def test_bound_texture_and_wrong_input():
     result = study.review(r, shifted, "web")
     assert result["status"] == "declared_bound"
     assert result["review"]["changed_rgb"] == 61
+    assert result["motion"]["status"] == "compared"
+    assert all(r["max_error_mm"] == 0 for r in result["motion"]["tracks"].values())
     assert not result["evidence_authenticity_verified"]
     r["input_sha256"] = "0" * 64
     with pytest.raises(ValueError):
@@ -45,3 +47,14 @@ def test_pair_requires_matched_settings_and_closed_cloud():
     bundle["hosts"][0]["evidence"]["host_approval"]["verified"] = False
     result = study.pair(web, source, app, source, bundle, raw, NOW)
     assert result["status"] == "review_required" and result["app"]["review"] is None
+
+
+def test_frozen_motion_is_not_accepted_as_preserved():
+    from scripts.prepare_animated_slide import parse, encode
+    source = build()
+    doc, data = parse(source)
+    del doc["animations"]
+    frozen = encode(doc, data)
+    result = study.review(bound(frozen, "web"), frozen, "web")
+    assert result["motion"]["status"] == "review_required"
+    assert all(r["status"] != "linear" for r in result["motion"]["tracks"].values())
