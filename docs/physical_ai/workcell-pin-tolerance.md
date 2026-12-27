@@ -11,3 +11,14 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.screen_workcell_pin_tolerance --control
 OPENBLAS_NUM_THREADS=1 python -m scripts.screen_workcell_pin_tolerance --web RECEIPT.json RETURN.glb --bounds-um 1 1 1
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_screen_workcell_pin_tolerance.py
 ```
+
+## Bound review and local drafts
+
+The [WEB draft helper](../../scripts/draft_workcell_pin_tolerance.py) requires a matching completed receipt and selects one witness where the source retains positive margin and the return does not under the same declared bounds. The draft labels the bounds as assumptions and requires manual verification. No service finding is established.
+
+The [APP reviewer](../../scripts/review_app_pin_tolerance.py) requires both declared closed cloud sessions before screening the 002 return. It checks the source and output identities again. Neither helper submits a report or authorizes spending.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.draft_workcell_pin_tolerance RECEIPT.json RETURN.glb --bounds-um 1 1 1
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_app_pin_tolerance BUNDLE.json RECEIPTS.json CLOUD_FILES.json OUTPUTS.json SETTINGS.json --build BUILD --plan-as-of 2026-12-27T00:00:00Z --bounds-um 1 1 1
+```

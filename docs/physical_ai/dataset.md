@@ -3721,3 +3721,5 @@ commissioning of the changed sections remains unassessed.
 [Mount correction](frame-mount-adaptation.md) fits a local rotation on 12 synthetic training lessons. Under a noiseless 15° remount, mean frozen command error is 17.153 mm and the corrected error is at floating-point precision on 18 reused evaluation lessons.
 
 [Mount noise study](frame-mount-noise.md) compares clean- and noise-trained corrections on four held-out noise seeds. Both issue 38/72 commands; the clean-trained correction has 1.638 mm mean issued error.
+
+[Reciprocal IK](frame-cross-length-ik.md) reduces copied cross-length command errors from approximately 20 mm to under 0.002 mm. The nominal arm still fails the mass cap. These are static endpoint counterfactuals.

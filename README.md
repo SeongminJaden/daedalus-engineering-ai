@@ -3630,3 +3630,5 @@ intervals do not bound the changed-plant simulations.
 [Combined APP loads](docs/physical_ai/app-grating-combined-load.md) screen axial and bending stress on synthetic sections. No APP return was evaluated.
 
 [Mount noise study](docs/physical_ai/frame-mount-noise.md) compares frozen and corrected commands with synthetic noise and reports abstentions.
+
+[Reciprocal IK](docs/physical_ai/frame-cross-length-ik.md) compares copied and retargeted cross-length references under static gates. No dynamics were evaluated.

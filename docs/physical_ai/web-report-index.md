@@ -2489,3 +2489,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Receipt-bound friction packets](workcell-friction-envelope.md#receipt-bound-packet) intersect declared friction and tipping limits after hash checks. No service return was evaluated.
 
 [Pin tolerance screen](workcell-pin-tolerance.md) applies declared radial uncertainty to fixed-axis workcell margins. Synthetic control only.
+
+[Pin tolerance drafts](workcell-pin-tolerance.md#bound-review-and-local-drafts) require a bound receipt and one source-positive, candidate-lost margin witness. APP review also requires declared cloud closure. No service result evaluated.

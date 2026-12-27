@@ -24376,3 +24376,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Mount noise](frame-mount-noise.md) evaluates 72 noisy readings. All methods issue 38; clean-trained and noise-trained mean errors are 1.638 and 1.694 mm.
 - [Pin tolerance](workcell-pin-tolerance.md) screens synthetic radial bounds on 002. No service result evaluated.
 - Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Reciprocal IK and bound tolerance review
+
+- [Reciprocal IK](frame-cross-length-ik.md) reduces approximately 20 mm copied endpoint error to under 0.002 mm. The nominal design still exceeds the mass cap. No dynamic transfer tested.
+- [Pin tolerance review](workcell-pin-tolerance.md#bound-review-and-local-drafts) prepares one local WEB witness and requires closed APP receipts. Synthetic tests only.
+- Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -2786,3 +2786,5 @@ No account, application, terms acceptance or cloud resource was created.
 [Illustrative load multipliers](app-grating-load-capacity.md) scale the sampled bending stresses to a declared allowable. The synthetic rotation control is not an APP result or material qualification.
 
 [Combined axial and bending loads](app-grating-combined-load.md) compare signed stress extrema under illustrative loads. No APP return was evaluated.
+
+[Pin tolerance review](workcell-pin-tolerance.md#bound-review-and-local-drafts) requires both declared closed APP sessions. No APP return evaluated.
