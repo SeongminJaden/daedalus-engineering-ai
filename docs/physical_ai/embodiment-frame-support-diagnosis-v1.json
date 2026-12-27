@@ -1,0 +1,201 @@
+{
+  "busbar": {
+    "policy_support": null,
+    "status": "geometry_excluded"
+  },
+  "eligible_on_all_admitted_marks": {
+    "hull": [],
+    "radial": []
+  },
+  "model": "cae1e58fc2826edbb817dfc2c38fb9411270bf17514e6f309c063fd00965503d",
+  "rows": [
+    {
+      "archived_static_pass": {
+        "hull": true,
+        "radial": true
+      },
+      "arm": "short",
+      "design": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+      "diagnosis": {
+        "hull_ray_limit_m": 0.07046721559277833,
+        "hull_ray_margin_m": 0.0520542013183411,
+        "hull_supported": true,
+        "length_m": 0.018413014274437232,
+        "radial_margin_m": 0.06818952610400664,
+        "radial_supported": true,
+        "radius_m": 0.08660254037844387,
+        "reason": "inside_both"
+      },
+      "fixture": "dowel",
+      "goal_m": [
+        0.456,
+        0.184,
+        0.037
+      ],
+      "mark": 1,
+      "tool_m": [
+        0.4501187245234558,
+        0.18008266958003977,
+        0.019996935105091106
+      ]
+    },
+    {
+      "archived_static_pass": {
+        "hull": true,
+        "radial": true
+      },
+      "arm": "short",
+      "design": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+      "diagnosis": {
+        "hull_ray_limit_m": 0.07787511746411971,
+        "hull_ray_margin_m": 0.04779662011827072,
+        "hull_supported": true,
+        "length_m": 0.03007849734584899,
+        "radial_margin_m": 0.056524043032594874,
+        "radial_supported": true,
+        "radius_m": 0.08660254037844387,
+        "reason": "inside_both"
+      },
+      "fixture": "dowel",
+      "goal_m": [
+        0.445,
+        0.196,
+        0.045
+      ],
+      "mark": 2,
+      "tool_m": [
+        0.4501187245234558,
+        0.18008266958003977,
+        0.019996935105091106
+      ]
+    },
+    {
+      "archived_static_pass": {
+        "hull": false,
+        "radial": false
+      },
+      "arm": "nominal",
+      "design": "81cebf5d6e7eb64559216c6413303c1d9d1c0f22bc3b6a3c8fc2c85d87272b50",
+      "diagnosis": {
+        "hull_ray_limit_m": 0.07178045879312656,
+        "hull_ray_margin_m": 0.05076113577796886,
+        "hull_supported": true,
+        "length_m": 0.021019323015157694,
+        "radial_margin_m": 0.06558321736328618,
+        "radial_supported": true,
+        "radius_m": 0.08660254037844387,
+        "reason": "inside_both"
+      },
+      "fixture": "dowel",
+      "goal_m": [
+        0.456,
+        0.184,
+        0.037
+      ],
+      "mark": 1,
+      "tool_m": [
+        0.4644745559501646,
+        0.19399618998318086,
+        0.02056619255062229
+      ]
+    },
+    {
+      "archived_static_pass": {
+        "hull": false,
+        "radial": false
+      },
+      "arm": "nominal",
+      "design": "81cebf5d6e7eb64559216c6413303c1d9d1c0f22bc3b6a3c8fc2c85d87272b50",
+      "diagnosis": {
+        "hull_ray_limit_m": 0.07236738925250802,
+        "hull_ray_margin_m": 0.0410578934004049,
+        "hull_supported": true,
+        "length_m": 0.03130949585210312,
+        "radial_margin_m": 0.05529304452634075,
+        "radial_supported": true,
+        "radius_m": 0.08660254037844387,
+        "reason": "inside_both"
+      },
+      "fixture": "dowel",
+      "goal_m": [
+        0.445,
+        0.196,
+        0.045
+      ],
+      "mark": 2,
+      "tool_m": [
+        0.4644745559501646,
+        0.19399618998318086,
+        0.02056619255062229
+      ]
+    },
+    {
+      "archived_static_pass": {
+        "hull": null,
+        "radial": null
+      },
+      "arm": "nominal",
+      "design": "81cebf5d6e7eb64559216c6413303c1d9d1c0f22bc3b6a3c8fc2c85d87272b50",
+      "diagnosis": {
+        "hull_ray_limit_m": 0.0765649538251911,
+        "hull_ray_margin_m": -0.014625430540854523,
+        "hull_supported": false,
+        "length_m": 0.09119038436604562,
+        "radial_margin_m": -0.0045878439876017585,
+        "radial_supported": false,
+        "radius_m": 0.08660254037844387,
+        "reason": "outside_training_radius"
+      },
+      "fixture": "carton",
+      "goal_m": [
+        0.445,
+        0.235,
+        0.108
+      ],
+      "mark": 1,
+      "tool_m": [
+        0.45360929870349337,
+        0.17235731004554855,
+        0.042292621632486094
+      ]
+    },
+    {
+      "archived_static_pass": {
+        "hull": null,
+        "radial": null
+      },
+      "arm": "short",
+      "design": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+      "diagnosis": {
+        "hull_ray_limit_m": 0.07358709351490063,
+        "hull_ray_margin_m": -0.027906655375441194,
+        "hull_supported": false,
+        "length_m": 0.10149374889034182,
+        "radial_margin_m": -0.014891208511897958,
+        "radial_supported": false,
+        "radius_m": 0.08660254037844387,
+        "reason": "outside_training_radius"
+      },
+      "fixture": "carton",
+      "goal_m": [
+        0.445,
+        0.235,
+        0.108
+      ],
+      "mark": 1,
+      "tool_m": [
+        0.43880834820859893,
+        0.15896283558992552,
+        0.041059771882782585
+      ]
+    }
+  ],
+  "schema": "daedalus.frame_support_diagnosis.v1",
+  "scope": "Reused synthetic requests. Each negative ray margin quantifies the geometric shortening at fixed direction needed to reach that boundary, independent of task feasibility. No commands changed, no training, no new execution or physical outcome.",
+  "sources": {
+    "embodiment-frame-busbar-transfer-v1.json": "1dc05e9656cd5390786fd4f19a555946e22801993486109029e3c49319e9e036",
+    "embodiment-frame-carton-rim-v1.json": "f79a900151c10b2beea19558790386b78b5611f172b8c548a20348205912264c",
+    "embodiment-frame-demo-transfer-v1.json": "7687399fa1e26c7cbe79fbbf0f3f67589a020cc1c3d3d5101dd2a2b2e4b81430",
+    "embodiment-frame-dowel-screen-v1.json": "eea9b73d27c92df6cf46baeb24ba999640d08067e63fc95a027392c1311fecaf"
+  }
+}

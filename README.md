@@ -3636,3 +3636,5 @@ intervals do not bound the changed-plant simulations.
 [Paired IK dataset](docs/physical_ai/frame-ik-dataset.md) exports 18 versioned endpoint records with failure gates, source lineage and unobserved dynamics preserved. The reused development group is not training data.
 
 [Carton rim admission](docs/physical_ai/frame-carton-rim.md) records geometric admission followed by four policy abstentions. No endpoint or dynamic result is inferred.
+
+[Policy support diagnosis](docs/physical_ai/frame-support-diagnosis.md) quantifies radial and directional gaps on archived requests. Longer-displacement demonstrations remain untested.

@@ -3727,3 +3727,5 @@ commissioning of the changed sections remains unassessed.
 [Paired IK dataset](frame-ik-dataset.md) exports 18 source-bound endpoint records, including 15 static failures. The single reused development group is excluded from training and all counterfactual dynamics remain null.
 
 [Carton rim admission](frame-carton-rim.md) records geometric admission followed by four policy abstentions. No endpoint or dynamic result is inferred.
+
+[Policy support diagnosis](frame-support-diagnosis.md) quantifies radial and directional gaps on archived requests. Longer-displacement demonstrations remain untested.

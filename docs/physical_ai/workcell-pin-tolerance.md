@@ -24,3 +24,11 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.review_app_pin_tolerance BUNDLE.json RE
 ```
 
 The APP reviewer also prepares a [local draft](../../scripts/review_app_pin_tolerance.py) with `--draft` after declared receipt binding and a lost-margin witness. The draft does not establish a service defect.
+
+## Local integration controls
+
+The [integration tests](../../tests/test_pin_tolerance_bound_integration.py) exercise the real fixed-axis GLB comparison with synthetic declared WEB and APP receipts. A shifted control produces a local draft under 0.5, 0.25 and 0.25 µm bounds. The identity control produces no WEB draft, and changed cloud receipt bytes block APP review. Pair-wide APP analysis is isolated in this test and covered separately. No service result or submission is established.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_pin_tolerance_bound_integration.py
+```

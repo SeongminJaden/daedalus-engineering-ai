@@ -24393,3 +24393,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Carton rim](frame-carton-rim.md) passes geometric exclusions on both designs. Both policies abstain, issuing 0/4 commands. No IK or dynamics were run.
 - Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Policy support diagnosis and receipt integration
+
+- [Support diagnosis](frame-support-diagnosis.md) identifies carton requests beyond the frozen training radius on both designs. Neither arm qualifies across all admitted marks. No new motion or training was run.
+- [Tolerance integration](workcell-pin-tolerance.md#local-integration-controls) tests synthetic WEB and APP receipt binding with real GLB comparisons. A cloud receipt mutation blocks review. No service result evaluated.
+- Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
