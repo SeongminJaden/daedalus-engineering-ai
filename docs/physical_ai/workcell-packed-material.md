@@ -8,8 +8,8 @@ The material uses an occlusion strength of 0.8.
 
 The local reviewer samples three barycentric positions per triangle with
 nearest texel lookup and applies the material factors. It requires exact
-triangle and UV correspondence. Reordered or changed geometry is unresolved
-under this reviewer.
+triangle and UV correspondence. Triangle order and cyclic corner order may
+change. Changed winding, transforms or geometry remain unresolved.
 
 | Authored control | Roughness MAE | Metalness MAE | Occlusion MAE |
 | --- | ---: | ---: | ---: |

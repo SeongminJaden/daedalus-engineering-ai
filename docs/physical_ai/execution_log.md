@@ -23927,3 +23927,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The retimed second return](heavy-second-return-retime.md) passes motion gates at 89.003 kPa and 0.660 mm. The conditional prefix RMS is 3.5104 N·m. Operational continuation remains withheld.
 - [The packed material control](workcell-packed-material.md) separates roughness, metalness and occlusion faults on 121,536 samples. No archived source match was found in six checked scenes.
 - Guide reviewed and organizer search refreshed. WEB session expired; APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Design horizon selection and material correspondence
+
+- [The design screen](return-horizon-choice.md) selects 3.66 mm for the first return. Both designs are nondominated on the observed metrics. No full-batch design is selected.
+- [The material reviewer](workcell-packed-material.md) now accepts exact triangle and cyclic corner reorderings while rejecting changed winding, transforms or UV correspondence. Synthetic controls passed locally.
+- Guide reviewed and organizer search refreshed. WEB session expired; APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

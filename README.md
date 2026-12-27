@@ -3472,3 +3472,7 @@ intervals do not bound the changed-plant simulations.
 ### Retimed second return
 
 [The conditional trial](docs/physical_ai/heavy-second-return-retime.md) passes motion gates at 1.5 s. Prefix duty and exact successor state remain unresolved.
+
+### Design choice across horizons
+
+[The decision screen](docs/physical_ai/return-horizon-choice.md) selects 3.66 mm for the first return and withholds full-batch selection.

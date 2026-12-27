@@ -3569,3 +3569,7 @@ commissioning of the changed sections remains unassessed.
 ### Retimed second return
 
 [The conditional trial](heavy-second-return-retime.md) passes motion gates at 1.5 s. Prefix duty and exact successor state remain unresolved.
+
+### Design choice across horizons
+
+[The decision screen](return-horizon-choice.md) selects 3.66 mm for the first return and withholds full-batch selection.

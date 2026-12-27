@@ -30,3 +30,25 @@ def test_packed_controls_match_recorded_report():
 
 def test_unrelated_file_is_unresolved():
     assert study.review(b"not a GLB")["status"] == "unresolved"
+
+
+def test_reordered_triangles_preserve_material_correspondence():
+    source, _ = study.build()
+    doc, binary = study.parse(source)
+    name = study.texture.bank.NAMES[0]
+    node, = [n for n in doc["nodes"] if n.get("name") == name]
+    prim, = doc["meshes"][node["mesh"]]["primitives"]
+    acc = doc["accessors"][prim["indices"]]
+    view = doc["bufferViews"][acc["bufferView"]]
+    offset = view.get("byteOffset", 0) + acc.get("byteOffset", 0)
+    raw = bytearray(binary)
+    indices = np.frombuffer(raw, dtype="<u4", count=acc["count"], offset=offset).reshape(-1, 3)
+    indices[:] = np.roll(indices, 1, axis=0)[:, [1, 2, 0]]
+    candidate = study.encode(doc, bytes(raw))
+    assert study.compare(source, candidate)["changed_samples"] == [0, 0, 0]
+    indices[0] = indices[0, ::-1].copy()
+    with pytest.raises(ValueError, match="correspondence"):
+        study.compare(source, study.encode(doc, bytes(raw)))
+    node["translation"] = [1., 0., 0.]
+    with pytest.raises(ValueError, match="identity scene-root"):
+        study.compare(source, study.encode(doc, binary))

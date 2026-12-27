@@ -75,6 +75,10 @@ def build():
 
 def binding(doc, binary, name):
     node, = [n for n in doc["nodes"] if n.get("name") == name]
+    node_index = doc["nodes"].index(node)
+    if (node_index not in doc["scenes"][doc.get("scene", 0)]["nodes"]
+            or any(k in node for k in ("matrix", "translation", "rotation", "scale", "children"))):
+        raise ValueError("Expected an identity scene-root leaf")
     prim, = doc["meshes"][node["mesh"]]["primitives"]
     attrs = prim["attributes"]
     if "TEXCOORD_0" not in attrs:
@@ -82,7 +86,11 @@ def binding(doc, binary, name):
     acc = texture.accessor
     pos = acc(doc, binary, attrs["POSITION"], 5126, "VEC3", 3, "<f4")
     uv = acc(doc, binary, attrs["TEXCOORD_0"], 5126, "VEC2", 2, "<f4")
-    faces = acc(doc, binary, prim["indices"], 5125, "SCALAR", 1, "<u4").reshape(-1, 3)
+    component = doc["accessors"][prim["indices"]]["componentType"]
+    types = {5121: "u1", 5123: "<u2", 5125: "<u4"}
+    if component not in types or prim.get("mode", 4) != 4:
+        raise ValueError("Expected indexed triangles")
+    faces = acc(doc, binary, prim["indices"], component, "SCALAR", 1, types[component]).reshape(-1, 3)
     if faces.max() >= len(pos) or len(uv) != len(pos):
         raise ValueError("Invalid triangle attributes")
     mat = doc["materials"][prim["material"]]
@@ -124,6 +132,20 @@ def sample(uv, mr, occ, factors):
     return np.column_stack((a[:, 1]*rough, a[:, 2]*metal, 1.+strength*(b[:, 0]-1.)))
 
 
+def canonical_triangles(pos, uv):
+    """Canonicalize triangle order and cyclic corner order while retaining winding."""
+    if pos.shape != (len(uv), 3, 3) or uv.shape[1:] != (3, 2):
+        raise ValueError("Invalid triangle attributes")
+    corners = np.concatenate((pos, uv), axis=2)
+    if not np.isfinite(corners).all():
+        raise ValueError("Nonfinite triangle attributes")
+    first = np.lexsort(tuple(corners[:, :, i] for i in reversed(range(5))), axis=1)[:, 0]
+    order = (first[:, None] + np.arange(3)) % 3
+    rotated = np.take_along_axis(corners, order[:, :, None], axis=1)
+    flat = rotated.reshape(len(rotated), 15)
+    return rotated[np.lexsort(tuple(flat[:, i] for i in reversed(range(15))))]
+
+
 def compare(source, candidate):
     a, ab = parse(source)
     b, bb = parse(candidate)
@@ -135,7 +157,8 @@ def compare(source, candidate):
         pa, ua, ma, oa, fa = binding(a, ab, name)
         pb, ub, mb, ob, fb = binding(b, bb, name)
         if not np.array_equal(pa, pb) or not np.array_equal(ua, ub):
-            raise ValueError("Geometry or UV correspondence changed")
+            if not np.array_equal(canonical_triangles(pa, ua), canonical_triangles(pb, ub)):
+                raise ValueError("Geometry or UV correspondence changed")
         uv = np.einsum("ij,njk->nik", weights, ua).reshape(-1, 2)
         delta = np.abs(sample(uv, ma, oa, fa)-sample(uv, mb, ob, fb))
         totals += delta.sum(axis=0)
@@ -186,7 +209,8 @@ def review(candidate):
                     candidate_sha256=digest(candidate), reason=str(exc))
     return dict(status="measured", source_sha256=digest(source), candidate_sha256=digest(candidate),
                 channels=["roughness", "metalness", "occlusion"], **metrics,
-                scope="Exact geometry and UV correspondence required. Nearest texel samples only.")
+                scope="Exact geometry and UV correspondence required. Triangle and cyclic corner order may differ. "
+                      "Nearest texel samples only.")
 
 
 if __name__ == "__main__":
