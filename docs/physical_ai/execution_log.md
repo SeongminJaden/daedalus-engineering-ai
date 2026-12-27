@@ -23969,3 +23969,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Wall coverage](four-cell-wall-coverage.md) retains the 3.59 mm original-indicator sample and marks missing offset combinations unknown.
 - [Topology controls](workcell-topology-control.md) preserve Euler characteristic after subdivision and detect a removed face. APP input limits were checked locally.
 - Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Lower-wall relay and bore sections
+
+- [Lower-wall relay](lower-wall-relay.md) passes the fixed original-reset task and updates discrete coverage to 6/8 for the 3.60 mm design.
+- [Bore sections](workcell-bore-sections.md) detect −1.075 µm radial clearance after a synthetic contraction. The local retessellation control preserves clearance.
+- Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

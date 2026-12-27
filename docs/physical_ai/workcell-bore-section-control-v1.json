@@ -1,0 +1,108 @@
+{
+  "schema": "daedalus.workcell_bore_section_control.v1",
+  "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "node": "bushing-3-8",
+  "controls": {
+    "subdivided": {
+      "candidate_sha256": "52b59010546c48b413672b57f9ca9ae6340f0074d6656d4b1a46e09826d9c002",
+      "sections": [
+        {
+          "source": {
+            "depth_fraction": -0.2,
+            "status": "measured",
+            "radius_mm": 9.981910336790166,
+            "clearance_um": 1.9103367901677353
+          },
+          "candidate": {
+            "depth_fraction": -0.2,
+            "status": "measured",
+            "radius_mm": 9.981910336790179,
+            "clearance_um": 1.9103367901798785
+          },
+          "difference_um": 1.2143175354140112e-11
+        },
+        {
+          "source": {
+            "depth_fraction": 0.0,
+            "status": "measured",
+            "radius_mm": 9.981910336790179,
+            "clearance_um": 1.9103367901798785
+          },
+          "candidate": {
+            "depth_fraction": 0.0,
+            "status": "measured",
+            "radius_mm": 9.981910336790179,
+            "clearance_um": 1.9103367901798785
+          },
+          "difference_um": 0.0
+        },
+        {
+          "source": {
+            "depth_fraction": 0.2,
+            "status": "measured",
+            "radius_mm": 9.981910336790166,
+            "clearance_um": 1.9103367901677353
+          },
+          "candidate": {
+            "depth_fraction": 0.2,
+            "status": "measured",
+            "radius_mm": 9.981910336790179,
+            "clearance_um": 1.9103367901798785
+          },
+          "difference_um": 1.2143175354140112e-11
+        }
+      ]
+    },
+    "contracted": {
+      "candidate_sha256": "390535b32a9d51229b6e39c30510f65364ad3fc441ce4084bd00f76f0a44911a",
+      "sections": [
+        {
+          "source": {
+            "depth_fraction": -0.2,
+            "status": "measured",
+            "radius_mm": 9.981910336790166,
+            "clearance_um": 1.9103367901677353
+          },
+          "candidate": {
+            "depth_fraction": -0.2,
+            "status": "measured",
+            "radius_mm": 9.9789250342654,
+            "clearance_um": -1.0749657346001418
+          },
+          "difference_um": -2.985302524767877
+        },
+        {
+          "source": {
+            "depth_fraction": 0.0,
+            "status": "measured",
+            "radius_mm": 9.981910336790179,
+            "clearance_um": 1.9103367901798785
+          },
+          "candidate": {
+            "depth_fraction": 0.0,
+            "status": "measured",
+            "radius_mm": 9.9789250342654,
+            "clearance_um": -1.0749657346001418
+          },
+          "difference_um": -2.9853025247800202
+        },
+        {
+          "source": {
+            "depth_fraction": 0.2,
+            "status": "measured",
+            "radius_mm": 9.981910336790166,
+            "clearance_um": 1.9103367901677353
+          },
+          "candidate": {
+            "depth_fraction": 0.2,
+            "status": "measured",
+            "radius_mm": 9.9789250342654,
+            "clearance_um": -1.0749657346001418
+          },
+          "difference_um": -2.985302524767877
+        }
+      ]
+    }
+  },
+  "scope": "One authored bushing. The contracted inner wall is a synthetic fault. Three sections do not certify full-depth clearance."
+}

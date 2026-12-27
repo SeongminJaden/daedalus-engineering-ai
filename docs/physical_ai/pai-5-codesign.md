@@ -1973,3 +1973,5 @@ commissioning of the changed sections remains unassessed.
 [Four-cell selection](four-cell-choice.md) retains unknown cells and compares explicit stress and torque caps.
 
 [Discrete wall coverage](four-cell-wall-coverage.md) retains missing offset and task combinations.
+
+[Lower-wall relay](lower-wall-relay.md) increases 3.60 mm nominal-plus-lower coverage to 6/8 cells.

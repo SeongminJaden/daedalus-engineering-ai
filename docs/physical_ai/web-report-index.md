@@ -2397,3 +2397,5 @@ result is established.
 [Texture-guided witnesses](workcell-texture-witness.md) project localized material differences onto candidate surfaces. No service output was evaluated.
 
 [Topology controls](workcell-topology-control.md) compare a subdivided bushing and a missing face locally. No service output was evaluated.
+
+[Bore sections](workcell-bore-sections.md) measure a local synthetic pin-clearance fault at three depths. No service output was evaluated.

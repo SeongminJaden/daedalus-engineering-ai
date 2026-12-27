@@ -22,3 +22,5 @@ was evaluated.
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.study_workcell_topology_control`.
 For an authorized local result use
 `-m scripts.review_workcell_surface_topology RETURNED_FILE.glb`.
+
+[Bore sections](workcell-bore-sections.md) measure a local synthetic pin-clearance fault at three depths. No service output was evaluated.

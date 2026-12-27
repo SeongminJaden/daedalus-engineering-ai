@@ -3490,3 +3490,5 @@ intervals do not bound the changed-plant simulations.
 [Four-cell design selection](docs/physical_ai/four-cell-choice.md) evaluates both resets and fixtures. [Texture-guided witnesses](docs/physical_ai/workcell-texture-witness.md) project localized material faults onto a retessellated surface.
 
 [Discrete wall coverage](docs/physical_ai/four-cell-wall-coverage.md) separates observed manufacturing samples from unknown conditions. [Topology controls](docs/physical_ai/workcell-topology-control.md) detect a missing face after retessellation.
+
+[Lower-wall relay](docs/physical_ai/lower-wall-relay.md) adds a measured manufacturing sample. [Bore sections](docs/physical_ai/workcell-bore-sections.md) check centered pin clearance after retessellation.
