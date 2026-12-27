@@ -22,3 +22,5 @@ Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.study_workcell_tilt_margin`.
 Use `-m scripts.review_workcell_tilt_margin RETURNED_FILE.glb` for an
 authorized local result.
+
+[Combined bushing screen](workcell-bushing-acceptance.md) combines local geometry and material evidence. No service output was evaluated.

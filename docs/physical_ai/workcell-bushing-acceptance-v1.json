@@ -1,0 +1,85 @@
+{
+  "schema": "daedalus.workcell_bushing_acceptance_controls.v1",
+  "controls": {
+    "identity": {
+      "schema": "daedalus.workcell_bushing_acceptance.v1",
+      "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+      "candidate_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+      "decision": {
+        "status": "pass_sampled",
+        "failures": [],
+        "unknown": []
+      },
+      "app_input": {
+        "triangle_instances": 392202,
+        "conservative_pixels": 91136,
+        "within_conservative_limits": true
+      },
+      "scope": "Local sampled checks on twelve named bushings only. APP input limits are informational. No service provenance, full-scene, motion, hardware or continuous clearance certification."
+    },
+    "subdivided": {
+      "schema": "daedalus.workcell_bushing_acceptance.v1",
+      "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+      "candidate_sha256": "52b59010546c48b413672b57f9ca9ae6340f0074d6656d4b1a46e09826d9c002",
+      "decision": {
+        "status": "pass_sampled",
+        "failures": [],
+        "unknown": []
+      },
+      "app_input": {
+        "triangle_instances": 402330,
+        "conservative_pixels": 91136,
+        "within_conservative_limits": true
+      },
+      "scope": "Local sampled checks on twelve named bushings only. APP input limits are informational. No service provenance, full-scene, motion, hardware or continuous clearance certification."
+    },
+    "contracted": {
+      "schema": "daedalus.workcell_bushing_acceptance.v1",
+      "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+      "candidate_sha256": "390535b32a9d51229b6e39c30510f65364ad3fc441ce4084bd00f76f0a44911a",
+      "decision": {
+        "status": "fail",
+        "failures": [
+          "bushing-3-8: bore clearance"
+        ],
+        "unknown": []
+      },
+      "app_input": {
+        "triangle_instances": 402330,
+        "conservative_pixels": 91136,
+        "within_conservative_limits": true
+      },
+      "scope": "Local sampled checks on twelve named bushings only. APP input limits are informational. No service provenance, full-scene, motion, hardware or continuous clearance certification."
+    },
+    "localized_material": {
+      "schema": "daedalus.workcell_bushing_acceptance.v1",
+      "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+      "candidate_sha256": "82c86078c44d7fed73aa33924eca98ba7682609052adf1575444f7a12e97a331",
+      "decision": {
+        "status": "fail",
+        "failures": [
+          "bushing-2-6: texture witness",
+          "bushing-2-7: texture witness",
+          "bushing-2-8: texture witness",
+          "bushing-3-0: texture witness",
+          "bushing-3-1: texture witness",
+          "bushing-3-2: texture witness",
+          "bushing-3-3: texture witness",
+          "bushing-3-4: texture witness",
+          "bushing-3-5: texture witness",
+          "bushing-3-6: texture witness",
+          "bushing-3-7: texture witness",
+          "bushing-3-8: texture witness"
+        ],
+        "unknown": []
+      },
+      "app_input": {
+        "triangle_instances": 402330,
+        "conservative_pixels": 91136,
+        "within_conservative_limits": true
+      },
+      "scope": "Local sampled checks on twelve named bushings only. APP input limits are informational. No service provenance, full-scene, motion, hardware or continuous clearance certification."
+    }
+  },
+  "scope": "Synthetic controls only. A sampled pass does not authorize submission or certify a robot."
+}

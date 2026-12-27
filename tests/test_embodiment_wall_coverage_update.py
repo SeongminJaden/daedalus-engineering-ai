@@ -56,3 +56,24 @@ def test_reject_changed_yaw_trace():
     yaw["result"]["run"]["trace"][-1]["error_m"] += .001
     with pytest.raises(ValueError, match="yaw-wall trace"):
         study.update(prior, relay, yaw)
+
+
+def test_complete_lower_wall_coverage_and_missing_upper():
+    report = study.audit_all()
+    registered = report["decisions"]["registered"]
+    lower = registered["lower_at_every_cell"]
+    assert lower["selected"] == "3.60"
+    assert (lower["designs"]["3.60"]["status"], lower["designs"]["3.60"]["observed"]) == ("eligible", 8)
+    both = registered["both_at_every_cell"]
+    assert both["selected"] is None
+    assert (both["designs"]["3.60"]["status"], both["designs"]["3.60"]["observed"]) == ("unknown", 8)
+    assert all(s["status"] == "unknown" for s in both["designs"]["3.60"]["samples"] if s["offset_um"] == 10)
+    assert report["decisions"]["combined_reserve"]["lower_at_every_cell"]["selected"] is None
+
+
+def test_yaw_relay_must_start_from_its_own_hold():
+    prior, relay = sources()
+    yaw, yaw_relay = map(study.lower.io.pinned, (study.YAW, study.YAW_RELAY))
+    yaw_relay["result"]["start"]["release_sha256"] = "wrong"
+    with pytest.raises(ValueError, match="yaw-wall relay"):
+        study.update(prior, relay, yaw, yaw_relay)

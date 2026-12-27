@@ -21,3 +21,5 @@ Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m projects.manipulator.embodiment_lower_wall_yaw_indicator`.
 The coverage update is reproduced with
 `env -u PYTHONPATH .venv/bin/python -m projects.manipulator.embodiment_wall_coverage_update --with-yaw`.
+
+[Yaw relay](lower-wall-yaw-relay.md) completes the nominal-plus-lower coverage for the 3.60 mm design.

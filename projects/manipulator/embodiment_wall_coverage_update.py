@@ -9,7 +9,7 @@ RELAY = ("embodiment-lower-wall-relay-v1.json",
          "77728440c7100f2f06aa69576f368329138d4160ebebb063e3d77bcc14c5d84c")
 
 
-def update(prior, relay, yaw=None):
+def update(prior, relay, yaw=None, yaw_relay=None):
     row = relay["result"]
     sample = prior["lower_sample"]
     registration = relay["registration"]
@@ -53,6 +53,31 @@ def update(prior, relay, yaw=None):
             observed = dict(metrics=dict(assessment["metrics"], mass_kg=sample["identity"]["mass_kg"], task_s=2.),
                             passed=assessment["passed"], action="issued", task_trace=assessment["trace_sha256"])
         cells[(-10, "yaw_indicator")] = observed
+    if yaw_relay is not None:
+        if yaw is None:
+            raise ValueError("Yaw indicator release required")
+        task = yaw_relay["result"]
+        registration = yaw_relay["registration"]
+        run, assessment = task["run"], task["assessment"]
+        if (yaw_relay["sources"].get(YAW[0]) != YAW[1] or yaw_relay["offset_um"] != -10
+                or task["start"] != dict(identity=sample["identity"], release_sha256=yaw["release_sha256"])
+                or yaw_relay["commission"] != [yaw["phases"][k]["run"]["trace_sha256"] for k in ("movement", "hold")]
+                or split.digest(registration["body"]) != registration["sha256"]
+                or registration["body"]["starts"] != [task["start"]]
+                or yaw_relay["goal_m"] != relay["goal_m"]):
+            raise ValueError("Unmatched yaw-wall relay")
+        if run is None:
+            if assessment["metrics"] is not None or assessment["trace_sha256"] is not None:
+                raise ValueError("Fabricated yaw-relay evidence")
+            observed = dict(metrics={}, passed=None, action=None, task_trace=None)
+        else:
+            if (run["ticks"] != 64 or split.digest(run["trace"]) != assessment["trace_sha256"]
+                    or any(run["trace"][0][k] != v for k, v in yaw["release"].items())
+                    or assessment["goal_m"] != yaw_relay["goal_m"]):
+                raise ValueError("Changed yaw-relay trace")
+            observed = dict(metrics=dict(assessment["metrics"], mass_kg=sample["identity"]["mass_kg"], task_s=2.),
+                            passed=assessment["passed"], action="issued", task_trace=assessment["trace_sha256"])
+        cells[(-10, "yaw_relay")] = observed
     decisions = copy.deepcopy(prior["decisions"])
     for context, requirements in decisions.items():
         for requirement, decision in requirements.items():
@@ -83,6 +108,8 @@ def audit():
 
 YAW = ("embodiment-lower-wall-yaw-indicator-v1.json",
        "fa0762415897adcfbc95c71ffb53d7b63281d679ab810061efb916129c996c56")
+YAW_RELAY = ("embodiment-lower-wall-yaw-relay-v1.json",
+             "b23c7758c5568b606a72d245ce1b4bccf2ac41c727598fc9ba9b433e1c3dc1c9")
 
 
 def audit_with_yaw():
@@ -96,9 +123,19 @@ def audit_with_yaw():
                       "The lower-wall yaw relay and all upper-wall cells remain unobserved.")
 
 
+def audit_all():
+    prior, relay, yaw, yaw_relay = map(lower.io.pinned, (PRIOR, RELAY, YAW, YAW_RELAY))
+    return dict(schema="daedalus.wall_coverage_update.v3", sources=dict((PRIOR, RELAY, YAW, YAW_RELAY)),
+                decisions=update(prior, relay, yaw, yaw_relay),
+                scope="The four nominal and four lower-wall cells for 3.60 mm are observed. "
+                      "Upper-wall cells and continuous tolerance remain unverified.")
+
+
 if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--with-yaw", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--with-yaw", action="store_true")
+    group.add_argument("--all", action="store_true")
     args = parser.parse_args()
-    print(lower.io.io.prior.encoded(audit_with_yaw() if args.with_yaw else audit()), end="")
+    print(lower.io.io.prior.encoded(audit_all() if args.all else audit_with_yaw() if args.with_yaw else audit()), end="")

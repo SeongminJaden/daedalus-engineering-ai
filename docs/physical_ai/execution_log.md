@@ -23981,3 +23981,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Yaw indicator](lower-wall-yaw-indicator.md) passes at 91.976201 kPa. Lower-wall coverage reaches 7/8 for the 3.60 mm design.
 - [Tilt margin](workcell-tilt-margin.md) brackets a synthetic clearance sign change and detects initial interference after contraction. APP input estimates remain local.
 - Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Complete lower-wall coverage and combined screening
+
+- [Yaw relay](lower-wall-yaw-relay.md) completes 8/8 nominal and lower-wall cases for 3.60 mm under registered caps. Upper-wall cases remain unknown.
+- [Combined bushing screening](workcell-bushing-acceptance.md) passes identity and subdivision controls and rejects separate clearance and material faults locally.
+- Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

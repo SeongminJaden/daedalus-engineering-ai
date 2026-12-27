@@ -24,3 +24,5 @@ continuous tolerance, full-batch or hardware qualification is established.
 reproduces the simulation. The coverage update reads the archived report.
 
 [Yaw indicator](lower-wall-yaw-indicator.md) adds the seventh lower-wall coverage cell for the 3.60 mm design.
+
+[Yaw relay](lower-wall-yaw-relay.md) completes the nominal-plus-lower coverage for the 3.60 mm design.

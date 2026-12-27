@@ -3494,3 +3494,5 @@ intervals do not bound the changed-plant simulations.
 [Lower-wall relay](docs/physical_ai/lower-wall-relay.md) adds a measured manufacturing sample. [Bore sections](docs/physical_ai/workcell-bore-sections.md) check centered pin clearance after retessellation.
 
 [Yaw-reset lower-wall indicator](docs/physical_ai/lower-wall-yaw-indicator.md) increases discrete coverage to 7/8. [Tilt margin](docs/physical_ai/workcell-tilt-margin.md) brackets a local synthetic clearance transition.
+
+[Complete lower-wall coverage](docs/physical_ai/lower-wall-yaw-relay.md) records the eighth discrete cell. [Combined bushing screening](docs/physical_ai/workcell-bushing-acceptance.md) checks geometry and material controls together.

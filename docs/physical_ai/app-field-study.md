@@ -2718,3 +2718,5 @@ device eligibility or APP execution.
 [Bore sections](workcell-bore-sections.md) measure a local synthetic pin-clearance fault at three depths. No service output was evaluated.
 
 [Tilt margin](workcell-tilt-margin.md) brackets a local clearance transition and records APP input estimates. No service output was evaluated.
+
+[Combined bushing screen](workcell-bushing-acceptance.md) combines local geometry and material evidence. No service output was evaluated.
