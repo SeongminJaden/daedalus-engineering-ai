@@ -1,0 +1,566 @@
+{
+  "cases": {
+    "0": {
+      "model": {
+        "body": {
+          "parent": "cae1e58fc2826edbb817dfc2c38fb9411270bf17514e6f309c063fd00965503d",
+          "rotation": [
+            [
+              1.0,
+              1.2838971447837728e-17,
+              -1.6170575186356606e-18
+            ],
+            [
+              -1.2838971447837727e-17,
+              1.0,
+              2.6921798888624627e-17
+            ],
+            [
+              1.6170575186356606e-18,
+              -2.8186788348101303e-17,
+              1.0
+            ]
+          ],
+          "source": [
+            "embodiment-terminal-block-icosahedron-v1.json",
+            "71cf9424da4b1c3a5e2fb788ef7c1af694528f4b349080262d6f8f9ca6765f72"
+          ],
+          "teacher": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+          "training_pairs": "105fad90783419bf83c00b16387d414b5fceb96b17ef2fe809e7f9f8e2de417a"
+        },
+        "sha256": "959eed3fb2b101b0890847a4d14b5317ec58430fd5852019cd71b13445cfde8c"
+      },
+      "rows": [
+        {
+          "error_m": {
+            "adapted": 1.971083454560278e-17,
+            "frozen": 1.962615573354719e-17
+          },
+          "lesson": "705888c97a898921a21d86faef6c9d85594b6ebfaef2c5b5c3ccf3c721bab03a",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.049085430501721046
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.390599357612651e-17,
+            "frozen": 1.3877787807814457e-17
+          },
+          "lesson": "892471f53d2cd93654004d91d502cc3a291d40f8532400c793675220730b8775",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.03699505881104649
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 2.682350963081246e-18,
+            "frozen": 0.0
+          },
+          "lesson": "0d4c4b4237d8ed73ec53f83b769385ed6cb6eabb96c068f3cb5c5314e904fc59",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.0522600818737547
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.963818299762802e-17,
+            "frozen": 1.962615573354719e-17
+          },
+          "lesson": "ba89ea590fed5a21b2b494e6fb5e2510804fe8973acc8703c53c5aa3f8419471",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.05421617606250544
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.3972841843198436e-17,
+            "frozen": 1.3877787807814457e-17
+          },
+          "lesson": "557821c44dab68b557eea73abe8260f9780b76018a34e8ed6d3628e1dbfa4386",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.034163504436661926
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.3904557420013403e-17,
+            "frozen": 1.3877787807814457e-17
+          },
+          "lesson": "dd17d56e216b598f892d9aa811436060f524180ff67009ef08d5c40375f6ff51",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.04974181423289566
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 2.777819078389234e-17,
+            "frozen": 2.7755575615628914e-17
+          },
+          "lesson": "a566fa2e72672a2406ab00d2fdc1fdbe7db83f2fc2b92c5e3328b812f03f5c45",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.05978656402664374
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.9776613324682402e-17,
+            "frozen": 1.962615573354719e-17
+          },
+          "lesson": "f4fcd871b23a974d1598096e50531eb129d778dcd6d1f204249ecc03eae4a99b",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.0559395463588623
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 2.3356981778765736e-18,
+            "frozen": 0.0
+          },
+          "lesson": "527bafceb9018a59ba6259b53164225238e7242df0a59f88f9d582f13f462ad6",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.025621502963824715
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 2.3356981778765736e-18,
+            "frozen": 0.0
+          },
+          "lesson": "7332d8c9a9d476a4921c15ffb699d0eacb762f524948e198220d7b1e59a1baf1",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.04415725709487987
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 2.4348399776080546e-18,
+            "frozen": 0.0
+          },
+          "lesson": "f11c44f218203a35d35a4589937f93589377fbf10079b21b3b813e40a51e747f",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.04661863864521131
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.120671883928237e-18,
+            "frozen": 0.0
+          },
+          "lesson": "44df7c99e82d7e9c0e5e7c69a4d8982a7621cd38bff3aa46f9203dc6cedc745a",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.04199607746071902
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.3904557420013403e-17,
+            "frozen": 1.3877787807814457e-17
+          },
+          "lesson": "5812f7979ee8d9f011640975d91cc712a6648ff822d969a8e24f01ca80d8b43d",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.030498684041518734
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.969348378560179e-17,
+            "frozen": 1.962615573354719e-17
+          },
+          "lesson": "6d62112a418bbac28fec58bbe090e73d177da4a11a66878420b9941c6a623086",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.03395249609694473
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.3894791722426165e-17,
+            "frozen": 1.3877787807814457e-17
+          },
+          "lesson": "587cf38fc48cddc805e53257a6278369c701382300f487e776e9605968ad318b",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.04861210311360237
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 2.788488810169475e-17,
+            "frozen": 2.7755575615628914e-17
+          },
+          "lesson": "4f76587b5e052d58f4fe177fa7547fbb0f05c29051eac4e4617a107717859b4e",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.04118731121883426
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.964611034729255e-17,
+            "frozen": 1.962615573354719e-17
+          },
+          "lesson": "80cfa9b1166916f3cd10147f12977e30dc534c6ace76b45dc4035b55a1c92c41",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.044377433128610894
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.3997285595621903e-17,
+            "frozen": 1.3877787807814457e-17
+          },
+          "lesson": "22233ee840e2c0441f1796f1925128b51548667f66ee0faacf404b481c8d85ce",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.04649351812982687
+          }
+        }
+      ],
+      "summary": {
+        "adapted": {
+          "issued": 18,
+          "max_error_m": 2.788488810169475e-17,
+          "mean_error_m": 1.3812088369120287e-17,
+          "total": 18
+        },
+        "frozen": {
+          "issued": 18,
+          "max_error_m": 2.7755575615628914e-17,
+          "mean_error_m": 1.3161592041437807e-17,
+          "total": 18
+        }
+      }
+    },
+    "15": {
+      "model": {
+        "body": {
+          "parent": "cae1e58fc2826edbb817dfc2c38fb9411270bf17514e6f309c063fd00965503d",
+          "rotation": [
+            [
+              0.9659258262890684,
+              -0.2588190451025208,
+              1.0248260525740207e-17
+            ],
+            [
+              0.25881904510252074,
+              0.9659258262890683,
+              -4.403565908460529e-17
+            ],
+            [
+              -8.415069951555798e-18,
+              1.7000247146279725e-16,
+              1.0
+            ]
+          ],
+          "source": [
+            "embodiment-terminal-block-icosahedron-v1.json",
+            "71cf9424da4b1c3a5e2fb788ef7c1af694528f4b349080262d6f8f9ca6765f72"
+          ],
+          "teacher": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+          "training_pairs": "13f850d60a0e061c700c8b3fb1d8388d4be3627d857b4a58a371acfb63ce5009"
+        },
+        "sha256": "ef433e4ac81bb1b3ced8277a5045ec23a38270e649761cd2f9bad09e878b9681"
+      },
+      "rows": [
+        {
+          "error_m": {
+            "adapted": 1.483712093296814e-17,
+            "frozen": 0.022607799664363087
+          },
+          "lesson": "705888c97a898921a21d86faef6c9d85594b6ebfaef2c5b5c3ccf3c721bab03a",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.049085430501721046
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.552852516218676e-17,
+            "frozen": 0.015986128450378088
+          },
+          "lesson": "892471f53d2cd93654004d91d502cc3a291d40f8532400c793675220730b8775",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.03699505881104649
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.4454907031692428e-17,
+            "frozen": 0.022607799664363083
+          },
+          "lesson": "0d4c4b4237d8ed73ec53f83b769385ed6cb6eabb96c068f3cb5c5314e904fc59",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.0522600818737547
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 2.5026407704465188e-17,
+            "frozen": 0.015986128450378088
+          },
+          "lesson": "ba89ea590fed5a21b2b494e6fb5e2510804fe8973acc8703c53c5aa3f8419471",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.05421617606250544
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.69126206387916e-17,
+            "frozen": 0.022607799664363094
+          },
+          "lesson": "557821c44dab68b557eea73abe8260f9780b76018a34e8ed6d3628e1dbfa4386",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.034163504436661926
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 4.4313458570877455e-18,
+            "frozen": 0.015986128450378088
+          },
+          "lesson": "dd17d56e216b598f892d9aa811436060f524180ff67009ef08d5c40375f6ff51",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.04974181423289566
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 2.812031481697101e-17,
+            "frozen": 0.022607799664363087
+          },
+          "lesson": "a566fa2e72672a2406ab00d2fdc1fdbe7db83f2fc2b92c5e3328b812f03f5c45",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.05978656402664374
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.3911083492755762e-17,
+            "frozen": 0.015986128450378088
+          },
+          "lesson": "f4fcd871b23a974d1598096e50531eb129d778dcd6d1f204249ecc03eae4a99b",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.0559395463588623
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 3.9155134862675025e-18,
+            "frozen": 0.0
+          },
+          "lesson": "527bafceb9018a59ba6259b53164225238e7242df0a59f88f9d582f13f462ad6",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.025621502963824715
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 3.9155134862675025e-18,
+            "frozen": 0.0
+          },
+          "lesson": "7332d8c9a9d476a4921c15ffb699d0eacb762f524948e198220d7b1e59a1baf1",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.04415725709487987
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.3911083492755762e-17,
+            "frozen": 0.01598612845037809
+          },
+          "lesson": "f11c44f218203a35d35a4589937f93589377fbf10079b21b3b813e40a51e747f",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.04661863864521131
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 4.514435474194392e-18,
+            "frozen": 0.022607799664363083
+          },
+          "lesson": "44df7c99e82d7e9c0e5e7c69a4d8982a7621cd38bff3aa46f9203dc6cedc745a",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.04199607746071902
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 2.012020911875858e-17,
+            "frozen": 0.01598612845037809
+          },
+          "lesson": "5812f7979ee8d9f011640975d91cc712a6648ff822d969a8e24f01ca80d8b43d",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.030498684041518734
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.69126206387916e-17,
+            "frozen": 0.022607799664363087
+          },
+          "lesson": "6d62112a418bbac28fec58bbe090e73d177da4a11a66878420b9941c6a623086",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.03395249609694473
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.552852516218676e-17,
+            "frozen": 0.015986128450378088
+          },
+          "lesson": "587cf38fc48cddc805e53257a6278369c701382300f487e776e9605968ad318b",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.04861210311360237
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 3.1294030022510134e-17,
+            "frozen": 0.022607799664363087
+          },
+          "lesson": "4f76587b5e052d58f4fe177fa7547fbb0f05c29051eac4e4617a107717859b4e",
+          "separation_m": {
+            "delta_m": 0.0473311512084737,
+            "goal_m": 0.04118731121883426
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.552852516218676e-17,
+            "frozen": 0.015986128450378088
+          },
+          "lesson": "80cfa9b1166916f3cd10147f12977e30dc534c6ace76b45dc4035b55a1c92c41",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.044377433128610894
+          }
+        },
+        {
+          "error_m": {
+            "adapted": 1.6379511781161315e-17,
+            "frozen": 0.022607799664363076
+          },
+          "lesson": "22233ee840e2c0441f1796f1925128b51548667f66ee0faacf404b481c8d85ce",
+          "separation_m": {
+            "delta_m": 0.02003160397931348,
+            "goal_m": 0.04649351812982687
+          }
+        }
+      ],
+      "summary": {
+        "adapted": {
+          "issued": 18,
+          "max_error_m": 3.1294030022510134e-17,
+          "mean_error_m": 1.5291238525666608e-17,
+          "total": 18
+        },
+        "frozen": {
+          "issued": 18,
+          "max_error_m": 0.022607799664363094,
+          "mean_error_m": 0.017152856939884966,
+          "total": 18
+        }
+      }
+    }
+  },
+  "physical_outcome": null,
+  "registration": {
+    "evaluation": [
+      "embodiment-cap-plunger-curriculum-v1.json",
+      "caa63c9eca17fb06b9a3f25fcf5ce305f64eb312cfdfba0dc5abb30015574b62"
+    ],
+    "evaluation_frame": {
+      "name": "evaluation_jig",
+      "rotation": [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "translation_m": [
+        0.4,
+        -0.1,
+        0.2
+      ]
+    },
+    "exclusion_m": 0.004,
+    "learned": "one proper local rotation",
+    "parent": "cae1e58fc2826edbb817dfc2c38fb9411270bf17514e6f309c063fd00965503d",
+    "training": [
+      "embodiment-terminal-block-icosahedron-v1.json",
+      "71cf9424da4b1c3a5e2fb788ef7c1af694528f4b349080262d6f8f9ca6765f72"
+    ],
+    "training_frame": {
+      "name": "training_jig",
+      "rotation": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "translation_m": [
+        0.2,
+        -0.1,
+        0.05
+      ]
+    },
+    "yaw_deg": [
+      0,
+      15
+    ]
+  },
+  "registration_sha256": "c38476bc4d86089017f31bcae7ae3f08f2eebe54839095639713010be8c28884",
+  "schema": "daedalus.frame_mount_adaptation.v1",
+  "scope": "Offline synthetic noiseless mounting perturbation. Shared teacher. Second curriculum withheld from fit and previously evaluated. Known base tool position assumed; only relative Cartesian displacement is adapted. No design-specific demonstrations.",
+  "training_rows": 12
+}

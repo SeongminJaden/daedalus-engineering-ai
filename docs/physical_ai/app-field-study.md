@@ -2784,3 +2784,5 @@ No account, application, terms acceptance or cloud resource was created.
 [Section stress screen](app-grating-stress.md) compares illustrative bending loads on three sampled APP forearm sections. Synthetic rotation controls change peak stress by -5.76% to +27.08%. No APP return was evaluated.
 
 [Illustrative load multipliers](app-grating-load-capacity.md) scale the sampled bending stresses to a declared allowable. The synthetic rotation control is not an APP result or material qualification.
+
+[Combined axial and bending loads](app-grating-combined-load.md) compare signed stress extrema under illustrative loads. No APP return was evaluated.

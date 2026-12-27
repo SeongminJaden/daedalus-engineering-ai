@@ -24364,3 +24364,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Paired route paths](frame-route-length-paths.md) expose 92.261 kPa nominal stress against a 92 kPa cap at five first-leg samples. The short arm passes; nominal dynamics remain unknown.
 - [APP load multipliers](app-grating-load-capacity.md) use a declared illustrative 100 kPa allowable. The governing synthetic identity multiplier is 0.7200. No APP return evaluated.
 - Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Mount correction and combined loads
+
+- [Mount correction](frame-mount-adaptation.md) reduces offline command error under a synthetic 15° remount using training-only rotation fitting. The evaluation curriculum was previously used.
+- [Combined loads](app-grating-combined-load.md) add axial force to bending stress. Synthetic rotation changes sampled peak stress by -3.14% to +8.43%.
+- Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

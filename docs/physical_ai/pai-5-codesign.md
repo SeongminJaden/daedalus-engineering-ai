@@ -2101,3 +2101,5 @@ commissioning of the changed sections remains unassessed.
 [Busbar admission](frame-busbar-transfer.md) withholds a historically too-close target before policy inference. A separate static comparison finds the nominal arm exceeds the mass cap; dynamic transfer remains unassessed.
 
 [Paired route paths](frame-route-length-paths.md) expose a nominal-arm stress failure between endpoints. The short arm passes sampled checks and has an archived dynamic pass; nominal dynamics remain unknown.
+
+[Mount correction](frame-mount-adaptation.md) fits a local rotation on 12 synthetic training lessons. Under a noiseless 15° remount, mean frozen command error is 17.153 mm and the corrected error is at floating-point precision on 18 reused evaluation lessons.

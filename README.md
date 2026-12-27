@@ -3624,3 +3624,7 @@ intervals do not bound the changed-plant simulations.
 [Paired route paths](docs/physical_ai/frame-route-length-paths.md) reveal a nominal-arm static stress failure missed by the endpoint screen. The short arm passes sampled checks and has a separately archived dynamic pass.
 
 [APP load multipliers](docs/physical_ai/app-grating-load-capacity.md) scale illustrative bending loads to a declared allowable. No APP return was evaluated.
+
+[Mount correction](docs/physical_ai/frame-mount-adaptation.md) compares a frozen policy with a training-only rotation fit on synthetic remount observations. Physical tracking remains unassessed.
+
+[Combined APP loads](docs/physical_ai/app-grating-combined-load.md) screen axial and bending stress on synthetic sections. No APP return was evaluated.
