@@ -2129,3 +2129,5 @@ commissioning of the changed sections remains unassessed.
 [Commissioning-release transfer](frame-pan-release-transfer.md) shows both policies abstaining on the direct pan request.
 
 [Midpoint admission](frame-pan-midpoint.md) blocks an overlapping waypoint. [Diagonal curriculum](frame-diagonal-cube-transfer.md) adds eight synthetic cube lessons and passes one static label-roll endpoint.
+
+[Label-roll replay](frame-label-roll-replay.md) fails tracking, torque and stress reserve despite passing static checks.

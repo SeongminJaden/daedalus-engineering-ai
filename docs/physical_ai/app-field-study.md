@@ -2788,3 +2788,5 @@ No account, application, terms acceptance or cloud resource was created.
 [Combined axial and bending loads](app-grating-combined-load.md) compare signed stress extrema under illustrative loads. No APP return was evaluated.
 
 [Pin tolerance review](workcell-pin-tolerance.md#bound-review-and-local-drafts) requires both declared closed APP sessions. No APP return evaluated.
+
+The [label-roll workcell](workcell-label-roll.md) includes a local input-limit and hypothetical payload screen. It does not verify APP entitlement, GPU suitability, runtime VRAM or cloud cost.

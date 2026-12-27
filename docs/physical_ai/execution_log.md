@@ -24448,3 +24448,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Diagonal curriculum](frame-diagonal-cube-transfer.md) adds eight synthetic cube labels. The adapted variants share one static passing endpoint for the 164.723 mm request. No dynamic rollout or hardware evaluation occurred.
 - [Paired motion review](paired-workcell-motion.md) now retains worst times and compares source-box separation. Synthetic controls have equal minimum gaps but different relative motion errors.
 - Seven focused tests pass and both research reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Label-roll dynamics and workcell fixture
+
+- [Dynamic replay](frame-label-roll-replay.md) fails tracking, torque and stress reserve at the fixed 1 s horizon. The two adapted methods share one trace. No end state qualified.
+- [Workcell fixture](workcell-label-roll.md) preserves the high-detail base and adds a synthetic spool, arbor and jaws. The exported centered clearance screen gives 19.149 µm. The oblique view sees 9/16 lip samples and overhead 0/16.
+- The local APP payload is hypothetical. No cloud device, entitlement or service result was verified. Both guides reviewed, WEB session expired and refreshed organizer search found no match. No upload, debit, cloud action or APP run occurred.
+- Six focused tests pass. Dynamic replay is byte-identical, and the local packet verifies.

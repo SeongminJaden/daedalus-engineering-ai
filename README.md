@@ -3654,3 +3654,5 @@ intervals do not bound the changed-plant simulations.
 [Commissioning-release transfer](docs/physical_ai/frame-pan-release-transfer.md) tests policy admission for a direct pan approach.
 
 [Diagonal curriculum](docs/physical_ai/frame-diagonal-cube-transfer.md) extends synthetic policy support for a static label-roll endpoint.
+
+[Label-roll replay](docs/physical_ai/frame-label-roll-replay.md) tests the selected command dynamically. The [workcell fixture](docs/physical_ai/workcell-label-roll.md) provides a separate synthetic mesh for beta preflight.

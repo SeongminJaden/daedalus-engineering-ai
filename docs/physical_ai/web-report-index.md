@@ -2499,3 +2499,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Synthetic camera bundle](web-3dgs-camera-calibration.md#synthetic-camera-bundle) provides a local format example. No WEB conversion evaluated.
 
 The [paired motion reviewer](paired-workcell-motion.md) compares declared WEB and APP returns only under matching source, build and settings. Its synthetic controls do not constitute a service report.
+
+[Label-roll workcell](workcell-label-roll.md) is a new source-only candidate with a tight arbor clearance and two camera views. No service result or live quote is available.

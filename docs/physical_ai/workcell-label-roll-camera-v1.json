@@ -1,0 +1,295 @@
+{
+  "schema": "daedalus.workcell_label_roll_camera.v1",
+  "source_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+  "base_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "target": "16 points on the top bore lip, radius 10.5 mm",
+  "camera": {
+    "width": 1280,
+    "height": 720,
+    "vfov_deg": 50,
+    "target_m": [
+      1.55,
+      0.865,
+      -0.2
+    ]
+  },
+  "views": {
+    "overhead": {
+      "eye_m": [
+        1.55,
+        1.2,
+        -0.2
+      ],
+      "clear_samples": 0,
+      "samples": [
+        {
+          "pixel_xy": [
+            665.7340830461146,
+            360.0
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            663.7751926142511,
+            369.84800722885547
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            658.1967446295253,
+            378.1967446295254
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            649.8480072288555,
+            383.77519261425107
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            640.0,
+            385.73408304611473
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            630.1519927711445,
+            383.77519261425107
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            621.8032553704747,
+            378.1967446295254
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            616.2248073857489,
+            369.84800722885547
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            614.2659169538854,
+            360.0
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            616.2248073857489,
+            350.15199277114453
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            621.8032553704747,
+            341.8032553704746
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            630.1519927711445,
+            336.22480738574893
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            640.0,
+            334.26591695388527
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            649.8480072288555,
+            336.22480738574893
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            658.1967446295253,
+            341.8032553704745
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            663.7751926142511,
+            350.15199277114453
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        }
+      ]
+    },
+    "oblique": {
+      "eye_m": [
+        1.85,
+        1.05,
+        -0.2
+      ],
+      "clear_samples": 9,
+      "samples": [
+        {
+          "pixel_xy": [
+            613.3121937483423,
+            360.0
+          ],
+          "in_frame": true,
+          "blocked_by": null
+        },
+        {
+          "pixel_xy": [
+            612.3960235842485,
+            369.29611562007943
+          ],
+          "in_frame": true,
+          "blocked_by": null
+        },
+        {
+          "pixel_xy": [
+            609.8073397667455,
+            377.0778334134299
+          ],
+          "in_frame": true,
+          "blocked_by": null
+        },
+        {
+          "pixel_xy": [
+            605.9884535042424,
+            382.1221587224094
+          ],
+          "in_frame": true,
+          "blocked_by": null
+        },
+        {
+          "pixel_xy": [
+            601.5670197195549,
+            383.7053632413156
+          ],
+          "in_frame": true,
+          "blocked_by": null
+        },
+        {
+          "pixel_xy": [
+            597.2331536661208,
+            381.68402318898575
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            593.6257468359328,
+            376.4580665096039
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            591.2486446560054,
+            368.8577683414479
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            590.4201444284377,
+            360.0
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            591.2486446560054,
+            351.1422316585521
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            593.6257468359328,
+            343.5419334903961
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            597.2331536661208,
+            338.31597681101425
+          ],
+          "in_frame": true,
+          "blocked_by": "label-roll-arbor"
+        },
+        {
+          "pixel_xy": [
+            601.5670197195549,
+            336.2946367586844
+          ],
+          "in_frame": true,
+          "blocked_by": null
+        },
+        {
+          "pixel_xy": [
+            605.9884535042424,
+            337.8778412775906
+          ],
+          "in_frame": true,
+          "blocked_by": null
+        },
+        {
+          "pixel_xy": [
+            609.8073397667455,
+            342.92216658657003
+          ],
+          "in_frame": true,
+          "blocked_by": null
+        },
+        {
+          "pixel_xy": [
+            612.3960235842485,
+            350.70388437992057
+          ],
+          "in_frame": true,
+          "blocked_by": null
+        }
+      ]
+    }
+  },
+  "scope": "Source-only double-sided triangle rays at sampled lip points. No rendered detection, lighting, real camera or service output is assessed."
+}

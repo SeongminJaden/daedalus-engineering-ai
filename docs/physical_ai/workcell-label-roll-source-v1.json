@@ -1,0 +1,61 @@
+{
+  "schema": "daedalus.workcell_label_roll.v1",
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "output_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+  "bytes": 3460144,
+  "sections": 256,
+  "added_nodes": [
+    "label-roll-bench",
+    "label-roll-pedestal",
+    "label-roll-arbor",
+    "label-roll-spool",
+    "label-roll-jaw-left",
+    "label-roll-jaw-right"
+  ],
+  "added_triangles": 6192,
+  "centered_bore_radius_mm": 9.999202962389388,
+  "nominal_arbor_radius_mm": 9.98,
+  "exported_arbor_radius_bound_mm": 9.980054254751067,
+  "conservative_radial_clearance_um": 19.14870763831955,
+  "source_scene_nodes": 147,
+  "frame": "glTF Y-up metres",
+  "input_limits": {
+    "triangles": 505338,
+    "texture_pixels": 25600,
+    "image_dimensions": [
+      [
+        160,
+        160
+      ]
+    ],
+    "texture_count": 1,
+    "scene_nodes": 153,
+    "below_reference_limits": true
+  },
+  "historical_jobs_checked": 23,
+  "archived_scene_check": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "hypothetical_app_payload": {
+    "unique_meshes": 153,
+    "unique_accessors": 173,
+    "packed_accessor_bytes": 3382032,
+    "rgba8_full_mip_bytes": 136520,
+    "hypothetical_payload_bytes": 3518552
+  },
+  "app_entitlement_verified": false,
+  "cloud_device_verified": false,
+  "cloud_cost_verified": false,
+  "live_job_list_verified": false,
+  "quote_credits": null,
+  "submission_authorized": false,
+  "scope": "Synthetic static label-roll fixture beside the pinned workcell. Mid-plane radial clearance is a conservative centered rigid-arbor screen, not full insertion or contact."
+}
