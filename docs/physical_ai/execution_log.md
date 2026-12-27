@@ -24287,3 +24287,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Locator-fork admission](locator-fork-transfer.md) excludes the authored point before inference on historical and training-displacement separation. No transfer outcome is available.
 - [Stereo controls](beta-stereo-correspondence.md) detect swapped synthetic matches, while a 2 px along-line error reconstructs 12.368 mm away despite a near-zero residual.
 - Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Paired continuation panel and surface normals
+
+- [Episode panel](continuation-episode-panel.md) joins four executed development continuations, one excluded locator and seven unobserved cells. Time and torque objectives select 72 and 80 ticks respectively. Transfer remains unknown.
+- [Surface normals](beta-surface-normals.md) compare synthetic affine controls on the WEB bushing and APP tube. No service result was evaluated.
+- Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

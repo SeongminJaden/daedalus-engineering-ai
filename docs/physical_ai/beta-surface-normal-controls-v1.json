@@ -1,0 +1,211 @@
+{
+  "schema": "daedalus.beta_surface_normal_controls.v1",
+  "linear_transform": [
+    [
+      0.8660254037844386,
+      0.0,
+      0.4999999999999999
+    ],
+    [
+      0.09771849468434686,
+      0.9781476007338056,
+      -0.16925339763243805
+    ],
+    [
+      -0.45972937234488853,
+      0.20791169081775931,
+      0.7962746306330974
+    ]
+  ],
+  "rows": {
+    "web_seating": {
+      "source_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+      "identity": {
+        "valid_faces": 12288,
+        "degenerate_faces": 0,
+        "max_inverse_transpose_vector_error": 0.0,
+        "max_direct_transform_angle_deg": 0.0,
+        "area_weighted_angle_deg": 0.0,
+        "lights": [
+          {
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.0
+          },
+          {
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.0
+          },
+          {
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.0
+          },
+          {
+            "direction": [
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.0
+          }
+        ]
+      },
+      "affine": {
+        "valid_faces": 12288,
+        "degenerate_faces": 0,
+        "max_inverse_transpose_vector_error": 1.647090909446654e-12,
+        "max_direct_transform_angle_deg": 3.5429394800289673,
+        "area_weighted_angle_deg": 1.6550929705846753,
+        "lights": [
+          {
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.008767721062185358
+          },
+          {
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.002993480610814319
+          },
+          {
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "changed_lit_faces": 48,
+            "area_weighted_lambert_mae": 0.009615883754743376
+          },
+          {
+            "direction": [
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732
+            ],
+            "changed_lit_faces": 924,
+            "area_weighted_lambert_mae": 0.007044016642629912
+          }
+        ]
+      }
+    },
+    "app_grating": {
+      "source_sha256": "cc2b19bed386d39b7f28a2fff6a62067b842ff98564fb80e620a0a671abf095b",
+      "identity": {
+        "valid_faces": 32768,
+        "degenerate_faces": 0,
+        "max_inverse_transpose_vector_error": 0.0,
+        "max_direct_transform_angle_deg": 0.0,
+        "area_weighted_angle_deg": 0.0,
+        "lights": [
+          {
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.0
+          },
+          {
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.0
+          },
+          {
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.0
+          },
+          {
+            "direction": [
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.0
+          }
+        ]
+      },
+      "affine": {
+        "valid_faces": 32768,
+        "degenerate_faces": 0,
+        "max_inverse_transpose_vector_error": 1.1040325093643042e-13,
+        "max_direct_transform_angle_deg": 3.069253083362469,
+        "area_weighted_angle_deg": 2.2086952382252156,
+        "lights": [
+          {
+            "direction": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.01646007875170309
+          },
+          {
+            "direction": [
+              0.0,
+              1.0,
+              0.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.0020519118228729157
+          },
+          {
+            "direction": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.009653486143882862
+          },
+          {
+            "direction": [
+              0.2672612419124244,
+              0.5345224838248488,
+              0.8017837257372732
+            ],
+            "changed_lit_faces": 0,
+            "area_weighted_lambert_mae": 0.0024095713743313473
+          }
+        ]
+      }
+    }
+  },
+  "service_result_verified": false,
+  "spending_authorized": false,
+  "scope": "Synthetic face normals under a common positive-determinant affine transform. Direct transformation is an intentionally incorrect control. Lambert values omit textures, shadows and rendering. No WEB or APP output is measured."
+}

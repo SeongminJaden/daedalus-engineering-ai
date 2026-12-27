@@ -3691,3 +3691,5 @@ commissioning of the changed sections remains unassessed.
 [Intermediate micrometer timing](micrometer-intermediate-clock.md) records a 72-tick simulated continuation passing the 3.58 N·m reserve at 6.25 s. The 6.00 s full-route deadline remains unmet.
 
 [Locator-fork admission](locator-fork-transfer.md) retains an excluded synthetic target before policy inference. Transfer performance remains unknown.
+
+[Continuation episode panel](continuation-episode-panel.md) compares time and torque objectives while retaining excluded and unobserved transfer cells.

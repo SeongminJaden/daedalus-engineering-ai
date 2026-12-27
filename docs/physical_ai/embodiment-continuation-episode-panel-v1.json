@@ -1,0 +1,265 @@
+{
+  "decisions": [
+    {
+      "prospective_row": "bbddf1bafd5dd89021c07e7e90f25b1b870005005e537ababc66934a26b0166f",
+      "prospective_status": "geometry_excluded",
+      "receipt": {
+        "deadline_s": 6.5,
+        "input_sha256": "e627cd261ef6c7c5e5f4b52db6ae5c019bf6fceea64ec9622392bea65596cd26",
+        "objective": "route_s",
+        "selected": "096b6b635fabfd2f17df238ea8cb00f1a44c6961b34142b0ff0ff51bd74b6642",
+        "stress_pa": 91500.0,
+        "torque_nm": 3.58
+      }
+    },
+    {
+      "prospective_row": "ac60a02bba813caea56de534fbecc50ba36223dfb4bcf3799eeb58f4be604dad",
+      "prospective_status": "unobserved",
+      "receipt": {
+        "deadline_s": 6.5,
+        "input_sha256": "e627cd261ef6c7c5e5f4b52db6ae5c019bf6fceea64ec9622392bea65596cd26",
+        "objective": "peak_torque_nm",
+        "selected": "ea9fc37efcc35f45f2d58385819fcd032a40c79a6bc53b70221255a3ed131c81",
+        "stress_pa": 91500.0,
+        "torque_nm": 3.58
+      }
+    }
+  ],
+  "panel": {
+    "rows": [
+      {
+        "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "7920ce2712e4884f431ebf24d3634a4e4980f3433cff059a60f6bd3b53fa3803",
+        "mass_kg": 1.1681430793323078,
+        "metrics": {
+          "peak_stress_pa": 91782.28781143427,
+          "peak_torque_nm": 3.5764831171070015,
+          "route_s": 6.0
+        },
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": true,
+        "predecessor": "0553ca194ae796c757be3227b3b0cc59662bcef39f301163c89c1db35903b372",
+        "source": "embodiment-micrometer-chain-choice-v1.json",
+        "status": "executed",
+        "task": "micrometer",
+        "ticks": 64,
+        "trace": "b6b09a2be6a70991711037a5113a4e97db5902e206a240e04958c927812f1992",
+        "use": "development",
+        "wall_mm": "3.59"
+      },
+      {
+        "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "b5da3abc078106990cdb67c117511b3aa8d36b6fc96d09fed3c2acbabcca6fe6",
+        "mass_kg": 1.1681430793323078,
+        "metrics": null,
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": null,
+        "predecessor": null,
+        "source": null,
+        "status": "unobserved",
+        "task": "locator",
+        "ticks": 64,
+        "trace": null,
+        "use": "evaluation_only",
+        "wall_mm": "3.59"
+      },
+      {
+        "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "469d936fc38c960d18667c5c6c8524b8181d0440c1cb1bacdc1bb4f5f8f22019",
+        "mass_kg": 1.1681430793323078,
+        "metrics": null,
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": null,
+        "predecessor": null,
+        "source": null,
+        "status": "unobserved",
+        "task": "micrometer",
+        "ticks": 72,
+        "trace": null,
+        "use": "development",
+        "wall_mm": "3.59"
+      },
+      {
+        "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "2521461d10bf7865aa08a34f56ab9ae3b29647dc9f6f698562485c4252e70b2c",
+        "mass_kg": 1.1681430793323078,
+        "metrics": null,
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": null,
+        "predecessor": null,
+        "source": null,
+        "status": "unobserved",
+        "task": "locator",
+        "ticks": 72,
+        "trace": null,
+        "use": "evaluation_only",
+        "wall_mm": "3.59"
+      },
+      {
+        "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "844749590d47cfb3d1b414fce7cf8b6ad86578ea582ae54e5e4ad75596def662",
+        "mass_kg": 1.1681430793323078,
+        "metrics": null,
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": null,
+        "predecessor": null,
+        "source": null,
+        "status": "unobserved",
+        "task": "micrometer",
+        "ticks": 80,
+        "trace": null,
+        "use": "development",
+        "wall_mm": "3.59"
+      },
+      {
+        "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "647816841dda01f2a11d16c7066a1535ef1e031fb2f018aa00e914441082cc0f",
+        "mass_kg": 1.1681430793323078,
+        "metrics": null,
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": null,
+        "predecessor": null,
+        "source": null,
+        "status": "unobserved",
+        "task": "locator",
+        "ticks": 80,
+        "trace": null,
+        "use": "evaluation_only",
+        "wall_mm": "3.59"
+      },
+      {
+        "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "625d14b899af0bd52af762eb67cdbfadbdd47eee93f011e28bd66be55e6e8f4c",
+        "mass_kg": 1.1698020390861537,
+        "metrics": {
+          "peak_stress_pa": 91420.34296046798,
+          "peak_torque_nm": 3.580472375865884,
+          "route_s": 6.0
+        },
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": true,
+        "predecessor": "9a313c79588e3d31462aef072bb2527296307036b1b6c9cf046f7bdc1f95f420",
+        "source": "embodiment-micrometer-chain-choice-v1.json",
+        "status": "executed",
+        "task": "micrometer",
+        "ticks": 64,
+        "trace": "635b39903c26e652396c4420931a5bdd4a8d2472f2e55249d70b396a93eee849",
+        "use": "development",
+        "wall_mm": "3.61"
+      },
+      {
+        "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "9de3baa5ddbaf85d488f29e89524e31f7de654aa38de65e07841000e80487fb4",
+        "mass_kg": 1.1698020390861537,
+        "metrics": null,
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": null,
+        "predecessor": null,
+        "source": null,
+        "status": "unobserved",
+        "task": "locator",
+        "ticks": 64,
+        "trace": null,
+        "use": "evaluation_only",
+        "wall_mm": "3.61"
+      },
+      {
+        "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "096b6b635fabfd2f17df238ea8cb00f1a44c6961b34142b0ff0ff51bd74b6642",
+        "mass_kg": 1.1698020390861537,
+        "metrics": {
+          "peak_stress_pa": 91420.34296046798,
+          "peak_torque_nm": 3.569127179559334,
+          "route_s": 6.25
+        },
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": true,
+        "predecessor": "9a313c79588e3d31462aef072bb2527296307036b1b6c9cf046f7bdc1f95f420",
+        "source": "embodiment-micrometer-intermediate-clock-v1.json",
+        "status": "executed",
+        "task": "micrometer",
+        "ticks": 72,
+        "trace": "ee5a01507934b652beb2d8f7d07bebe2fa67327fd1ff642346180f32c0e24ecc",
+        "use": "development",
+        "wall_mm": "3.61"
+      },
+      {
+        "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+        "failed_guards": [
+          "historical_goal",
+          "training_displacement"
+        ],
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "bbddf1bafd5dd89021c07e7e90f25b1b870005005e537ababc66934a26b0166f",
+        "mass_kg": 1.1698020390861537,
+        "metrics": null,
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": null,
+        "predecessor": "ee5a01507934b652beb2d8f7d07bebe2fa67327fd1ff642346180f32c0e24ecc",
+        "registration": "f21df067df642103e5b49653396a55d75b6e7a4a9af046b01a57539f5e453c8b",
+        "source": "embodiment-locator-fork-transfer-v1.json",
+        "status": "geometry_excluded",
+        "task": "locator",
+        "ticks": 72,
+        "trace": null,
+        "use": "evaluation_only",
+        "wall_mm": "3.61"
+      },
+      {
+        "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "ea9fc37efcc35f45f2d58385819fcd032a40c79a6bc53b70221255a3ed131c81",
+        "mass_kg": 1.1698020390861537,
+        "metrics": {
+          "peak_stress_pa": 91420.34296046798,
+          "peak_torque_nm": 3.5681141269874868,
+          "route_s": 6.5
+        },
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": true,
+        "predecessor": "9a313c79588e3d31462aef072bb2527296307036b1b6c9cf046f7bdc1f95f420",
+        "source": "embodiment-micrometer-reserve-retime-v1.json",
+        "status": "executed",
+        "task": "micrometer",
+        "ticks": 80,
+        "trace": "26810486e3f877d273ecf9376051ca5abd4dbbbfdda4418ba15d86dce8635aee",
+        "use": "development",
+        "wall_mm": "3.61"
+      },
+      {
+        "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+        "group": "bbeb56ed6fd472994ebd5897de4991cc2b893f67911cecc01658b02f521d8b57",
+        "id": "ac60a02bba813caea56de534fbecc50ba36223dfb4bcf3799eeb58f4be604dad",
+        "mass_kg": 1.1698020390861537,
+        "metrics": null,
+        "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+        "passed": null,
+        "predecessor": null,
+        "source": null,
+        "status": "unobserved",
+        "task": "locator",
+        "ticks": 80,
+        "trace": null,
+        "use": "evaluation_only",
+        "wall_mm": "3.61"
+      }
+    ],
+    "schema": "daedalus.continuation_episode_panel.v1",
+    "scope": "Reused prefix and development executions, one prospective geometry-only exclusion. All rows share a lineage group. Metrics cover the full three-mark route; locator metrics would require another motion. No independent commissioning, policy training, or installed qualification.",
+    "sources": {
+      "embodiment-locator-fork-transfer-v1.json": "453882a33e2dbe03d66f126e08242fbe5bad7821f2ae4027fd59d4f95da0823b",
+      "embodiment-micrometer-chain-choice-v1.json": "500721be351308782da6a2cdfe2869e1c92b3536ef16a9f755e0ebdbad7f4df9",
+      "embodiment-micrometer-intermediate-clock-v1.json": "481f92b449b8c0dec3d5ea6afdcc04fd0d9b65d0491747a586bd1983b3408406",
+      "embodiment-micrometer-reserve-retime-v1.json": "654f30d8d8881a3de7c82dfcce40f6930c794507ffaebbcea1a9d34cf58ae258"
+    }
+  }
+}

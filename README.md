@@ -3594,3 +3594,5 @@ intervals do not bound the changed-plant simulations.
 [Intermediate micrometer timing](docs/physical_ai/micrometer-intermediate-clock.md) records a 72-tick simulated continuation passing the 3.58 N·m reserve at 6.25 s. The 6.00 s full-route deadline remains unmet.
 
 [Locator-fork admission](docs/physical_ai/locator-fork-transfer.md) retains an excluded synthetic target before policy inference. Transfer performance remains unknown.
+
+[Continuation episode panel](docs/physical_ai/continuation-episode-panel.md) compares time and torque objectives while retaining excluded and unobserved transfer cells.

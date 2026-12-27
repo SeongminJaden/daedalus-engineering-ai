@@ -2469,3 +2469,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Lift phase uncertainty](beta-lift-phase-uncertainty.md) bounds coordinated lift duration under a relative clock shift. No WEB return was evaluated.
 
 [Stereo correspondence controls](beta-stereo-correspondence.md) distinguish swapped matches from an epipolar-consistent wrong match. This is a local synthetic control, not a service result.
+
+[Surface-normal controls](beta-surface-normals.md) compare inverse-transpose and direct normal transforms on synthetic geometry. No service output was evaluated.
