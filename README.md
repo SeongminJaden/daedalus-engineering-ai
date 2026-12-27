@@ -3780,3 +3780,7 @@ encoder task at its holding-torque gate. This is synthetic simulation evidence.
 [Loaded encoder posture screening](docs/physical_ai/ak70-encoder-postures.md)
 tests four IK seeds at 110 g. None meets the holding-torque cap, and no
 dynamic result is inferred.
+
+[A 20 mm forearm reduction](docs/physical_ai/ak70-encoder-shorter-link.md)
+makes all four tested loaded encoder endpoints pass static gates. The
+shorter design still requires commissioning and dynamic validation.

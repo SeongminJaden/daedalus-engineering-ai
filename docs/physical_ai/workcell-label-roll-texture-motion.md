@@ -378,3 +378,17 @@ index pattern and fails on unexpected references. It is a local diagnostic,
 with no claim about GRENETA output or rendered appearance.
 
 Reproduce with `.venv/bin/python -m scripts.check_label_roll_obj_index_repair`.
+
+## Local OBJ diffuse-pixel control
+
+The [pixel control](label-roll-obj-pixel-control-v1.json) samples three
+barycentric points per face using clamped, nearest diffuse texels and
+bottom-left UV origin. The original spool export has four invalid faces and
+530 changed samples among 15,348 valid samples, with maximum RGB channel
+error 210. The corrected spool has zero changed samples across 15,360.
+Both original tag faces are invalid. After correction, all six tag samples
+match the source. Invalid faces are excluded from pixel comparisons.
+
+This test measures local texture addressing. It does not evaluate rendered
+appearance, a detector, or GRENETA output. Reproduce with
+`.venv/bin/python -m scripts.check_label_roll_obj_perception`.

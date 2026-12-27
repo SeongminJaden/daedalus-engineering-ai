@@ -24715,3 +24715,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Four loaded encoder postures](ak70-encoder-postures.md) reach the target but fail holding torque. The best is 3.733030 N·m against 3.700 N·m. Selection abstains; dynamics remain unassessed.
 - [Local OBJ index repair](workcell-label-roll-texture-motion.md#local-obj-index-repair) corrects both textured objects. The original has 18 out-of-range UV corners; corrected source-corner error is at most 4.91 × 10⁻⁹.
 - Seven focused tests pass. Official guides reviewed; organizer mail search returned no match. WEB session remains expired and APP approval unverified. No service upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Forearm intervention and diffuse-pixel control
+
+- [Shorter forearm](ak70-encoder-shorter-link.md) changes length by −20 mm and mass by −46.494 g. All four static IK seeds pass at 110 g. The selected endpoint needs 3.603094 N·m. Candidate commissioning and dynamics remain unassessed.
+- [Local diffuse sampling](workcell-label-roll-texture-motion.md#local-obj-diffuse-pixel-control) finds 530 changed valid spool samples and four invalid faces before repair. Corrected samples match the source. The tag's two faces also recover.
+- Three focused tests pass and reports replay byte-identically. Official guides reviewed; organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

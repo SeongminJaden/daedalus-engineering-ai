@@ -2245,3 +2245,7 @@ release and independent task outcomes. The withheld encoder has null dynamic lab
 
 [The loaded posture screen](ak70-encoder-postures.md) preserves four static
 IK outcomes and a null selection. No connection or dynamics were assessed.
+
+[The forearm intervention](ak70-encoder-shorter-link.md) compares four paired
+static IK attempts after a 20 mm geometry change. Candidate dynamic labels
+remain null until commissioning and motion are assessed.

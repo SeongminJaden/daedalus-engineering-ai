@@ -2599,3 +2599,7 @@ finds invalid UV references in a local OBJ export. This is not a GRENETA issue r
 
 The [local index repair](workcell-label-roll-texture-motion.md#local-obj-index-repair)
 checks both textured objects. It is a local exporter control, not a service issue.
+
+The [diffuse-pixel control](workcell-label-roll-texture-motion.md#local-obj-diffuse-pixel-control)
+measures local UV addressing errors and their correction. No service output
+or detector performance was measured.

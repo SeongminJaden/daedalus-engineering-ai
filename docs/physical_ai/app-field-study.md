@@ -2899,3 +2899,6 @@ is a format baseline only. No APP conversion was run.
 
 The [local index repair](workcell-label-roll-texture-motion.md#local-obj-index-repair)
 provides a two-object UV reference for a future authorized APP comparison.
+
+The [local diffuse-pixel control](workcell-label-roll-texture-motion.md#local-obj-diffuse-pixel-control)
+provides an offline sampling reference. No APP run was performed.

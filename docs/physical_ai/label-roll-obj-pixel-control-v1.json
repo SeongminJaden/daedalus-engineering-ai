@@ -1,0 +1,42 @@
+{
+  "schema": "daedalus.label_roll_obj_pixel_control.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "original_obj_sha256": "f8006364eeb7dada889f0202126dbba3e462ce3dbd78d8fee768ff93838981b0",
+  "corrected_obj_sha256": "59c9c6cbba52903436ddf8ff0c76d1310a880829f0e6af7e5f5d4b49a4124dd4",
+  "samples_per_face": 3,
+  "objects": {
+    "label-roll-spool": {
+      "original": {
+        "faces": 5120,
+        "invalid_faces": 4,
+        "sampled_points": 15348,
+        "changed_samples": 530,
+        "max_channel_error": 210
+      },
+      "corrected": {
+        "faces": 5120,
+        "invalid_faces": 0,
+        "sampled_points": 15360,
+        "changed_samples": 0,
+        "max_channel_error": 0
+      }
+    },
+    "tag17": {
+      "original": {
+        "faces": 2,
+        "invalid_faces": 2,
+        "sampled_points": 0,
+        "changed_samples": 0,
+        "max_channel_error": null
+      },
+      "corrected": {
+        "faces": 2,
+        "invalid_faces": 0,
+        "sampled_points": 6,
+        "changed_samples": 0,
+        "max_channel_error": 0
+      }
+    }
+  },
+  "scope": "Local nearest-texel diffuse samples at three barycentric points per valid face. UVs clamp to the image, with bottom-left origin. Invalid faces are excluded from pixel comparisons. This is not a rendered image, detector evaluation or service result."
+}
