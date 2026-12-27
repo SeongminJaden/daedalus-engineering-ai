@@ -3548,3 +3548,5 @@ intervals do not bound the changed-plant simulations.
 [Gravity attribution](docs/physical_ai/grating-gravity-attribution.md) identifies a stationary stress violation at both loaded grating endpoints. Retiming alone cannot remove it at the same posture.
 
 [Grating posture alternatives](docs/physical_ai/grating-posture-choice.md) test eight seeded IK solutions. None passes the stationary stress cap; other postures remain open.
+
+[Grating section redesign](docs/physical_ai/grating-deep-section.md) meets the sampled stress cap with a deeper section but exceeds the holding-torque cap.

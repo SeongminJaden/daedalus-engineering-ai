@@ -24144,3 +24144,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Posture alternatives](grating-posture-choice.md) reach the target in eight seeded solutions. All fail stationary stress; no transition ran.
 - [Clearance duration bounds](web-motion-evidence-packet.md#duration-above-the-clearance-change-cap) add guaranteed and possible exceedance time to the synthetic WEB and APP review. The frozen control gives about 0.315–0.748 s per pin.
 - Both official guides were reviewed. WEB session remains expired, organizer search showed no matching reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Deeper grating section and bushing support
+
+- [Section redesign](grating-deep-section.md) reduces stationary stress to 84.886 kPa but exceeds the torque cap at 3.7163 N·m. The 10 mm taller installation envelope is hypothetical. No motion ran.
+- [Bushing support](workcell-bushing-support.md) distinguishes four local seating controls. The lateral shift leaves 68.524% projected support. No service return was evaluated.
+- Both guides were reviewed. WEB session remains expired, organizer search showed no matching reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

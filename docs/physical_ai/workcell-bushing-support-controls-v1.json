@@ -1,0 +1,114 @@
+{
+  "schema": "daedalus.workcell_bushing_support_controls.v1",
+  "synthetic": true,
+  "cases": {
+    "identity": {
+      "schema": "daedalus.workcell_bushing_support.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "nodes": [
+        "bushing-0-0",
+        "bin-0"
+      ],
+      "tolerance_mm": 0.01,
+      "source": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "supported_fraction": 0.9999999999999959
+      },
+      "candidate": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "supported_fraction": 0.9999999999999959
+      },
+      "supported_fraction_change": 0.0,
+      "service_provenance_verified": false,
+      "scope": "Horizontal downward bottom faces clipped to a static box top. No contact pressure, fastening, friction or dynamic stability is established."
+    },
+    "floating": {
+      "schema": "daedalus.workcell_bushing_support.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "c0dfb1635b3d025f33c5e9523506112cf4c5d5629b86cde0f4a94acb1909611f",
+      "nodes": [
+        "bushing-0-0",
+        "bin-0"
+      ],
+      "tolerance_mm": 0.01,
+      "source": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "supported_fraction": 0.9999999999999959
+      },
+      "candidate": {
+        "signed_gap_mm": 0.49999999999994493,
+        "state": "floating",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "supported_fraction": 0.0
+      },
+      "supported_fraction_change": -0.9999999999999959,
+      "service_provenance_verified": false,
+      "scope": "Horizontal downward bottom faces clipped to a static box top. No contact pressure, fastening, friction or dynamic stability is established."
+    },
+    "penetrating": {
+      "schema": "daedalus.workcell_bushing_support.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "081603b4c7e60504b4b5975f10daff7fe91d204eb6edbbb2a5d1c7c863750a60",
+      "nodes": [
+        "bushing-0-0",
+        "bin-0"
+      ],
+      "tolerance_mm": 0.01,
+      "source": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "supported_fraction": 0.9999999999999959
+      },
+      "candidate": {
+        "signed_gap_mm": -0.49999999999994493,
+        "state": "penetrating",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "supported_fraction": 0.0
+      },
+      "supported_fraction_change": -0.9999999999999959,
+      "service_provenance_verified": false,
+      "scope": "Horizontal downward bottom faces clipped to a static box top. No contact pressure, fastening, friction or dynamic stability is established."
+    },
+    "edge": {
+      "schema": "daedalus.workcell_bushing_support.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+      "nodes": [
+        "bushing-0-0",
+        "bin-0"
+      ],
+      "tolerance_mm": 0.01,
+      "source": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "supported_fraction": 0.9999999999999959
+      },
+      "candidate": {
+        "signed_gap_mm": 0.0,
+        "state": "partial_seat",
+        "bottom_area_mm2": 1743.5402197663627,
+        "footprint_overlap_mm2": 1194.747220319859,
+        "supported_fraction": 0.6852421336629431
+      },
+      "supported_fraction_change": -0.3147578663370528,
+      "service_provenance_verified": false,
+      "scope": "Horizontal downward bottom faces clipped to a static box top. No contact pressure, fastening, friction or dynamic stability is established."
+    }
+  }
+}

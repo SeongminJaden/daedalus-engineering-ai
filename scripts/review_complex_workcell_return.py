@@ -14,7 +14,7 @@ from scripts.compare_complex_bushing_materials import compare as compare_materia
 from scripts.compare_complex_pbr_factors import compare as compare_pbr
 
 
-def review(name, blob, include_colors=False, include_materials=False):
+def review(name, blob, include_colors=False, include_materials=False, include_support=False):
     raw = source_bytes(name)
     if len(blob) > 256 * 1024 * 1024:
         raise ValueError("GLB exceeds local size limit")
@@ -45,6 +45,11 @@ def review(name, blob, include_colors=False, include_materials=False):
                 scope="Source-relative local topology, sampled pin ellipse and sparse camera "
                       "checks. Surface fingerprints change under remeshing. No continuous "
                       "contact, rendering, codec identity or service provenance is certified.")
+    if include_support:
+        from scripts.screen_workcell_bushing_support import SOURCE, compare as support_compare
+        if name != SOURCE:
+            raise ValueError("Support screen requires its registered source")
+        result["bushing_support"] = support_compare(blob)
     if include_colors:
         try:
             color = colors(name, blob)
@@ -91,10 +96,11 @@ if __name__ == "__main__":
     parser.add_argument("--control", action="store_true")
     parser.add_argument("--colors", action="store_true")
     parser.add_argument("--materials", action="store_true")
+    parser.add_argument("--support", action="store_true")
     args = parser.parse_args()
     if (args.control and (args.source or args.candidate)) or (not args.control and not (args.source and args.candidate)):
         parser.error("Provide source and candidate, or --control")
-    if args.control and (args.colors or args.materials):
+    if args.control and (args.colors or args.materials or args.support):
         parser.error("Optional reviews require a supplied GLB")
-    print(json.dumps(control() if args.control else review(args.source, args.candidate.read_bytes(), args.colors, args.materials),
+    print(json.dumps(control() if args.control else review(args.source, args.candidate.read_bytes(), args.colors, args.materials, args.support),
                      indent=2, allow_nan=False))
