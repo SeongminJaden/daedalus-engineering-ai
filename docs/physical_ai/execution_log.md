@@ -23999,3 +23999,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Upper-wall relay](upper-wall-relay.md) reproduces commissioning and passes at 3.588634 N·m and 89.255554 kPa. Discrete coverage reaches 10/12; both upper yaw cases remain unknown.
 - [WEB issue drafts](web-bushing-issue-draft.md) now isolate a selected mechanism when synthetic clearance and material faults coexist. No service defect is established.
 - Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Upper-wall yaw indicator and compact WEB isolation
+
+- [Upper-wall yaw indicator](upper-wall-yaw-indicator.md) passes at 91.615151 kPa and 3.560545 N·m. Discrete coverage reaches 11/12; the upper yaw relay remains unknown.
+- [Compact WEB isolation](web-bushing-isolation.md) preserves the selected static bushing and mapped texture in a synthetic dual-fault control. Scene-level behavior is excluded.
+- Guide and organizer search reviewed. WEB session expired; no actionable reply was found. The official APP requirements were rechecked, and host approval remains unverified. No upload, debit, cloud action or APP run occurred.

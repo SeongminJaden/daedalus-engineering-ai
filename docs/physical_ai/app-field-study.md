@@ -2720,3 +2720,13 @@ device eligibility or APP execution.
 [Tilt margin](workcell-tilt-margin.md) brackets a local clearance transition and records APP input estimates. No service output was evaluated.
 
 [Combined bushing screen](workcell-bushing-acceptance.md) combines local geometry and material evidence. No service output was evaluated.
+
+## Official requirements recheck, 27 December 2026 KST
+
+The [download page](https://greneta.ai/download) still requires host approval
+and lists Ubuntu 24.04, 64 GB minimum RAM, 16 GB GPU memory, driver 570.26 or
+later and 1 TB workspace. Its recommended profile and detailed ideal table
+differ, so use the stated minimums for screening and confirm the chosen host
+with GRENETA. The page says sign out before switching PCs. Quitting deletes
+unfinished jobs and returns the license. No host approval or cloud
+authorization was verified in this review. No installation or launch occurred.

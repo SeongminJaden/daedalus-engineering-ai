@@ -27,3 +27,5 @@ texture fault. Use `--control both --mechanism bore_clearance` or
 For a declared return, `--mechanism` selects an observed witness; a missing
 mechanism yields no draft. Multiple local findings do not prove independent
 service causes. Verify each against the actual receipt before reporting.
+
+[Compact bushing isolation](web-bushing-isolation.md) preserves a single static leaf for local clearance and material review. The dual-fault control is synthetic.

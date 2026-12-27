@@ -21,3 +21,5 @@ Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m projects.manipulator.embodiment_upper_wall_relay`.
 Rebuild the coverage with
 `env -u PYTHONPATH .venv/bin/python -m projects.manipulator.embodiment_upper_relay_coverage`.
+
+[Upper-wall yaw indicator](upper-wall-yaw-indicator.md) adds the eleventh discrete case. The upper yaw relay remains unobserved.

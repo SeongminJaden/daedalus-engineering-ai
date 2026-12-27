@@ -3500,3 +3500,5 @@ intervals do not bound the changed-plant simulations.
 [Upper-wall indicator](docs/physical_ai/upper-wall-indicator.md) extends discrete coverage to 9/12 cases. [Local WEB issue drafts](docs/physical_ai/web-bushing-issue-draft.md) require verified service receipts before reporting.
 
 [Upper-wall relay](docs/physical_ai/upper-wall-relay.md) extends discrete coverage to 10/12 cases.
+
+[Upper-wall yaw indicator](docs/physical_ai/upper-wall-yaw-indicator.md) extends discrete coverage to 11/12 cases.

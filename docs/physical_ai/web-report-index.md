@@ -2405,3 +2405,5 @@ result is established.
 [Combined bushing screen](workcell-bushing-acceptance.md) combines local geometry and material evidence. No service output was evaluated.
 
 [Local WEB issue drafts](web-bushing-issue-draft.md) separate supported findings and require a declared hash-bound receipt. No service issue was submitted.
+
+[Compact bushing isolation](web-bushing-isolation.md) preserves a single static leaf for local clearance and material review. The dual-fault control is synthetic.

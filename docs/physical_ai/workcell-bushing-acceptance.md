@@ -26,3 +26,5 @@ For an authorized local result use
 `-m scripts.review_workcell_bushing_acceptance RETURNED_FILE.glb`.
 
 [Local WEB issue drafts](web-bushing-issue-draft.md) separate supported findings and require a declared hash-bound receipt. No service issue was submitted.
+
+[Compact bushing isolation](web-bushing-isolation.md) preserves a single static leaf for local clearance and material review. The dual-fault control is synthetic.

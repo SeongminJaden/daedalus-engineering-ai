@@ -1,0 +1,85 @@
+{
+  "schema": "daedalus.web_bushing_isolation.v1",
+  "node": "bushing-3-8",
+  "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "output_sha256": "3375e8ec3a70222d5eae2ff06dcd1c6d5fea4093e17d14d33d3929180b98a3c4",
+  "isolated_source_sha256": "547b4aa86c39f88f1d8419f3b408db27fb04cca49f1ffc30f7cbc55fe506f535",
+  "isolated_output_sha256": "f8abfb535d912e1620e096a05e74e9cc5fc32a786ecf43ebd956f156c9c5e559",
+  "original_bytes": 4180784,
+  "returned_bytes": 5154196,
+  "isolated_source_bytes": 76412,
+  "isolated_output_bytes": 974216,
+  "source_sections": [
+    {
+      "depth_fraction": -0.2,
+      "status": "measured",
+      "radius_mm": 9.981910336790166,
+      "clearance_um": 1.9103367901677353
+    },
+    {
+      "depth_fraction": 0.0,
+      "status": "measured",
+      "radius_mm": 9.981910336790179,
+      "clearance_um": 1.9103367901798785
+    },
+    {
+      "depth_fraction": 0.2,
+      "status": "measured",
+      "radius_mm": 9.981910336790166,
+      "clearance_um": 1.9103367901677353
+    }
+  ],
+  "output_sections": [
+    {
+      "depth_fraction": -0.2,
+      "status": "measured",
+      "radius_mm": 9.9789250342654,
+      "clearance_um": -1.0749657346001418
+    },
+    {
+      "depth_fraction": 0.0,
+      "status": "measured",
+      "radius_mm": 9.9789250342654,
+      "clearance_um": -1.0749657346001418
+    },
+    {
+      "depth_fraction": 0.2,
+      "status": "measured",
+      "radius_mm": 9.9789250342654,
+      "clearance_um": -1.0749657346001418
+    }
+  ],
+  "texture_witness": {
+    "changed_texels": 256,
+    "source_texel_xy": [
+      64,
+      48
+    ],
+    "distance_m": 2.9879121352487993e-06,
+    "normal_dot": 1.0000001192092896,
+    "status": "measured",
+    "absolute_error": [
+      0.8627450980392157,
+      0.0,
+      0.0
+    ],
+    "changed_channels": [
+      true,
+      false,
+      false
+    ]
+  },
+  "service_provenance_verified": false,
+  "scope": "Static named leaf only. Scene context and animation are excluded.",
+  "synthetic": true,
+  "receipt": {
+    "schema": "daedalus.workcell_bushing_receipt.v1",
+    "track": "WEB",
+    "status": "completed",
+    "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+    "output_sha256": "3375e8ec3a70222d5eae2ff06dcd1c6d5fea4093e17d14d33d3929180b98a3c4",
+    "settings_sha256": "7837e61899e35736a86a96d28d337e1581b40985c4cea38f7f95dde16edcc82b",
+    "run_id": "synthetic-dual-fault",
+    "build": "synthetic control"
+  }
+}
