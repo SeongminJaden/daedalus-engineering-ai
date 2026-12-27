@@ -24642,3 +24642,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [TCP feedback](tcp-scale-feedback.md) compares three matched 64-tick simulations. Clean and calibrated feedback pass nine gates at 0.449 mm. Uncorrected distortion fails tracking and torque at 3.575 mm and 3.710631 N·m. All 192 observations are retained.
 - [Named connectivity](workcell-label-roll-texture-motion.md#named-surface-connectivity) welds UV seam vertices before counting components. A synthetic cut splits the spool into two components with 128 boundary edges.
 - Twelve focused tests pass and both reports replay byte-identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.
+
+## 2026-12-28 KST — Drive and calibration selection
+
+- [Paired drive study](tcp-scale-drive-pair.md) compares AK70 and AK80 with uncorrected and calibrated feedback. Only calibrated AK70 passes all nine gates, at 3.698814 N·m against 3.700 N·m. Calibrated AK80 tracks but exceeds torque at 3.706562 N·m.
+- Two AK70 traces are reused and two AK80 traces are newly simulated. The retrospective fixed-order budget replay finds the joint choice at four 64-tick slots. No choice passes at two slots. The reused fixture is not an independent holdout.
+- [Extended track comparison](workcell-label-roll-texture-motion.md#extended-matched-track-comparison) adds jaw separation and connectivity to matched declared WEB and APP evidence. Synthetic controls test a shifted jaw and missing cloud evidence.
+- Seven focused tests pass and the paired report replays byte-identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.

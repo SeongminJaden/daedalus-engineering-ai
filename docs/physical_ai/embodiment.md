@@ -6975,3 +6975,7 @@ with the archived clean replay using simulated joint feedback.
 [Closed-loop TCP scale feedback](tcp-scale-feedback.md) evaluates a sealed
 calibration at every controller tick on the same achieved AK70 release.
 The uncorrected distortion fails tracking and torque limits.
+
+[Drive and calibration selection](tcp-scale-drive-pair.md) compares
+design-only, calibration-only and joint choices under a fixed-order trial
+budget. The joint choice first passes at four reserved slots.

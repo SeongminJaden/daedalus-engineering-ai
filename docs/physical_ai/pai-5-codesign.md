@@ -2206,3 +2206,8 @@ motion gates from the achieved 100 g release. The torque reserve is
 [Closed-loop TCP scale feedback](tcp-scale-feedback.md) compares three
 matched simulated feedback modes. The calibrated mode passes nine gates
 with a narrow torque reserve.
+
+[Drive and calibration selection](tcp-scale-drive-pair.md) compares both
+drives and feedback treatments under the same nine gates. Only the joint
+AK70 calibrated choice passes. The fixed-order budget replay requires four
+slots to reach that choice.

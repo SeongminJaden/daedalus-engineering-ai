@@ -3819,3 +3819,7 @@ remains a separate control and continuous sensor robustness is unmeasured.
 [Closed-loop TCP scale feedback](tcp-scale-feedback.md) records matched
 clean, distorted and calibrated traces with 192 observation samples.
 The fixture and controller are shared across the three modes.
+
+[Drive and calibration selection](tcp-scale-drive-pair.md) links two reused
+AK70 traces and two AK80 simulations. The record retains failed outcomes and
+a retrospective fixed-order budget replay.

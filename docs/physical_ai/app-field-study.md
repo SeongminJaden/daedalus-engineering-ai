@@ -2854,3 +2854,7 @@ No APP return or runtime cost was measured.
 [Named surface connectivity](workcell-label-roll-texture-motion.md#named-surface-connectivity)
 is available for a declared APP return with closed cloud evidence.
 No APP run or runtime measurement was performed.
+
+[Extended matched track comparison](workcell-label-roll-texture-motion.md#extended-matched-track-comparison)
+adds local jaw separation and connectivity to the declared WEB and APP
+comparison. Closed cloud evidence remains required.

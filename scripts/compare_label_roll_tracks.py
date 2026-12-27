@@ -14,16 +14,25 @@ def summary(review):
             ("consistent_distances", "shared_scale_change", "local_or_nonuniform_change")):
         return None
     visible_ids = {i for rows in mip["views"].values() for row in rows for i in row["attenuated_probe_ids"]}
-    return dict(changed_rgb_probes=texture["changed_rgb"], mean_absolute_rgb_error=texture["mean_absolute_rgb_error"],
+    result = dict(changed_rgb_probes=texture["changed_rgb"], mean_absolute_rgb_error=texture["mean_absolute_rgb_error"],
                 max_root_motion_error_mm=max(r["max_error_mm"] for r in motion["tracks"].values()),
                 attenuated_source_visible_probe_ids=sorted(visible_ids),
                 rest_distance_status=scale["status"], median_rest_scale=scale["median_scale"],
                 max_scale_residual=scale["max_relative_residual"])
+    if "jaw_clearance" in review or "connectivity" in review:
+        jaw, topology = review.get("jaw_clearance"), review.get("connectivity")
+        if not jaw or not topology or jaw["status"] != "compared" or topology["status"] != "compared":
+            return None
+        result.update(min_jaw_gap_mm=min(r["min_x_gap_mm"] for r in jaw["candidate"].values()),
+                      lost_jaw_separation=jaw["lost_separation"],
+                      component_counts={n: r["components"] for n, r in topology["candidate"].items()},
+                      boundary_counts={n: r["boundary_edges"] for n, r in topology["candidate"].items()})
+    return result
 
 
-def compare(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of):
+def compare(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of, extended=False):
     result = pair(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of,
-                  mips=True, scale=True)
+                  mips=True, scale=True, jaw_clearance=extended, connectivity=extended)
     output = dict(schema="daedalus.label_roll_track_comparison.v1", status="review_required",
                   evidence_authenticity_verified=False, spending_authorized=False,
                   scope="Matched declared settings and source. Static texture, sampled source-visible cues, "
@@ -33,12 +42,19 @@ def compare(web_receipt, web_candidate, app_receipt, app_candidate, bundle, clou
     web, app = summary(result["web"]), summary(result["app"])
     if web is None or app is None:
         return dict(output, blockers=["incomplete_local_measurement"], web=web, app=app)
-    return dict(output, status="declared_comparison", web=web, app=app,
+    result = dict(output, status="declared_comparison", web=web, app=app,
                 run_ids={track: result[track]["run_id"] for track in ("web", "app")},
                 settings_sha256=result["web"]["settings_sha256"],
                 app_minus_web=dict(mean_absolute_rgb_error=app["mean_absolute_rgb_error"]-web["mean_absolute_rgb_error"],
                                    max_root_motion_error_mm=app["max_root_motion_error_mm"]-web["max_root_motion_error_mm"],
                                    median_rest_scale=app["median_rest_scale"]-web["median_rest_scale"]))
+    if extended:
+        result["scope"] += " Includes conservative jaw X separation and welded rest-surface connectivity."
+        result["app_minus_web"].update(
+            min_jaw_gap_mm=app["min_jaw_gap_mm"]-web["min_jaw_gap_mm"],
+            component_counts={n: app["component_counts"][n]-web["component_counts"][n] for n in web["component_counts"]},
+            boundary_counts={n: app["boundary_counts"][n]-web["boundary_counts"][n] for n in web["boundary_counts"]})
+    return result
 
 
 if __name__ == "__main__":
@@ -46,10 +62,11 @@ if __name__ == "__main__":
     for name in ("web-receipt", "web-glb", "app-receipt", "app-glb", "app-bundle", "cloud-receipt"):
         p.add_argument("--"+name, required=True, type=Path)
     p.add_argument("--plan-as-of", required=True)
+    p.add_argument("--extended", action="store_true", help="Include jaw separation and surface connectivity")
     a = p.parse_args()
     if any(p.stat().st_size > MAX_BYTES for p in (a.web_glb, a.app_glb)):
         p.error("Candidate exceeds local size limit")
     result = compare(json.loads(a.web_receipt.read_text()), a.web_glb.read_bytes(),
                      json.loads(a.app_receipt.read_text()), a.app_glb.read_bytes(),
-                     json.loads(a.app_bundle.read_text()), a.cloud_receipt.read_bytes(), a.plan_as_of)
+                     json.loads(a.app_bundle.read_text()), a.cloud_receipt.read_bytes(), a.plan_as_of, a.extended)
     print(json.dumps(result, indent=2, allow_nan=False))

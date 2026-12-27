@@ -2559,3 +2559,7 @@ controls only. No service issue was filed.
 [Named surface connectivity](workcell-label-roll-texture-motion.md#named-surface-connectivity)
 compares welded components and boundary edges on synthetic controls.
 No service issue was filed.
+
+[Extended matched track comparison](workcell-label-roll-texture-motion.md#extended-matched-track-comparison)
+retains separate jaw and connectivity measurements for declared WEB and APP
+returns. Only synthetic controls were evaluated.

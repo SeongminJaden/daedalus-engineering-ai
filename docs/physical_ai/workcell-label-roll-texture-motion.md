@@ -206,3 +206,20 @@ python -m scripts.review_label_roll_connectivity --controls
 python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb --connectivity
 python -m pytest -q tests/test_label_roll_connectivity.py
 ```
+
+## Extended matched track comparison
+
+The [paired reviewer](../../scripts/compare_label_roll_tracks.py) accepts
+`--extended` to compare jaw separation and welded component and boundary
+counts alongside the existing texture, motion and scale measurements.
+The WEB and APP results retain their own evidence. Missing cloud evidence or
+incomplete local measurements block the comparison. A synthetic shifted jaw
+produces a separation difference without a connectivity change.
+
+```sh
+python -m scripts.compare_label_roll_tracks --web-receipt /path/web.json --web-glb /path/web.glb --app-receipt /path/app.json --app-glb /path/app.glb --app-bundle /path/bundle.json --cloud-receipt /path/cloud.json --plan-as-of "<verified ISO timestamp>" --extended
+python -m pytest -q tests/test_compare_label_roll_tracks.py
+```
+
+The comparison uses declared receipts. No live service provenance or APP
+runtime was verified.

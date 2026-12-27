@@ -3734,3 +3734,7 @@ distorted sensor feedback and hardware performance remain unmeasured.
 compares clean, distorted and calibrated observations at every controller
 tick. Calibration restores the passing simulated AK70 movement under the
 declared noiseless distortion.
+
+[Drive and calibration selection](docs/physical_ai/tcp-scale-drive-pair.md)
+compares the two drives under matched feedback modes. Only AK70 with
+calibration passes all gates on the reused synthetic task.

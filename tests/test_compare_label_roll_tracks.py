@@ -40,3 +40,21 @@ def test_missing_cloud_evidence_never_compares():
     result = study.compare(*args)
     assert result["status"] == "review_required" and result["blockers"]
     assert "app_minus_web" not in result
+
+
+def test_extended_comparison_preserves_jaw_witness():
+    from tests.test_label_roll_jaw_clearance import shifted_jaw
+
+    result = study.compare(*evidence(build(), shifted_jaw()), extended=True)
+    assert result["status"] == "declared_comparison"
+    assert result["web"]["lost_jaw_separation"] == []
+    assert result["app"]["lost_jaw_separation"] == ["label-roll-jaw-right"]
+    assert result["app_minus_web"]["min_jaw_gap_mm"] < -59
+    assert all(v == 0 for v in result["app_minus_web"]["component_counts"].values())
+
+
+def test_extended_missing_cloud_blocks_comparison():
+    args = list(evidence(build(), build()))
+    args[5] = None
+    result = study.compare(*args, extended=True)
+    assert result["status"] == "review_required" and "app_minus_web" not in result
