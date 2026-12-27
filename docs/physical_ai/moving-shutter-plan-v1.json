@@ -1,0 +1,28 @@
+{
+  "schema": "daedalus.moving_shutter_plan.v1",
+  "source_sha256": "62894d06fbd597013ec5183a77bbb3e041946c18a24985f37326af93f5b6c429",
+  "bytes": 3346916,
+  "fixed_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "omission_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "historical_exact_jobs": [],
+  "archived_scene_check": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "live_jobs_verified": false,
+  "quote_verified": false,
+  "submission_authorized": false,
+  "required_checks": [
+    "live job list and relevant fixes",
+    "quote and balance",
+    "manual confirmation"
+  ],
+  "scope": "Offline input screening only. Historical absence does not establish live novelty."
+}

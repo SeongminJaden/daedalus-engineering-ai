@@ -1,0 +1,117 @@
+{
+  "schema": "daedalus.moving_shutter.v1",
+  "source_sha256": "62894d06fbd597013ec5183a77bbb3e041946c18a24985f37326af93f5b6c429",
+  "fixed_sha256": "17d4733ffd788c7cbc4a7677662ae47838bf0869e2f4d986ee6810cd3e16e228",
+  "omission_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "target": "pin-00-0",
+  "times_s": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "rows": [
+    {
+      "time_s": 0.0,
+      "view": "original",
+      "target_miss": 4,
+      "baseline_visible": 0,
+      "baseline_occluded": 21,
+      "moving_occluded": 21,
+      "fixed_occluded": 21,
+      "new_occlusion": 0
+    },
+    {
+      "time_s": 0.0,
+      "view": "elevated",
+      "target_miss": 0,
+      "baseline_visible": 0,
+      "baseline_occluded": 25,
+      "moving_occluded": 25,
+      "fixed_occluded": 25,
+      "new_occlusion": 0
+    },
+    {
+      "time_s": 0.25,
+      "view": "original",
+      "target_miss": 4,
+      "baseline_visible": 21,
+      "baseline_occluded": 0,
+      "moving_occluded": 0,
+      "fixed_occluded": 0,
+      "new_occlusion": 0
+    },
+    {
+      "time_s": 0.25,
+      "view": "elevated",
+      "target_miss": 0,
+      "baseline_visible": 25,
+      "baseline_occluded": 0,
+      "moving_occluded": 0,
+      "fixed_occluded": 25,
+      "new_occlusion": 0
+    },
+    {
+      "time_s": 0.5,
+      "view": "original",
+      "target_miss": 4,
+      "baseline_visible": 21,
+      "baseline_occluded": 0,
+      "moving_occluded": 0,
+      "fixed_occluded": 0,
+      "new_occlusion": 0
+    },
+    {
+      "time_s": 0.5,
+      "view": "elevated",
+      "target_miss": 0,
+      "baseline_visible": 25,
+      "baseline_occluded": 0,
+      "moving_occluded": 25,
+      "fixed_occluded": 25,
+      "new_occlusion": 25
+    },
+    {
+      "time_s": 0.75,
+      "view": "original",
+      "target_miss": 4,
+      "baseline_visible": 0,
+      "baseline_occluded": 21,
+      "moving_occluded": 21,
+      "fixed_occluded": 21,
+      "new_occlusion": 0
+    },
+    {
+      "time_s": 0.75,
+      "view": "elevated",
+      "target_miss": 0,
+      "baseline_visible": 0,
+      "baseline_occluded": 25,
+      "moving_occluded": 25,
+      "fixed_occluded": 25,
+      "new_occlusion": 0
+    },
+    {
+      "time_s": 1.0,
+      "view": "original",
+      "target_miss": 4,
+      "baseline_visible": 0,
+      "baseline_occluded": 21,
+      "moving_occluded": 21,
+      "fixed_occluded": 21,
+      "new_occlusion": 0
+    },
+    {
+      "time_s": 1.0,
+      "view": "elevated",
+      "target_miss": 0,
+      "baseline_visible": 0,
+      "baseline_occluded": 25,
+      "moving_occluded": 25,
+      "fixed_occluded": 25,
+      "new_occlusion": 0
+    }
+  ],
+  "scope": "Synthetic moving shutter and fixed/omitted controls. Sparse source-projected rays only; no physical clearance, rendered detection or service result."
+}

@@ -6693,3 +6693,7 @@ commissioning of the changed sections remains unassessed.
 ### Indicator-to-relay return
 
 [The return trial](indicator-return-trial.md) retains the failed 250 ms transition and achieved-state mismatch.
+
+### One-second return
+
+[The retimed trial](indicator-return-one-second.md) passes tracking and torque limits while exceeding the scenario stress cap.

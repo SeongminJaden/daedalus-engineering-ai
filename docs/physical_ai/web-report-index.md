@@ -2350,3 +2350,7 @@ obtained and no category grants automatic approval.
 ### Packed animation accessors
 
 [The local reader check](packed-workcell-animation.md) finds unchanged keyframes and sampled translations. Service playback remains unverified.
+
+### Moving shutter control
+
+[The local fixture](moving-shutter.md) measures time-specific camera occlusion. No service result is established.
