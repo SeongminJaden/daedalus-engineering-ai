@@ -6791,3 +6791,5 @@ commissioning of the changed sections remains unassessed.
 [Continuous micrometer route selection](micrometer-chain-choice.md) distinguishes conditional strip feasibility from full-route feasibility under four limit sets. No new simulation was run.
 
 [Frozen fixture transfer](micrometer-frozen-transfer.md) scores approach-only design choices against an archived inclined-strip fixture. One tight limit fails and another produces an abstention.
+
+[Grating-holder transfer](grating-holder-transfer.md) admits a new fixture corner but withholds both motions on the load forecast. Target feasibility remains unassessed.

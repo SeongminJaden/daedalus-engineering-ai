@@ -13,7 +13,8 @@ def bundle():
         session["host_id"] = host["host_id"]
         session["plan"]["evidence"] = dict.fromkeys(EVIDENCE, True)
         session["plan"].update(quote_host_id=host["host_id"], quote_provider=host["provider"],
-                               quote_storage_id=session["storage_id"], quote_reference="synthetic-quote")
+                               quote_storage_id=session["storage_id"], quote_reference="synthetic-quote",
+                               quote_max_usd="8")
     return dict(schema="daedalus.app_cloud_bundle.v1", hosts=[host], schedule=plan)
 
 
@@ -39,3 +40,15 @@ def test_missing_host_and_wrong_provider_block():
     b["schedule"]["sessions"][1]["plan"]["quote_provider"] = "aws"
     result = review(b, NOW)
     assert {"a:unknown_host", "b:quote_binding_unverified"} <= set(result["blockers"])
+
+
+def test_quoted_ceilings_fit_global_budget_even_when_estimates_fit():
+    b = bundle()
+    b["schedule"]["budget_usd"] = "15"
+    result = review(b, NOW)
+    assert result["total_usd"] == "14.26" and result["quoted_max_total_usd"] == "16"
+    assert "quoted_schedule_budget_exceeded" in result["blockers"]
+    b["schedule"]["sessions"][0]["plan"].pop("quote_max_usd")
+    result = review(b, NOW)
+    assert result["quoted_max_total_usd"] is None
+    assert "a:quote_limit_unverified" in result["blockers"]

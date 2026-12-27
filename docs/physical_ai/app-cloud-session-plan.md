@@ -56,3 +56,13 @@ the run and host. This tool never stops resources or authenticates receipts.
 .venv/bin/python -m scripts.check_app_session_receipt PRIVATE_RECEIPT.json
 .venv/bin/python -m pytest -q tests/test_check_app_session_receipt.py
 ```
+
+## Quote ceilings before manual review
+
+The single-host and multi-session bundle screens require a declared
+`quote_max_usd` for each session. It must cover the estimated full cost,
+including contingency, and fit the session budget. The sum of quoted ceilings
+must also fit the schedule budget. For example, two USD 8 ceilings exceed a
+USD 15 schedule budget even when the estimated total is USD 14.26.
+A missing quote blocks review. These checks never verify a live quote or
+authorize spending.

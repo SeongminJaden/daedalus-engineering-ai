@@ -29,6 +29,24 @@ def timestamp(value):
     return t
 
 
+def quote_bounds(plan, estimate):
+    """Check a declared live quote ceiling against the estimate and session budget."""
+    try:
+        quote = amount(plan.get("quote_max_usd"))
+        budget = amount(plan.get("budget_usd"))
+        if estimate is None:
+            return None, ["quote_estimate_unknown"]
+        cost = amount(estimate["total_with_tax_and_contingency_usd"])
+    except (KeyError, TypeError, ValueError):
+        return None, ["quote_limit_unverified"]
+    blockers = []
+    if quote < cost:
+        blockers.append("quote_below_estimate")
+    if quote > budget:
+        blockers.append("quote_exceeds_session_budget")
+    return quote, blockers
+
+
 def screen(plan, now, max_minutes=120):
     """Return a planning estimate and blockers, never spending authorization."""
     if plan.get("schema") != "daedalus.app_cloud_session_plan.v1":

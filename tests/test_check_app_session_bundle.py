@@ -22,7 +22,8 @@ def fixture():
     path = Path(__file__).resolve().parents[1] / "docs/physical_ai/app-cloud-session-example-v1.json"
     plan = json.loads(path.read_text())
     plan.update(evidence=dict.fromkeys(EVIDENCE, True), quote_host_id="synthetic-host",
-                quote_provider="azure", quote_storage_id="synthetic-disk", quote_reference="synthetic:quote")
+                quote_provider="azure", quote_storage_id="synthetic-disk", quote_reference="synthetic:quote",
+                quote_max_usd="8")
     return dict(schema="daedalus.app_session_bundle.v1", host=host, plan=plan, storage_id="synthetic-disk")
 
 
@@ -48,3 +49,13 @@ def test_unknown_host_approval_and_quote_expiry_block():
     blockers = screen(record, NOW)["blockers"]
     assert "host:unverified:host_approval" in blockers
     assert "quote_expires_during_session" in blockers
+
+
+def test_quote_ceiling_must_cover_estimate_and_fit_budget():
+    record = fixture()
+    del record["plan"]["quote_max_usd"]
+    assert "plan:quote_limit_unverified" in screen(record, NOW)["blockers"]
+    record["plan"]["quote_max_usd"] = "7"
+    assert "plan:quote_below_estimate" in screen(record, NOW)["blockers"]
+    record["plan"]["quote_max_usd"] = "11"
+    assert "plan:quote_exceeds_session_budget" in screen(record, NOW)["blockers"]

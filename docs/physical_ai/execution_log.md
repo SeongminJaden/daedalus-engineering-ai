@@ -24126,3 +24126,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Frozen fixture transfer](micrometer-frozen-transfer.md) seals approach-only design choices before scoring the archived strip. Two limit sets pass, one fails and one abstains. All reuse simulated motions.
 - [Volume display review](beta-volume-report-screen.md#numeric-display-check) checks signed numeric changes against declared precision. Synthetic controls pass. No service display or APP result was verified.
 - Both official tester guides were reviewed. Desktop host approval remains required and unverified. WEB session remains expired; refreshed organizer search showed no matching reply. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Grating-holder forecast and cloud quote ceilings
+
+- [Grating-holder transfer](grating-holder-transfer.md) admits a new corner and withholds both motions on predicted stress and torque. No plant run occurred.
+- [Cloud quote checks](app-cloud-session-plan.md#quote-ceilings-before-manual-review) reject missing, under-estimated and over-budget declared ceilings, including aggregate quote overruns. No cloud action occurred.
+- Both official guides and desktop requirements were reviewed. WEB session remains expired, organizer search showed no matching reply, and APP host approval remains unverified. No upload, debit or APP run occurred.

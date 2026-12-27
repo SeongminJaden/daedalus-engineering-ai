@@ -4,7 +4,7 @@ from datetime import timedelta
 import json
 from pathlib import Path
 
-from scripts.check_app_cloud_session_plan import amount, screen as screen_plan, timestamp
+from scripts.check_app_cloud_session_plan import amount, quote_bounds, screen as screen_plan, timestamp
 from scripts.check_app_host_evidence import screen as screen_host
 
 
@@ -16,6 +16,8 @@ def screen(bundle, as_of):
     h = screen_host(host, as_of)
     p = screen_plan(plan, now)
     blockers = ["host:" + b for b in h["blockers"]] + ["plan:" + b for b in p["blockers"]]
+    _, quote_blockers = quote_bounds(plan, p["estimate"])
+    blockers.extend("plan:" + b for b in quote_blockers)
     if (not host.get("host_id") or plan.get("quote_host_id") != host.get("host_id")
             or not host.get("provider") or plan.get("quote_provider") != host.get("provider")
             or not bundle.get("storage_id") or plan.get("quote_storage_id") != bundle.get("storage_id")
