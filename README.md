@@ -3540,3 +3540,5 @@ intervals do not bound the changed-plant simulations.
 [Micrometer strip transfer](docs/physical_ai/micrometer-strip-transfer.md) passes one independently authored synthetic pad on both designs. Both policies use the same command branch.
 
 [Continuous micrometer route selection](docs/physical_ai/micrometer-chain-choice.md) distinguishes conditional strip feasibility from full-route feasibility under four limit sets. No new simulation was run.
+
+[Frozen fixture transfer](docs/physical_ai/micrometer-frozen-transfer.md) scores approach-only design choices against an archived inclined-strip fixture. One tight limit fails and another produces an abstention.

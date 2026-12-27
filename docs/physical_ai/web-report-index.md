@@ -2427,3 +2427,5 @@ open job 388 surface from the closed job 386 hollow block. Synthetic display
 controls reject a numeric volume for 388 and a missing volume for 386.
 Issue 12 was reported resolved by GRENETA. No fresh service display or
 optimizer rerun has been verified.
+
+The [volume screen](beta-volume-report-screen.md#numeric-display-check) now checks signed closed-mesh change against declared display precision. This is a local control, not a fresh service finding.

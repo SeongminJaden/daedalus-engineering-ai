@@ -42,7 +42,11 @@ def test_closed_volume_requires_numeric_and_consistent_orientation():
     display = dict(job=386, source_sha256=b["meshes"]["source"]["sha256"],
                    returned_sha256=b["meshes"]["returned"]["sha256"],
                    surface_p95_percent=.01, area_change_percent=.01,
-                   volume_change_percent=0.)
+                   volume_change_percent=.01, volume_change_decimals=2)
     assert evaluate(b, display)["display_status"] == "consistent_with_screen"
     assert evaluate(b, dict(display, volume_change_percent=True))["display_status"] == "review_required"
     assert evaluate(b, dict(display, volume_change_percent=None))["display_status"] == "review_required"
+    assert evaluate(b, dict(display, volume_change_percent=0.))["display_status"] == "review_required"
+    assert evaluate(b, dict(display, volume_change_percent=0., volume_change_decimals=1))["display_status"] == "consistent_with_screen"
+    assert evaluate(b, dict(display, volume_change_decimals=None))["display_status"] == "review_required"
+    assert evaluate(b, dict(display, volume_change_decimals=True))["display_status"] == "review_required"

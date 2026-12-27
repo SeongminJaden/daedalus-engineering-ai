@@ -3637,3 +3637,5 @@ commissioning of the changed sections remains unassessed.
 [Micrometer strip transfer](micrometer-strip-transfer.md) passes one independently authored synthetic pad on both designs. Both policies use the same command branch.
 
 [Continuous micrometer route selection](micrometer-chain-choice.md) distinguishes conditional strip feasibility from full-route feasibility under four limit sets. No new simulation was run.
+
+[Frozen fixture transfer](micrometer-frozen-transfer.md) scores approach-only design choices against an archived inclined-strip fixture. One tight limit fails and another produces an abstention.

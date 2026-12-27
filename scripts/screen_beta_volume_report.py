@@ -95,7 +95,15 @@ def evaluate(evidence, display=None):
     if expected == "unavailable":
         valid_volume = volume is None and isinstance(reason, str) and bool(reason.strip())
     elif expected == "numeric":
-        valid_volume = numeric(volume)
+        # The reviewer must declare the displayed precision in percentage points.
+        # Agreement is with our signed-volume estimator, not a service guarantee.
+        decimals = display.get("volume_change_decimals")
+        source, returned = (evidence["meshes"][k]["volume_cm3"] for k in ("source", "returned"))
+        valid_volume = (numeric(volume) and type(decimals) is int and 0 <= decimals <= 6
+                        and numeric(source) and source > 0 and numeric(returned)
+                        and abs(volume - round(volume, decimals)) <= 1e-10
+                        and abs(volume - 100 * (returned - source) / source)
+                        <= 0.5 * 10 ** -decimals + 1e-10)
     else:
         valid_volume = False
     metrics = (numeric(display.get("surface_p95_percent")) and display["surface_p95_percent"] >= 0
@@ -119,7 +127,8 @@ def controls(asset_root=ROOT / "artifacts/beta"):
         valid = dict(display)
         if evidence["expected_volume"] == "numeric":
             a, b = (evidence["meshes"][k]["volume_cm3"] for k in ("source", "returned"))
-            valid.update(volume_change_percent=100*(b-a)/a, volume_unavailable_reason=None)
+            valid.update(volume_change_percent=round(100*(b-a)/a, 6),
+                         volume_change_decimals=6, volume_unavailable_reason=None)
         invalid = dict(valid, volume_change_percent=1. if job == 388 else None,
                        volume_unavailable_reason=None)
         results[str(job)] = dict(evidence=evidence, synthetic_consistent=evaluate(evidence, valid)["display_status"],

@@ -26,3 +26,14 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_beta
 The source and return GLBs must be present in the authorized local
 `artifacts/beta` archive. Use `--asset-root` for another archive with the
 same directory layout. The meshes are not included with this study.
+
+## Numeric display check
+
+For a closed pair, the manual display must include
+`volume_change_decimals` as an integer from 0 to 6. The screen compares the
+signed percentage change against the local mesh-volume estimate within half
+a displayed unit. A mismatch requires review of the service estimator and
+rounding convention. It does not establish a service defect. A displayed
+zero can be consistent at one decimal place and inconsistent at two.
+The check is also a local control for a future authorized APP report review.
+It does not establish that APP uses the same report estimator.

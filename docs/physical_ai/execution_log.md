@@ -24120,3 +24120,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Route selection](micrometer-chain-choice.md) compares four limit sets using archived synthetic traces. At 91.5 kPa, conditional strip selection chooses 3.59 mm while the full isotropic route requires 3.61 mm. The combined route abstains at the high datum. No new simulation occurred.
 - WEB session remains expired. Refreshed organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Frozen fixture selection and numeric volume review
+
+- [Frozen fixture transfer](micrometer-frozen-transfer.md) seals approach-only design choices before scoring the archived strip. Two limit sets pass, one fails and one abstains. All reuse simulated motions.
+- [Volume display review](beta-volume-report-screen.md#numeric-display-check) checks signed numeric changes against declared precision. Synthetic controls pass. No service display or APP result was verified.
+- Both official tester guides were reviewed. Desktop host approval remains required and unverified. WEB session remains expired; refreshed organizer search showed no matching reply. No upload, debit, cloud action or APP run occurred.
