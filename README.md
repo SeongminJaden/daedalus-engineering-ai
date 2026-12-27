@@ -3556,3 +3556,5 @@ intervals do not bound the changed-plant simulations.
 [Shoulder counterbalance](docs/physical_ai/grating-counterbalance.md) models one spring across four stationary holds. The torque screen passes conditionally; installed and dynamic qualification remain open.
 
 [Counterbalance motion screen](docs/physical_ai/grating-spring-motion.md) finds a 0.0110 N·m torque excess on both prescribed paths despite the passing stationary holds. Closed-loop tracking remains untested.
+
+[Spring rate choice](docs/physical_ai/grating-spring-rate-choice.md) selects a conditional 24-turn candidate for the prescribed paths. The added-mass bound exceeds its torque margin.

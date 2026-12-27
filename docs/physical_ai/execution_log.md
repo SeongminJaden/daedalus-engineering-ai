@@ -24168,3 +24168,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Reference motion](grating-spring-motion.md) reduces peak demand to 3.710998 N·m, exceeding the 3.70 N·m cap at tick 53 on both paths. This is prescribed inverse dynamics, not achieved tracking.
 - The static workcell return reviewer accepts the [acceleration support screen](workcell-bushing-support.md#horizontal-acceleration) and binds source and output hashes. Identity and invalid-input controls passed locally.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Spring rate choice and bound APP review
+
+- [Rate selection](grating-spring-rate-choice.md) finds a 24-turn ideal spring at 246.875 N/m. The 0.002297 N·m reference margin is smaller than the prior conservative added-mass bound. Installed feasibility remains open.
+- The APP pair reviewer can include the [support acceleration screen](workcell-bushing-support.md#horizontal-acceleration) after declared cloud and output binding. Local blocked-cloud and identity controls passed.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

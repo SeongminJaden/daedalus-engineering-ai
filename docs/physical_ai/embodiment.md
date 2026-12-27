@@ -6805,3 +6805,5 @@ commissioning of the changed sections remains unassessed.
 [Shoulder counterbalance](grating-counterbalance.md) models one spring across four stationary holds. The torque screen passes conditionally; installed and dynamic qualification remain open.
 
 [Counterbalance motion screen](grating-spring-motion.md) finds a 0.0110 N·m torque excess on both prescribed paths despite the passing stationary holds. Closed-loop tracking remains untested.
+
+[Spring rate choice](grating-spring-rate-choice.md) selects a conditional 24-turn candidate for the prescribed paths. The added-mass bound exceeds its torque margin.

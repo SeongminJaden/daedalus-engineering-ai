@@ -59,3 +59,17 @@ def test_pending_billing_and_settings_block():
     args = list(fixture())
     args[4] = b'{"preset":"different"}'
     assert study.review(*args)["comparison"] is None
+
+
+def test_bound_support_review_and_blocked_cloud(monkeypatch):
+    monkeypatch.setattr(study, "pair_review", lambda *a, **kw: dict(local_control=True))
+    args = fixture()
+    result = study.review(*args, support_accel_xz=[4, 0])
+    support = result["bushing_support"]
+    name = "complex-workcell-002.glb"
+    assert result["status"] == "declared_bound"
+    assert support["candidate_sha256"] == hashlib.sha256(args[3][name]).hexdigest()
+    assert support["candidate"]["projected_load_margin_mm"] < support["candidate"]["projected_com_support_margin_mm"]
+    args[2]["b"] += b" "
+    result = study.review(*args, support_accel_xz=[4, 0])
+    assert result["status"] == "review_required" and "bushing_support" not in result
