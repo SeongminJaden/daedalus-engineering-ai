@@ -28,10 +28,12 @@ def dimensions():
     return selected["turns"], base["mean_coil_diameter_m"], base["wire_diameter_m"]
 
 
-def mesh_for(turns, diameter, wire):
-    if type(turns) is not int or not 2 <= turns <= 30 or not 0 < wire < diameter:
+def mesh_for(turns, diameter, wire, pitch_factor=1.1):
+    if (type(turns) is not int or not 2 <= turns <= 30 or not all(map(math.isfinite, (diameter, wire)))
+            or not 0 < wire < diameter
+            or not math.isfinite(pitch_factor) or not 1.01 <= pitch_factor <= 2):
         raise ValueError("Invalid helix dimensions")
-    pitch, radius = 1.1*wire, diameter/2
+    pitch, radius = pitch_factor*wire, diameter/2
     steps = turns*SEGMENTS
     vertices, faces = [], []
     for i in range(steps+1):
@@ -128,6 +130,8 @@ def measure(blob):
     return dict(sha256=digest(blob), triangles=len(mesh.faces), watertight=bool(mesh.is_watertight),
                 winding_consistent=bool(mesh.is_winding_consistent), positive_sections=len(positive),
                 negative_sections=len(negative), max_pitch_error_m=float(max(abs(spacings-pitch))) if len(spacings) else None,
+                min_pitch_m=float(min(spacings)) if len(spacings) else None,
+                max_pitch_m=float(max(spacings)) if len(spacings) else None,
                 max_wire_diameter_error_m=max(wire_errors, default=None),
                 max_radial_center_error_m=max(radial_errors, default=None), volume_m3=float(mesh.volume),
                 analytic_volume_m3=volume, relative_volume_error=volume_error, local_pass=passed)

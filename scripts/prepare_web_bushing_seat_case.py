@@ -32,13 +32,26 @@ def measures(blob):
     return inspect(blob, .01, direction_xz=[1, 0])
 
 
+def connectivity_changes(topology):
+    """Separate connectivity changes from expected triangle-count changes."""
+    fields = ("components", "boundary_edges", "nonmanifold_edges", "degenerate_triangles")
+    changes = {}
+    for name, pair in topology["changed_bushing_topology"].items():
+        delta = {key: pair["candidate"][key]-pair["source"][key] for key in fields
+                 if pair["candidate"][key] != pair["source"][key]}
+        if delta:
+            changes[name] = dict(source=pair["source"], candidate=pair["candidate"], delta=delta)
+    return changes
+
+
 def compare_return(candidate, supplied):
     reference = measures(candidate)
     result = measures(supplied)
     topology = compare_rows(inspect_blob(candidate), inspect_blob(supplied))
     camera = camera_compare(candidate, supplied, [BUSHING])
     return dict(source_sha256=digest(candidate), output_sha256=digest(supplied),
-                source_support=reference, output_support=result, topology=topology, camera=camera,
+                source_support=reference, output_support=result, topology=topology,
+                connectivity_changes=connectivity_changes(topology), camera=camera,
                 service_provenance_verified=False,
                 scope="Static source-relative support, named surfaces and sparse opaque camera rays. "
                       "The authored offset is intentional. Friction and transient behavior are unverified.")
@@ -111,15 +124,36 @@ def draft_support_issue(packet, required_acceleration):
                 service_provenance_verified=False, submission_authorized=False)
 
 
+def draft_components_issue(packet):
+    """Draft one increased-component witness without inferring its cause."""
+    if packet.get("schema") != "daedalus.web_bushing_seat_review.v1" or packet.get("track") != "web":
+        raise ValueError("Expected a bound WEB seating review")
+    evidence = packet["evidence"]
+    if evidence["source_sha256"] != digest(build()):
+        raise ValueError("Unexpected seating source")
+    for name, row in sorted(evidence["connectivity_changes"].items()):
+        if row["source"]["components"] > 0 and row["delta"].get("components", 0) > 0:
+            return dict(schema="daedalus.web_bushing_seat_issue_draft.v1", mechanism="increased_components",
+                        node=name, source_topology=row["source"], returned_topology=row["candidate"],
+                        run_id=packet["run_id"], build=packet["build"], settings_sha256=packet["settings_sha256"],
+                        source_sha256=evidence["source_sha256"], output_sha256=evidence["output_sha256"],
+                        reproduction="Verify the WEB receipt and hashes, then compare welded components at the "
+                                     "recorded 0.1 µm grid. Inspect the surface before attributing a cause.",
+                        service_provenance_verified=False, submission_authorized=False)
+    return None
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     group = p.add_mutually_exclusive_group()
     group.add_argument("--output", type=Path, help="Write one new GLB after local checks")
     group.add_argument("--review", nargs=2, type=Path, metavar=("RECEIPT", "RETURNED"))
-    p.add_argument("--draft-support-at", type=float, help="Draft loss at a declared +X acceleration in m/s²")
+    drafts = p.add_mutually_exclusive_group()
+    drafts.add_argument("--draft-support-at", type=float, help="Draft loss at a declared +X acceleration in m/s²")
+    drafts.add_argument("--draft-components", action="store_true", help="Draft an increased component count")
     args = p.parse_args()
-    if args.draft_support_at is not None and not args.review:
-        p.error("--draft-support-at requires --review")
+    if (args.draft_support_at is not None or args.draft_components) and not args.review:
+        p.error("Drafts require --review")
     if args.review:
         receipt, returned = args.review
         if returned.stat().st_size > 256*1024*1024:
@@ -127,6 +161,8 @@ if __name__ == "__main__":
         result = review(json.loads(receipt.read_bytes()), returned.read_bytes())
         if args.draft_support_at is not None:
             result = draft_support_issue(result, args.draft_support_at)
+        elif args.draft_components:
+            result = draft_components_issue(result)
     else:
         result = plan()
         if args.output:

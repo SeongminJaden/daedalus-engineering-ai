@@ -67,6 +67,28 @@ def draft(checked):
                 evidence_authenticity_verified=False, submitted=False)
 
 
+def draft_pitch(checked):
+    if checked.get("schema") != "daedalus.app_grating_spring_review.v1" or checked.get("status") != "declared_bound":
+        return None
+    m = checked["measurement"]
+    turns, _, wire = spring.dimensions()
+    if (not m["watertight"] or not m["winding_consistent"]
+            or m["positive_sections"] != turns or m["negative_sections"] != turns
+            or m["max_pitch_error_m"] is None or m["max_pitch_error_m"] <= 1e-6
+            or m["max_wire_diameter_error_m"] is None or m["max_wire_diameter_error_m"] > 1e-6
+            or m["max_radial_center_error_m"] is None
+            or m["max_radial_center_error_m"] > spring.RADIAL_CENTER_TOL_M):
+        return None
+    return dict(schema="daedalus.app_grating_spring_issue_draft.v1", mechanism="pitch_change",
+                run_id=checked["run_id"], build=checked["build"], preset=checked["preset"],
+                source_sha256=checked["source_sha256"], output_sha256=checked["output_sha256"],
+                cloud_run_id=checked["cloud_run_id"], cloud_receipt_sha256=checked["cloud_receipt_sha256"],
+                settings_sha256=checked["settings_sha256"], expected_pitch_m=1.1*wire,
+                observed_pitch_range_m=[m["min_pitch_m"], m["max_pitch_m"]],
+                reproduction="Verify the actual receipt and repeat the y=0 section spacing measurement. "
+                             "Confirm the cause before reporting.", evidence_authenticity_verified=False, submitted=False)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("bundle", type=Path)
@@ -74,10 +96,13 @@ if __name__ == "__main__":
     p.add_argument("cloud", type=Path)
     p.add_argument("returned", type=Path)
     p.add_argument("--plan-as-of", required=True)
-    p.add_argument("--draft-issue", action="store_true")
+    drafts = p.add_mutually_exclusive_group()
+    drafts.add_argument("--draft-issue", action="store_true")
+    drafts.add_argument("--draft-pitch", action="store_true")
     a = p.parse_args()
     if a.returned.stat().st_size > 256*1024*1024:
         p.error("Return exceeds local size limit")
     result = review(json.loads(a.bundle.read_bytes()), json.loads(a.receipt.read_bytes()), a.cloud.read_bytes(),
                     a.returned.read_bytes(), a.plan_as_of)
-    print(json.dumps(draft(result) if a.draft_issue else result, indent=2, allow_nan=False))
+    output = draft(result) if a.draft_issue else draft_pitch(result) if a.draft_pitch else result
+    print(json.dumps(output, indent=2, allow_nan=False))

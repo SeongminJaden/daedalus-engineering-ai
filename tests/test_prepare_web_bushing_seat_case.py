@@ -1,9 +1,11 @@
 import hashlib
 
 import pytest
+import trimesh
 
 from scripts import prepare_web_bushing_seat_case as study
 from scripts.prepare_animated_slide import encode
+from scripts.audit_workcell_topology import topology
 
 
 def receipt(blob):
@@ -36,6 +38,7 @@ def test_identity_review_keeps_support_and_camera():
                for row in evidence["camera"])
     assert not result["service_provenance_verified"]
     assert study.draft_support_issue(result, 5.6) is None
+    assert study.draft_components_issue(result) is None
 
 
 def test_directional_loss_is_bound_to_authored_source():
@@ -51,3 +54,23 @@ def test_directional_loss_is_bound_to_authored_source():
     assert study.draft_support_issue(result, 6.) is None
     with pytest.raises(ValueError):
         study.draft_support_issue(result, float("nan"))
+
+
+def test_connectivity_distinguishes_remeshing_from_detached_stock():
+    box = trimesh.creation.box()
+    other = box.copy()
+    other.apply_translation([3, 0, 0])
+    original = topology(box)
+    remeshed = topology(box.subdivide())
+    detached = topology(trimesh.util.concatenate([box, other]))
+    pairs = dict(remeshed=dict(source=original, candidate=remeshed),
+                 detached=dict(source=original, candidate=detached))
+    changes = study.connectivity_changes(dict(changed_bushing_topology=pairs))
+    assert "remeshed" not in changes
+    assert changes["detached"]["delta"]["components"] == 1
+    packet = dict(schema="daedalus.web_bushing_seat_review.v1", track="web", run_id="control",
+                  build="synthetic", settings_sha256=study.digest(b"settings"),
+                  evidence=dict(source_sha256=study.digest(study.build()), output_sha256=study.digest(b"control"),
+                                connectivity_changes=changes))
+    draft = study.draft_components_issue(packet)
+    assert draft["node"] == "detached" and not draft["submission_authorized"]

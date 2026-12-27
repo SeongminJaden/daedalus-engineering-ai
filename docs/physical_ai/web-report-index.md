@@ -2455,3 +2455,5 @@ The bound reviewer can draft a [directional support capability finding](workcell
 The [seating review](web-bushing-seat-case.md#directional-support-finding-draft) can draft one lost directional capability after receipt checks. The shifted control is synthetic.
 
 [Shared-pixel seating control](web-bushing-seat-case.md#shared-pixel-camera-control) measures visibility transitions on identical rays. No service return was evaluated.
+
+[Seating connectivity review](web-bushing-seat-case.md#connectivity-findings) separates component-count changes from remeshing. The draft is local and no service output was evaluated.

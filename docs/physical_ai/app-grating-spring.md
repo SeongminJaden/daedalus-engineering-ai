@@ -37,3 +37,12 @@ not prove the cause. Synthetic controls do not establish service provenance.
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_app_grating_spring BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of YYYY-MM-DDTHH:MM:SS+09:00 --draft-issue
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_review_app_grating_spring.py
 ```
+
+A separate pitch draft is available when all 23 sections remain on both sides,
+the wire diameter and radial-center screens pass, and spacing changes by more
+than the local 1 µm screen. A synthetic 1.15× pitch control exercises this
+mechanism. It does not establish a product defect.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_app_grating_spring BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of YYYY-MM-DDTHH:MM:SS+09:00 --draft-pitch
+```

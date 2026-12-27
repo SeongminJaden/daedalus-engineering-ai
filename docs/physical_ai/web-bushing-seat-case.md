@@ -71,3 +71,16 @@ accuracy or establish a WEB defect. A bound return can be screened with
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compare_web_bushing_seat_pixels
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_compare_web_bushing_seat_pixels.py
 ```
+
+## Connectivity findings
+
+The return reviewer separates changes in welded components, boundary edges,
+nonmanifold edges and degenerate triangles from ordinary triangle-count changes.
+A local draft can identify one increased-component witness after receipt checks.
+The count alone does not establish a physical separation or its cause. Inspect
+seam welding and the surface before filing. The synthetic regression contrasts
+subdivision with a detached box.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_bushing_seat_case --review RECEIPT.json RETURNED.glb --draft-components
+```

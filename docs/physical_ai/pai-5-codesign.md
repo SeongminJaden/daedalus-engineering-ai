@@ -2061,3 +2061,5 @@ commissioning of the changed sections remains unassessed.
 [Retimed spring transfer](grating-spring-retime.md) passes the modeled gates at 2.5 s. The original 2 s deadline remains unmet.
 
 [Schedule selection](grating-schedule-choice.md) abstains at 2 s and selects the observed 2.5 s schedule when the deadline permits.
+
+[Joint turn and clock selection](grating-turn-clock-choice.md) selects the observed 23-turn, 2.5 s schedule when permitted. The 24-turn, 2.5 s cell remains unknown.
