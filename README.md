@@ -3584,3 +3584,5 @@ intervals do not bound the changed-plant simulations.
 [Fixture-routed design selection](docs/physical_ai/fixture-routed-reset-transfer.md) evaluates fixed and fixture-specific choices across simulated resets. The comparison reuses archived traces.
 
 [Ejector policy tie transfer](docs/physical_ai/ejector-policy-tie-transfer.md) compares equally light policies on a held-out lattice family, retaining abstentions and shared trace lineage.
+
+[Precedence-aware design search](docs/physical_ai/precedence-design-search.md) evaluates recorded two-mark routes under order and stress constraints.

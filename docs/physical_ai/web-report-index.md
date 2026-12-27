@@ -2461,3 +2461,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Fixed-axis pin clearance](web-bushing-seat-case.md#fixed-axis-pin-clearance) distinguishes source-frame registration from bore shape. The controls are synthetic and no WEB return was evaluated.
 
 [Fixed-axis interference draft](web-bushing-seat-case.md#fixed-axis-interference-draft) requires a bound receipt and a measured source-to-return sign change. No service result was evaluated.
+
+[Tilted pin clearance](beta-bushing-axis-tilt.md) compares fixed-source-axis gauge witnesses on synthetic WEB seating geometry. No service output was evaluated.

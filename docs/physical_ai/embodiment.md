@@ -6833,3 +6833,5 @@ commissioning of the changed sections remains unassessed.
 [Fixture-routed reset transfer](fixture-routed-reset-transfer.md) seals choices on the original reset and scores the yaw reset on the same fixtures. Preserve shared trace lineage across cap scenarios; these scores are not independent episodes.
 
 [Ejector policy tie transfer](ejector-policy-tie-transfer.md) retains equally light development choices and scores them on the lattice family. The combined policy passes 2/3 conditions versus 1/3 for the frozen-first tie rule. Shared traces must remain grouped.
+
+[Precedence-aware design search](precedence-design-search.md) compares recorded task orders and retains missing suffixes. Only the unordered task permits reordering.

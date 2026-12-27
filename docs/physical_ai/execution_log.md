@@ -24258,3 +24258,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB pin-fit draft](web-bushing-seat-case.md#fixed-axis-interference-draft) requires a bound source-clear to return-interfering witness. The shifted control is synthetic.
 - [APP radial screen](app-grating-spring.md#radial-section-width-control) distinguishes radial section changes from axial and pitch changes. Synthetic controls passed.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Task precedence and tilted gauge review
+
+- [Precedence search](precedence-design-search.md) selects the recorded lattice-first route at 4 s when order is free. Mandatory high-first and a 3.9 s deadline produce no qualifying plan. No new simulation ran.
+- [WEB and APP tilt controls](beta-bushing-axis-tilt.md) measure source-frame full-surface gauge clearance at nine poses. The synthetic WEB source changes sign at 1°; the APP rounded control retains signs. No service return was evaluated.
+- Both guides reviewed. WEB session expired, organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

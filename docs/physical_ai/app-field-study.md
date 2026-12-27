@@ -2760,3 +2760,5 @@ explicitly lists Token Factory and Tavily codes and refers AI Cloud redemption
 to separate terms. The discrepancy remains unresolved. Do not count the
 advertised amount as GPU credit until it is posted and the workload is covered.
 No account, application, terms acceptance or cloud resource was created.
+
+[Animated workcell tilt review](beta-bushing-axis-tilt.md) binds a declared closed APP session before evaluating static bushing clearance. Local rounded controls are not APP results.

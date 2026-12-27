@@ -1,0 +1,698 @@
+{
+  "decisions": {
+    "mandatory_high_first": {
+      "allowed_orders": [
+        "high_then_lattice"
+      ],
+      "assessments": [
+        {
+          "plan": 0,
+          "reasons": [
+            "abstained",
+            "blocked_predecessor"
+          ]
+        },
+        {
+          "plan": 1,
+          "reasons": [
+            "precedence",
+            "abstained"
+          ]
+        },
+        {
+          "plan": 2,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 3,
+          "reasons": [
+            "precedence",
+            "abstained"
+          ]
+        },
+        {
+          "plan": 4,
+          "reasons": [
+            "unassessed_route"
+          ]
+        },
+        {
+          "plan": 5,
+          "reasons": [
+            "precedence"
+          ]
+        },
+        {
+          "plan": 6,
+          "reasons": [
+            "abstained",
+            "blocked_predecessor"
+          ]
+        },
+        {
+          "plan": 7,
+          "reasons": [
+            "precedence",
+            "abstained"
+          ]
+        },
+        {
+          "plan": 8,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 9,
+          "reasons": [
+            "precedence",
+            "abstained"
+          ]
+        },
+        {
+          "plan": 10,
+          "reasons": [
+            "unassessed_route"
+          ]
+        },
+        {
+          "plan": 11,
+          "reasons": [
+            "precedence"
+          ]
+        }
+      ],
+      "route_deadline_s": 4,
+      "selected_plan": null,
+      "stress_cap_pa": 92000,
+      "torque_cap_nm": 3.7
+    },
+    "short_deadline": {
+      "allowed_orders": [
+        "high_then_lattice",
+        "lattice_then_high"
+      ],
+      "assessments": [
+        {
+          "plan": 0,
+          "reasons": [
+            "deadline",
+            "abstained",
+            "blocked_predecessor"
+          ]
+        },
+        {
+          "plan": 1,
+          "reasons": [
+            "deadline",
+            "abstained"
+          ]
+        },
+        {
+          "plan": 2,
+          "reasons": [
+            "deadline",
+            "abstained"
+          ]
+        },
+        {
+          "plan": 3,
+          "reasons": [
+            "deadline",
+            "abstained"
+          ]
+        },
+        {
+          "plan": 4,
+          "reasons": [
+            "deadline",
+            "unassessed_route"
+          ]
+        },
+        {
+          "plan": 5,
+          "reasons": [
+            "deadline"
+          ]
+        },
+        {
+          "plan": 6,
+          "reasons": [
+            "deadline",
+            "abstained",
+            "blocked_predecessor"
+          ]
+        },
+        {
+          "plan": 7,
+          "reasons": [
+            "deadline",
+            "abstained"
+          ]
+        },
+        {
+          "plan": 8,
+          "reasons": [
+            "deadline",
+            "abstained"
+          ]
+        },
+        {
+          "plan": 9,
+          "reasons": [
+            "deadline",
+            "abstained"
+          ]
+        },
+        {
+          "plan": 10,
+          "reasons": [
+            "deadline",
+            "unassessed_route"
+          ]
+        },
+        {
+          "plan": 11,
+          "reasons": [
+            "deadline"
+          ]
+        }
+      ],
+      "route_deadline_s": 3.9,
+      "selected_plan": null,
+      "stress_cap_pa": 92000,
+      "torque_cap_nm": 3.7
+    },
+    "unordered": {
+      "allowed_orders": [
+        "high_then_lattice",
+        "lattice_then_high"
+      ],
+      "assessments": [
+        {
+          "plan": 0,
+          "reasons": [
+            "abstained",
+            "blocked_predecessor"
+          ]
+        },
+        {
+          "plan": 1,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 2,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 3,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 4,
+          "reasons": [
+            "unassessed_route"
+          ]
+        },
+        {
+          "plan": 5,
+          "reasons": []
+        },
+        {
+          "plan": 6,
+          "reasons": [
+            "abstained",
+            "blocked_predecessor"
+          ]
+        },
+        {
+          "plan": 7,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 8,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 9,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 10,
+          "reasons": [
+            "unassessed_route"
+          ]
+        },
+        {
+          "plan": 11,
+          "reasons": []
+        }
+      ],
+      "route_deadline_s": 4,
+      "selected_plan": 5,
+      "stress_cap_pa": 92000,
+      "torque_cap_nm": 3.7
+    },
+    "unordered_reserve": {
+      "allowed_orders": [
+        "high_then_lattice",
+        "lattice_then_high"
+      ],
+      "assessments": [
+        {
+          "plan": 0,
+          "reasons": [
+            "abstained",
+            "blocked_predecessor"
+          ]
+        },
+        {
+          "plan": 1,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 2,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 3,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 4,
+          "reasons": [
+            "unassessed_route"
+          ]
+        },
+        {
+          "plan": 5,
+          "reasons": [
+            "stress"
+          ]
+        },
+        {
+          "plan": 6,
+          "reasons": [
+            "abstained",
+            "blocked_predecessor"
+          ]
+        },
+        {
+          "plan": 7,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 8,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 9,
+          "reasons": [
+            "abstained"
+          ]
+        },
+        {
+          "plan": 10,
+          "reasons": [
+            "unassessed_route"
+          ]
+        },
+        {
+          "plan": 11,
+          "reasons": []
+        }
+      ],
+      "route_deadline_s": 4,
+      "selected_plan": 11,
+      "stress_cap_pa": 91500,
+      "torque_cap_nm": 3.7
+    }
+  },
+  "plans": [
+    {
+      "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+      "legs": [
+        {
+          "branch": null,
+          "measured": null,
+          "model_sha256": "4f42318fe8e91f419ddd6cb7eab716315ae3fb977975d694e02a5d0f16539aa5",
+          "passed": null,
+          "status": "abstained",
+          "trace": null
+        },
+        {
+          "measured": null,
+          "passed": null,
+          "status": "blocked_predecessor",
+          "trace": null
+        }
+      ],
+      "mass_kg": 1.1681430793323078,
+      "method": "frozen",
+      "model": "4f42318fe8e91f419ddd6cb7eab716315ae3fb977975d694e02a5d0f16539aa5",
+      "order": "high_then_lattice",
+      "release": "4807c996830c4b8f1ebe3438f3491db9f588fe56a4710e94e9462b45407ede28",
+      "wall_mm": "3.59"
+    },
+    {
+      "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+      "legs": [
+        {
+          "branch": "calibration_cube",
+          "measured": {
+            "deadline_s": 2.0,
+            "mass_kg": 1.1681430793323078,
+            "requested_nm": 3.5606354671380473,
+            "stress_pa": 90990.51634588838,
+            "tracking_m": 0.00031575024867090933
+          },
+          "model_sha256": "4f42318fe8e91f419ddd6cb7eab716315ae3fb977975d694e02a5d0f16539aa5",
+          "passed": true,
+          "status": "physical_pass",
+          "trace": "a170dbfc015df44fee5895a08d42a563552032c2a3a3247fe7ab11d3492f07bf"
+        },
+        {
+          "branch": null,
+          "measured": null,
+          "model_sha256": "4f42318fe8e91f419ddd6cb7eab716315ae3fb977975d694e02a5d0f16539aa5",
+          "passed": null,
+          "status": "abstained",
+          "trace": null
+        }
+      ],
+      "mass_kg": 1.1681430793323078,
+      "method": "frozen",
+      "model": "4f42318fe8e91f419ddd6cb7eab716315ae3fb977975d694e02a5d0f16539aa5",
+      "order": "lattice_then_high",
+      "release": "4807c996830c4b8f1ebe3438f3491db9f588fe56a4710e94e9462b45407ede28",
+      "wall_mm": "3.59"
+    },
+    {
+      "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+      "legs": [
+        {
+          "branch": "combined_lesson_linear",
+          "measured": {
+            "deadline_s": 2.0,
+            "mass_kg": 1.1681430793323078,
+            "requested_nm": 3.529829905276296,
+            "stress_pa": 91211.01701535027,
+            "tracking_m": 0.0002227333813139886
+          },
+          "model_sha256": "9c1924de0fe3f3107bb4527e91d334f6a9b8fe03c6b34d11925d3d02d321f211",
+          "passed": true,
+          "status": "physical_pass",
+          "trace": "8d8d817b3a794a73da6b7c2a07a33276325a96562c37c42120f93066ce92836c"
+        },
+        {
+          "measured": null,
+          "passed": null,
+          "status": "abstained",
+          "trace": null
+        }
+      ],
+      "mass_kg": 1.1681430793323078,
+      "method": "combined",
+      "model": "9c1924de0fe3f3107bb4527e91d334f6a9b8fe03c6b34d11925d3d02d321f211",
+      "order": "high_then_lattice",
+      "release": "4807c996830c4b8f1ebe3438f3491db9f588fe56a4710e94e9462b45407ede28",
+      "wall_mm": "3.59"
+    },
+    {
+      "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+      "legs": [
+        {
+          "branch": "calibration_cube",
+          "measured": {
+            "deadline_s": 2.0,
+            "mass_kg": 1.1681430793323078,
+            "requested_nm": 3.5606354671380473,
+            "stress_pa": 90990.51634588838,
+            "tracking_m": 0.00031575024867090933
+          },
+          "model_sha256": "9c1924de0fe3f3107bb4527e91d334f6a9b8fe03c6b34d11925d3d02d321f211",
+          "passed": true,
+          "status": "physical_pass",
+          "trace": "a170dbfc015df44fee5895a08d42a563552032c2a3a3247fe7ab11d3492f07bf"
+        },
+        {
+          "branch": null,
+          "measured": null,
+          "model_sha256": "9c1924de0fe3f3107bb4527e91d334f6a9b8fe03c6b34d11925d3d02d321f211",
+          "passed": null,
+          "status": "abstained",
+          "trace": null
+        }
+      ],
+      "mass_kg": 1.1681430793323078,
+      "method": "combined",
+      "model": "9c1924de0fe3f3107bb4527e91d334f6a9b8fe03c6b34d11925d3d02d321f211",
+      "order": "lattice_then_high",
+      "release": "4807c996830c4b8f1ebe3438f3491db9f588fe56a4710e94e9462b45407ede28",
+      "wall_mm": "3.59"
+    },
+    {
+      "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+      "legs": null,
+      "mass_kg": 1.1681430793323078,
+      "method": "combined_entry_isotropic_suffix",
+      "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+      "order": "high_then_lattice",
+      "release": "4807c996830c4b8f1ebe3438f3491db9f588fe56a4710e94e9462b45407ede28",
+      "wall_mm": "3.59"
+    },
+    {
+      "arm": "e29c434d3e79d378ab4a8bce9c295f0cfb2c246c532531d1dff11e5be60f161e",
+      "legs": [
+        {
+          "measured": {
+            "deadline_s": 2.0,
+            "mass_kg": 1.1681430793323078,
+            "requested_nm": 3.5606354671380473,
+            "stress_pa": 90990.51634588838,
+            "tracking_m": 0.00031575024867090933
+          },
+          "passed": true,
+          "status": "physical_pass",
+          "trace": "a170dbfc015df44fee5895a08d42a563552032c2a3a3247fe7ab11d3492f07bf"
+        },
+        {
+          "measured": {
+            "deadline_s": 2.0,
+            "mass_kg": 1.1681430793323078,
+            "requested_nm": 3.5641529403420047,
+            "stress_pa": 91782.28781143427,
+            "tracking_m": 0.00021965912816941947
+          },
+          "passed": true,
+          "status": "physical_pass",
+          "trace": "0553ca194ae796c757be3227b3b0cc59662bcef39f301163c89c1db35903b372"
+        }
+      ],
+      "mass_kg": 1.1681430793323078,
+      "method": "combined_entry_isotropic_suffix",
+      "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+      "order": "lattice_then_high",
+      "release": "4807c996830c4b8f1ebe3438f3491db9f588fe56a4710e94e9462b45407ede28",
+      "wall_mm": "3.59"
+    },
+    {
+      "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+      "legs": [
+        {
+          "branch": null,
+          "measured": null,
+          "model_sha256": "4f42318fe8e91f419ddd6cb7eab716315ae3fb977975d694e02a5d0f16539aa5",
+          "passed": null,
+          "status": "abstained",
+          "trace": null
+        },
+        {
+          "measured": null,
+          "passed": null,
+          "status": "blocked_predecessor",
+          "trace": null
+        }
+      ],
+      "mass_kg": 1.1698020390861537,
+      "method": "frozen",
+      "model": "4f42318fe8e91f419ddd6cb7eab716315ae3fb977975d694e02a5d0f16539aa5",
+      "order": "high_then_lattice",
+      "release": "9337ab93f02a81fe2e3af4d5283e4359d8c40d2879fb4d71ab2810f5421dce4d",
+      "wall_mm": "3.61"
+    },
+    {
+      "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+      "legs": [
+        {
+          "branch": "calibration_cube",
+          "measured": {
+            "deadline_s": 2.0,
+            "mass_kg": 1.1698020390861537,
+            "requested_nm": 3.564595804760238,
+            "stress_pa": 90629.98421260285,
+            "tracking_m": 0.0003157502313588032
+          },
+          "model_sha256": "4f42318fe8e91f419ddd6cb7eab716315ae3fb977975d694e02a5d0f16539aa5",
+          "passed": true,
+          "status": "physical_pass",
+          "trace": "7664feba22c77d34e9ff1bb30497686add793b3bf820528d9e706f5138a73817"
+        },
+        {
+          "branch": null,
+          "measured": null,
+          "model_sha256": "4f42318fe8e91f419ddd6cb7eab716315ae3fb977975d694e02a5d0f16539aa5",
+          "passed": null,
+          "status": "abstained",
+          "trace": null
+        }
+      ],
+      "mass_kg": 1.1698020390861537,
+      "method": "frozen",
+      "model": "4f42318fe8e91f419ddd6cb7eab716315ae3fb977975d694e02a5d0f16539aa5",
+      "order": "lattice_then_high",
+      "release": "9337ab93f02a81fe2e3af4d5283e4359d8c40d2879fb4d71ab2810f5421dce4d",
+      "wall_mm": "3.61"
+    },
+    {
+      "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+      "legs": [
+        {
+          "branch": "combined_lesson_linear",
+          "measured": {
+            "deadline_s": 2.0,
+            "mass_kg": 1.1698020390861537,
+            "requested_nm": 3.533806305338772,
+            "stress_pa": 90851.78899615775,
+            "tracking_m": 0.00022272759598151266
+          },
+          "model_sha256": "9c1924de0fe3f3107bb4527e91d334f6a9b8fe03c6b34d11925d3d02d321f211",
+          "passed": true,
+          "status": "physical_pass",
+          "trace": "9395fcfdf3d569a751594f223083f156582f43214122491a4c04014e6e752599"
+        },
+        {
+          "measured": null,
+          "passed": null,
+          "status": "abstained",
+          "trace": null
+        }
+      ],
+      "mass_kg": 1.1698020390861537,
+      "method": "combined",
+      "model": "9c1924de0fe3f3107bb4527e91d334f6a9b8fe03c6b34d11925d3d02d321f211",
+      "order": "high_then_lattice",
+      "release": "9337ab93f02a81fe2e3af4d5283e4359d8c40d2879fb4d71ab2810f5421dce4d",
+      "wall_mm": "3.61"
+    },
+    {
+      "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+      "legs": [
+        {
+          "branch": "calibration_cube",
+          "measured": {
+            "deadline_s": 2.0,
+            "mass_kg": 1.1698020390861537,
+            "requested_nm": 3.564595804760238,
+            "stress_pa": 90629.98421260285,
+            "tracking_m": 0.0003157502313588032
+          },
+          "model_sha256": "9c1924de0fe3f3107bb4527e91d334f6a9b8fe03c6b34d11925d3d02d321f211",
+          "passed": true,
+          "status": "physical_pass",
+          "trace": "7664feba22c77d34e9ff1bb30497686add793b3bf820528d9e706f5138a73817"
+        },
+        {
+          "branch": null,
+          "measured": null,
+          "model_sha256": "9c1924de0fe3f3107bb4527e91d334f6a9b8fe03c6b34d11925d3d02d321f211",
+          "passed": null,
+          "status": "abstained",
+          "trace": null
+        }
+      ],
+      "mass_kg": 1.1698020390861537,
+      "method": "combined",
+      "model": "9c1924de0fe3f3107bb4527e91d334f6a9b8fe03c6b34d11925d3d02d321f211",
+      "order": "lattice_then_high",
+      "release": "9337ab93f02a81fe2e3af4d5283e4359d8c40d2879fb4d71ab2810f5421dce4d",
+      "wall_mm": "3.61"
+    },
+    {
+      "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+      "legs": null,
+      "mass_kg": 1.1698020390861537,
+      "method": "combined_entry_isotropic_suffix",
+      "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+      "order": "high_then_lattice",
+      "release": "9337ab93f02a81fe2e3af4d5283e4359d8c40d2879fb4d71ab2810f5421dce4d",
+      "wall_mm": "3.61"
+    },
+    {
+      "arm": "96027321c320ff062cec9361ca25402868c9b240e51161f475ec196243299cbe",
+      "legs": [
+        {
+          "measured": {
+            "deadline_s": 2.0,
+            "mass_kg": 1.1698020390861537,
+            "requested_nm": 3.564595804760238,
+            "stress_pa": 90629.98421260285,
+            "tracking_m": 0.0003157502313588032
+          },
+          "passed": true,
+          "status": "physical_pass",
+          "trace": "7664feba22c77d34e9ff1bb30497686add793b3bf820528d9e706f5138a73817"
+        },
+        {
+          "measured": {
+            "deadline_s": 2.0,
+            "mass_kg": 1.1698020390861537,
+            "requested_nm": 3.5681141269874868,
+            "stress_pa": 91420.34296046798,
+            "tracking_m": 0.000219650808547366
+          },
+          "passed": true,
+          "status": "physical_pass",
+          "trace": "9a313c79588e3d31462aef072bb2527296307036b1b6c9cf046f7bdc1f95f420"
+        }
+      ],
+      "mass_kg": 1.1698020390861537,
+      "method": "combined_entry_isotropic_suffix",
+      "model": "50c308800680f4b4a373fd8044e77f858b3c9c439575a92dd6278a694ff68c74",
+      "order": "lattice_then_high",
+      "release": "9337ab93f02a81fe2e3af4d5283e4359d8c40d2879fb4d71ab2810f5421dce4d",
+      "wall_mm": "3.61"
+    }
+  ],
+  "schema": "daedalus.precedence_design_search.v1",
+  "scope": "Retrospective co-design on the same two tasks. A caller may allow either permutation only for unordered work. Achieved-state suffix evidence is specific to order and strategy. Starts, models and simulator are shared; no new commissioning, physical arm swap or hardware qualification.",
+  "sources": {
+    "embodiment-high-to-lattice-v1.json": "b9a9f82652072fc89fbdaef14093f60480c60e169233eda3451c25eca5b210bc",
+    "embodiment-lattice-to-high-v1.json": "a37f32395d51e6053b85d5000ea7fecdc8236f576d6172d174b1cc6b9761fb06",
+    "embodiment-micrometer-chain-choice-v1.json": "500721be351308782da6a2cdfe2869e1c92b3536ef16a9f755e0ebdbad7f4df9"
+  }
+}

@@ -103,3 +103,5 @@ After binding a declared WEB receipt, `--draft-interference` identifies a sample
 ```sh
 python -m scripts.compare_web_seat_pin_fit --review RECEIPT.json RETURNED.glb --draft-interference
 ```
+
+[Tilted gauge controls](beta-bushing-axis-tilt.md) extend the fixed-axis screen to full-surface distances at sampled orientations.
