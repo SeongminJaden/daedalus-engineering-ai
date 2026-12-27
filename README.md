@@ -3530,3 +3530,5 @@ intervals do not bound the changed-plant simulations.
 [Sequential datum-to-lattice handoff](docs/physical_ai/high-to-lattice.md) records a passing first leg and a withheld second action for the combined adapter. The suffix physical outcome is unknown.
 
 [Route-horizon design choice](docs/physical_ai/route-horizon-design-choice.md) distinguishes independently initialized jobs from a mandatory continuous route. Neither design qualifies for the continuous route.
+
+[Reversed route](docs/physical_ai/lattice-to-high.md) passes the first lattice mark but both policies abstain on the second request. The suffix remains unmeasured.

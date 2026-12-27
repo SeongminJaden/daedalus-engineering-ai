@@ -104,7 +104,7 @@ def draft_bore_issue(packet):
                 witness=w, markdown="\n".join(lines) + "\n", submission_authorized=False)
 
 
-def control(shift=False):
+def control_candidate(shift=False):
     source = source_bytes(SOURCE)
     candidate = source
     if shift:
@@ -115,6 +115,11 @@ def control(shift=False):
             raise ValueError("Unexpected bushing transform")
         node["translation"] = [.000005, 0., 0.]
         candidate = encode(doc, binary)
+    return source, candidate
+
+
+def control(shift=False):
+    source, candidate = control_candidate(shift)
     receipt = dict(schema="daedalus.beta_run_receipt.v1", track="web", status="completed",
                    input_sha256=sha(source), output_sha256=sha(candidate),
                    run_id="synthetic-control", build="synthetic", preset="synthetic",

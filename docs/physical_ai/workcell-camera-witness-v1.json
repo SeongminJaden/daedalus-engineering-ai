@@ -1,0 +1,66 @@
+{
+  "schema": "daedalus.workcell_camera_witness_controls.v1",
+  "synthetic": true,
+  "controls": {
+    "shifted_axial_depth": {
+      "schema": "daedalus.workcell_camera_witness.v1",
+      "source": "complex-workcell-002.glb",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "c60ccb6e9514f745845cc33ba40b57b7c0d96b54b2e46c5f557d44f3887c9f98",
+      "node": "bushing-0-0",
+      "view": "axial",
+      "kind": "depth",
+      "grid": 7,
+      "eye_m": [
+        -0.009999999776482582,
+        0.8864999961853027,
+        -0.550000011920929
+      ],
+      "status": "sampled",
+      "witness": {
+        "ray_index": 32,
+        "grid_row": 4,
+        "grid_column": 4,
+        "ray_direction": [
+          -0.057167524627283785,
+          -0.9967265151491658,
+          0.05716754434632263
+        ],
+        "source_state": "visible",
+        "candidate_state": "visible",
+        "source_depth_m": 0.12369036392962131,
+        "candidate_depth_m": 0.1236463606101756,
+        "depth_error_mm": 0.04400331944570679,
+        "source_hit_m": [
+          -0.017071071702586902,
+          0.7632145307881992,
+          -0.5429289375557695
+        ],
+        "candidate_hit_m": [
+          -0.017068556141738807,
+          0.7632583900634453,
+          -0.5429314531174854
+        ]
+      },
+      "scope": "One static source-projected ray grid. Depth is distance along the unit ray. No rendering, detector performance or service provenance is established."
+    },
+    "identity_reverse_visibility": {
+      "schema": "daedalus.workcell_camera_witness.v1",
+      "source": "complex-workcell-002.glb",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "node": "bushing-0-0",
+      "view": "reverse",
+      "kind": "visibility",
+      "grid": 7,
+      "eye_m": [
+        -0.009999999776482582,
+        0.6464999961853027,
+        -0.550000011920929
+      ],
+      "status": "no_eligible_witness",
+      "witness": null,
+      "scope": "One static source-projected ray grid. Depth is distance along the unit ray. No rendering, detector performance or service provenance is established."
+    }
+  }
+}

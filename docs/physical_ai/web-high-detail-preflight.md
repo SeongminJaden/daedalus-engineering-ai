@@ -111,3 +111,33 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_work
 
 For a private WEB review or declared-bound APP review, replace `--control`
 with the review JSON path. The screen grants no spending authority.
+
+## Localizing a camera witness
+
+The [localizer](../../scripts/localize_workcell_camera_witness.py) records
+the ray index, camera origin, unit direction and paired hit coordinates for
+one registered site and view. It can also select the first visibility
+transition. An absent witness is reported explicitly.
+
+The [synthetic witness](workcell-camera-witness-v1.json) localizes the
+shifted axial depth discrepancy at bushing-0-0, grid row 4, column 4.
+The depth difference is 0.044003319 mm along the ray. Both hits are visible.
+The identity reverse view has no visibility transition. This local evidence
+does not measure a rendered image or establish a service defect.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.localize_workcell_camera_witness --control shifted --node bushing-0-0 --view axial
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.localize_workcell_camera_witness --control identity --node bushing-0-0 --view reverse --kind visibility
+```
+
+For an authorized return, supply `--source` and `--candidate` with the
+registered source name and private candidate path. Verify the run receipt
+separately before using the witness in a report.
+
+A [camera issue draft](../../scripts/draft_workcell_camera_issue.py) requires
+a matching reviewed output and a localized witness at the failed site. It
+creates a local draft for manual review and never submits a report.
+
+```sh
+env -u PYTHONPATH .venv/bin/python -m scripts.draft_workcell_camera_issue PRIVATE_REVIEW.json PRIVATE_WITNESS.json --max-depth-error-mm 0.001
+```

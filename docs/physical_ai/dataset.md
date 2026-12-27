@@ -3627,3 +3627,5 @@ commissioning of the changed sections remains unassessed.
 [Sequential handoff](high-to-lattice.md) retains achieved state and abstention evidence in its registered replay. It adds no new plant episodes.
 
 [Route-horizon design choice](route-horizon-design-choice.md) distinguishes independently initialized jobs from a mandatory continuous route. Neither design qualifies for the continuous route.
+
+[Reversed route](lattice-to-high.md) passes the first lattice mark but both policies abstain on the second request. The suffix remains unmeasured.

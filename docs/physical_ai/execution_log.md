@@ -24086,3 +24086,14 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Route-horizon selection](route-horizon-design-choice.md) selects a wall for separately initialized jobs but neither for the continuous route. Suffix physical outcomes remain unknown.
 - [Camera controls](web-high-detail-preflight.md#sampled-camera-return-screening) leave six blind reverse views unresolved and detect two depth-cap exceedances after a synthetic shift. No service defect is established.
 - Official desktop requirements and tester guidance reviewed. WEB session expired, organizer search showed no matching reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Camera ray localization
+
+- [Camera witness](web-high-detail-preflight.md#localizing-a-camera-witness) localizes the synthetic axial depth discrepancy to ray 32, with paired visible hits 0.044003319 mm apart along the ray. The reverse identity control has no visibility transition.
+- WEB session remains expired. The organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Reverse route and localized camera drafts
+
+- [Reverse route](lattice-to-high.md) passes the first lattice mark on both designs. Both policies abstain on the second request from the achieved state. No suffix plant run occurred.
+- [Camera witness](web-high-detail-preflight.md#localizing-a-camera-witness) localizes a synthetic depth discrepancy to ray 32. A matching review and witness produce a local draft for manual review only.
+- WEB session remains expired. Organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

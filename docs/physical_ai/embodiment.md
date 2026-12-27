@@ -6779,3 +6779,5 @@ commissioning of the changed sections remains unassessed.
 [Sequential datum-to-lattice handoff](high-to-lattice.md) records a passing first leg and a withheld second action for the combined adapter. The suffix physical outcome is unknown.
 
 [Route-horizon design choice](route-horizon-design-choice.md) distinguishes independently initialized jobs from a mandatory continuous route. Neither design qualifies for the continuous route.
+
+[Reversed route](lattice-to-high.md) passes the first lattice mark but both policies abstain on the second request. The suffix remains unmeasured.

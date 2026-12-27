@@ -51,3 +51,7 @@ The [sampled camera screen](web-high-detail-preflight.md#sampled-camera-return-s
 also accepts the declared-bound APP pair when camera rows are present.
 Unbound sessions remain unresolved. The local synthetic controls do not
 establish APP performance or approval.
+
+The [camera witness localizer](web-high-detail-preflight.md#localizing-a-camera-witness)
+can inspect a single site in an APP return after its session and output
+identities have been checked. It does not authenticate the session.
