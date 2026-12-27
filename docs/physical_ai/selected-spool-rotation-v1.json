@@ -1,0 +1,113 @@
+{
+  "schema": "daedalus.selected_spool_rotation.v1",
+  "selection_sha256": "b4516db3542960d85a64087576c9cb451063f9e105a36d1a70097fd939d52e21",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "candidate_sha256": "d29a9365923a918270d0a6f815880bf9a3d7bf4d6d08df762c1a6822a2743758",
+  "camera_eye_m": [
+    1.85,
+    1.0,
+    0.05
+  ],
+  "threshold_px": 5.0,
+  "rows": [
+    {
+      "time_s": 0.0,
+      "anchor": "arrow",
+      "translation_status": "occluded",
+      "rotation_status": "occluded",
+      "displacement_px": null,
+      "exceeds_screen": false
+    },
+    {
+      "time_s": 0.0,
+      "anchor": "green_band",
+      "translation_status": "occluded",
+      "rotation_status": "occluded",
+      "displacement_px": null,
+      "exceeds_screen": false
+    },
+    {
+      "time_s": 0.0,
+      "anchor": "orange_band",
+      "translation_status": "occluded",
+      "rotation_status": "occluded",
+      "displacement_px": null,
+      "exceeds_screen": false
+    },
+    {
+      "time_s": 0.0,
+      "anchor": "purple_band",
+      "translation_status": "visible",
+      "rotation_status": "visible",
+      "displacement_px": 0.0,
+      "exceeds_screen": false
+    },
+    {
+      "time_s": 1.0,
+      "anchor": "arrow",
+      "translation_status": "occluded",
+      "rotation_status": "occluded",
+      "displacement_px": null,
+      "exceeds_screen": false
+    },
+    {
+      "time_s": 1.0,
+      "anchor": "green_band",
+      "translation_status": "occluded",
+      "rotation_status": "occluded",
+      "displacement_px": null,
+      "exceeds_screen": false
+    },
+    {
+      "time_s": 1.0,
+      "anchor": "orange_band",
+      "translation_status": "occluded",
+      "rotation_status": "occluded",
+      "displacement_px": null,
+      "exceeds_screen": false
+    },
+    {
+      "time_s": 1.0,
+      "anchor": "purple_band",
+      "translation_status": "visible",
+      "rotation_status": "visible",
+      "displacement_px": 83.84571774824782,
+      "exceeds_screen": true
+    },
+    {
+      "time_s": 2.0,
+      "anchor": "arrow",
+      "translation_status": "visible",
+      "rotation_status": "occluded",
+      "displacement_px": null,
+      "exceeds_screen": false
+    },
+    {
+      "time_s": 2.0,
+      "anchor": "green_band",
+      "translation_status": "occluded",
+      "rotation_status": "occluded",
+      "displacement_px": null,
+      "exceeds_screen": false
+    },
+    {
+      "time_s": 2.0,
+      "anchor": "orange_band",
+      "translation_status": "occluded",
+      "rotation_status": "visible",
+      "displacement_px": null,
+      "exceeds_screen": false
+    },
+    {
+      "time_s": 2.0,
+      "anchor": "purple_band",
+      "translation_status": "visible",
+      "rotation_status": "visible",
+      "displacement_px": 148.8647100660458,
+      "exceeds_screen": true
+    }
+  ],
+  "paired_visible": 3,
+  "above_screen": 2,
+  "scope": "Paired source point projections at three times. The 5 px threshold is an illustrative screening rule, not measured detection accuracy or service performance."
+}

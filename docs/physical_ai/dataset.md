@@ -3876,3 +3876,6 @@ when constructing data splits. Two loads do not establish a continuous bound.
 [Length-tolerance samples](ak70-length-tolerance.md) retain independently
 commissioned ±1 mm designs and paired encoder and drain traces at 120 g.
 Group the nominal and perturbed designs together when splitting data.
+
+[The tolerance decision](ak70-tolerance-decision.md) links each decision to
+sample, phase and trace hashes. Keep the three related lengths in one split.

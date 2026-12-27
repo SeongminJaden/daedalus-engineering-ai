@@ -24745,3 +24745,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Length tolerance](ak70-length-tolerance.md) independently commissions the ±1 mm AK70 samples at 120 g. Both pass nine gates on both tasks. The +1 mm encoder sample leaves 0.029602 N·m of torque margin. Three discrete samples do not certify continuous tolerance or hardware.
 - [Camera selection](web-label-roll-rotation.md#fixed-camera-selection) screens five source-only poses. The right-hand pose alone retains a visible anchor at every sampled time, with four of 12 visible samples. This is geometric visibility only.
 - Five focused tests pass. Task traces and commissioning handoffs verified; the camera report replays byte-identically. Official guides reviewed. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Sampled design decision and paired rotation screen
+
+- [Tolerance decision](ak70-tolerance-decision.md) verifies twelve phase traces across three lengths. The nominal design passes registered limits. A 3.670 N·m cap rejects the +1 mm encoder sample by 0.000398 N·m. Missing coverage yields no selection.
+- [Paired rotation screen](web-label-roll-rotation.md#paired-rotation-discrimination) compares visible source anchors under rotation and translation. Three pairs are jointly visible and two exceed 5 px. This is a geometric control.
+- Seven focused tests pass. Decision and camera reports replay byte-identically. Official guides reviewed and organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

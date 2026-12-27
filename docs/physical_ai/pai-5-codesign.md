@@ -2266,3 +2266,7 @@ when constructing data splits. Two loads do not establish a continuous bound.
 forearm variants at 120 g before evaluating both tasks. The longer sample
 has 0.029602 N·m of encoder torque margin. These discrete results do not
 establish a continuous manufacturing tolerance.
+
+[The sampled-tolerance decision](ak70-tolerance-decision.md) verifies
+commissioning and task traces before selecting the nominal design. A
+3.670 N·m cap rejects it; missing samples yield no selection.

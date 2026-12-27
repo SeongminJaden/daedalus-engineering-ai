@@ -1,0 +1,381 @@
+{
+  "decisions": {
+    "mass_budget": {
+      "caps": {
+        "mass_kg": 0.814,
+        "stress_pa": 92000.0,
+        "task_error_m": 0.001,
+        "torque_nm": 3.7
+      },
+      "failed": [
+        {
+          "margin": -0.0009851384615385816,
+          "offset_mm": 1,
+          "phase": "movement",
+          "reason": "mass_kg"
+        },
+        {
+          "margin": -0.0009851384615385816,
+          "offset_mm": 1,
+          "phase": "hold",
+          "reason": "mass_kg"
+        },
+        {
+          "margin": -0.0009851384615385816,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "reason": "mass_kg"
+        },
+        {
+          "margin": -0.0009851384615385816,
+          "offset_mm": 1,
+          "phase": "drain",
+          "reason": "mass_kg"
+        }
+      ],
+      "selected_design": null,
+      "status": "ineligible",
+      "unknown": [],
+      "worst": {
+        "mass_kg": {
+          "margin": -0.0009851384615385816,
+          "offset_mm": 1,
+          "phase": "movement",
+          "trace_sha256": "e6e5263328e2421cabd1eb17792f98e98fc71c5471b09f2d1667ff07cae52c14",
+          "value": 0.8149851384615385
+        },
+        "stress_pa": {
+          "margin": 6092.317744868662,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+          "value": 85907.68225513134
+        },
+        "task_error_m": {
+          "margin": 0.0002798486377267632,
+          "offset_mm": 1,
+          "phase": "drain",
+          "trace_sha256": "fa1bee0cf234fb56fe37ebf4d7fd554fce0337926445516c236a49d42db6018e",
+          "value": 0.0007201513622732368
+        },
+        "torque_nm": {
+          "margin": 0.029601954921543605,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+          "value": 3.6703980450784566
+        }
+      }
+    },
+    "registered": {
+      "caps": {
+        "mass_kg": 1.2,
+        "stress_pa": 92000.0,
+        "task_error_m": 0.001,
+        "torque_nm": 3.7
+      },
+      "failed": [],
+      "selected_design": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+      "status": "eligible",
+      "unknown": [],
+      "worst": {
+        "mass_kg": {
+          "margin": 0.38501486153846143,
+          "offset_mm": 1,
+          "phase": "movement",
+          "trace_sha256": "e6e5263328e2421cabd1eb17792f98e98fc71c5471b09f2d1667ff07cae52c14",
+          "value": 0.8149851384615385
+        },
+        "stress_pa": {
+          "margin": 6092.317744868662,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+          "value": 85907.68225513134
+        },
+        "task_error_m": {
+          "margin": 0.0002798486377267632,
+          "offset_mm": 1,
+          "phase": "drain",
+          "trace_sha256": "fa1bee0cf234fb56fe37ebf4d7fd554fce0337926445516c236a49d42db6018e",
+          "value": 0.0007201513622732368
+        },
+        "torque_nm": {
+          "margin": 0.029601954921543605,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+          "value": 3.6703980450784566
+        }
+      }
+    },
+    "stress_budget": {
+      "caps": {
+        "mass_kg": 1.2,
+        "stress_pa": 85800.0,
+        "task_error_m": 0.001,
+        "torque_nm": 3.7
+      },
+      "failed": [
+        {
+          "margin": -107.68225513133802,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "reason": "stress_pa"
+        }
+      ],
+      "selected_design": null,
+      "status": "ineligible",
+      "unknown": [],
+      "worst": {
+        "mass_kg": {
+          "margin": 0.38501486153846143,
+          "offset_mm": 1,
+          "phase": "movement",
+          "trace_sha256": "e6e5263328e2421cabd1eb17792f98e98fc71c5471b09f2d1667ff07cae52c14",
+          "value": 0.8149851384615385
+        },
+        "stress_pa": {
+          "margin": -107.68225513133802,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+          "value": 85907.68225513134
+        },
+        "task_error_m": {
+          "margin": 0.0002798486377267632,
+          "offset_mm": 1,
+          "phase": "drain",
+          "trace_sha256": "fa1bee0cf234fb56fe37ebf4d7fd554fce0337926445516c236a49d42db6018e",
+          "value": 0.0007201513622732368
+        },
+        "torque_nm": {
+          "margin": 0.029601954921543605,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+          "value": 3.6703980450784566
+        }
+      }
+    },
+    "torque_reserve": {
+      "caps": {
+        "mass_kg": 1.2,
+        "stress_pa": 92000.0,
+        "task_error_m": 0.001,
+        "torque_nm": 3.67
+      },
+      "failed": [
+        {
+          "margin": -0.0003980450784566436,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "reason": "torque_nm"
+        }
+      ],
+      "selected_design": null,
+      "status": "ineligible",
+      "unknown": [],
+      "worst": {
+        "mass_kg": {
+          "margin": 0.38501486153846143,
+          "offset_mm": 1,
+          "phase": "movement",
+          "trace_sha256": "e6e5263328e2421cabd1eb17792f98e98fc71c5471b09f2d1667ff07cae52c14",
+          "value": 0.8149851384615385
+        },
+        "stress_pa": {
+          "margin": 6092.317744868662,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+          "value": 85907.68225513134
+        },
+        "task_error_m": {
+          "margin": 0.0002798486377267632,
+          "offset_mm": 1,
+          "phase": "drain",
+          "trace_sha256": "fa1bee0cf234fb56fe37ebf4d7fd554fce0337926445516c236a49d42db6018e",
+          "value": 0.0007201513622732368
+        },
+        "torque_nm": {
+          "margin": -0.0003980450784566436,
+          "offset_mm": 1,
+          "phase": "encoder",
+          "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+          "value": 3.6703980450784566
+        }
+      }
+    }
+  },
+  "design_ids": {
+    "-1": "94d711b03a64b6b8c288105febbf1f01b02cd0fac03cbab6cdc42c360fc4c0d3",
+    "0": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+    "1": "d4f4b844490f4b0384315eb650735c81ebf6bd364b117830eacd44973c638981"
+  },
+  "goals_m": {
+    "drain": [
+      0.375,
+      0.11,
+      0.145
+    ],
+    "encoder": [
+      0.54,
+      0.22,
+      0.095
+    ]
+  },
+  "observations": {
+    "-1": {
+      "drain": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8103357384615386,
+          "stress_pa": 67178.01676488284,
+          "task_error_m": 0.0007182118810695411,
+          "torque_nm": 3.2455827258150487
+        },
+        "status": "passed",
+        "trace_sha256": "38feb6c453326260d29822787dd1e196d826268ab547dd805e3cf60c07521474"
+      },
+      "encoder": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8103357384615386,
+          "stress_pa": 85415.48854572551,
+          "task_error_m": 0.00021571531140388055,
+          "torque_nm": 3.657134109604023
+        },
+        "status": "passed",
+        "trace_sha256": "5bd4516a04efa91f43f4d0311ca90796d47c27cbee778fe9e8c9ad18bd5c929e"
+      },
+      "hold": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8103357384615386,
+          "stress_pa": 66824.26161648551,
+          "torque_nm": 3.2459194168646497
+        },
+        "status": "passed",
+        "trace_sha256": "b8d5fbce96d072db2f17ef2dc555a23fc5595e9cc7a83dd8b361be6cb6d0f36a"
+      },
+      "movement": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8103357384615386,
+          "stress_pa": 68027.71634771448,
+          "torque_nm": 3.276420805092576
+        },
+        "status": "passed",
+        "trace_sha256": "b403d2cb41811930c2b950ac192966fef46712ca68647b2c20598950545e0907"
+      }
+    },
+    "0": {
+      "drain": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8126604384615386,
+          "stress_pa": 67448.13429058927,
+          "task_error_m": 0.0007191915384473884,
+          "torque_nm": 3.254151582081673
+        },
+        "status": "passed",
+        "trace_sha256": "6e2590a90b4f11085c863d1d017a89c54636eb804af603df8e07b50336a4c43e"
+      },
+      "encoder": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8126604384615386,
+          "stress_pa": 85662.98732233713,
+          "task_error_m": 0.00023198674472252795,
+          "torque_nm": 3.6637604102793637
+        },
+        "status": "passed",
+        "trace_sha256": "1e8bd342338eed1421d4fda079172cbc66a73be8d06f8f6241d98ccd84c13c56"
+      },
+      "hold": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8126604384615386,
+          "stress_pa": 67061.88899359806,
+          "torque_nm": 3.2544917559098656
+        },
+        "status": "passed",
+        "trace_sha256": "5149d12384c26779c0fe1797eed54d7a7655b1a7a1ff1daf0d22a824651029e4"
+      },
+      "movement": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8126604384615386,
+          "stress_pa": 68275.83032579768,
+          "torque_nm": 3.2852331065763503
+        },
+        "status": "passed",
+        "trace_sha256": "ff41ad812fcaa11ca3b1331b4ed6ae6703937cd5836aab5a869bfc1768c189da"
+      }
+    },
+    "1": {
+      "drain": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8149851384615385,
+          "stress_pa": 67721.86377376666,
+          "task_error_m": 0.0007201513622732368,
+          "torque_nm": 3.262744638738845
+        },
+        "status": "passed",
+        "trace_sha256": "fa1bee0cf234fb56fe37ebf4d7fd554fce0337926445516c236a49d42db6018e"
+      },
+      "encoder": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8149851384615385,
+          "stress_pa": 85907.68225513134,
+          "task_error_m": 0.00024621464455670583,
+          "torque_nm": 3.6703980450784566
+        },
+        "status": "passed",
+        "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c"
+      },
+      "hold": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8149851384615385,
+          "stress_pa": 67300.62079158638,
+          "torque_nm": 3.2630882804670125
+        },
+        "status": "passed",
+        "trace_sha256": "b1400fd94921bec9e790578b3bba016ad4363f11e99177ca5774eadec1fafc76"
+      },
+      "movement": {
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8149851384615385,
+          "stress_pa": 68525.10918115149,
+          "torque_nm": 3.2940716236071355
+        },
+        "status": "passed",
+        "trace_sha256": "e6e5263328e2421cabd1eb17792f98e98fc71c5471b09f2d1667ff07cae52c14"
+      }
+    }
+  },
+  "offsets_mm": [
+    -1,
+    0,
+    1
+  ],
+  "payload_kg": 0.12,
+  "phases": [
+    "movement",
+    "hold",
+    "encoder",
+    "drain"
+  ],
+  "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+  "schema": "daedalus.ak70_tolerance_decision.v1",
+  "scope": "Decision on the registered nominal design under all three independently commissioned length samples. Each task restarts from its own sample release. Retrospective synthetic evidence, no intervening lengths or hardware assessed.",
+  "sources": {
+    "embodiment-ak70-length-tolerance-v1.json": "41ec20de861565f4854e7321f53b0680753769c45062c5afe9783e649a42a6e9",
+    "embodiment-ak70-short-link-120g-v1.json": "4bba30df3adb29e95d0ef83b680d1647edbf35cfcf8ab63ef6ec26282e55e877"
+  }
+}

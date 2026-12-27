@@ -2920,3 +2920,7 @@ The [fixed-camera source screen](web-label-roll-rotation.md#fixed-camera-selecti
 selects a pose with at least one visible anchor at each of three sampled times.
 It is a local control for a future explicitly configured experiment. APP access,
 camera configuration and service results remain unverified.
+
+The [paired rotation screen](web-label-roll-rotation.md#paired-rotation-discrimination)
+finds two source pairs above a 5 px projection threshold. It provides a
+local control only. APP access and output remain unverified.

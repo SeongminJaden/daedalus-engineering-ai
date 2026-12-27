@@ -3801,3 +3801,7 @@ both simulated tasks on the shorter arm. Encoder torque margin falls to
 independently commissions ±1 mm forearm samples at 120 g. Both pass the
 simulated task gates. The longer sample leaves 0.029602 N·m of encoder torque
 margin. Continuous tolerance and hardware performance remain unverified.
+
+[The sampled-tolerance decision](docs/physical_ai/ak70-tolerance-decision.md)
+qualifies the nominal design across three observed lengths at 120 g.
+A 3.670 N·m torque cap rejects it. Missing samples yield no selection.

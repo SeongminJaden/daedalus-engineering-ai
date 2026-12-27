@@ -2618,3 +2618,7 @@ screens the rotating source with fixed-camera rays. It adds no service result.
 [Fixed-camera selection](web-label-roll-rotation.md#fixed-camera-selection)
 finds one of five poses with a visible anchor at every sampled time. The
 selected pose has four of 12 visible source samples. No WEB output was tested.
+
+[Paired rotation discrimination](web-label-roll-rotation.md#paired-rotation-discrimination)
+finds two visible source pairs above the illustrative 5 px screen at the
+selected camera. Hidden pairs remain unassessed.

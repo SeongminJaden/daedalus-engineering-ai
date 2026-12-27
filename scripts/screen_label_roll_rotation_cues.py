@@ -43,7 +43,7 @@ def anchor(vertices, faces, uv, target):
     return points[best], int(ids[best]), weights[best]
 
 
-def report():
+def report(views_to_screen=None):
     source = source_build()
     if sha(source)!=SOURCE_SHA:
         raise ValueError("Changed source")
@@ -60,7 +60,7 @@ def report():
         point, face, weights = anchor(spool.vertices,spool.faces,spool.visual.uv,uv)
         points[name]=dict(point=point,face=face,weights=weights)
     views = {}
-    for view, eye in VIEWS.items():
+    for view, eye in (VIEWS if views_to_screen is None else views_to_screen).items():
         eye=np.asarray(eye)
         rows=[]
         for tick in (0,4,8):

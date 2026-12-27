@@ -54,3 +54,15 @@ recognition or continuous visibility.
 Reproduce with `.venv/bin/python -m scripts.select_label_roll_camera`.
 The selected pose is a local candidate for an explicitly configured camera
 experiment. No service camera setting or output has been verified.
+
+## Paired rotation discrimination
+
+The [paired source screen](selected-spool-rotation-v1.json) compares the
+selected camera with rotation enabled and frozen. Only three of twelve
+anchor-time pairs are visible in both conditions. The purple band moves
+0, 83.846 and 148.865 px relative to the translation-only control at 0, 1
+and 2 s. Two pairs exceed the illustrative 5 px screen. Hidden pairs retain
+null displacement. This is geometric projection evidence, without rendering,
+recognition or a service result.
+
+Reproduce with `.venv/bin/python -m scripts.audit_selected_spool_rotation`.
