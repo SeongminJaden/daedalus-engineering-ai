@@ -6955,3 +6955,7 @@ commissioning of the changed sections remains unassessed.
 [Paired encoder and drain drive selection](encoder-drain-drive-panel.md) preserves three observed task executions and one unknown comparator. AK70 qualifies at 3.70 N·m.
 
 [Sealed encoder drive selection](encoder-sealed-drive-transfer.md) evaluates the frozen choice on a previously studied drain task and preserves abstention under a tighter budget.
+
+[Sealed drive dataset](sealed-drive-dataset.md) reproduces encoder-only drive
+selection and scores the previously studied drain fixture separately. The
+unobserved AK80 drain slot remains null.

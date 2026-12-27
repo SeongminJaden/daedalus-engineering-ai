@@ -3803,3 +3803,7 @@ commissioning of the changed sections remains unassessed.
 [Paired encoder and drain drive selection](encoder-drain-drive-panel.md) preserves three observed task executions and one unknown comparator. AK70 qualifies at 3.70 N·m.
 
 [Sealed encoder drive selection](encoder-sealed-drive-transfer.md) evaluates the frozen choice on a previously studied drain task and preserves abstention under a tighter budget.
+
+[Sealed drive dataset](sealed-drive-dataset.md) provides a development-only
+reader and separate retrospective evaluation. Four drive–task slots link to
+three observed traces, with one null outcome and shared commissioning lineage.

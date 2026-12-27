@@ -3712,3 +3712,7 @@ intervals do not bound the changed-plant simulations.
 [Paired encoder and drain drive selection](docs/physical_ai/encoder-drain-drive-panel.md) preserves three observed task executions and one unknown comparator. AK70 qualifies at 3.70 N·m.
 
 [Sealed encoder drive selection](docs/physical_ai/encoder-sealed-drive-transfer.md) evaluates the frozen choice on a previously studied drain task and preserves abstention under a tighter budget.
+
+The [sealed drive dataset](docs/physical_ai/sealed-drive-dataset.md) exports
+encoder-only selection inputs and separate retrospective drain outcomes. Three
+of four drive–task slots have synthetic traces; AK80 drain remains unobserved.
