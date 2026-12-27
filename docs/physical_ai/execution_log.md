@@ -23963,3 +23963,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Four-cell selection](four-cell-choice.md) chooses 3.60 mm under registered caps, 3.66 mm under a tighter stress cap, and abstains under combined tight limits. This is retrospective.
 - [Texture-guided witnesses](workcell-texture-witness.md) detect a localized roughness change on all twelve synthetic nodes after projecting onto candidate geometry.
 - Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Discrete wall coverage and topology
+
+- [Wall coverage](four-cell-wall-coverage.md) retains the 3.59 mm original-indicator sample and marks missing offset combinations unknown.
+- [Topology controls](workcell-topology-control.md) preserve Euler characteristic after subdivision and detect a removed face. APP input limits were checked locally.
+- Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

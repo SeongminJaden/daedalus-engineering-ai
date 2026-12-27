@@ -21,3 +21,5 @@ limit independence. Full-batch duty and hardware performance remain unknown.
 
 [Report](embodiment-four-cell-choice-v1.json). Reproduce with
 `env -u PYTHONPATH .venv/bin/python -m projects.manipulator.embodiment_four_cell_choice`.
+
+[Discrete wall coverage](four-cell-wall-coverage.md) retains missing offset and task combinations.

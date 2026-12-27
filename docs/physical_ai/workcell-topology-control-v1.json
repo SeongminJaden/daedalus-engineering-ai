@@ -1,0 +1,85 @@
+{
+  "schema": "daedalus.workcell_topology_control.v1",
+  "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "node": "bushing-3-8",
+  "weld_grid_m": 1e-07,
+  "controls": {
+    "subdivided": {
+      "candidate_sha256": "52b59010546c48b413672b57f9ca9ae6340f0074d6656d4b1a46e09826d9c002",
+      "node": {
+        "source": {
+          "triangles": 3376,
+          "welded_used_vertices": 1688,
+          "components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "euler": 0,
+          "boundary_length_m": 0.0,
+          "surface_area_m2": 0.011359963732457271
+        },
+        "candidate": {
+          "triangles": 13504,
+          "welded_used_vertices": 6752,
+          "components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "euler": 0,
+          "boundary_length_m": 0.0,
+          "surface_area_m2": 0.011359964799461008
+        },
+        "invariant_changes": [],
+        "boundary_length_change_m": 0.0,
+        "area_change_m2": 1.0670037371013352e-09
+      },
+      "app_input_limits": {
+        "triangle_instances": 402330,
+        "conservative_pixels": 91136,
+        "within_conservative_limits": true
+      },
+      "changed_nodes": []
+    },
+    "missing_face": {
+      "candidate_sha256": "97c188953940ba4e5fa9c8ac555e18747b153dd20999d699c3216171f8e3f862",
+      "node": {
+        "source": {
+          "triangles": 3376,
+          "welded_used_vertices": 1688,
+          "components": 1,
+          "boundary_edges": 0,
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "euler": 0,
+          "boundary_length_m": 0.0,
+          "surface_area_m2": 0.011359963732457271
+        },
+        "candidate": {
+          "triangles": 13503,
+          "welded_used_vertices": 6752,
+          "components": 1,
+          "boundary_edges": 3,
+          "nonmanifold_edges": 0,
+          "degenerate_triangles": 0,
+          "euler": -1,
+          "boundary_length_m": 0.015486939048040828,
+          "surface_area_m2": 0.011358170384458643
+        },
+        "invariant_changes": [
+          "euler"
+        ],
+        "boundary_length_change_m": 0.015486939048040828,
+        "area_change_m2": -1.7933479986281115e-06
+      },
+      "app_input_limits": {
+        "triangle_instances": 402329,
+        "conservative_pixels": 91136,
+        "within_conservative_limits": true
+      },
+      "changed_nodes": [
+        "bushing-3-8"
+      ]
+    }
+  },
+  "scope": "Synthetic subdivision and removal of one triangle. Welded invariants detect this opening without certifying geometry, clearance or service behavior."
+}

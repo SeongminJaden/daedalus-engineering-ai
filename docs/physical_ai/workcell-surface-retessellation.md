@@ -16,3 +16,5 @@ No WEB or APP service output is involved.
 
 [Local report](workcell-surface-retessellation-v1.json). Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.study_workcell_surface_retessellation`.
+
+[Topology controls](workcell-topology-control.md) compare a subdivided bushing and a missing face locally. No service output was evaluated.

@@ -3488,3 +3488,5 @@ intervals do not bound the changed-plant simulations.
 [Complete reset and fixture comparison](docs/physical_ai/original-reset-relay.md) measures the missing relay cells. [Material patch coverage](docs/physical_ai/workcell-material-patch-coverage.md) records a sparse-probe blind spot and a texture-guided witness.
 
 [Four-cell design selection](docs/physical_ai/four-cell-choice.md) evaluates both resets and fixtures. [Texture-guided witnesses](docs/physical_ai/workcell-texture-witness.md) project localized material faults onto a retessellated surface.
+
+[Discrete wall coverage](docs/physical_ai/four-cell-wall-coverage.md) separates observed manufacturing samples from unknown conditions. [Topology controls](docs/physical_ai/workcell-topology-control.md) detect a missing face after retessellation.

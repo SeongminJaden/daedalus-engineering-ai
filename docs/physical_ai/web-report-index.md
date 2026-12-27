@@ -2395,3 +2395,5 @@ result is established.
 [Material patch coverage](workcell-material-patch-coverage.md) measures local sparse-probe misses and a texture-guided control. No service output was evaluated.
 
 [Texture-guided witnesses](workcell-texture-witness.md) project localized material differences onto candidate surfaces. No service output was evaluated.
+
+[Topology controls](workcell-topology-control.md) compare a subdivided bushing and a missing face locally. No service output was evaluated.

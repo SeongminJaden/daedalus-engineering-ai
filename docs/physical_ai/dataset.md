@@ -3585,3 +3585,5 @@ commissioning of the changed sections remains unassessed.
 [Original-reset relay](original-reset-relay.md) completes the four-cell comparison.
 
 [Four-cell selection](four-cell-choice.md) retains unknown cells and compares explicit stress and torque caps.
+
+[Discrete wall coverage](four-cell-wall-coverage.md) retains missing offset and task combinations.
