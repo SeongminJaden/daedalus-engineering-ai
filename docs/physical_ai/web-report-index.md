@@ -2467,3 +2467,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Camera translation controls](beta-camera-extrinsics.md) quantify target ownership changes caused by camera offset alone. No WEB return was evaluated.
 
 [Lift phase uncertainty](beta-lift-phase-uncertainty.md) bounds coordinated lift duration under a relative clock shift. No WEB return was evaluated.
+
+[Stereo correspondence controls](beta-stereo-correspondence.md) distinguish swapped matches from an epipolar-consistent wrong match. This is a local synthetic control, not a service result.

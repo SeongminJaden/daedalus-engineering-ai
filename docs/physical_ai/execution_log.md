@@ -24281,3 +24281,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Micrometer intermediate clock](micrometer-intermediate-clock.md) passes the 3.58 N·m reserve at 6.25 s in one reused-fixture simulation. The reference is still moving at 6 s.
 - Both tester guides reviewed. WEB session expired, organizer email search found no match, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Locator admission and stereo correspondence
+
+- [Locator-fork admission](locator-fork-transfer.md) excludes the authored point before inference on historical and training-displacement separation. No transfer outcome is available.
+- [Stereo controls](beta-stereo-correspondence.md) detect swapped synthetic matches, while a 2 px along-line error reconstructs 12.368 mm away despite a near-zero residual.
+- Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

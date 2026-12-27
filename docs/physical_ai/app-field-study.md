@@ -2766,3 +2766,5 @@ No account, application, terms acceptance or cloud resource was created.
 [Animated camera controls](beta-camera-extrinsics.md) measure the effect of camera translation at 0.5 s. These are local synthetic controls, not APP results.
 
 [Lift phase uncertainty](beta-lift-phase-uncertainty.md) provides an APP receipt-bound motion review after declared cloud closure. Synthetic controls do not establish APP results.
+
+[Stereo correspondence controls](beta-stereo-correspondence.md) distinguish swapped matches from an epipolar-consistent wrong match. This is a local synthetic control, not a service result.

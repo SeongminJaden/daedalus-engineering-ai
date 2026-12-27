@@ -3592,3 +3592,5 @@ intervals do not bound the changed-plant simulations.
 [Micrometer reserve retiming](docs/physical_ai/micrometer-reserve-retime.md) compares a new 80-tick continuation with the failed 64-tick reserve check.
 
 [Intermediate micrometer timing](docs/physical_ai/micrometer-intermediate-clock.md) records a 72-tick simulated continuation passing the 3.58 N·m reserve at 6.25 s. The 6.00 s full-route deadline remains unmet.
+
+[Locator-fork admission](docs/physical_ai/locator-fork-transfer.md) retains an excluded synthetic target before policy inference. Transfer performance remains unknown.

@@ -1,0 +1,38 @@
+{
+  "schema": "daedalus.synthetic_stereo_correspondence.v1",
+  "source_sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
+  "rig_sha256": "1edc55ceca354605795017d9482da529bbc1010b101be390525666b4324aba3f",
+  "swapped_indices": [
+    0,
+    280
+  ],
+  "rows": {
+    "identity": {
+      "matches": 378,
+      "max_sampson_px": 2.5009309923939515e-14,
+      "rms_sampson_px": 6.422689291819932e-15,
+      "over_1px": 0,
+      "witness_indices": []
+    },
+    "swapped": {
+      "matches": 378,
+      "max_sampson_px": 13.450782592645007,
+      "rms_sampson_px": 0.9194455093268141,
+      "over_1px": 2,
+      "witness_indices": [
+        0,
+        280
+      ]
+    }
+  },
+  "along_line_control": {
+    "index": 280,
+    "second_image_shift_px": 2.0,
+    "sampson_px": 5.84829479534284e-15,
+    "reconstruction_error_mm": 12.368359810939753
+  },
+  "identity_max_reconstruction_error_mm": 1.2876238650895959e-12,
+  "service_result_verified": false,
+  "spending_authorized": false,
+  "scope": "Exact synthetic center correspondences and fixed pinhole cameras. Sampson distance is a first-order epipolar residual. An epipolar-consistent match can still be wrong; this does not measure capture or service output."
+}

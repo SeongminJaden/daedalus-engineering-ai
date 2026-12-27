@@ -2075,3 +2075,5 @@ commissioning of the changed sections remains unassessed.
 [Micrometer reserve retiming](micrometer-reserve-retime.md) records one exploratory 80-tick continuation. The 6.5 s route passes the joint reserve; the original 6 s deadline remains unmet. Keep the failed deadline and reused fixture lineage.
 
 [Intermediate micrometer timing](micrometer-intermediate-clock.md) records a 72-tick simulated continuation passing the 3.58 N·m reserve at 6.25 s. The 6.00 s full-route deadline remains unmet.
+
+[Locator-fork admission](locator-fork-transfer.md) retains an excluded synthetic target before policy inference. Transfer performance remains unknown.
