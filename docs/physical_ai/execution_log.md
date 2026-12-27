@@ -24727,3 +24727,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Shorter-link commissioning](ak70-short-link-commission.md) releases the 125.462 mm AK70 at 110 g. Both tasks pass nine gates. Encoder peaks at 3.610254 N·m with 0.231 mm final error; drain peaks at 3.209970 N·m with 0.724 mm error. Trace hashes and release handoffs verified.
 - [Local tag raster](workcell-label-roll-texture-motion.md#local-tag-plane-raster-control) recovers all 25,600 source pixels after index repair. The original has no valid tag UV coverage. This is a local orthographic control.
 - Five focused tests pass. Official guides reviewed; organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Label-arbor transfer and rotating WEB candidate
+
+- [Label-arbor transfer](ak70-label-arbor-lengths.md) passes nine gates for both designs. The shorter arm reduces peak request from 3.425376 to 3.247598 N·m and increases minimum stock gap from 21.014 to 27.841 mm. Final error rises from 0.339 to 0.363 mm. This fixture was excluded from link selection and was historically studied with the policy.
+- [Rotating label-roll candidate](web-label-roll-rotation.md) adds a 90-degree spool rotation. Local identity and frozen-rotation controls yield 0 and 84.853 mm maximum vertex error. The mesh and texture payload is unchanged; the GLB grows by 548 bytes.
+- Seven focused tests pass. Trace hashes and own-release handoffs verified. Official guides reviewed; organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

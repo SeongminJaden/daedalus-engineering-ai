@@ -3788,3 +3788,7 @@ shorter design still requires commissioning and dynamic validation.
 [Independent shorter-link commissioning](docs/physical_ai/ak70-short-link-commission.md)
 passes both simulated 110 g tasks. Encoder peak demand is 3.610254 N·m
 and final error is 0.231 mm. Physical validation remains open.
+
+[Label-roll transfer](docs/physical_ai/ak70-label-arbor-lengths.md) tests the
+selected shorter forearm on a fixture excluded from length selection.
+Both designs pass in simulation; the shorter arm reduces torque and stress.

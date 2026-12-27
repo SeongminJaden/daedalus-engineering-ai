@@ -2607,3 +2607,7 @@ or detector performance was measured.
 The [local tag raster](workcell-label-roll-texture-motion.md#local-tag-plane-raster-control)
 compares source and repaired diffuse pixels. No detector or service result
 was evaluated.
+
+[Rotating label-roll candidate](web-label-roll-rotation.md) adds an angular
+motion control to the textured scene. Local identity and frozen-rotation
+controls are available. No WEB job or issue was submitted.

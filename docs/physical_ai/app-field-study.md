@@ -2905,3 +2905,10 @@ provides an offline sampling reference. No APP run was performed.
 
 The [local tag raster](workcell-label-roll-texture-motion.md#local-tag-plane-raster-control)
 provides an orthographic reference for a future authorized comparison.
+
+The [rotation input preflight](label-roll-rotation-app-preflight-v1.json)
+finds a 548-byte GLB increase over the translation-only source. Packed
+mesh/texture payload is unchanged at 3,969,796 hypothetical bytes. Animation
+accessors and runtime overhead are separate. No GPU memory or APP run was
+measured. Reproduce with
+`.venv/bin/python -m scripts.preflight_app_label_roll_rotation`.

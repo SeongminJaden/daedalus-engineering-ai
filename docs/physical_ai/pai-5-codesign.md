@@ -2253,3 +2253,7 @@ remain null until commissioning and motion are assessed.
 [Shorter-link commissioning](ak70-short-link-commission.md) adds a new
 design-specific release and two independent 110 g task rollouts. Preserve
 the original encoder's withheld outcome and the new task traces separately.
+
+[Label-roll transfer](ak70-label-arbor-lengths.md) retains both independently
+commissioned 110 g designs and their paired task traces. The fixture was
+excluded from length selection and was previously studied with the policy.

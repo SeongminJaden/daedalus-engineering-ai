@@ -1,0 +1,75 @@
+{
+  "schema": "daedalus.app_label_roll_rotation_preflight.v1",
+  "source": {
+    "sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "glb_bytes": 3831904,
+    "limits": {
+      "triangles": 505338,
+      "texture_pixels": 58368,
+      "image_dimensions": [
+        [
+          160,
+          160
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "texture_count": 2,
+      "scene_nodes": 153,
+      "below_reference_limits": true
+    },
+    "payload": {
+      "unique_meshes": 153,
+      "unique_accessors": 174,
+      "packed_accessor_bytes": 3658512,
+      "rgba8_full_mip_bytes": 311284,
+      "hypothetical_payload_bytes": 3969796
+    },
+    "animation": {
+      "unique_animation_accessors": 4,
+      "additional_accessor_bytes": 360
+    }
+  },
+  "candidate": {
+    "sha256": "d29a9365923a918270d0a6f815880bf9a3d7bf4d6d08df762c1a6822a2743758",
+    "glb_bytes": 3832452,
+    "limits": {
+      "triangles": 505338,
+      "texture_pixels": 58368,
+      "image_dimensions": [
+        [
+          160,
+          160
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "texture_count": 2,
+      "scene_nodes": 155,
+      "below_reference_limits": true
+    },
+    "payload": {
+      "unique_meshes": 153,
+      "unique_accessors": 174,
+      "packed_accessor_bytes": 3658512,
+      "rgba8_full_mip_bytes": 311284,
+      "hypothetical_payload_bytes": 3969796
+    },
+    "animation": {
+      "unique_animation_accessors": 5,
+      "additional_accessor_bytes": 504
+    }
+  },
+  "glb_delta_bytes": 548,
+  "mesh_texture_payload_delta_bytes": 0,
+  "host_approval_verified": false,
+  "device_eligibility_verified": false,
+  "billing_verified": false,
+  "app_run": false,
+  "spending_authorized": false,
+  "scope": "Local input inspection. Packed mesh/texture payload excludes animation and runtime overhead. No GPU memory, cloud cost or APP behavior was measured."
+}

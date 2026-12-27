@@ -1,0 +1,73 @@
+{
+  "schema": "daedalus.label_roll_rotation_candidate.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "candidate_sha256": "d29a9365923a918270d0a6f815880bf9a3d7bf4d6d08df762c1a6822a2743758",
+  "bytes": 3832452,
+  "times_s": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+  ],
+  "rotation_axis": [
+    0,
+    1,
+    0
+  ],
+  "pivot_m": [
+    1.55,
+    0.865,
+    -0.2
+  ],
+  "angle_deg": 90.0,
+  "source_vertex_m": [
+    1.4914578199386597,
+    0.847000002861023,
+    -0.21314607560634613
+  ],
+  "final_vertex_displacement_m": 0.08485288622294665,
+  "projected_vertex_shift_px": {
+    "overhead": [
+      0.0,
+      30.47174632862084,
+      56.83556685295289,
+      78.86445032389592,
+      100.43302274730999,
+      123.71530633457361,
+      145.8061521526509,
+      166.49279645389285,
+      185.57602593159265
+    ],
+    "oblique": [
+      0.0,
+      23.575162763393777,
+      45.91045107248961,
+      66.41368259037462,
+      86.14820758018024,
+      105.70777672809831,
+      123.65386039492815,
+      139.55147609272635,
+      152.96763892773353
+    ]
+  },
+  "archived_exact_matches": [],
+  "archived_scene_check": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "indexed_jobs": 23,
+  "live_job_list_verified": false,
+  "scope": "Synthetic rotating spool with unchanged mesh and texture. One vertex projection is not visibility or detector evidence. No service run, contact or dynamics."
+}
