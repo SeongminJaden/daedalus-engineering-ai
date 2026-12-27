@@ -60,3 +60,20 @@ def test_bound_support_acceleration():
     assert support["candidate"]["projected_load_margin_mm"] < support["candidate"]["projected_com_support_margin_mm"]
     assert support["candidate"]["acceleration_interval_m_s2"]["max_m_s2"] > 0
     assert packet["service_provenance_verified"] is False
+
+
+def test_support_draft_requires_bound_lost_capability():
+    from scripts.screen_workcell_bushing_support import compare, shifted
+    support = compare(shifted([-.04, 0, 0]), direction_xz=[1, 0])
+    packet = dict(schema="daedalus.web_high_detail_review.v1", track="web", run_id="synthetic",
+                  build="synthetic", settings_sha256=study.sha(b"control"),
+                  source_sha256=support["source_sha256"], output_sha256=support["candidate_sha256"],
+                  bushing_support=support)
+    draft = study.draft_support_issue(packet, 8)
+    assert draft["candidate_interval"]["max_m_s2"] < 8 < draft["source_interval"]["max_m_s2"]
+    assert not draft["submission_authorized"]
+    assert study.draft_support_issue(packet, 4) is None
+    with pytest.raises(ValueError, match="positive acceleration"):
+        study.draft_support_issue(packet, float("nan"))
+    with pytest.raises(ValueError, match="Bound directional"):
+        study.draft_support_issue(dict(packet, output_sha256=study.sha(b"changed")), 8)

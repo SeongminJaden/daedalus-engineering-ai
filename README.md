@@ -3562,3 +3562,5 @@ intervals do not bound the changed-plant simulations.
 [Spring mount study](docs/physical_ai/grating-spring-mount.md) maps the proposed pins to the arm CAD. The zero-stand-off spring envelope overlaps the upper arm at all sampled poses.
 
 [Axial stand-off](docs/physical_ai/grating-spring-standoff.md) clears sampled stock with a 34.3 mm pin translation. Bracket strength and installed clearance remain unverified.
+
+[Mount bar study](docs/physical_ai/grating-mount-bars.md) screens hypothetical bracket load and mass. The fixed anchor exceeds the illustrative deflection limit.

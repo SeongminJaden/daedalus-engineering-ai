@@ -1,6 +1,7 @@
 """Bind a declared WEB return to the high-detail workcell's local checks."""
 import argparse
 import json
+import math
 from pathlib import Path
 
 from scripts.bind_beta_evidence_receipt import amount, sha as valid_sha
@@ -114,6 +115,39 @@ def draft_bore_issue(packet):
                 witness=w, markdown="\n".join(lines) + "\n", submission_authorized=False)
 
 
+def draft_support_issue(packet, required_acceleration):
+    """Draft only a lost quasi-static acceleration capability with valid contact."""
+    if (packet.get("schema") != "daedalus.web_high_detail_review.v1" or packet.get("track") != "web"
+            or isinstance(required_acceleration, bool) or not isinstance(required_acceleration, (int, float))
+            or not math.isfinite(required_acceleration) or required_acceleration <= 0):
+        raise ValueError("Expected WEB review and positive acceleration requirement")
+    support = packet.get("bushing_support", {})
+    if (support.get("source_sha256") != packet["source_sha256"]
+            or support.get("candidate_sha256") != packet["output_sha256"]
+            or "acceleration_direction_xz" not in support):
+        raise ValueError("Bound directional support evidence required")
+    from scripts.screen_workcell_bushing_support import lost_acceleration
+    witness = lost_acceleration(support, required_acceleration)
+    if witness is None:
+        return None
+    a, b = witness
+    direction = support["acceleration_direction_xz"]
+    lines = ["# WEB workcell — local support-envelope finding draft", "",
+             f"Declared run: {packet['run_id']}", f"Declared build: {packet['build']}",
+             f"Settings SHA-256: {packet['settings_sha256']}",
+             f"Source SHA-256: {packet['source_sha256']}", f"Output SHA-256: {packet['output_sha256']}", "",
+             f"At bushing-0-0 on bin-0, the source admits {required_acceleration:g} m/s² "
+             f"along XZ direction {direction} under the quasi-static support-hull model. "
+             f"The returned interval is {b['min_m_s2']:.6g} to {b['max_m_s2']} m/s².", "",
+             "Verify the service receipt and preset, then inspect the bin seating and COM projection "
+             "on the returned GLB. The screen assumes unlimited friction and does not measure "
+             "contact pressure, fastening or transient stability. Confirm the finding manually "
+             "and check existing reports before submitting."]
+    return dict(schema="daedalus.web_support_envelope_draft.v1", status="local_draft",
+                required_acceleration_m_s2=required_acceleration, source_interval=a, candidate_interval=b,
+                markdown="\n".join(lines) + "\n", submission_authorized=False)
+
+
 def control_candidate(shift=False):
     source = source_bytes(SOURCE)
     candidate = source
@@ -148,13 +182,18 @@ if __name__ == "__main__":
                         help="Include quasi-static bushing support at horizontal acceleration in m/s²")
     parser.add_argument("--support-direction-xz", type=float, nargs=2, metavar=("DX", "DZ"),
                         help="Include the nonnegative acceleration interval along this direction")
+    parser.add_argument("--draft-support-at", type=float, help="Draft one lost support capability at this acceleration in m/s²")
     args = parser.parse_args()
     if bool(args.receipt) != bool(args.candidate) or bool(args.control) == bool(args.receipt):
         parser.error("Provide a receipt and candidate, or --control")
     if args.candidate and args.candidate.stat().st_size > MAX_BYTES:
         parser.error("Candidate exceeds local size limit")
+    if args.draft_support_at is not None and (args.support_direction_xz is None or args.draft_bore):
+        parser.error("Support draft requires a direction and cannot be combined with a bore draft")
     result = control(args.control == "shifted", args.support_accel_xz, args.support_direction_xz) if args.control else review(
         json.loads(args.receipt.read_bytes()), args.candidate.read_bytes(), args.support_accel_xz, args.support_direction_xz)
     if args.draft_bore:
         result = draft_bore_issue(result["review"] if args.control else result)
+    if args.draft_support_at is not None:
+        result = draft_support_issue(result["review"] if args.control else result, args.draft_support_at)
     print(json.dumps(result, indent=2, allow_nan=False))

@@ -24186,3 +24186,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Stand-off](grating-spring-standoff.md) clears modeled stock at 18 sampled poses with 34.3 mm axial translation. Attachment reach and added transverse moment remain design constraints.
 - [Directional support](workcell-bushing-support.md#directional-acceleration-envelope) derives quasi-static acceleration intervals for the synthetic bushing. Bound WEB and APP reviewers accept the screen.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Mount bars and support finding drafts
+
+- [Mount bars](grating-mount-bars.md) pass illustrative gross stress and buckling checks. The 155 mm anchor exceeds the 1 mm deflection limit at 1.148 mm. Installed fit remains unverified.
+- [Support drafts](workcell-bushing-support.md#support-capability-finding-drafts) require a bound directional capability loss and keep WEB and APP receipts separate. Synthetic controls do not establish service defects.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

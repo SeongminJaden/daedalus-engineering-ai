@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import io
 import json
+import math
 from pathlib import Path
 
 import numpy as np
@@ -233,6 +234,19 @@ def envelope_controls():
                     ("edge_positive", shifted([-.04, 0, 0]), [1, 0]),
                     ("edge_negative", shifted([-.04, 0, 0]), [-1, 0]),
                     ("overhang_positive", shifted([-.06, 0, 0]), [1, 0]))})
+
+
+def lost_acceleration(support, required):
+    """Return a directional capability witness only when both contacts are assessed."""
+    if isinstance(required, bool) or not isinstance(required, (float, int)) or not math.isfinite(required) or required <= 0:
+        raise ValueError("Expected positive acceleration requirement")
+    if "acceleration_direction_xz" not in support:
+        raise ValueError("Directional support evidence required")
+    a, b = (support[k]["acceleration_interval_m_s2"] for k in ("source", "candidate"))
+    def contains(interval):
+        return interval is not None and interval["min_m_s2"] <= required and (
+            interval["max_m_s2"] is None or required <= interval["max_m_s2"])
+    return (a, b) if a is not None and b is not None and contains(a) and not contains(b) else None
 
 
 if __name__ == "__main__":

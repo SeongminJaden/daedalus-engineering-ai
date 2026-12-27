@@ -77,3 +77,19 @@ unverified. An empty interval also covers missing contact.
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_bushing_support --envelope-controls
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_web_high_detail_receipt RECEIPT.json RETURNED.glb --support-direction-xz 1 0
 ```
+
+## Support capability finding drafts
+
+The bound WEB and APP reviewers can draft one lost directional support
+capability at a preselected acceleration. Both the source and returned
+contact intervals must be assessed. Missing contact is a separate mechanism.
+The local draft requires manual receipt and duplicate-report review.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_web_high_detail_receipt RECEIPT.json RETURNED.glb --support-direction-xz 1 0 --draft-support-at 8
+```
+
+For APP, use the same flags with `scripts.review_app_bound_workcell_pair`
+and its required paired cloud, output and settings evidence. A synthetic
+40 mm shift loses the 8 m/s² capability along +X in the local model.
+No service defect or APP result is established by this control.

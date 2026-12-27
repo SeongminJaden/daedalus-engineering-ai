@@ -87,3 +87,5 @@ The static 002 return review now accepts the [bushing acceleration screen](workc
 The bound APP workcell pair reviewer can include the [002 support acceleration screen](workcell-bushing-support.md#horizontal-acceleration) after declared cloud and output identity checks. No APP output was evaluated.
 
 The bound reviewer accepts `--support-direction-xz` for the [directional acceleration envelope](workcell-bushing-support.md#directional-acceleration-envelope). This is a local quasi-static screen. No service return was evaluated.
+
+The bound reviewer can draft a [directional support capability finding](workcell-bushing-support.md#support-capability-finding-drafts) after receipt checks. Synthetic controls are not service defects.

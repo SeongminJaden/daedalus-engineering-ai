@@ -74,3 +74,21 @@ def test_bound_support_review_and_blocked_cloud(monkeypatch):
     args[2]["b"] += b" "
     result = study.review(*args, support_accel_xz=[4, 0])
     assert result["status"] == "review_required" and "bushing_support" not in result
+
+
+def test_app_support_draft_requires_bound_loss(monkeypatch):
+    from scripts.screen_workcell_bushing_support import shifted, SOURCE
+    import pytest
+    monkeypatch.setattr(study, "pair_review", lambda *a, **kw: dict(local_control=True))
+    args = fixture()
+    args[3][SOURCE] = shifted([-.04, 0, 0])
+    row, = (r for r in args[1] if r["file"] == SOURCE)
+    row["output_sha256"] = hashlib.sha256(args[3][SOURCE]).hexdigest()
+    packet = study.review(*args, support_direction_xz=[1, 0])
+    draft = study.draft_support_issue(packet, 8)
+    assert draft["candidate_interval"]["max_m_s2"] < 8 < draft["source_interval"]["max_m_s2"]
+    assert not draft["submission_authorized"]
+    assert study.draft_support_issue(packet, 4) is None
+    args[2]["b"] += b" "
+    with pytest.raises(ValueError, match="Bound APP review"):
+        study.draft_support_issue(study.review(*args, support_direction_xz=[1, 0]), 8)
