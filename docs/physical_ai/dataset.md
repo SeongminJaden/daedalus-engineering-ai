@@ -3615,3 +3615,5 @@ commissioning of the changed sections remains unassessed.
 [Modular fixture admission](fixture-lattice-admission.md) screens 100 sites without policy queries or dynamics. Thirty-five pass the geometric checks.
 
 [Fixture datum execution](lattice-datum-execution.md) records two passing simulations with shared commands. The fallback was not exercised.
+
+[Two-datum design search](two-datum-design-search.md) selects the minimum-mass feasible design from pinned simulations and abstains under joint tight caps.

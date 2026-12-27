@@ -29,3 +29,18 @@ unresolved. This screen covers sampled mid-plane offsets only.
 ```
 
 The local 001/002 input and closed-session binding regressions were checked again on 27 December. No completed APP receipts or approved cloud host were verified. The paired plan remains unstarted.
+
+## Bound fit screening
+
+The [fit wrapper](../../scripts/review_app_bound_workcell_fit.py) checks
+both declared closed-session receipts before applying the sampled fit cap.
+A missing or mismatched cloud receipt stops the fit screen. The wrapper
+retains failed and unresolved cases and grants no spending authority.
+
+```sh
+.venv/bin/python -m scripts.review_app_bound_workcell_fit BUNDLE.json RECEIPTS.json CLOUD_FILES.json OUTPUT_FILES.json SETTINGS.json --build BUILD_ID --plan-as-of ISO_TIMESTAMP --max-delta-um 1
+```
+
+The example cap is illustrative. Use a task-specific limit fixed before
+review. All receipt and output paths should remain private. The regression
+uses synthetic evidence and establishes no APP execution.

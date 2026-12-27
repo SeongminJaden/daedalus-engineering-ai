@@ -37,6 +37,8 @@ def review(receipt, candidate):
     source = bind(receipt, candidate)
     bore = bore_compare(candidate, SOURCE)
     topology = compare_rows(inspect_blob(source), inspect_blob(candidate))
+    fit_witnesses = [dict(node=row["node"], **sample) for row in bore["rows"]
+                     for sample in row["samples"] if sample["fit_decision_changed"]]
     try:
         camera = camera_compare(SOURCE, candidate)
         rows = camera["rows"]
@@ -44,7 +46,11 @@ def review(receipt, candidate):
         for row in rows:
             for key, value in row["transitions"].items():
                 transitions[key] = transitions.get(key, 0) + value
+        worst = max((r for r in rows if r["max_paired_visible_depth_error_mm"] is not None),
+                    key=lambda r: r["max_paired_visible_depth_error_mm"], default=None)
         camera_summary = dict(status="sampled", rows=len(rows), transitions=transitions,
+                              worst_depth_site=({k: worst[k] for k in
+                                  ("node", "view", "max_paired_visible_depth_error_mm")} if worst else None),
                               max_paired_visible_depth_error_mm=max(
                                   (r["max_paired_visible_depth_error_mm"] for r in rows
                                    if r["max_paired_visible_depth_error_mm"] is not None), default=None))
@@ -56,6 +62,7 @@ def review(receipt, candidate):
                 settings_sha256=receipt["settings_sha256"],
                 bore=dict(unresolved_nodes=bore["unresolved_nodes"],
                           changed_decisions=bore["changed_decisions"],
+                          changed_fit_samples=fit_witnesses,
                           maximum_absolute_delta_um=bore["maximum_absolute_delta_um"]),
                 topology=dict(missing_nodes=topology["missing_nodes"], added_nodes=topology["added_nodes"],
                               changed_surface_count=len(topology["changed_surface_nodes"]),
@@ -64,6 +71,34 @@ def review(receipt, candidate):
                 scope="Declared receipt consistency and local sampled checks only. "
                       "Surface fingerprints can change under valid remeshing. "
                       "No service authenticity, billing or continuous fit is certified.")
+
+
+def draft_bore_issue(packet):
+    """Prepare one local draft from a changed fit decision, without submitting it."""
+    if packet.get("schema") != "daedalus.web_high_detail_review.v1" or packet.get("track") != "web":
+        raise ValueError("Expected a WEB high-detail review")
+    witnesses = packet["bore"]["changed_fit_samples"]
+    if len(witnesses) != packet["bore"]["changed_decisions"]:
+        raise ValueError("Incomplete fit witnesses")
+    if not witnesses:
+        return None
+    w = min(witnesses, key=lambda r: (r["node"], r["offset_um"], r["heading_deg"]))
+    if (w["source_um"] > 0) == (w["supplied_um"] > 0):
+        raise ValueError("Witness does not change a fit decision")
+    lines = ["# WEB high-detail workcell — local fit finding draft", "",
+             f"Declared run: {packet['run_id']}", f"Declared build: {packet['build']}",
+             f"Settings SHA-256: {packet['settings_sha256']}",
+             f"Source SHA-256: {packet['source_sha256']}",
+             f"Output SHA-256: {packet['output_sha256']}", "",
+             f"At {w['node']}, offset {w['offset_um']} µm and heading {w['heading_deg']}°, "
+             f"the sampled radial margin changes from {w['source_um']:.6f} to "
+             f"{w['supplied_um']:.6f} µm.", "",
+             "Verify the actual service receipt and settings, then repeat the fixed source-axis "
+             "mid-plane check on the returned GLB. Attach the selected witness and a redacted "
+             "capture after manual review. Other geometry and camera observations may have "
+             "different causes. This draft does not establish service provenance."]
+    return dict(schema="daedalus.web_high_detail_fit_draft.v1", status="local_draft",
+                witness=w, markdown="\n".join(lines) + "\n", submission_authorized=False)
 
 
 def control(shift=False):
@@ -90,6 +125,7 @@ if __name__ == "__main__":
     parser.add_argument("receipt", type=Path, nargs="?")
     parser.add_argument("candidate", type=Path, nargs="?")
     parser.add_argument("--control", choices=("identity", "shifted"))
+    parser.add_argument("--draft-bore", action="store_true")
     args = parser.parse_args()
     if bool(args.receipt) != bool(args.candidate) or bool(args.control) == bool(args.receipt):
         parser.error("Provide a receipt and candidate, or --control")
@@ -97,4 +133,6 @@ if __name__ == "__main__":
         parser.error("Candidate exceeds local size limit")
     result = control(args.control == "shifted") if args.control else review(
         json.loads(args.receipt.read_bytes()), args.candidate.read_bytes())
+    if args.draft_bore:
+        result = draft_bore_issue(result["review"] if args.control else result)
     print(json.dumps(result, indent=2, allow_nan=False))

@@ -3518,3 +3518,5 @@ intervals do not bound the changed-plant simulations.
 [Modular fixture admission](docs/physical_ai/fixture-lattice-admission.md) screens 100 sites without policy queries or dynamics. Thirty-five pass the geometric checks.
 
 [Fixture datum execution](docs/physical_ai/lattice-datum-execution.md) records two passing simulations with shared commands. The fallback was not exercised.
+
+[Two-datum design search](docs/physical_ai/two-datum-design-search.md) selects the minimum-mass feasible design from pinned simulations and abstains under joint tight caps.

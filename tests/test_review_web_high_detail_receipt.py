@@ -32,3 +32,19 @@ def test_saved_controls_separate_fit_and_camera():
     assert shifted["camera"]["transitions"] == identity["camera"]["transitions"]
     assert shifted["camera"]["max_paired_visible_depth_error_mm"] > 0
     assert not shifted["service_provenance_verified"]
+
+
+def test_draft_one_fit_witness_and_refuse_inconsistent_packet():
+    import copy
+    root = Path(__file__).resolve().parents[1] / "docs/physical_ai"
+    controls = json.loads((root / "web-high-detail-receipt-controls-v1.json").read_bytes())
+    identity, shifted = (controls[k]["review"] for k in ("identity", "shifted"))
+    assert study.draft_bore_issue(identity) is None
+    draft = study.draft_bore_issue(shifted)
+    assert draft["witness"]["node"] == "bushing-0-0"
+    assert draft["witness"]["source_um"] > 0 > draft["witness"]["supplied_um"]
+    assert not draft["submission_authorized"]
+    bad = copy.deepcopy(shifted)
+    bad["bore"]["changed_fit_samples"].pop()
+    with pytest.raises(ValueError, match="Incomplete"):
+        study.draft_bore_issue(bad)

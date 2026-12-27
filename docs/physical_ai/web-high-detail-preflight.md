@@ -48,3 +48,10 @@ faults, not WEB findings. Reproduce with
 `.venv/bin/python -m scripts.review_web_high_detail_receipt --control shifted`.
 For a real return, supply a private receipt JSON and the output GLB after
 verifying the service record. Keep private evidence out of version control.
+
+The reviewer retains changed fit samples and the worst sampled camera-depth
+site. Use `--draft-bore` with a verified receipt and output to prepare one
+local fit finding. The synthetic example is
+`.venv/bin/python -m scripts.review_web_high_detail_receipt --control shifted --draft-bore`.
+An identity control produces no draft. Review provenance and the selected
+witness manually before any report.

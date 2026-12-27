@@ -24055,3 +24055,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Fixture datum execution](lattice-datum-execution.md) passes both wall designs in two distinct simulations at the sealed datum. Both policies issue the same commands. Fallback benefit remains unmeasured.
 - [High-detail WEB return controls](web-high-detail-preflight.md#local-return-review) detect six changed fit decisions after a synthetic 5 µm shift, despite unchanged sampled visibility counts.
 - APP input and closed-session binding regressions passed locally. Official guidance and notice index reviewed. WEB session expired, no actionable organizer reply, APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Two-datum design selection and bound fit review
+
+- [Two-datum search](two-datum-design-search.md) selects 3.59 mm under registered limits, 3.61 mm under the tighter stress cap, and neither under joint tighter caps. Four unique simulations support eight policy/design/task records.
+- WEB high-detail review now retains fit witnesses and drafts a single local finding from a changed decision. Synthetic controls produce no identity draft and one shifted-bushing draft.
+- APP [bound fit screening](app-bound-workcell-pair.md#bound-fit-screening) stops on mismatched cloud evidence. Local regressions passed.
+- Official guidance and notice index reviewed. WEB session expired; organizer search returned no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
