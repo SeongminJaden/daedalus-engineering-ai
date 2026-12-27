@@ -320,3 +320,17 @@ below. Verify the live job list, quote and balance before any manual run.
 cmp /tmp/reference.json docs/physical_ai/label-roll-source-reference-v1.json
 .venv/bin/python -m pytest -q tests/test_label_roll_reference.py
 ```
+
+## Local OBJ conversion control
+
+A local conversion of pinned candidate 006 retains all 505,338 rest triangles
+under nearest-vertex matching at 0.02 µm tolerance. Maximum observed vertex
+deviation is 0.00864 µm. Matching ignores winding. The GLB is 3,831,904 bytes
+and the OBJ is 21,109,301 bytes excluding its material and texture companions.
+The source has one animation clip and OBJ has no native animation. Material
+fidelity and GRENETA conversion behavior remain unmeasured.
+
+[Control report](label-roll-obj-conversion-control-v1.json) records hashes and
+geometry checks. Reproduce locally with
+`.venv/bin/python -m scripts.check_label_roll_obj_conversion`. This is a
+format control, not a WEB or APP result.

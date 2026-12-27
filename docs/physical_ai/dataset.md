@@ -3844,3 +3844,6 @@ per-task failure, static withholding and null dynamic labels.
 
 [Joint drive and section selection](section-drive-task-choice.md) retains
 task-specific evidence, release lineage and unobserved combinations.
+
+[AK70 torque attribution](ak70-task-torque-terms.md) retains signed component
+terms and source hashes for the two archived synthetic tasks.

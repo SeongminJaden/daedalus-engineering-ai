@@ -1,0 +1,70 @@
+{
+  "cap_nm": 3.7,
+  "design": {
+    "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+    "drive": "cubemars_ak70_10_kv100",
+    "inertia_kg_m2": 0.007534787999999999,
+    "mass_kg": 0.8591544384615386
+  },
+  "load_kg": 0.1,
+  "reconstruction_tolerance_nm": 1e-10,
+  "schema": "daedalus.ak70_task_torque_terms.v1",
+  "scope": "Signed ideal computed-torque demand on saved controller samples. Arm and point-payload inertia act on reference acceleration and both joint feedback terms. No integration, contact, measured friction, hardware torque or causal redesign result.",
+  "sources": {
+    "embodiment-ak70-drain-transfer-v1.json": "f20353e2ccdef7f36cf810168046c6a315c9a2f8c758c1bbbbef5daf2932ffbb",
+    "embodiment-encoder-ak70-v1.json": "18e92fffb562c7886b03183a5bdb3c673a3d3740b25db5454fb4dc008fcc598d",
+    "embodiment-section-drive-task-choice-v1.json": "6f9ef2e228ae9d81676460b1bc4de71a2e0365f1223f516e81d912283f4d3757"
+  },
+  "tasks": {
+    "drain": {
+      "commands_verified": 64,
+      "max_residual_nm": 8.881784197001252e-16,
+      "peak": {
+        "applied_nm": 3.342279270192074,
+        "joint": "j2_shoulder",
+        "margin_nm": 0.35772072980792613,
+        "requested_nm": 3.342279270192074,
+        "terms_nm": {
+          "arm_gravity": 2.900402309524986,
+          "arm_velocity": 9.769312613236168e-08,
+          "payload_gravity": 0.4418467190961863,
+          "payload_velocity": 7.556556162564312e-08,
+          "position_feedback": -0.00020196470826951875,
+          "shoulder_rotor": 7.57712095429894e-06,
+          "speed_feedback": 0.00022445589952959944,
+          "trajectory_acceleration": 0.0
+        },
+        "tick": 0,
+        "time_s": 0.0
+      },
+      "reference_sha256": "5b118b7f03c594864cec6d52dd46061fe5460a01409e04dad1e7db13c5397882",
+      "scalar_torques_verified": 384,
+      "trace_sha256": "f22ce256d532b79e648f29200e616c7c7f65e227b07fa9ee8360ac6509259534"
+    },
+    "encoder": {
+      "commands_verified": 64,
+      "max_residual_nm": 4.440892098500626e-16,
+      "peak": {
+        "applied_nm": 3.698837345316587,
+        "joint": "j2_shoulder",
+        "margin_nm": 0.0011626546834131446,
+        "requested_nm": 3.698837345316587,
+        "terms_nm": {
+          "arm_gravity": 3.1568965979371986,
+          "arm_velocity": 2.648716311497617e-05,
+          "payload_gravity": 0.5373028726601448,
+          "payload_velocity": 2.171937679595877e-05,
+          "position_feedback": 0.0027938177086450928,
+          "shoulder_rotor": 0.0002143848982044071,
+          "speed_feedback": -0.002982531120839277,
+          "trajectory_acceleration": 0.004563996693322055
+        },
+        "tick": 58,
+        "time_s": 1.8125
+      },
+      "reference_sha256": "10a225a3ca8284edfe42d56c4f72a9d334f95b7addee25188f3e6ceaf385f95c",
+      "scalar_torques_verified": 384,
+      "trace_sha256": "37f850b60be422497a3af80a20cf020e65664ef0b5702e20fee5a6a194b41e9d"
+    }
+  }
+}

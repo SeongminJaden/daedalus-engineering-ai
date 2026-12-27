@@ -2233,3 +2233,6 @@ archived encoder and drain results. Neither section qualifies on both tasks.
 
 [Joint drive and section selection](section-drive-task-choice.md) compares
 observed designs across both tasks and preserves the uncommissioned option.
+
+[AK70 torque attribution](ak70-task-torque-terms.md) retains signed component
+terms and source hashes for the two archived synthetic tasks.

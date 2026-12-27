@@ -1,0 +1,25 @@
+{
+  "schema": "daedalus.label_roll_obj_control.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "obj_sha256": "f8006364eeb7dada889f0202126dbba3e462ce3dbd78d8fee768ff93838981b0",
+  "obj_bytes": 21109301,
+  "geometry": {
+    "source_triangles": 505338,
+    "obj_triangles": 505338,
+    "matched_triangles": 505338,
+    "source_unmatched": 0,
+    "obj_unmatched": 0,
+    "unmatched_vertices": 0,
+    "max_vertex_distance_m": 8.639305182663456e-09,
+    "tolerance_m": 2e-08,
+    "max_bounds_error_m": 3.773956258612543e-09
+  },
+  "source_animation_clips": 1,
+  "obj_animation_clips": 0,
+  "companion_files": [
+    "material.mtl",
+    "material_4.png",
+    "synthetic-spool-direction.png"
+  ],
+  "scope": "Local trimesh rest-geometry conversion with OBJ materials enabled. Triangle matching maps vertices within 0.02 \u00b5m and ignores winding. OBJ has no native animation. Material fidelity and service conversion are unmeasured."
+}

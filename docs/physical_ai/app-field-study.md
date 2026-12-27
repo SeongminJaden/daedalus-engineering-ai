@@ -2887,3 +2887,6 @@ No APP run or GPU measurement was performed.
 Korea Central Linux retail meters. The proposed session plan totals USD
 99.36 with assumed extras and reserve before tax. Account-specific pricing,
 GPU quota, credit coverage and authorization remain unverified.
+
+The [local OBJ conversion control](workcell-label-roll-texture-motion.md#local-obj-conversion-control)
+provides a source-only format baseline. APP approval and execution remain unverified.

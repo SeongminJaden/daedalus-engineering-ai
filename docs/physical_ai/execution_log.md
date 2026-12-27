@@ -24691,3 +24691,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Joint drive and section selection](section-drive-task-choice.md) finds AK70/3.5 mm the only observed option passing both tasks at 3.700 N·m. Its encoder margin is 0.001163 N·m. At 3.690 N·m the selector abstains. AK70/3.0 mm remains unknown. This is a retrospective synthetic comparison.
 - [Azure budget recheck](azure-app-budget-quote.md) confirms public Korea Central Linux retail rates. The proposed sessions total USD 99.36 including assumed extras and reserve, before tax. Account quote, quota and credit coverage remain unverified.
 - Five focused tests pass and the design decision replays byte-identically. Broader organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud resource or APP run occurred.
+
+## 2026-12-28 KST — Signed torque attribution and local format control
+
+- [AK70 torque attribution](ak70-task-torque-terms.md) reconstructs 768 archived scalar requests. At the encoder peak, arm and payload gravity sum to 3.694199 N·m against a 3.698837 N·m request. This is ideal model evidence.
+- [Local OBJ control](workcell-label-roll-texture-motion.md#local-obj-conversion-control) matches all 505,338 rest triangles. The source animation is not represented in OBJ. Material fidelity and service behavior remain unmeasured.
+- Four focused tests pass and both reports replay byte-identically. Organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

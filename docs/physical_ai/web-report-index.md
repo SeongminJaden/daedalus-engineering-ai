@@ -2587,3 +2587,6 @@ These are local measurements with no service job or credit use.
 [Source reference for manual review](workcell-label-roll-texture-motion.md#source-reference-for-manual-review)
 binds candidate 006 to source-only geometry, motion and camera measurements.
 No live job or issue was created.
+
+[Local OBJ conversion control](workcell-label-roll-texture-motion.md#local-obj-conversion-control)
+checks rest geometry and records animation loss. No service output was measured.
