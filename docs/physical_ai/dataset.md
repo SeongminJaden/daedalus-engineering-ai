@@ -3661,3 +3661,5 @@ commissioning of the changed sections remains unassessed.
 [Axial stand-off](grating-spring-standoff.md) clears sampled stock with a 34.3 mm pin translation. Bracket strength and installed clearance remain unverified.
 
 [Mount bar study](grating-mount-bars.md) screens hypothetical bracket load and mass. The fixed anchor exceeds the illustrative deflection limit.
+
+[Rectangular anchor](grating-rectangular-anchor.md) passes the ideal deflection screen with a 4 × 4.5 mm section. Root and installed behavior remain unqualified.

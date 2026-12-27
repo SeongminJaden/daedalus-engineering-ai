@@ -89,3 +89,5 @@ The bound APP workcell pair reviewer can include the [002 support acceleration s
 The bound reviewer accepts `--support-direction-xz` for the [directional acceleration envelope](workcell-bushing-support.md#directional-acceleration-envelope). This is a local quasi-static screen. No service return was evaluated.
 
 The bound reviewer can draft a [directional support capability finding](workcell-bushing-support.md#support-capability-finding-drafts) after receipt checks. Synthetic controls are not service defects.
+
+APP remains unverified. The WEB-only [seating case](web-bushing-seat-case.md) does not authorize an APP run or establish APP history.

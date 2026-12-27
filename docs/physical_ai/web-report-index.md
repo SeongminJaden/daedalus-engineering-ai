@@ -2447,3 +2447,5 @@ The [high-detail WEB receipt reviewer](../../scripts/review_web_high_detail_rece
 The bound reviewer accepts `--support-direction-xz` for the [directional acceleration envelope](workcell-bushing-support.md#directional-acceleration-envelope). This is a local quasi-static screen. No service return was evaluated.
 
 The bound reviewer can draft a [directional support capability finding](workcell-bushing-support.md#support-capability-finding-drafts) after receipt checks. Synthetic controls are not service defects.
+
+[Workcell seating case](web-bushing-seat-case.md) prepares one authored 499,146-triangle source and a source-relative return review. Live novelty and quote remain unverified.

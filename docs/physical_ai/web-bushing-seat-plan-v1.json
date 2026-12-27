@@ -1,0 +1,109 @@
+{
+  "schema": "daedalus.web_bushing_seat_plan.v1",
+  "synthetic": true,
+  "file": "bushing-seat.glb",
+  "sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+  "bytes": 3344692,
+  "parent_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "authored_translation_m": [
+    -0.04,
+    0,
+    0
+  ],
+  "support": {
+    "signed_gap_mm": 0.0,
+    "state": "partial_seat",
+    "bottom_area_mm2": 1743.5402197663627,
+    "footprint_overlap_mm2": 1194.747220319859,
+    "projected_com_support_margin_mm": 9.99999889593188,
+    "supported_fraction": 0.6852421336629431,
+    "acceleration_interval_m_s2": {
+      "min_m_s2": 0.0,
+      "max_m_s2": 5.70014167365926,
+      "lower_face": null,
+      "upper_face": 0
+    }
+  },
+  "parent_support": {
+    "signed_gap_mm": 0.0,
+    "state": "seated",
+    "bottom_area_mm2": 1743.5402197663625,
+    "footprint_overlap_mm2": 1743.5402197663552,
+    "projected_com_support_margin_mm": 25.999488438651298,
+    "supported_fraction": 0.9999999999999959,
+    "acceleration_interval_m_s2": {
+      "min_m_s2": 0.0,
+      "max_m_s2": 14.820369239535108,
+      "lower_face": null,
+      "upper_face": 0
+    }
+  },
+  "topology": {
+    "missing_nodes": [],
+    "added_nodes": [],
+    "changed_surface_nodes": [
+      "bushing-0-0"
+    ],
+    "changed_bushing_topology": {}
+  },
+  "camera": [
+    {
+      "node": "bushing-0-0",
+      "view": "axial",
+      "transitions": {
+        "target_miss_to_target_miss": 15,
+        "visible_to_target_miss": 26,
+        "target_miss_to_visible": 2,
+        "visible_to_visible": 6
+      },
+      "max_paired_visible_depth_error_mm": 34.278457281615864
+    },
+    {
+      "node": "bushing-0-0",
+      "view": "oblique",
+      "transitions": {
+        "target_miss_to_target_miss": 9,
+        "visible_to_target_miss": 26,
+        "visible_to_visible": 10,
+        "target_miss_to_visible": 3,
+        "target_miss_to_occluded": 1
+      },
+      "max_paired_visible_depth_error_mm": 45.0960082816872
+    },
+    {
+      "node": "bushing-0-0",
+      "view": "reverse",
+      "transitions": {
+        "target_miss_to_target_miss": 11,
+        "occluded_to_target_miss": 30,
+        "target_miss_to_occluded": 2,
+        "occluded_to_occluded": 6
+      },
+      "max_paired_visible_depth_error_mm": null
+    }
+  ],
+  "inventory": {
+    "bytes": 3344692,
+    "nodes": 147,
+    "triangles": 499146,
+    "bushings": 36
+  },
+  "historical_exact_jobs": [],
+  "archived_scene_check": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "historical_jobs_checked": 23,
+  "live_jobs_verified": false,
+  "quote_verified": false,
+  "submission_authorized": false,
+  "question": "Does optimization preserve the offset bushing's directional support envelope?",
+  "scope": "One authored synthetic input. Historical hash misses do not establish live novelty. Check live jobs, settings, quote, balance and outstanding commitments before any submission."
+}

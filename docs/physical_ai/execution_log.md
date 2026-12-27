@@ -24192,3 +24192,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Mount bars](grating-mount-bars.md) pass illustrative gross stress and buckling checks. The 155 mm anchor exceeds the 1 mm deflection limit at 1.148 mm. Installed fit remains unverified.
 - [Support drafts](workcell-bushing-support.md#support-capability-finding-drafts) require a bound directional capability loss and keep WEB and APP receipts separate. Synthetic controls do not establish service defects.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Rectangular anchor and WEB seating case
+
+- [Rectangular anchor](grating-rectangular-anchor.md) passes the ideal 1 mm deflection screen at 0.813 mm. The added mass leaves 3.122 g for fittings.
+- [WEB seating case](web-bushing-seat-case.md) prepares a single synthetic high-detail input with a 5.700 m/s² directional support limit. Identity and receipt guards passed locally. No service output was evaluated.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
