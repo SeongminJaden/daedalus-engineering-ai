@@ -24,3 +24,5 @@ and physical measurements. It cannot authenticate service provenance.
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.study_workcell_bushing_acceptance`.
 For an authorized local result use
 `-m scripts.review_workcell_bushing_acceptance RETURNED_FILE.glb`.
+
+[Local WEB issue drafts](web-bushing-issue-draft.md) separate supported findings and require a declared hash-bound receipt. No service issue was submitted.

@@ -23987,3 +23987,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Yaw relay](lower-wall-yaw-relay.md) completes 8/8 nominal and lower-wall cases for 3.60 mm under registered caps. Upper-wall cases remain unknown.
 - [Combined bushing screening](workcell-bushing-acceptance.md) passes identity and subdivision controls and rejects separate clearance and material faults locally.
 - Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Upper-wall indicator and WEB issue preparation
+
+- [Upper-wall indicator](upper-wall-indicator.md) passes at 91.615118 kPa and 3.560545 N·m. Discrete coverage reaches 9/12; three upper cells remain unknown.
+- [Local WEB issue drafts](web-bushing-issue-draft.md) separate clearance and material findings using declared receipt and file hashes. Synthetic controls do not establish service defects.
+- Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

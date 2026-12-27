@@ -3496,3 +3496,5 @@ intervals do not bound the changed-plant simulations.
 [Yaw-reset lower-wall indicator](docs/physical_ai/lower-wall-yaw-indicator.md) increases discrete coverage to 7/8. [Tilt margin](docs/physical_ai/workcell-tilt-margin.md) brackets a local synthetic clearance transition.
 
 [Complete lower-wall coverage](docs/physical_ai/lower-wall-yaw-relay.md) records the eighth discrete cell. [Combined bushing screening](docs/physical_ai/workcell-bushing-acceptance.md) checks geometry and material controls together.
+
+[Upper-wall indicator](docs/physical_ai/upper-wall-indicator.md) extends discrete coverage to 9/12 cases. [Local WEB issue drafts](docs/physical_ai/web-bushing-issue-draft.md) require verified service receipts before reporting.

@@ -21,3 +21,5 @@ Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m projects.manipulator.embodiment_lower_wall_yaw_relay`.
 For the archived decision use
 `env -u PYTHONPATH .venv/bin/python -m projects.manipulator.embodiment_wall_coverage_update --all`.
+
+[Upper-wall indicator](upper-wall-indicator.md) adds the ninth discrete case; three upper cases remain unobserved.
