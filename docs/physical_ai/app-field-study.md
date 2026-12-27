@@ -2687,3 +2687,8 @@ control. It establishes no APP result or device eligibility.
 [The local scene screen](shutter-scene-visibility.md) provides sparse
 visibility measurements for the synthetic workcell. APP execution and
 device eligibility remain unverified.
+
+### Local image-space control
+
+[The shutter raster](shutter-raster-visibility.md) measures synthetic
+projected visibility. APP execution and device eligibility remain unverified.

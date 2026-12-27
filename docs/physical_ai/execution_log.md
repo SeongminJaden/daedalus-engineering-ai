@@ -23915,3 +23915,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The fresh relay](heavy-relay-successor.md) passes task and physical gates from the achieved 3.66 mm state. The measured eight-second shoulder RMS is 3.5049 N·m against a 3.50 N·m prefix budget. Full duty is unknown.
 - [The scene screen](shutter-scene-visibility.md) includes opaque scene blockers and compares two grids. At 0.50 s, the original view retains 69/69 target-hit rays on the denser grid. The elevated view loses 74/74 to the shutter.
 - Guide and organizer search reviewed. WEB session expired; APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Counterfactual second return and image raster
+
+- [The second return](heavy-second-return.md) fails tracking and stress at 6.389 mm and 150.141 kPa. Operational continuation remains withheld. The conditional prefix RMS is 3.5063 N·m.
+- [The image raster](shutter-raster-visibility.md) confirms the sampled shutter failure at 1×, 2× and 4× image resolution. At 0.50 s the original view retains 977/977 supersamples and the elevated view retains 0/998.
+- Guide reviewed and organizer mail search refreshed. WEB session expired; APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

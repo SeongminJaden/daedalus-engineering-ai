@@ -6713,3 +6713,7 @@ commissioning of the changed sections remains unassessed.
 ### Fresh relay from the achieved state
 
 [The successor trial](heavy-relay-successor.md) passes the task gates on the 3.66 mm arm. The measured prefix exceeds the shoulder RMS budget; full duty remains unknown.
+
+### Counterfactual second return
+
+[The registered trial](heavy-second-return.md) fails stress and tracking after the fresh relay. Operational continuation remains withheld.

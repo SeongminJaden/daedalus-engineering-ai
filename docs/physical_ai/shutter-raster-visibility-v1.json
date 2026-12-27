@@ -1,0 +1,170 @@
+{
+  "schema": "daedalus.shutter_raster_visibility.v1",
+  "source_sha256": "62894d06fbd597013ec5183a77bbb3e041946c18a24985f37326af93f5b6c429",
+  "omission_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "rows": [
+    {
+      "time_s": 0.25,
+      "view": "original",
+      "scale": 1,
+      "target_samples": 63,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 63
+    },
+    {
+      "time_s": 0.25,
+      "view": "original",
+      "scale": 2,
+      "target_samples": 245,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 245
+    },
+    {
+      "time_s": 0.25,
+      "view": "original",
+      "scale": 4,
+      "target_samples": 977,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 977
+    },
+    {
+      "time_s": 0.25,
+      "view": "elevated",
+      "scale": 1,
+      "target_samples": 61,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 61
+    },
+    {
+      "time_s": 0.25,
+      "view": "elevated",
+      "scale": 2,
+      "target_samples": 249,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 249
+    },
+    {
+      "time_s": 0.25,
+      "view": "elevated",
+      "scale": 4,
+      "target_samples": 998,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 998
+    },
+    {
+      "time_s": 0.375,
+      "view": "original",
+      "scale": 1,
+      "target_samples": 63,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 63
+    },
+    {
+      "time_s": 0.375,
+      "view": "original",
+      "scale": 2,
+      "target_samples": 245,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 245
+    },
+    {
+      "time_s": 0.375,
+      "view": "original",
+      "scale": 4,
+      "target_samples": 977,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 977
+    },
+    {
+      "time_s": 0.375,
+      "view": "elevated",
+      "scale": 1,
+      "target_samples": 61,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 61
+    },
+    {
+      "time_s": 0.375,
+      "view": "elevated",
+      "scale": 2,
+      "target_samples": 249,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 249
+    },
+    {
+      "time_s": 0.375,
+      "view": "elevated",
+      "scale": 4,
+      "target_samples": 998,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 998
+    },
+    {
+      "time_s": 0.5,
+      "view": "original",
+      "scale": 1,
+      "target_samples": 63,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 63
+    },
+    {
+      "time_s": 0.5,
+      "view": "original",
+      "scale": 2,
+      "target_samples": 245,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 245
+    },
+    {
+      "time_s": 0.5,
+      "view": "original",
+      "scale": 4,
+      "target_samples": 977,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 977
+    },
+    {
+      "time_s": 0.5,
+      "view": "elevated",
+      "scale": 1,
+      "target_samples": 61,
+      "scene_blocked": 0,
+      "shutter_blocked": 61,
+      "visible": 0
+    },
+    {
+      "time_s": 0.5,
+      "view": "elevated",
+      "scale": 2,
+      "target_samples": 249,
+      "scene_blocked": 0,
+      "shutter_blocked": 249,
+      "visible": 0
+    },
+    {
+      "time_s": 0.5,
+      "view": "elevated",
+      "scale": 4,
+      "target_samples": 998,
+      "scene_blocked": 0,
+      "shutter_blocked": 998,
+      "visible": 0
+    }
+  ],
+  "scope": "Opaque pinhole depth raster at pixel centers in a cropped target ROI. Supersampling approximates projected area. No lighting, exposure or detector model."
+}

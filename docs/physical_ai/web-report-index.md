@@ -2371,3 +2371,8 @@ obtained and no category grants automatic approval.
 
 [The full-scene screen](shutter-scene-visibility.md) compares two grid
 densities with scene blockers included. No service result is established.
+
+### Image-space shutter screen
+
+[The depth raster](shutter-raster-visibility.md) measures silhouette samples
+at three image sampling densities. No service result is established.
