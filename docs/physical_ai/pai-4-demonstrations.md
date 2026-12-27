@@ -3174,3 +3174,11 @@ The [prospective stepped coupon](stepped-datum-frontier-transfer.md) tests froze
 [The offline comparison](trend-residual-policy.md) fits a scalar trend and
 a residual kernel on 32 synthetic labels. It matches the radial control on
 the two reused evaluation groups. No dynamic advantage is established.
+
+### Direction-conditioned indexing
+
+[The annular diagnostic](annular-waypoint-policy.md) fits signed tangential
+and radial features on a calibration ring. On a separate plate, 12 supported
+requests match the analytic teacher and 12 out-of-range requests abstain.
+The matched scalar control retains 30 mm mean error. No dynamic result is
+measured.

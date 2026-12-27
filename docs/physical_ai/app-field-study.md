@@ -2937,3 +2937,7 @@ installer, cloud resource or APP run was started.
 [High-detail tag turn](workcell-tag-turn.md) provides a synthetic input
 with unchanged packed mesh and texture data. APP host approval, runtime
 memory and billing remain unverified.
+
+The [tag-turn source](workcell-tag-turn.md) is a local high-detail APP
+candidate with unchanged packed mesh and texture payload. No APP run,
+host approval, GPU memory measurement or cloud billing was verified.

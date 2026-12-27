@@ -24769,3 +24769,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Trend residual policy](trend-residual-policy.md) fits unit gain on 32 synthetic labels. The adapted policy matches the radial control on 18 teacher lessons and two geometric requests. No residual signal, fresh holdout or physical outcome is established.
 - [Tag-turn candidate](workcell-tag-turn.md) retains 499,146 triangles and staggered pin lifts. A 90-degree tag turn moves the outer vertex 100 mm and changes 5,120 source texture pixels. No service output was tested.
 - Five focused tests pass and reports replay byte-identically. Live history still shows 26 jobs. Reports #4 and #5 remain Resolved with no reply text; no new fix was independently verified. The optimizer import picker did not accept a file through the browser control. No upload, charged run or cloud action occurred. APP host approval remains unverified.
+
+## 2026-12-28 KST — Direction-conditioned indexing and WEB import
+
+- [Annular indexing](annular-waypoint-policy.md) fits 32 analytic training labels. Twelve supported requests match the teacher to numerical precision; twelve outside the radius range abstain. The matched scalar control has 30 mm mean error on the common requests. No physical outcome was measured.
+- [Tag-turn preflight](web-report-index.md#uploaded-tag-turn-preflight--28-december-2026) imported one verified synthetic GLB and created draft #1017. GLB animation retention is stated by the UI. The preflight exposed no numeric quote, so no optimization was started. The balance was unchanged.
+- Issue #3 remains New and #4/#5 remain Resolved without reply text. APP host approval remains unverified. No cloud action occurred. Three focused policy tests passed and the report replays byte-identically.

@@ -1,0 +1,1581 @@
+{
+  "evaluation": {
+    "center_m": [
+      0.52,
+      0.16,
+      0.12
+    ],
+    "group": "index plate",
+    "phase_deg": 15.0,
+    "radii_m": [
+      0.06,
+      0.1
+    ],
+    "stations": 6
+  },
+  "historical_source": {
+    "embodiment-trend-residual-policy-v1.json": "c8c2304d356734d21460137781322adb8067398a60eb9286ffb3ca32aac9b2bf"
+  },
+  "models": {
+    "conditioned": {
+      "body": {
+        "coefficient": [
+          0.13397459621556,
+          -0.5
+        ],
+        "matched_scalar_gain": 0.1339745962155614,
+        "max_radius_m": 0.08,
+        "min_radius_m": 0.04,
+        "rule_sha256": "4747c61be0ef8bffbc6d57cb06c62231aac2a0dd402e660a912176ee9a515837",
+        "support": "Planar and within closed training radius range; signed direction required.",
+        "train_sha256": "c03378dd5d625291f22aab6312390d3c015b27aacb3ad017935799031601bec3"
+      },
+      "sha256": "09674abc46cf111af2babceb55e95b3218a40010993b80c9ed5154f4dbbf8c10"
+    },
+    "kernel": "b349876eebd2357b3a92ccc8bf29288f57de18e2c84e4b93d6866bab65556293",
+    "radial": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+    "trend": "100e81a7ebfb3cff21adb254f6a78c308355cc906a0ecb788a9ba544e8312c24"
+  },
+  "parent_training_sources": {
+    "embodiment-frame-axis-curriculum-v1.json": "aa5c5a12177254d02e845dbcdb454e3bc09ed5cb33e639e722aa55a01cf00dea",
+    "embodiment-frame-diagonal-cube-transfer-v1.json": "f21757d6b6952107d63ed747631c746aad98e000e154c3280e677ae9bb11c109",
+    "embodiment-terminal-block-icosahedron-v1.json": "71cf9424da4b1c3a5e2fb788ef7c1af694528f4b349080262d6f8f9ca6765f72"
+  },
+  "plan_sha256": "5fcef55c3c7f3ef4ac373167836f1eda02e4ffc5c64559e275c09f332005fb95",
+  "rows": [
+    {
+      "commands_m": {
+        "conditioned": [
+          8.413408858487514e-17,
+          -0.03105828541230245,
+          0.0
+        ],
+        "kernel": [
+          -0.05808122051768458,
+          -0.015334797228954785,
+          -1.1919585000322927e-13
+        ],
+        "radial": [
+          -0.05795554957734406,
+          -0.015529142706151272,
+          0.0
+        ],
+        "trained_scalar": [
+          -0.0077645713530756204,
+          -0.0020805106236304436,
+          0.0
+        ],
+        "trend": [
+          -0.05795554957734406,
+          -0.015529142706151244,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.017448353568906998,
+      "delta_m": [
+        -0.05795554957734406,
+        -0.015529142706151244,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": 9.238522274936866e-17,
+        "kernel": 0.06017188926297544,
+        "radial": 0.059999999999999956,
+        "trained_scalar": 0.029999999999999995,
+        "trend": 0.05999999999999996
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.029999999999999995,
+      "label_m": [
+        0.0,
+        -0.03105828541230249,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 0,
+      "tool_m": [
+        0.5779555495773441,
+        0.17552914270615125,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          -0.015529142706151161,
+          0.026897264165041606,
+          0.0
+        ],
+        "kernel": [
+          -0.05808122051768458,
+          -0.015334797228954785,
+          -1.1919585000322927e-13
+        ],
+        "radial": [
+          -0.05795554957734406,
+          -0.015529142706151272,
+          0.0
+        ],
+        "trained_scalar": [
+          -0.0077645713530756204,
+          -0.0020805106236304436,
+          0.0
+        ],
+        "trend": [
+          -0.05795554957734406,
+          -0.015529142706151244,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.017448353568906998,
+      "delta_m": [
+        -0.05795554957734406,
+        -0.015529142706151244,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": 8.391472671209643e-17,
+        "kernel": 0.059951866823853506,
+        "radial": 0.059999999999999984,
+        "trained_scalar": 0.029999999999999992,
+        "trend": 0.05999999999999996
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.029999999999999992,
+      "label_m": [
+        -0.015529142706151244,
+        0.026897264165041596,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 0,
+      "tool_m": [
+        0.5779555495773441,
+        0.17552914270615125,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          0.02689726416504162,
+          -0.015529142706151165,
+          0.0
+        ],
+        "kernel": [
+          -0.015459177049001014,
+          -0.058039372154414404,
+          -1.170553475731938e-13
+        ],
+        "radial": [
+          -0.015529142706151244,
+          -0.05795554957734411,
+          0.0
+        ],
+        "trained_scalar": [
+          -0.0020805106236304436,
+          -0.007764571353075624,
+          0.0
+        ],
+        "trend": [
+          -0.015529142706151244,
+          -0.057955549577344084,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.01744835356890701,
+      "delta_m": [
+        -0.015529142706151244,
+        -0.057955549577344084,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": 9.526775353142767e-17,
+        "kernel": 0.060009896850958054,
+        "radial": 0.059999999999999984,
+        "trained_scalar": 0.029999999999999964,
+        "trend": 0.05999999999999996
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.029999999999999964,
+      "label_m": [
+        0.026897264165041568,
+        -0.015529142706151244,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 1,
+      "tool_m": [
+        0.5355291427061513,
+        0.2179555495773441,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          -0.031058285412302464,
+          7.979727989493313e-17,
+          0.0
+        ],
+        "kernel": [
+          -0.015459177049001014,
+          -0.058039372154414404,
+          -1.170553475731938e-13
+        ],
+        "radial": [
+          -0.015529142706151244,
+          -0.05795554957734411,
+          0.0
+        ],
+        "trained_scalar": [
+          -0.0020805106236304436,
+          -0.007764571353075624,
+          0.0
+        ],
+        "trend": [
+          -0.015529142706151244,
+          -0.057955549577344084,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.01744835356890701,
+      "delta_m": [
+        -0.015529142706151244,
+        -0.057955549577344084,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": 8.341116186757555e-17,
+        "kernel": 0.06009909235428299,
+        "radial": 0.06000000000000001,
+        "trained_scalar": 0.03,
+        "trend": 0.059999999999999984
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.029999999999999995,
+      "label_m": [
+        -0.03105828541230249,
+        0.0,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 1,
+      "tool_m": [
+        0.5355291427061513,
+        0.2179555495773441,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          0.026897264165041544,
+          0.015529142706151314,
+          0.0
+        ],
+        "kernel": [
+          0.04239499466645689,
+          -0.042189623240976214,
+          -1.1513984107295726e-13
+        ],
+        "radial": [
+          0.04242640687119287,
+          -0.04242640687119281,
+          0.0
+        ],
+        "trained_scalar": [
+          0.005684060729445184,
+          -0.005684060729445181,
+          0.0
+        ],
+        "trend": [
+          0.04242640687119287,
+          -0.04242640687119284,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.019999999999999987,
+      "delta_m": [
+        0.04242640687119287,
+        -0.04242640687119284,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": 1.0574701291099616e-16,
+        "kernel": 0.05976316250964115,
+        "radial": 0.05999999999999996,
+        "trained_scalar": 0.030000000000000013,
+        "trend": 0.059999999999999984
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.03000000000000001,
+      "label_m": [
+        0.026897264165041623,
+        0.015529142706151244,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 2,
+      "tool_m": [
+        0.47757359312880715,
+        0.20242640687119284,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          -0.015529142706151296,
+          -0.026897264165041554,
+          0.0
+        ],
+        "kernel": [
+          0.04239499466645689,
+          -0.042189623240976214,
+          -1.1513984107295726e-13
+        ],
+        "radial": [
+          0.04242640687119287,
+          -0.04242640687119281,
+          0.0
+        ],
+        "trained_scalar": [
+          0.005684060729445184,
+          -0.005684060729445181,
+          0.0
+        ],
+        "trend": [
+          0.04242640687119287,
+          -0.04242640687119284,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.019999999999999987,
+      "delta_m": [
+        0.04242640687119287,
+        -0.04242640687119284,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": 5.3860300581534765e-17,
+        "kernel": 0.059908780128359304,
+        "radial": 0.06000000000000001,
+        "trained_scalar": 0.02999999999999997,
+        "trend": 0.06000000000000002
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.02999999999999997,
+      "label_m": [
+        -0.015529142706151244,
+        -0.026897264165041568,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 2,
+      "tool_m": [
+        0.47757359312880715,
+        0.20242640687119284,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          -7.632783294297951e-17,
+          0.03105828541230248,
+          0.0
+        ],
+        "kernel": [
+          0.05808122051799181,
+          0.015334797228875601,
+          -1.158112203448262e-13
+        ],
+        "radial": [
+          0.05795554957734411,
+          0.015529142706151244,
+          0.0
+        ],
+        "trained_scalar": [
+          0.007764571353075627,
+          0.0020805106236304436,
+          0.0
+        ],
+        "trend": [
+          0.05795554957734411,
+          0.015529142706151244,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.017448353568907022,
+      "delta_m": [
+        0.05795554957734411,
+        0.015529142706151244,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": 7.703422383034161e-17,
+        "kernel": 0.060171889263292686,
+        "radial": 0.06000000000000001,
+        "trained_scalar": 0.03,
+        "trend": 0.06000000000000001
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.03,
+      "label_m": [
+        0.0,
+        0.03105828541230249,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 3,
+      "tool_m": [
+        0.4620444504226559,
+        0.14447085729384876,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          0.015529142706151168,
+          -0.026897264165041634,
+          0.0
+        ],
+        "kernel": [
+          0.05808122051799181,
+          0.015334797228875601,
+          -1.158112203448262e-13
+        ],
+        "radial": [
+          0.05795554957734411,
+          0.015529142706151244,
+          0.0
+        ],
+        "trained_scalar": [
+          0.007764571353075627,
+          0.0020805106236304436,
+          0.0
+        ],
+        "trend": [
+          0.05795554957734411,
+          0.015529142706151244,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.017448353568907022,
+      "delta_m": [
+        0.05795554957734411,
+        0.015529142706151244,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": 8.533711151787501e-17,
+        "kernel": 0.05995186682401579,
+        "radial": 0.060000000000000005,
+        "trained_scalar": 0.02999999999999999,
+        "trend": 0.060000000000000005
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.02999999999999999,
+      "label_m": [
+        0.015529142706151244,
+        -0.026897264165041596,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 3,
+      "tool_m": [
+        0.4620444504226559,
+        0.14447085729384876,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          -0.026897264165041627,
+          0.015529142706151166,
+          0.0
+        ],
+        "kernel": [
+          0.015459177049312106,
+          0.05803937215433758,
+          -1.193639340236267e-13
+        ],
+        "radial": [
+          0.015529142706151244,
+          0.05795554957734407,
+          0.0
+        ],
+        "trained_scalar": [
+          0.0020805106236304436,
+          0.007764571353075626,
+          0.0
+        ],
+        "trend": [
+          0.015529142706151244,
+          0.0579555495773441,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.017448353568907015,
+      "delta_m": [
+        0.015529142706151244,
+        0.0579555495773441,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": 8.716877585302702e-17,
+        "kernel": 0.06000989685112322,
+        "radial": 0.05999999999999996,
+        "trained_scalar": 0.029999999999999957,
+        "trend": 0.059999999999999984
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.02999999999999996,
+      "label_m": [
+        -0.026897264165041568,
+        0.01552914270615123,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 4,
+      "tool_m": [
+        0.5044708572938488,
+        0.1020444504226559,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          0.03105828541230247,
+          -7.806255641895632e-17,
+          0.0
+        ],
+        "kernel": [
+          0.015459177049312106,
+          0.05803937215433758,
+          -1.193639340236267e-13
+        ],
+        "radial": [
+          0.015529142706151244,
+          0.05795554957734407,
+          0.0
+        ],
+        "trained_scalar": [
+          0.0020805106236304436,
+          0.007764571353075626,
+          0.0
+        ],
+        "trend": [
+          0.015529142706151244,
+          0.0579555495773441,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.017448353568907015,
+      "delta_m": [
+        0.015529142706151244,
+        0.0579555495773441,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": 9.356256436389293e-17,
+        "kernel": 0.06009909235412804,
+        "radial": 0.05999999999999996,
+        "trained_scalar": 0.029999999999999995,
+        "trend": 0.059999999999999984
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.029999999999999995,
+      "label_m": [
+        0.03105828541230249,
+        1.3877787807814457e-17,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 4,
+      "tool_m": [
+        0.5044708572938488,
+        0.1020444504226559,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          -0.02689726416504155,
+          -0.015529142706151283,
+          0.0
+        ],
+        "kernel": [
+          -0.042394994666147594,
+          0.042189623240904923,
+          -1.213881686941058e-13
+        ],
+        "radial": [
+          -0.04242640687119281,
+          0.04242640687119284,
+          0.0
+        ],
+        "trained_scalar": [
+          -0.0056840607294451765,
+          0.005684060729445184,
+          0.0
+        ],
+        "trend": [
+          -0.04242640687119281,
+          0.04242640687119287,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.01999999999999997,
+      "delta_m": [
+        -0.04242640687119281,
+        0.04242640687119287,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": 4.192148702340308e-17,
+        "kernel": 0.0597631625094921,
+        "radial": 0.059999999999999984,
+        "trained_scalar": 0.029999999999999978,
+        "trend": 0.06000000000000001
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.029999999999999978,
+      "label_m": [
+        -0.026897264165041568,
+        -0.015529142706151244,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 5,
+      "tool_m": [
+        0.5624264068711928,
+        0.11757359312880714,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": [
+          0.015529142706151317,
+          0.02689726416504153,
+          0.0
+        ],
+        "kernel": [
+          -0.042394994666147594,
+          0.042189623240904923,
+          -1.213881686941058e-13
+        ],
+        "radial": [
+          -0.04242640687119281,
+          0.04242640687119284,
+          0.0
+        ],
+        "trained_scalar": [
+          -0.0056840607294451765,
+          0.005684060729445184,
+          0.0
+        ],
+        "trend": [
+          -0.04242640687119281,
+          0.04242640687119287,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.01999999999999997,
+      "delta_m": [
+        -0.04242640687119281,
+        0.04242640687119287,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": 1.1867334459907863e-16,
+        "kernel": 0.059908780128042044,
+        "radial": 0.059999999999999956,
+        "trained_scalar": 0.030000000000000006,
+        "trend": 0.05999999999999996
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.030000000000000006,
+      "label_m": [
+        0.015529142706151244,
+        0.026897264165041623,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.06,
+      "station": 5,
+      "tool_m": [
+        0.5624264068711928,
+        0.11757359312880714,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          -0.09735647190118994,
+          -0.025302526183494947,
+          -1.0268206753907354e-13
+        ],
+        "radial": [
+          -0.0965925826289068,
+          -0.025881904510252074,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          -0.0965925826289068,
+          -0.025881904510252074,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.030743890114539926,
+      "delta_m": [
+        -0.0965925826289068,
+        -0.025881904510252074,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.10088846371328777,
+        "radial": 0.09999999999999996,
+        "trained_scalar": null,
+        "trend": 0.09999999999999996
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.049999999999999996,
+      "label_m": [
+        0.0,
+        -0.05176380902050415,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 0,
+      "tool_m": [
+        0.6165925826289068,
+        0.18588190451025208,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          -0.09735647190118994,
+          -0.025302526183494947,
+          -1.0268206753907354e-13
+        ],
+        "radial": [
+          -0.0965925826289068,
+          -0.025881904510252074,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          -0.0965925826289068,
+          -0.025881904510252074,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.030743890114539926,
+      "delta_m": [
+        -0.0965925826289068,
+        -0.025881904510252074,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.10013497388137044,
+        "radial": 0.09999999999999998,
+        "trained_scalar": null,
+        "trend": 0.09999999999999998
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.049999999999999996,
+      "label_m": [
+        -0.025881904510252074,
+        0.04482877360840268,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 0,
+      "tool_m": [
+        0.6165925826289068,
+        0.18588190451025208,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          -0.025732649917504184,
+          -0.09714623185751228,
+          -1.0225464112639515e-13
+        ],
+        "radial": [
+          -0.025881904510252074,
+          -0.09659258262890683,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          -0.025881904510252074,
+          -0.09659258262890683,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.03019182836641766,
+      "delta_m": [
+        -0.025881904510252074,
+        -0.09659258262890683,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.10028718184424097,
+        "radial": 0.09999999999999998,
+        "trained_scalar": null,
+        "trend": 0.09999999999999998
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.049999999999999975,
+      "label_m": [
+        0.04482877360840265,
+        -0.025881904510252074,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 1,
+      "tool_m": [
+        0.5458819045102521,
+        0.25659258262890683,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          -0.025732649917504184,
+          -0.09714623185751228,
+          -1.0225464112639515e-13
+        ],
+        "radial": [
+          -0.025881904510252074,
+          -0.09659258262890683,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          -0.025881904510252074,
+          -0.09659258262890683,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.03019182836641766,
+      "delta_m": [
+        -0.025881904510252074,
+        -0.09659258262890683,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.10057341402358395,
+        "radial": 0.09999999999999999,
+        "trained_scalar": null,
+        "trend": 0.09999999999999999
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.049999999999999996,
+      "label_m": [
+        -0.05176380902050415,
+        0.0,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 1,
+      "tool_m": [
+        0.5458819045102521,
+        0.25659258262890683,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          0.07099027050671956,
+          -0.07010140661181015,
+          -1.0068668074201322e-13
+        ],
+        "radial": [
+          0.07071067811865472,
+          -0.07071067811865478,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          0.07071067811865472,
+          -0.07071067811865475,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.019999999999999987,
+      "delta_m": [
+        0.07071067811865472,
+        -0.07071067811865475,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.0994847723720331,
+        "radial": 0.10000000000000002,
+        "trained_scalar": null,
+        "trend": 0.09999999999999999
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.04999999999999998,
+      "label_m": [
+        0.04482877360840265,
+        0.025881904510252074,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 2,
+      "tool_m": [
+        0.4492893218813453,
+        0.23071067811865476,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          0.07099027050671956,
+          -0.07010140661181015,
+          -1.0068668074201322e-13
+        ],
+        "radial": [
+          0.07071067811865472,
+          -0.07071067811865478,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          0.07071067811865472,
+          -0.07071067811865475,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.019999999999999987,
+      "delta_m": [
+        0.07071067811865472,
+        -0.07071067811865475,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.10011455574212826,
+        "radial": 0.09999999999999998,
+        "trained_scalar": null,
+        "trend": 0.09999999999999998
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.04999999999999998,
+      "label_m": [
+        -0.025881904510252074,
+        -0.04482877360840265,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 2,
+      "tool_m": [
+        0.4492893218813453,
+        0.23071067811865476,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          0.09735647190146013,
+          0.02530252618343193,
+          -1.0061309588084767e-13
+        ],
+        "radial": [
+          0.09659258262890685,
+          0.025881904510252074,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          0.09659258262890685,
+          0.025881904510252074,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.030743890114539957,
+      "delta_m": [
+        0.09659258262890685,
+        0.025881904510252074,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.10088846371356502,
+        "radial": 0.10000000000000002,
+        "trained_scalar": null,
+        "trend": 0.10000000000000002
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.04999999999999997,
+      "label_m": [
+        0.0,
+        0.05176380902050412,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 3,
+      "tool_m": [
+        0.42340741737109316,
+        0.13411809548974793,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          0.09735647190146013,
+          0.02530252618343193,
+          -1.0061309588084767e-13
+        ],
+        "radial": [
+          0.09659258262890685,
+          0.025881904510252074,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          0.09659258262890685,
+          0.025881904510252074,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.030743890114539957,
+      "delta_m": [
+        0.09659258262890685,
+        0.025881904510252074,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.10013497388151915,
+        "radial": 0.10000000000000002,
+        "trained_scalar": null,
+        "trend": 0.10000000000000002
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.049999999999999996,
+      "label_m": [
+        0.025881904510252074,
+        -0.04482877360840268,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 3,
+      "tool_m": [
+        0.42340741737109316,
+        0.13411809548974793,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          0.02573264991778113,
+          0.09714623185743781,
+          -1.0594216639904842e-13
+        ],
+        "radial": [
+          0.025881904510252074,
+          0.09659258262890684,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          0.025881904510252074,
+          0.09659258262890684,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.03019182836641767,
+      "delta_m": [
+        0.025881904510252074,
+        0.09659258262890684,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.10028718184438291,
+        "radial": 0.09999999999999999,
+        "trained_scalar": null,
+        "trend": 0.09999999999999999
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.049999999999999975,
+      "label_m": [
+        -0.04482877360840265,
+        0.025881904510252074,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 4,
+      "tool_m": [
+        0.49411809548974794,
+        0.06340741737109316,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          0.02573264991778113,
+          0.09714623185743781,
+          -1.0594216639904842e-13
+        ],
+        "radial": [
+          0.025881904510252074,
+          0.09659258262890684,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          0.025881904510252074,
+          0.09659258262890684,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.03019182836641767,
+      "delta_m": [
+        0.025881904510252074,
+        0.09659258262890684,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.10057341402344032,
+        "radial": 0.09999999999999999,
+        "trained_scalar": null,
+        "trend": 0.09999999999999999
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.04999999999999999,
+      "label_m": [
+        0.05176380902050415,
+        1.3877787807814457e-17,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 4,
+      "tool_m": [
+        0.49411809548974794,
+        0.06340741737109316,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          -0.07099027050644767,
+          0.07010140661175819,
+          -1.1059874434442479e-13
+        ],
+        "radial": [
+          -0.07071067811865472,
+          0.07071067811865477,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          -0.07071067811865472,
+          0.07071067811865477,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.019999999999999997,
+      "delta_m": [
+        -0.07071067811865472,
+        0.07071067811865477,
+        0.0
+      ],
+      "direction": -1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.09948477237191147,
+        "radial": 0.10000000000000002,
+        "trained_scalar": null,
+        "trend": 0.10000000000000002
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.049999999999999996,
+      "label_m": [
+        -0.04482877360840265,
+        -0.025881904510252088,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 5,
+      "tool_m": [
+        0.5907106781186547,
+        0.08928932188134524,
+        0.12
+      ]
+    },
+    {
+      "commands_m": {
+        "conditioned": null,
+        "kernel": [
+          -0.07099027050644767,
+          0.07010140661175819,
+          -1.1059874434442479e-13
+        ],
+        "radial": [
+          -0.07071067811865472,
+          0.07071067811865477,
+          0.0
+        ],
+        "trained_scalar": null,
+        "trend": [
+          -0.07071067811865472,
+          0.07071067811865477,
+          0.0
+        ]
+      },
+      "delta_gap_m": 0.019999999999999997,
+      "delta_m": [
+        -0.07071067811865472,
+        0.07071067811865477,
+        0.0
+      ],
+      "direction": 1,
+      "errors_m": {
+        "conditioned": null,
+        "kernel": 0.10011455574185205,
+        "radial": 0.09999999999999996,
+        "trained_scalar": null,
+        "trend": 0.09999999999999996
+      },
+      "geometry_eligible": true,
+      "goal_gap_m": 0.2908139741334846,
+      "goal_m": [
+        0.52,
+        0.16,
+        0.12
+      ],
+      "group": "index plate",
+      "irreducible_radial_error_m": 0.05,
+      "label_m": [
+        0.025881904510252074,
+        0.04482877360840269,
+        0.0
+      ],
+      "physical_result": null,
+      "radius_m": 0.1,
+      "station": 5,
+      "tool_m": [
+        0.5907106781186547,
+        0.08928932188134524,
+        0.12
+      ]
+    }
+  ],
+  "rule": {
+    "directions": [
+      -1,
+      1
+    ],
+    "frame": "robot base XY",
+    "index_angle_deg": 30.0,
+    "label": "displacement to next ring waypoint after a signed 30 degree turn at constant radius",
+    "observation": "vector to fixture center and explicitly requested signed indexing direction",
+    "unit": "meters"
+  },
+  "schema": "daedalus.annular_waypoint_policy.v1",
+  "scope": "Authored synthetic analytic waypoint labels, distinct training/test rings. Frozen point-goal policies receive their original inputs; only the new model receives signed direction and indexing labels. The matched scalar ablation uses the same training labels and radius. Frozen comparisons also change supervision. No physical trajectory or hardware outcome.",
+  "scores": {
+    "conditioned": {
+      "common_issued": 12,
+      "excluded": 0,
+      "issued": 12,
+      "mean_common_error_m": 8.485697379505147e-17,
+      "support_abstentions": 12,
+      "total": 24
+    },
+    "kernel": {
+      "common_issued": 12,
+      "excluded": 0,
+      "issued": 24,
+      "mean_common_error_m": 0.059984114655013694,
+      "support_abstentions": 0,
+      "total": 24
+    },
+    "radial": {
+      "common_issued": 12,
+      "excluded": 0,
+      "issued": 24,
+      "mean_common_error_m": 0.05999999999999998,
+      "support_abstentions": 0,
+      "total": 24
+    },
+    "trained_scalar": {
+      "common_issued": 12,
+      "excluded": 0,
+      "issued": 12,
+      "mean_common_error_m": 0.02999999999999999,
+      "support_abstentions": 12,
+      "total": 24
+    },
+    "trend": {
+      "common_issued": 12,
+      "excluded": 0,
+      "issued": 24,
+      "mean_common_error_m": 0.05999999999999999,
+      "support_abstentions": 0,
+      "total": 24
+    }
+  },
+  "train": {
+    "center_m": [
+      0.31,
+      -0.19,
+      0.16
+    ],
+    "group": "calibration ring",
+    "phase_deg": 0.0,
+    "radii_m": [
+      0.04,
+      0.08
+    ],
+    "stations": 8
+  },
+  "training_labels": 32
+}

@@ -3814,3 +3814,8 @@ designs from leaking across splits.
 [Trend and residual adaptation](docs/physical_ai/trend-residual-policy.md)
 matches the radial control on two reused synthetic evaluation groups.
 The result measures command error only.
+
+[Direction-conditioned indexing](docs/physical_ai/annular-waypoint-policy.md)
+tests clockwise and counterclockwise synthetic requests on a separate plate.
+The fitted policy matches the analytic teacher on 12 supported requests and
+abstains on 12 outside its radius range. Physical tracking remains untested.

@@ -2644,3 +2644,18 @@ screen provided no diagnostic cause, so no duplicate issue was filed.
 [High-detail tag turn](workcell-tag-turn.md) adds a textured rotation to
 the staggered pin lifts. The source-only control changes 5,120 texture pixels
 at 90 degrees. No WEB job was started.
+
+## Uploaded tag-turn preflight — 28 December 2026
+
+The [tag-turn candidate](workcell-tag-turn.md) was imported once as a
+3.19 MB, 499,146-triangle GLB. The preflight displayed the project name
+`workcell-tag-turn-001` and stated that GLB retains animation. The job
+history created draft #1017 under the source name `source`. The UI did not
+expose a server hash. The locally selected file has the candidate SHA-256
+in the source report.
+
+The preflight showed no numeric credit quote and said credits are charged
+when the job starts. No optimization was started. The visible balance was
+unchanged after import. Existing issue #3 covers the ambiguous run action;
+no duplicate was filed. The draft remains available for review when pricing
+is clarified.
