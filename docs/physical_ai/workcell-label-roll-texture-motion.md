@@ -73,7 +73,7 @@ python -m pytest -q tests/test_web_label_roll_texture_issue.py
 
 ## Local candidate packet
 
-The 006 packet has been generated locally with one GLB, its manifest and a handoff note. The 3,831,904-byte GLB matches the pinned source digest. The manifest found no match in the archived source index. Live job history, price and balance are unverified. The packet has not been uploaded.
+The 006 packet has been generated locally with one GLB, its manifest and a handoff note. The 3,831,904-byte GLB matches the pinned source digest. The manifest checks exact bytes against all 23 indexed WEB receipts and canonical scene fingerprints against available verified archived GLBs. Neither check found a match. Live job history, price and balance are unverified. The packet has not been uploaded.
 
 Recreate the file and manifest in a new location using
 

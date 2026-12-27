@@ -3791,3 +3791,5 @@ commissioning of the changed sections remains unassessed.
 [Encoder section selection](encoder-section-pair.md) identifies one stationary 100 g candidate among six sections and arm lengths. Its torque margin is 0.005008 N·m; loaded commissioning remains open.
 
 [Loaded encoder commissioning](encoder-deep-commission.md) carries the achieved 100 g release into one task movement. Peak requested torque exceeds the design budget by 0.006570 N·m.
+
+[Loaded encoder retiming](encoder-deep-retime.md) preserves a failed 100 g task. A single 2.5 s replay reduces peak requested torque to 3.701486 N·m, still above the 3.700 N·m budget.

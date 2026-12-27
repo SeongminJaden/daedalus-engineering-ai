@@ -1,8 +1,17 @@
 import numpy as np
+import pytest
 
 from scripts import prepare_label_roll_texture_motion as source
 from scripts import review_label_roll_texture_motion as review
 from scripts.prepare_animated_slide import encode, parse
+
+
+def test_manifest_rejects_exact_receipt_without_archived_glb(monkeypatch):
+    from scripts import beta_input_index
+
+    monkeypatch.setattr(beta_input_index, "web_sources", lambda: {999: source.SOURCE_SHA})
+    with pytest.raises(ValueError, match="Previously submitted source bytes"):
+        source.manifest()
 
 
 def test_registered_spatial_texture_and_shift():

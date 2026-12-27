@@ -3700,3 +3700,5 @@ intervals do not bound the changed-plant simulations.
 [Encoder section selection](docs/physical_ai/encoder-section-pair.md) finds one stationary 100 g candidate among six. Its loaded motion remains unverified.
 
 [Loaded encoder commissioning](docs/physical_ai/encoder-deep-commission.md) exposes a 0.006570 N·m dynamic torque-budget excess after stationary qualification.
+
+[Loaded encoder retiming](docs/physical_ai/encoder-deep-retime.md) preserves a failed 100 g task. A single 2.5 s replay reduces peak requested torque to 3.701486 N·m, still above the 3.700 N·m budget.

@@ -1,0 +1,5628 @@
+{
+  "control": {
+    "checks": {
+      "completed": true,
+      "displacement_m": true,
+      "mass": true,
+      "stock": true,
+      "stress_budget": true,
+      "stress_pa": true,
+      "torque_budget": false,
+      "tracking": true,
+      "unclipped": true
+    },
+    "clipped_commands": 0,
+    "displacement_m": 2.1328552234986241e-07,
+    "duration_s": 2.0,
+    "min_gap_mm": 51.08807637,
+    "peak_requested_nm": 3.7065697824209853,
+    "status": "failed",
+    "stress_pa": 86648.13515423264,
+    "terminal_error_m": 0.0004187226813592023,
+    "trace_sha256": "052dba6af088cee4a9970465befbcc212b3760e7debaab58328368c280746120"
+  },
+  "original_deadline_trial_error_m": 0.006406475517052125,
+  "plan": {
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "command_m": [
+      0.54,
+      0.22000000000000003,
+      0.09499999999999999
+    ],
+    "commissioning_traces": {
+      "hold": "d289de5d37d337f784471668fcf10df69693e135dde74a7b8e21f13b0f45d0c3",
+      "movement": "58c063546f15fc8a5833d13b675e47ea72498913e02a972cb67ecb6c5b93ea2a"
+    },
+    "control": [
+      "embodiment-encoder-deep-commission-v1.json",
+      "cfa7e47cd9790847dddd5010cbf3dd8bd8d13412332f9f9ec9ee3165c887c004"
+    ],
+    "design": {
+      "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+      "drive": "cubemars_ak80_64_kv80",
+      "inertia_kg_m2": 0.23121919999999999,
+      "mass_kg": 1.1881544384615386
+    },
+    "goal_m": [
+      0.54,
+      0.22,
+      0.095
+    ],
+    "limits": {
+      "displacement_limit_m": 5e-07,
+      "goal_limit_m": 0.001,
+      "stress_limit_pa": 100000.0,
+      "torque_cap_nm": 4.0
+    },
+    "parent_plan_sha256": "f96c6369dc56accc0a391e1b7937e11d5cd6b21a9013d43413dc89349d36eb23",
+    "payload_kg": 0.1,
+    "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+    "rates_hz": [
+      32,
+      256
+    ],
+    "release": {
+      "q_rad": [
+        -0.0396320284017487,
+        0.013959752087011609,
+        0.755398238960517,
+        -0.013459708681150375,
+        -1.7072511761685802,
+        1.650509501394874e-06
+      ],
+      "qd_rad_s": [
+        -2.952266510466418e-05,
+        1.7622415047434042e-05,
+        0.00016500875417328623,
+        -0.00012104138740698346,
+        -0.0037207653757778303,
+        -8.048086139621245e-06
+      ],
+      "reference_q_rad": [
+        -0.03963789801966516,
+        0.01396737639473667,
+        0.7554037320864857,
+        -0.013493533796148142,
+        -1.7081835940368868,
+        -7.646217510164158e-19
+      ]
+    },
+    "release_sha256": "e96cd21f7536ce8733864e00fefc6e195ae6250f6b15b79b7aa6694ae1b8f050",
+    "target_q_rad": [
+      -0.16595947140337436,
+      -0.019032771885831235,
+      0.5204828898777325,
+      -0.042244451000756314,
+      -0.7207982797721404,
+      1.6505095013994442e-06
+    ],
+    "ticks": 80
+  },
+  "plan_sha256": "9ff080384405cab15d4e798707b5f558b4428e9a362c7f8d421619371b560b80",
+  "run": {
+    "beam": [
+      {
+        "displacement_m": 1.613452217162654e-07,
+        "side": "outgoing",
+        "stress_pa": 69192.03947714469,
+        "tick": 0
+      },
+      {
+        "displacement_m": 1.6134523356679016e-07,
+        "side": "incoming",
+        "stress_pa": 69192.45959433711,
+        "tick": 1
+      },
+      {
+        "displacement_m": 1.6126322838123842e-07,
+        "side": "outgoing",
+        "stress_pa": 69081.63167777858,
+        "tick": 1
+      },
+      {
+        "displacement_m": 1.6126315194612442e-07,
+        "side": "incoming",
+        "stress_pa": 69081.79047177498,
+        "tick": 2
+      },
+      {
+        "displacement_m": 1.6119751767559886e-07,
+        "side": "outgoing",
+        "stress_pa": 68986.76350058455,
+        "tick": 2
+      },
+      {
+        "displacement_m": 1.6119720206984523e-07,
+        "side": "incoming",
+        "stress_pa": 68986.26667457228,
+        "tick": 3
+      },
+      {
+        "displacement_m": 1.6115663302656355e-07,
+        "side": "outgoing",
+        "stress_pa": 68908.78890487544,
+        "tick": 3
+      },
+      {
+        "displacement_m": 1.6115594085124644e-07,
+        "side": "incoming",
+        "stress_pa": 68907.28366050868,
+        "tick": 4
+      },
+      {
+        "displacement_m": 1.6114778893430061e-07,
+        "side": "outgoing",
+        "stress_pa": 68848.94229789512,
+        "tick": 4
+      },
+      {
+        "displacement_m": 1.6114659585015325e-07,
+        "side": "incoming",
+        "stress_pa": 68846.11326693285,
+        "tick": 5
+      },
+      {
+        "displacement_m": 1.611771397759635e-07,
+        "side": "outgoing",
+        "stress_pa": 68818.39563192868,
+        "tick": 5
+      },
+      {
+        "displacement_m": 1.6117533362459437e-07,
+        "side": "incoming",
+        "stress_pa": 68812.38325265021,
+        "tick": 6
+      },
+      {
+        "displacement_m": 1.6124996487610224e-07,
+        "side": "outgoing",
+        "stress_pa": 68877.34503744572,
+        "tick": 6
+      },
+      {
+        "displacement_m": 1.6124744458370857e-07,
+        "side": "incoming",
+        "stress_pa": 68869.00239264914,
+        "tick": 7
+      },
+      {
+        "displacement_m": 1.6137079422425718e-07,
+        "side": "outgoing",
+        "stress_pa": 68947.71223737879,
+        "tick": 7
+      },
+      {
+        "displacement_m": 1.6136746863449409e-07,
+        "side": "incoming",
+        "stress_pa": 68936.78189838606,
+        "tick": 8
+      },
+      {
+        "displacement_m": 1.6154349297456023e-07,
+        "side": "outgoing",
+        "stress_pa": 69031.16467774537,
+        "tick": 8
+      },
+      {
+        "displacement_m": 1.6153927970397968e-07,
+        "side": "incoming",
+        "stress_pa": 69017.42531084434,
+        "tick": 9
+      },
+      {
+        "displacement_m": 1.6177131792319917e-07,
+        "side": "outgoing",
+        "stress_pa": 69129.08516025766,
+        "tick": 9
+      },
+      {
+        "displacement_m": 1.6176614229972087e-07,
+        "side": "incoming",
+        "stress_pa": 69112.34891332133,
+        "tick": 10
+      },
+      {
+        "displacement_m": 1.6205695541413352e-07,
+        "side": "outgoing",
+        "stress_pa": 69242.60224822328,
+        "tick": 10
+      },
+      {
+        "displacement_m": 1.620507495378397e-07,
+        "side": "incoming",
+        "stress_pa": 69222.71277357302,
+        "tick": 11
+      },
+      {
+        "displacement_m": 1.624025473565744e-07,
+        "side": "outgoing",
+        "stress_pa": 69372.61202567953,
+        "tick": 11
+      },
+      {
+        "displacement_m": 1.6239524930774075e-07,
+        "side": "incoming",
+        "stress_pa": 69349.44293566348,
+        "tick": 12
+      },
+      {
+        "displacement_m": 1.6280971002982556e-07,
+        "side": "outgoing",
+        "stress_pa": 69519.79408012908,
+        "tick": 12
+      },
+      {
+        "displacement_m": 1.6280126323868555e-07,
+        "side": "incoming",
+        "stress_pa": 69493.24769314798,
+        "tick": 13
+      },
+      {
+        "displacement_m": 1.6327954891268964e-07,
+        "side": "outgoing",
+        "stress_pa": 69684.6237670453,
+        "tick": 13
+      },
+      {
+        "displacement_m": 1.6326990169733628e-07,
+        "side": "incoming",
+        "stress_pa": 69654.63004362068,
+        "tick": 14
+      },
+      {
+        "displacement_m": 1.6381267175454575e-07,
+        "side": "outgoing",
+        "stress_pa": 69867.38221959912,
+        "tick": 14
+      },
+      {
+        "displacement_m": 1.6380177702674296e-07,
+        "side": "incoming",
+        "stress_pa": 69833.89781676607,
+        "tick": 15
+      },
+      {
+        "displacement_m": 1.6440920138766659e-07,
+        "side": "outgoing",
+        "stress_pa": 70068.16513449274,
+        "tick": 15
+      },
+      {
+        "displacement_m": 1.6439701652069526e-07,
+        "side": "incoming",
+        "stress_pa": 70031.17252658131,
+        "tick": 16
+      },
+      {
+        "displacement_m": 1.6506878927898924e-07,
+        "side": "outgoing",
+        "stress_pa": 70286.89105168567,
+        "tick": 16
+      },
+      {
+        "displacement_m": 1.6505527612675519e-07,
+        "side": "incoming",
+        "stress_pa": 70246.39767926332,
+        "tick": 17
+      },
+      {
+        "displacement_m": 1.6579063047098154e-07,
+        "side": "outgoing",
+        "stress_pa": 70523.30961990265,
+        "tick": 17
+      },
+      {
+        "displacement_m": 1.6577575552350233e-07,
+        "side": "incoming",
+        "stress_pa": 70479.34703831209,
+        "tick": 18
+      },
+      {
+        "displacement_m": 1.6657348031936754e-07,
+        "side": "outgoing",
+        "stress_pa": 70777.01017697857,
+        "tick": 18
+      },
+      {
+        "displacement_m": 1.6655721497612665e-07,
+        "side": "incoming",
+        "stress_pa": 70729.63318274898,
+        "tick": 19
+      },
+      {
+        "displacement_m": 1.6741567326713328e-07,
+        "side": "outgoing",
+        "stress_pa": 71047.4308564691,
+        "tick": 19
+      },
+      {
+        "displacement_m": 1.6739799420721092e-07,
+        "side": "incoming",
+        "stress_pa": 70996.71657504758,
+        "tick": 20
+      },
+      {
+        "displacement_m": 1.6831514377558363e-07,
+        "side": "outgoing",
+        "stress_pa": 71333.86834635606,
+        "tick": 20
+      },
+      {
+        "displacement_m": 1.682960334013155e-07,
+        "side": "incoming",
+        "stress_pa": 71279.9152684763,
+        "tick": 21
+      },
+      {
+        "displacement_m": 1.6926944944756018e-07,
+        "side": "outgoing",
+        "stress_pa": 71635.4883625874,
+        "tick": 21
+      },
+      {
+        "displacement_m": 1.6924889637729706e-07,
+        "side": "incoming",
+        "stress_pa": 71578.41531973523,
+        "tick": 22
+      },
+      {
+        "displacement_m": 1.7027579631329907e-07,
+        "side": "outgoing",
+        "stress_pa": 71951.33685262913,
+        "tick": 22
+      },
+      {
+        "displacement_m": 1.7025379589837596e-07,
+        "side": "incoming",
+        "stress_pa": 71891.28192478056,
+        "tick": 23
+      },
+      {
+        "displacement_m": 1.7133106619777853e-07,
+        "side": "outgoing",
+        "stress_pa": 72280.3519072748,
+        "tick": 23
+      },
+      {
+        "displacement_m": 1.7130762103906502e-07,
+        "side": "incoming",
+        "stress_pa": 72217.47125839119,
+        "tick": 24
+      },
+      {
+        "displacement_m": 1.7243184604441707e-07,
+        "side": "outgoing",
+        "stress_pa": 72621.37632927281,
+        "tick": 24
+      },
+      {
+        "displacement_m": 1.7240696648484126e-07,
+        "side": "incoming",
+        "stress_pa": 72555.84296820857,
+        "tick": 25
+      },
+      {
+        "displacement_m": 1.7357445903017172e-07,
+        "side": "outgoing",
+        "stress_pa": 72973.170782538,
+        "tick": 25
+      },
+      {
+        "displacement_m": 1.7354816360131776e-07,
+        "side": "incoming",
+        "stress_pa": 72905.17324904443,
+        "tick": 26
+      },
+      {
+        "displacement_m": 1.7475499726976972e-07,
+        "side": "outgoing",
+        "stress_pa": 73334.42742448147,
+        "tick": 26
+      },
+      {
+        "displacement_m": 1.747273130725588e-07,
+        "side": "incoming",
+        "stress_pa": 73264.16840169195,
+        "tick": 27
+      },
+      {
+        "displacement_m": 1.7596935587110694e-07,
+        "side": "outgoing",
+        "stress_pa": 73703.78390547751,
+        "tick": 27
+      },
+      {
+        "displacement_m": 1.7594031887359626e-07,
+        "side": "incoming",
+        "stress_pa": 73631.47876215505,
+        "tick": 28
+      },
+      {
+        "displacement_m": 1.772132680699133e-07,
+        "side": "outgoing",
+        "stress_pa": 74079.83760341041,
+        "tick": 28
+      },
+      {
+        "displacement_m": 1.7718292330793763e-07,
+        "side": "incoming",
+        "stress_pa": 74005.71287066098,
+        "tick": 29
+      },
+      {
+        "displacement_m": 1.7848234114033305e-07,
+        "side": "outgoing",
+        "stress_pa": 74461.1599476824,
+        "tick": 29
+      },
+      {
+        "displacement_m": 1.7845074280970559e-07,
+        "side": "incoming",
+        "stress_pa": 74385.45173616579,
+        "tick": 30
+      },
+      {
+        "displacement_m": 1.7977209275008377e-07,
+        "side": "outgoing",
+        "stress_pa": 74849.8015157333,
+        "tick": 30
+      },
+      {
+        "displacement_m": 1.7973930418301916e-07,
+        "side": "incoming",
+        "stress_pa": 74784.81583716047,
+        "tick": 31
+      },
+      {
+        "displacement_m": 1.8107798740535737e-07,
+        "side": "outgoing",
+        "stress_pa": 75304.57291466933,
+        "tick": 31
+      },
+      {
+        "displacement_m": 1.8104408092595666e-07,
+        "side": "incoming",
+        "stress_pa": 75238.33933392579,
+        "tick": 32
+      },
+      {
+        "displacement_m": 1.8239547261336613e-07,
+        "side": "outgoing",
+        "stress_pa": 75764.3140028467,
+        "tick": 32
+      },
+      {
+        "displacement_m": 1.823605292711964e-07,
+        "side": "incoming",
+        "stress_pa": 75697.01006764364,
+        "tick": 33
+      },
+      {
+        "displacement_m": 1.837200143797529e-07,
+        "side": "outgoing",
+        "stress_pa": 76227.41553661067,
+        "tick": 33
+      },
+      {
+        "displacement_m": 1.836841235626552e-07,
+        "side": "incoming",
+        "stress_pa": 76159.22086743172,
+        "tick": 34
+      },
+      {
+        "displacement_m": 1.8504713165570628e-07,
+        "side": "outgoing",
+        "stress_pa": 76692.28032910622,
+        "tick": 34
+      },
+      {
+        "displacement_m": 1.8501039058605434e-07,
+        "side": "incoming",
+        "stress_pa": 76623.37560994885,
+        "tick": 35
+      },
+      {
+        "displacement_m": 1.863724293555042e-07,
+        "side": "outgoing",
+        "stress_pa": 77157.33388423175,
+        "tick": 35
+      },
+      {
+        "displacement_m": 1.8633494247628685e-07,
+        "side": "incoming",
+        "stress_pa": 77087.89989619941,
+        "tick": 36
+      },
+      {
+        "displacement_m": 1.8769162958001488e-07,
+        "side": "outgoing",
+        "stress_pa": 77621.03461530311,
+        "tick": 36
+      },
+      {
+        "displacement_m": 1.8765350783929925e-07,
+        "side": "incoming",
+        "stress_pa": 77551.25131882474,
+        "tick": 37
+      },
+      {
+        "displacement_m": 1.8900060070505412e-07,
+        "side": "outgoing",
+        "stress_pa": 78081.88353994521,
+        "tick": 37
+      },
+      {
+        "displacement_m": 1.8896196074855397e-07,
+        "side": "incoming",
+        "stress_pa": 78011.92921126792,
+        "tick": 38
+      },
+      {
+        "displacement_m": 1.9029538402518866e-07,
+        "side": "outgoing",
+        "stress_pa": 78538.43334648854,
+        "tick": 38
+      },
+      {
+        "displacement_m": 1.9025634730883107e-07,
+        "side": "incoming",
+        "stress_pa": 78468.48377382195,
+        "tick": 39
+      },
+      {
+        "displacement_m": 1.9157221768228042e-07,
+        "side": "outgoing",
+        "stress_pa": 78989.29673307358,
+        "tick": 39
+      },
+      {
+        "displacement_m": 1.9153290951658836e-07,
+        "side": "incoming",
+        "stress_pa": 78919.52447714923,
+        "tick": 40
+      },
+      {
+        "displacement_m": 1.9282755765348774e-07,
+        "side": "outgoing",
+        "stress_pa": 79433.15392874491,
+        "tick": 40
+      },
+      {
+        "displacement_m": 1.9278810619333443e-07,
+        "side": "incoming",
+        "stress_pa": 79363.72765222029,
+        "tick": 41
+      },
+      {
+        "displacement_m": 1.9405809562318954e-07,
+        "side": "outgoing",
+        "stress_pa": 79868.75931591129,
+        "tick": 41
+      },
+      {
+        "displacement_m": 1.940186308164624e-07,
+        "side": "incoming",
+        "stress_pa": 79799.84318515568,
+        "tick": 42
+      },
+      {
+        "displacement_m": 1.9526077361699808e-07,
+        "side": "outgoing",
+        "stress_pa": 80294.94708574977,
+        "tick": 42
+      },
+      {
+        "displacement_m": 1.95221426125761e-07,
+        "side": "incoming",
+        "stress_pa": 80226.70024766252,
+        "tick": 43
+      },
+      {
+        "displacement_m": 1.9643279533133006e-07,
+        "side": "outgoing",
+        "stress_pa": 80710.63587204508,
+        "tick": 43
+      },
+      {
+        "displacement_m": 1.9639369544035455e-07,
+        "side": "incoming",
+        "stress_pa": 80643.21200752175,
+        "tick": 44
+      },
+      {
+        "displacement_m": 1.9757163414775006e-07,
+        "side": "outgoing",
+        "stress_pa": 81114.83232456667,
+        "tick": 44
+      },
+      {
+        "displacement_m": 1.9753291067398408e-07,
+        "side": "incoming",
+        "stress_pa": 81048.37927875311,
+        "tick": 45
+      },
+      {
+        "displacement_m": 1.9867503787647756e-07,
+        "side": "outgoing",
+        "stress_pa": 81506.633599909,
+        "tick": 45
+      },
+      {
+        "displacement_m": 1.986368170940792e-07,
+        "side": "incoming",
+        "stress_pa": 81441.29308784804,
+        "tick": 46
+      },
+      {
+        "displacement_m": 1.9974103032582755e-07,
+        "side": "outgoing",
+        "stress_pa": 81885.22876553277,
+        "tick": 46
+      },
+      {
+        "displacement_m": 1.9970343492078663e-07,
+        "side": "incoming",
+        "stress_pa": 81821.13615002402,
+        "tick": 47
+      },
+      {
+        "displacement_m": 2.007679098440426e-07,
+        "side": "outgoing",
+        "stress_pa": 82249.89913105527,
+        "tick": 47
+      },
+      {
+        "displacement_m": 2.0073105791237145e-07,
+        "side": "incoming",
+        "stress_pa": 82187.18326739213,
+        "tick": 48
+      },
+      {
+        "displacement_m": 2.0175424502519572e-07,
+        "side": "outgoing",
+        "stress_pa": 82600.01753925618,
+        "tick": 48
+      },
+      {
+        "displacement_m": 2.01718249128244e-07,
+        "side": "incoming",
+        "stress_pa": 82538.80067952772,
+        "tick": 49
+      },
+      {
+        "displacement_m": 2.0269886781150058e-07,
+        "side": "outgoing",
+        "stress_pa": 82935.0466672573,
+        "tick": 49
+      },
+      {
+        "displacement_m": 2.0266383410135596e-07,
+        "side": "incoming",
+        "stress_pa": 82875.44441445592,
+        "tick": 50
+      },
+      {
+        "displacement_m": 2.0360086425968498e-07,
+        "side": "outgoing",
+        "stress_pa": 83254.5364055942,
+        "tick": 50
+      },
+      {
+        "displacement_m": 2.0356689168683815e-07,
+        "side": "incoming",
+        "stress_pa": 83196.65770573191,
+        "tick": 51
+      },
+      {
+        "displacement_m": 2.0445956326911044e-07,
+        "side": "outgoing",
+        "stress_pa": 83558.12039882412,
+        "tick": 51
+      },
+      {
+        "displacement_m": 2.044267428832473e-07,
+        "side": "incoming",
+        "stress_pa": 83502.06755704976,
+        "tick": 52
+      },
+      {
+        "displacement_m": 2.0527452359368707e-07,
+        "side": "outgoing",
+        "stress_pa": 83845.5118456704,
+        "tick": 52
+      },
+      {
+        "displacement_m": 2.0524293794686538e-07,
+        "side": "incoming",
+        "stress_pa": 83791.38055072085,
+        "tick": 53
+      },
+      {
+        "displacement_m": 2.0604551947863253e-07,
+        "side": "outgoing",
+        "stress_pa": 84116.4986691001,
+        "tick": 53
+      },
+      {
+        "displacement_m": 2.060152421378305e-07,
+        "side": "incoming",
+        "stress_pa": 84064.37800897978,
+        "tick": 54
+      },
+      {
+        "displacement_m": 2.0677252527678037e-07,
+        "side": "outgoing",
+        "stress_pa": 84370.93817698266,
+        "tick": 54
+      },
+      {
+        "displacement_m": 2.067436204508267e-07,
+        "side": "incoming",
+        "stress_pa": 84320.91062826959,
+        "tick": 55
+      },
+      {
+        "displacement_m": 2.0745569940772349e-07,
+        "side": "outgoing",
+        "stress_pa": 84608.75134189849,
+        "tick": 55
+      },
+      {
+        "displacement_m": 2.074282216896416e-07,
+        "side": "incoming",
+        "stress_pa": 84560.89271473978,
+        "tick": 56
+      },
+      {
+        "displacement_m": 2.080953680271782e-07,
+        "side": "outgoing",
+        "stress_pa": 84829.91683429935,
+        "tick": 56
+      },
+      {
+        "displacement_m": 2.0806936225058636e-07,
+        "side": "incoming",
+        "stress_pa": 84784.29615628834,
+        "tick": 57
+      },
+      {
+        "displacement_m": 2.0869200877326e-07,
+        "side": "outgoing",
+        "stress_pa": 85034.46494642794,
+        "tick": 57
+      },
+      {
+        "displacement_m": 2.0866750997727408e-07,
+        "side": "incoming",
+        "stress_pa": 84991.14427003359,
+        "tick": 58
+      },
+      {
+        "displacement_m": 2.0924623495202654e-07,
+        "side": "outgoing",
+        "stress_pa": 85222.47154546753,
+        "tick": 58
+      },
+      {
+        "displacement_m": 2.0922326844565835e-07,
+        "side": "incoming",
+        "stress_pa": 85181.50566619865,
+        "tick": 59
+      },
+      {
+        "displacement_m": 2.0975878051631917e-07,
+        "side": "outgoing",
+        "stress_pa": 85394.05219330585,
+        "tick": 59
+      },
+      {
+        "displacement_m": 2.0973736202987327e-07,
+        "side": "incoming",
+        "stress_pa": 85355.4882690428,
+        "tick": 60
+      },
+      {
+        "displacement_m": 2.1023048618015217e-07,
+        "side": "outgoing",
+        "stress_pa": 85549.35656725851,
+        "tick": 60
+      },
+      {
+        "displacement_m": 2.1021062208769396e-07,
+        "side": "incoming",
+        "stress_pa": 85513.2336327716,
+        "tick": 61
+      },
+      {
+        "displacement_m": 2.1066228699589988e-07,
+        "side": "outgoing",
+        "stress_pa": 85688.56331128035,
+        "tick": 61
+      },
+      {
+        "displacement_m": 2.106439745903989e-07,
+        "side": "incoming",
+        "stress_pa": 85654.91168602169,
+        "tick": 62
+      },
+      {
+        "displacement_m": 2.1105520170311643e-07,
+        "side": "outgoing",
+        "stress_pa": 85811.87544059966,
+        "tick": 62
+      },
+      {
+        "displacement_m": 2.11038429503814e-07,
+        "side": "incoming",
+        "stress_pa": 85780.71603166813,
+        "tick": 63
+      },
+      {
+        "displacement_m": 2.1141032413631438e-07,
+        "side": "outgoing",
+        "stress_pa": 85919.51641447478,
+        "tick": 63
+      },
+      {
+        "displacement_m": 2.1139507220685917e-07,
+        "side": "incoming",
+        "stress_pa": 85890.85992022335,
+        "tick": 64
+      },
+      {
+        "displacement_m": 2.117288169541215e-07,
+        "side": "outgoing",
+        "stress_pa": 86011.72698175695,
+        "tick": 64
+      },
+      {
+        "displacement_m": 2.117150572099269e-07,
+        "side": "incoming",
+        "stress_pa": 85985.57300418892,
+        "tick": 65
+      },
+      {
+        "displacement_m": 2.120119079237686e-07,
+        "side": "outgoing",
+        "stress_pa": 86088.7628921036,
+        "tick": 65
+      },
+      {
+        "displacement_m": 2.119996044083377e-07,
+        "side": "incoming",
+        "stress_pa": 86065.09896798088,
+        "tick": 66
+      },
+      {
+        "displacement_m": 2.122608889626053e-07,
+        "side": "outgoing",
+        "stress_pa": 86150.89355174701,
+        "tick": 66
+      },
+      {
+        "displacement_m": 2.1224999807473324e-07,
+        "side": "incoming",
+        "stress_pa": 86129.69411273648,
+        "tick": 67
+      },
+      {
+        "displacement_m": 2.1247711810201443e-07,
+        "side": "outgoing",
+        "stress_pa": 86198.4016865348,
+        "tick": 67
+      },
+      {
+        "displacement_m": 2.1246758875934196e-07,
+        "side": "incoming",
+        "stress_pa": 86179.62695775717,
+        "tick": 68
+      },
+      {
+        "displacement_m": 2.1266202449830015e-07,
+        "side": "outgoing",
+        "stress_pa": 86231.58405623527,
+        "tick": 68
+      },
+      {
+        "displacement_m": 2.12653798227337e-07,
+        "side": "incoming",
+        "stress_pa": 86215.17890018321,
+        "tick": 69
+      },
+      {
+        "displacement_m": 2.1281711656955773e-07,
+        "side": "outgoing",
+        "stress_pa": 86250.75324264339,
+        "tick": 69
+      },
+      {
+        "displacement_m": 2.1281012751811022e-07,
+        "side": "incoming",
+        "stress_pa": 86236.64595174274,
+        "tick": 70
+      },
+      {
+        "displacement_m": 2.1294399328688678e-07,
+        "side": "outgoing",
+        "stress_pa": 86256.2405097076,
+        "tick": 70
+      },
+      {
+        "displacement_m": 2.1293816816164372e-07,
+        "side": "incoming",
+        "stress_pa": 86244.341545939,
+        "tick": 71
+      },
+      {
+        "displacement_m": 2.1304435859230413e-07,
+        "side": "outgoing",
+        "stress_pa": 86248.39970670345,
+        "tick": 71
+      },
+      {
+        "displacement_m": 2.1303961653227425e-07,
+        "side": "incoming",
+        "stress_pa": 86238.60038104908,
+        "tick": 72
+      },
+      {
+        "displacement_m": 2.1312003885399796e-07,
+        "side": "outgoing",
+        "stress_pa": 86227.61215545598,
+        "tick": 72
+      },
+      {
+        "displacement_m": 2.131162912593494e-07,
+        "side": "incoming",
+        "stress_pa": 86219.78323371647,
+        "tick": 73
+      },
+      {
+        "displacement_m": 2.1317300320193748e-07,
+        "side": "outgoing",
+        "stress_pa": 86194.2924299981,
+        "tick": 73
+      },
+      {
+        "displacement_m": 2.131701535477396e-07,
+        "side": "incoming",
+        "stress_pa": 86188.28264508353,
+        "tick": 74
+      },
+      {
+        "displacement_m": 2.13205386512829e-07,
+        "side": "outgoing",
+        "stress_pa": 86148.89490211534,
+        "tick": 74
+      },
+      {
+        "displacement_m": 2.132033301882218e-07,
+        "side": "incoming",
+        "stress_pa": 86144.52934643178,
+        "tick": 75
+      },
+      {
+        "displacement_m": 2.1321951473255563e-07,
+        "side": "outgoing",
+        "stress_pa": 86091.92088935165,
+        "tick": 75
+      },
+      {
+        "displacement_m": 2.1321813895821316e-07,
+        "side": "incoming",
+        "stress_pa": 86088.99925449357,
+        "tick": 76
+      },
+      {
+        "displacement_m": 2.1321793213568638e-07,
+        "side": "outgoing",
+        "stress_pa": 86023.92620362605,
+        "tick": 76
+      },
+      {
+        "displacement_m": 2.132171160263995e-07,
+        "side": "incoming",
+        "stress_pa": 86022.22082814464,
+        "tick": 77
+      },
+      {
+        "displacement_m": 2.132034300242783e-07,
+        "side": "outgoing",
+        "stress_pa": 85945.52885904125,
+        "tick": 77
+      },
+      {
+        "displacement_m": 2.1320304487958893e-07,
+        "side": "incoming",
+        "stress_pa": 85944.78253829689,
+        "tick": 78
+      },
+      {
+        "displacement_m": 2.1317907626026352e-07,
+        "side": "outgoing",
+        "stress_pa": 85857.41665712207,
+        "tick": 78
+      },
+      {
+        "displacement_m": 2.131789861851209e-07,
+        "side": "incoming",
+        "stress_pa": 85857.34016160863,
+        "tick": 79
+      },
+      {
+        "displacement_m": 2.1314824490475028e-07,
+        "side": "outgoing",
+        "stress_pa": 85760.35432694077,
+        "tick": 79
+      },
+      {
+        "displacement_m": 2.1314830788527476e-07,
+        "side": "incoming",
+        "stress_pa": 85760.62356618498,
+        "tick": 80
+      }
+    ],
+    "checks": {
+      "completed": true,
+      "displacement_m": true,
+      "stock": true,
+      "stress_pa": true,
+      "terminal_joint": true,
+      "terminal_speed": true,
+      "tracking": true,
+      "unclipped": true
+    },
+    "clipped_commands": 0,
+    "displacement_m": 2.1321951473255563e-07,
+    "joint_error_rad": 0.0011897382855176053,
+    "min_gap_mm": 51.08636658,
+    "peak_requested_nm": 3.701486285218026,
+    "source_reference_sha256": "40d271e6062bd1364df6cd6df1842fe30e3605c700aec38346fea3c46674c0f4",
+    "stock_sha256": "0a9bbcd3050b3b69580b3527ca07565f01e0015a24e4ad76e23d6a152e1af1b0",
+    "stop": null,
+    "stress_pa": 86256.2405097076,
+    "terminal_speed_rad_s": 0.002117317847404939,
+    "ticks": 80,
+    "trace": [
+      {
+        "command": {
+          "applied_nm": [
+            2.0489321464638508e-05,
+            3.3422847928792234,
+            1.1823108273589127,
+            -0.0034678678478926883,
+            0.2144150426437243,
+            -7.251490107026201e-09
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            2.0489321464638508e-05,
+            3.3422847928792234,
+            1.1823108273589127,
+            -0.0034678678478926883,
+            0.2144150426437243,
+            -7.251490107026201e-09
+          ]
+        },
+        "error_m": 0.12368048938406873,
+        "q_rad": [
+          -0.0396320284017487,
+          0.013959752087011609,
+          0.755398238960517,
+          -0.013459708681150375,
+          -1.7072511761685802,
+          1.650509501394874e-06
+        ],
+        "qd_rad_s": [
+          -2.952266510466418e-05,
+          1.7622415047434042e-05,
+          0.00016500875417328623,
+          -0.00012104138740698346,
+          -0.0037207653757778303,
+          -8.048086139621245e-06
+        ],
+        "reference_q_rad": [
+          -0.03963789801966516,
+          0.01396737639473667,
+          0.7554037320864857,
+          -0.013493533796148142,
+          -1.7081835940368868,
+          -7.646217510164158e-19
+        ],
+        "tick": 0,
+        "time_s": 0.0
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.0020474699644256783,
+            3.3400158463603145,
+            1.1815815766711868,
+            -0.003762781240410574,
+            0.21488513162568731,
+            7.665725516932539e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.0020474699644256783,
+            3.3400158463603145,
+            1.1815815766711868,
+            -0.003762781240410574,
+            0.21488513162568731,
+            7.665725516932539e-07
+          ]
+        },
+        "error_m": 0.12369368855853914,
+        "q_rad": [
+          -0.03963288926245849,
+          0.013960310522966443,
+          0.7554026398192517,
+          -0.013463319550442816,
+          -1.707361048565132,
+          1.4171945651269377e-06
+        ],
+        "qd_rad_s": [
+          -2.5836633836011832e-05,
+          1.737041165122325e-05,
+          0.000120334258964648,
+          -0.00010819047941362061,
+          -0.003278762944461341,
+          -6.8817601154071825e-06
+        ],
+        "reference_q_rad": [
+          -0.03964031920885521,
+          0.01396674388518073,
+          0.7553992293892153,
+          -0.013494084861243953,
+          -1.7081646689508128,
+          3.1635100475899956e-11
+        ],
+        "tick": 1,
+        "time_s": 0.03125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.0038566460376566612,
+            3.3380649624322176,
+            1.1809779302188992,
+            -0.004021464609614797,
+            0.2153117083855177,
+            1.4435271411950055e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.0038566460376566612,
+            3.3380649624322176,
+            1.1809779302188992,
+            -0.004021464609614797,
+            0.2153117083855177,
+            1.4435271411950055e-06
+          ]
+        },
+        "error_m": 0.123695724245024,
+        "q_rad": [
+          -0.039642164825516475,
+          0.013958637622917524,
+          0.7553898910827289,
+          -0.013468472153773904,
+          -1.7073914439080473,
+          1.2188153207965968e-06
+        ],
+        "qd_rad_s": [
+          -0.0005681720708764518,
+          -0.0001245102444851533,
+          -0.000938152087610956,
+          -0.00021889961562564927,
+          0.001349624158767035,
+          -5.72070628678924e-06
+        ],
+        "reference_q_rad": [
+          -0.039656903001692015,
+          0.013962411548209226,
+          0.7553683884293073,
+          -0.013497859349179922,
+          -1.7080350426877504,
+          2.4831786426049177e-10
+        ],
+        "tick": 2,
+        "time_s": 0.0625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.00544781474345939,
+            3.336458805330695,
+            1.1805555678972732,
+            -0.00425106503601586,
+            0.2157345458874571,
+            2.037530016392145e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.00544781474345939,
+            3.336458805330695,
+            1.1805555678972732,
+            -0.00425106503601586,
+            0.2157345458874571,
+            2.037530016392145e-06
+          ]
+        },
+        "error_m": 0.12366886502746598,
+        "q_rad": [
+          -0.03967585677231088,
+          0.013950614656121407,
+          0.7553300206474344,
+          -0.013478733745404373,
+          -1.7072203612590242,
+          1.0623055929365863e-06
+        ],
+        "qd_rad_s": [
+          -0.001588833526078445,
+          -0.00038728464705974585,
+          -0.002910658130051356,
+          -0.00043236377678961013,
+          0.00957711437385814,
+          -3.846442727304783e-06
+        ],
+        "reference_q_rad": [
+          -0.039700822030507496,
+          0.01395093817573272,
+          0.7552867119985762,
+          -0.013507855364328856,
+          -1.7076917521245665,
+          8.221610520114101e-10
+        ],
+        "tick": 3,
+        "time_s": 0.09375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.006852469560771267,
+            3.335223159787558,
+            1.1803619429617151,
+            -0.00445717952848761,
+            0.21618486689033953,
+            2.5583609347412338e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.006852469560771267,
+            3.335223159787558,
+            1.1803619429617151,
+            -0.00445717952848761,
+            0.21618486689033953,
+            2.5583609347412338e-06
+          ]
+        },
+        "error_m": 0.12359781070185707,
+        "q_rad": [
+          -0.03974801002194193,
+          0.013932705736671634,
+          0.7551960645501524,
+          -0.013497098696718677,
+          -1.7067423819747578,
+          9.740173761904664e-07
+        ],
+        "qd_rad_s": [
+          -0.003030229804484286,
+          -0.0007545221264197941,
+          -0.005703424631660159,
+          -0.0007329714267223827,
+          0.020933535848302473,
+          -6.982131336090816e-07
+        ],
+        "reference_q_rad": [
+          -0.03978419419184017,
+          0.013929158098009238,
+          0.7551316643861027,
+          -0.01352683095213573,
+          -1.7070400784198039,
+          1.9114963155444955e-09
+        ],
+        "tick": 4,
+        "time_s": 0.125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.008095111551145813,
+            3.334382517201065,
+            1.1804378401334086,
+            -0.004644236410871533,
+            0.21668764759515016,
+            3.0128836269245548e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.008095111551145813,
+            3.334382517201065,
+            1.1804378401334086,
+            -0.004644236410871533,
+            0.21668764759515016,
+            3.0128836269245548e-06
+          ]
+        },
+        "error_m": 0.12346924009018453,
+        "q_rad": [
+          -0.039870990828891284,
+          0.013901842442672225,
+          0.7549638833724808,
+          -0.013526125891597402,
+          -1.705865538455758,
+          9.94530122974213e-07
+        ],
+        "qd_rad_s": [
+          -0.004842478656402684,
+          -0.0012128517101677879,
+          -0.009228478064859004,
+          -0.0011086662312393596,
+          0.03503110825848792,
+          4.082613378451967e-06
+        ],
+        "reference_q_rad": [
+          -0.039918110402640275,
+          0.013894173932635114,
+          0.7548826197598851,
+          -0.013557310416457894,
+          -1.7059933300589016,
+          3.6612368578482833e-09
+        ],
+        "tick": 5,
+        "time_s": 0.15625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.009194970231129841,
+            3.3339597019090954,
+            1.1808184443217657,
+            -0.004815778161188467,
+            0.21726319632837757,
+            3.4059135929343456e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.009194970231129841,
+            3.3339597019090954,
+            1.1808184443217657,
+            -0.004815778161188467,
+            0.21726319632837757,
+            3.4059135929343456e-06
+          ]
+        },
+        "error_m": 0.12327149507697456,
+        "q_rad": [
+          -0.04005569951244029,
+          0.01385534172734017,
+          0.7546119879575908,
+          -0.013568032710136768,
+          -1.7045091056459172,
+          1.172669204142791e-06
+        ],
+        "qd_rad_s": [
+          -0.006981613924452451,
+          -0.0017510823533433224,
+          -0.013403261099910972,
+          -0.0015498216326886604,
+          0.0515404106511068,
+          1.065432812476978e-05
+        ],
+        "reference_q_rad": [
+          -0.04011266235647481,
+          0.013843349333535863,
+          0.7545208105484899,
+          -0.013601590636905282,
+          -1.7044726258994132,
+          6.203240093863126e-09
+        ],
+        "tick": 6,
+        "time_s": 0.1875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.010167288559879169,
+            3.3339755302013203,
+            1.1815340631434423,
+            -0.004974669474959328,
+            0.21792823431061786,
+            3.7408439093303316e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.010167288559879169,
+            3.3339755302013203,
+            1.1815340631434423,
+            -0.004974669474959328,
+            0.21792823431061786,
+            3.7408439093303316e-06
+          ]
+        },
+        "error_m": 0.12299435900727142,
+        "q_rad": [
+          -0.04031173431059659,
+          0.013790847340270748,
+          0.754121377223302,
+          -0.013624759266731708,
+          -1.7026020310340717,
+          1.5598136628388918e-06
+        ],
+        "qd_rad_s": [
+          -0.009408247218123871,
+          -0.002359582435719026,
+          -0.01815021173154834,
+          -0.0020484736167860037,
+          0.07017375388167349,
+          1.8996207901189048e-05
+        ],
+        "reference_q_rad": [
+          -0.040376970279732666,
+          0.013774301739957018,
+          0.7540292758227025,
+          -0.013661747386180608,
+          -1.702406678216226,
+          9.656670311260311e-09
+        ],
+        "tick": 7,
+        "time_s": 0.21875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.011024277582684296,
+            3.334448505268746,
+            1.1826106103576306,
+            -0.0051232493546873245,
+            0.21869663462889133,
+            4.0201019907879105e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.011024277582684296,
+            3.334448505268746,
+            1.1826106103576306,
+            -0.0051232493546873245,
+            0.21869663462889133,
+            4.0201019907879105e-06
+          ]
+        },
+        "error_m": 0.12262890020647799,
+        "q_rad": [
+          -0.040647518790231346,
+          0.013706287808197673,
+          0.7534753890044925,
+          -0.013698012415704931,
+          -1.7000818061562641,
+          2.2049301002053976e-06
+        ],
+        "qd_rad_s": [
+          -0.012086571669215368,
+          -0.003029843435256867,
+          -0.023396338842896165,
+          -0.0025978009591429785,
+          0.0906736880329978,
+          2.8936538707153286e-05
+        ],
+        "reference_q_rad": [
+          -0.040719210687829716,
+          0.01368489512545501,
+          0.7533928096771788,
+          -0.013739641647419589,
+          -1.6997315757467806,
+          1.4128361331221171e-08
+        ],
+        "tick": 8,
+        "time_s": 0.25
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.011775822969769253,
+            3.335394552917097,
+            1.1840699282992566,
+            -0.005263441760631408,
+            0.21957992695923298,
+            4.2454859500384505e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.011775822969769253,
+            3.335394552917097,
+            1.1840699282992566,
+            -0.005263441760631408,
+            0.21957992695923298,
+            4.2454859500384505e-06
+          ]
+        },
+        "error_m": 0.12216736018817849,
+        "q_rad": [
+          -0.04107040216115468,
+          0.013599846039889476,
+          0.752659563642945,
+          -0.013789296079419887,
+          -1.6968936429747465,
+          3.150464269024394e-06
+        ],
+        "qd_rad_s": [
+          -0.014983622520274877,
+          -0.003754174300502081,
+          -0.029072823795456212,
+          -0.0031917749342891474,
+          0.11280507219400072,
+          4.0181550757682794e-05
+        ],
+        "reference_q_rad": [
+          -0.04114664414141386,
+          0.013573232746888,
+          0.752597909612095,
+          -0.013836925931531128,
+          -1.696390566736289,
+          1.9713179169216186e-08
+        ],
+        "tick": 9,
+        "time_s": 0.28125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.012430006762212953,
+            3.3368268014395825,
+            1.185930005179787,
+            -0.005396835888740828,
+            0.22058764222809066,
+            4.418413788098595e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.012430006762212953,
+            3.3368268014395825,
+            1.185930005179787,
+            -0.005396835888740828,
+            0.22058764222809066,
+            4.418413788098595e-06
+          ]
+        },
+        "error_m": 0.12160307227082828,
+        "q_rad": [
+          -0.041586739506023526,
+          0.013469937055042484,
+          0.7516615193169306,
+          -0.013899932376907552,
+          -1.6929898603609024,
+          4.429087878040154e-06
+        ],
+        "qd_rad_s": [
+          -0.01806873008390726,
+          -0.004525488431909301,
+          -0.03511466430027883,
+          -0.0038249241667316224,
+          0.13634961551988098,
+          5.2342950842595796e-05
+        ],
+        "reference_q_rad": [
+          -0.04166564300257017,
+          0.013437649893406754,
+          0.7516327249147997,
+          -0.013955050594537544,
+          -1.6923338419829543,
+          2.6494384695784142e-08
+        ],
+        "tick": 10,
+        "time_s": 0.3125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.012993492614554047,
+            3.3387554069997614,
+            1.1882051266525873,
+            -0.0055247444092734466,
+            0.2217275484428243,
+            4.540108620294137e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.012993492614554047,
+            3.3387554069997614,
+            1.1882051266525873,
+            -0.0055247444092734466,
+            0.2217275484428243,
+            4.540108620294137e-06
+          ]
+        },
+        "error_m": 0.12093040063121024,
+        "q_rad": [
+          -0.04220195717327052,
+          0.01331519135912663,
+          0.7504708377291015,
+          -0.014031076589339223,
+          -1.688329414952066,
+          6.061247174959293e-06
+        ],
+        "qd_rad_s": [
+          -0.021313116448730126,
+          -0.005337156149651721,
+          -0.041460367568564666,
+          -0.004492177175830855,
+          0.16110213195769318,
+          6.496334648247423e-05
+        ],
+        "reference_q_rad": [
+          -0.04228171919102593,
+          0.013276706635445489,
+          0.7504870050414638,
+          -0.014095270154914762,
+          -1.6875183178831898,
+          3.454399629731122e-08
+        ],
+        "tick": 11,
+        "time_s": 0.34375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.013471811086279439,
+            3.341187424116336,
+            1.1909059890709957,
+            -0.005648245891024215,
+            0.223005813098057,
+            4.6117364345123584e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.013471811086279439,
+            3.341187424116336,
+            1.1909059890709957,
+            -0.005648245891024215,
+            0.223005813098057,
+            4.6117364345123584e-06
+          ]
+        },
+        "error_m": 0.12014469283852358,
+        "q_rad": [
+          -0.04292060725027265,
+          0.013134442213713848,
+          0.7490789586379979,
+          -0.01418372800741943,
+          -1.6828775308205084,
+          8.053446569272726e-06
+        ],
+        "qd_rad_s": [
+          -0.02468959934175357,
+          -0.006182903348805253,
+          -0.04805169362480231,
+          -0.005188757024451554,
+          0.18686798237097316,
+          7.75395233278519e-05
+        ],
+        "reference_q_rad": [
+          -0.04299955194035576,
+          0.013089180573712732,
+          0.7491520479987317,
+          -0.014258649610932525,
+          -1.6819074194768378,
+          4.392315253681006e-08
+        ],
+        "tick": 12,
+        "time_s": 0.375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.013869572464755594,
+            3.3441267196035014,
+            1.1940397932977012,
+            -0.005768216031053729,
+            0.22442711664900122,
+            4.634508322727777e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.013869572464755594,
+            3.3441267196035014,
+            1.1940397932977012,
+            -0.005768216031053729,
+            0.22442711664900122,
+            4.634508322727777e-06
+          ]
+        },
+        "error_m": 0.11924224102524011,
+        "q_rad": [
+          -0.04374641403401043,
+          0.012926715569289253,
+          0.7474790817410862,
+          -0.014358738030105223,
+          -1.6766053964015992,
+          1.0397201952936818e-05
+        ],
+        "qd_rad_s": [
+          -0.028172375676338585,
+          -0.00705674262547297,
+          -0.054833445855046056,
+          -0.005910110732405729,
+          0.21346133853524782,
+          8.954373700736019e-05
+        ],
+        "reference_q_rad": [
+          -0.0438230155541867,
+          0.01287405958818218,
+          0.7476206487253721,
+          -0.0144460707579946,
+          -1.6754708634923878,
+          5.468247481469901e-08
+        ],
+        "tick": 13,
+        "time_s": 0.40625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.014190627650540926,
+            3.3475739275758554,
+            1.1976103318576032,
+            -0.005885351100098794,
+            0.22599473401042877,
+            4.609755843244144e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.014190627650540926,
+            3.3475739275758554,
+            1.1976103318576032,
+            -0.005885351100098794,
+            0.22599473401042877,
+            4.609755843244144e-06
+          ]
+        },
+        "error_m": 0.11822024832981706,
+        "q_rad": [
+          -0.044682314666352425,
+          0.012691221795096087,
+          0.7456660745343194,
+          -0.01455681642738914,
+          -1.6694899068561333,
+          1.3068603832924016e-05
+        ],
+        "qd_rad_s": [
+          -0.03173686420840933,
+          -0.007952927141240526,
+          -0.0617533036841699,
+          -0.006651861807483576,
+          0.2407040152712842,
+          0.0001004432028697387
+        ],
+        "reference_q_rad": [
+          -0.04475520716240329,
+          0.012630534587083549,
+          0.7458870474739298,
+          -0.014658238505978983,
+          -1.668184441392197,
+          6.686243002958111e-08
+        ],
+        "tick": 14,
+        "time_s": 0.4375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.014438192341075856,
+            3.3515264427649907,
+            1.2016180779716752,
+            -0.006000186108362492,
+            0.2277105958420098,
+            4.538985920756154e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.014438192341075856,
+            3.3515264427649907,
+            1.2016180779716752,
+            -0.006000186108362492,
+            0.2277105958420098,
+            4.538985920756154e-06
+          ]
+        },
+        "error_m": 0.11707679828114789,
+        "q_rad": [
+          -0.045730495539682704,
+          0.012427348601152329,
+          0.7436363849417846,
+          -0.014778536373938613,
+          -1.6615134367919986,
+          1.6028435156908333e-05
+        ],
+        "qd_rad_s": [
+          -0.03535959192179894,
+          -0.00886592033531694,
+          -0.06876169121869782,
+          -0.007409778144570251,
+          0.26842469478678777,
+          0.00010971787849177392
+        ],
+        "reference_q_rad": [
+          -0.045798474477352656,
+          0.012357992255893438,
+          0.7439468781923748,
+          -0.01489568719657811,
+          -1.6600298024177094,
+          8.049369323902332e-08
+        ],
+        "tick": 15,
+        "time_s": 0.46875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.014614945733147007,
+            3.3559784492956353,
+            1.206060282048184,
+            -0.006113109521735067,
+            0.2295753377951595,
+            4.423919926891255e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.014614945733147007,
+            3.3559784492956353,
+            1.206060282048184,
+            -0.006113109521735067,
+            0.2295753377951595,
+            4.423919926891255e-06
+          ]
+        },
+        "error_m": 0.1158108255179241,
+        "q_rad": [
+          -0.046892425659349424,
+          0.012134654731881536,
+          0.7413879576997875,
+          -0.015024338657400958,
+          -1.6526636329482238,
+          1.9222791334313486e-05
+        ],
+        "qd_rad_s": [
+          -0.039018112674684094,
+          -0.009790376619731091,
+          -0.0758116753827303,
+          -0.008179750190959897,
+          0.29645842144933043,
+          0.00011687657543493238
+        ],
+        "reference_q_rad": [
+          -0.0469544435500496,
+          0.012056007806326178,
+          0.7417971169057548,
+          -0.015158786920639048,
+          -1.6509942366346728,
+          9.559751032033549e-08
+        ],
+        "tick": 16,
+        "time_s": 0.5
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.014723111929702926,
+            3.360920982130174,
+            1.2109310791592924,
+            -0.006224375856988649,
+            0.23158834342296772,
+            4.266520354494506e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.014723111929702926,
+            3.360920982130174,
+            1.2109310791592924,
+            -0.006224375856988649,
+            0.23158834342296772,
+            4.266520354494506e-06
+          ]
+        },
+        "error_m": 0.11442208674108617,
+        "q_rad": [
+          -0.048168887837054,
+          0.011812864140748969,
+          0.738920153673465,
+          -0.015294535331970779,
+          -1.6429332196801996,
+          2.2584150427097576e-05
+        ],
+        "qd_rad_s": [
+          -0.04269094957469656,
+          -0.010721129635734933,
+          -0.08285888724848549,
+          -0.008957776061086414,
+          0.3246462828855557,
+          0.00012147135968826808
+        ],
+        "reference_q_rad": [
+          -0.0482240465263817,
+          0.011724337725324694,
+          0.739436030097845,
+          -0.015447749835503722,
+          -1.6410704579783597,
+          1.1218606063134958e-07
+        ],
+        "tick": 17,
+        "time_s": 0.53125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.01476452994813551,
+            3.366342018531049,
+            1.2162216096172722,
+            -0.0063341171108072525,
+            0.23374778474754399,
+            4.069007486479928e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.01476452994813551,
+            3.366342018531049,
+            1.2162216096172722,
+            -0.0063341171108072525,
+            0.23374778474754399,
+            4.069007486479928e-06
+          ]
+        },
+        "error_m": 0.11291113114990155,
+        "q_rad": [
+          -0.04956000835709623,
+          0.011461860446557118,
+          0.7362336714684707,
+          -0.015589313001537597,
+          -1.6323198123179055,
+          2.6032840366548214e-05
+        ],
+        "qd_rad_s": [
+          -0.04635755474852531,
+          -0.011653185675530307,
+          -0.08986146073363349,
+          -0.009739951477591822,
+          0.35283521947100555,
+          0.00012311016548234506
+        ],
+        "reference_q_rad": [
+          -0.04960754940331441,
+          0.011362912524051357,
+          0.7368631230927999,
+          -0.015762636482349105,
+          -1.630256387298786,
+          1.3026281967119887e-07
+        ],
+        "tick": 18,
+        "time_s": 0.5625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.014740716502297227,
+            3.3722265970571366,
+            1.221920153788272,
+            -0.006442353698010223,
+            0.2360506632976136,
+            3.833867827257451e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.014740716502297227,
+            3.3722265970571366,
+            1.221920153788272,
+            -0.006442353698010223,
+            0.2360506632976136,
+            3.833867827257451e-06
+          ]
+        },
+        "error_m": 0.11127926985823344,
+        "q_rad": [
+          -0.05106528558516367,
+          0.011081681535830605,
+          0.7333304708681333,
+          -0.015908735861684068,
+          -1.6208257350059443,
+          2.9478847562772124e-05
+        ],
+        "qd_rad_s": [
+          -0.04999828181449846,
+          -0.012581720601496984,
+          -0.09677998347910718,
+          -0.010522463201827061,
+          0.38087792241131424,
+          0.00012146751075579532
+        ],
+        "reference_q_rad": [
+          -0.051104579785096096,
+          0.010971829486878852,
+          0.7340790884368034,
+          -0.016103362103527433,
+          -1.6185549354059299,
+          1.498229217410968e-07
+        ],
+        "tick": 19,
+        "time_s": 0.59375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.014652924430090012,
+            3.3785569617605358,
+            1.228012281595483,
+            -0.006549005362676793,
+            0.2384928536058888,
+            3.5638554192892038e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.014652924430090012,
+            3.3785569617605358,
+            1.228012281595483,
+            -0.006549005362676793,
+            0.2384928536058888,
+            3.5638554192892038e-06
+          ]
+        },
+        "error_m": 0.1095285439599941,
+        "q_rad": [
+          -0.05268361786189957,
+          0.010672514220008332,
+          0.7302136977737473,
+          -0.01625274859529308,
+          -1.6084578406893442,
+          3.282390879722509e-05
+        ],
+        "qd_rad_s": [
+          -0.05359436759052732,
+          -0.01350207911053092,
+          -0.10357745544448337,
+          -0.011301585130674379,
+          0.40863279313445106,
+          0.0001162932324605019
+        ],
+        "reference_q_rad": [
+          -0.05271415463946319,
+          0.010551345420381008,
+          0.7310857542797202,
+          -0.01646970295990641,
+          -1.6059737861149501,
+          1.7085352260511638e-07
+        ],
+        "tick": 20,
+        "time_s": 0.625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.014502198656633932,
+            3.385312729364686,
+            1.2344810166724067,
+            -0.006653902362338533,
+            0.24106915057494682,
+            3.2619868472166686e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.014502198656633932,
+            3.385312729364686,
+            1.2344810166724067,
+            -0.006653902362338533,
+            0.24106915057494682,
+            3.2619868472166686e-06
+          ]
+        },
+        "error_m": 0.10766169103475076,
+        "q_rad": [
+          -0.054413330929358406,
+          0.010234688886674071,
+          0.7268876104505999,
+          -0.01662117919532923,
+          -1.5952273316321899,
+          3.5963825960216625e-05
+        ],
+        "qd_rad_s": [
+          -0.05712792047935641,
+          -0.014409775554481618,
+          -0.11021925150957554,
+          -0.012073676564532664,
+          0.435963945307683,
+          0.00010741915064118871
+        ],
+        "reference_q_rad": [
+          -0.054434708053845246,
+          0.010101869402323688,
+          0.7278860327567463,
+          -0.016861302648209404,
+          -1.5925251792914068,
+          1.9333416215096913e-07
+        ],
+        "tick": 21,
+        "time_s": 0.65625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.014289430840131599,
+            3.3924710772684303,
+            1.2413070147550687,
+            -0.006756797097773943,
+            0.24377332170061977,
+            2.9315303837139992e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.014289430840131599,
+            3.3924710772684303,
+            1.2413070147550687,
+            -0.006756797097773943,
+            0.24377332170061977,
+            2.9315303837139992e-06
+          ]
+        },
+        "error_m": 0.10568210997235411,
+        "q_rad": [
+          -0.056252205069088894,
+          0.009768674104870844,
+          0.7233575069847049,
+          -0.017013741775554182,
+          -1.5811495793517574,
+          3.8790941510435105e-05
+        ],
+        "qd_rad_s": [
+          -0.06058191364795322,
+          -0.015300495782927706,
+          -0.11667308510784624,
+          -0.012835182349928826,
+          0.4627412366450088,
+          9.476362541133317e-05
+        ],
+        "reference_q_rad": [
+          -0.05626411899157003,
+          0.009623955530655618,
+          0.7244838683700603,
+          -0.01727767841835567,
+          -1.578225693896478,
+          2.1723712705078427e-07
+        ],
+        "tick": 22,
+        "time_s": 0.6875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.014015413282632979,
+            3.4000069502294274,
+            1.2484687556036407,
+            -0.0068573762563781055,
+            0.24659816482747193,
+            2.575989606885765e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.014015413282632979,
+            3.4000069502294274,
+            1.2484687556036407,
+            -0.0068573762563781055,
+            0.24659816482747193,
+            2.575989606885765e-06
+          ]
+        },
+        "error_m": 0.10359382406083326,
+        "q_rad": [
+          -0.05819750207954896,
+          0.009275071158563818,
+          0.7196296539358009,
+          -0.017430039422252012,
+          -1.566243943191993,
+          4.1196711658896306e-05
+        ],
+        "qd_rad_s": [
+          -0.06394018161579702,
+          -0.01617009965245924,
+          -0.12290897061754653,
+          -0.013582634722913585,
+          0.488840321615177,
+          7.833397675398348e-05
+        ],
+        "reference_q_rad": [
+          -0.058199739048068605,
+          0.00911829567249926,
+          0.7208841863704736,
+          -0.017718227490800542,
+          -1.5630960310321815,
+          2.425278134218877e-07
+        ],
+        "tick": 23,
+        "time_s": 0.71875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.01368089225961571,
+            3.407893283539174,
+            1.255942747486922,
+            -0.006955273452715699,
+            0.24953557186333958,
+            2.1990817325490087e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.01368089225961571,
+            3.407893283539174,
+            1.255942747486922,
+            -0.006955273452715699,
+            0.24953557186333958,
+            2.1990817325490087e-06
+          ]
+        },
+        "error_m": 0.10140144233271381,
+        "q_rad": [
+          -0.06024599218306622,
+          0.008754608491613714,
+          0.7157112162323277,
+          -0.01786956713524859,
+          -1.5505335869975423,
+          4.307431467659912e-05
+        ],
+        "qd_rad_s": [
+          -0.06718741923534509,
+          -0.017014623969566177,
+          -0.12889918288255,
+          -0.014312656734339381,
+          0.5141427187815734,
+          5.822680384561511e-05
+        ],
+        "reference_q_rad": [
+          -0.060238420207080465,
+          0.008585712213141656,
+          0.7170928411390822,
+          -0.018182233373875645,
+          -1.5471607969865921,
+          2.6916508948758143e-07
+        ],
+        "tick": 24,
+        "time_s": 0.75
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.013286620598214855,
+            3.4161012404105153,
+            1.2637037430263485,
+            -0.007050082278042433,
+            0.252576598673246,
+            1.8047107139503327e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.013286620598214855,
+            3.4161012404105153,
+            1.2637037430263485,
+            -0.007050082278042433,
+            0.252576598673246,
+            1.8047107139503327e-06
+          ]
+        },
+        "error_m": 0.09911011920696385,
+        "q_rad": [
+          -0.06239398092504257,
+          0.008208136053670363,
+          0.7116101883956664,
+          -0.01833171490315816,
+          -1.5340452935181819,
+          4.432123362267072e-05
+        ],
+        "qd_rad_s": [
+          -0.07030918231739211,
+          -0.017830285717999807,
+          -0.13461821281564795,
+          -0.015021967169243236,
+          0.5385358882192551,
+          3.4626309724905754e-05
+        ],
+        "reference_q_rad": [
+          -0.06237654259685853,
+          0.008027150805025298,
+          0.713116564568917,
+          -0.0186688721811291,
+          -1.53044828627906,
+          2.9710165823792236e-07
+        ],
+        "tick": 25,
+        "time_s": 0.78125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.012833409089862127,
+            3.4246004611771084,
+            1.271724964970442,
+            -0.007141369612027828,
+            0.25571154118959305,
+            1.396935453814048e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.012833409089862127,
+            3.4246004611771084,
+            1.271724964970442,
+            -0.007141369612027828,
+            0.25571154118959305,
+            1.396935453814048e-06
+          ]
+        },
+        "error_m": 0.09672551250067962,
+        "q_rad": [
+          -0.06463733610792721,
+          0.007636619540241231,
+          0.7073353272059504,
+          -0.01881577095490612,
+          -1.5168092762973762,
+          4.484175599818509e-05
+        ],
+        "qd_rad_s": [
+          -0.07329188935391809,
+          -0.018613485477625334,
+          -0.14004271854782302,
+          -0.015707386864557603,
+          0.5619133155543132,
+          7.800703019203378e-06
+        ],
+        "reference_q_rad": [
+          -0.06461004224637434,
+          0.007443673116738972,
+          0.7089629144465945,
+          -0.019177218948665736,
+          -1.5129902647054325,
+          3.262844200905015e-07
+        ],
+        "tick": 26,
+        "time_s": 0.8125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.012322176149442475,
+            3.4333593217582696,
+            1.2799783402533451,
+            -0.0072286890021411206,
+            0.2589300176063211,
+            9.799332891217744e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.012322176149442475,
+            3.4333593217582696,
+            1.2799783402533451,
+            -0.0072286890021411206,
+            0.2589300176063211,
+            9.799332891217744e-07
+          ]
+        },
+        "error_m": 0.09425373991879213,
+        "q_rad": [
+          -0.06697151478769828,
+          0.00704113452257411,
+          0.702896085932437,
+          -0.019320925226476084,
+          -1.4988589888938546,
+          4.4549336520818125e-05
+        ],
+        "qd_rad_s": [
+          -0.07612282393559235,
+          -0.01936081097800294,
+          -0.14515147202296805,
+          -0.016365846319204933,
+          0.5841745998633435,
+          -2.1903113138361906e-05
+        ],
+        "reference_q_rad": [
+          -0.06693443884152309,
+          0.006836449582008615,
+          0.7046402228339682,
+          -0.019706253952487283,
+          -1.49482175238327,
+          3.566548355512233e-07
+        ],
+        "tick": 27,
+        "time_s": 0.84375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.011753995011931612,
+            3.442345198685548,
+            1.288434740477173,
+            -0.007311593880316179,
+            0.26222105636115073,
+            5.579591719991932e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.011753995011931612,
+            3.442345198685548,
+            1.288434740477173,
+            -0.007311593880316179,
+            0.26222105636115073,
+            5.579591719991932e-07
+          ]
+        },
+        "error_m": 0.09170133416287847,
+        "q_rad": [
+          -0.06939159034975713,
+          0.006422860464441536,
+          0.6983025502500497,
+          -0.019846273078204118,
+          -1.480230931362147,
+          4.336877553936698e-05
+        ],
+        "qd_rad_s": [
+          -0.07879013756914731,
+          -0.020069040752643815,
+          -0.1499253012978115,
+          -0.01699439445910263,
+          0.6052255431055343,
+          -5.406638279917381e-05
+        ],
+        "reference_q_rad": [
+          -0.06934486348132868,
+          0.006206752148688193,
+          0.7001575444497796,
+          -0.020254869025832595,
+          -1.475980806797068,
+          3.8814928787508403e-07
+        ],
+        "tick": 28,
+        "time_s": 0.875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.011130137690014549,
+            3.451524737841098,
+            1.2970642267614907,
+            -0.007389650362376666,
+            0.26557318945258224,
+            1.353009819546153e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.011130137690014549,
+            3.451524737841098,
+            1.2970642267614907,
+            -0.007389650362376666,
+            0.26557318945258224,
+            1.353009819546153e-07
+          ]
+        },
+        "error_m": 0.08907519683222478,
+        "q_rad": [
+          -0.07189227967321758,
+          0.0057830746237925446,
+          0.6935653759524959,
+          -0.02039081929346636,
+          -1.4609644539835616,
+          4.123817167919087e-05
+        ],
+        "qd_rad_s": [
+          -0.08128285267808137,
+          -0.020735147872721432,
+          -0.15434702909453507,
+          -0.017590208391961397,
+          0.6249782390390602,
+          -8.82066385236718e-05
+        ],
+        "reference_q_rad": [
+          -0.07183608643414895,
+          0.005555947027750515,
+          0.6955246050513081,
+          -0.020821873876517835,
+          -1.4565083058434722,
+          4.2069944572695253e-07
+        ],
+        "tick": 29,
+        "time_s": 0.90625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.010452114891409644,
+            3.460864123933717,
+            1.3058362967260246,
+            -0.007462449366132606,
+            0.2689745504852149,
+            -2.8376825059646616e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.010452114891409644,
+            3.460864123933717,
+            1.3058362967260246,
+            -0.007462449366132606,
+            0.2689745504852149,
+            -2.8376825059646616e-07
+          ]
+        },
+        "error_m": 0.08638255132165819,
+        "q_rad": [
+          -0.07446797038680071,
+          0.005123145837799361,
+          0.6886957285535178,
+          -0.020953482384142463,
+          -1.441101558296933,
+          3.811061404540343e-05
+        ],
+        "qd_rad_s": [
+          -0.08359086562955136,
+          -0.021356303745422706,
+          -0.15840140837014113,
+          -0.018150603945910254,
+          0.6433511597696376,
+          -0.00012378690860078694
+        ],
+        "reference_q_rad": [
+          -0.07440254489388054,
+          0.0048854874422781325,
+          0.6907517498160225,
+          -0.021406002404276696,
+          -1.4364477308765022,
+          4.5423262584234706e-07
+        ],
+        "tick": 30,
+        "time_s": 0.9375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.009721711113821304,
+            3.470329347641009,
+            1.3147201312164083,
+            -0.007529617785093457,
+            0.2724129766881004,
+            -6.950406565081698e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.009721711113821304,
+            3.470329347641009,
+            1.3147201312164083,
+            -0.007529617785093457,
+            0.2724129766881004,
+            -6.950406565081698e-07
+          ]
+        },
+        "error_m": 0.0836308949509668,
+        "q_rad": [
+          -0.07711274821535335,
+          0.004444528190241672,
+          0.6837052248434498,
+          -0.02153309922192591,
+          -1.4206866955306063,
+          3.395558784102218e-05
+        ],
+        "qd_rad_s": [
+          -0.08570494967224929,
+          -0.021929881964321964,
+          -0.16207505581455633,
+          -0.018673046765542153,
+          0.6602692382470102,
+          -0.0001602256831166069
+        ],
+        "reference_q_rad": [
+          -0.07703837073616422,
+          0.004196906376454173,
+          0.6858498917232327,
+          -0.022005919018100617,
+          -1.415844949752767,
+          4.886721556882163e-07
+        ],
+        "tick": 31,
+        "time_s": 0.96875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.008941014195406615,
+            3.4798864673135217,
+            1.3236848382776247,
+            -0.007590828474841822,
+            0.275876114015311,
+            -1.0944251704152868e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.008941014195406615,
+            3.4798864673135217,
+            1.3236848382776247,
+            -0.007590828474841822,
+            0.275876114015311,
+            -1.0944251704152868e-06
+          ]
+        },
+        "error_m": 0.08082795058929147,
+        "q_rad": [
+          -0.07982042441302088,
+          0.003748754560552329,
+          0.6786058764402046,
+          -0.02212843000723786,
+          -1.3997665625841775,
+          2.876007405985232e-05
+        ],
+        "qd_rad_s": [
+          -0.08761675770543102,
+          -0.022453462198247457,
+          -0.16535638428262592,
+          -0.019155163691390985,
+          0.6756639451853702,
+          -0.00019690747234925622
+        ],
+        "reference_q_rad": [
+          -0.07973741827458981,
+          0.003491809324553192,
+          0.6808304599357391,
+          -0.02262022495357896,
+          -1.3947479998766856,
+          5.239377361237178e-07
+        ],
+        "tick": 32,
+        "time_s": 1.0
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.008112438687532695,
+            3.489501862140042,
+            1.3326996918020677,
+            -0.007645808834206009,
+            0.2793515243091502,
+            -1.4779998324639014e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.008112438687532695,
+            3.489501862140042,
+            1.3326996918020677,
+            -0.007645808834206009,
+            0.2793515243091502,
+            -1.4779998324639014e-06
+          ]
+        },
+        "error_m": 0.07798161806380552,
+        "q_rad": [
+          -0.08258456327700472,
+          0.003037430054263794,
+          0.6734100353438182,
+          -0.02273816357953131,
+          -1.3783898957502296,
+          2.2529331773884974e-05
+        ],
+        "qd_rad_s": [
+          -0.08931882482103466,
+          -0.022924834103185514,
+          -0.16823553519935183,
+          -0.01959475415089823,
+          0.6894733590787415,
+          -0.00023319359634105025
+        ],
+        "reference_q_rad": [
+          -0.08249329201690134,
+          0.0027718670399320576,
+          0.6757053481814843,
+          -0.023247464590239242,
+          -1.373206871245706,
+          5.599458040609963e-07
+        ],
+        "tick": 33,
+        "time_s": 1.03125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.007238742553774351,
+            3.499142473766467,
+            1.3417343622691003,
+            -0.007694347811360441,
+            0.282826793398776,
+            -1.8420632680979073e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.007238742553774351,
+            3.499142473766467,
+            1.3417343622691003,
+            -0.007694347811360441,
+            0.282826793398776,
+            -1.8420632680979073e-06
+          ]
+        },
+        "error_m": 0.07509992566432826,
+        "q_rad": [
+          -0.0853985097344252,
+          0.00231222531507428,
+          0.6681303414732245,
+          -0.023360923064140806,
+          -1.356607262401969,
+          1.528735846938404e-05
+        ],
+        "qd_rad_s": [
+          -0.09080457058364565,
+          -0.023342001238855232,
+          -0.17070431197289715,
+          -0.019989801239528027,
+          0.701642228198628,
+          -0.0002684331298249642
+        ],
+        "reference_q_rad": [
+          -0.08529937442120214,
+          0.002038808284020769,
+          0.6704868631352038,
+          -0.02388613176888732,
+          -1.351273289495523,
+          5.966098951259646e-07
+        ],
+        "tick": 34,
+        "time_s": 1.0625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.006323036841133836,
+            3.50877603349825,
+            1.3507591370293213,
+            -0.007736301211032383,
+            0.28628963891635034,
+            -2.183184536347261e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.006323036841133836,
+            3.50877603349825,
+            1.3507591370293213,
+            -0.007736301211032383,
+            0.28628963891635034,
+            -2.183184536347261e-06
+          ]
+        },
+        "error_m": 0.07219098207319993,
+        "q_rad": [
+          -0.08825541699393671,
+          0.0015748697193201072,
+          0.6627796721342119,
+          -0.0239952718418337,
+          -1.3344708509013217,
+          7.077029444423723e-06
+        ],
+        "qd_rad_s": [
+          -0.09206830102517824,
+          -0.023703184968444153,
+          -0.17275611540626612,
+          -0.020338482194605226,
+          0.7121220237228729,
+          -0.00030197369052963524
+        ],
+        "reference_q_rad": [
+          -0.08814885365215988,
+          0.0012944125753133334,
+          0.6651876728000772,
+          -0.02453467610894762,
+          -1.3290004989452993,
+          6.338410063190815e-07
+        ],
+        "tick": 35,
+        "time_s": 1.09375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.005368788156339234,
+            3.51837127244911,
+            1.3597451276891421,
+            -0.0077715952422014525,
+            0.28972801654634284,
+            -2.498249884149662e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.005368788156339234,
+            3.51837127244911,
+            1.3597451276891421,
+            -0.0077715952422014525,
+            0.28972801654634284,
+            -2.498249884149662e-06
+          ]
+        },
+        "error_m": 0.06926292906180542,
+        "q_rad": [
+          -0.09114827425326191,
+          0.0008271444542809795,
+          0.6573710933394769,
+          -0.024639719818234786,
+          -1.3120342590025298,
+          -2.0400770526572624e-06
+        ],
+        "qd_rad_s": [
+          -0.09310521034427717,
+          -0.024006828317917405,
+          -0.17438588203034427,
+          -0.020639177942109826,
+          0.7208709834457765,
+          -0.00033317202981013723
+        ],
+        "reference_q_rad": [
+          -0.09103475133721176,
+          0.0005405029383586278,
+          0.6598207548893784,
+          -0.025191509325803337,
+          -1.3064430456428824,
+          6.715479586761303e-07
+        ],
+        "tick": 36,
+        "time_s": 1.125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.004379813961764821,
+            3.52789811227564,
+            1.3686644623108404,
+            -0.007800228305092202,
+            0.293130223382454,
+            -2.7845055142539672e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.004379813961764821,
+            3.52789811227564,
+            1.3686644623108404,
+            -0.007800228305092202,
+            0.293130223382454,
+            -2.7845055142539672e-06
+          ]
+        },
+        "error_m": 0.06632389530067204,
+        "q_rad": [
+          -0.09406993445365068,
+          7.087548245573747e-05,
+          0.6519178128760099,
+          -0.025292729961452782,
+          -1.289352281037526,
+          -1.1984159473355597e-05
+        ],
+        "qd_rad_s": [
+          -0.09391138230826435,
+          -0.024251599768635803,
+          -0.17559002619532493,
+          -0.020890481427320702,
+          0.7278541458533018,
+          -0.00036140425836273194
+        ],
+        "reference_q_rad": [
+          -0.09394995032276944,
+          -0.00022106134724875215,
+          0.6543993452081273,
+          -0.02585501154813661,
+          -1.2836565604100254,
+          7.096377599289994e-07
+        ],
+        "tick": 37,
+        "time_s": 1.15625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.0033602709090465007,
+            3.5373278344954393,
+            1.3774904603671845,
+            -0.007822271081293807,
+            0.2964849970561596,
+            -3.0395951143814036e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.0033602709090465007,
+            3.5373278344954393,
+            1.3774904603671845,
+            -0.007822271081293807,
+            0.2964849970561596,
+            -3.0395951143814036e-06
+          ]
+        },
+        "error_m": 0.06338195162838273,
+        "q_rad": [
+          -0.09701314207234245,
+          -0.0006920736052909194,
+          0.6464331349921195,
+          -0.02595272506799049,
+          -1.2664806941705937,
+          -2.2657964744422994e-05
+        ],
+        "qd_rad_s": [
+          -0.09448379136316898,
+          -0.024436396956027014,
+          -0.1763663866628395,
+          -0.021091204448989116,
+          0.7330433747047257,
+          -0.00038607571461472134
+        ],
+        "reference_q_rad": [
+          -0.09688722243042429,
+          -0.0009883919978776398,
+          0.64893688603474,
+          -0.026523537635268775,
+          -1.260697541887605,
+          7.480159671664606e-07
+        ],
+        "tick": 38,
+        "time_s": 1.1875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.0023146366150841226,
+            3.546633226783513,
+            1.38619778865638,
+            -0.00783786504812959,
+            0.29978160931613296,
+            -3.2615913508955645e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.0023146366150841226,
+            3.546633226783513,
+            1.38619778865638,
+            -0.00783786504812959,
+            0.29978160931613296,
+            -3.2615913508955645e-06
+          ]
+        },
+        "error_m": 0.06044506811511204,
+        "q_rad": [
+          -0.09997056094437139,
+          -0.0014598088440274197,
+          0.6409304165564556,
+          -0.026618094709567462,
+          -1.2434760440002623,
+          -3.3947839488566924e-05
+        ],
+        "qd_rad_s": [
+          -0.09482030346131787,
+          -0.024560350246476452,
+          -0.17671417834203249,
+          -0.021240382766719357,
+          0.7364173746489585,
+          -0.00040663042140015094
+        ],
+        "reference_q_rad": [
+          -0.09983925621315244,
+          -0.0017595789768694494,
+          0.64344697450268,
+          -0.027195423494500548,
+          -1.2376231395808404,
+          7.865870494949489e-07
+        ],
+        "tick": 39,
+        "time_s": 1.21875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.001247685476062649,
+            3.555788705084836,
+            1.3947625967137716,
+            -0.007847219590940112,
+            0.303009952787815,
+            -3.4490203588967926e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.001247685476062649,
+            3.555788705084836,
+            1.3947625967137716,
+            -0.007847219590940112,
+            0.303009952787815,
+            -3.4490203588967926e-06
+          ]
+        },
+        "error_m": 0.05752107323912504,
+        "q_rad": [
+          -0.10293480210541138,
+          -0.002230413252011357,
+          0.6354230245243202,
+          -0.02728720230744354,
+          -1.2203954297656494,
+          -4.5725047617274456e-05
+        ],
+        "qd_rad_s": [
+          -0.09491967661917196,
+          -0.02462282616371418,
+          -0.17663394972545965,
+          -0.021337279292613743,
+          0.7379616987872659,
+          -0.000422560206997704
+        ],
+        "reference_q_rad": [
+          -0.10279868471151976,
+          -0.0025326977455472823,
+          0.6379433109821091,
+          -0.027868992398452228,
+          -1.2144909369045136,
+          8.252547506993398e-07
+        ],
+        "tick": 40,
+        "time_s": 1.25
+      },
+      {
+        "command": {
+          "applied_nm": [
+            -0.00016445927366416115,
+            3.5647704108537264,
+            1.4031626306067058,
+            -0.007850607928871484,
+            0.306160619718829,
+            -3.6008787949537172e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            -0.00016445927366416115,
+            3.5647704108537264,
+            1.4031626306067058,
+            -0.007850607928871484,
+            0.306160619718829,
+            -3.6008787949537172e-06
+          ]
+        },
+        "error_m": 0.05461761546911907,
+        "q_rad": [
+          -0.10589845164781382,
+          -0.0030019542856224843,
+          0.6299242945322466,
+          -0.027958392276210726,
+          -1.1972962893826864,
+          -5.7847342412764155e-05
+        ],
+        "qd_rad_s": [
+          -0.09478156122059189,
+          -0.024623430637501893,
+          -0.1761275464893004,
+          -0.02138138524052497,
+          0.7376687494754152,
+          -0.00043341348213257747
+        ],
+        "reference_q_rad": [
+          -0.10575811320988705,
+          -0.0033058165142251118,
+          0.6324396474615382,
+          -0.0285425613024039,
+          -1.1913587342281868,
+          8.639224519037304e-07
+        ],
+        "tick": 41,
+        "time_s": 1.28125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.0009297665312482913,
+            3.5735562832070644,
+            1.4113773243913816,
+            -0.007848362098228404,
+            0.30922497162279633,
+            -3.7166429485697784e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.0009297665312482913,
+            3.5735562832070644,
+            1.4113773243913816,
+            -0.007848362098228404,
+            0.30922497162279633,
+            -3.7166429485697784e-06
+          ]
+        },
+        "error_m": 0.051742127512082986,
+        "q_rad": [
+          -0.10885409858247774,
+          -0.0037724913859218797,
+          0.6244474904299988,
+          -0.02862999717641802,
+          -1.1742361844930582,
+          -7.016078276861863e-05
+        ],
+        "qd_rad_s": [
+          -0.09440650008085406,
+          -0.02456201204706534,
+          -0.1751980816550098,
+          -0.021372419180947608,
+          0.7355377740226593,
+          -0.00043880377870102215
+        ],
+        "reference_q_rad": [
+          -0.10871014699261522,
+          -0.004077003493216923,
+          0.6269497359294782,
+          -0.02921444716163568,
+          -1.1682843319214222,
+          9.024935342322188e-07
+        ],
+        "tick": 42,
+        "time_s": 1.3125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.0020295198155423876,
+            3.5821261062747425,
+            1.4193878689146329,
+            -0.007840867255271182,
+            0.31219519886864927,
+            -3.7962695012855104e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.0020295198155423876,
+            3.5821261062747425,
+            1.4193878689146329,
+            -0.007840867255271182,
+            0.31219519886864927,
+            -3.7962695012855104e-06
+          ]
+        },
+        "error_m": 0.04890179344600389,
+        "q_rad": [
+          -0.11179436269970636,
+          -0.004540083610040203,
+          0.6190057645494125,
+          -0.029300344814910128,
+          -1.1512725856561703,
+          -8.250178591763974e-05
+        ],
+        "qd_rad_s": [
+          -0.09379592828797659,
+          -0.02443866403366761,
+          -0.1738499126415351,
+          -0.021310324022903834,
+          0.7315748572640877,
+          -0.00043841812620070076
+        ],
+        "reference_q_rad": [
+          -0.11164741910027007,
+          -0.00484433414384581,
+          0.621487276756091,
+          -0.029882973248767847,
+          -1.145325313399002,
+          9.408717414696799e-07
+        ],
+        "tick": 43,
+        "time_s": 1.34375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.003129171055134836,
+            3.590461532472375,
+            1.4271772580427813,
+            -0.00782855555892803,
+            0.31506436941599275,
+            -3.840188459089213e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.003129171055134836,
+            3.590461532472375,
+            1.4271772580427813,
+            -0.00782855555892803,
+            0.31506436941599275,
+            -3.840188459089213e-06
+          ]
+        },
+        "error_m": 0.046103518910072964,
+        "q_rad": [
+          -0.11471192242269743,
+          -0.00530279733989499,
+          0.61361211850165,
+          -0.02996776523390059,
+          -1.1284626577533126,
+          -9.469940892373581e-05
+        ],
+        "qd_rad_s": [
+          -0.09295217283575209,
+          -0.024253728057207744,
+          -0.17208862548386242,
+          -0.02119526205441919,
+          0.7257929132588519,
+          -0.00043202516965421635
+        ],
+        "reference_q_rad": [
+          -0.11456261808582778,
+          -0.005605898429453197,
+          0.6160658670748398,
+          -0.030546475471101127,
+          -1.1225388281661448,
+          9.789615427225495e-07
+        ],
+        "tick": 44,
+        "time_s": 1.375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.004222973726216837,
+            3.598546082881223,
+            1.4347303128111621,
+            -0.007811899885579952,
+            0.3178264660783063,
+            -3.849287828297182e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.004222973726216837,
+            3.598546082881223,
+            1.4347303128111621,
+            -0.007811899885579952,
+            0.3178264660783063,
+            -3.849287828297182e-06
+          ]
+        },
+        "error_m": 0.04335390447314723,
+        "q_rad": [
+          -0.11759954264779598,
+          -0.006058714060065656,
+          0.6082793642881518,
+          -0.030630597534617766,
+          -1.1058630456052305,
+          -0.00010657785250713518
+        ],
+        "qd_rad_s": [
+          -0.09187845206420507,
+          -0.02400779567334282,
+          -0.16992102644591728,
+          -0.021027608246904743,
+          0.718211678554502,
+          -0.0004194831959067873
+        ],
+        "reference_q_rad": [
+          -0.11744851577087964,
+          -0.006359808066407898,
+          0.610698949164141,
+          -0.031203308687956833,
+          -1.0999813748637282,
+          1.0166684950795981e-06
+        ],
+        "tick": 45,
+        "time_s": 1.40625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.005305104759978258,
+            3.606365126293111,
+            1.442033684359674,
+            -0.007791407602769803,
+            0.320476411885501,
+            -3.824890945389381e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.005305104759978258,
+            3.606365126293111,
+            1.442033684359674,
+            -0.007791407602769803,
+            0.320476411885501,
+            -3.824890945389381e-06
+          ]
+        },
+        "error_m": 0.04065922224539644,
+        "q_rad": [
+          -0.12045010256611359,
+          -0.006805938196030922,
+          0.6030200855057737,
+          -0.03128719648890915,
+          -1.0835296597319803,
+          -0.00011795917984119708
+        ],
+        "qd_rad_s": [
+          -0.09057887492168278,
+          -0.023701710508884772,
+          -0.1673551412023948,
+          -0.02080794214988381,
+          0.7088577095671905,
+          -0.00040074779147461796
+        ],
+        "reference_q_rad": [
+          -0.12029799500183737,
+          -0.007104203775115326,
+          0.6053997588290144,
+          -0.03185185302801713,
+          -1.0777085843135044,
+          1.0538996062727146e-06
+        ],
+        "tick": 46,
+        "time_s": 1.4375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.006369704003901618,
+            3.6139058388359206,
+            1.4490758368780299,
+            -0.00776761459634434,
+            0.32301008332432607,
+            -3.768726846038086e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.006369704003901618,
+            3.6139058388359206,
+            1.4490758368780299,
+            -0.00776761459634434,
+            0.32301008332432607,
+            -3.768726846038086e-06
+          ]
+        },
+        "error_m": 0.038025395739723584,
+        "q_rad": [
+          -0.12325662346155454,
+          -0.00754260500339387,
+          0.5978465984233731,
+          -0.03193593890293152,
+          -1.061517462110036,
+          -0.00012866623809026513
+        ],
+        "qd_rad_s": [
+          -0.08905844006198846,
+          -0.023336569914824894,
+          -0.1644002217103933,
+          -0.02053703880005308,
+          0.6977643866152138,
+          -0.000375879076776056
+        ],
+        "reference_q_rad": [
+          -0.1231040774061382,
+          -0.007837262531026627,
+          0.6001812737827339,
+          -0.03249052020666522,
+          -1.0557750025633212,
+          1.0905636973376834e-06
+        ],
+        "tick": 47,
+        "time_s": 1.46875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.007410911732256372,
+            3.621157146360505,
+            1.4558470120989635,
+            -0.0077410797060031775,
+            0.32542431144597733,
+            -3.682894356567708e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.007410911732256372,
+            3.621157146360505,
+            1.4558470120989635,
+            -0.0077410797060031775,
+            0.32542431144597733,
+            -3.682894356567708e-06
+          ]
+        },
+        "error_m": 0.03545798293026668,
+        "q_rad": [
+          -0.12601229648073167,
+          -0.0082668884981837,
+          0.5927709127056366,
+          -0.03257522971053893,
+          -1.0398802517096464,
+          -0.00013852576655362143
+        ],
+        "qd_rad_s": [
+          -0.08732303479160658,
+          -0.022913726277500334,
+          -0.16106676082103757,
+          -0.020215859164121944,
+          0.6849719270080777,
+          -0.0003450482288885661
+        ],
+        "reference_q_rad": [
+          -0.12585995114844972,
+          -0.008557204815647756,
+          0.5950561620284791,
+          -0.033117759843325496,
+          -1.0342338739323416,
+          1.1265717652749618e-06
+        ],
+        "tick": 48,
+        "time_s": 1.5
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.008422903351036695,
+            3.628109652008758,
+            1.4623391771522136,
+            -0.007712379681750779,
+            0.3277168710462124,
+            -3.5698209154961274e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.008422903351036695,
+            3.628109652008758,
+            1.4623391771522136,
+            -0.007712379681750779,
+            0.3277168710462124,
+            -3.5698209154961274e-06
+          ]
+        },
+        "error_m": 0.03296216239665401,
+        "q_rad": [
+          -0.12871051037070866,
+          -0.00897700941784857,
+          0.587804691560731,
+          -0.03320350779015462,
+          -1.01867044952928,
+          -0.00014737166564311513
+        ],
+        "qd_rad_s": [
+          -0.08537943388163323,
+          -0.022434787971536436,
+          -0.1573665145897121,
+          -0.019845540725254945,
+          0.6705274093100432,
+          -0.00030854290519969935
+        ],
+        "reference_q_rad": [
+          -0.12855899868687531,
+          -0.009262301867548745,
+          0.5900367302409855,
+          -0.033732065778803846,
+          -1.01313692405626,
+          1.1618373457104636e-06
+        ],
+        "tick": 49,
+        "time_s": 1.53125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.009399920586541946,
+            3.634755551520325,
+            1.4685459578180717,
+            -0.00768210472995807,
+            0.32988645833516667,
+            -3.4322169403633966e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.009399920586541946,
+            3.634755551520325,
+            1.4685459578180717,
+            -0.00768210472995807,
+            0.32988645833516667,
+            -3.4322169403633966e-06
+          ]
+        },
+        "error_m": 0.030542722386237727,
+        "q_rad": [
+          -0.13134487918099017,
+          -0.009671243202148733,
+          0.5829592110920172,
+          -0.03381925151743439,
+          -0.9979388827878128,
+          -0.00015504839011564573
+        ],
+        "qd_rad_s": [
+          -0.08323529826189242,
+          -0.021901619939600374,
+          -0.15331253212942658,
+          -0.01942738889644686,
+          0.6544848104722113,
+          -0.00026677115961571443
+        ],
+        "reference_q_rad": [
+          -0.13119482452915898,
+          -0.009950882933372696,
+          0.5851348721481957,
+          -0.03433198239262776,
+          -0.992534142932525,
+          1.1962768755563325e-06
+        ],
+        "tick": 50,
+        "time_s": 1.5625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.010336298590428549,
+            3.6410885389316334,
+            1.4744625593961425,
+            -0.007650854676272855,
+            0.33193265772141706,
+            -3.273026606369025e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.010336298590428549,
+            3.6410885389316334,
+            1.4744625593961425,
+            -0.007650854676272855,
+            0.33193265772141706,
+            -3.273026606369025e-06
+          ]
+        },
+        "error_m": 0.028204052573755967,
+        "q_rad": [
+          -0.1339092699267102,
+          -0.010347927982831929,
+          0.5782453186413383,
+          -0.03442098408643714,
+          -0.9777345678932253,
+          -0.00016141441697041807
+        ],
+        "qd_rad_s": [
+          -0.08089917361533473,
+          -0.021316343888308914,
+          -0.14891919270501208,
+          -0.01896286999781194,
+          0.6369050569419058,
+          -0.00022026332186107344
+        ],
+        "reference_q_rad": [
+          -0.13376128298889056,
+          -0.010621342518845077,
+          0.5803620169129102,
+          -0.03491611092038662,
+          -0.9724735679655551,
+          1.229810055671727e-06
+        ],
+        "tick": 51,
+        "time_s": 1.59375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.011226488561816798,
+            3.647103705349104,
+            1.4800856775319815,
+            -0.007619235737568671,
+            0.3338558985319723,
+            -3.0953763195104625e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.011226488561816798,
+            3.647103705349104,
+            1.4800856775319815,
+            -0.007619235737568671,
+            0.3338558985319723,
+            -3.0953763195104625e-06
+          ]
+        },
+        "error_m": 0.025950138250139344,
+        "q_rad": [
+          -0.13639783021057575,
+          -0.011005472570764672,
+          0.573673389923183,
+          -0.03500727865333594,
+          -0.9581044917833013,
+          -0.00016634572147755783
+        ],
+        "qd_rad_s": [
+          -0.07838048889631696,
+          -0.02068133809361712,
+          -0.14420224958977335,
+          -0.01845360654050768,
+          0.6178560901372301,
+          -0.00016967118474289623
+        ],
+        "reference_q_rad": [
+          -0.13625250594171084,
+          -0.01127214763978276,
+          0.5757290775144386,
+          -0.03548311577107187,
+          -0.9530010670119593,
+          1.2623602135235957e-06
+        ],
+        "tick": 52,
+        "time_s": 1.625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.0120650756469161,
+            3.6527974334458313,
+            1.4854134014232292,
+            -0.007587857864556513,
+            0.3356574026730641,
+            -2.902521541939441e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.0120650756469161,
+            3.6527974334458313,
+            1.4854134014232292,
+            -0.007587857864556513,
+            0.3356574026730641,
+            -2.902521541939441e-06
+          ]
+        },
+        "error_m": 0.023784556630622043,
+        "q_rad": [
+          -0.13880501580183882,
+          -0.011642364429118885,
+          0.5692532847661366,
+          -0.035576763377986716,
+          -0.9390933912329263,
+          -0.0001697391789115602
+        ],
+        "qd_rad_s": [
+          -0.07568955479840772,
+          -0.0199992368143582,
+          -0.13917888000290576,
+          -0.01790137554709629,
+          0.5974129458306343,
+          -0.00011576402218351248
+        ],
+        "reference_q_rad": [
+          -0.13866293058151644,
+          -0.011901845073103184,
+          0.5712463991302499,
+          -0.03603173084441717,
+          -0.9341601214257569,
+          1.2938546658474565e-06
+        ],
+        "tick": 53,
+        "time_s": 1.65625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.01284679203919754,
+            3.6581672902538616,
+            1.4904451118608422,
+            -0.007557332595116343,
+            0.33733912440482094,
+            -2.697793013316807e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.01284679203919754,
+            3.6581672902538616,
+            1.4904451118608422,
+            -0.007557332595116343,
+            0.33733912440482094,
+            -2.697793013316807e-06
+          ]
+        },
+        "error_m": 0.02171047493793375,
+        "q_rad": [
+          -0.14112561817137842,
+          -0.0122571776213031,
+          0.5649943013011924,
+          -0.03612812645880071,
+          -0.92074352974723,
+          -0.0001715157935220787
+        ],
+        "qd_rad_s": [
+          -0.07283756220231055,
+          -0.01927292931914774,
+          -0.13386774021942535,
+          -0.017308110563662917,
+          0.5756578460503027,
+          -5.942079568390189e-05
+        ],
+        "reference_q_rad": [
+          -0.14098732717666518,
+          -0.012509068607833539,
+          0.5669237075176237,
+          -0.036560765848238724,
+          -0.9159916091035947,
+          1.324225081308178e-06
+        ],
+        "tick": 54,
+        "time_s": 1.6875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.013566525355486905,
+            3.6632119206978992,
+            1.4951813765488382,
+            -0.007528271344775739,
+            0.33890368354981887,
+            -2.484543266078154e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.013566525355486905,
+            3.6632119206978992,
+            1.4951813765488382,
+            -0.007528271344775739,
+            0.33890368354981887,
+            -2.484543266078154e-06
+          ]
+        },
+        "error_m": 0.019730649889869004,
+        "q_rad": [
+          -0.14335479198292544,
+          -0.012848580722622014,
+          0.5609051284662564,
+          -0.03666012127369817,
+          -0.9030944717120021,
+          -0.00017162364014862587
+        ],
+        "qd_rad_s": [
+          -0.06983658063976263,
+          -0.018505558539537226,
+          -0.1282890247071762,
+          -0.01667590788947229,
+          0.5526803011337248,
+          -1.6180778320144528e-06
+        ],
+        "reference_q_rad": [
+          -0.14322082682618098,
+          -0.013092546296119863,
+          0.5627700573953013,
+          -0.037069112615775356,
+          -0.8985335875299671,
+          1.3534078431607573e-06
+        ],
+        "tick": 55,
+        "time_s": 1.71875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.014219322501933342,
+            3.6679309441659087,
+            1.4996238451097819,
+            -0.007501284055034492,
+            0.3403542935853009,
+            -2.2660941183222815e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.014219322501933342,
+            3.6679309441659087,
+            1.4996238451097819,
+            -0.007501284055034492,
+            0.3403542935853009,
+            -2.2660941183222815e-06
+          ]
+        },
+        "error_m": 0.017847428202518785,
+        "q_rad": [
+          -0.14548808254154907,
+          -0.013415344685164072,
+          0.5569937967326053,
+          -0.03717157175290346,
+          -0.8861828535531451,
+          -0.00017004039251179883
+        ],
+        "qd_rad_s": [
+          -0.06669955681341422,
+          -0.01770051937029064,
+          -0.12246452791446638,
+          -0.01600703736814504,
+          0.5285772186009534,
+          5.65865860489168e-05
+        ],
+        "reference_q_rad": [
+          -0.14535894921595904,
+          -0.013651107704236217,
+          0.558793780825136,
+          -0.03755575142302881,
+          -0.8818210768224353,
+          1.381344411911098e-06
+        ],
+        "tick": 56,
+        "time_s": 1.75
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.01480038936652576,
+            3.6723248562254778,
+            1.5037751461005293,
+            -0.007476978120560858,
+            0.3416946861699695,
+            -2.045685914084613e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.01480038936652576,
+            3.6723248562254778,
+            1.5037751461005293,
+            -0.007476978120560858,
+            0.3416946861699695,
+            -2.045685914084613e-06
+          ]
+        },
+        "error_m": 0.016062747711264872,
+        "q_rad": [
+          -0.14752145320171592,
+          -0.013956350646180142,
+          0.5532676270018995,
+          -0.03766137811648152,
+          -0.8700421517641517,
+          -0.00016677530604571026
+        ],
+        "qd_rad_s": [
+          -0.06344031321614732,
+          -0.01686145664701431,
+          -0.11641770711688602,
+          -0.015303957852796247,
+          0.5034530146361663,
+          0.00011407603087518718
+        ],
+        "reference_q_rad": [
+          -0.14739763037497092,
+          -0.014183691163593826,
+          0.5550024355937446,
+          -0.03801975730610392,
+          -0.8658858427768455,
+          1.407981687976792e-06
+        ],
+        "tick": 57,
+        "time_s": 1.78125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.015305086779316043,
+            3.6763949373976015,
+            1.507638788268145,
+            -0.007455957523599121,
+            0.34292903373757605,
+            -1.826429068119835e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.015305086779316043,
+            3.6763949373976015,
+            1.507638788268145,
+            -0.007455957523599121,
+            0.34292903373757605,
+            -1.826429068119835e-06
+          ]
+        },
+        "error_m": 0.014378138711525292,
+        "q_rad": [
+          -0.14945131273853485,
+          -0.014470597671237508,
+          0.5497331776707944,
+          -0.03812852310917569,
+          -0.8547024477917171,
+          -0.00016187052242522504
+        ],
+        "qd_rad_s": [
+          -0.06007354689758799,
+          -0.015992262839917476,
+          -0.11017374456059113,
+          -0.014569337157692323,
+          0.4774197232197079,
+          0.00016969935921879709
+        ],
+        "reference_q_rad": [
+          -0.1493332504314695,
+          -0.01468935102175018,
+          0.5514027535941579,
+          -0.03846030637854879,
+          -0.8507561799125493,
+          1.4332723743478951e-06
+        ],
+        "tick": 58,
+        "time_s": 1.8125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.01572892326686738,
+            3.6801431706936674,
+            1.5112190681549738,
+            -0.007438822114460173,
+            0.3440618718399628,
+            -1.611258537565369e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.01572892326686738,
+            3.6801431706936674,
+            1.5112190681549738,
+            -0.007438822114460173,
+            0.3440618718399628,
+            -1.611258537565369e-06
+          ]
+        },
+        "error_m": 0.012794725130452335,
+        "q_rad": [
+          -0.15127454268718402,
+          -0.014957210424701228,
+          0.5463961899127853,
+          -0.038572078855842386,
+          -0.840190189919424,
+          -0.00015540157168188485
+        ],
+        "qd_rad_s": [
+          -0.056614828426611655,
+          -0.015097075511086858,
+          -0.10375960702832235,
+          -0.013806075988750745,
+          0.45059709744243426,
+          0.00022230189737312448
+        ],
+        "reference_q_rad": [
+          -0.15116266136919432,
+          -0.015167264893418263,
+          0.5480005892074717,
+          -0.03887668214869506,
+          -0.8364566945176203,
+          1.457175339247711e-06
+        ],
+        "tick": 59,
+        "time_s": 1.84375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.01606754518925596,
+            3.683572169413178,
+            1.5145209860269035,
+            -0.00742616698943014,
+            0.34509802294558184,
+            -1.4028915932594026e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.01606754518925596,
+            3.683572169413178,
+            1.5145209860269035,
+            -0.00742616698943014,
+            0.34509802294558184,
+            -1.4028915932594026e-06
+          ]
+        },
+        "error_m": 0.01131322515952374,
+        "q_rad": [
+          -0.15298852465689836,
+          -0.015415446761596716,
+          0.5432615312817445,
+          -0.03899121444209215,
+          -0.8265279524508636,
+          -0.0001474769656862021
+        ],
+        "qd_rad_s": [
+          -0.05308060109745494,
+          -0.014180274590138112,
+          -0.09720410091825633,
+          -0.013017335008379436,
+          0.4231126972880683,
+          0.0002707583926250794
+        ],
+        "reference_q_rad": [
+          -0.15288321478357633,
+          -0.015616740911475573,
+          0.544800867684498,
+          -0.03926828183699804,
+          -0.8230080876940771,
+          1.4796559787935631e-06
+        ],
+        "tick": 60,
+        "time_s": 1.875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.016316724892526998,
+            3.6866851164974594,
+            1.5175501719562272,
+            -0.00741858193147564,
+            0.34604252339113817,
+            -1.2037894315688634e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.016316724892526998,
+            3.6866851164974594,
+            1.5175501719562272,
+            -0.00741858193147564,
+            0.34604252339113817,
+            -1.2037894315688634e-06
+          ]
+        },
+        "error_m": 0.009933951006691387,
+        "q_rad": [
+          -0.15459116762723907,
+          -0.015844705236595775,
+          0.5403331377962185,
+          -0.03938520429618322,
+          -0.8137341926578877,
+          -0.0001382368043254636
+        ],
+        "qd_rad_s": [
+          -0.04948818042521975,
+          -0.01324647952836029,
+          -0.09053792098785456,
+          -0.012206563847842756,
+          0.39510195826490385,
+          0.00031400830819438907
+        ],
+        "reference_q_rad": [
+          -0.1544927896379434,
+          -0.016037224977973406,
+          0.5418075335274148,
+          -0.03963462269337702,
+          -0.8104269384030977,
+          1.5006865796575824e-06
+        ],
+        "tick": 61,
+        "time_s": 1.90625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.01647234752797368,
+            3.6894857165455197,
+            1.5203128237357448,
+            -0.007416650890468456,
+            0.3469005551422935,
+            -1.0161228462680444e-06
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.01647234752797368,
+            3.6894857165455197,
+            1.5203128237357448,
+            -0.007416650890468456,
+            0.3469005551422935,
+            -1.0161228462680444e-06
+          ]
+        },
+        "error_m": 0.008656807466019083,
+        "q_rad": [
+          -0.15608093523557495,
+          -0.016244532527691168,
+          0.5376139547151183,
+          -0.0397534374105647,
+          -0.8018230061169456,
+          -0.00012785035297197865
+        ],
+        "qd_rad_s": [
+          -0.045855753968456786,
+          -0.012300546395342518,
+          -0.08379369107205381,
+          -0.011377530605736163,
+          0.3667082357132717,
+          0.00035109173684633475
+        ],
+        "reference_q_rad": [
+          -0.15598982001972514,
+          -0.016428308015145925,
+          0.5390234988714183,
+          -0.039975348314555355,
+          -0.7987254865102411,
+          1.520246681727481e-06
+        ],
+        "tick": 62,
+        "time_s": 1.9375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.01653039718772986,
+            3.6919781614185005,
+            1.5228156581437744,
+            -0.007420951489391442,
+            0.3476773839423967,
+            -8.417425779617693e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.01653039718772986,
+            3.6919781614185005,
+            1.5228156581437744,
+            -0.007420951489391442,
+            0.3476773839423967,
+            -8.417425779617693e-07
+          ]
+        },
+        "error_m": 0.007481289053202155,
+        "q_rad": [
+          -0.15745687306566739,
+          -0.016614630774012144,
+          0.5351058762610461,
+          -0.04009542739645555,
+          -0.790803881196121,
+          -0.00011651259425024394
+        ],
+        "qd_rad_s": [
+          -0.04220238150737143,
+          -0.011347564982319825,
+          -0.07700599535254703,
+          -0.010534350153698363,
+          0.3380828204363177,
+          0.0003811843089968035
+        ],
+        "reference_q_rad": [
+          -0.15737332289665779,
+          -0.01678973321641925,
+          0.5364505918663732,
+          -0.04029023496140073,
+          -0.7879114158306677,
+          1.5383234407673298e-06
+        ],
+        "tick": 63,
+        "time_s": 1.96875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.01648694297769682,
+            3.6941671102061555,
+            1.5250658769171743,
+            -0.007432054548667418,
+            0.3483783053131378,
+            -6.821545016195491e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.01648694297769682,
+            3.6941671102061555,
+            1.5250658769171743,
+            -0.007432054548667418,
+            0.3483783053131378,
+            -6.821545016195491e-07
+          ]
+        },
+        "error_m": 0.006406475517052125,
+        "q_rad": [
+          -0.15871863594789792,
+          -0.016954864829101184,
+          0.5328096845840792,
+          -0.04041082331482195,
+          -0.7806814535669567,
+          -0.00010443980783372673
+        ],
+        "qd_rad_s": [
+          -0.03854799559258728,
+          -0.010392855974724844,
+          -0.07021139911758909,
+          -0.009681509467914602,
+          0.3093849224674933,
+          0.00040362920520505626
+        ],
+        "reference_q_rad": [
+          -0.15864292587298995,
+          -0.017121403297420748,
+          0.5340895050584634,
+          -0.04057919787626541,
+          -0.7779876371743544,
+          1.5549119910783443e-06
+        ],
+        "tick": 64,
+        "time_s": 2.0
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.016338125595450424,
+            3.6960576841839834,
+            1.5270711486221313,
+            -0.007450523621517261,
+            0.34900859971694115,
+            -5.385001762149918e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.016338125595450424,
+            3.6960576841839834,
+            1.5270711486221313,
+            -0.007450523621517261,
+            0.34900859971694115,
+            -5.385001762149918e-07
+          ]
+        },
+        "error_m": 0.005431025607352537,
+        "q_rad": [
+          -0.15986651528186957,
+          -0.01726526943274021,
+          0.5307249882837846,
+          -0.040699421175867605,
+          -0.7714552616889754,
+          -9.186428463388444e-05
+        ],
+        "qd_rad_s": [
+          -0.03491340246135278,
+          -0.009441968251054004,
+          -0.06344845839976083,
+          -0.008823888252877955,
+          0.2807816212544037,
+          0.0004179645489972312
+        ],
+        "reference_q_rad": [
+          -0.15979889494568686,
+          -0.017423387746988,
+          0.5319397437718434,
+          -0.040842297600326344,
+          -0.7689520713913178,
+          1.5700158081596564e-06
+        ],
+        "tick": 65,
+        "time_s": 2.03125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.01608014489846658,
+            3.6976554772665473,
+            1.528839607437546,
+            -0.0074769145293989885,
+            0.34957349799487014,
+            -4.1154322263035306e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.01608014489846658,
+            3.6976554772665473,
+            1.528839607437546,
+            -0.0074769145293989885,
+            0.34957349799487014,
+            -4.1154322263035306e-07
+          ]
+        },
+        "error_m": 0.004553169047651616,
+        "q_rad": [
+          -0.16090146639177094,
+          -0.017546056305998488,
+          0.5288501608183044,
+          -0.04096117595082597,
+          -0.7631195042430041,
+          -7.902833113664938e-05
+        ],
+        "qd_rad_s": [
+          -0.03132028329850575,
+          -0.008500676357857184,
+          -0.056757718389696454,
+          -0.00796677331128382,
+          0.2524477822376693,
+          0.0004239445459501854
+        ],
+        "reference_q_rad": [
+          -0.16084216226063622,
+          -0.01769593007817812,
+          0.5299995744902884,
+          -0.04107974629092547,
+          -0.7607974324168301,
+          1.5836470713690986e-06
+        ],
+        "tick": 66,
+        "time_s": 2.0625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.015709248837123255,
+            3.698966582352197,
+            1.5303798696839173,
+            -0.007511774877786736,
+            0.35007815795708835,
+            -3.0166201995641956e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.015709248837123255,
+            3.698966582352197,
+            1.5303798696839173,
+            -0.007511774877786736,
+            0.35007815795708835,
+            -3.0166201995641956e-07
+          ]
+        },
+        "error_m": 0.0037706966938918372,
+        "q_rad": [
+          -0.1618251359239446,
+          -0.01779762117551034,
+          0.5271822791250717,
+          -0.04119621389892834,
+          -0.7556628004664006,
+          -6.617776323701158e-05
+        ],
+        "qd_rad_s": [
+          -0.02779119579695763,
+          -0.007574978200914101,
+          -0.05018170107016582,
+          -0.007115865469416896,
+          0.22456594163866214,
+          0.0004215530776760188
+        ],
+        "reference_q_rad": [
+          -0.1617743538688529,
+          -0.017939455079276762,
+          0.5282659732388459,
+          -0.04129191403890987,
+          -0.7535110103166391,
+          1.5958270265839812e-06
+        ],
+        "tick": 67,
+        "time_s": 2.09375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.015221723986423016,
+            3.6999976338488594,
+            1.5317010687343795,
+            -0.0075556435186531915,
+            0.35052765272326514,
+            -2.08849335581007e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.015221723986423016,
+            3.6999976338488594,
+            1.5317010687343795,
+            -0.0075556435186531915,
+            0.35052765272326514,
+            -2.08849335581007e-07
+          ]
+        },
+        "error_m": 0.003080948762301501,
+        "q_rad": [
+          -0.162639889294489,
+          -0.018020550734022263,
+          0.5257170627574361,
+          -0.04140484498351481,
+          -0.7490679542663362,
+          -5.3555120716188745e-05
+        ],
+        "qd_rad_s": [
+          -0.024349575948872503,
+          -0.006671092981760989,
+          -0.04376488306419875,
+          -0.006277278368973513,
+          0.19732616314127172,
+          0.000411008961354387
+        ],
+        "reference_q_rad": [
+          -0.16259781748268365,
+          -0.018154576064807276,
+          0.5267345739654867,
+          -0.04147933518597191,
+          -0.7470744543321903,
+          1.6065863488618683e-06
+        ],
+        "tick": 68,
+        "time_s": 2.125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.014613887743025494,
+            3.7007558665657463,
+            1.5328129087307685,
+            -0.0076090499083017625,
+            0.35092697109071197,
+            -1.327196085220939e-07
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.014613887743025494,
+            3.7007558665657463,
+            1.5328129087307685,
+            -0.0076090499083017625,
+            0.35092697109071197,
+            -1.327196085220939e-07
+          ]
+        },
+        "error_m": 0.0024808005347958483,
+        "q_rad": [
+          -0.16334883819244267,
+          -0.018215629544952303,
+          0.5244488138055613,
+          -0.04158757513822225,
+          -0.7433117228568772,
+          -4.1392849524868847e-05
+        ],
+        "qd_rad_s": [
+          -0.021019739976123095,
+          -0.005795459397532964,
+          -0.03755366520712626,
+          -0.005457529046224375,
+          0.17092587193907657,
+          0.00039276268673015983
+        ],
+        "reference_q_rad": [
+          -0.1633156502320136,
+          -0.01834210212654005,
+          0.5253996169227544,
+          -0.041642714641989695,
+          -0.7414635559258373,
+          1.615965505101368e-06
+        ],
+        "tick": 69,
+        "time_s": 2.15625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.013882082062587425,
+            3.701249191038829,
+            1.533725737289871,
+            -0.007672513287697801,
+            0.351281029849182,
+            -7.252467934861598e-08
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.013882082062587425,
+            3.701249191038829,
+            1.533725737289871,
+            -0.007672513287697801,
+            0.351281029849182,
+            -7.252467934861598e-08
+          ]
+        },
+        "error_m": 0.0019666434720933164,
+        "q_rad": [
+          -0.1639558681411851,
+          -0.018383846899079993,
+          0.523370357819764,
+          -0.04174511814976043,
+          -0.7383645904854806,
+          -2.9906696919691652e-05
+        ],
+        "qd_rad_s": [
+          -0.017826886287597488,
+          -0.004954734111438928,
+          -0.03159633580464935,
+          -0.004663520900595646,
+          0.1455696732202379,
+          0.0003674851003511208
+        ],
+        "reference_q_rad": [
+          -0.16393172642046935,
+          -0.018503045384501315,
+          0.5242538970494185,
+          -0.041782934202366916,
+          -0.7366480318260729,
+          1.6240151167028955e-06
+        ],
+        "tick": 70,
+        "time_s": 2.1875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.013022668404926331,
+            3.701486285218026,
+            1.5344506371168494,
+            -0.007746541588023557,
+            0.3515946975672993,
+            -2.717887592205849e-08
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.013022668404926331,
+            3.701486285218026,
+            1.5344506371168494,
+            -0.007746541588023557,
+            0.3515946975672993,
+            -2.717887592205849e-08
+          ]
+        },
+        "error_m": 0.0015343556996971024,
+        "q_rad": [
+          -0.16446566611721286,
+          -0.018526403631562004,
+          0.5224729858922709,
+          -0.041878406949376584,
+          -0.7341905475914638,
+          -1.92895425472433e-05
+        ],
+        "qd_rad_s": [
+          -0.014797097333490562,
+          -0.004155790492163718,
+          -0.02594302989470862,
+          -0.0039025203464391235,
+          0.12146916347232581,
+          0.00033604920991493986
+        ],
+        "reference_q_rad": [
+          -0.1644507252816257,
+          -0.018638628237982572,
+          0.523288712352123,
+          -0.04190105886537333,
+          -0.732591307072738,
+          1.6307963222294637e-06
+        ],
+        "tick": 71,
+        "time_s": 2.21875
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.012032023339317069,
+            3.7014767022644772,
+            1.5349995361348923,
+            -0.00783162993710625,
+            0.3518728289496188,
+            4.705505413510524e-09
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.012032023339317069,
+            3.7014767022644772,
+            1.5349995361348923,
+            -0.00783162993710625,
+            0.3518728289496188,
+            4.705505413510524e-09
+          ]
+        },
+        "error_m": 0.001179246274299226,
+        "q_rad": [
+          -0.16488374822153162,
+          -0.018644718907303938,
+          0.521746397982309,
+          -0.04198860415034401,
+          -0.7307468754825245,
+          -9.705846801264717e-06
+        ],
+        "qd_rad_s": [
+          -0.01195734121382811,
+          -0.0034057176139468495,
+          -0.020645687066269125,
+          -0.003182129085570636,
+          0.09884274393353142,
+          0.00029950692373188504
+        ],
+        "reference_q_rad": [
+          -0.16487815873520978,
+          -0.018750290616549568,
+          0.5224938122870395,
+          -0.04199834314948486,
+          -0.7292502980622468,
+          1.636381140067458e-06
+        ],
+        "tick": 72,
+        "time_s": 2.25
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.010906534052634727,
+            3.7012309939737222,
+            1.5353853353852744,
+            -0.007928258612613237,
+            0.35212030841107744,
+            2.4771205201546834e-08
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.010906534052634727,
+            3.7012309939737222,
+            1.5353853353852744,
+            -0.007928258612613237,
+            0.35212030841107744,
+            2.4771205201546834e-08
+          ]
+        },
+        "error_m": 0.000895937999203441,
+        "q_rad": [
+          -0.16521648739468503,
+          -0.01874043698239299,
+          0.521178647493263,
+          -0.04207711173165419,
+          -0.7279839363369514,
+          -1.286838482691019e-06
+        ],
+        "qd_rad_s": [
+          -0.009335472890999813,
+          -0.0027118195056545116,
+          -0.01575801048645071,
+          -0.002510254481176814,
+          0.07791544603811122,
+          0.0002590630769121035
+        ],
+        "reference_q_rad": [
+          -0.16522039914330686,
+          -0.018839697231051583,
+          0.5218573461415156,
+          -0.042076237410723846,
+          -0.726575195592801,
+          1.6408528310874194e-06
+        ],
+        "tick": 73,
+        "time_s": 2.28125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.00964259281356251,
+            3.700760849033798,
+            1.5356220535387137,
+            -0.008036890254610409,
+            0.3523421010416235,
+            3.485625790371493e-08
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.00964259281356251,
+            3.700760849033798,
+            1.5356220535387137,
+            -0.008036890254610409,
+            0.3523421010416235,
+            3.485625790371493e-08
+          ]
+        },
+        "error_m": 0.0006781267936612743,
+        "q_rad": [
+          -0.16547114116208578,
+          -0.018815433948904923,
+          0.52075608703343,
+          -0.04214557984514401,
+          -0.7258449680514929,
+          5.873509698847909e-06
+        ],
+        "qd_rad_s": [
+          -0.006960234853994765,
+          -0.002081614637205714,
+          -0.011335429741568967,
+          -0.0018950809188202535,
+          0.05891877878280331,
+          0.00021604950580853447
+        ],
+        "reference_q_rad": [
+          -0.16548470706656482,
+          -0.018908744824630452,
+          0.5213658114157281,
+          -0.042136394159999195,
+          -0.7245092479096132,
+          1.6443062613048178e-06
+        ],
+        "tick": 74,
+        "time_s": 2.3125
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.008236589293516089,
+            3.7000792449285713,
+            1.535724986377714,
+            -0.008157966111563008,
+            0.35254330864401473,
+            3.692017792421802e-08
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.008236589293516089,
+            3.7000792449285713,
+            1.535724986377714,
+            -0.008157966111563008,
+            0.35254330864401473,
+            3.692017792421802e-08
+          ]
+        },
+        "error_m": 0.0005181718787036447,
+        "q_rad": [
+          -0.16565587939197407,
+          -0.018871824470045328,
+          0.5204633152178977,
+          -0.042195914810231286,
+          -0.7242658831708768,
+          1.1721752646691853e-05
+        ],
+        "qd_rad_s": [
+          -0.004861257084944722,
+          -0.0015228356352826552,
+          -0.007435069911222869,
+          -0.001345045289475152,
+          0.04209060758601764,
+          0.00017190217232187227
+        ],
+        "reference_q_rad": [
+          -0.16567925902039926,
+          -0.01895956942372968,
+          0.5210040022043331,
+          -0.042180674380446564,
+          -0.7229885437501256,
+          1.6468482645408312e-06
+        ],
+        "tick": 75,
+        "time_s": 2.34375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.0066848995477627364,
+            3.699200611783423,
+            1.5357108790478111,
+            -0.008291901047103024,
+            0.352729228027191,
+            3.29546851365818e-08
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.0066848995477627364,
+            3.699200611783423,
+            1.5357108790478111,
+            -0.008291901047103024,
+            0.352729228027191,
+            3.29546851365818e-08
+          ]
+        },
+        "error_m": 0.00040669098001635406,
+        "q_rad": [
+          -0.16577981204413508,
+          -0.01891196851236927,
+          0.5202831243022034,
+          -0.04223028645275303,
+          -0.7231750708669565,
+          1.624761472261528e-05
+        ],
+        "qd_rad_s": [
+          -0.0030690561850431498,
+          -0.0010434292270504939,
+          -0.00411572898125738,
+          -0.0008688198354964518,
+          0.02767507346778463,
+          0.00012814442872377302
+        ],
+        "reference_q_rad": [
+          -0.16581317523119923,
+          -0.018994553589103774,
+          0.5207549575781157,
+          -0.0422111538447687,
+          -0.7219417953892242,
+          1.6485980050831336e-06
+        ],
+        "tick": 76,
+        "time_s": 2.375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.0049838704380443305,
+            3.6981410057997333,
+            1.5355981082206818,
+            -0.0084390769755241,
+            0.35290540823113015,
+            2.487751876736369e-08
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.0049838704380443305,
+            3.6981410057997333,
+            1.5355981082206818,
+            -0.0084390769755241,
+            0.35290540823113015,
+            2.487751876736369e-08
+          ]
+        },
+        "error_m": 0.0003328276206588353,
+        "q_rad": [
+          -0.16585301688354828,
+          -0.0189384780818328,
+          0.5201964483821699,
+          -0.04225113503822374,
+          -0.7224932006939551,
+          1.948621464965136e-05
+        ],
+        "qd_rad_s": [
+          -0.001615033525052631,
+          -0.0006515564199270446,
+          -0.0014378652860227074,
+          -0.00047530560119644753,
+          0.015922560322214167,
+          8.637948943518403e-05
+        ],
+        "reference_q_rad": [
+          -0.16589654739253204,
+          -0.019016333666827288,
+          0.520599909965642,
+          -0.042230129432575605,
+          -0.7212901216844606,
+          1.6496873403466682e-06
+        ],
+        "tick": 77,
+        "time_s": 2.40625
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.003129798351903178,
+            3.696918289110061,
+            1.5354068705489397,
+            -0.008599834315921007,
+            0.35307770285035783,
+            1.4407859173935677e-08
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.003129798351903178,
+            3.696918289110061,
+            1.5354068705489397,
+            -0.008599834315921007,
+            0.35307770285035783,
+            1.4407859173935677e-08
+          ]
+        },
+        "error_m": 0.00028579587956330537,
+        "q_rad": [
+          -0.16588656712943597,
+          -0.018954223970727515,
+          0.5201823118512224,
+          -0.042261178142702506,
+          -0.7221330266392499,
+          2.152017375854436e-05
+        ],
+        "qd_rad_s": [
+          -0.0005314722927906431,
+          -0.0003555929363082441,
+          0.0005364038134259766,
+          -0.00017363969353895598,
+          0.007089716791047654,
+          4.829509636411566e-05
+        ],
+        "reference_q_rad": [
+          -0.1659404664213474,
+          -0.019027807039303766,
+          0.520518233534911,
+          -0.04224012544772452,
+          -0.7209468311212773,
+          1.6502611835344179e-06
+        ],
+        "tick": 78,
+        "time_s": 2.4375
+      },
+      {
+        "command": {
+          "applied_nm": [
+            0.0011189012662828576,
+            3.6955523118787124,
+            1.535159372904195,
+            -0.00877446095037561,
+            0.35325231311504446,
+            2.921864206984642e-09
+          ],
+          "clipped_joints": [],
+          "gravity_correction_nm": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "requested_nm": [
+            0.0011189012662828576,
+            3.6955523118787124,
+            1.535159372904195,
+            -0.00877446095037561,
+            0.35325231311504446,
+            2.921864206984642e-09
+          ]
+        },
+        "error_m": 0.00025663747235514116,
+        "q_rad": [
+          -0.16589255900666622,
+          -0.01896234252316731,
+          0.5202177777781307,
+          -0.042263417896167235,
+          -0.7219991898212309,
+          2.2481992870473023e-05
+        ],
+        "qd_rad_s": [
+          0.00014846668687604133,
+          -0.00016412993331821072,
+          0.00174329131913085,
+          2.6780422632994307e-05,
+          0.0014395379039974345,
+          1.5683323833805873e-05
+        ],
+        "reference_q_rad": [
+          -0.1659570502141844,
+          -0.019032139376275313,
+          0.5204873925750029,
+          -0.04224389993566052,
+          -0.720817204858214,
+          1.6504778662982046e-06
+        ],
+        "tick": 79,
+        "time_s": 2.46875
+      },
+      {
+        "command": null,
+        "error_m": 0.0002380225736422503,
+        "q_rad": [
+          -0.16588413916299496,
+          -0.018966242427727955,
+          0.5202778958547081,
+          -0.04226114912652405,
+          -0.721988018057658,
+          2.2557167687635026e-05
+        ],
+        "qd_rad_s": [
+          0.00039075048825963616,
+          -8.597504764025195e-05,
+          0.002117317847404939,
+          0.00011625218292909002,
+          -0.0007584896258540071,
+          -9.52142544893308e-06
+        ],
+        "reference_q_rad": [
+          -0.16595947140337436,
+          -0.019032771885831235,
+          0.5204828898777325,
+          -0.042244451000756314,
+          -0.7207982797721404,
+          1.6505095013994442e-06
+        ],
+        "tick": 80,
+        "time_s": 2.5
+      }
+    ],
+    "trace_sha256": "d6052ab5fbf582ddd29929cf36170a897fc88553059b6db9ad51fd0290430b61"
+  },
+  "schema": "daedalus.encoder_deep_retime.v1",
+  "scope": "Exploratory retiming on the same synthetic target after the original torque miss. Actual commissioned 100 g release, one revised movement, unchanged gates; no hardware validation.",
+  "trial": {
+    "checks": {
+      "completed": true,
+      "displacement_m": true,
+      "mass": true,
+      "stock": true,
+      "stress_budget": true,
+      "stress_pa": true,
+      "torque_budget": false,
+      "tracking": true,
+      "unclipped": true
+    },
+    "clipped_commands": 0,
+    "displacement_m": 2.1321951473255563e-07,
+    "duration_s": 2.5,
+    "min_gap_mm": 51.08636658,
+    "peak_requested_nm": 3.701486285218026,
+    "status": "failed",
+    "stress_pa": 86256.2405097076,
+    "terminal_error_m": 0.0002380225736422503,
+    "trace_sha256": "d6052ab5fbf582ddd29929cf36170a897fc88553059b6db9ad51fd0290430b61"
+  }
+}

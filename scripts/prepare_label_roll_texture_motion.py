@@ -96,12 +96,18 @@ def manifest():
     doc, _ = parse(blob)
     limits = inspect_glb(blob)
     limits["image_dimensions"] = [list(x) for x in limits["image_dimensions"]]
-    archive = archived_scene_matches(blob, web_sources())
+    sources = web_sources()
+    digest = sha(blob)
+    exact_matches = sorted(job for job, value in sources.items() if value == digest)
+    if exact_matches:
+        raise ValueError(f"Previously submitted source bytes: {exact_matches}")
+    archive = archived_scene_matches(blob, sources)
     if archive["matching_jobs"]:
         raise ValueError("Previously submitted source")
     return dict(schema="daedalus.label_roll_texture_motion_source.v1", source_sha256=sha(blob),
                 bytes=len(blob), input_limits=limits, animation=animation_bytes(doc),
                 hypothetical_app_payload=payload(doc, limits["image_dimensions"]), archived_scene_check=archive,
+                archived_exact_check=dict(indexed_jobs=len(sources), matching_jobs=exact_matches),
                 live_job_list_verified=False, app_approval_verified=False, billing_verified=False,
                 scope="Synthetic embedded directional texture on the animated spool. "
                       "Local preflight only. No service run or runtime GPU requirement verified.")
