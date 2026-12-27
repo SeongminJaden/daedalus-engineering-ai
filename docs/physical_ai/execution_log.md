@@ -24115,3 +24115,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Micrometer strip](micrometer-strip-transfer.md) passes the first eligible pad on both simulated designs. Both policies used the same original branch, so fallback benefit remains unmeasured.
 - [Volume screen](beta-volume-report-screen.md) distinguishes the archived open 388 and closed 386 meshes and checks synthetic display controls. No service rerun or fresh fix verification occurred.
 - WEB session remains expired. Refreshed organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Continuous micrometer route selection
+
+- [Route selection](micrometer-chain-choice.md) compares four limit sets using archived synthetic traces. At 91.5 kPa, conditional strip selection chooses 3.59 mm while the full isotropic route requires 3.61 mm. The combined route abstains at the high datum. No new simulation occurred.
+- WEB session remains expired. Refreshed organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
