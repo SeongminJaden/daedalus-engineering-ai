@@ -51,9 +51,11 @@ and AeroPyle conversion. Reproduce with
 
 The [local comparator](../../scripts/compare_3dgs_mesh_pair.py) measures one-sided distances from the 378 authored splat centers to each supplied triangle surface in the source world frame. It groups plate, rail and guard coverage at 5 mm. The [synthetic control](web-3dgs-mesh-pair-control-v1.json) contains 98 fewer covered guard centers in the deliberately damaged mesh and no change to plate or rail coverage. The two meshes are constructed locally and are not converter outputs.
 
-The camera-present and camera-absent labels describe the caller’s declared conditions. A future comparison requires matching source, build, settings, coordinate frame and verified camera provenance. One-sided distances cannot detect extra surfaces or establish topology, appearance or a causal camera effect. APP and WEB service behavior remains unverified.
+The camera-present and camera-absent labels describe the caller’s declared conditions. A future comparison requires matching source, build, settings, coordinate frame and verified camera provenance. One-sided distances cannot detect extra surfaces. An area-weighted face-centroid distance to the nearest source center flags surface beyond 15 mm as a proxy. It is sensitive to source density and triangle size, and cannot establish topology, appearance or a causal camera effect. APP and WEB service behavior remains unverified.
 
 ```sh
 OPENBLAS_NUM_THREADS=1 python -m scripts.compare_3dgs_mesh_pair --control
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_compare_3dgs_mesh_pair.py
 ```
+
+A synthetic extra-triangle test preserves all center coverage while flagging 0.5 m² of distant surface with the centroid proxy. This sampled proxy is not a certified surface distance.

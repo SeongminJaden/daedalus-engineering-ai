@@ -24411,3 +24411,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Carton replay](frame-carton-replay.md) completes 24 ticks with 1.561 mm tracking error, 3.821 N·m requested torque and 94.779 kPa beam stress. The three gates fail. No qualified end state.
 - [3DGS mesh pair control](web-3dgs-camera-calibration.md#paired-mesh-surface-control) localizes 98 missing guard centers in a deliberately damaged synthetic mesh. No service conversion evaluated.
 - Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Carton retiming and excess-surface control
+
+- [Retiming](frame-carton-retime.md) passes torque and stress at 32 ticks but misses the 1 mm tracking limit at 1.194 mm. No qualified handoff.
+- [3DGS mesh control](web-3dgs-camera-calibration.md#paired-mesh-surface-control) adds an area-weighted centroid proxy. A synthetic extra triangle leaves center coverage unchanged and flags 0.5 m² of distant surface.
+- Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

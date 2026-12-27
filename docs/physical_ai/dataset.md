@@ -3733,3 +3733,5 @@ commissioning of the changed sections remains unassessed.
 [Signed-axis curriculum](frame-axis-curriculum.md) extends radial support on the reused carton request. The short arm passes static checks and the nominal arm fails mass. Dynamics remain unassessed.
 
 [Closed-loop carton replay](frame-carton-replay.md) fails tracking, torque and stress budgets despite a passing static endpoint. No qualified handoff is produced.
+
+[Carton retiming](frame-carton-retime.md) reduces simulated torque and stress below budget while tracking remains outside tolerance.

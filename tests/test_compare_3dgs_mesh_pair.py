@@ -15,3 +15,19 @@ def test_identity_and_invalid_inputs():
     assert all(v == 0 for v in study.compare(full, full)["coverage_delta"].values())
     with pytest.raises(ValueError):
         study.mesh(b"")
+
+
+def test_extra_surface_can_hide_from_center_coverage():
+    import numpy as np
+    import trimesh
+
+    full = study.control_mesh(True)
+    surface = study.mesh(full)
+    extra = trimesh.Trimesh(vertices=np.array([[1., 0., 0.], [1., 1., 0.], [1., 0., 1.]]),
+                            faces=[[0, 1, 2]], process=False)
+    damaged = trimesh.util.concatenate([surface, extra]).export(file_type="glb")
+    result = study.compare(full, damaged)
+    assert all(v == 0 for v in result["coverage_delta"].values())
+    assert result["camera_present"]["centroid_proxy"]["beyond_15mm_area_m2"] == 0
+    assert result["camera_absent"]["centroid_proxy"]["beyond_15mm_area_m2"] == pytest.approx(.5)
+    assert result["camera_absent"]["centroid_proxy"]["beyond_15mm_area_fraction"] > .99

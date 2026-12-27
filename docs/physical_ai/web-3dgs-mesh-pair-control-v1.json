@@ -2,9 +2,16 @@
   "schema": "daedalus.synthetic_3dgs_mesh_pair.v1",
   "source_sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
   "tolerance_m": 0.005,
+  "centroid_proxy_tolerance_m": 0.015,
   "camera_present": {
     "sha256": "f025db07caff5b95d3964dd66494dd727da3816a0ebb599880a2bfefa36de522",
     "triangles": 378,
+    "centroid_proxy": {
+      "total_area_m2": 0.0011340003570858358,
+      "beyond_15mm_area_m2": 0.0,
+      "beyond_15mm_area_fraction": 0.0,
+      "max_centroid_distance_mm": 7.024474764899776e-06
+    },
     "groups": {
       "guard": {
         "centers": 98,
@@ -29,6 +36,12 @@
   "camera_absent": {
     "sha256": "c4acd7e20063a07de0428668a7f14494d5d55d8450242311b487075ea54efb03",
     "triangles": 280,
+    "centroid_proxy": {
+      "total_area_m2": 0.0008400002641975775,
+      "beyond_15mm_area_m2": 0.0,
+      "beyond_15mm_area_fraction": 0.0,
+      "max_centroid_distance_mm": 7.024474764899776e-06
+    },
     "groups": {
       "guard": {
         "centers": 98,
@@ -57,6 +70,6 @@
   },
   "service_provenance_verified": false,
   "spending_authorized": false,
-  "scope": "Declared paired meshes in the source world frame, in meters. One-sided center-to-surface distances do not measure excess surfaces, topology, appearance or causal camera effects. The synthetic splat centers are not a physical ground-truth surface. Verify actual receipts and frames separately.",
+  "scope": "Declared paired meshes in the source world frame, in meters. Center-to-surface distances and area-weighted face-centroid to nearest-center proxies do not establish topology, appearance or causal camera effects. The synthetic splat centers are not a physical ground-truth surface. Verify actual receipts and frames separately.",
   "synthetic_control": true
 }

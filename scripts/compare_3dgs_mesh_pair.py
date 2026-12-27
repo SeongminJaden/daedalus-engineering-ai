@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import trimesh
+from scipy.spatial import cKDTree
 
 from scripts import audit_3dgs_editor_return as ply
 from scripts import prepare_web_3dgs_fixture as fixture
@@ -14,6 +15,7 @@ from scripts import prepare_web_3dgs_fixture as fixture
 MAX_BYTES = 64 * 1024 * 1024
 MAX_FACES = 20_000
 TOL_M = .005
+SURFACE_PROXY_M = .015
 
 
 def mesh(blob):
@@ -39,7 +41,17 @@ def measure(blob, points, groups):
     distances = np.asarray(distances)
     if not np.isfinite(distances).all():
         raise ValueError("Nonfinite surface distance")
+    # Centroid sampling is an area-weighted proxy for unsupported surface, not a surface distance bound.
+    reverse, _ = cKDTree(points).query(surface.triangles_center)
+    area = surface.area_faces
+    total_area = float(area.sum())
+    if not np.isfinite(reverse).all() or not np.isfinite(total_area) or total_area <= 0:
+        raise ValueError("Invalid surface area or source distances")
+    far = reverse > SURFACE_PROXY_M
     return dict(sha256=hashlib.sha256(blob).hexdigest(), triangles=len(surface.faces),
+                centroid_proxy=dict(total_area_m2=total_area, beyond_15mm_area_m2=float(area[far].sum()),
+                                    beyond_15mm_area_fraction=float(area[far].sum()/total_area),
+                                    max_centroid_distance_mm=float(reverse.max()*1000)),
                 groups={name: dict(centers=int(mask.sum()), within_5mm=int((distances[mask] <= TOL_M).sum()),
                                    rms_mm=float(np.sqrt(np.mean(distances[mask]**2))*1000),
                                    max_mm=float(distances[mask].max()*1000))
@@ -55,12 +67,12 @@ def compare(present, absent):
     groups = np.array([label for label, _, _ in fixture.points()])
     a, b = measure(present, points, groups), measure(absent, points, groups)
     return dict(schema="daedalus.synthetic_3dgs_mesh_pair.v1", source_sha256=ply.SOURCE_SHA,
-                tolerance_m=TOL_M, camera_present=a, camera_absent=b,
+                tolerance_m=TOL_M, centroid_proxy_tolerance_m=SURFACE_PROXY_M, camera_present=a, camera_absent=b,
                 coverage_delta={k:a["groups"][k]["within_5mm"]-b["groups"][k]["within_5mm"]
                                 for k in a["groups"]},
                 service_provenance_verified=False, spending_authorized=False,
-                scope="Declared paired meshes in the source world frame, in meters. One-sided "
-                      "center-to-surface distances do not measure excess surfaces, topology, "
+                scope="Declared paired meshes in the source world frame, in meters. Center-to-surface "
+                      "distances and area-weighted face-centroid to nearest-center proxies do not establish topology, "
                       "appearance or causal camera effects. The synthetic splat centers are "
                       "not a physical ground-truth surface. Verify actual receipts and frames separately.")
 

@@ -2491,3 +2491,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Pin tolerance screen](workcell-pin-tolerance.md) applies declared radial uncertainty to fixed-axis workcell margins. Synthetic control only.
 
 [Pin tolerance drafts](workcell-pin-tolerance.md#bound-review-and-local-drafts) require a bound receipt and one source-positive, candidate-lost margin witness. APP review also requires declared cloud closure. No service result evaluated.
+
+[3DGS mesh pair controls](web-3dgs-camera-calibration.md#paired-mesh-surface-control) assess center coverage and a face-centroid surface proxy. Synthetic meshes only; no WEB result.
