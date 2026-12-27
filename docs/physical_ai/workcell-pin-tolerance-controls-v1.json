@@ -1,0 +1,87 @@
+{
+  "synthetic": true,
+  "measurement": {
+    "schema": "daedalus.workcell_pin_tolerance.v1",
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "candidate_sha256": "c60ccb6e9514f745845cc33ba40b57b7c0d96b54b2e46c5f557d44f3887c9f98",
+    "bounds_um": {
+      "pin_radius": 1.0,
+      "bore_inward": 1.0,
+      "center_error": 1.0
+    },
+    "unresolved_nodes": [],
+    "summaries": {
+      "source": {
+        "0": {
+          "guaranteed_positive": 36,
+          "positive_not_guaranteed": 0,
+          "unresolved": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "heading_deg": 0,
+            "nominal_um": 19.784469122282808,
+            "lower_um": 16.784469122282808
+          }
+        },
+        "18": {
+          "guaranteed_positive": 0,
+          "positive_not_guaranteed": 288,
+          "unresolved": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "heading_deg": 45,
+            "nominal_um": 1.7971414759052062,
+            "lower_um": -1.2028585240947938
+          }
+        },
+        "20": {
+          "guaranteed_positive": 0,
+          "positive_not_guaranteed": 288,
+          "unresolved": 0,
+          "worst": {
+            "node": "bushing-2-0",
+            "heading_deg": 45,
+            "nominal_um": -0.20192442862568272,
+            "lower_um": -3.2019244286256825
+          }
+        }
+      },
+      "candidate": {
+        "0": {
+          "guaranteed_positive": 36,
+          "positive_not_guaranteed": 0,
+          "unresolved": 0,
+          "worst": {
+            "node": "bushing-0-0",
+            "heading_deg": 0,
+            "nominal_um": 14.811892123519147,
+            "lower_um": 11.811892123519147
+          }
+        },
+        "18": {
+          "guaranteed_positive": 3,
+          "positive_not_guaranteed": 285,
+          "unresolved": 0,
+          "worst": {
+            "node": "bushing-0-0",
+            "heading_deg": 180,
+            "nominal_um": -3.187769515446137,
+            "lower_um": -6.187769515446137
+          }
+        },
+        "20": {
+          "guaranteed_positive": 1,
+          "positive_not_guaranteed": 287,
+          "unresolved": 0,
+          "worst": {
+            "node": "bushing-0-0",
+            "heading_deg": 180,
+            "nominal_um": -5.187731919775035,
+            "lower_um": -8.187731919775036
+          }
+        }
+      }
+    },
+    "scope": "Conservative lower bound at sampled mid-plane offsets and headings. Errors are radial bounds, with arbitrary center-error direction. No full-depth fit or measured tolerances."
+  }
+}

@@ -3628,3 +3628,5 @@ intervals do not bound the changed-plant simulations.
 [Mount correction](docs/physical_ai/frame-mount-adaptation.md) compares a frozen policy with a training-only rotation fit on synthetic remount observations. Physical tracking remains unassessed.
 
 [Combined APP loads](docs/physical_ai/app-grating-combined-load.md) screen axial and bending stress on synthetic sections. No APP return was evaluated.
+
+[Mount noise study](docs/physical_ai/frame-mount-noise.md) compares frozen and corrected commands with synthetic noise and reports abstentions.

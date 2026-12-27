@@ -1,0 +1,1476 @@
+{
+  "cases": [
+    {
+      "rows": [
+        {
+          "error_m": {
+            "clean_trained": 1.483712093296814e-17,
+            "frozen": 0.022607799664363087,
+            "noise_trained": 0.0005176686724031934
+          },
+          "lesson": "705888c97a898921a21d86faef6c9d85594b6ebfaef2c5b5c3ccf3c721bab03a",
+          "observed_delta_m": [
+            -0.04330127018922192,
+            0.07499999999999998,
+            0.0
+          ],
+          "support_margin_m": 2.7755575615628914e-17
+        },
+        {
+          "error_m": {
+            "clean_trained": 1.552852516218676e-17,
+            "frozen": 0.015986128450378088,
+            "noise_trained": 0.0005830429920307151
+          },
+          "lesson": "892471f53d2cd93654004d91d502cc3a291d40f8532400c793675220730b8775",
+          "observed_delta_m": [
+            0.01584936490538903,
+            0.05915063509461095,
+            -0.06123724356957945
+          ],
+          "support_margin_m": 1.3877787807814457e-17
+        },
+        {
+          "error_m": {
+            "clean_trained": 1.4454907031692428e-17,
+            "frozen": 0.022607799664363083,
+            "noise_trained": 0.0005715046773366341
+          },
+          "lesson": "0d4c4b4237d8ed73ec53f83b769385ed6cb6eabb96c068f3cb5c5314e904fc59",
+          "observed_delta_m": [
+            0.022414386804201335,
+            0.08365163037378079,
+            0.0
+          ],
+          "support_margin_m": 0.0
+        },
+        {
+          "error_m": {
+            "clean_trained": 2.5026407704465188e-17,
+            "frozen": 0.015986128450378088,
+            "noise_trained": 0.000582302895601603
+          },
+          "lesson": "ba89ea590fed5a21b2b494e6fb5e2510804fe8973acc8703c53c5aa3f8419471",
+          "observed_delta_m": [
+            0.01584936490538903,
+            0.05915063509461095,
+            0.061237243569579464
+          ],
+          "support_margin_m": 0.0
+        },
+        {
+          "error_m": {
+            "clean_trained": 1.69126206387916e-17,
+            "frozen": 0.022607799664363094,
+            "noise_trained": 0.0002905714451203961
+          },
+          "lesson": "557821c44dab68b557eea73abe8260f9780b76018a34e8ed6d3628e1dbfa4386",
+          "observed_delta_m": [
+            0.075,
+            0.04330127018922192,
+            0.0
+          ],
+          "support_margin_m": 1.3877787807814457e-17
+        },
+        {
+          "error_m": {
+            "clean_trained": 4.4313458570877455e-18,
+            "frozen": 0.015986128450378088,
+            "noise_trained": 0.0004330841937204807
+          },
+          "lesson": "dd17d56e216b598f892d9aa811436060f524180ff67009ef08d5c40375f6ff51",
+          "observed_delta_m": [
+            -0.05915063509461095,
+            0.01584936490538903,
+            -0.06123724356957945
+          ],
+          "support_margin_m": 1.3877787807814457e-17
+        },
+        {
+          "error_m": {
+            "clean_trained": 2.812031481697101e-17,
+            "frozen": 0.022607799664363087,
+            "noise_trained": 0.00016060829022622103
+          },
+          "lesson": "a566fa2e72672a2406ab00d2fdc1fdbe7db83f2fc2b92c5e3328b812f03f5c45",
+          "observed_delta_m": [
+            -0.08365163037378082,
+            0.022414386804201342,
+            0.0
+          ],
+          "support_margin_m": -2.7755575615628914e-17
+        },
+        {
+          "error_m": {
+            "clean_trained": 1.3911083492755762e-17,
+            "frozen": 0.015986128450378088,
+            "noise_trained": 0.0004366134452846843
+          },
+          "lesson": "f4fcd871b23a974d1598096e50531eb129d778dcd6d1f204249ecc03eae4a99b",
+          "observed_delta_m": [
+            -0.05915063509461095,
+            0.01584936490538903,
+            0.061237243569579464
+          ],
+          "support_margin_m": 0.0
+        },
+        {
+          "error_m": {
+            "clean_trained": 3.9155134862675025e-18,
+            "frozen": 0.0,
+            "noise_trained": 0.0005936313642021416
+          },
+          "lesson": "527bafceb9018a59ba6259b53164225238e7242df0a59f88f9d582f13f462ad6",
+          "observed_delta_m": [
+            0.0,
+            0.0,
+            -0.08660254037844387
+          ],
+          "support_margin_m": 0.0
+        },
+        {
+          "error_m": {
+            "clean_trained": 3.9155134862675025e-18,
+            "frozen": 0.0,
+            "noise_trained": 0.0005936313642021416
+          },
+          "lesson": "7332d8c9a9d476a4921c15ffb699d0eacb762f524948e198220d7b1e59a1baf1",
+          "observed_delta_m": [
+            0.0,
+            0.0,
+            0.08660254037844387
+          ],
+          "support_margin_m": 0.0
+        },
+        {
+          "error_m": {
+            "clean_trained": 1.3911083492755762e-17,
+            "frozen": 0.01598612845037809,
+            "noise_trained": 0.00043661344528469147
+          },
+          "lesson": "f11c44f218203a35d35a4589937f93589377fbf10079b21b3b813e40a51e747f",
+          "observed_delta_m": [
+            0.059150635094610965,
+            -0.015849364905389032,
+            -0.06123724356957945
+          ],
+          "support_margin_m": 0.0
+        },
+        {
+          "error_m": {
+            "clean_trained": 4.514435474194392e-18,
+            "frozen": 0.022607799664363083,
+            "noise_trained": 0.00016060829022622103
+          },
+          "lesson": "44df7c99e82d7e9c0e5e7c69a4d8982a7621cd38bff3aa46f9203dc6cedc745a",
+          "observed_delta_m": [
+            0.08365163037378079,
+            -0.022414386804201335,
+            0.0
+          ],
+          "support_margin_m": 0.0
+        },
+        {
+          "error_m": {
+            "clean_trained": 2.012020911875858e-17,
+            "frozen": 0.01598612845037809,
+            "noise_trained": 0.00043308419372048077
+          },
+          "lesson": "5812f7979ee8d9f011640975d91cc712a6648ff822d969a8e24f01ca80d8b43d",
+          "observed_delta_m": [
+            0.059150635094610965,
+            -0.015849364905389032,
+            0.061237243569579464
+          ],
+          "support_margin_m": -1.3877787807814457e-17
+        },
+        {
+          "error_m": {
+            "clean_trained": 1.69126206387916e-17,
+            "frozen": 0.022607799664363087,
+            "noise_trained": 0.000290571445120396
+          },
+          "lesson": "6d62112a418bbac28fec58bbe090e73d177da4a11a66878420b9941c6a623086",
+          "observed_delta_m": [
+            -0.07499999999999998,
+            -0.04330127018922192,
+            0.0
+          ],
+          "support_margin_m": 2.7755575615628914e-17
+        },
+        {
+          "error_m": {
+            "clean_trained": 1.552852516218676e-17,
+            "frozen": 0.015986128450378088,
+            "noise_trained": 0.0005823028956016127
+          },
+          "lesson": "587cf38fc48cddc805e53257a6278369c701382300f487e776e9605968ad318b",
+          "observed_delta_m": [
+            -0.01584936490538903,
+            -0.05915063509461095,
+            -0.06123724356957945
+          ],
+          "support_margin_m": 1.3877787807814457e-17
+        },
+        {
+          "error_m": {
+            "clean_trained": 3.1294030022510134e-17,
+            "frozen": 0.022607799664363087,
+            "noise_trained": 0.0005715046773366342
+          },
+          "lesson": "4f76587b5e052d58f4fe177fa7547fbb0f05c29051eac4e4617a107717859b4e",
+          "observed_delta_m": [
+            -0.022414386804201342,
+            -0.08365163037378082,
+            0.0
+          ],
+          "support_margin_m": -2.7755575615628914e-17
+        },
+        {
+          "error_m": {
+            "clean_trained": 1.552852516218676e-17,
+            "frozen": 0.015986128450378088,
+            "noise_trained": 0.0005830429920307247
+          },
+          "lesson": "80cfa9b1166916f3cd10147f12977e30dc534c6ace76b45dc4035b55a1c92c41",
+          "observed_delta_m": [
+            -0.01584936490538903,
+            -0.05915063509461095,
+            0.061237243569579464
+          ],
+          "support_margin_m": 0.0
+        },
+        {
+          "error_m": {
+            "clean_trained": 1.6379511781161315e-17,
+            "frozen": 0.022607799664363076,
+            "noise_trained": 0.0005176686724031933
+          },
+          "lesson": "22233ee840e2c0441f1796f1925128b51548667f66ee0faacf404b481c8d85ce",
+          "observed_delta_m": [
+            0.04330127018922193,
+            -0.07499999999999998,
+            0.0
+          ],
+          "support_margin_m": 1.3877787807814457e-17
+        }
+      ],
+      "seed": null
+    },
+    {
+      "rows": [
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "705888c97a898921a21d86faef6c9d85594b6ebfaef2c5b5c3ccf3c721bab03a",
+          "observed_delta_m": [
+            -0.04239347806717187,
+            0.07580430043657149,
+            -0.0004268651576377713
+          ],
+          "support_margin_m": -0.0002518271638540931
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "892471f53d2cd93654004d91d502cc3a291d40f8532400c793675220730b8775",
+          "observed_delta_m": [
+            0.016017087204861953,
+            0.058703865720172055,
+            -0.06308729797201566
+          ],
+          "support_margin_m": -0.001048461318228347
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "0d4c4b4237d8ed73ec53f83b769385ed6cb6eabb96c068f3cb5c5314e904fc59",
+          "observed_delta_m": [
+            0.02376889495312288,
+            0.08372705355613562,
+            -0.0010344408386990678
+          ],
+          "support_margin_m": -0.0004391159266458333
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "ba89ea590fed5a21b2b494e6fb5e2510804fe8973acc8703c53c5aa3f8419471",
+          "observed_delta_m": [
+            0.014705984071217707,
+            0.05972912122022377,
+            0.06245025596143644
+          ],
+          "support_margin_m": -0.0010551367462211664
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "557821c44dab68b557eea73abe8260f9780b76018a34e8ed6d3628e1dbfa4386",
+          "observed_delta_m": [
+            0.07611721745972827,
+            0.04464305508069211,
+            -0.00040290892796449864
+          ],
+          "support_margin_m": -0.0016414140680421768
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "dd17d56e216b598f892d9aa811436060f524180ff67009ef08d5c40375f6ff51",
+          "observed_delta_m": [
+            -0.058276521644774586,
+            0.015753100270855244,
+            -0.06241043848094018
+          ],
+          "support_margin_m": -0.00022703968814818953
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "a566fa2e72672a2406ab00d2fdc1fdbe7db83f2fc2b92c5e3328b812f03f5c45",
+          "observed_delta_m": [
+            -0.08490479647025914,
+            0.022835912575186138,
+            0.0001467786021348298
+          ],
+          "support_margin_m": -0.0013197259183009985
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0015713609867669246,
+            "frozen": 0.015745356326008392,
+            "noise_trained": 0.001449182044110184
+          },
+          "lesson": "f4fcd871b23a974d1598096e50531eb129d778dcd6d1f204249ecc03eae4a99b",
+          "observed_delta_m": [
+            -0.05776809169701744,
+            0.015348433606709358,
+            0.061791154156684264
+          ],
+          "support_margin_m": 0.0006323504024428883
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "527bafceb9018a59ba6259b53164225238e7242df0a59f88f9d582f13f462ad6",
+          "observed_delta_m": [
+            0.00043269616911358196,
+            0.0005404029758343182,
+            -0.08674139256853333
+          ],
+          "support_margin_m": -0.00014161473346822884
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0011253917173383767,
+            "frozen": 0.0011253917173383757,
+            "noise_trained": 0.001137472181869227
+          },
+          "lesson": "7332d8c9a9d476a4921c15ffb699d0eacb762f524948e198220d7b1e59a1baf1",
+          "observed_delta_m": [
+            -0.0005238394153684206,
+            -0.00027689477347677674,
+            0.08564576032598586
+          ],
+          "support_margin_m": 0.0009547304807886597
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "f11c44f218203a35d35a4589937f93589377fbf10079b21b3b813e40a51e747f",
+          "observed_delta_m": [
+            0.058614229105952605,
+            -0.01564875776447189,
+            -0.062324127432920276
+          ],
+          "support_margin_m": -0.0003733662482254957
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "44df7c99e82d7e9c0e5e7c69a4d8982a7621cd38bff3aa46f9203dc6cedc745a",
+          "observed_delta_m": [
+            0.08470929256635816,
+            -0.02405488734114056,
+            0.0003417460429976164
+          ],
+          "support_margin_m": -0.001456636556420407
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0019090089715196198,
+            "frozen": 0.017031640041551308,
+            "noise_trained": 0.0017596265201786235
+          },
+          "lesson": "5812f7979ee8d9f011640975d91cc712a6648ff822d969a8e24f01ca80d8b43d",
+          "observed_delta_m": [
+            0.05748236664761998,
+            -0.016603783091933676,
+            0.060696828135003975
+          ],
+          "support_margin_m": 0.0013733609031866406
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.002554815233952962,
+            "frozen": 0.020296848914223134,
+            "noise_trained": 0.0025700124999259205
+          },
+          "lesson": "6d62112a418bbac28fec58bbe090e73d177da4a11a66878420b9941c6a623086",
+          "observed_delta_m": [
+            -0.0727586345507132,
+            -0.044527378086014195,
+            4.607364233314122e-06
+          ],
+          "support_margin_m": 0.0013001000726302198
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "587cf38fc48cddc805e53257a6278369c701382300f487e776e9605968ad318b",
+          "observed_delta_m": [
+            -0.017149831406851966,
+            -0.059321579980115315,
+            -0.06086497136617718
+          ],
+          "support_margin_m": -0.00010219598599145452
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "4f76587b5e052d58f4fe177fa7547fbb0f05c29051eac4e4617a107717859b4e",
+          "observed_delta_m": [
+            -0.022017842638926036,
+            -0.08553557489272996,
+            -0.0006447943454776167
+          ],
+          "support_margin_m": -0.0017237621958758886
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0020894256886280407,
+            "frozen": 0.016166619625313627,
+            "noise_trained": 0.001628342114704482
+          },
+          "lesson": "80cfa9b1166916f3cd10147f12977e30dc534c6ace76b45dc4035b55a1c92c41",
+          "observed_delta_m": [
+            -0.01595925721127664,
+            -0.059640870557532755,
+            0.05920911818383544
+          ],
+          "support_margin_m": 0.001060439587643458
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "22233ee840e2c0441f1796f1925128b51548667f66ee0faacf404b481c8d85ce",
+          "observed_delta_m": [
+            0.043020188871252474,
+            -0.0755320352080392,
+            0.00141256449818948
+          ],
+          "support_margin_m": -0.0003331849112680335
+        }
+      ],
+      "seed": 2081
+    },
+    {
+      "rows": [
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "705888c97a898921a21d86faef6c9d85594b6ebfaef2c5b5c3ccf3c721bab03a",
+          "observed_delta_m": [
+            -0.043638784339331056,
+            0.07494849270855523,
+            0.0010595786939419718
+          ],
+          "support_margin_m": -0.00013120602344780796
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.002074583128369068,
+            "frozen": 0.014109258942757018,
+            "noise_trained": 0.002133804891108996
+          },
+          "lesson": "892471f53d2cd93654004d91d502cc3a291d40f8532400c793675220730b8775",
+          "observed_delta_m": [
+            0.01387786589455461,
+            0.05874207632271442,
+            -0.06073707706060583
+          ],
+          "support_margin_m": 0.0009741617744038339
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "0d4c4b4237d8ed73ec53f83b769385ed6cb6eabb96c068f3cb5c5314e904fc59",
+          "observed_delta_m": [
+            0.022306509214740894,
+            0.08368904439389208,
+            0.0003914577296306117
+          ],
+          "support_margin_m": -9.177905309437628e-06
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "ba89ea590fed5a21b2b494e6fb5e2510804fe8973acc8703c53c5aa3f8419471",
+          "observed_delta_m": [
+            0.01747895932851532,
+            0.059187780575152275,
+            0.06206193827877772
+          ],
+          "support_margin_m": -0.0009211225450140442
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.002090695701947968,
+            "frozen": 0.02070263037004836,
+            "noise_trained": 0.0020209733666112445
+          },
+          "lesson": "557821c44dab68b557eea73abe8260f9780b76018a34e8ed6d3628e1dbfa4386",
+          "observed_delta_m": [
+            0.07340523490887682,
+            0.044499643480872146,
+            0.000625806900040306
+          ],
+          "support_margin_m": 0.0007600193516924814
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0009615176497551102,
+            "frozen": 0.015090112342688478,
+            "noise_trained": 0.0013406485352749017
+          },
+          "lesson": "dd17d56e216b598f892d9aa811436060f524180ff67009ef08d5c40375f6ff51",
+          "observed_delta_m": [
+            -0.05914856401751132,
+            0.014941506081591898,
+            -0.0609205350956102
+          ],
+          "support_margin_m": 0.00038703814331589315
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "a566fa2e72672a2406ab00d2fdc1fdbe7db83f2fc2b92c5e3328b812f03f5c45",
+          "observed_delta_m": [
+            -0.08444257454293448,
+            0.022847447094009554,
+            0.0012293164949469966
+          ],
+          "support_margin_m": -0.0008849756063945696
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0012683094830007514,
+            "frozen": 0.016638600391280903,
+            "noise_trained": 0.0015945918436232895
+          },
+          "lesson": "f4fcd871b23a974d1598096e50531eb129d778dcd6d1f204249ecc03eae4a99b",
+          "observed_delta_m": [
+            -0.058926921042455574,
+            0.01644069787177522,
+            0.06013774991775477
+          ],
+          "support_margin_m": 0.0008166001829479491
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0017106892515037432,
+            "frozen": 0.0017106892515037428,
+            "noise_trained": 0.001817813977286208
+          },
+          "lesson": "527bafceb9018a59ba6259b53164225238e7242df0a59f88f9d582f13f462ad6",
+          "observed_delta_m": [
+            0.0016753357278228487,
+            -2.397508060121987e-06,
+            -0.08625656036999566
+          ],
+          "support_margin_m": 0.00032971173343147864
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0024205383566069942,
+            "frozen": 0.0024205383566069973,
+            "noise_trained": 0.0029273610323083854
+          },
+          "lesson": "7332d8c9a9d476a4921c15ffb699d0eacb762f524948e198220d7b1e59a1baf1",
+          "observed_delta_m": [
+            -0.0006591512345509339,
+            0.001982456897823657,
+            0.08538008782964408
+          ],
+          "support_margin_m": 0.0011968964578019659
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "f11c44f218203a35d35a4589937f93589377fbf10079b21b3b813e40a51e747f",
+          "observed_delta_m": [
+            0.060252771802378154,
+            -0.016117956113002575,
+            -0.06176070899951107
+          ],
+          "support_margin_m": -0.0011731407368423957
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0015475312767910428,
+            "frozen": 0.021560733594123044,
+            "noise_trained": 0.0015693691093506246
+          },
+          "lesson": "44df7c99e82d7e9c0e5e7c69a4d8982a7621cd38bff3aa46f9203dc6cedc745a",
+          "observed_delta_m": [
+            0.08269935788896109,
+            -0.02120395069280736,
+            0.00015124347105011237
+          ],
+          "support_margin_m": 0.0012279879941589356
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0027734483471597163,
+            "frozen": 0.017167000622245666,
+            "noise_trained": 0.002530856502966262
+          },
+          "lesson": "5812f7979ee8d9f011640975d91cc712a6648ff822d969a8e24f01ca80d8b43d",
+          "observed_delta_m": [
+            0.05977297962347969,
+            -0.016923690934781816,
+            0.05875721804464644
+          ],
+          "support_margin_m": 0.001094464267055062
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0029964390696386872,
+            "frozen": 0.02059760767851024,
+            "noise_trained": 0.0028994997179455848
+          },
+          "lesson": "6d62112a418bbac28fec58bbe090e73d177da4a11a66878420b9941c6a623086",
+          "observed_delta_m": [
+            -0.07228031567031154,
+            -0.04388582459965904,
+            -0.001113669783258377
+          ],
+          "support_margin_m": 0.002035112283591267
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0011365158711268517,
+            "frozen": 0.015162533480503487,
+            "noise_trained": 0.001615945861452269
+          },
+          "lesson": "587cf38fc48cddc805e53257a6278369c701382300f487e776e9605968ad318b",
+          "observed_delta_m": [
+            -0.015088637813211967,
+            -0.05982912056259148,
+            -0.060734630312402206
+          ],
+          "support_margin_m": 2.375557791919891e-05
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0010053650553562856,
+            "frozen": 0.023486022662050444,
+            "noise_trained": 0.0012341186693512636
+          },
+          "lesson": "4f76587b5e052d58f4fe177fa7547fbb0f05c29051eac4e4617a107717859b4e",
+          "observed_delta_m": [
+            -0.023218190384706135,
+            -0.08306937486915059,
+            0.00016011628845014972
+          ],
+          "support_margin_m": 0.00034924453928329713
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0009363848030544396,
+            "frozen": 0.015471340105040428,
+            "noise_trained": 0.000521485655797346
+          },
+          "lesson": "80cfa9b1166916f3cd10147f12977e30dc534c6ace76b45dc4035b55a1c92c41",
+          "observed_delta_m": [
+            -0.01537883113287915,
+            -0.059667126757940954,
+            0.060613824906055866
+          ],
+          "support_margin_m": 0.0001692699769150069
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0013580420949401723,
+            "frozen": 0.02250955693536532,
+            "noise_trained": 0.001551594143227409
+          },
+          "lesson": "22233ee840e2c0441f1796f1925128b51548667f66ee0faacf404b481c8d85ce",
+          "observed_delta_m": [
+            0.04260802661789398,
+            -0.07386851419592097,
+            0.0002888452139289256
+          ],
+          "support_margin_m": 0.0013260210232207137
+        }
+      ],
+      "seed": 2083
+    },
+    {
+      "rows": [
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "705888c97a898921a21d86faef6c9d85594b6ebfaef2c5b5c3ccf3c721bab03a",
+          "observed_delta_m": [
+            -0.04377126411000576,
+            0.07566277784086911,
+            0.00020581856791630283
+          ],
+          "support_margin_m": -0.0008092544416345715
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.00025905479214922647,
+            "frozen": 0.01592540693163282,
+            "noise_trained": 0.0003444227626367752
+          },
+          "lesson": "892471f53d2cd93654004d91d502cc3a291d40f8532400c793675220730b8775",
+          "observed_delta_m": [
+            0.015803600863777405,
+            0.059283425768035414,
+            -0.06101957024810361
+          ],
+          "support_margin_m": 7.123780926371337e-05
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0009450428518314729,
+            "frozen": 0.02304297939359128,
+            "noise_trained": 0.0005125876186019972
+          },
+          "lesson": "0d4c4b4237d8ed73ec53f83b769385ed6cb6eabb96c068f3cb5c5314e904fc59",
+          "observed_delta_m": [
+            0.022815165874151822,
+            0.0834810468110304,
+            0.0008386795436915985
+          ],
+          "support_margin_m": 5.590350613370043e-05
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0009340447132578825,
+            "frozen": 0.015242480603274164,
+            "noise_trained": 0.0011855344855477169
+          },
+          "lesson": "ba89ea590fed5a21b2b494e6fb5e2510804fe8973acc8703c53c5aa3f8419471",
+          "observed_delta_m": [
+            0.015061426812768562,
+            0.058939500782879156,
+            0.06078225412907324
+          ],
+          "support_margin_m": 0.000607228022579745
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0012090138029578884,
+            "frozen": 0.023468734468349232,
+            "noise_trained": 0.0013752863235051164
+          },
+          "lesson": "557821c44dab68b557eea73abe8260f9780b76018a34e8ed6d3628e1dbfa4386",
+          "observed_delta_m": [
+            0.07501233867320217,
+            0.04224563890578896,
+            -0.0005892408050398035
+          ],
+          "support_margin_m": 0.0005101936540815727
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0020789788898987038,
+            "frozen": 0.016474453496091848,
+            "noise_trained": 0.0021142603895955405
+          },
+          "lesson": "dd17d56e216b598f892d9aa811436060f524180ff67009ef08d5c40375f6ff51",
+          "observed_delta_m": [
+            -0.057074349195356505,
+            0.015939727214783615,
+            -0.06129224122627915
+          ],
+          "support_margin_m": 0.0013482438632793081
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "a566fa2e72672a2406ab00d2fdc1fdbe7db83f2fc2b92c5e3328b812f03f5c45",
+          "observed_delta_m": [
+            -0.08433992136889289,
+            0.021343375911833495,
+            0.0005511613615638196
+          ],
+          "support_margin_m": -0.00039783784298313973
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "f4fcd871b23a974d1598096e50531eb129d778dcd6d1f204249ecc03eae4a99b",
+          "observed_delta_m": [
+            -0.0595802785938456,
+            0.014890868340632692,
+            0.0615338828554733
+          ],
+          "support_margin_m": -0.0003340244060553166
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0017225375970192633,
+            "frozen": 0.001722537597019261,
+            "noise_trained": 0.0014276773158035906
+          },
+          "lesson": "527bafceb9018a59ba6259b53164225238e7242df0a59f88f9d582f13f462ad6",
+          "observed_delta_m": [
+            -0.0013554993110122242,
+            0.001062743040391002,
+            -0.08658424772716626
+          ],
+          "support_margin_m": 1.161892698331446e-06
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.002240036742373229,
+            "frozen": 0.0022400367423732327,
+            "noise_trained": 0.0028166327766311655
+          },
+          "lesson": "7332d8c9a9d476a4921c15ffb699d0eacb762f524948e198220d7b1e59a1baf1",
+          "observed_delta_m": [
+            0.00024816317432598765,
+            0.002163942152116806,
+            0.08607953559033708
+          ],
+          "support_margin_m": 0.0004954519475434266
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0007368472400615463,
+            "frozen": 0.016322127784105314,
+            "noise_trained": 0.001078134714036169
+          },
+          "lesson": "f11c44f218203a35d35a4589937f93589377fbf10079b21b3b813e40a51e747f",
+          "observed_delta_m": [
+            0.05921417087301225,
+            -0.01618306147190709,
+            -0.06058336769332821
+          ],
+          "support_margin_m": 0.00035548853406590364
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "44df7c99e82d7e9c0e5e7c69a4d8982a7621cd38bff3aa46f9203dc6cedc745a",
+          "observed_delta_m": [
+            0.0845501862954162,
+            -0.02323109172695598,
+            0.00038661428481112853
+          ],
+          "support_margin_m": -0.0010819342793942227
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "5812f7979ee8d9f011640975d91cc712a6648ff822d969a8e24f01ca80d8b43d",
+          "observed_delta_m": [
+            0.060052103687607716,
+            -0.016949302054360873,
+            0.06047116501510964
+          ],
+          "support_margin_m": -0.00028989770290915873
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "6d62112a418bbac28fec58bbe090e73d177da4a11a66878420b9941c6a623086",
+          "observed_delta_m": [
+            -0.07663887862340665,
+            -0.04344097760811129,
+            -0.0006364935853680391
+          ],
+          "support_margin_m": -0.001494232413105645
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0014543043713705292,
+            "frozen": 0.014846736623763662,
+            "noise_trained": 0.001279408714621724
+          },
+          "lesson": "587cf38fc48cddc805e53257a6278369c701382300f487e776e9605968ad318b",
+          "observed_delta_m": [
+            -0.014591256505851455,
+            -0.0585192941890101,
+            -0.061602720135880897
+          ],
+          "support_margin_m": 0.0003917076081989823
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0023517910018736403,
+            "frozen": 0.021200262860135877,
+            "noise_trained": 0.0022494429535919107
+          },
+          "lesson": "4f76587b5e052d58f4fe177fa7547fbb0f05c29051eac4e4617a107717859b4e",
+          "observed_delta_m": [
+            -0.020720671701625965,
+            -0.08217161410167013,
+            -0.0006868783750341665
+          ],
+          "support_margin_m": 0.001855905036723976
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "80cfa9b1166916f3cd10147f12977e30dc534c6ace76b45dc4035b55a1c92c41",
+          "observed_delta_m": [
+            -0.016994928547001728,
+            -0.05978994964975502,
+            0.06116860961207461
+          ],
+          "support_margin_m": -0.0006056271135538166
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "22233ee840e2c0441f1796f1925128b51548667f66ee0faacf404b481c8d85ce",
+          "observed_delta_m": [
+            0.043205228194876086,
+            -0.07624255900019965,
+            0.00025149341482469997
+          ],
+          "support_margin_m": -0.001031259009737065
+        }
+      ],
+      "seed": 2087
+    },
+    {
+      "rows": [
+        {
+          "error_m": {
+            "clean_trained": 0.0017858839502687062,
+            "frozen": 0.023400856173516688,
+            "noise_trained": 0.0018177477875818567
+          },
+          "lesson": "705888c97a898921a21d86faef6c9d85594b6ebfaef2c5b5c3ccf3c721bab03a",
+          "observed_delta_m": [
+            -0.041730792722109535,
+            0.07416303097784883,
+            0.00014988283784002707
+          ],
+          "support_margin_m": 0.0015047337680375306
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0022009766395072934,
+            "frozen": 0.017382511248056672,
+            "noise_trained": 0.0025898936524859357
+          },
+          "lesson": "892471f53d2cd93654004d91d502cc3a291d40f8532400c793675220730b8775",
+          "observed_delta_m": [
+            0.016913371447110387,
+            0.05722803186010438,
+            -0.06111160500266695
+          ],
+          "support_margin_m": 0.0011874478579118747
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "0d4c4b4237d8ed73ec53f83b769385ed6cb6eabb96c068f3cb5c5314e904fc59",
+          "observed_delta_m": [
+            0.021153612241492117,
+            0.08421555390581076,
+            0.0002403412123248508
+          ],
+          "support_margin_m": -0.0002294387215643623
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.001488876415977586,
+            "frozen": 0.014760148305559303,
+            "noise_trained": 0.0018060884901977994
+          },
+          "lesson": "ba89ea590fed5a21b2b494e6fb5e2510804fe8973acc8703c53c5aa3f8419471",
+          "observed_delta_m": [
+            0.014598091646835504,
+            0.05920989510255292,
+            0.06043253463714374
+          ],
+          "support_margin_m": 0.0007479703168897373
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.002757033253900169,
+            "frozen": 0.022888759053796105,
+            "noise_trained": 0.002983716774524745
+          },
+          "lesson": "557821c44dab68b557eea73abe8260f9780b76018a34e8ed6d3628e1dbfa4386",
+          "observed_delta_m": [
+            0.07365058972044834,
+            0.04212138822512546,
+            -0.002094803764401712
+          ],
+          "support_margin_m": 0.0017319982864264505
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0015443489504397621,
+            "frozen": 0.014668891956994527,
+            "noise_trained": 0.001967804487800138
+          },
+          "lesson": "dd17d56e216b598f892d9aa811436060f524180ff67009ef08d5c40375f6ff51",
+          "observed_delta_m": [
+            -0.05881727829077302,
+            0.01445637232194889,
+            -0.06181470229930835
+          ],
+          "support_margin_m": 6.05485675480022e-05
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "a566fa2e72672a2406ab00d2fdc1fdbe7db83f2fc2b92c5e3328b812f03f5c45",
+          "observed_delta_m": [
+            -0.08447400167529624,
+            0.021503041355868703,
+            0.0003619456918984302
+          ],
+          "support_margin_m": -0.0005660821371955421
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0017457908426340733,
+            "frozen": 0.015802070917467145,
+            "noise_trained": 0.0016384602392108118
+          },
+          "lesson": "f4fcd871b23a974d1598096e50531eb129d778dcd6d1f204249ecc03eae4a99b",
+          "observed_delta_m": [
+            -0.05757346035398722,
+            0.015361000366161604,
+            0.06180452267248086
+          ],
+          "support_margin_m": 0.0007511414838739794
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "527bafceb9018a59ba6259b53164225238e7242df0a59f88f9d582f13f462ad6",
+          "observed_delta_m": [
+            -7.203103838642009e-05,
+            0.00047673125694871273,
+            -0.0881612517588842
+          ],
+          "support_margin_m": -0.0015600297568193477
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0006737083736510673,
+            "frozen": 0.0006737083736510635,
+            "noise_trained": 0.0002010901856699806
+          },
+          "lesson": "7332d8c9a9d476a4921c15ffb699d0eacb762f524948e198220d7b1e59a1baf1",
+          "observed_delta_m": [
+            -0.00018426564663461827,
+            -0.0006472295167231987,
+            0.08657055449280439
+          ],
+          "support_margin_m": 2.937037140611498e-05
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "f11c44f218203a35d35a4589937f93589377fbf10079b21b3b813e40a51e747f",
+          "observed_delta_m": [
+            0.05920208943881547,
+            -0.016135511017167554,
+            -0.06171270000502841
+          ],
+          "support_margin_m": -0.00042446377324042994
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "44df7c99e82d7e9c0e5e7c69a4d8982a7621cd38bff3aa46f9203dc6cedc745a",
+          "observed_delta_m": [
+            0.08414219802977964,
+            -0.021080649286031945,
+            -0.0011374845037318835
+          ],
+          "support_margin_m": -0.0001476592443786784
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.001616435202935516,
+            "frozen": 0.014860028730663307,
+            "noise_trained": 0.0019929494680972146
+          },
+          "lesson": "5812f7979ee8d9f011640975d91cc712a6648ff822d969a8e24f01ca80d8b43d",
+          "observed_delta_m": [
+            0.05824808095995994,
+            -0.014552301389609936,
+            0.06157766248114037
+          ],
+          "support_margin_m": 0.0006001164132245357
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "6d62112a418bbac28fec58bbe090e73d177da4a11a66878420b9941c6a623086",
+          "observed_delta_m": [
+            -0.07496643226628906,
+            -0.04418700727357043,
+            5.1464440987170094e-05
+          ],
+          "support_margin_m": -0.00041734371202914455
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "587cf38fc48cddc805e53257a6278369c701382300f487e776e9605968ad318b",
+          "observed_delta_m": [
+            -0.018152891005136253,
+            -0.059492702975525016,
+            -0.06257109382752708
+          ],
+          "support_margin_m": -0.001624728319797028
+        },
+        {
+          "error_m": {
+            "clean_trained": null,
+            "frozen": null,
+            "noise_trained": null
+          },
+          "lesson": "4f76587b5e052d58f4fe177fa7547fbb0f05c29051eac4e4617a107717859b4e",
+          "observed_delta_m": [
+            -0.02242445167755263,
+            -0.0840253827734715,
+            -0.00016238393976417533
+          ],
+          "support_margin_m": -0.0003638172077583407
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0007658604163182217,
+            "frozen": 0.016253601401428383,
+            "noise_trained": 0.0004302863089229246
+          },
+          "lesson": "80cfa9b1166916f3cd10147f12977e30dc534c6ace76b45dc4035b55a1c92c41",
+          "observed_delta_m": [
+            -0.016134910107784818,
+            -0.059393782461363474,
+            0.06056949700634368
+          ],
+          "support_margin_m": 0.00025081377812891104
+        },
+        {
+          "error_m": {
+            "clean_trained": 0.0022200961093409573,
+            "frozen": 0.023588214822881256,
+            "noise_trained": 0.002263003463618176
+          },
+          "lesson": "22233ee840e2c0441f1796f1925128b51548667f66ee0faacf404b481c8d85ce",
+          "observed_delta_m": [
+            0.0413564739971853,
+            -0.07393185716545546,
+            -7.526879274890978e-05
+          ],
+          "support_margin_m": 0.001889595022941476
+        }
+      ],
+      "seed": 2089
+    }
+  ],
+  "models": {
+    "clean_trained": {
+      "body": {
+        "parent": "cae1e58fc2826edbb817dfc2c38fb9411270bf17514e6f309c063fd00965503d",
+        "rotation": [
+          [
+            0.9659258262890684,
+            -0.2588190451025208,
+            1.0248260525740207e-17
+          ],
+          [
+            0.25881904510252074,
+            0.9659258262890683,
+            -4.403565908460529e-17
+          ],
+          [
+            -8.415069951555798e-18,
+            1.7000247146279725e-16,
+            1.0
+          ]
+        ],
+        "training_noise_seed": null,
+        "training_noise_sigma_m": 0,
+        "training_pairs_sha256": "210ac0a0a5c818d448bb0d7cee6ccd5b9547a11b5385006db00dcef310682879",
+        "training_source": [
+          "embodiment-terminal-block-icosahedron-v1.json",
+          "71cf9424da4b1c3a5e2fb788ef7c1af694528f4b349080262d6f8f9ca6765f72"
+        ]
+      },
+      "sha256": "1787b4ed1c4468694182517d436154f783dfb7d9f7498c4a9d38fc99a407a918"
+    },
+    "noise_trained": {
+      "body": {
+        "parent": "cae1e58fc2826edbb817dfc2c38fb9411270bf17514e6f309c063fd00965503d",
+        "rotation": [
+          [
+            0.9659337741925625,
+            -0.2587827388351868,
+            -0.0018541723412440194
+          ],
+          [
+            0.2587893679148487,
+            0.9659112356397074,
+            0.006599084724907169
+          ],
+          [
+            8.323667830305759e-05,
+            -0.006854118902741806,
+            0.9999765067868956
+          ]
+        ],
+        "training_noise_seed": 1091,
+        "training_noise_sigma_m": 0.001,
+        "training_pairs_sha256": "cd8ae4a750699115eeb6940d4d19180814658656938994dd2ba11503127cb083",
+        "training_source": [
+          "embodiment-terminal-block-icosahedron-v1.json",
+          "71cf9424da4b1c3a5e2fb788ef7c1af694528f4b349080262d6f8f9ca6765f72"
+        ]
+      },
+      "sha256": "0587c586d0e78dbf3f06823260c5a53eeb820701e1a0f27303cb0c68e0d95840"
+    }
+  },
+  "parent": "cae1e58fc2826edbb817dfc2c38fb9411270bf17514e6f309c063fd00965503d",
+  "physical_outcome": null,
+  "plan": {
+    "clean_control": true,
+    "eval_frame": {
+      "name": "evaluation_jig",
+      "rotation": [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "translation_m": [
+        0.4,
+        -0.1,
+        0.2
+      ]
+    },
+    "eval_seeds": [
+      2081,
+      2083,
+      2087,
+      2089
+    ],
+    "evaluation": [
+      "embodiment-cap-plunger-curriculum-v1.json",
+      "caa63c9eca17fb06b9a3f25fcf5ce305f64eb312cfdfba0dc5abb30015574b62"
+    ],
+    "minimum_separation_m": 0.004,
+    "noise": "PCG64 iid Gaussian added once to local XYZ displacement",
+    "sigma_per_axis_m": 0.001,
+    "train": [
+      "embodiment-terminal-block-icosahedron-v1.json",
+      "71cf9424da4b1c3a5e2fb788ef7c1af694528f4b349080262d6f8f9ca6765f72"
+    ],
+    "train_frame": {
+      "name": "training_jig",
+      "rotation": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "translation_m": [
+        0.2,
+        -0.1,
+        0.05
+      ]
+    },
+    "train_seed": 1091,
+    "yaw_deg": 15
+  },
+  "plan_sha256": "1f483388419621e560127234ed7d8ad7999398f3a7354c6ad142378f38db4927",
+  "schema": "daedalus.frame_mount_noise.v1",
+  "scope": "Independent noise draws over the same 18 previously reused synthetic lessons. Exact shared teacher labels. Known tool position. Sensor error and rigid mount are illustrative.",
+  "summary": {
+    "clean_control": {
+      "clean_trained": {
+        "abstained": 0,
+        "issued": 18,
+        "max_issued_error_m": 3.1294030022510134e-17,
+        "mean_issued_error_m": 1.5291238525666608e-17,
+        "total": 18
+      },
+      "frozen": {
+        "abstained": 0,
+        "issued": 18,
+        "max_issued_error_m": 0.022607799664363094,
+        "mean_issued_error_m": 0.017152856939884966,
+        "total": 18
+      },
+      "noise_trained": {
+        "abstained": 0,
+        "issued": 18,
+        "max_issued_error_m": 0.0005936313642021416,
+        "mean_issued_error_m": 0.00046322533065845363,
+        "total": 18
+      }
+    },
+    "noisy_evaluation": {
+      "clean_trained": {
+        "abstained": 34,
+        "issued": 38,
+        "max_issued_error_m": 0.0029964390696386872,
+        "mean_issued_error_m": 0.0016384401275058814,
+        "total": 72
+      },
+      "frozen": {
+        "abstained": 34,
+        "issued": 38,
+        "max_issued_error_m": 0.023588214822881256,
+        "mean_issued_error_m": 0.015572553390566056,
+        "total": 72
+      },
+      "noise_trained": {
+        "abstained": 34,
+        "issued": 38,
+        "max_issued_error_m": 0.002983716774524745,
+        "mean_issued_error_m": 0.0016941349363098293,
+        "total": 72
+      }
+    }
+  }
+}
