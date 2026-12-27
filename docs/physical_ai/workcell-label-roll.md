@@ -16,3 +16,19 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.prepare_workcell_label_roll --verify-di
 OPENBLAS_NUM_THREADS=1 python -m scripts.screen_workcell_label_roll_camera
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_workcell_label_roll.py
 ```
+
+## Local return review
+
+The [return reviewer](../../scripts/review_workcell_label_roll.py) compares a supplied GLB with the pinned source at the fixed mid-plane axis. It records the conservative bore-minus-arbor radius bound and per-node connectivity. A nonpositive bound loses the positive-clearance guarantee and does not prove interference. Missing or unidentifiable sections remain unresolved.
+
+Optional camera review compares the same 16 source lip rays in both views, including lost and gained visibility and target depth change. The [synthetic controls](workcell-label-roll-return-controls-v1.json) preserve a 19.149 µm source bound. Shifting the spool by 30 µm gives a −10.811 µm bound without changing sampled camera visibility. Removing the arbor exposes 16 overhead and 7 oblique samples while leaving the fit unresolved.
+
+A declared WEB receipt must bind the exact input, output, build, settings and credit record. APP additionally requires a declared closed cloud session, matching receipt hash and reviewed plan. These checks do not authenticate a service or authorize spending. Keep real receipts private and manually verify their provenance before reporting any finding.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_workcell_label_roll --controls
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_workcell_label_roll --candidate RETURN.glb --camera
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_workcell_label_roll --candidate RETURN.glb --web-receipt PRIVATE_WEB.json --camera
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_workcell_label_roll --candidate RETURN.glb --app-receipt PRIVATE_APP.json --app-bundle PRIVATE_BUNDLE.json --cloud-receipt PRIVATE_CLOUD.json --plan-as-of 2026-12-28T12:00:00+09:00 --camera
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_workcell_label_roll.py
+```

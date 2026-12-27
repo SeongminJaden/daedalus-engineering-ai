@@ -1,0 +1,88 @@
+{
+  "schema": "daedalus.workcell_label_roll_controls.v1",
+  "source_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+  "synthetic": true,
+  "cases": {
+    "identity": {
+      "candidate_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+      "status": "measured",
+      "margin_um": 19.14870763831955,
+      "lost_positive_bound": false,
+      "missing": [],
+      "camera": {
+        "overhead": {
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "unresolved": 0
+        },
+        "oblique": {
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "unresolved": 0
+        }
+      }
+    },
+    "shifted": {
+      "candidate_sha256": "a64a99ba1a5535f825a8061f85a9f1b1f46a438467a4c06376ac5bf63d814a00",
+      "status": "measured",
+      "margin_um": -10.811143283101856,
+      "lost_positive_bound": true,
+      "missing": [],
+      "camera": {
+        "overhead": {
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "unresolved": 0
+        },
+        "oblique": {
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "unresolved": 0
+        }
+      }
+    },
+    "missing": {
+      "candidate_sha256": "bdba5206e261942de23341e9082dfbbb83662bb7b7be505eff75645158beccfc",
+      "status": "unresolved",
+      "margin_um": null,
+      "lost_positive_bound": null,
+      "missing": [
+        "label-roll-spool"
+      ],
+      "camera": {
+        "overhead": {
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "unresolved": 16
+        },
+        "oblique": {
+          "lost_visible": 0,
+          "gained_visible": 0,
+          "unresolved": 16
+        }
+      }
+    },
+    "no_arbor": {
+      "candidate_sha256": "dfb4834a251429d9ef618334b559973669ad2237583df3c40a800c90cd288ca9",
+      "status": "unresolved",
+      "margin_um": null,
+      "lost_positive_bound": null,
+      "missing": [
+        "label-roll-arbor"
+      ],
+      "camera": {
+        "overhead": {
+          "lost_visible": 0,
+          "gained_visible": 16,
+          "unresolved": 0
+        },
+        "oblique": {
+          "lost_visible": 0,
+          "gained_visible": 7,
+          "unresolved": 0
+        }
+      }
+    }
+  },
+  "service_provenance_verified": false
+}

@@ -24455,3 +24455,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Workcell fixture](workcell-label-roll.md) preserves the high-detail base and adds a synthetic spool, arbor and jaws. The exported centered clearance screen gives 19.149 µm. The oblique view sees 9/16 lip samples and overhead 0/16.
 - The local APP payload is hypothetical. No cloud device, entitlement or service result was verified. Both guides reviewed, WEB session expired and refreshed organizer search found no match. No upload, debit, cloud action or APP run occurred.
 - Six focused tests pass. Dynamic replay is byte-identical, and the local packet verifies.
+
+## 2026-12-28 KST — Label-roll retiming and return review
+
+- [Retiming](frame-label-roll-retime.md) passes all nine modeled gates at 1.50 s. The original deadline is missed at 32.050 mm error. No intermediate schedule was evaluated.
+- [Workcell return review](workcell-label-roll.md#local-return-review) binds declared WEB and APP evidence. A synthetic 30 µm shift loses the positive clearance bound while preserving sampled visibility. Removing the arbor changes visibility.
+- Five focused tests pass and the retiming replay is byte-identical. Both guides reviewed. WEB session expired and refreshed organizer search found no match. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

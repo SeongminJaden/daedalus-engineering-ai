@@ -2501,3 +2501,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 The [paired motion reviewer](paired-workcell-motion.md) compares declared WEB and APP returns only under matching source, build and settings. Its synthetic controls do not constitute a service report.
 
 [Label-roll workcell](workcell-label-roll.md) is a new source-only candidate with a tight arbor clearance and two camera views. No service result or live quote is available.
+
+The [label-roll return reviewer](workcell-label-roll.md#local-return-review) compares fixed-axis clearance bounds, connectivity and sampled camera visibility. Synthetic controls only.

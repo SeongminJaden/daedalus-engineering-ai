@@ -6899,3 +6899,5 @@ commissioning of the changed sections remains unassessed.
 [Midpoint admission](frame-pan-midpoint.md) blocks an overlapping waypoint. [Diagonal curriculum](frame-diagonal-cube-transfer.md) adds eight synthetic cube lessons and passes one static label-roll endpoint.
 
 [Label-roll replay](frame-label-roll-replay.md) fails tracking, torque and stress reserve despite passing static checks.
+
+[Label-roll retiming](frame-label-roll-retime.md) passes the modeled gates at 1.50 s, after missing the original deadline.

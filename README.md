@@ -3656,3 +3656,5 @@ intervals do not bound the changed-plant simulations.
 [Diagonal curriculum](docs/physical_ai/frame-diagonal-cube-transfer.md) extends synthetic policy support for a static label-roll endpoint.
 
 [Label-roll replay](docs/physical_ai/frame-label-roll-replay.md) tests the selected command dynamically. The [workcell fixture](docs/physical_ai/workcell-label-roll.md) provides a separate synthetic mesh for beta preflight.
+
+[Label-roll retiming](docs/physical_ai/frame-label-roll-retime.md) passes the synthetic gates at 1.50 s. [Workcell return review](docs/physical_ai/workcell-label-roll.md#local-return-review) supports declared WEB and APP evidence.

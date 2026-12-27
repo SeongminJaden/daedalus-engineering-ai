@@ -2790,3 +2790,5 @@ No account, application, terms acceptance or cloud resource was created.
 [Pin tolerance review](workcell-pin-tolerance.md#bound-review-and-local-drafts) requires both declared closed APP sessions. No APP return evaluated.
 
 The [label-roll workcell](workcell-label-roll.md) includes a local input-limit and hypothetical payload screen. It does not verify APP entitlement, GPU suitability, runtime VRAM or cloud cost.
+
+The [label-roll return reviewer](workcell-label-roll.md#local-return-review) can bind a declared APP return to a closed cloud session. No APP result or cloud action has been verified.
