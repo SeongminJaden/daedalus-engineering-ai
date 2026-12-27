@@ -10,7 +10,7 @@ from scripts.review_app_planned_receipt import review as planned_review
 from scripts.review_app_workcell_pair import review as pair_review
 
 
-def review(bundle, receipts, clouds, outputs, settings_bytes, build, as_of, support_accel_xz=None, **options):
+def review(bundle, receipts, clouds, outputs, settings_bytes, build, as_of, support_accel_xz=None, support_direction_xz=None, **options):
     result = dict(schema="daedalus.app_bound_workcell_pair.v1", status="review_required",
                   blockers=[], comparison=None, spending_authorized=False,
                   evidence_authenticity_verified=False)
@@ -53,9 +53,9 @@ def review(bundle, receipts, clouds, outputs, settings_bytes, build, as_of, supp
     if blockers:
         return result
     result["comparison"] = pair_review(receipts, outputs, **options)
-    if support_accel_xz is not None:
+    if support_accel_xz is not None or support_direction_xz is not None:
         from scripts.screen_workcell_bushing_support import SOURCE, compare as support_compare
-        result["bushing_support"] = support_compare(outputs[SOURCE], accel_xz=support_accel_xz)
+        result["bushing_support"] = support_compare(outputs[SOURCE], accel_xz=support_accel_xz, direction_xz=support_direction_xz)
     result["status"] = "declared_bound"
     return result
 
@@ -70,11 +70,13 @@ if __name__ == "__main__":
     p.add_argument("--build", required=True)
     p.add_argument("--plan-as-of", required=True)
     p.add_argument("--support-accel-xz", type=float, nargs=2, metavar=("AX", "AZ"))
+    p.add_argument("--support-direction-xz", type=float, nargs=2, metavar=("DX", "DZ"))
     args = p.parse_args()
     def files(path):
         return {k: (path.parent / v).read_bytes() for k, v in json.loads(path.read_bytes()).items()}
     result = review(json.loads(args.bundle.read_bytes()), json.loads(args.receipts.read_bytes()),
                     files(args.cloud_files), files(args.outputs), args.settings.read_bytes(),
                     args.build, args.plan_as_of, support_accel_xz=args.support_accel_xz,
+                    support_direction_xz=args.support_direction_xz,
                     include_camera=True, include_topology=True)
     print(json.dumps(result, indent=2, allow_nan=False))

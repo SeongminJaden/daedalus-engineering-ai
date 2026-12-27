@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from scripts.screen_workcell_bushing_support import acceleration_controls, clipped_area, controls, inspect, shifted, source_bytes, SOURCE
+from scripts.screen_workcell_bushing_support import acceleration_controls, acceleration_direction, acceleration_interval, clipped_area, controls, envelope_controls, inspect, shifted, source_bytes, SOURCE
 
 
 def test_rectangle_clipping():
@@ -46,3 +46,21 @@ def test_acceleration_load_line_and_tip_control():
     assert inspect(shifted([0, .0005, 0]), .01, [4, 0])["projected_load_margin_mm"] is None
     with pytest.raises(ValueError):
         inspect(source_bytes(SOURCE), .01, [float("nan"), 0])
+
+
+def test_directional_acceleration_envelope():
+    # Unit square with COM 1 m above the plane.
+    faces = np.array([[1., 0., -1.], [-1., 0., 0.], [0., 1., -1.], [0., -1., 0.]])
+    interval = acceleration_interval(faces, np.array([.5, .5]), 1., acceleration_direction([3, 0]))
+    assert interval["min_m_s2"] == 0
+    assert interval["max_m_s2"] == pytest.approx(9.80665/2)
+    recovery = acceleration_interval(faces, np.array([2., .5]), 1., acceleration_direction([1, 0]))
+    assert recovery["min_m_s2"] == pytest.approx(9.80665)
+    assert recovery["max_m_s2"] == pytest.approx(2*9.80665)
+    assert acceleration_interval(faces, np.array([2., .5]), 1., acceleration_direction([-1, 0])) is None
+    with pytest.raises(ValueError):
+        acceleration_direction([0, 0])
+    cases = envelope_controls()["cases"]
+    edge = cases["edge_positive"]["candidate"]["acceleration_interval_m_s2"]
+    assert edge["min_m_s2"] == 0 < edge["max_m_s2"]
+    assert cases["overhang_positive"]["candidate"]["acceleration_interval_m_s2"] is None

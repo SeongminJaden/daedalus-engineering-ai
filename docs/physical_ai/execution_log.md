@@ -24180,3 +24180,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Mount feasibility](grating-spring-mount.md) maps the selected spring to the shoulder frame. The straight conservative envelope overlaps upper-arm stock at all 18 sampled poses. Attachment interfaces remain unmodeled.
 - The [WEB high-detail reviewer](../../scripts/review_web_high_detail_receipt.py) can include the support acceleration screen after declared receipt binding. Local identity and invalid-input controls passed.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Axial spring stand-off and directional support
+
+- [Stand-off](grating-spring-standoff.md) clears modeled stock at 18 sampled poses with 34.3 mm axial translation. Attachment reach and added transverse moment remain design constraints.
+- [Directional support](workcell-bushing-support.md#directional-acceleration-envelope) derives quasi-static acceleration intervals for the synthetic bushing. Bound WEB and APP reviewers accept the screen.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

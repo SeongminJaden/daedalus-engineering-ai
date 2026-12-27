@@ -60,3 +60,20 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_comp
 ```
 
 For a declared completed WEB 002 receipt, use `scripts.review_web_high_detail_receipt RECEIPT.json RETURNED.glb --support-accel-xz 4 0`. The reviewer checks the declared receipt and hashes before the local support screen.
+
+## Directional acceleration envelope
+
+The [envelope controls](workcell-bushing-accel-envelope-controls-v1.json)
+intersect contact-hull halfspaces for nonnegative acceleration in a specified
+horizontal direction. The identity control admits up to 14.820 m/s² along
++X. The 40 mm shifted control admits 5.700 m/s² along +X and 14.820 m/s²
+along −X. The overhang has no admissible interval along +X.
+
+These are quasi-static tipping bounds with unlimited friction assumed.
+Sliding, fastening, transient response and actual service returns remain
+unverified. An empty interval also covers missing contact.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_bushing_support --envelope-controls
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_web_high_detail_receipt RECEIPT.json RETURNED.glb --support-direction-xz 1 0
+```
