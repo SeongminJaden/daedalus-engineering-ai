@@ -3853,3 +3853,6 @@ sample constraints and limiting witnesses. Changed-load execution is unassessed.
 
 [Changed-load commissioning](ak70-loaded-task-pair.md) records a new 110 g
 release and independent task outcomes. The withheld encoder has null dynamic labels.
+
+[The loaded posture screen](ak70-encoder-postures.md) preserves four static
+IK outcomes and a null selection. No connection or dynamics were assessed.

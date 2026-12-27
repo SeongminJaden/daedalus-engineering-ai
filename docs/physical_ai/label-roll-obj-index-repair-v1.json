@@ -1,0 +1,77 @@
+{
+  "schema": "daedalus.label_roll_obj_index_repair.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "original_obj_sha256": "f8006364eeb7dada889f0202126dbba3e462ce3dbd78d8fee768ff93838981b0",
+  "corrected_obj_sha256": "59c9c6cbba52903436ddf8ff0c76d1310a880829f0e6af7e5f5d4b49a4124dd4",
+  "offsets": {
+    "label-roll-spool": [
+      16,
+      0,
+      15360
+    ],
+    "tag17": [
+      265698,
+      15360,
+      4
+    ]
+  },
+  "original": {
+    "total_uv": 15364,
+    "textured_objects": [
+      {
+        "name": "label-roll-spool",
+        "uv_start": 0,
+        "uv_count": 15360,
+        "textured_corners": 15360,
+        "invalid_corners": 12,
+        "outside_object_corners": 16
+      },
+      {
+        "name": "tag17",
+        "uv_start": 15360,
+        "uv_count": 4,
+        "textured_corners": 6,
+        "invalid_corners": 6,
+        "outside_object_corners": 6
+      }
+    ]
+  },
+  "corrected": {
+    "total_uv": 15364,
+    "textured_objects": [
+      {
+        "name": "label-roll-spool",
+        "uv_start": 0,
+        "uv_count": 15360,
+        "textured_corners": 15360,
+        "invalid_corners": 0,
+        "outside_object_corners": 0
+      },
+      {
+        "name": "tag17",
+        "uv_start": 15360,
+        "uv_count": 4,
+        "textured_corners": 6,
+        "invalid_corners": 0,
+        "outside_object_corners": 0
+      }
+    ]
+  },
+  "source_corner_checks": {
+    "label-roll-spool": {
+      "triangles": 5120,
+      "max_position_error_m": 8.234429566029051e-09,
+      "invalid_uv_corners": 0,
+      "valid_uv_corners": 15360,
+      "max_valid_uv_error": 4.901161199111215e-09
+    },
+    "tag17": {
+      "triangles": 2,
+      "max_position_error_m": 6.1091648467805625e-09,
+      "invalid_uv_corners": 0,
+      "valid_uv_corners": 6,
+      "max_valid_uv_error": 0.0
+    }
+  },
+  "scope": "Local diagnostic rewrite of two pinned identity-transform objects. No service output or rendered appearance was evaluated."
+}

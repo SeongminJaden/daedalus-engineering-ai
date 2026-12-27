@@ -2896,3 +2896,6 @@ checks the source format baseline. It is not an APP result.
 
 The [local texture-index control](workcell-label-roll-texture-motion.md#local-obj-texture-index-control)
 is a format baseline only. No APP conversion was run.
+
+The [local index repair](workcell-label-roll-texture-motion.md#local-obj-index-repair)
+provides a two-object UV reference for a future authorized APP comparison.

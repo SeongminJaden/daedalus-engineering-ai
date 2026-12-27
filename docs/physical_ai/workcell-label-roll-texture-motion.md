@@ -360,3 +360,21 @@ The correction is a diagnostic control and was not applied to a service asset.
 The earlier geometry and winding checks do not detect this error. Rendering,
 mipmaps, PBR equivalence and GRENETA conversion remain unmeasured.
 Reproduce with `.venv/bin/python -m scripts.check_label_roll_obj_texture`.
+
+## Local OBJ index repair
+
+The [full index audit](label-roll-obj-index-audit-v1.json) finds 12 invalid
+spool corners and six invalid tag corners in the local export. Four further
+spool corners reference another object's UV table. Cross-object references
+are legal in OBJ, so the source-corner comparison is needed to identify the
+incorrect mapping.
+
+The [bounded repair control](label-roll-obj-index-repair-v1.json) rewrites
+texture indices for the two pinned identity-transform objects using their
+separate vertex and UV offsets. All indices become valid, and source-corner
+UV error is at most 4.91 × 10⁻⁹ for the spool and zero for the tag. The
+corrected OBJ digest is recorded. The rewrite requires the observed exporter
+index pattern and fails on unexpected references. It is a local diagnostic,
+with no claim about GRENETA output or rendered appearance.
+
+Reproduce with `.venv/bin/python -m scripts.check_label_roll_obj_index_repair`.

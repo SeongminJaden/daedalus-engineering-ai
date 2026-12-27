@@ -3776,3 +3776,7 @@ Changed-load dynamics remain unassessed.
 [Changed-load commissioning](docs/physical_ai/ak70-loaded-task-pair.md)
 releases the AK70 at 110 g, then passes the drain task and withholds the
 encoder task at its holding-torque gate. This is synthetic simulation evidence.
+
+[Loaded encoder posture screening](docs/physical_ai/ak70-encoder-postures.md)
+tests four IK seeds at 110 g. None meets the holding-torque cap, and no
+dynamic result is inferred.

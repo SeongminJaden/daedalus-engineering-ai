@@ -2596,3 +2596,6 @@ matches oriented rest triangles. No service conversion was evaluated.
 
 The [local texture-index control](workcell-label-roll-texture-motion.md#local-obj-texture-index-control)
 finds invalid UV references in a local OBJ export. This is not a GRENETA issue receipt.
+
+The [local index repair](workcell-label-roll-texture-motion.md#local-obj-index-repair)
+checks both textured objects. It is a local exporter control, not a service issue.

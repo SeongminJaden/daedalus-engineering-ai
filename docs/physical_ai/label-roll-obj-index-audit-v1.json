@@ -1,0 +1,27 @@
+{
+  "schema": "daedalus.obj_texture_index_audit.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "obj_sha256": "f8006364eeb7dada889f0202126dbba3e462ce3dbd78d8fee768ff93838981b0",
+  "audit": {
+    "total_uv": 15364,
+    "textured_objects": [
+      {
+        "name": "label-roll-spool",
+        "uv_start": 0,
+        "uv_count": 15360,
+        "textured_corners": 15360,
+        "invalid_corners": 12,
+        "outside_object_corners": 16
+      },
+      {
+        "name": "tag17",
+        "uv_start": 15360,
+        "uv_count": 4,
+        "textured_corners": 6,
+        "invalid_corners": 6,
+        "outside_object_corners": 6
+      }
+    ]
+  },
+  "scope": "Local exporter output. Positive indices are checked against the complete OBJ texture table. Object-local ranges are diagnostic because OBJ permits shared texture coordinates. No service output was evaluated."
+}

@@ -24709,3 +24709,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [110 g commissioning](ak70-loaded-task-pair.md) releases AK70 after movement and hold. Encoder is withheld at 3.748755 N·m static holding demand. Drain passes nine gates with 0.741 mm final error. Trace hashes and handoffs verified.
 - [Local OBJ texture control](workcell-label-roll-texture-motion.md#local-obj-texture-index-control) finds 12 invalid spool UV corners. A 16-index correction recovers source UVs; the diffuse image is unchanged. This is a local exporter observation.
 - Four focused tests pass. Official WEB and APP guides reviewed. WEB displays an expired session and APP approval is unverified. Organizer mail search returned no match. No service upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Loaded posture screening and local index repair
+
+- [Four loaded encoder postures](ak70-encoder-postures.md) reach the target but fail holding torque. The best is 3.733030 N·m against 3.700 N·m. Selection abstains; dynamics remain unassessed.
+- [Local OBJ index repair](workcell-label-roll-texture-motion.md#local-obj-index-repair) corrects both textured objects. The original has 18 out-of-range UV corners; corrected source-corner error is at most 4.91 × 10⁻⁹.
+- Seven focused tests pass. Official guides reviewed; organizer mail search returned no match. WEB session remains expired and APP approval unverified. No service upload, debit, cloud action or APP run occurred.
