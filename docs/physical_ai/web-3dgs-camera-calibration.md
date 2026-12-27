@@ -17,3 +17,18 @@ camera-file compatibility and service results remain unverified.
 
 Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_3dgs_camera_calibration`.
+
+## Local calibration observability
+
+The [linearized screen](../../scripts/screen_3dgs_camera_observability.py)
+uses known synthetic center correspondences to assess six camera pose
+parameters and a shared focal scale. It reports singular values after
+scaling translations by 1 mm, rotations by 1 mrad and log focal length by
+0.01. Values are normalized by the square root of the point count.
+
+Both views have numerical rank seven on the plate, guard and full fixture.
+The guard-only condition numbers are 543 and 438, compared with 105 and 88
+for the plate. The smaller guard provides weaker conditioning under these
+scales. The [spectrum record](web-3dgs-camera-observability-v1.json) assumes
+exact correspondences and excludes occlusion, detection noise and lens
+distortion. It does not establish real camera calibration accuracy.

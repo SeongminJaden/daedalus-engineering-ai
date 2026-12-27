@@ -14,3 +14,13 @@ the supported format before treating this as a service test.
 Host approval, APP history, cloud authorization and live billing remain
 unverified. No APP run or cloud resource was used. Reproduce locally with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plan_app_3dgs_camera_trial`.
+
+The [local observability control](web-3dgs-camera-calibration.md#local-calibration-observability)
+shows how fixture choice changes the conditioning of synthetic camera
+correspondences. It supplies no capture calibration or APP conversion result.
+
+The optional `--observability` screen adds pose and focal conditioning
+for the same synthetic source. Its [record](app-3dgs-camera-observability-plan-v1.json)
+can identify weak geometric controls before a proposed trial. It assumes
+known correspondences and does not verify real camera accuracy or vendor
+compatibility. All authorization blockers remain in force.

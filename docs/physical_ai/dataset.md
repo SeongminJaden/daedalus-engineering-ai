@@ -3603,3 +3603,7 @@ commissioning of the changed sections remains unassessed.
 [Complete discrete wall selection](upper-wall-yaw-relay.md) records all 12 simulated cells and their limiting margins.
 
 [Bobbin-rack admission](bobbin-rack-transfer.md) records a rejected target family with no policy or dynamics outcome.
+
+[Flange-circle transfer](flange-circle-transfer.md) records two policy abstentions with no dynamic outcomes.
+
+[Combined lesson adapter](combined-lesson-adapter.md) records 16/24 issued commands, matching the existing shell fallback. No dynamics were evaluated.

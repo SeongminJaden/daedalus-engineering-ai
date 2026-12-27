@@ -3506,3 +3506,7 @@ intervals do not bound the changed-plant simulations.
 [Complete discrete wall selection](docs/physical_ai/upper-wall-yaw-relay.md) records all 12 sampled cases and their bottlenecks. [APP input planning](docs/physical_ai/app-bushing-isolation.md) remains local.
 
 [Bobbin-rack admission](docs/physical_ai/bobbin-rack-transfer.md) preserves an excluded target family. [3DGS camera controls](docs/physical_ai/web-3dgs-camera-calibration.md) measure synthetic projection sensitivity.
+
+[Flange-circle transfer](docs/physical_ai/flange-circle-transfer.md) records a paired policy abstention on a new registered target.
+
+[Combined lesson adapter](docs/physical_ai/combined-lesson-adapter.md) compares frozen and adapted commands on 24 synthetic translations.

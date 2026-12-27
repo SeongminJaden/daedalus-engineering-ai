@@ -21,3 +21,5 @@ not test independent reset generalization.
 [Execution report](embodiment-bobbin-rack-transfer-v1.json).
 Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m projects.manipulator.embodiment_bobbin_rack_transfer`.
+
+[Flange-circle transfer](flange-circle-transfer.md) records two policy abstentions with no dynamic outcomes.

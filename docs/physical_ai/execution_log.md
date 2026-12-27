@@ -24018,3 +24018,16 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [3DGS camera control](web-3dgs-camera-calibration.md) measures synthetic pinhole sensitivity to a 5 mm camera translation. It does not establish service rendering.
 - [APP camera plan](app-3dgs-camera-plan.md) records source and local rig hashes. Capture provenance, vendor format and host approval remain unverified.
 - Official guidance and organizer search reviewed. WEB session expired with no actionable reply. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Flange transfer and camera observability
+
+- [Flange-circle transfer](flange-circle-transfer.md) admits five of twelve datums. Both frozen policies abstain on the first selected datum. No dynamic task runs.
+- [Camera observability](web-3dgs-camera-calibration.md#local-calibration-observability) compares pose and focal conditioning on synthetic plate and guard correspondences.
+- Official notice index and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Combined command adapter
+
+- [Flange transfer](flange-circle-transfer.md) admits five of twelve datums. Both design requests abstain at the first selected datum, with no dynamics run.
+- [Combined lesson adapter](combined-lesson-adapter.md) fits 30 synthetic training observations and issues 16/24 separate command requests, matching the shell fallback and exceeding the frozen policy's 8/24. No physical outcomes are measured.
+- [Camera observability](web-3dgs-camera-calibration.md#local-calibration-observability) checks the linearized pose and focal spectrum on synthetic correspondences.
+- Official notice index and organizer search reviewed. WEB session expired with no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
