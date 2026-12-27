@@ -93,3 +93,7 @@ The bound reviewer can draft a [directional support capability finding](workcell
 APP remains unverified. The WEB-only [seating case](web-bushing-seat-case.md) does not authorize an APP run or establish APP history.
 
 The [grating tube reviewer](app-grating-tube.md) binds declared cloud closure and output identity before measuring wall and volume. No APP output was evaluated.
+
+The grating tube reviewer can draft a wall-loss finding from a bound return.
+Open or unbound returns are excluded from this draft. The local synthetic
+controls do not establish an APP defect.

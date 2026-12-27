@@ -3568,3 +3568,5 @@ intervals do not bound the changed-plant simulations.
 [Rectangular anchor](docs/physical_ai/grating-rectangular-anchor.md) passes the ideal deflection screen with a 4 × 4.5 mm section. Root and installed behavior remain unqualified.
 
 [Closed-loop grating transfer](docs/physical_ai/grating-spring-feedback.md) passes both modeled starts with a 0.000264 N·m torque margin. Installed hardware remains unqualified.
+
+[Spring-rate mismatch](docs/physical_ai/grating-spring-mismatch.md) retains both failed torque gates under an illustrative 5% weaker plant. Tracking passes in both simulated starts; hardware remains unqualified.

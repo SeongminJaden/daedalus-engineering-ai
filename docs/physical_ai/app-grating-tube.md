@@ -19,6 +19,7 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_g
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_grating_tube --output NEW_FOREARM.glb
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_grating_tube --measure RETURNED.glb
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_grating_tube --review BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of YYYY-MM-DDTHH:MM:SS+09:00
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_app_grating_tube --review BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of YYYY-MM-DDTHH:MM:SS+09:00 --draft-issue
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_audit_app_grating_tube.py
 ```
 
@@ -26,3 +27,9 @@ The review requires declared closed cloud-session evidence and matching input
 and output hashes. It does not authenticate service execution. Host approval,
 eligible cloud hardware, current pricing and explicit user authorization are
 required before any APP launch.
+
+The optional draft identifies the thinnest measured wall only when a bound
+return remains closed, consistently wound, connected and in the source frame.
+An open surface or an unbound return produces no wall-loss draft. The draft
+retains the declared cloud run and settings hashes. It is local evidence for
+review, and does not establish a service defect or submit a report.

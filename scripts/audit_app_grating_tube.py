@@ -175,8 +175,36 @@ def review(bundle, receipt, cloud_bytes, supplied, plan_as_of):
         result["blockers"].append("invalid_or_mismatched_evidence")
         return result
     result.update(status="declared_bound", run_id=receipt["run_id"], build=receipt["build"],
-                  source_sha256=source_hash, output_sha256=digest(supplied), measurement=measure(supplied))
+                  source_sha256=source_hash, output_sha256=digest(supplied),
+                  cloud_run_id=receipt["cloud_run_id"], cloud_receipt_sha256=receipt["cloud_receipt_sha256"],
+                  settings_sha256=receipt["settings_sha256"], preset=receipt["preset"], measurement=measure(supplied))
     return result
+
+
+def draft_issue(checked):
+    """Draft at most one directional wall-loss finding from a bound review."""
+    if checked.get("schema") != "daedalus.app_grating_tube_review.v1" or checked.get("status") != "declared_bound":
+        return None
+    m = checked["measurement"]
+    if (not m["watertight"] or not m["winding_consistent"] or m["connected_components"] != 1
+            or m["max_bounds_error_m"] > 1e-6 or any(s["wall_mm"] is None for s in m["slices"])):
+        return None
+    expected = dimensions()[3]*1000
+    losses = [(s["x_m"], i, value) for s in m["slices"] for i, value in enumerate(s["wall_mm"])
+              if value < expected-WALL_TOL_MM]
+    if not losses:
+        return None
+    x, side, measured = min(losses, key=lambda v: v[2])
+    return dict(schema="daedalus.app_grating_tube_issue_draft.v1", mechanism="wall_thickness_loss",
+                run_id=checked["run_id"], build=checked["build"], preset=checked["preset"],
+                source_sha256=checked["source_sha256"], output_sha256=checked["output_sha256"],
+                cloud_run_id=checked["cloud_run_id"], cloud_receipt_sha256=checked["cloud_receipt_sha256"],
+                settings_sha256=checked["settings_sha256"], slice_x_m=x, wall_index=side,
+                expected_wall_mm=expected, measured_wall_mm=measured, tolerance_mm=WALL_TOL_MM,
+                consequence="The returned wall is thinner than the analytic forearm used for structural screening.",
+                reproduction="Compare the returned GLB wall at the recorded section with the source section; "
+                             "retain the same build and preset. Confirm with a controlled repeat before attribution.",
+                evidence_authenticity_verified=False, submitted=False)
 
 
 if __name__ == "__main__":
@@ -185,15 +213,20 @@ if __name__ == "__main__":
     p.add_argument("--measure", type=Path, help="Measure a supplied local GLB")
     p.add_argument("--review", nargs=4, type=Path, metavar=("BUNDLE", "RECEIPT", "CLOUD", "RETURNED"))
     p.add_argument("--plan-as-of")
+    p.add_argument("--draft-issue", action="store_true", help="Draft wall loss from the bound review only")
     args = p.parse_args()
     if sum(bool(x) for x in (args.output, args.measure, args.review)) > 1 or bool(args.review) != bool(args.plan_as_of):
         p.error("Choose one mode. Review requires --plan-as-of")
+    if args.draft_issue and not args.review:
+        p.error("--draft-issue requires --review")
     if args.review:
         bundle, receipt, cloud, returned = args.review
         if returned.stat().st_size > 256*1024*1024:
             p.error("Return exceeds local size limit")
         result = review(json.loads(bundle.read_bytes()), json.loads(receipt.read_bytes()), cloud.read_bytes(),
                         returned.read_bytes(), args.plan_as_of)
+        if args.draft_issue:
+            result = draft_issue(result)
     elif args.measure:
         if args.measure.stat().st_size > 256*1024*1024:
             p.error("GLB exceeds local size limit")

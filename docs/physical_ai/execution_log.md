@@ -24204,3 +24204,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Closed-loop transfer](grating-spring-feedback.md) passes the modeled gates on two donor starts. Peak requested torque is 3.699736 N·m against 3.70 N·m. The spring and brackets are massless in the rollout.
 - [APP tube preflight](app-grating-tube.md) verifies a 32,768-triangle synthetic forearm locally. Cloud entitlement, billing and execution remain unverified.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Spring mismatch and APP wall finding draft
+
+- [Paired mismatch](grating-spring-mismatch.md) selects the weaker rate by a reference screen, then runs two matched closed-loop starts. Both exceed the 3.70 N·m requested-torque design cap at 3.702875 N·m. Other gates pass and neither clips. The stronger rate was not simulated.
+- [APP tube review](app-grating-tube.md) can draft a localized wall-loss finding after declared cloud and output binding. Synthetic controls pass; no APP service result was evaluated.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
