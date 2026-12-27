@@ -10,7 +10,7 @@ from scripts.compare_complex_workcell_connectivity import inspect_blob, compare_
 from scripts.audit_web_bushing_bank_camera import compare as camera_compare
 from scripts.prepare_animated_slide import parse
 from scripts.preflight_web_high_detail_workcell import inventory
-from scripts.screen_workcell_bushing_support import SOURCE, BUSHING, source_bytes, shifted, inspect
+from scripts.screen_workcell_bushing_support import SOURCE, BUSHING, source_bytes, shifted, inspect, lost_acceleration
 
 
 def digest(blob):
@@ -87,17 +87,46 @@ def review(receipt, supplied):
                 evidence=compare_return(candidate, supplied), service_provenance_verified=False)
 
 
+def draft_support_issue(packet, required_acceleration):
+    """Draft a lost capability only for the authored source and assessed contact."""
+    if packet.get("schema") != "daedalus.web_bushing_seat_review.v1" or packet.get("track") != "web":
+        raise ValueError("Expected a bound WEB seating review")
+    evidence = packet["evidence"]
+    if evidence["source_sha256"] != digest(build()):
+        raise ValueError("Unexpected seating source")
+    support = dict(source=evidence["source_support"], candidate=evidence["output_support"],
+                   acceleration_direction_xz=[1, 0])
+    witness = lost_acceleration(support, required_acceleration)
+    if witness is None:
+        return None
+    source, returned = witness
+    return dict(schema="daedalus.web_bushing_seat_issue_draft.v1", mechanism="directional_support_loss",
+                run_id=packet["run_id"], build=packet["build"], settings_sha256=packet["settings_sha256"],
+                source_sha256=evidence["source_sha256"], output_sha256=evidence["output_sha256"],
+                direction_xz=[1, 0], required_acceleration_m_s2=required_acceleration,
+                source_interval=source, returned_interval=returned,
+                reproduction="Verify the WEB receipt and both hashes, then compare the bushing contact hull "
+                             "and positive-X acceleration interval at the declared requirement. "
+                             "Confirm the requirement and cause before filing.",
+                service_provenance_verified=False, submission_authorized=False)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     group = p.add_mutually_exclusive_group()
     group.add_argument("--output", type=Path, help="Write one new GLB after local checks")
     group.add_argument("--review", nargs=2, type=Path, metavar=("RECEIPT", "RETURNED"))
+    p.add_argument("--draft-support-at", type=float, help="Draft loss at a declared +X acceleration in m/s²")
     args = p.parse_args()
+    if args.draft_support_at is not None and not args.review:
+        p.error("--draft-support-at requires --review")
     if args.review:
         receipt, returned = args.review
         if returned.stat().st_size > 256*1024*1024:
             p.error("Return exceeds local size limit")
         result = review(json.loads(receipt.read_bytes()), returned.read_bytes())
+        if args.draft_support_at is not None:
+            result = draft_support_issue(result, args.draft_support_at)
     else:
         result = plan()
         if args.output:

@@ -3,6 +3,7 @@ import hashlib
 import pytest
 
 from scripts import prepare_web_bushing_seat_case as study
+from scripts.prepare_animated_slide import encode
 
 
 def receipt(blob):
@@ -34,3 +35,19 @@ def test_identity_review_keeps_support_and_camera():
     assert all(all(k.split("_to_")[0] == k.split("_to_")[1] for k in row["transitions"])
                for row in evidence["camera"])
     assert not result["service_provenance_verified"]
+    assert study.draft_support_issue(result, 5.6) is None
+
+
+def test_directional_loss_is_bound_to_authored_source():
+    source = study.build()
+    doc, binary = study.parse(source)
+    node, = (n for n in doc["nodes"] if n.get("name") == study.BUSHING)
+    node["translation"] = [-.042, 0, 0]
+    returned = encode(doc, binary)
+    result = study.review(dict(receipt(source), output_sha256=study.digest(returned)), returned)
+    draft = study.draft_support_issue(result, 5.6)
+    assert draft["source_interval"]["max_m_s2"] > 5.6 > draft["returned_interval"]["max_m_s2"]
+    assert not draft["submission_authorized"] and draft["output_sha256"] == study.digest(returned)
+    assert study.draft_support_issue(result, 6.) is None
+    with pytest.raises(ValueError):
+        study.draft_support_issue(result, float("nan"))

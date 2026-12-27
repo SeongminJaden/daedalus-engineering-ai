@@ -6821,3 +6821,5 @@ commissioning of the changed sections remains unassessed.
 [Spring-rate mismatch](grating-spring-mismatch.md) retains both failed torque gates under an illustrative 5% weaker plant. Tracking passes in both simulated starts; hardware remains unqualified.
 
 [Robust spring selection](grating-robust-rate.md) selects 23 active turns on a fixed-reference ±5% rate screen. Changed-rate closed-loop performance remains unverified.
+
+[23-turn closed-loop test](grating-robust-feedback.md) exceeds the 3.70 N·m design cap by 0.000122 N·m on the weak plant. The fixed-reference screen did not predict this failure.

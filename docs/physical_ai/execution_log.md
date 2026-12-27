@@ -24217,3 +24217,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB seating camera plan](web-bushing-seat-case.md#fixed-camera-selection) selects an oblique view with 36 source and 30 candidate visible samples out of 49 each. No service return was evaluated.
 - [APP helical preflight](app-grating-spring.md) verifies 23 sections on each side of the synthetic coil. A 22-turn control fails. No APP run occurred.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Robust spring feedback and bound finding drafts
+
+- [23-turn feedback](grating-robust-feedback.md) fails the 3.70 N·m requested-torque cap in both weak-plant starts at 3.70012176 N·m. Other modeled gates pass. The fixed-reference margin did not survive feedback. Nominal and stronger plants remain untested.
+- [WEB seating review](web-bushing-seat-case.md#directional-support-finding-draft) drafts a lost directional capability only after receipt checks. The synthetic shift control is not a service result.
+- [APP spring reviewer](app-grating-spring.md#declared-return-review) binds declared cloud closure and hashes before drafting a section deficit. Synthetic controls passed.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -1,0 +1,29 @@
+import json
+
+import trimesh
+
+from scripts import review_app_grating_spring as review
+
+
+def test_bound_lost_sections_and_cloud_guards(monkeypatch):
+    spring = review.spring
+    source = spring.build()
+    turns, diameter, wire = spring.dimensions()
+    scene = trimesh.Scene()
+    scene.add_geometry(spring.mesh_for(turns-1, diameter, wire), node_name="grating-spring", geom_name="grating-spring")
+    returned = scene.export(file_type="glb", include_normals=False)
+    cloud = json.dumps(dict(session_id="session", run_id="cloud-run")).encode()
+    receipt = dict(schema="daedalus.beta_run_receipt.v1", track="app", status="completed",
+                   input_sha256=spring.digest(source), output_sha256=spring.digest(returned),
+                   cloud_receipt_sha256=spring.digest(cloud), cloud_session_id="session", cloud_run_id="cloud-run",
+                   run_id="optimizer", build="synthetic", preset="synthetic", receipt_reference="local",
+                   settings_sha256=spring.digest(b"settings"), quoted_credits=0, posted_debit=0, elapsed_seconds=0)
+    monkeypatch.setattr(review, "planned_review", lambda *args: dict(status="declared_closed", blockers=[]))
+    checked = review.review({}, receipt, cloud, returned, "synthetic")
+    draft = review.draft(checked)
+    assert draft["expected_sections_per_side"] == 23 and draft["observed_sections_per_side"] == 22
+    assert not draft["submitted"] and not checked["evidence_authenticity_verified"]
+    assert review.review({}, receipt, cloud+b" ", returned, "synthetic")["measurement"] is None
+    assert review.draft(dict(checked, measurement=dict(checked["measurement"], positive_sections=0, negative_sections=0))) is None
+    monkeypatch.setattr(review, "planned_review", lambda *args: dict(status="review_required", blockers=["billing"]))
+    assert review.review({}, receipt, cloud, returned, "synthetic")["blockers"] == ["billing"]

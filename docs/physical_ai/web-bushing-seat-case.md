@@ -42,3 +42,15 @@ or calibrated camera measurement is established.
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plan_web_bushing_seat_camera
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_plan_web_bushing_seat_camera.py
 ```
+
+## Directional support finding draft
+
+The bound review can draft a finding when the returned bushing loses a
+specified positive-X acceleration capability that the authored source admits.
+The requirement must be supplied explicitly. The local test uses an additional
+2 mm synthetic shift and a 5.6 m/s² illustrative requirement. No service
+finding or submission is established.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_bushing_seat_case --review RECEIPT.json RETURNED.glb --draft-support-at 5.6
+```

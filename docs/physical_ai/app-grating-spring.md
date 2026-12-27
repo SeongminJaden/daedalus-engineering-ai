@@ -23,3 +23,17 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/tes
 A returned mesh measurement alone does not bind a service receipt. Verify
 identity, cloud closure, entitlement, price and explicit authorization before
 any external test. No service result is recorded here.
+
+## Declared return review
+
+The [return reviewer](../../scripts/review_app_grating_spring.py) checks the
+source and output hashes, declared APP receipt, and planned cloud closure.
+A local draft is available for fewer matched sections when pitch, wire
+ diameter and radial center remain within the local screens. The radial-center
+screen allows 5 µm for the curved wire section. A section deficit alone does
+not prove the cause. Synthetic controls do not establish service provenance.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_app_grating_spring BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of YYYY-MM-DDTHH:MM:SS+09:00 --draft-issue
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_review_app_grating_spring.py
+```

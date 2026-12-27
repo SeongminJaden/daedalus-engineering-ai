@@ -3572,3 +3572,5 @@ intervals do not bound the changed-plant simulations.
 [Spring-rate mismatch](docs/physical_ai/grating-spring-mismatch.md) retains both failed torque gates under an illustrative 5% weaker plant. Tracking passes in both simulated starts; hardware remains unqualified.
 
 [Robust spring selection](docs/physical_ai/grating-robust-rate.md) selects 23 active turns on a fixed-reference ±5% rate screen. Changed-rate closed-loop performance remains unverified.
+
+[23-turn closed-loop test](docs/physical_ai/grating-robust-feedback.md) exceeds the 3.70 N·m design cap by 0.000122 N·m on the weak plant. The fixed-reference screen did not predict this failure.

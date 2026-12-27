@@ -13,6 +13,7 @@ from scripts.audit_app_grating_tube import digest
 
 SOURCE = ("embodiment-grating-robust-rate-v1.json", "02f71197148fdd592c68d18e3ff35dabe84f78dc9874c485288d7f1771cb8be6")
 SEGMENTS, SIDES, PHASE = 64, 16, .25
+RADIAL_CENTER_TOL_M = 5e-6
 
 
 def dimensions():
@@ -113,19 +114,22 @@ def measure(blob):
     positive = [r for r in loops if r["x_m"] > 0]
     negative = [r for r in loops if r["x_m"] < 0]
     pitch = 1.1*wire
-    spacings = np.diff([r["z_m"] for r in positive])
+    spacings = np.concatenate([np.diff([r["z_m"] for r in group]) for group in (positive, negative)])
     wire_errors = [abs(r["diameter_z_m"]-wire) for r in loops]
+    radial_errors = [abs(abs(r["x_m"])-diameter/2) for r in loops]
     length = turns*math.hypot(math.pi*diameter, pitch)
     volume = math.pi*(wire/2)**2*length
     volume_error = abs(float(mesh.volume)-volume)/volume
     counts_ok = len(positive) == turns and len(negative) == turns
     passed = bool(mesh.is_watertight and mesh.is_winding_consistent and counts_ok and len(spacings)
                   and np.max(abs(spacings-pitch)) <= 1e-6 and max(wire_errors, default=math.inf) <= 1e-6
+                  and max(radial_errors, default=math.inf) <= RADIAL_CENTER_TOL_M
                   and volume_error <= .04)
     return dict(sha256=digest(blob), triangles=len(mesh.faces), watertight=bool(mesh.is_watertight),
                 winding_consistent=bool(mesh.is_winding_consistent), positive_sections=len(positive),
                 negative_sections=len(negative), max_pitch_error_m=float(max(abs(spacings-pitch))) if len(spacings) else None,
-                max_wire_diameter_error_m=max(wire_errors, default=None), volume_m3=float(mesh.volume),
+                max_wire_diameter_error_m=max(wire_errors, default=None),
+                max_radial_center_error_m=max(radial_errors, default=None), volume_m3=float(mesh.volume),
                 analytic_volume_m3=volume, relative_volume_error=volume_error, local_pass=passed)
 
 
