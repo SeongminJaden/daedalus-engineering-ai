@@ -2419,3 +2419,11 @@ service rerun or new WEB result is claimed.
 [High-detail return controls](web-high-detail-preflight.md#local-return-review) distinguish a synthetic 5 µm bushing shift from identity. Six fit decisions change while sampled visibility counts stay fixed. No WEB return or issue submission occurred.
 
 [Cross-source control](web-high-detail-preflight.md#cross-source-identity-control) demonstrates 288 changed sampled decisions when the authored 002 source is misassigned to 001. The local binder blocks exact swaps. No service finding is established.
+
+## Volume reporting retest controls
+
+The [local volume screen](beta-volume-report-screen.md) distinguishes the
+open job 388 surface from the closed job 386 hollow block. Synthetic display
+controls reject a numeric volume for 388 and a missing volume for 386.
+Issue 12 was reported resolved by GRENETA. No fresh service display or
+optimizer rerun has been verified.

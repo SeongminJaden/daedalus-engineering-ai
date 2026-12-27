@@ -6785,3 +6785,5 @@ commissioning of the changed sections remains unassessed.
 [Midpoint admission](lattice-midpoint-bridge.md) rejects the fixed bridge before policy inference because it is too close to a historical goal.
 
 [Training-only isotropic adapter](route-equivariant-adapter.md) passes the reused reverse transition on both simulated designs. The separate command-only check shows no additional coverage.
+
+[Micrometer strip transfer](micrometer-strip-transfer.md) passes one independently authored synthetic pad on both designs. Both policies use the same command branch.

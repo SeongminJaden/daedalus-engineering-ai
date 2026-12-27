@@ -24109,3 +24109,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Isotropic adapter](route-equivariant-adapter.md) passes the reused reverse transition on both designs with zero clips. The independent command-only check shows no additional coverage.
 - [Motion clearance controls](web-motion-evidence-packet.md#interval-minimum-clearance-change) pass identity and reject the frozen control on two intervals. These are local synthetic bounds.
 - WEB session remains expired. Refreshed organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Independent datum strip and volume reporting
+
+- [Micrometer strip](micrometer-strip-transfer.md) passes the first eligible pad on both simulated designs. Both policies used the same original branch, so fallback benefit remains unmeasured.
+- [Volume screen](beta-volume-report-screen.md) distinguishes the archived open 388 and closed 386 meshes and checks synthetic display controls. No service rerun or fresh fix verification occurred.
+- WEB session remains expired. Refreshed organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

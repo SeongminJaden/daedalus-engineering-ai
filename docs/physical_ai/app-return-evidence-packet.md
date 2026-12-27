@@ -69,3 +69,7 @@ The [local controls](app-selected-gripper-controls-v1.json) combine topology, fu
 The [motion clearance-change screen](web-motion-evidence-packet.md#interval-minimum-clearance-change)
 can be included in a declared APP motion receipt review. It uses local
 surface bounds and does not verify cloud execution or licensing.
+
+The [volume report controls](beta-volume-report-screen.md) can inform APP
+report review of open and closed geometry. They use archived WEB meshes and
+synthetic display fields, and do not constitute APP results.

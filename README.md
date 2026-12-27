@@ -3536,3 +3536,5 @@ intervals do not bound the changed-plant simulations.
 [Midpoint admission](docs/physical_ai/lattice-midpoint-bridge.md) rejects the fixed bridge before policy inference because it is too close to a historical goal.
 
 [Training-only isotropic adapter](docs/physical_ai/route-equivariant-adapter.md) passes the reused reverse transition on both simulated designs. The separate command-only check shows no additional coverage.
+
+[Micrometer strip transfer](docs/physical_ai/micrometer-strip-transfer.md) passes one independently authored synthetic pad on both designs. Both policies use the same command branch.

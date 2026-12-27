@@ -1,0 +1,61 @@
+{
+  "schema": "daedalus.beta_volume_controls.v1",
+  "synthetic_displays": true,
+  "jobs": {
+    "388": {
+      "evidence": {
+        "job": 388,
+        "meshes": {
+          "source": {
+            "sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+            "boundary_edges": 512,
+            "nonmanifold_edges": 0,
+            "winding_consistent": true,
+            "volume_cm3": null,
+            "status": "unavailable_open_or_nonmanifold"
+          },
+          "returned": {
+            "sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6",
+            "boundary_edges": 512,
+            "nonmanifold_edges": 0,
+            "winding_consistent": true,
+            "volume_cm3": null,
+            "status": "unavailable_open_or_nonmanifold"
+          }
+        },
+        "expected_volume": "unavailable"
+      },
+      "synthetic_consistent": "consistent_with_screen",
+      "synthetic_inconsistent": "review_required"
+    },
+    "386": {
+      "evidence": {
+        "job": 386,
+        "meshes": {
+          "source": {
+            "sha256": "e4647bc773ee6b212c438d28bff9bb13b283615eff7c176f31fa8256dcc0d701",
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "winding_consistent": true,
+            "volume_cm3": 167.99998705834182,
+            "status": "eligible_signed_volume_screen",
+            "shells": 2
+          },
+          "returned": {
+            "sha256": "d41fcb8605dbf5da7a6d00ec3af4791001e7a12eb6eceb194038f7c46d1e090d",
+            "boundary_edges": 0,
+            "nonmanifold_edges": 0,
+            "winding_consistent": true,
+            "volume_cm3": 168.0102617490951,
+            "status": "eligible_signed_volume_screen",
+            "shells": 2
+          }
+        },
+        "expected_volume": "numeric"
+      },
+      "synthetic_consistent": "consistent_with_screen",
+      "synthetic_inconsistent": "review_required"
+    }
+  },
+  "service_fix_verified": false
+}
