@@ -6793,3 +6793,5 @@ commissioning of the changed sections remains unassessed.
 [Frozen fixture transfer](micrometer-frozen-transfer.md) scores approach-only design choices against an archived inclined-strip fixture. One tight limit fails and another produces an abstention.
 
 [Grating-holder transfer](grating-holder-transfer.md) admits a new fixture corner but withholds both motions on the load forecast. Target feasibility remains unassessed.
+
+[Gravity attribution](grating-gravity-attribution.md) identifies a stationary stress violation at both loaded grating endpoints. Retiming alone cannot remove it at the same posture.

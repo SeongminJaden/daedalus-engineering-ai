@@ -24132,3 +24132,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Grating-holder transfer](grating-holder-transfer.md) admits a new corner and withholds both motions on predicted stress and torque. No plant run occurred.
 - [Cloud quote checks](app-cloud-session-plan.md#quote-ceilings-before-manual-review) reject missing, under-estimated and over-budget declared ceilings, including aggregate quote overruns. No cloud action occurred.
 - Both official guides and desktop requirements were reviewed. WEB session remains expired, organizer search showed no matching reply, and APP host approval remains unverified. No upload, debit or APP run occurred.
+
+## 2026-12-27 KST — Grating gravity attribution and same-time clearance
+
+- [Gravity attribution](grating-gravity-attribution.md) finds both loaded endpoint holding stresses above the cap. Empty-payload controls pass sampled holds. No dynamic run occurred.
+- [Same-time clearance](web-motion-evidence-packet.md#same-time-clearance-change) flags six frozen intervals and passes identity. APP motion review can bind the cloud run and request this screen. These are local synthetic controls.
+- Both official guides were reviewed. WEB session remains expired, organizer search showed no matching reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

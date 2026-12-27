@@ -1,0 +1,185 @@
+{
+  "schema": "daedalus.workcell_pointwise_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.workcell_pointwise_clearance.v1",
+    "cap_mm": 0.1,
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "status": "within_cap",
+    "intervals": [
+      {
+        "node": "pin-00-0",
+        "start_s": 0.0,
+        "end_s": 0.25,
+        "max_change_range_mm": [
+          0.0,
+          0.0
+        ],
+        "status": "within_cap"
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.25,
+        "end_s": 0.5,
+        "max_change_range_mm": [
+          0.0,
+          0.0
+        ],
+        "status": "within_cap"
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.5,
+        "end_s": 0.75,
+        "max_change_range_mm": [
+          0.0,
+          0.0
+        ],
+        "status": "within_cap"
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.75,
+        "end_s": 1.0,
+        "max_change_range_mm": [
+          0.0,
+          0.0
+        ],
+        "status": "within_cap"
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.0,
+        "end_s": 0.25,
+        "max_change_range_mm": [
+          0.0,
+          0.0
+        ],
+        "status": "within_cap"
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.25,
+        "end_s": 0.5,
+        "max_change_range_mm": [
+          0.0,
+          0.0
+        ],
+        "status": "within_cap"
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.5,
+        "end_s": 0.75,
+        "max_change_range_mm": [
+          0.0,
+          0.0
+        ],
+        "status": "within_cap"
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.75,
+        "end_s": 1.0,
+        "max_change_range_mm": [
+          0.0,
+          0.0
+        ],
+        "status": "within_cap"
+      }
+    ],
+    "scope": "Same-time unsigned surface-distance change under linear root translations. Bounds do not certify solid contact, camera visibility or service provenance."
+  },
+  "frozen": {
+    "schema": "daedalus.workcell_pointwise_clearance.v1",
+    "cap_mm": 0.1,
+    "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+    "supplied_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "status": "failed",
+    "intervals": [
+      {
+        "node": "pin-00-0",
+        "start_s": 0.0,
+        "end_s": 0.25,
+        "max_change_range_mm": [
+          3.9999764412641525,
+          16.99998888535595
+        ],
+        "status": "failed"
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.25,
+        "end_s": 0.5,
+        "max_change_range_mm": [
+          3.9999764412641525,
+          3.9999774412641527
+        ],
+        "status": "failed"
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.5,
+        "end_s": 0.75,
+        "max_change_range_mm": [
+          3.9999764412641525,
+          16.99998888535595
+        ],
+        "status": "failed"
+      },
+      {
+        "node": "pin-00-0",
+        "start_s": 0.75,
+        "end_s": 1.0,
+        "max_change_range_mm": [
+          0.0,
+          1e-06
+        ],
+        "status": "within_cap"
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.0,
+        "end_s": 0.25,
+        "max_change_range_mm": [
+          0.0,
+          1e-06
+        ],
+        "status": "within_cap"
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.25,
+        "end_s": 0.5,
+        "max_change_range_mm": [
+          3.9999764412641525,
+          16.99998888535595
+        ],
+        "status": "failed"
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.5,
+        "end_s": 0.75,
+        "max_change_range_mm": [
+          3.9999764412641525,
+          3.9999774412641527
+        ],
+        "status": "failed"
+      },
+      {
+        "node": "pin-01-0",
+        "start_s": 0.75,
+        "end_s": 1.0,
+        "max_change_range_mm": [
+          3.9999764412641525,
+          16.99998888535595
+        ],
+        "status": "failed"
+      }
+    ],
+    "scope": "Same-time unsigned surface-distance change under linear root translations. Bounds do not certify solid contact, camera visibility or service provenance."
+  },
+  "service_result_verified": false
+}

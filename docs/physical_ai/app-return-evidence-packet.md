@@ -73,3 +73,5 @@ surface bounds and does not verify cloud execution or licensing.
 The [volume report controls](beta-volume-report-screen.md) can inform APP
 report review of open and closed geometry. They use archived WEB meshes and
 synthetic display fields, and do not constitute APP results.
+
+The APP motion review can also request the [same-time clearance screen](web-motion-evidence-packet.md#same-time-clearance-change). The motion receipt must declare the matching `cloud_run_id` and cloud receipt hash. These checks bind declarations only. No APP output was evaluated.

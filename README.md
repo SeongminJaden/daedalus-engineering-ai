@@ -3544,3 +3544,5 @@ intervals do not bound the changed-plant simulations.
 [Frozen fixture transfer](docs/physical_ai/micrometer-frozen-transfer.md) scores approach-only design choices against an archived inclined-strip fixture. One tight limit fails and another produces an abstention.
 
 [Grating-holder transfer](docs/physical_ai/grating-holder-transfer.md) admits a new fixture corner but withholds both motions on the load forecast. Target feasibility remains unassessed.
+
+[Gravity attribution](docs/physical_ai/grating-gravity-attribution.md) identifies a stationary stress violation at both loaded grating endpoints. Retiming alone cannot remove it at the same posture.

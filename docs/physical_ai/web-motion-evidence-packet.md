@@ -59,3 +59,20 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_work
 
 The receipt review binds declared track and output identity before screening.
 The cap is illustrative and should be set for the task before review.
+
+## Same-time clearance change
+
+The [pointwise screen](../../scripts/screen_workcell_pointwise_clearance.py)
+bounds the maximum same-time change in unsigned surface distance. It uses
+the sum of the two translation distances as a Lipschitz bound on the
+difference over each aligned interval. Equal interval minima can conceal
+a timing reversal. Overlapping bounds remain unresolved.
+
+The [synthetic controls](workcell-pointwise-clearance-controls-v1.json)
+pass identity and flag six of eight frozen intervals at an illustrative
+0.1 mm cap. Neither control is a service return.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_pointwise_clearance --control frozen --max-change-mm 0.1
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_workcell_motion_receipt PRIVATE_RECEIPT.json PRIVATE_RETURN.glb --pointwise-clearance-mm 0.1
+```

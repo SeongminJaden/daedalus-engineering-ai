@@ -15,7 +15,7 @@ def fixture():
     receipt = dict(schema="daedalus.workcell_motion_receipt.v1", track="APP", status="completed",
                    source_sha256=sha(source), output_sha256=sha(candidate), settings_sha256=sha(b"settings"),
                    run_id="synthetic-motion", build="synthetic", cloud_session_id="a",
-                   cloud_receipt_sha256=sha(raw))
+                   cloud_run_id=cloud["run_id"], cloud_receipt_sha256=sha(raw))
     return bundle, receipt, raw, candidate
 
 
@@ -42,3 +42,12 @@ def test_unclosed_or_wrong_candidate_blocks():
     assert review(bundle, receipt, raw, candidate, NOW)["status"] == "review_required"
     bundle, receipt, raw, candidate = fixture()
     assert review(bundle, receipt, raw, candidate + b"x", NOW)["status"] == "review_required"
+
+
+def test_cloud_run_binding_and_optional_pointwise_review():
+    bundle, receipt, raw, candidate = fixture()
+    receipt["cloud_run_id"] = "another-run"
+    assert review(bundle, receipt, raw, candidate, NOW)["blockers"] == ["cloud_run_mismatch"]
+    receipt["cloud_run_id"] = json.loads(raw)["run_id"]
+    result = review(bundle, receipt, raw, candidate, NOW, pointwise_clearance_mm=.1)
+    assert result["motion_review"]["pointwise_clearance"]["status"] == "failed"
