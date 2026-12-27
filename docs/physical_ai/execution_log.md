@@ -24276,3 +24276,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Micrometer retiming](micrometer-reserve-retime.md) runs one exploratory 80-tick continuation on the selected arm. Peak requested torque is 3.561202 N·m. The 6.5 s route passes; at 6 s tracking error is 4.089 mm.
 - [Lift phase controls](beta-lift-phase-uncertainty.md) bound overlap under ±50 ms relative clock shift. The synthetic source retains approximately 200 ms worst-case overlap. Time-warp controls are not service results.
 - Both guides reviewed. WEB session expired, organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Intermediate timing and beta access review
+
+- [Micrometer intermediate clock](micrometer-intermediate-clock.md) passes the 3.58 N·m reserve at 6.25 s in one reused-fixture simulation. The reference is still moving at 6 s.
+- Both tester guides reviewed. WEB session expired, organizer email search found no match, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

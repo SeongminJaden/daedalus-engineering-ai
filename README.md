@@ -3590,3 +3590,5 @@ intervals do not bound the changed-plant simulations.
 [Precedence continuation](docs/physical_ai/precedence-continuation-transfer.md) checks a sealed two-mark design choice against a third recorded fixture.
 
 [Micrometer reserve retiming](docs/physical_ai/micrometer-reserve-retime.md) compares a new 80-tick continuation with the failed 64-tick reserve check.
+
+[Intermediate micrometer timing](docs/physical_ai/micrometer-intermediate-clock.md) records a 72-tick simulated continuation passing the 3.58 N·m reserve at 6.25 s. The 6.00 s full-route deadline remains unmet.
