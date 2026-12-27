@@ -3452,3 +3452,7 @@ intervals do not bound the changed-plant simulations.
 ### Return stress attribution
 
 [The diagnostic](docs/physical_ai/indicator-return-attribution.md) compares gravity-only controls with dynamic stress and tests one longer return.
+
+### Relay release authorization
+
+[The gate](docs/physical_ai/relay-release-authorization.md) withholds a successor after a failed return and records initial-state sensitivity.

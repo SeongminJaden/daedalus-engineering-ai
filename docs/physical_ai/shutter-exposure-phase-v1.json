@@ -1,0 +1,37 @@
+{
+  "schema": "daedalus.shutter_exposure_phase.v1",
+  "source_sha256": "62894d06fbd597013ec5183a77bbb3e041946c18a24985f37326af93f5b6c429",
+  "interval_report_sha256": "1f4dad8f315462397c6dbe1df26b86ca11ed52593ec7591e384a358d7ec5a706",
+  "common_interval_s": [
+    0.4617761160962214,
+    0.5
+  ],
+  "shutter_fraction": 0.5,
+  "cases": [
+    {
+      "fps": 30,
+      "exposure_s": 0.016666666666666666,
+      "period_s": 0.03333333333333333,
+      "full_exposure_center_window_s": [
+        0.47010944942955474,
+        0.49166666666666664
+      ],
+      "covered_phase_s": 0.021557217237111955,
+      "phase_fraction": 0.6467165171133586,
+      "every_phase_covered": false
+    },
+    {
+      "fps": 60,
+      "exposure_s": 0.008333333333333333,
+      "period_s": 0.016666666666666666,
+      "full_exposure_center_window_s": [
+        0.46594278276288803,
+        0.49583333333333335
+      ],
+      "covered_phase_s": 0.016666666666666666,
+      "phase_fraction": 1.0,
+      "every_phase_covered": true
+    }
+  ],
+  "scope": "Phase coverage is the fraction of possible frame-center phases modulo one period with a full rectangular exposure inside the common shutter-only interval. It is a lower bound on this fixed-ray condition, not rendered visibility or detection."
+}

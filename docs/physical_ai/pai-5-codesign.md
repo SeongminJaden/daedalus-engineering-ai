@@ -1935,3 +1935,7 @@ commissioning of the changed sections remains unassessed.
 ### Return stress attribution
 
 [The diagnostic](indicator-return-attribution.md) compares gravity-only controls with dynamic stress and tests one longer return.
+
+### Relay release authorization
+
+[The gate](relay-release-authorization.md) withholds a successor after a failed return and records initial-state sensitivity.

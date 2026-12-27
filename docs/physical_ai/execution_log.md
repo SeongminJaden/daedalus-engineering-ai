@@ -23897,3 +23897,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The diagnostic](indicator-return-attribution.md) identifies a 92.795 kPa peak on a 1.5 s return, still above the 92 kPa cap. The achieved relay release remains unmatched.
 - [The shutter interval study](shutter-ray-intervals.md) finds 38.224 ms of common intersection for 25 fixed elevated-view rays during the studied interval.
 - Guides reviewed. WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Release authorization and exposure phase
+
+- [The release gate](relay-release-authorization.md) withholds the relay after the stress violation. An offline fixed-torque comparison shows 0.1184 rad/s² maximum acceleration sensitivity.
+- [The exposure screen](shutter-exposure-phase.md) covers 64.67% of possible 30 Hz phases and all 60 Hz phases for a full exposure within the fixed-ray shutter interval.
+- Guides reviewed. WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

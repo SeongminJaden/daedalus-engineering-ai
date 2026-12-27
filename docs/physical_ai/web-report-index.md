@@ -2358,3 +2358,7 @@ obtained and no category grants automatic approval.
 ### Shutter intersection intervals
 
 [The local interval study](shutter-ray-intervals.md) bounds shutter intersections on fixed sampled rays. No service result is established.
+
+### Shutter exposure phase
+
+[The phase screen](shutter-exposure-phase.md) evaluates fixed-ray intersection under periodic exposures. No service result is established.
