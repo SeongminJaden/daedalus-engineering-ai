@@ -3720,3 +3720,8 @@ of four drive–task slots have synthetic traces; AK80 drain remains unobserved.
 [Bellows crown admission](docs/physical_ai/ak70-bellows-transfer.md) excludes
 the preregistered point for historical overlap before policy inference.
 The frozen drive decisions retain unknown motion outcomes.
+
+[Encoder sensor calibration](docs/physical_ai/drive-calibrated-encoder.md)
+compares frozen and calibrated policies on two commissioned drives. Radial
+stationary feasibility is restored under the modeled distortion. Calibrated
+dynamics remain unmeasured.

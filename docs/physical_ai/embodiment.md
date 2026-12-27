@@ -6963,3 +6963,7 @@ unobserved AK80 drain slot remains null.
 [Bellows crown admission](ak70-bellows-transfer.md) checks the new fixture
 against historical and training goals before inference. Historical overlap
 excludes the target and no motion is evaluated.
+
+[Encoder sensor calibration](drive-calibrated-encoder.md) compares frozen
+and calibrated commands on two achieved drive states. The radial policy
+passes the stationary gates after calibration. New motion is unmeasured.

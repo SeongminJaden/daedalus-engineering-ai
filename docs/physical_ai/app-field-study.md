@@ -2842,3 +2842,7 @@ No application, credit redemption, billing change or resource launch was perform
 [Local packet integrity verification](workcell-label-roll-texture-motion.md#local-packet-integrity-check)
 binds the hypothetical APP payload to the exact candidate GLB. Runtime VRAM,
 host approval, device eligibility and billing remain unverified.
+
+[Jaw separation over the clip](workcell-label-roll-texture-motion.md#jaw-separation-over-the-clip)
+can also review an APP return after declared closed cloud evidence is bound.
+No APP output or runtime cost was measured.

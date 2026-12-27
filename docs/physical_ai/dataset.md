@@ -3807,3 +3807,7 @@ commissioning of the changed sections remains unassessed.
 [Sealed drive dataset](sealed-drive-dataset.md) provides a development-only
 reader and separate retrospective evaluation. Four drive–task slots link to
 three observed traces, with one null outcome and shared commissioning lineage.
+
+[Encoder sensor calibration](drive-calibrated-encoder.md) records policy and
+calibration provenance, distinct drive releases and null dynamic labels for
+eight stationary assessments.

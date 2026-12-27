@@ -24624,3 +24624,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Bellows crown admission](ak70-bellows-transfer.md) fixes a geometry-derived target. Its 17.804 mm historical gap fails the 20 mm gate. AK70 remains selected at 3.70 N·m, but no inference or motion runs; the 3.69 N·m choice remains abstained.
 - [Local packet verification](workcell-label-roll-texture-motion.md#local-packet-integrity-check) binds the 006 GLB, regenerated manifest and hypothetical APP payload. The 23 indexed WEB jobs have no matching source or scene. Live history and billing remain unverified.
 - Five focused tests pass and the bellows record replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Encoder calibration and jaw separation
+
+- [Encoder calibration](drive-calibrated-encoder.md) compares eight stationary cases on two commissioned drives. AK70 radial endpoint error falls from 3.682 to 0.032 mm. Calibrated regression still misses the 0.100 mm position gate. Both drives show the same pass pattern. New dynamics remain unmeasured.
+- [Jaw separation](workcell-label-roll-texture-motion.md#jaw-separation-over-the-clip) evaluates conservative X bounds over linear translation knots. The source has approximately 1 mm separation per jaw. A synthetic 60 mm shift flags lost separation on the right.
+- Ten focused tests pass and the calibration report replays byte-identically. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -156,3 +156,20 @@ A changed GLB or manifest is rejected. Before any manual WEB submission,
 verify the current job list, quote and balance. APP host approval, device
 eligibility, runtime VRAM and billing remain unverified. No upload or run
 is authorized by this report.
+
+## Jaw separation over the clip
+
+The [local clearance reviewer](../../scripts/review_label_roll_jaw_clearance.py)
+compares world X bounding intervals for each jaw and the spool at all
+translation knots over 0–2 s. The source minimum is approximately 1 mm for
+each jaw. A synthetic right-jaw shift of 60 mm reduces its bound by 60 mm
+and flags lost separation. Nonpositive separation does not establish contact.
+
+The receipt reviewer accepts `--jaw-clearance` after normal evidence
+binding. Unsupported moving roots, morph geometry and animation contracts
+remain unresolved. No service output was evaluated.
+
+```sh
+python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb --jaw-clearance
+python -m pytest -q tests/test_label_roll_jaw_clearance.py
+```

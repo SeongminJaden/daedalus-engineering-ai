@@ -2194,3 +2194,7 @@ It preserves three observed traces and one unobserved comparator.
 
 [Bellows crown admission](ak70-bellows-transfer.md) retains the sealed drive
 choices and excludes a historically overlapping target before execution.
+
+[Encoder sensor calibration](drive-calibrated-encoder.md) evaluates two
+policies on two commissioned drives with and without the frozen calibration.
+Only the adapted radial cases pass all stationary gates.

@@ -2547,3 +2547,7 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Rest-pose scale diagnosis](workcell-label-roll-texture-motion.md#rest-pose-scale-diagnosis) separates synthetic shared scale changes from local anchor drift. No service result was evaluated.
 
 [Matched WEB and APP comparison](workcell-label-roll-texture-motion.md#matched-web-and-app-comparison) requires declared matched settings and closed APP evidence. Only synthetic controls were tested.
+
+[Jaw separation over the clip](workcell-label-roll-texture-motion.md#jaw-separation-over-the-clip)
+adds a receipt-bound geometric separation screen. Identity and shifted-jaw
+controls are synthetic. No service issue was filed.

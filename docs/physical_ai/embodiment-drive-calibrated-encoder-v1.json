@@ -1,0 +1,1637 @@
+{
+  "cases": {
+    "ak70": {
+      "admission": {
+        "admitted": true,
+        "historical_goal_gap_m": 0.0660454389038335,
+        "history_separate": true,
+        "training_delta_gap_m": 0.048138476278179056,
+        "training_goal_gap_m": 0.1039452748526068
+      },
+      "design": {
+        "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+        "drive": "cubemars_ak70_10_kv100",
+        "inertia_kg_m2": 0.007534787999999999,
+        "mass_kg": 0.8591544384615386
+      },
+      "hold_trace": "a59a96aa318f88e6f7dfe81ff0a0938a60e8e345248b68b688e09c2bb6b5fdc9",
+      "observation_local_m": [
+        0.04191114762929464,
+        -0.08718417763675908,
+        0.07650308865714835
+      ],
+      "observed_original_radial": {
+        "command_m": [
+          0.54,
+          0.22,
+          0.09499999999999999
+        ],
+        "status": "passed",
+        "trace_sha256": "37f850b60be422497a3af80a20cf020e65664ef0b5702e20fee5a6a194b41e9d"
+      },
+      "rows": {
+        "adapted_radial": {
+          "command_error_m": 2.7755575615628914e-17,
+          "command_m": [
+            0.54,
+            0.22,
+            0.09499999999999997
+          ],
+          "dynamic_outcome": null,
+          "endpoint": {
+            "checks": {
+              "displacement": true,
+              "holding": true,
+              "mass": true,
+              "nonadjacent_stock": true,
+              "position": true,
+              "stress": true,
+              "travel": true
+            },
+            "eligible": true,
+            "error_m": 3.1870194983143616e-05,
+            "load": {
+              "displacement_m": 2.1316639867204862e-07,
+              "elbow_residual_nm": 2.220446049250313e-16,
+              "holding_nm": [
+                0.0,
+                3.6949906120353027,
+                1.5352206250775957,
+                -0.008857521620612761,
+                0.3535191658315747,
+                -4.0386619244714425e-18
+              ],
+              "stress_pa": 85717.95620741374,
+              "torque_nm": 3.6949906120353027
+            },
+            "q_rad": [
+              -0.16595967392314828,
+              -0.01904590613947319,
+              0.5204997815931404,
+              -0.0422437866957381,
+              -0.7207906629964667,
+              1.2342815659374225e-06
+            ],
+            "stock_pairs": [
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 89.46963035,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 235.67569158,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 301.75573553,
+                "pair": [
+                  "base_column",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 359.65576252,
+                "pair": [
+                  "base_column",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 125.8678993,
+                "pair": [
+                  "upper_arm",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 197.81162227,
+                "pair": [
+                  "upper_arm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 273.09188869,
+                "pair": [
+                  "upper_arm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 65.65047496,
+                "pair": [
+                  "forearm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 129.71861085,
+                "pair": [
+                  "forearm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 64.00052773,
+                "pair": [
+                  "wrist_roll_body",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              }
+            ],
+            "tcp_m": [
+              0.5399688227239363,
+              0.21999591749325892,
+              0.09499480193072198
+            ]
+          },
+          "ik": {
+            "iterations_per_seed": 70,
+            "iterations_used": 7,
+            "outer_reach_excess_m": -0.027256840838351004,
+            "output_headroom_nm": [
+              4.0,
+              0.8426519473047445,
+              2.813150205399658,
+              3.995001282277527,
+              3.8004924407563556,
+              4.0
+            ],
+            "output_limits_nm": [
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "position_status": "reached",
+            "position_tolerance_m": 0.0001,
+            "retarget_error_m": 3.187019498313909e-05,
+            "retarget_q_rad": [
+              -0.16595967392314828,
+              -0.01904590613947319,
+              0.5204997815931404,
+              -0.0422437866957381,
+              -0.7207906629964667,
+              1.2342815659374225e-06
+            ],
+            "static_holding_torque_nm": [
+              -0.0,
+              3.1573480526952555,
+              1.186849794600342,
+              -0.0049987177224732815,
+              0.1995075592436445,
+              1.0648858682349442e-18
+            ],
+            "success": true,
+            "torque_passes": true,
+            "within_joint_limits": true
+          },
+          "status": "static_pass"
+        },
+        "adapted_regression": {
+          "command_error_m": 0.0008276727805681512,
+          "command_m": [
+            0.5394569103558482,
+            0.22054103558719035,
+            0.09531205186027653
+          ],
+          "dynamic_outcome": null,
+          "endpoint": {
+            "checks": {
+              "displacement": true,
+              "holding": true,
+              "mass": true,
+              "nonadjacent_stock": true,
+              "position": false,
+              "stress": true,
+              "travel": true
+            },
+            "eligible": false,
+            "error_m": 0.000837975704861031,
+            "load": {
+              "displacement_m": 2.1283463282838348e-07,
+              "elbow_residual_nm": 2.220446049250313e-16,
+              "holding_nm": [
+                0.0,
+                3.6924787210407986,
+                1.5326780316495694,
+                -0.008954001879339318,
+                0.35335193563445144,
+                8.298205397411219e-18
+              ],
+              "stress_pa": 85624.35044496556,
+              "torque_nm": 3.6924787210407986
+            },
+            "q_rad": [
+              -0.16657892895126356,
+              -0.018284387851944313,
+              0.5233909677697421,
+              -0.04251256946313296,
+              -0.7265390962928786,
+              1.2342815659364044e-06
+            ],
+            "stock_pairs": [
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 89.73209897,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 235.95769894,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 301.95947048,
+                "pair": [
+                  "base_column",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 359.58517384,
+                "pair": [
+                  "base_column",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 125.76348716,
+                "pair": [
+                  "upper_arm",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 197.58277956,
+                "pair": [
+                  "upper_arm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 272.71209896,
+                "pair": [
+                  "upper_arm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 65.55354994,
+                "pair": [
+                  "forearm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 129.37813706,
+                "pair": [
+                  "forearm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 63.89283326,
+                "pair": [
+                  "wrist_roll_body",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              }
+            ],
+            "tcp_m": [
+              0.5394364985297115,
+              0.22053811166879145,
+              0.09530839132093905
+            ]
+          },
+          "ik": {
+            "iterations_per_seed": 70,
+            "iterations_used": 7,
+            "outer_reach_excess_m": -0.027664791035183933,
+            "output_headroom_nm": [
+              4.0,
+              0.84470264545521,
+              2.8152289153718177,
+              3.9949468339115137,
+              3.800586816653576,
+              4.0
+            ],
+            "output_limits_nm": [
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "position_status": "reached",
+            "position_tolerance_m": 0.0001,
+            "retarget_error_m": 2.0942576089817195e-05,
+            "retarget_q_rad": [
+              -0.16657892895126356,
+              -0.018284387851944313,
+              0.5233909677697421,
+              -0.04251256946313296,
+              -0.7265390962928786,
+              1.2342815659364044e-06
+            ],
+            "static_holding_torque_nm": [
+              -0.0,
+              3.15529735454479,
+              1.1847710846281823,
+              -0.005053166088486064,
+              0.19941318334642424,
+              3.1946576047048327e-18
+            ],
+            "success": true,
+            "torque_passes": true,
+            "within_joint_limits": true
+          },
+          "status": "static_failed"
+        },
+        "frozen_radial": {
+          "command_error_m": 0.0036747713715540617,
+          "command_m": [
+            0.5373035821349457,
+            0.22199576893472833,
+            0.09650006056190485
+          ],
+          "dynamic_outcome": null,
+          "endpoint": {
+            "checks": {
+              "displacement": true,
+              "holding": true,
+              "mass": true,
+              "nonadjacent_stock": true,
+              "position": false,
+              "stress": true,
+              "travel": true
+            },
+            "eligible": false,
+            "error_m": 0.0036820555318936013,
+            "load": {
+              "displacement_m": 2.1153118836233424e-07,
+              "elbow_residual_nm": 2.220446049250313e-16,
+              "holding_nm": [
+                0.0,
+                3.682686686685847,
+                1.5227855766288876,
+                -0.009355911108763965,
+                0.35243417262787186,
+                -1.0648858682349442e-18
+              ],
+              "stress_pa": 85255.74127513432,
+              "torque_nm": 3.682686686685847
+            },
+            "q_rad": [
+              -0.1689389145354549,
+              -0.015535097173202048,
+              0.5342281203856695,
+              -0.04356036135645589,
+              -0.7513271673272698,
+              1.234281565955393e-06
+            ],
+            "stock_pairs": [
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 90.69806433,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 236.99332795,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 302.66086692,
+                "pair": [
+                  "base_column",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 359.06397335,
+                "pair": [
+                  "base_column",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 125.37360181,
+                "pair": [
+                  "upper_arm",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 196.66476548,
+                "pair": [
+                  "upper_arm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 271.12018738,
+                "pair": [
+                  "upper_arm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 65.14129226,
+                "pair": [
+                  "forearm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 127.89798505,
+                "pair": [
+                  "forearm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 63.43476918,
+                "pair": [
+                  "wrist_roll_body",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              }
+            ],
+            "tcp_m": [
+              0.5372911065387775,
+              0.22199402034366994,
+              0.09649776901581142
+            ]
+          },
+          "ik": {
+            "iterations_per_seed": 70,
+            "iterations_used": 7,
+            "outer_reach_excess_m": -0.029372365560900615,
+            "output_headroom_nm": [
+              4.0,
+              0.8526258556447086,
+              2.8232437458487047,
+              3.9947200175542976,
+              3.8011047536570084,
+              4.0
+            ],
+            "output_limits_nm": [
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "position_status": "reached",
+            "position_tolerance_m": 0.0001,
+            "retarget_error_m": 1.28042670207243e-05,
+            "retarget_q_rad": [
+              -0.1689389145354549,
+              -0.015535097173202048,
+              0.5342281203856695,
+              -0.04356036135645589,
+              -0.7513271673272698,
+              1.234281565955393e-06
+            ],
+            "static_holding_torque_nm": [
+              -0.0,
+              3.1473741443552914,
+              1.1767562541512953,
+              -0.005279982445702194,
+              0.19889524634299163,
+              -1.0648858682349442e-18
+            ],
+            "success": true,
+            "torque_passes": true,
+            "within_joint_limits": true
+          },
+          "status": "static_failed"
+        },
+        "frozen_regression": {
+          "command_error_m": 0.00449483787256095,
+          "command_m": [
+            0.5368266919024095,
+            0.22258067054154954,
+            0.09686381940497277
+          ],
+          "dynamic_outcome": null,
+          "endpoint": {
+            "checks": {
+              "displacement": true,
+              "holding": true,
+              "mass": true,
+              "nonadjacent_stock": true,
+              "position": false,
+              "stress": true,
+              "travel": true
+            },
+            "eligible": false,
+            "error_m": 0.004501056360621879,
+            "load": {
+              "displacement_m": 2.1124222474441104e-07,
+              "elbow_residual_nm": 0.0,
+              "holding_nm": [
+                0.0,
+                3.680494274019451,
+                1.5205606474354072,
+                -0.009442909577713661,
+                0.35231249759741645,
+                -8.298205397411219e-18
+              ],
+              "stress_pa": 85173.5388182945,
+              "torque_nm": 3.680494274019451
+            },
+            "q_rad": [
+              -0.16964578892006532,
+              -0.014533838722696918,
+              0.536364829837197,
+              -0.04383055814011197,
+              -0.7559006308867872,
+              1.234281565935795e-06
+            ],
+            "stock_pairs": [
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 90.97122927,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 237.27788912,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 302.88459364,
+                "pair": [
+                  "base_column",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 359.05613931,
+                "pair": [
+                  "base_column",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 125.29692274,
+                "pair": [
+                  "upper_arm",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 196.49060037,
+                "pair": [
+                  "upper_arm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 270.81688565,
+                "pair": [
+                  "upper_arm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 65.06625337,
+                "pair": [
+                  "forearm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 127.62245897,
+                "pair": [
+                  "forearm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 63.35139264,
+                "pair": [
+                  "wrist_roll_body",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              }
+            ],
+            "tcp_m": [
+              0.5368153786183874,
+              0.22257908129249337,
+              0.09686172895556273
+            ]
+          },
+          "ik": {
+            "iterations_per_seed": 70,
+            "iterations_used": 7,
+            "outer_reach_excess_m": -0.029696946778536737,
+            "output_headroom_nm": [
+              4.0,
+              0.8544218800134424,
+              2.825069437154365,
+              3.9946709202100075,
+              3.801173420622461,
+              4.0
+            ],
+            "output_limits_nm": [
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "position_status": "reached",
+            "position_tolerance_m": 0.0001,
+            "retarget_error_m": 1.1614046954627595e-05,
+            "retarget_q_rad": [
+              -0.16964578892006532,
+              -0.014533838722696918,
+              0.536364829837197,
+              -0.04383055814011197,
+              -0.7559006308867872,
+              1.234281565935795e-06
+            ],
+            "static_holding_torque_nm": [
+              -0.0,
+              3.1455781199865576,
+              1.1749305628456348,
+              -0.005329079789992596,
+              0.19882657937753884,
+              -3.1946576047048327e-18
+            ],
+            "success": true,
+            "torque_passes": true,
+            "within_joint_limits": true
+          },
+          "status": "static_failed"
+        }
+      },
+      "start_sha256": "ce54234c33e60ece30672aa1cebd20f5343848874e1e7cd84bf86e349aa049aa",
+      "tool_m": [
+        0.45011940449818655,
+        0.18008462130543368,
+        0.01999697190475652
+      ],
+      "train_gaps_m": {
+        "delta_m": 0.05219912682182729,
+        "goal_m": 0.35261361153435267
+      }
+    },
+    "ak80": {
+      "admission": {
+        "admitted": true,
+        "historical_goal_gap_m": 0.0660454389038335,
+        "history_separate": true,
+        "training_delta_gap_m": 0.04813661394358017,
+        "training_goal_gap_m": 0.1039452748526068
+      },
+      "design": {
+        "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+        "drive": "cubemars_ak80_64_kv80",
+        "inertia_kg_m2": 0.23121919999999999,
+        "mass_kg": 1.1881544384615386
+      },
+      "hold_trace": "d289de5d37d337f784471668fcf10df69693e135dde74a7b8e21f13b0f45d0c3",
+      "observation_local_m": [
+        0.04191163278805858,
+        -0.08718216699283375,
+        0.07650299380173291
+      ],
+      "observed_original_radial": {
+        "command_m": [
+          0.54,
+          0.22000000000000003,
+          0.09499999999999999
+        ],
+        "status": "failed",
+        "trace_sha256": "052dba6af088cee4a9970465befbcc212b3760e7debaab58328368c280746120"
+      },
+      "rows": {
+        "adapted_radial": {
+          "command_error_m": 1.3877787807814457e-17,
+          "command_m": [
+            0.54,
+            0.22,
+            0.09500000000000001
+          ],
+          "dynamic_outcome": null,
+          "endpoint": {
+            "checks": {
+              "displacement": true,
+              "holding": true,
+              "mass": true,
+              "nonadjacent_stock": true,
+              "position": true,
+              "stress": true,
+              "travel": true
+            },
+            "eligible": true,
+            "error_m": 3.181248593810704e-05,
+            "load": {
+              "displacement_m": 2.1316655147099437e-07,
+              "elbow_residual_nm": 2.220446049250313e-16,
+              "holding_nm": [
+                0.0,
+                3.6949926856818562,
+                1.5352221585705146,
+                -0.008857755872269321,
+                0.35351826318052076,
+                -2.779242423839315e-18
+              ],
+              "stress_pa": 85718.01153549296,
+              "torque_nm": 3.6949926856818562
+            },
+            "q_rad": [
+              -0.16595947140337436,
+              -0.019032771885831294,
+              0.5204828898777325,
+              -0.04224445100075629,
+              -0.7207982797721405,
+              1.6505095013836887e-06
+            ],
+            "stock_pairs": [
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 89.47125472,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 235.67712867,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 301.75703676,
+                "pair": [
+                  "base_column",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 359.65624865,
+                "pair": [
+                  "base_column",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 125.86850615,
+                "pair": [
+                  "upper_arm",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 197.81211761,
+                "pair": [
+                  "upper_arm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 273.09220238,
+                "pair": [
+                  "upper_arm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 65.6503462,
+                "pair": [
+                  "forearm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 129.71815556,
+                "pair": [
+                  "forearm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 64.00038467,
+                "pair": [
+                  "wrist_roll_body",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              }
+            ],
+            "tcp_m": [
+              0.5399688795383951,
+              0.2199959240665636,
+              0.09499480982681588
+            ]
+          },
+          "ik": {
+            "iterations_per_seed": 70,
+            "iterations_used": 7,
+            "outer_reach_excess_m": -0.027256840838351004,
+            "output_headroom_nm": [
+              4.0,
+              0.8426499289966092,
+              2.813148679908722,
+              3.995001150078255,
+              3.8004929501649705,
+              4.0
+            ],
+            "output_limits_nm": [
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "position_status": "reached",
+            "position_tolerance_m": 0.0001,
+            "retarget_error_m": 3.1812485938109304e-05,
+            "retarget_q_rad": [
+              -0.16595947140337436,
+              -0.019032771885831294,
+              0.5204828898777325,
+              -0.04224445100075629,
+              -0.7207982797721405,
+              1.6505095013836887e-06
+            ],
+            "static_holding_torque_nm": [
+              -0.0,
+              3.157350071003391,
+              1.1868513200912778,
+              -0.004998849921744974,
+              0.19950704983502948,
+              -9.583972814114497e-18
+            ],
+            "success": true,
+            "torque_passes": true,
+            "within_joint_limits": true
+          },
+          "status": "static_pass"
+        },
+        "adapted_regression": {
+          "command_error_m": 0.0008276327798875659,
+          "command_m": [
+            0.5394569821747359,
+            0.22054102749641863,
+            0.09531208477679766
+          ],
+          "dynamic_outcome": null,
+          "endpoint": {
+            "checks": {
+              "displacement": true,
+              "holding": true,
+              "mass": true,
+              "nonadjacent_stock": true,
+              "position": false,
+              "stress": true,
+              "travel": true
+            },
+            "eligible": false,
+            "error_m": 0.0008379307927800681,
+            "load": {
+              "displacement_m": 2.1283481555903704e-07,
+              "elbow_residual_nm": 2.220446049250313e-16,
+              "holding_nm": [
+                0.0,
+                3.692481072969267,
+                1.5326798253344318,
+                -0.008954235848999419,
+                0.3533509664543003,
+                6.583848841806848e-18
+              ],
+              "stress_pa": 85624.41492433554,
+              "torque_nm": 3.692481072969267
+            },
+            "q_rad": [
+              -0.1665787691919947,
+              -0.018270247858858064,
+              0.5233725938299736,
+              -0.04251320450228965,
+              -0.7265469703728005,
+              1.650509501371617e-06
+            ],
+            "stock_pairs": [
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 89.73383924,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 235.9592411,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 301.96087293,
+                "pair": [
+                  "base_column",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 359.58570903,
+                "pair": [
+                  "base_column",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 125.76414633,
+                "pair": [
+                  "upper_arm",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 197.58332702,
+                "pair": [
+                  "upper_arm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 272.7124573,
+                "pair": [
+                  "upper_arm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 65.55341751,
+                "pair": [
+                  "forearm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 129.37766516,
+                "pair": [
+                  "forearm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 63.89268612,
+                "pair": [
+                  "wrist_roll_body",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              }
+            ],
+            "tcp_m": [
+              0.5394365779073886,
+              0.22053810521667472,
+              0.09530842557422153
+            ]
+          },
+          "ik": {
+            "iterations_per_seed": 70,
+            "iterations_used": 7,
+            "outer_reach_excess_m": -0.02766471624399791,
+            "output_headroom_nm": [
+              4.0,
+              0.8447003751497104,
+              2.8152271543881717,
+              3.994946701871386,
+              3.800587363607702,
+              4.0
+            ],
+            "output_limits_nm": [
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "position_status": "reached",
+            "position_tolerance_m": 0.0001,
+            "retarget_error_m": 2.0934746436827732e-05,
+            "retarget_q_rad": [
+              -0.1665787691919947,
+              -0.018270247858858064,
+              0.5233725938299736,
+              -0.04251320450228965,
+              -0.7265469703728005,
+              1.650509501371617e-06
+            ],
+            "static_holding_torque_nm": [
+              -0.0,
+              3.1552996248502896,
+              1.1847728456118285,
+              -0.005053298128613833,
+              0.19941263639229806,
+              -5.324429341174721e-18
+            ],
+            "success": true,
+            "torque_passes": true,
+            "within_joint_limits": true
+          },
+          "status": "static_failed"
+        },
+        "frozen_radial": {
+          "command_error_m": 0.003674737530842356,
+          "command_m": [
+            0.5373036443198094,
+            0.22199579203752662,
+            0.09650005870199478
+          ],
+          "dynamic_outcome": null,
+          "endpoint": {
+            "checks": {
+              "displacement": true,
+              "holding": true,
+              "mass": true,
+              "nonadjacent_stock": true,
+              "position": false,
+              "stress": true,
+              "travel": true
+            },
+            "eligible": false,
+            "error_m": 0.0036820185567177826,
+            "load": {
+              "displacement_m": 2.115313761832669e-07,
+              "elbow_residual_nm": 0.0,
+              "holding_nm": [
+                0.0,
+                3.6826890484320898,
+                1.5227874429691017,
+                -0.00935615248764408,
+                0.35243311567327307,
+                1.9362479260626178e-17
+              ],
+              "stress_pa": 85255.80896513391,
+              "torque_nm": 3.6826890484320898
+            },
+            "q_rad": [
+              -0.16893868782835605,
+              -0.01552032702022379,
+              0.5342089766358683,
+              -0.043560993779073486,
+              -0.7513353814071019,
+              1.6505095013949215e-06
+            ],
+            "stock_pairs": [
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 90.69988319,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 236.99495868,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 302.66236152,
+                "pair": [
+                  "base_column",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 359.06454439,
+                "pair": [
+                  "base_column",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 125.37428439,
+                "pair": [
+                  "upper_arm",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 196.66533554,
+                "pair": [
+                  "upper_arm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 271.12054921,
+                "pair": [
+                  "upper_arm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 65.1411572,
+                "pair": [
+                  "forearm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 127.8974863,
+                "pair": [
+                  "forearm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 63.43461911,
+                "pair": [
+                  "wrist_roll_body",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              }
+            ],
+            "tcp_m": [
+              0.5372911741396984,
+              0.22199404456017552,
+              0.0964977681404709
+            ]
+          },
+          "ik": {
+            "iterations_per_seed": 70,
+            "iterations_used": 7,
+            "outer_reach_excess_m": -0.0293723021859984,
+            "output_headroom_nm": [
+              4.0,
+              0.8526235580402126,
+              2.8232419002352644,
+              3.9947198813327973,
+              3.8011053501464,
+              4.0
+            ],
+            "output_limits_nm": [
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "position_status": "reached",
+            "position_tolerance_m": 0.0001,
+            "retarget_error_m": 1.2798661695165564e-05,
+            "retarget_q_rad": [
+              -0.16893868782835605,
+              -0.01552032702022379,
+              0.5342089766358683,
+              -0.043560993779073486,
+              -0.7513353814071019,
+              1.6505095013949215e-06
+            ],
+            "static_holding_torque_nm": [
+              -0.0,
+              3.1473764419597874,
+              1.1767580997647356,
+              -0.005280118667202692,
+              0.19889464985359978,
+              7.45420107764461e-18
+            ],
+            "success": true,
+            "torque_passes": true,
+            "within_joint_limits": true
+          },
+          "status": "static_failed"
+        },
+        "frozen_regression": {
+          "command_error_m": 0.00449476553235805,
+          "command_m": [
+            0.5368268194679412,
+            0.22258068348050092,
+            0.09686384421969928
+          ],
+          "dynamic_outcome": null,
+          "endpoint": {
+            "checks": {
+              "displacement": true,
+              "holding": true,
+              "mass": true,
+              "nonadjacent_stock": true,
+              "position": false,
+              "stress": true,
+              "travel": true
+            },
+            "eligible": false,
+            "error_m": 0.004500981311436518,
+            "load": {
+              "displacement_m": 2.1124246158228296e-07,
+              "elbow_residual_nm": 2.220446049250313e-16,
+              "holding_nm": [
+                0.0,
+                3.680496978801947,
+                1.520562886673786,
+                -0.00944314425769101,
+                0.352311471474288,
+                -5.5321369316074794e-18
+              ],
+              "stress_pa": 85173.6211644792,
+              "torque_nm": 3.680496978801947
+            },
+            "q_rad": [
+              -0.16964559868571738,
+              -0.014519002230569789,
+              0.5363451349283269,
+              -0.0438311867009108,
+              -0.7559079152431833,
+              1.6505095013917773e-06
+            ],
+            "stock_pairs": [
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 90.97303615,
+                "pair": [
+                  "base_column",
+                  "forearm"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 237.27950706,
+                "pair": [
+                  "base_column",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 302.88608936,
+                "pair": [
+                  "base_column",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 359.05675062,
+                "pair": [
+                  "base_column",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 125.29762412,
+                "pair": [
+                  "upper_arm",
+                  "wrist_roll_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 196.49120991,
+                "pair": [
+                  "upper_arm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 270.81731131,
+                "pair": [
+                  "upper_arm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 65.06613411,
+                "pair": [
+                  "forearm",
+                  "wrist_pitch_body"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 127.62201488,
+                "pair": [
+                  "forearm",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              },
+              {
+                "common_volume_mm3": 0.0,
+                "distance_mm": 63.35126013,
+                "pair": [
+                  "wrist_roll_body",
+                  "tool_flange"
+                ],
+                "status": "positive_gap"
+              }
+            ],
+            "tcp_m": [
+              0.5368155110018528,
+              0.2225790952296629,
+              0.09686175465164179
+            ]
+          },
+          "ik": {
+            "iterations_per_seed": 70,
+            "iterations_used": 7,
+            "outer_reach_excess_m": -0.029696816262543835,
+            "output_headroom_nm": [
+              4.0,
+              0.8544193065428294,
+              2.825067288429849,
+              3.994670787769014,
+              3.8011739997121983,
+              4.0
+            ],
+            "output_limits_nm": [
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0,
+              4.0
+            ],
+            "position_status": "reached",
+            "position_tolerance_m": 0.0001,
+            "retarget_error_m": 1.1609058560648488e-05,
+            "retarget_q_rad": [
+              -0.16964559868571738,
+              -0.014519002230569789,
+              0.5363451349283269,
+              -0.0438311867009108,
+              -0.7559079152431833,
+              1.6505095013917773e-06
+            ],
+            "static_holding_torque_nm": [
+              -0.0,
+              3.1455806934571706,
+              1.174932711570151,
+              -0.005329212230985918,
+              0.1988260002878016,
+              -2.1297717364698883e-18
+            ],
+            "success": true,
+            "torque_passes": true,
+            "within_joint_limits": true
+          },
+          "status": "static_failed"
+        }
+      },
+      "start_sha256": "e96cd21f7536ce8733864e00fefc6e195ae6250f6b15b79b7aa6694ae1b8f050",
+      "tool_m": [
+        0.45012147732697555,
+        0.18008415924946802,
+        0.019997064900261857
+      ],
+      "train_gaps_m": {
+        "delta_m": 0.05219878389641523,
+        "goal_m": 0.35261361153435267
+      }
+    }
+  },
+  "plan": {
+    "calibration_sha256": "4bb4d9bfefb4e6550be852c410285e990e46e31c1c5e9ef04f9fafb2b4dd3ebe",
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "frame": {
+      "name": "evaluation_jig",
+      "rotation": [
+        [
+          0,
+          -1,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "translation_m": [
+        0.4,
+        -0.1,
+        0.2
+      ]
+    },
+    "goal_m": [
+      0.54,
+      0.22,
+      0.095
+    ],
+    "limits": {
+      "displacement_limit_m": 5e-07,
+      "goal_limit_m": 0.001,
+      "stress_limit_pa": 100000.0,
+      "torque_cap_nm": 4.0
+    },
+    "payload_kg": 0.1,
+    "policies": [
+      "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+      "b349876eebd2357b3a92ccc8bf29288f57de18e2c84e4b93d6866bab65556293"
+    ],
+    "release_sha256": [
+      "ce54234c33e60ece30672aa1cebd20f5343848874e1e7cd84bf86e349aa049aa",
+      "e96cd21f7536ce8733864e00fefc6e195ae6250f6b15b79b7aa6694ae1b8f050"
+    ],
+    "scales": [
+      1.05,
+      0.97,
+      1.02
+    ],
+    "scope": "Known base tool origin. One noiseless local scale distortion on the relative displacement; both policies share observations and all stationary gates. Reused encoder, no fitting or dynamic label transfer.",
+    "sources": {
+      "embodiment-axis-scale-policy-adaptation-v1.json": "77ee8eab1e7052e4223e0b7671ab21a0b1ce9098180c64011abd57a04b95c879",
+      "embodiment-encoder-ak70-v1.json": "18e92fffb562c7886b03183a5bdb3c673a3d3740b25db5454fb4dc008fcc598d",
+      "embodiment-encoder-deep-commission-v1.json": "cfa7e47cd9790847dddd5010cbf3dd8bd8d13412332f9f9ec9ee3165c887c004",
+      "embodiment-frozen-cartesian-regression-v1.json": "6dc703d21e931ba1eeeef9a97d7c9c96a7e9860401fb56187b072868d9687e0e",
+      "embodiment-light-guide-intermediate-v1.json": "f8674cdf037aa256f09af3a696d75d690148c2138e7388ba064e26fc69caa8d6"
+    },
+    "static_position_tolerance_m": 0.0001
+  },
+  "plan_sha256": "c315e7ba0517d1c199cd92e234e9607c24dfead64b5f717df385909d7893e6a8",
+  "schema": "daedalus.encoder_drive_axis_scale.v1"
+}
