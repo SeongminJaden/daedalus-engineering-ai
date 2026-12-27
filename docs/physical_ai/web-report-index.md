@@ -2539,3 +2539,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Local textured candidate packet](workcell-label-roll-texture-motion.md#local-candidate-packet) contains the verified source and manifest. No service upload or run has occurred.
 
 [Texture mip and visible cue screen](workcell-label-roll-texture-motion.md#texture-mip-and-visible-cue-screen) models source-only cue attenuation and spool mip bytes. No service result or GPU residency is verified.
+
+[Candidate texture contrast review](workcell-label-roll-texture-motion.md#candidate-texture-contrast-review) adds receipt-bound static cue measurements. Only synthetic controls were evaluated.

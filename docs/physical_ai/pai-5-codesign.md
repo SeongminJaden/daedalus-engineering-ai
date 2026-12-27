@@ -2179,3 +2179,5 @@ commissioning of the changed sections remains unassessed.
 [Loaded encoder retiming](encoder-deep-retime.md) preserves a failed 100 g task. A single 2.5 s replay reduces peak requested torque to 3.701486 N·m, still above the 3.700 N·m budget.
 
 [Loaded encoder light gauge](encoder-light-gauge.md) records the mass and stress tradeoff of a 3.0 mm wall. The target stress gate blocks task motion.
+
+[Loaded encoder actuator substitution](encoder-ak70-commission.md) passes nine simulated gates with the AK70-10 at the original deadline. Torque margin is 0.001163 N·m; installed qualification remains open.

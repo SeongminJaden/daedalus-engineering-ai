@@ -1,0 +1,237 @@
+{
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.label_roll_texture_mip_return.v1",
+    "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "candidate_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "visibility_sha256": "cd67cfcb9b8447101f480fe1d0f04584c6eeb7577a34414c8b7e2d88791f74b9",
+    "contrast_fraction": 0.5,
+    "service_provenance_verified": false,
+    "scope": "Static registered candidate texels at source-visible probes. Candidate motion, occlusion, rendering and GPU residency require separate review.",
+    "status": "compared",
+    "views": {
+      "overhead": [
+        {
+          "time_s": 0.0,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 0.5,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 1.0,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 1.5,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 2.0,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        }
+      ],
+      "oblique": [
+        {
+          "time_s": 0.0,
+          "source_visible_cues": 1,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 0.5,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 1.0,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 1.5,
+          "source_visible_cues": 2,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 2.0,
+          "source_visible_cues": 2,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        }
+      ],
+      "along_slot": [
+        {
+          "time_s": 0.0,
+          "source_visible_cues": 3,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 0.5,
+          "source_visible_cues": 3,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 1.0,
+          "source_visible_cues": 3,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 1.5,
+          "source_visible_cues": 3,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 2.0,
+          "source_visible_cues": 3,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        }
+      ]
+    },
+    "registered_probes": 32
+  },
+  "reduced": {
+    "schema": "daedalus.label_roll_texture_mip_return.v1",
+    "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "candidate_sha256": "e9daceae560afe05d86fe65d8992c11f589dd378dbbe2b152182aebd0d8df144",
+    "visibility_sha256": "cd67cfcb9b8447101f480fe1d0f04584c6eeb7577a34414c8b7e2d88791f74b9",
+    "contrast_fraction": 0.5,
+    "service_provenance_verified": false,
+    "scope": "Static registered candidate texels at source-visible probes. Candidate motion, occlusion, rendering and GPU residency require separate review.",
+    "status": "compared",
+    "views": {
+      "overhead": [
+        {
+          "time_s": 0.0,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 0.5,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 1.0,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 1.5,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 2.0,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        }
+      ],
+      "oblique": [
+        {
+          "time_s": 0.0,
+          "source_visible_cues": 1,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 0.5,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 1.0,
+          "source_visible_cues": 0,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": []
+        },
+        {
+          "time_s": 1.5,
+          "source_visible_cues": 2,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": [
+            13,
+            19
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "source_visible_cues": 2,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": [
+            13,
+            19
+          ]
+        }
+      ],
+      "along_slot": [
+        {
+          "time_s": 0.0,
+          "source_visible_cues": 3,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": [
+            19
+          ]
+        },
+        {
+          "time_s": 0.5,
+          "source_visible_cues": 3,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": [
+            19
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "source_visible_cues": 3,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": [
+            19
+          ]
+        },
+        {
+          "time_s": 1.5,
+          "source_visible_cues": 3,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": [
+            19
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "source_visible_cues": 3,
+          "unresolved_probe_ids": [],
+          "attenuated_probe_ids": [
+            19
+          ]
+        }
+      ]
+    },
+    "registered_probes": 32
+  }
+}

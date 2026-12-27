@@ -94,3 +94,15 @@ The modeled spool chain falls from 174,764 bytes at level 0 to 684 bytes at leve
 python -m scripts.screen_label_roll_texture_mips
 python -m pytest -q tests/test_label_roll_texture_mips.py tests/test_screen_label_roll_texture_visibility.py
 ```
+
+## Candidate texture contrast review
+
+The [synthetic return controls](workcell-label-roll-texture-mip-return-controls-v1.json) compare registered source-visible probes against a candidate GLB. A level-5 box-filtered spool texture attenuates two unique oblique probes and one along-slot probe below half of source contrast. The identity control attenuates none. All 32 static probes register in both controls.
+
+The receipt reviewer accepts an optional `--mips` flag after normal WEB or APP evidence binding. The APP path still requires closed cloud evidence. This measurement uses source visibility and candidate static texels. Candidate motion, occlusion and rendered recognition require separate checks. No service output was evaluated.
+
+```sh
+python -m scripts.review_label_roll_texture_mips --controls
+python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb --mips
+python -m pytest -q tests/test_label_roll_texture_mip_return.py tests/test_label_roll_texture_receipt.py
+```
