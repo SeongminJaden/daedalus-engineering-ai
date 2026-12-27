@@ -3619,3 +3619,7 @@ commissioning of the changed sections remains unassessed.
 [Two-datum design search](two-datum-design-search.md) selects the minimum-mass feasible design from pinned simulations and abstains under joint tight caps.
 
 [Stratified lattice transfer](stratified-lattice-transfer.md) records two passing combined-policy simulations where the frozen policy abstained. The frozen physical outcomes remain unknown.
+
+[Stratified design choice](stratified-design-choice.md) selects only designs with executed passing evidence for every required task.
+
+[Stratified episode evidence](stratified-episode-dataset.md) preserves eight records, two unique traces and censored outcomes.

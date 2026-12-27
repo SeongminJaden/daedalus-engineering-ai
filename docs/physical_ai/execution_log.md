@@ -24068,3 +24068,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Stratified transfer](stratified-lattice-transfer.md) seals one datum at 45 and 95 mm. At 95 mm the combined adapter passed both simulated designs while the frozen policy abstained. At 45 mm both methods withheld execution.
 - [Source confusion](web-high-detail-preflight.md#cross-source-identity-control) changes 288 sampled decisions when authored 002 is assigned to 001. WEB and APP local checks reject exact cross-source collisions. No service defect is established.
 - Official guidance and notice index reviewed. WEB session expired; organizer search returned no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Stratified selection and episode export
+
+- [Design choice](stratified-design-choice.md) selects 3.59 mm for three mandatory tasks under registered caps, 3.61 mm at 91 kPa, and abstains when all four tasks are mandatory.
+- [Episode evidence](stratified-episode-dataset.md) retains eight records, two unique traces, four forecast withholdings and two abstentions. The grouped export is evaluation-only.
+- Official desktop requirements and release index reviewed. WEB session expired, organizer search returned no actionable reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

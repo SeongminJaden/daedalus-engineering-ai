@@ -2734,3 +2734,12 @@ authorization was verified in this review. No installation or launch occurred.
 [APP bushing input plan](app-bushing-isolation.md) compares authored full-scene and static inputs locally. Host approval and execution remain unverified.
 
 [APP 3DGS camera preflight](app-3dgs-camera-plan.md) preserves local source and rig hashes. Capture provenance and vendor format remain unverified.
+
+#### Desktop requirements recheck, 27 December 2026
+
+The [official download page](https://greneta.ai/download) still requires
+host approval and Ubuntu 24.04 LTS. The detailed minimum is 12 cores,
+64 GB RAM, 16 GB VRAM and driver 570.26 or later. The page lists at least
+1 TB workspace and Vulkan for 3DGS rendering. Quitting deletes unfinished
+jobs and returns the license. Sign out before switching hosts. No approved
+cloud host, desktop run or billing was verified.

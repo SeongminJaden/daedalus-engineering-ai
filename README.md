@@ -3522,3 +3522,7 @@ intervals do not bound the changed-plant simulations.
 [Two-datum design search](docs/physical_ai/two-datum-design-search.md) selects the minimum-mass feasible design from pinned simulations and abstains under joint tight caps.
 
 [Stratified lattice transfer](docs/physical_ai/stratified-lattice-transfer.md) records two passing combined-policy simulations where the frozen policy abstained. The frozen physical outcomes remain unknown.
+
+[Stratified design choice](docs/physical_ai/stratified-design-choice.md) selects only designs with executed passing evidence for every required task.
+
+[Stratified episode evidence](docs/physical_ai/stratified-episode-dataset.md) preserves eight records, two unique traces and censored outcomes.
