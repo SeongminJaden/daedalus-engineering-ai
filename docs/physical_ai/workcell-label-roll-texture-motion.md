@@ -256,3 +256,24 @@ screens, not measured detector performance or verified service defects.
 .venv/bin/python -m scripts.review_label_roll_texture_visibility --controls
 .venv/bin/python -m pytest -q tests/test_compare_label_roll_tracks.py
 ```
+
+## Sampled spool–jaw surface gaps
+
+The [surface-gap reviewer](../../scripts/review_label_roll_surface_gap.py)
+samples vertices in both directions between the spool and each jaw at five
+times. It records the nearest opposing face and world-space witness. The
+identity control has minimum sampled gaps of approximately 1.018 mm and
+1.000 mm. A synthetic 60 mm inward right-jaw shift reduces the right sampled
+minimum to approximately 0.068 mm.
+
+These distances upper-bound the true surface distance at the sampled times.
+The screen can miss edge crossings and intermediate motion and cannot
+establish penetration or continuous clearance. The reviewer bounds vertex
+samples, face count and total triangle queries. Use `--surface-gap` with the
+receipt reviewer for WEB or for APP with closed cloud evidence. No service
+return was evaluated.
+
+```sh
+.venv/bin/python -m scripts.review_label_roll_surface_gap --controls
+.venv/bin/python -m pytest -q tests/test_label_roll_surface_gap.py
+```

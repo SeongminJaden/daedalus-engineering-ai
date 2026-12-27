@@ -3746,3 +3746,6 @@ requested torque exceeds the registered cap.
 [Two-sample TCP error filtering](docs/physical_ai/tcp-noise-filter-transfer.md)
 reduces peak requested torque on one new noise sequence but remains above
 the registered limit.
+
+[Constrained TCP controller selection](docs/physical_ai/tcp-noise-control-choice.md)
+abstains when both candidates exceed the development torque cap.

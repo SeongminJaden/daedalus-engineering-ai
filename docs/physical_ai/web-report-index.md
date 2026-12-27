@@ -2571,3 +2571,7 @@ No live result or camera detection was measured.
 [Matched visible-cue attribution](workcell-label-roll-texture-motion.md#matched-visible-cue-attribution)
 adds per-view and per-time loss counts and witnesses to the paired review.
 Only synthetic controls were evaluated.
+
+[Sampled spool–jaw surface gaps](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps)
+adds bidirectional geometric witnesses to local WEB review. Synthetic controls
+only; no service return was evaluated.

@@ -24661,3 +24661,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [TCP filter transfer](tcp-noise-filter-transfer.md) evaluates a fixed two-sample error mean on seed 8117. Peak requested torque falls from 3.722284 to 3.709916 N·m, still above the 3.700 N·m cap. Both runs pass the other sampled gates. One sequence does not estimate failure probability.
 - [Matched visible-cue attribution](workcell-label-roll-texture-motion.md#matched-visible-cue-attribution) adds loss reasons to extended WEB and APP comparisons. The synthetic UV shift produces appearance losses. Unresolved rays block comparison.
 - Fifteen focused tests pass and the filter report replays byte-identically. Organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.
+
+## 2026-12-28 KST — Constrained controller choice and surface-gap witnesses
+
+- [Controller choice](tcp-noise-control-choice.md) abstains on seed 8111. Both modes exceed the 3.700 N·m cap. Archived seed 8117 shows lower filtered torque, while seed 8111 shows a slight increase. Both share the same task and release.
+- [Surface-gap review](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps) compares sampled vertex-to-surface distances. A shifted right jaw reduces the sampled minimum from 1.000 to 0.068 mm. This does not establish collision or continuous clearance.
+- Eleven focused tests pass and the controller-choice report replays byte-identically. Organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.

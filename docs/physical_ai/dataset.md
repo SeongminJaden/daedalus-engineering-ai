@@ -3829,3 +3829,6 @@ draws and full measured trace alongside the clean reference summary.
 
 [Two-sample TCP error filtering](tcp-noise-filter-transfer.md) records paired
 control and filtered traces on the same new noise sequence.
+
+[Constrained TCP controller selection](tcp-noise-control-choice.md) retains
+development and retrospective transfer outcomes, including abstention.

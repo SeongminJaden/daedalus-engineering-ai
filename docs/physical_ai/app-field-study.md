@@ -2866,3 +2866,7 @@ No APP runtime or service output was measured.
 [Matched visible-cue attribution](workcell-label-roll-texture-motion.md#matched-visible-cue-attribution)
 can compare declared APP cue visibility after closed cloud evidence is bound.
 No APP runtime or service output was measured.
+
+[Sampled spool–jaw surface gaps](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps)
+is available for declared APP returns after closed cloud evidence is bound.
+No APP runtime or service output was measured.

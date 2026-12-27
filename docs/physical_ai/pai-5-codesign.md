@@ -2217,3 +2217,6 @@ with one fixed noisy sequence. Tracking passes, but the torque cap fails.
 
 [Two-sample TCP error filtering](tcp-noise-filter-transfer.md) evaluates a
 fixed causal mitigation on one new noise sequence. Torque remains above cap.
+
+[Constrained TCP controller selection](tcp-noise-control-choice.md) seals
+an abstention on development evidence and preserves the transfer results.
