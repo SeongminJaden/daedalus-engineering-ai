@@ -3545,3 +3545,7 @@ commissioning of the changed sections remains unassessed.
 ### One-second return
 
 [The retimed trial](indicator-return-one-second.md) passes tracking and torque limits while exceeding the scenario stress cap.
+
+### Return stress attribution
+
+[The diagnostic](indicator-return-attribution.md) compares gravity-only controls with dynamic stress and tests one longer return.

@@ -23891,3 +23891,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The one-second return](indicator-return-one-second.md) removes clipping and passes tracking, but reaches 95.650 kPa against the 92 kPa cap. The next release remains unmatched.
 - [The shutter control](moving-shutter.md) blocks 25/25 sampled elevated-view rays at 0.50 s and 0/25 at 0.25 s. Historical source screening found no match.
 - Guides reviewed. WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Return stress attribution and shutter intervals
+
+- [The diagnostic](indicator-return-attribution.md) identifies a 92.795 kPa peak on a 1.5 s return, still above the 92 kPa cap. The achieved relay release remains unmatched.
+- [The shutter interval study](shutter-ray-intervals.md) finds 38.224 ms of common intersection for 25 fixed elevated-view rays during the studied interval.
+- Guides reviewed. WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

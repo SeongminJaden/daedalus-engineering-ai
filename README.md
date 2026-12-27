@@ -3448,3 +3448,7 @@ intervals do not bound the changed-plant simulations.
 ### One-second return
 
 [The retimed trial](docs/physical_ai/indicator-return-one-second.md) passes tracking and torque limits while exceeding the scenario stress cap.
+
+### Return stress attribution
+
+[The diagnostic](docs/physical_ai/indicator-return-attribution.md) compares gravity-only controls with dynamic stress and tests one longer return.

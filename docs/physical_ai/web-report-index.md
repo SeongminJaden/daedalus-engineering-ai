@@ -2354,3 +2354,7 @@ obtained and no category grants automatic approval.
 ### Moving shutter control
 
 [The local fixture](moving-shutter.md) measures time-specific camera occlusion. No service result is established.
+
+### Shutter intersection intervals
+
+[The local interval study](shutter-ray-intervals.md) bounds shutter intersections on fixed sampled rays. No service result is established.
