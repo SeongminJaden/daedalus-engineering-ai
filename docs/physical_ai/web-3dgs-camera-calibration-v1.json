@@ -1,0 +1,78 @@
+{
+  "schema": "daedalus.synthetic_3dgs_camera_screen.v1",
+  "synthetic": true,
+  "source_sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
+  "rig": {
+    "schema": "daedalus.synthetic_pinhole_rig.v1",
+    "frame": "fixture_world_m",
+    "width": 96,
+    "height": 96,
+    "fx": 110.0,
+    "fy": 110.0,
+    "cx": 48.0,
+    "cy": 48.0,
+    "cameras": [
+      {
+        "name": "front",
+        "eye": [
+          0.38,
+          -0.55,
+          0.31
+        ],
+        "target": [
+          0.0,
+          0.0,
+          0.055
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      {
+        "name": "oblique",
+        "eye": [
+          -0.48,
+          -0.36,
+          0.38
+        ],
+        "target": [
+          0.0,
+          0.0,
+          0.055
+        ],
+        "up": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      }
+    ]
+  },
+  "perturbation_world_m": [
+    0.005,
+    0,
+    0
+  ],
+  "results": {
+    "front": {
+      "identity_pixel_error": 0.0,
+      "guard_center_rms_px": 0.6648843432198667,
+      "perturbed_center_rms_px": 0.66518882087171,
+      "perturbed_center_max_px": 0.9888889431312564,
+      "perturbed_rgb_mae": 0.01967048677660538,
+      "perturbed_alpha_mae": 0.03642165077144725
+    },
+    "oblique": {
+      "identity_pixel_error": 0.0,
+      "guard_center_rms_px": 0.5836458089734816,
+      "perturbed_center_rms_px": 0.6081449335940156,
+      "perturbed_center_max_px": 0.9400152958384331,
+      "perturbed_rgb_mae": 0.019554702443442373,
+      "perturbed_alpha_mae": 0.0365039241679295
+    }
+  },
+  "service_result_verified": false,
+  "scope": "First-order pinhole projection of isotropic Gaussians with DC color. The rig schema is local, not a verified AeroPyle camera-file format. No capture, mesh conversion or service rendering is measured."
+}

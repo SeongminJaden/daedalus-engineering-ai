@@ -25,3 +25,5 @@ Reproduce the simulation with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m projects.manipulator.embodiment_upper_wall_yaw_relay`.
 Rebuild the certificate with
 `env -u PYTHONPATH .venv/bin/python -m projects.manipulator.embodiment_wall_selection_certificate`.
+
+[Bobbin-rack admission](bobbin-rack-transfer.md) records a rejected target family with no policy or dynamics outcome.

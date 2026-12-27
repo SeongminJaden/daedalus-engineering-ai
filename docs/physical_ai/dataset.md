@@ -3601,3 +3601,5 @@ commissioning of the changed sections remains unassessed.
 [Upper-wall yaw indicator](upper-wall-yaw-indicator.md) adds the eleventh discrete case. The upper yaw relay remains unobserved.
 
 [Complete discrete wall selection](upper-wall-yaw-relay.md) records all 12 simulated cells and their limiting margins.
+
+[Bobbin-rack admission](bobbin-rack-transfer.md) records a rejected target family with no policy or dynamics outcome.

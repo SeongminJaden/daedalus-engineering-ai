@@ -2732,3 +2732,5 @@ unfinished jobs and returns the license. No host approval or cloud
 authorization was verified in this review. No installation or launch occurred.
 
 [APP bushing input plan](app-bushing-isolation.md) compares authored full-scene and static inputs locally. Host approval and execution remain unverified.
+
+[APP 3DGS camera preflight](app-3dgs-camera-plan.md) preserves local source and rig hashes. Capture provenance and vendor format remain unverified.

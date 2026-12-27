@@ -3504,3 +3504,5 @@ intervals do not bound the changed-plant simulations.
 [Upper-wall yaw indicator](docs/physical_ai/upper-wall-yaw-indicator.md) extends discrete coverage to 11/12 cases.
 
 [Complete discrete wall selection](docs/physical_ai/upper-wall-yaw-relay.md) records all 12 sampled cases and their bottlenecks. [APP input planning](docs/physical_ai/app-bushing-isolation.md) remains local.
+
+[Bobbin-rack admission](docs/physical_ai/bobbin-rack-transfer.md) preserves an excluded target family. [3DGS camera controls](docs/physical_ai/web-3dgs-camera-calibration.md) measure synthetic projection sensitivity.

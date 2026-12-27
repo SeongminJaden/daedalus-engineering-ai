@@ -1,0 +1,19 @@
+# Synthetic 3DGS camera calibration control
+
+The [projection screen](../../scripts/screen_3dgs_camera_calibration.py)
+projects the authored 378-splat inspection cell with two local pinhole
+cameras. A 5 mm world-X translation moves each camera and its target
+together, retaining its orientation. The first-order projected covariance
+uses the pinhole Jacobian for isotropic Gaussians and constant SH color.
+
+The front and oblique views show guard-center RMS shifts of 0.665 and
+0.584 pixels. RGB mean absolute errors are 0.01967 and 0.01955 on a
+0–1 scale. These are synthetic projections at 96 × 96 pixels. The screen
+does not model full 3DGS rendering, capture calibration or mesh conversion.
+
+The [control report](web-3dgs-camera-calibration-v1.json) records the local
+rig and perturbation. The rig schema is a local research format. GRENETA
+camera-file compatibility and service results remain unverified.
+
+Reproduce with
+`env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_3dgs_camera_calibration`.

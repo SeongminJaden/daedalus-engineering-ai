@@ -2411,3 +2411,5 @@ result is established.
 [Derived witness verification](web-bushing-isolation.md#verify-the-derived-witness)
 checks local measurement preservation for one selected mechanism. No isolated
 service rerun or new WEB result is claimed.
+
+[Camera calibration control](web-3dgs-camera-calibration.md) measures local synthetic pinhole sensitivity. No service conversion is established.

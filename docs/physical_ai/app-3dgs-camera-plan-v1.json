@@ -1,0 +1,32 @@
+{
+  "schema": "daedalus.app_3dgs_camera_plan.v1",
+  "track": "APP",
+  "source_sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
+  "source_bytes": 95272,
+  "splats": 378,
+  "rig_sha256": "1edc55ceca354605795017d9482da529bbc1010b101be390525666b4324aba3f",
+  "rig_schema": "daedalus.synthetic_pinhole_rig.v1",
+  "views": [
+    {
+      "name": "front",
+      "in_frame_centers": 378,
+      "min_depth_m": 0.5321113545857918
+    },
+    {
+      "name": "oblique",
+      "in_frame_centers": 378,
+      "min_depth_m": 0.5034679293407985
+    }
+  ],
+  "blockers": [
+    "host_approval_unverified",
+    "cloud_authorization_unverified",
+    "app_history_unverified",
+    "camera_file_format_unverified",
+    "no_capture_camera_provenance",
+    "billing_and_quote_unverified"
+  ],
+  "execution_verified": false,
+  "spending_authorized": false,
+  "scope": "Synthetic source and local pinhole rig only. This rig is not a verified AeroPyle camera file. No capture, APP result or cloud resource is used."
+}

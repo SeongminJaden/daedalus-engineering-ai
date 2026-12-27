@@ -24011,3 +24011,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Upper yaw relay](upper-wall-yaw-relay.md) completes 12/12 sampled cases. The registered caps select 3.60 mm. The certificate records the limiting stress and torque cells.
 - [APP input plan](app-bushing-isolation.md) preflights two authored inputs with distinct hashes. Neither is an APP execution result.
 - Official feature guidance and organizer search reviewed. WEB session expired with no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Independent target admission and camera controls
+
+- [Bobbin-rack transfer](bobbin-rack-transfer.md) rejects all three marks on historical spacing. Both designs remain unassessed. No policy query or dynamics ran.
+- [3DGS camera control](web-3dgs-camera-calibration.md) measures synthetic pinhole sensitivity to a 5 mm camera translation. It does not establish service rendering.
+- [APP camera plan](app-3dgs-camera-plan.md) records source and local rig hashes. Capture provenance, vendor format and host approval remain unverified.
+- Official guidance and organizer search reviewed. WEB session expired with no actionable reply. No upload, debit, cloud action or APP run occurred.

@@ -62,3 +62,5 @@ color and GPU rendering are outside the model.
 .venv/bin/python -m scripts.screen_3dgs_edit_projection
 .venv/bin/python -m pytest -q tests/test_screen_3dgs_edit_projection.py
 ```
+
+[Camera calibration control](web-3dgs-camera-calibration.md) measures local synthetic pinhole sensitivity. No service conversion is established.
