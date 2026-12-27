@@ -3520,3 +3520,5 @@ intervals do not bound the changed-plant simulations.
 [Fixture datum execution](docs/physical_ai/lattice-datum-execution.md) records two passing simulations with shared commands. The fallback was not exercised.
 
 [Two-datum design search](docs/physical_ai/two-datum-design-search.md) selects the minimum-mass feasible design from pinned simulations and abstains under joint tight caps.
+
+[Stratified lattice transfer](docs/physical_ai/stratified-lattice-transfer.md) records two passing combined-policy simulations where the frozen policy abstained. The frozen physical outcomes remain unknown.

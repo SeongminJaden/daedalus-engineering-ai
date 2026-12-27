@@ -24062,3 +24062,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - WEB high-detail review now retains fit witnesses and drafts a single local finding from a changed decision. Synthetic controls produce no identity draft and one shifted-bushing draft.
 - APP [bound fit screening](app-bound-workcell-pair.md#bound-fit-screening) stops on mismatched cloud evidence. Local regressions passed.
 - Official guidance and notice index reviewed. WEB session expired; organizer search returned no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Stratified policy transfer and source identity
+
+- [Stratified transfer](stratified-lattice-transfer.md) seals one datum at 45 and 95 mm. At 95 mm the combined adapter passed both simulated designs while the frozen policy abstained. At 45 mm both methods withheld execution.
+- [Source confusion](web-high-detail-preflight.md#cross-source-identity-control) changes 288 sampled decisions when authored 002 is assigned to 001. WEB and APP local checks reject exact cross-source collisions. No service defect is established.
+- Official guidance and notice index reviewed. WEB session expired; organizer search returned no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

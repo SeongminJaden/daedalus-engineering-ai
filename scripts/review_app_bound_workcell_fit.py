@@ -5,9 +5,15 @@ from pathlib import Path
 
 from scripts.review_app_bound_workcell_pair import review as bind_pair
 from scripts.screen_app_workcell_fit import screen
+from scripts.check_workcell_source_collision import collisions
 
 
 def review(bundle, receipts, clouds, outputs, settings, build, as_of, max_delta_um):
+    conflicts = collisions(outputs)
+    if conflicts:
+        return dict(schema="daedalus.app_bound_workcell_fit.v1", status="review_required",
+                    blockers=["cross_source_output_identity"], conflicts=conflicts, fit=None,
+                    spending_authorized=False, evidence_authenticity_verified=False)
     bound = bind_pair(bundle, receipts, clouds, outputs, settings, build, as_of)
     result = dict(schema="daedalus.app_bound_workcell_fit.v1", status="review_required",
                   blockers=bound["blockers"], fit=None, spending_authorized=False,

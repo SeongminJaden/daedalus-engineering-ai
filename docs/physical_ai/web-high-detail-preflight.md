@@ -55,3 +55,22 @@ local fit finding. The synthetic example is
 `.venv/bin/python -m scripts.review_web_high_detail_receipt --control shifted --draft-bore`.
 An identity control produces no draft. Review provenance and the selected
 witness manually before any report.
+
+## Cross-source identity control
+
+The [source confusion control](../../scripts/study_workcell_source_confusion.py)
+compares the authored 002 derivative against 001 as a deliberately incorrect
+assignment. It changes 288 sampled fit decisions, compared with zero for
+identity. At bushing-0-0 and an 18 µm offset, the margin changes from
+−1.006754 to +1.812124 µm. These differences come from the authored mesh
+variants and do not establish an optimizer defect.
+
+The WEB receipt binder and APP fit wrapper reject an output whose exact
+hash matches the other pinned source. This catches byte-identical swaps
+only. A legitimate output can also equal another source, so review the
+receipt manually. The [control record](workcell-source-confusion-v1.json)
+retains the source identities and a witness.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.study_workcell_source_confusion
+```

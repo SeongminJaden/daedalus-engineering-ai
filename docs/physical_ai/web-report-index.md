@@ -2417,3 +2417,5 @@ service rerun or new WEB result is claimed.
 [High-detail workcell preflight](web-high-detail-preflight.md) verifies the 001/002 source pair and historical input matches. The 001 source matches job 400. The current state of draft 731 and its quote remain unverified. No WEB result was produced.
 
 [High-detail return controls](web-high-detail-preflight.md#local-return-review) distinguish a synthetic 5 µm bushing shift from identity. Six fit decisions change while sampled visibility counts stay fixed. No WEB return or issue submission occurred.
+
+[Cross-source control](web-high-detail-preflight.md#cross-source-identity-control) demonstrates 288 changed sampled decisions when the authored 002 source is misassigned to 001. The local binder blocks exact swaps. No service finding is established.

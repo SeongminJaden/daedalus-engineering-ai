@@ -44,3 +44,5 @@ retains failed and unresolved cases and grants no spending authority.
 The example cap is illustrative. Use a task-specific limit fixed before
 review. All receipt and output paths should remain private. The regression
 uses synthetic evidence and establishes no APP execution.
+
+The [cross-source control](web-high-detail-preflight.md#cross-source-identity-control) checks for byte-identical swaps between the paired sources before APP fit screening. A match requires manual review. It does not authenticate the output.

@@ -22,10 +22,10 @@ def test_bound_fit_preserves_failure_and_unknown(monkeypatch):
     bound = dict(schema="daedalus.app_bound_workcell_pair.v1", status="declared_bound",
                  blockers=[], comparison=dict(schema="daedalus.app_workcell_pair_review.v1", cases=cases))
     monkeypatch.setattr(study, "bind_pair", lambda *a: bound)
-    assert study.review(*([None] * 7), 1)["status"] == "within_sampled_caps"
+    assert study.review(None, None, None, {}, None, None, None, 1)["status"] == "within_sampled_caps"
     cases[0]["unresolved_nodes"] = ["bushing-0-0"]
-    assert study.review(*([None] * 7), 1)["status"] == "unresolved"
+    assert study.review(None, None, None, {}, None, None, None, 1)["status"] == "unresolved"
     cases[1]["changed_decisions"] = 1
-    assert study.review(*([None] * 7), 1)["status"] == "failed"
+    assert study.review(None, None, None, {}, None, None, None, 1)["status"] == "failed"
     with pytest.raises(ValueError):
-        study.review(*([None] * 7), float("nan"))
+        study.review(None, None, None, {}, None, None, None, float("nan"))

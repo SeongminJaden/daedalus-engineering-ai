@@ -5,6 +5,7 @@ from pathlib import Path
 
 from scripts.bind_beta_evidence_receipt import amount, sha as valid_sha
 from scripts.check_complex_workcell_bore_resolution import PINS
+from scripts.check_workcell_source_collision import collisions
 from scripts.compare_complex_bore_return import compare as bore_compare
 from scripts.compare_complex_camera_pair import compare as camera_compare, source_bytes
 from scripts.compare_complex_workcell_connectivity import inspect_blob, compare_rows
@@ -30,6 +31,8 @@ def bind(receipt, candidate):
     if debit > quote:
         raise ValueError("Posted debit exceeds quote; reconcile before review")
     amount(receipt.get("elapsed_seconds"))
+    if collisions({SOURCE: candidate}):
+        raise ValueError("Output matches the other pinned workcell source")
     return source_bytes(SOURCE)
 
 

@@ -1,0 +1,33 @@
+{
+  "schema": "daedalus.workcell_source_confusion.v1",
+  "sources": {
+    "complex-workcell-001.glb": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "complex-workcell-002.glb": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032"
+  },
+  "identity_changed_decisions": 0,
+  "cross_source_changed_decisions": 288,
+  "cross_source_unresolved_nodes": [],
+  "cross_source_maximum_delta_um": 2.837607296024558,
+  "example": {
+    "node": "bushing-0-0",
+    "offset_um": 18,
+    "heading_deg": 0,
+    "source_um": -1.0067536904585783,
+    "supplied_um": 1.8121240803279508,
+    "delta_um": 2.8188777707865293,
+    "fit_decision_changed": true
+  },
+  "rejected_assignments": [
+    {
+      "declared_source": "complex-workcell-001.glb",
+      "output_matches_source": "complex-workcell-002.glb",
+      "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032"
+    },
+    {
+      "declared_source": "complex-workcell-002.glb",
+      "output_matches_source": "complex-workcell-001.glb",
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b"
+    }
+  ],
+  "scope": "Local control compares the authored 002 derivative against 001. Different tessellation changes sampled margins. This is not an optimizer return or a defect. Exact hash collisions detect only byte-identical swaps."
+}

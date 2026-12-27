@@ -3617,3 +3617,5 @@ commissioning of the changed sections remains unassessed.
 [Fixture datum execution](lattice-datum-execution.md) records two passing simulations with shared commands. The fallback was not exercised.
 
 [Two-datum design search](two-datum-design-search.md) selects the minimum-mass feasible design from pinned simulations and abstains under joint tight caps.
+
+[Stratified lattice transfer](stratified-lattice-transfer.md) records two passing combined-policy simulations where the frozen policy abstained. The frozen physical outcomes remain unknown.
