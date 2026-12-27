@@ -2611,3 +2611,6 @@ was evaluated.
 [Rotating label-roll candidate](web-label-roll-rotation.md) adds an angular
 motion control to the textured scene. Local identity and frozen-rotation
 controls are available. No WEB job or issue was submitted.
+
+[Texture-cue visibility](web-label-roll-rotation.md#sampled-texture-cue-visibility)
+screens the rotating source with fixed-camera rays. It adds no service result.

@@ -2912,3 +2912,6 @@ mesh/texture payload is unchanged at 3,969,796 hypothetical bytes. Animation
 accessors and runtime overhead are separate. No GPU memory or APP run was
 measured. Reproduce with
 `.venv/bin/python -m scripts.preflight_app_label_roll_rotation`.
+
+The [rotating-source cue screen](web-label-roll-rotation.md#sampled-texture-cue-visibility)
+is a local geometric reference for a possible authorized APP comparison.

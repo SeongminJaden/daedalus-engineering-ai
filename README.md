@@ -3792,3 +3792,7 @@ and final error is 0.231 mm. Physical validation remains open.
 [Label-roll transfer](docs/physical_ai/ak70-label-arbor-lengths.md) tests the
 selected shorter forearm on a fixture excluded from length selection.
 Both designs pass in simulation; the shorter arm reduces torque and stress.
+
+[The 120 g payload trial](docs/physical_ai/ak70-short-link-120g.md) passes
+both simulated tasks on the shorter arm. Encoder torque margin falls to
+0.036240 N·m. Maximum payload and hardware capacity remain unverified.

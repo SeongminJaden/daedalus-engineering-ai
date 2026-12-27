@@ -3868,3 +3868,7 @@ the original encoder's withheld outcome and the new task traces separately.
 [Label-roll transfer](ak70-label-arbor-lengths.md) retains both independently
 commissioned 110 g designs and their paired task traces. The fixture was
 excluded from length selection and was previously studied with the policy.
+
+[The 120 g trial](ak70-short-link-120g.md) adds a separately commissioned
+load case with paired task traces. Keep both loads grouped by design and task
+when constructing data splits. Two loads do not establish a continuous bound.

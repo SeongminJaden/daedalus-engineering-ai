@@ -26,3 +26,17 @@ Generate one new local file and inspect a returned GLB with
 The generator refuses to overwrite an existing file. Archived fingerprints
 have no exact match among the indexed inputs. The live job list, quote and
 balance still require verification before any submission. No job was started.
+
+## Sampled texture-cue visibility
+
+The [local cue screen](label-roll-rotation-cues-v1.json) maps four UV anchors
+to outermost source triangles and projects them at 0, 1 and 2 s. Fixed-camera
+rays test occlusion by the six fixture meshes. The base is excluded by a
+separating X-bound check.
+
+Overhead sees none of the 12 anchor-time samples in either motion. Oblique
+sees four of 12 in the translation-only control and three of 12 with rotation.
+At 1 s the purple anchor becomes occluded in the rotating case. These are
+point visibility checks, not rendered pixel or detector accuracy results.
+
+Reproduce with `.venv/bin/python -m scripts.screen_label_roll_rotation_cues`.

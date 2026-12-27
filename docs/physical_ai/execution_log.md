@@ -24733,3 +24733,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Label-arbor transfer](ak70-label-arbor-lengths.md) passes nine gates for both designs. The shorter arm reduces peak request from 3.425376 to 3.247598 N·m and increases minimum stock gap from 21.014 to 27.841 mm. Final error rises from 0.339 to 0.363 mm. This fixture was excluded from link selection and was historically studied with the policy.
 - [Rotating label-roll candidate](web-label-roll-rotation.md) adds a 90-degree spool rotation. Local identity and frozen-rotation controls yield 0 and 84.853 mm maximum vertex error. The mesh and texture payload is unchanged; the GLB grows by 548 bytes.
 - Seven focused tests pass. Trace hashes and own-release handoffs verified. Official guides reviewed; organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — 120 g load trial and rotating cue visibility
+
+- [120 g load trial](ak70-short-link-120g.md) independently commissions the shorter AK70 arm. Both tasks pass nine gates. Encoder peak request rises to 3.663760 N·m, leaving 0.036240 N·m margin. This is a discrete simulation result.
+- [Rotating cue visibility](web-label-roll-rotation.md#sampled-texture-cue-visibility) finds zero of 12 overhead anchors visible in either case. Oblique sees four translation-only and three rotating samples. These are point-ray controls.
+- Three focused tests pass. Release and trace hashes verified; cue report replays byte-identically. Official guides reviewed and organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

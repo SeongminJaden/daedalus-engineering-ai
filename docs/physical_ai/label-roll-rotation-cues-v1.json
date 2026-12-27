@@ -1,0 +1,564 @@
+{
+  "schema": "daedalus.label_roll_rotation_cues.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "candidate_sha256": "d29a9365923a918270d0a6f815880bf9a3d7bf4d6d08df762c1a6822a2743758",
+  "anchor_uv": {
+    "orange_band": [
+      0.07,
+      0.5
+    ],
+    "green_band": [
+      0.235,
+      0.5
+    ],
+    "arrow": [
+      0.56,
+      0.5
+    ],
+    "purple_band": [
+      0.7,
+      0.5
+    ]
+  },
+  "anchors": {
+    "orange_band": {
+      "point_m": [
+        1.5020452148915502,
+        0.8650000286102295,
+        -0.22256581863954922
+      ],
+      "face": 2208,
+      "weights": [
+        0.4200050408498902,
+        0.07999427795409986,
+        0.5000006811960099
+      ]
+    },
+    "green_band": {
+      "point_m": [
+        1.5450124476889473,
+        0.8650000286102294,
+        -0.2527626541000949
+      ],
+      "face": 1349,
+      "weights": [
+        0.1600238027121324,
+        0.4999993188039901,
+        0.3399768784838774
+      ]
+    },
+    "arrow": {
+      "point_m": [
+        1.5992747136721928,
+        0.8650000286102294,
+        -0.18049076596358932
+      ],
+      "face": 4809,
+      "weights": [
+        0.3599957274086869,
+        0.4999993188039901,
+        0.1400049537873229
+      ]
+    },
+    "purple_band": {
+      "point_m": [
+        1.5663771266026567,
+        0.8650000286102294,
+        -0.14959644438888126
+      ],
+      "face": 4089,
+      "weights": [
+        0.1999908444471457,
+        0.4999993188039901,
+        0.3000098367488641
+      ]
+    }
+  },
+  "views": {
+    "overhead": [
+      {
+        "time_s": 0.0,
+        "rotation": false,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          502.88082742150374,
+          295.47658751021737
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": false,
+        "anchor": "green_band",
+        "pixel_xy": [
+          625.7388778922291,
+          209.1334815308011
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": false,
+        "anchor": "arrow",
+        "pixel_xy": [
+          780.8933008977837,
+          415.7835891176063
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": false,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          686.8278200786656,
+          504.12104704005907
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": true,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          502.88082742150374,
+          295.47658751021737
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": true,
+        "anchor": "green_band",
+        "pixel_xy": [
+          625.7388778922291,
+          209.1334815308011
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": true,
+        "anchor": "arrow",
+        "pixel_xy": [
+          780.8933008977837,
+          415.7835891176063
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": true,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          686.8278200786656,
+          504.12104704005907
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": false,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          529.4860422835442,
+          307.99605667445843
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": false,
+        "anchor": "green_band",
+        "pixel_xy": [
+          628.5059615225932,
+          238.40609209197734
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": false,
+        "anchor": "arrow",
+        "pixel_xy": [
+          753.555792418714,
+          404.9599067226437
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": false,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          677.7418243620516,
+          476.15725940527034
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": true,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          525.0824901089995,
+          401.37282794313796
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": true,
+        "anchor": "green_band",
+        "pixel_xy": [
+          545.8926106166713,
+          282.147635717858
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": true,
+        "anchor": "arrow",
+        "pixel_xy": [
+          752.0875257873807,
+          311.4953840628114
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": true,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          748.8230857502697,
+          415.4480858687532
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": false,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          529.4860422835442,
+          307.99605667445843
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": false,
+        "anchor": "green_band",
+        "pixel_xy": [
+          628.5059615225932,
+          238.40609209197734
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": false,
+        "anchor": "arrow",
+        "pixel_xy": [
+          753.555792418714,
+          404.9599067226437
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": false,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          677.7418243620516,
+          476.15725940527034
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": true,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          587.9960566744585,
+          470.5139577164558
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": true,
+        "anchor": "green_band",
+        "pixel_xy": [
+          518.4060920919771,
+          371.4940384774067
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": true,
+        "anchor": "arrow",
+        "pixel_xy": [
+          684.9599067226437,
+          246.44420758128598
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": true,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          756.1572594052706,
+          322.2581756379484
+        ],
+        "status": "occluded"
+      }
+    ],
+    "oblique": [
+      {
+        "time_s": 0.0,
+        "rotation": false,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          466.96765276205167,
+          311.4936723375769
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": false,
+        "anchor": "green_band",
+        "pixel_xy": [
+          501.3253582257562,
+          233.7257177451756
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": false,
+        "anchor": "arrow",
+        "pixel_xy": [
+          557.7065830996464,
+          414.4925755088501
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": false,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          521.4822595123501,
+          487.83480340292385
+        ],
+        "status": "visible"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": true,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          466.96765276205167,
+          311.4936723375769
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": true,
+        "anchor": "green_band",
+        "pixel_xy": [
+          501.3253582257562,
+          233.7257177451756
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": true,
+        "anchor": "arrow",
+        "pixel_xy": [
+          557.7065830996464,
+          414.4925755088501
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 0.0,
+        "rotation": true,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          521.4822595123501,
+          487.83480340292385
+        ],
+        "status": "visible"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": false,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          590.5877072401621,
+          315.70175668626445
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": false,
+        "anchor": "green_band",
+        "pixel_xy": [
+          634.3338970842807,
+          245.80361323618476
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": false,
+        "anchor": "arrow",
+        "pixel_xy": [
+          704.3041581152061,
+          408.5052055394208
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": false,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          659.6044450478889,
+          474.9508071841208
+        ],
+        "status": "visible"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": true,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          588.830438748277,
+          395.0972479356649
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": true,
+        "anchor": "green_band",
+        "pixel_xy": [
+          597.2648233638245,
+          292.6456166411178
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": true,
+        "anchor": "arrow",
+        "pixel_xy": [
+          703.3620518193267,
+          307.76179944849184
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 1.0,
+        "rotation": true,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          701.2791647360466,
+          419.4855607629346
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": false,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          590.5877072401621,
+          315.70175668626445
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": false,
+        "anchor": "green_band",
+        "pixel_xy": [
+          634.3338970842807,
+          245.80361323618476
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": false,
+        "anchor": "arrow",
+        "pixel_xy": [
+          704.3041581152061,
+          408.5052055394208
+        ],
+        "status": "visible"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": false,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          659.6044450478889,
+          474.9508071841208
+        ],
+        "status": "visible"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": true,
+        "anchor": "orange_band",
+        "pixel_xy": [
+          615.396334758819,
+          459.61220336457563
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": true,
+        "anchor": "green_band",
+        "pixel_xy": [
+          586.1936133615912,
+          369.69007304024865
+        ],
+        "status": "occluded"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": true,
+        "anchor": "arrow",
+        "pixel_xy": [
+          663.5391652619955,
+          246.73160261861574
+        ],
+        "status": "visible"
+      },
+      {
+        "time_s": 2.0,
+        "rotation": true,
+        "anchor": "purple_band",
+        "pixel_xy": [
+          705.9814824351978,
+          319.15567010351526
+        ],
+        "status": "visible"
+      }
+    ]
+  },
+  "scope": "Four outermost UV anchors, three times and two fixed pinhole cameras. Double-sided first-hit rays through six fixture meshes; the base is excluded by an X-bound check. Visibility is sampled geometry only, without rendering or detection."
+}
