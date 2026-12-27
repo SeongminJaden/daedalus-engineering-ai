@@ -24509,3 +24509,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Frozen Cartesian regression](frozen-cartesian-regression.md) fits 32 synthetic lessons. Its mean cap error is 0.519 mm across 18 withheld requests. Radial is more accurate; hull abstains on drain-collar. No new dynamics or physical results.
 - [Candidate camera review](workcell-label-roll-motion.md#candidate-camera-review) adds optional paired visibility counts. Identity and frozen controls are synthetic.
 - Nine focused tests pass and all three reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Learned drain handoff and jaw synchronization
+
+- [Cam-follower admission](frame-cam-follower-choice.md) excludes the fixed witness at 18.708 mm historical separation. Neither policy is queried.
+- [Learned drain replay](learned-drain-replay.md) finds an 8.968 mm command error on the reused handoff. The 0.100 mm task-position gate withholds simulation. The archived radial movement passes nine modeled gates.
+- [Jaw synchronization](workcell-label-roll-motion.md#relative-jaw-synchronization) detects 6.500 mm peak projected center error in a delayed-jaw control with matching end poses. The paired reviewer can include this screen after receipt binding.
+- Ten focused tests pass and all three reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

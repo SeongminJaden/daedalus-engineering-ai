@@ -8,7 +8,7 @@ from scripts import review_workcell_label_roll as binding
 from scripts.prepare_workcell_label_roll_motion import MOTION_SHA
 
 
-def compare(web_receipt, web_blob, bundle, app_receipt, cloud_bytes, app_blob, as_of, camera=False):
+def compare(web_receipt, web_blob, bundle, app_receipt, cloud_bytes, app_blob, as_of, camera=False, jaw_sync=False):
     result = dict(schema="daedalus.label_roll_motion_paired.v1", status="review_required",
                   blockers=[], evidence_authenticity_verified=False, spending_authorized=False)
     for field in ("input_sha256", "build", "preset", "settings_sha256"):
@@ -58,6 +58,14 @@ def compare(web_receipt, web_blob, bundle, app_receipt, cloud_bytes, app_blob, a
                          app_unresolved=y["unresolved"])
                     for x, y in zip(a["views"][view], b["views"][view], strict=True)]
         result["camera"]["scope"] = "Sampled source-relative lip visibility; no rendered detection claim."
+    if jaw_sync:
+        from scripts import review_label_roll_jaw_sync as sync
+        result["jaw_sync"] = {}
+        for name, blob in (("web", web_blob), ("app", app_blob)):
+            review = sync.compare(blob)
+            result["jaw_sync"][name] = {k: review.get(k) for k in
+                                        ("status", "max_error_mm", "worst_time_s", "seconds_over_threshold", "reason")}
+        result["jaw_sync"]["scope"] = "Source-relative projected root centering only. Contact and forces remain unverified."
     return result
 
 
@@ -67,10 +75,12 @@ if __name__ == "__main__":
         p.add_argument(name, type=Path)
     p.add_argument("--plan-as-of", required=True)
     p.add_argument("--camera", action="store_true", help="Also compare sampled source-relative lip visibility")
+    p.add_argument("--jaw-sync", action="store_true", help="Also compare source-relative jaw centering over time")
     a = p.parse_args()
     if any(path.stat().st_size > motion.MAX_BYTES for path in (a.web_glb, a.app_glb)):
         p.error("Candidate exceeds local size limit")
     result = compare(json.loads(a.web_receipt.read_bytes()), a.web_glb.read_bytes(),
                      json.loads(a.app_bundle.read_bytes()), json.loads(a.app_receipt.read_bytes()),
-                     a.cloud_receipt.read_bytes(), a.app_glb.read_bytes(), a.plan_as_of, camera=a.camera)
+                     a.cloud_receipt.read_bytes(), a.app_glb.read_bytes(), a.plan_as_of,
+                     camera=a.camera, jaw_sync=a.jaw_sync)
     print(json.dumps(result, indent=2, allow_nan=False))

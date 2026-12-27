@@ -6919,3 +6919,7 @@ commissioning of the changed sections remains unassessed.
 [Tray-rim handoff](frame-tray-rim-handoff.md) withholds a third movement at the static stress gate.
 
 [Frozen Cartesian regression](frozen-cartesian-regression.md) fits 32 synthetic lessons and compares withheld requests against radial and hull controls. No physical outcomes are measured.
+
+[Cam-follower admission](frame-cam-follower-choice.md) retains a historical-overlap exclusion across both arms and policies. No static or dynamic result is inferred.
+
+[Learned drain replay](learned-drain-replay.md) withholds the frozen regression at the task-position gate. The archived radial movement passes; learned dynamics remain unassessed.

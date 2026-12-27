@@ -2800,3 +2800,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) can
 The [motion camera screen](workcell-label-roll-motion.md#camera-visibility-during-insertion) is a local source control for the animated fixture. No APP return or cloud session was verified.
 
 [Candidate motion camera review](workcell-label-roll-motion.md#candidate-camera-review) compares sampled visibility only after declared receipt binding in the paired reviewer. Synthetic controls are not service results.
+
+[Jaw synchronization](workcell-label-roll-motion.md#relative-jaw-synchronization) detects a synthetic timing error despite matching end poses. Paired review is optional and no service return was evaluated.

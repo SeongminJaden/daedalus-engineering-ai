@@ -45,3 +45,10 @@ def test_paired_camera_distinguishes_frozen_control():
     assert first["web_lost_visible"] == 0
     assert first["app_lost_visible"] == 16
     assert first["app_unresolved"] == 0
+
+
+def test_paired_jaw_sync_retains_unresolved_static_return():
+    result = paired.compare(*inputs_for_test(), jaw_sync=True)
+    assert result["jaw_sync"]["web"]["max_error_mm"] == 0
+    assert result["jaw_sync"]["app"]["status"] == "unresolved"
+    assert result["jaw_sync"]["app"]["max_error_mm"] is None

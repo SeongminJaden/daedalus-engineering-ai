@@ -1,0 +1,172 @@
+{
+  "registration": {
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "fixture": {
+      "axis": "+Z",
+      "axle_center_mm": [
+        402,
+        240,
+        145
+      ],
+      "family": "synthetic cam follower side standoff",
+      "goal_m": [
+        0.425,
+        0.24,
+        0.145
+      ],
+      "normal": "+X",
+      "roller_radius_mm": 15,
+      "standoff_mm": 8
+    },
+    "history_sha256": "f2b8934b9a489a4dd702387ee52d25ba2b112e0ef732059e533a35176a306967",
+    "ik_tolerance_m": 0.0001,
+    "joint_seed_rad": [
+      -0.03963312265355373,
+      0.013958124412760996,
+      0.7554042573142749,
+      -0.013456514772366078,
+      -1.7072880196622826,
+      1.120304891495652e-06
+    ],
+    "limits": {
+      "displacement_limit_m": 5e-07,
+      "goal_limit_m": 0.001,
+      "stress_limit_pa": 100000.0,
+      "torque_cap_nm": 4.0
+    },
+    "loaded_payload_kg": 0.15,
+    "minimum_history_m": 0.02,
+    "minimum_training_m": 0.004,
+    "objective": "minimum modeled mass then registered goal error among complete stationary passes",
+    "policies": {
+      "radial": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+      "regression": "b349876eebd2357b3a92ccc8bf29288f57de18e2c84e4b93d6866bab65556293"
+    },
+    "short_release_sha256": "905a3f31259a454b959068dd35f77e3ac74e79a3906d868176610bdea2790b7c",
+    "sources": {
+      "embodiment-arch-commissioning-dynamics-v1.json": "1ecf80d5b7a9a1b46adbb4624447699d0af74cb783db78922d918086fb0bad5c",
+      "embodiment-dowel-gauge-retarget-v1.json": "4a3cbca8f85693ff867ac88691f7eade4222679a88f7400dc1cb081b20723066",
+      "embodiment-frame-axis-curriculum-v1.json": "aa5c5a12177254d02e845dbcdb454e3bc09ed5cb33e639e722aa55a01cf00dea",
+      "embodiment-frame-carton-rim-v1.json": "f79a900151c10b2beea19558790386b78b5611f172b8c548a20348205912264c",
+      "embodiment-frame-demo-transfer-v1.json": "7687399fa1e26c7cbe79fbbf0f3f67589a020cc1c3d3d5101dd2a2b2e4b81430",
+      "embodiment-frame-diagonal-cube-transfer-v1.json": "f21757d6b6952107d63ed747631c746aad98e000e154c3280e677ae9bb11c109",
+      "embodiment-frame-drain-collar-transfer-v1.json": "674d3b07adb0ca7f805b2ea304edfb3f2567f2439239ebee65c3b215da8dde03",
+      "embodiment-frame-label-drain-handoff-v1.json": "e57b82887d93c9f47006819318d6d78ae107c4420c8190fdd6c527545dfbe75f",
+      "embodiment-frame-label-roll-loaded-commission-v1.json": "a29300c3a6f29799a3dde44d221f52e8683363bdb18df167bd720ffff5c457d5",
+      "embodiment-frame-pan-release-transfer-v1.json": "9d6e49940efe11c7756c8cf6e56402a6ba72d8278f29a15306f518353f700c7f",
+      "embodiment-frame-tray-rim-handoff-v1.json": "2e4ea4b317c7030b3b40d675376c29375b30cf41448d6c9998d284f4226c4ecf",
+      "embodiment-frame-weigh-pan-v1.json": "93c8a7aae455d4f1728fa66e2128b9e8c6f0e917204a59dc79beb671c5d1b800",
+      "embodiment-frozen-cartesian-regression-v1.json": "6dc703d21e931ba1eeeef9a97d7c9c96a7e9860401fb56187b072868d9687e0e",
+      "embodiment-indicator-loaded-comparator-v1.json": "3cda8ac013308ff5e7729f9a1a64ea908dbd67953ee25e11bc618ac180961cf5",
+      "embodiment-light-guide-intermediate-v1.json": "f8674cdf037aa256f09af3a696d75d690148c2138e7388ba064e26fc69caa8d6"
+    },
+    "static_goal_tolerance_m": 0.0001,
+    "training_sha256": "5f1a73f34121f2fb5c0f02cb6bf1cc94e2a7b4528f976cd98339a0273a58f770"
+  },
+  "registration_sha256": "e6906fad4507729299641449a6fb9b3c5f76273936e516e165b4fe61a8ad1a7d",
+  "rows": [
+    {
+      "admission": {
+        "admitted": false,
+        "historical_goal_gap_m": 0.0187082869338697,
+        "history_separate": true,
+        "training_delta_gap_m": 0.05893324837313852,
+        "training_goal_gap_m": 0.11509395602881275
+      },
+      "command_error_m": null,
+      "command_m": null,
+      "design": "short",
+      "design_sha256": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+      "dynamic_outcome": null,
+      "ik": null,
+      "mass_kg": 1.1656522832246154,
+      "policy": "regression",
+      "static": null,
+      "status": "excluded",
+      "tool_m": [
+        0.4501165859040999,
+        0.18008146235383427,
+        0.019996843688781706
+      ]
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "historical_goal_gap_m": 0.0187082869338697,
+        "history_separate": true,
+        "training_delta_gap_m": 0.05893324837313852,
+        "training_goal_gap_m": 0.11509395602881275
+      },
+      "command_error_m": null,
+      "command_m": null,
+      "design": "short",
+      "design_sha256": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+      "dynamic_outcome": null,
+      "ik": null,
+      "mass_kg": 1.1656522832246154,
+      "policy": "radial",
+      "static": null,
+      "status": "excluded",
+      "tool_m": [
+        0.4501165859040999,
+        0.18008146235383427,
+        0.019996843688781706
+      ]
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "historical_goal_gap_m": 0.0187082869338697,
+        "history_separate": true,
+        "training_delta_gap_m": 0.060620535607091464,
+        "training_goal_gap_m": 0.11509395602881275
+      },
+      "command_error_m": null,
+      "command_m": null,
+      "design": "nominal",
+      "design_sha256": "81cebf5d6e7eb64559216c6413303c1d9d1c0f22bc3b6a3c8fc2c85d87272b50",
+      "dynamic_outcome": null,
+      "ik": null,
+      "mass_kg": 1.2090523856246154,
+      "policy": "regression",
+      "static": null,
+      "status": "excluded",
+      "tool_m": [
+        0.4644723914261199,
+        0.1939950092375889,
+        0.02056610718445235
+      ]
+    },
+    {
+      "admission": {
+        "admitted": false,
+        "historical_goal_gap_m": 0.0187082869338697,
+        "history_separate": true,
+        "training_delta_gap_m": 0.060620535607091464,
+        "training_goal_gap_m": 0.11509395602881275
+      },
+      "command_error_m": null,
+      "command_m": null,
+      "design": "nominal",
+      "design_sha256": "81cebf5d6e7eb64559216c6413303c1d9d1c0f22bc3b6a3c8fc2c85d87272b50",
+      "dynamic_outcome": null,
+      "ik": null,
+      "mass_kg": 1.2090523856246154,
+      "policy": "radial",
+      "static": null,
+      "status": "excluded",
+      "tool_m": [
+        0.4644723914261199,
+        0.1939950092375889,
+        0.02056610718445235
+      ]
+    }
+  ],
+  "schema": "daedalus.cam_follower_policy_design_choice.v1",
+  "scope": "One geometry-authored fixture after both policies were frozen. Short arm uses verified loaded joint posture; nominal comparison prescribes the same angles with its own FK. Static endpoint comparison, no nominal commissioning, trajectory, contact or hardware assessment.",
+  "selected_static": null
+}

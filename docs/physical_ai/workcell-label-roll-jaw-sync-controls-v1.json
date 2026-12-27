@@ -1,0 +1,142 @@
+{
+  "schema": "daedalus.label_roll_jaw_sync_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.label_roll_jaw_sync.v1",
+    "source_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+    "candidate_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+    "threshold_mm": 1.0,
+    "service_provenance_verified": false,
+    "scope": "Relative X offsets of the two jaw roots and spool, over source seconds 0\u20132. The threshold is illustrative. No contact, force or physical centering is measured.",
+    "status": "compared",
+    "max_error_mm": 0.0,
+    "signed_error_mm": 0.0,
+    "worst_time_s": 0.0,
+    "seconds_over_threshold": 0.0,
+    "samples": [
+      {
+        "time_s": 0.0,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 0.25,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 0.5,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 0.75,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 1.0,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 1.25,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 1.5,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 1.75,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 2.0,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      }
+    ]
+  },
+  "delayed_right": {
+    "schema": "daedalus.label_roll_jaw_sync.v1",
+    "source_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+    "candidate_sha256": "0eba4a0002c702dcd8f94fed36731386dde57ce0278e51acd3ef98ca21585540",
+    "threshold_mm": 1.0,
+    "service_provenance_verified": false,
+    "scope": "Relative X offsets of the two jaw roots and spool, over source seconds 0\u20132. The threshold is illustrative. No contact, force or physical centering is measured.",
+    "status": "compared",
+    "max_error_mm": 6.500000134110451,
+    "signed_error_mm": -6.500000134110451,
+    "worst_time_s": 1.5,
+    "seconds_over_threshold": 0.6698717960275288,
+    "samples": [
+      {
+        "time_s": 0.0,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 0.25,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 0.5,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 0.75,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 1.0,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 1.25,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": -6.000000052154064,
+        "error_mm": -6.000000052154064
+      },
+      {
+        "time_s": 1.5,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": -6.500000134110451,
+        "error_mm": -6.500000134110451
+      },
+      {
+        "time_s": 1.75,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      },
+      {
+        "time_s": 2.0,
+        "source_center_mm": 0.0,
+        "candidate_center_mm": 0.0,
+        "error_mm": 0.0
+      }
+    ]
+  }
+}

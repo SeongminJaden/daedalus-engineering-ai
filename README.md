@@ -3676,3 +3676,7 @@ intervals do not bound the changed-plant simulations.
 [Tray-rim handoff](docs/physical_ai/frame-tray-rim-handoff.md) withholds a third movement at the static stress gate.
 
 [Frozen Cartesian regression](docs/physical_ai/frozen-cartesian-regression.md) fits 32 synthetic lessons and compares withheld requests against radial and hull controls. No physical outcomes are measured.
+
+[Cam-follower admission](docs/physical_ai/frame-cam-follower-choice.md) retains a historical-overlap exclusion across both arms and policies. No static or dynamic result is inferred.
+
+[Learned drain replay](docs/physical_ai/learned-drain-replay.md) withholds the frozen regression at the task-position gate. The archived radial movement passes; learned dynamics remain unassessed.

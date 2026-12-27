@@ -46,3 +46,14 @@ The paired reviewer accepts `--camera` to include these counts after receipt bin
 OPENBLAS_NUM_THREADS=1 python -m scripts.review_label_roll_motion_camera --controls
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_label_roll_motion_camera.py tests/test_review_label_roll_motion_receipts.py
 ```
+
+## Relative jaw synchronization
+
+The [synthetic controls](workcell-label-roll-jaw-sync-controls-v1.json) compare the projected midpoint of the jaw roots relative to the spool root against the source throughout the clip. A control delays only the right jaw opening while preserving the start and end poses. Its peak relative center error is 6.500 mm at 1.5 s. It exceeds the illustrative 1 mm threshold for 0.670 s. The identity control has zero error.
+
+The reviewer checks the union of linear keyframe times and computes threshold-crossing durations within each interval. This measures root motion, with no grip force, contact or physical centering claim. Use `--jaw-sync` with the paired receipt reviewer after verifying WEB and APP evidence. No service result was evaluated.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_label_roll_jaw_sync --controls
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_label_roll_jaw_sync.py tests/test_review_label_roll_motion_receipts.py
+```
