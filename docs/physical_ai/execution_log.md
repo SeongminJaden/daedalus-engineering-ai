@@ -24528,3 +24528,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Axis-scale adaptation](axis-scale-policy-adaptation.md) fits 32 synthetic lessons. On 18 previously studied evaluation lessons, calibration reduces regression command error from 3.115 to 0.519 mm. The radial control reaches numerical precision.
 - [Textured label-roll motion](workcell-label-roll-texture-motion.md) adds a directional texture to the high-detail animated source. A synthetic UV shift changes 61 of 128 registered flank samples. No service result is available.
 - Six focused tests pass and both reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Noisy calibration and texture visibility
+
+- [Noisy axis calibration](axis-scale-noise.md) compares six variants on 72 paired observations. Regression mean error is 3.493 mm frozen, 1.543 mm clean-calibrated and 1.532 mm noise-trained. One training draw cannot establish an advantage.
+- [Texture cue visibility](workcell-label-roll-texture-motion.md#source-cue-visibility-during-motion) finds three visible source cues along the slot at 1 s, with none in the other views. This is a geometric screen.
+- Five focused tests pass and both reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

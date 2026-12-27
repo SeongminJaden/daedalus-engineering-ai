@@ -2523,3 +2523,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Right-jaw connectivity](workcell-label-roll-motion.md#right-jaw-surface-connectivity) detects a synthetic disconnected jaw within a preserved node. No service result was evaluated.
 
 [Textured label-roll motion](workcell-label-roll-texture-motion.md) supplies a distinct synthetic source and spatial UV controls. No service result or live quote is verified.
+
+[Texture cue visibility](workcell-label-roll-texture-motion.md#source-cue-visibility-during-motion) records source-only geometric visibility at five times. The along-slot view retains three sampled cues at 1 s. No service result was evaluated.

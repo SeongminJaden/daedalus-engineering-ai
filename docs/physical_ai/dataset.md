@@ -3775,3 +3775,5 @@ commissioning of the changed sections remains unassessed.
 [Continuous route design choice](route-policy-design.md) selects the only fully observed feasible design and policy from the registered candidates.
 
 [Axis-scale policy adaptation](axis-scale-policy-adaptation.md) measures training-only calibration under synthetic sensor scaling. No dynamic or hardware outcome is assessed.
+
+[Noisy axis calibration](axis-scale-noise.md) compares paired frozen and calibrated commands across four evaluation noise draws. One training draw does not establish a training advantage.

@@ -15,3 +15,14 @@ python -m pytest -q tests/test_label_roll_texture_motion.py
 ```
 
 The output command refuses to overwrite an existing file.
+
+## Source cue visibility during motion
+
+The [visibility screen](workcell-label-roll-texture-visibility-v1.json) projects 32 fixed flank probes and traces source fixture triangles at five times. Nine probes have non-background source texels. At 1 s the overhead and oblique views expose zero sampled cues. The along-slot view exposes three. At 2 s the oblique view exposes two and the along-slot view three.
+
+These are geometric visibility counts for this source and fixed cameras. The source base lies behind the fixture along the tested rays. The result does not establish rendered recognition, optical performance or a service defect.
+
+```sh
+python -m scripts.screen_label_roll_texture_visibility
+python -m pytest -q tests/test_screen_label_roll_texture_visibility.py
+```
