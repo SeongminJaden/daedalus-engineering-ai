@@ -2802,3 +2802,5 @@ The [motion camera screen](workcell-label-roll-motion.md#camera-visibility-durin
 [Candidate motion camera review](workcell-label-roll-motion.md#candidate-camera-review) compares sampled visibility only after declared receipt binding in the paired reviewer. Synthetic controls are not service results.
 
 [Jaw synchronization](workcell-label-roll-motion.md#relative-jaw-synchronization) detects a synthetic timing error despite matching end poses. Paired review is optional and no service return was evaluated.
+
+[Right-jaw connectivity](workcell-label-roll-motion.md#right-jaw-surface-connectivity) detects a synthetic disconnected jaw within a preserved node. No service result was evaluated.

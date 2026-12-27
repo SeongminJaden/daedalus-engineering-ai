@@ -57,3 +57,14 @@ The reviewer checks the union of linear keyframe times and computes threshold-cr
 OPENBLAS_NUM_THREADS=1 python -m scripts.review_label_roll_jaw_sync --controls
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_label_roll_jaw_sync.py tests/test_review_label_roll_motion_receipts.py
 ```
+
+## Right-jaw surface connectivity
+
+The [synthetic controls](workcell-label-roll-jaw-connectivity-controls-v1.json) compare welded right-jaw geometry in the same high-detail scene. Cutting the jaw into two pieces within its original node leaves two components separated by approximately 0.500 mm along X. The identity has one component. The control retains the animation and node name.
+
+The paired reviewer accepts `--jaw-connectivity` after receipt binding. The weld grid is 0.1 µm. The screen measures surface connectivity at the bind geometry; it does not establish load capacity, contact or service behavior. No WEB or APP return was evaluated.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_label_roll_jaw_connectivity --controls
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_label_roll_jaw_connectivity.py
+```

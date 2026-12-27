@@ -3680,3 +3680,5 @@ intervals do not bound the changed-plant simulations.
 [Cam-follower admission](docs/physical_ai/frame-cam-follower-choice.md) retains a historical-overlap exclusion across both arms and policies. No static or dynamic result is inferred.
 
 [Learned drain replay](docs/physical_ai/learned-drain-replay.md) withholds the frozen regression at the task-position gate. The archived radial movement passes; learned dynamics remain unassessed.
+
+[Continuous route design choice](docs/physical_ai/route-policy-design.md) selects the only fully observed feasible design and policy from the registered candidates.

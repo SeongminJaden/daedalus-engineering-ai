@@ -1,0 +1,75 @@
+{
+  "schema": "daedalus.label_roll_jaw_connectivity_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.label_roll_jaw_connectivity.v1",
+    "source_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+    "candidate_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+    "weld_grid_m": 1e-07,
+    "source": {
+      "components": 1,
+      "x_intervals": [
+        {
+          "vertices": 8,
+          "min_x_m": 1.6109999,
+          "max_x_m": 1.6289999
+        }
+      ],
+      "adjacent_x_gaps_mm": []
+    },
+    "candidate": {
+      "components": 1,
+      "x_intervals": [
+        {
+          "vertices": 8,
+          "min_x_m": 1.6109999,
+          "max_x_m": 1.6289999
+        }
+      ],
+      "adjacent_x_gaps_mm": []
+    },
+    "disconnected": false,
+    "status": "compared",
+    "service_provenance_verified": false,
+    "scope": "Welded right-jaw surface components only. Surface connectivity does not establish solid attachment, mechanical strength or service behavior."
+  },
+  "split": {
+    "schema": "daedalus.label_roll_jaw_connectivity.v1",
+    "source_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+    "candidate_sha256": "7cafa1cb7eb059beaa5ea912431fbd48580f0578f89232fedd49c98b3f6cda3c",
+    "weld_grid_m": 1e-07,
+    "source": {
+      "components": 1,
+      "x_intervals": [
+        {
+          "vertices": 8,
+          "min_x_m": 1.6109999,
+          "max_x_m": 1.6289999
+        }
+      ],
+      "adjacent_x_gaps_mm": []
+    },
+    "candidate": {
+      "components": 2,
+      "x_intervals": [
+        {
+          "vertices": 12,
+          "min_x_m": 1.61075,
+          "max_x_m": 1.6197499
+        },
+        {
+          "vertices": 12,
+          "min_x_m": 1.62025,
+          "max_x_m": 1.6292499
+        }
+      ],
+      "adjacent_x_gaps_mm": [
+        0.5001000000000033
+      ]
+    },
+    "disconnected": true,
+    "status": "compared",
+    "service_provenance_verified": false,
+    "scope": "Welded right-jaw surface components only. Surface connectivity does not establish solid attachment, mechanical strength or service behavior."
+  }
+}

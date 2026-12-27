@@ -24516,3 +24516,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Learned drain replay](learned-drain-replay.md) finds an 8.968 mm command error on the reused handoff. The 0.100 mm task-position gate withholds simulation. The archived radial movement passes nine modeled gates.
 - [Jaw synchronization](workcell-label-roll-motion.md#relative-jaw-synchronization) detects 6.500 mm peak projected center error in a delayed-jaw control with matching end poses. The paired reviewer can include this screen after receipt binding.
 - Ten focused tests pass and all three reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Continuous route selection and jaw connectivity
+
+- [Route design choice](route-policy-design.md) selects the short radial arm from four registered design-policy combinations. Regression fails the first static position gate; nominal exceeds the mass cap and lacks a verified release.
+- [Right-jaw connectivity](workcell-label-roll-motion.md#right-jaw-surface-connectivity) detects a synthetic 0.500 mm split despite the retained node identity. Paired receipt review can include this screen.
+- Twelve focused tests pass. The decision report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

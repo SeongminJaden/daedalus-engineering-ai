@@ -3771,3 +3771,5 @@ commissioning of the changed sections remains unassessed.
 [Cam-follower admission](frame-cam-follower-choice.md) retains a historical-overlap exclusion across both arms and policies. No static or dynamic result is inferred.
 
 [Learned drain replay](learned-drain-replay.md) withholds the frozen regression at the task-position gate. The archived radial movement passes; learned dynamics remain unassessed.
+
+[Continuous route design choice](route-policy-design.md) selects the only fully observed feasible design and policy from the registered candidates.
