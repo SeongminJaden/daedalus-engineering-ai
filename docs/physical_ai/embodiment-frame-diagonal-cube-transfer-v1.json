@@ -1,0 +1,633 @@
+{
+  "additions": [
+    {
+      "delta_m": [
+        -0.1,
+        -0.1,
+        -0.1
+      ],
+      "goal_m": [
+        0.15,
+        -0.29000000000000004,
+        0.1
+      ],
+      "label_m": [
+        -0.1,
+        -0.1,
+        -0.1
+      ],
+      "tool_m": [
+        0.25,
+        -0.19,
+        0.2
+      ]
+    },
+    {
+      "delta_m": [
+        -0.1,
+        -0.1,
+        0.1
+      ],
+      "goal_m": [
+        0.15,
+        -0.29000000000000004,
+        0.30000000000000004
+      ],
+      "label_m": [
+        -0.1,
+        -0.1,
+        0.1
+      ],
+      "tool_m": [
+        0.25,
+        -0.19,
+        0.2
+      ]
+    },
+    {
+      "delta_m": [
+        -0.1,
+        0.1,
+        -0.1
+      ],
+      "goal_m": [
+        0.15,
+        -0.09,
+        0.1
+      ],
+      "label_m": [
+        -0.1,
+        0.1,
+        -0.1
+      ],
+      "tool_m": [
+        0.25,
+        -0.19,
+        0.2
+      ]
+    },
+    {
+      "delta_m": [
+        -0.1,
+        0.1,
+        0.1
+      ],
+      "goal_m": [
+        0.15,
+        -0.09,
+        0.30000000000000004
+      ],
+      "label_m": [
+        -0.1,
+        0.1,
+        0.1
+      ],
+      "tool_m": [
+        0.25,
+        -0.19,
+        0.2
+      ]
+    },
+    {
+      "delta_m": [
+        0.1,
+        -0.1,
+        -0.1
+      ],
+      "goal_m": [
+        0.35,
+        -0.29000000000000004,
+        0.1
+      ],
+      "label_m": [
+        0.1,
+        -0.1,
+        -0.1
+      ],
+      "tool_m": [
+        0.25,
+        -0.19,
+        0.2
+      ]
+    },
+    {
+      "delta_m": [
+        0.1,
+        -0.1,
+        0.1
+      ],
+      "goal_m": [
+        0.35,
+        -0.29000000000000004,
+        0.30000000000000004
+      ],
+      "label_m": [
+        0.1,
+        -0.1,
+        0.1
+      ],
+      "tool_m": [
+        0.25,
+        -0.19,
+        0.2
+      ]
+    },
+    {
+      "delta_m": [
+        0.1,
+        0.1,
+        -0.1
+      ],
+      "goal_m": [
+        0.35,
+        -0.09,
+        0.1
+      ],
+      "label_m": [
+        0.1,
+        0.1,
+        -0.1
+      ],
+      "tool_m": [
+        0.25,
+        -0.19,
+        0.2
+      ]
+    },
+    {
+      "delta_m": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "goal_m": [
+        0.35,
+        -0.09,
+        0.30000000000000004
+      ],
+      "label_m": [
+        0.1,
+        0.1,
+        0.1
+      ],
+      "tool_m": [
+        0.25,
+        -0.19,
+        0.2
+      ]
+    }
+  ],
+  "admission": {
+    "admitted": true,
+    "historical_goal_gap_m": 0.045825756949558434,
+    "history_separate": true,
+    "training_delta_gap_m": 0.011215450818747072,
+    "training_goal_gap_m": 0.13189157421307576
+  },
+  "endpoints": {
+    "a8b3a97cf849b5eaa50d3c2a78f2f86255f61cdc03bb4989400276d5771ebc2e": {
+      "ik": {
+        "iterations_per_seed": 70,
+        "iterations_used": 6,
+        "outer_reach_excess_m": -0.19241130047433008,
+        "output_headroom_nm": [
+          4.0,
+          1.5847430243621892,
+          3.4514367959418975,
+          3.9931296967283636,
+          3.8823356465267165,
+          4.0
+        ],
+        "output_limits_nm": [
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0,
+          4.0
+        ],
+        "position_status": "reached",
+        "position_tolerance_m": 0.0001,
+        "retarget_error_m": 2.1381132501379167e-08,
+        "retarget_q_rad": [
+          -0.26662639062035653,
+          0.2533717261747489,
+          0.9176648957005696,
+          -0.10200575855893297,
+          -2.1301770942407434,
+          1.3611805203988073e-06
+        ],
+        "static_holding_torque_nm": [
+          -0.0,
+          2.415256975637811,
+          0.5485632040581028,
+          -0.006870303271636262,
+          0.11766435347328365,
+          -0.0
+        ],
+        "success": true,
+        "torque_passes": true,
+        "within_joint_limits": true
+      },
+      "static": {
+        "checks": {
+          "displacement": true,
+          "holding": true,
+          "mass": true,
+          "nonadjacent_stock": true,
+          "position": true,
+          "stress": true,
+          "travel": true
+        },
+        "eligible": true,
+        "error_m": 2.1381132509305165e-08,
+        "load": {
+          "displacement_m": 1.4749456069550236e-07,
+          "elbow_residual_nm": 0.0,
+          "holding_nm": [
+            0.0,
+            2.864665669766219,
+            0.7688943500735238,
+            -0.013499791701939446,
+            0.23120438790388265,
+            -8.505912987843977e-18
+          ],
+          "stress_pa": 60401.23258591837,
+          "torque_nm": 2.864665669766219
+        },
+        "q_rad": [
+          -0.26662639062035653,
+          0.2533717261747489,
+          0.9176648957005696,
+          -0.10200575855893297,
+          -2.1301770942407434,
+          1.3611805203988073e-06
+        ],
+        "stock_pairs": [
+          {
+            "common_volume_mm3": 0.0,
+            "distance_mm": 155.64657745,
+            "pair": [
+              "base_column",
+              "forearm"
+            ],
+            "status": "positive_gap"
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "distance_mm": 301.10811591,
+            "pair": [
+              "base_column",
+              "wrist_roll_body"
+            ],
+            "status": "positive_gap"
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "distance_mm": 321.04051076,
+            "pair": [
+              "base_column",
+              "wrist_pitch_body"
+            ],
+            "status": "positive_gap"
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "distance_mm": 295.72903324,
+            "pair": [
+              "base_column",
+              "tool_flange"
+            ],
+            "status": "positive_gap"
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "distance_mm": 113.6941465,
+            "pair": [
+              "upper_arm",
+              "wrist_roll_body"
+            ],
+            "status": "positive_gap"
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "distance_mm": 153.67929249,
+            "pair": [
+              "upper_arm",
+              "wrist_pitch_body"
+            ],
+            "status": "positive_gap"
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "distance_mm": 156.24530002,
+            "pair": [
+              "upper_arm",
+              "tool_flange"
+            ],
+            "status": "positive_gap"
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "distance_mm": 23.53364691,
+            "pair": [
+              "forearm",
+              "wrist_pitch_body"
+            ],
+            "status": "positive_gap"
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "distance_mm": 26.13754716,
+            "pair": [
+              "forearm",
+              "tool_flange"
+            ],
+            "status": "positive_gap"
+          },
+          {
+            "common_volume_mm3": 0.0,
+            "distance_mm": 32.61725864,
+            "pair": [
+              "wrist_roll_body",
+              "tool_flange"
+            ],
+            "status": "positive_gap"
+          }
+        ],
+        "tcp_m": [
+          0.34999998865080395,
+          0.2749999866122819,
+          0.10999998778862903
+        ]
+      }
+    }
+  },
+  "midpoint_control": [
+    "excluded",
+    "blocked_predecessor"
+  ],
+  "model": {
+    "body": {
+      "cube_lessons_sha256": "3138a3855ea45b6a53266a57476f8a76b4a6429ea9d176329c3776118909db63",
+      "cube_plan_sha256": "5e433721e85a46b967339513d57b8fe2b59453f49b873366960f54b5a895b6cb",
+      "facets": [
+        [
+          -0.0,
+          -0.970142500145332,
+          -0.2425356250363329,
+          -0.12126781251816653
+        ],
+        [
+          -0.0,
+          -0.24253562503633286,
+          -0.970142500145332,
+          -0.1212678125181665
+        ],
+        [
+          -0.970142500145332,
+          -0.24253562503633289,
+          -0.0,
+          -0.1212678125181665
+        ],
+        [
+          -0.2425356250363329,
+          -0.9701425001453318,
+          -0.0,
+          -0.1212678125181665
+        ],
+        [
+          0.9701425001453319,
+          -0.24253562503633308,
+          -0.0,
+          -0.12126781251816648
+        ],
+        [
+          0.24253562503633294,
+          -0.9701425001453318,
+          0.0,
+          -0.1212678125181665
+        ],
+        [
+          -0.0,
+          -0.970142500145332,
+          0.24253562503633286,
+          -0.12126781251816653
+        ],
+        [
+          0.0,
+          -0.2425356250363326,
+          0.970142500145332,
+          -0.1212678125181665
+        ],
+        [
+          0.9701425001453318,
+          0.0,
+          -0.24253562503633316,
+          -0.12126781251816647
+        ],
+        [
+          0.24253562503633294,
+          -0.0,
+          -0.9701425001453318,
+          -0.12126781251816647
+        ],
+        [
+          -0.9701425001453318,
+          -0.0,
+          -0.2425356250363329,
+          -0.12126781251816647
+        ],
+        [
+          -0.24253562503633294,
+          -0.0,
+          -0.970142500145332,
+          -0.1212678125181665
+        ],
+        [
+          -0.0,
+          0.2425356250363329,
+          -0.970142500145332,
+          -0.1212678125181665
+        ],
+        [
+          0.0,
+          0.970142500145332,
+          -0.2425356250363329,
+          -0.1212678125181665
+        ],
+        [
+          0.9701425001453319,
+          0.0,
+          0.24253562503633308,
+          -0.12126781251816648
+        ],
+        [
+          0.2425356250363327,
+          0.0,
+          0.970142500145332,
+          -0.1212678125181665
+        ],
+        [
+          0.9701425001453318,
+          0.24253562503633316,
+          0.0,
+          -0.12126781251816647
+        ],
+        [
+          0.24253562503633294,
+          0.9701425001453318,
+          0.0,
+          -0.12126781251816647
+        ],
+        [
+          -0.9701425001453319,
+          0.0,
+          0.24253562503633283,
+          -0.12126781251816648
+        ],
+        [
+          -0.24253562503633266,
+          -0.0,
+          0.970142500145332,
+          -0.1212678125181665
+        ],
+        [
+          -0.970142500145332,
+          0.24253562503633294,
+          -0.0,
+          -0.1212678125181665
+        ],
+        [
+          -0.2425356250363329,
+          0.9701425001453318,
+          0.0,
+          -0.12126781251816647
+        ],
+        [
+          -0.0,
+          0.24253562503633266,
+          0.970142500145332,
+          -0.1212678125181665
+        ],
+        [
+          -0.0,
+          0.970142500145332,
+          0.24253562503633286,
+          -0.1212678125181665
+        ]
+      ],
+      "gain": 1.0,
+      "parent": "fff54923c9127f502daf18b72b0bb62f5b4b6e2d2788a66e08982a644664c310",
+      "radius_m": 0.17320508075688779,
+      "schema": "daedalus.frame_diagonal_cube.v1",
+      "source": {
+        "embodiment-terminal-block-icosahedron-v1.json": "71cf9424da4b1c3a5e2fb788ef7c1af694528f4b349080262d6f8f9ca6765f72"
+      },
+      "teacher": "b978d11f46b4c9ac612d27e1dcc55cfbf9526c06f395dc269b63e7c4d9b59306",
+      "train_sha256": "29e8eefb8fc414a1ec8cb1c5a8607e954374e6152cdfbbf851311f415fe077fc"
+    },
+    "sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a"
+  },
+  "registration": {
+    "baseline": "fff54923c9127f502daf18b72b0bb62f5b4b6e2d2788a66e08982a644664c310",
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "coordinate_frame": "robot base",
+    "design": {
+      "arm_sha256": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+      "drive": "cubemars_ak80_64_kv80",
+      "inertia_kg_m2": 0.23121919999999999,
+      "mass_kg": 1.1656522832246154
+    },
+    "fixture": {
+      "axle_height_mm": 40,
+      "clearance_mm": 15,
+      "family": "synthetic label-roll arbor standoff",
+      "foot_mm": [
+        350,
+        275,
+        55
+      ]
+    },
+    "goal_m": [
+      0.35,
+      0.275,
+      0.11
+    ],
+    "historical_min_m": 0.02,
+    "history_sha256": "e348dbf666cfdd991b87162d4d6af058c095e58735a378a6b3a5f4b6ef1777e8",
+    "model_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+    "payload_kg": 0.125,
+    "sources": {
+      "embodiment-dowel-gauge-retarget-v1.json": "4a3cbca8f85693ff867ac88691f7eade4222679a88f7400dc1cb081b20723066",
+      "embodiment-frame-axis-curriculum-v1.json": "aa5c5a12177254d02e845dbcdb454e3bc09ed5cb33e639e722aa55a01cf00dea",
+      "embodiment-frame-carton-rim-v1.json": "f79a900151c10b2beea19558790386b78b5611f172b8c548a20348205912264c",
+      "embodiment-frame-demo-transfer-v1.json": "7687399fa1e26c7cbe79fbbf0f3f67589a020cc1c3d3d5101dd2a2b2e4b81430",
+      "embodiment-frame-pan-midpoint-v1.json": "43cd176ffb1dbe89bd1229de89212e0048b7269bdce1ce3b0b50efbbbe66be73",
+      "embodiment-frame-pan-release-transfer-v1.json": "9d6e49940efe11c7756c8cf6e56402a6ba72d8278f29a15306f518353f700c7f",
+      "embodiment-frame-weigh-pan-v1.json": "93c8a7aae455d4f1728fa66e2128b9e8c6f0e917204a59dc79beb671c5d1b800",
+      "embodiment-light-guide-intermediate-v1.json": "f8674cdf037aa256f09af3a696d75d690148c2138e7388ba064e26fc69caa8d6"
+    },
+    "start_sha256": "5f7724f39043e76a2fe75f542e15f76d30332d097a2c9f8ecf58670d66692df3",
+    "static_only": true,
+    "training": {
+      "center_mm": [
+        250,
+        -190,
+        200
+      ],
+      "family": "synthetic 200 mm XYZ calibration cube",
+      "half_side_mm": 100,
+      "observations": "center to each of eight signed corners",
+      "split": "synthetic_training"
+    },
+    "training_min_m": 0.004,
+    "training_sha256": "5f1a73f34121f2fb5c0f02cb6bf1cc94e2a7b4528f976cd98339a0273a58f770"
+  },
+  "registration_sha256": "96541c88346b02af2cea99fa253da14421f2d6651d14962601a887f7e2a4e42d",
+  "request_length_m": 0.1647228287297566,
+  "rows": {
+    "cube": {
+      "hull": {
+        "command_m": [
+          0.35,
+          0.275,
+          0.10999999999999999
+        ],
+        "dynamics": null,
+        "endpoint_id": "a8b3a97cf849b5eaa50d3c2a78f2f86255f61cdc03bb4989400276d5771ebc2e",
+        "status": "static_pass"
+      },
+      "radial": {
+        "command_m": [
+          0.35,
+          0.275,
+          0.10999999999999999
+        ],
+        "dynamics": null,
+        "endpoint_id": "a8b3a97cf849b5eaa50d3c2a78f2f86255f61cdc03bb4989400276d5771ebc2e",
+        "status": "static_pass"
+      }
+    },
+    "signed_axis": {
+      "hull": {
+        "command_m": null,
+        "dynamics": null,
+        "endpoint_id": null,
+        "status": "abstained"
+      },
+      "radial": {
+        "command_m": null,
+        "dynamics": null,
+        "endpoint_id": null,
+        "status": "abstained"
+      }
+    }
+  },
+  "schema": "daedalus.frame_diagonal_cube_transfer.v1",
+  "scope": "One newly authored fixture registered before scoring, archived commissioning, synthetic shared teacher. No midpoint replacement, trajectory, physical calibration, contact or hardware evaluation."
+}

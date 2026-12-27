@@ -3743,3 +3743,5 @@ commissioning of the changed sections remains unassessed.
 [Deadline-conditioned route selection](frame-carton-pan-choice.md) selects the adapted short arm only when the 1.25 s carton deadline is permitted.
 
 [Commissioning-release transfer](frame-pan-release-transfer.md) shows both policies abstaining on the direct pan request.
+
+[Midpoint admission](frame-pan-midpoint.md) blocks an overlapping waypoint. [Diagonal curriculum](frame-diagonal-cube-transfer.md) adds eight synthetic cube lessons and passes one static label-roll endpoint.

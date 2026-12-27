@@ -1,0 +1,95 @@
+{
+  "completed": false,
+  "ideal_half_length_m": 0.07570648639689569,
+  "legs": [
+    {
+      "admission": {
+        "admitted": false,
+        "historical_goal_gap_m": 0.00982533556101244,
+        "history_separate": true,
+        "training_delta_gap_m": 0.02189785584588376,
+        "training_goal_gap_m": 0.05771810275951808
+      },
+      "commands": null,
+      "goal_m": [
+        0.4200593622617279,
+        0.2225413347900199,
+        0.07499846755254555
+      ],
+      "physical": null,
+      "start_sha256": "5f7724f39043e76a2fe75f542e15f76d30332d097a2c9f8ecf58670d66692df3",
+      "status": "excluded"
+    },
+    {
+      "admission": null,
+      "commands": null,
+      "goal_m": [
+        0.39,
+        0.265,
+        0.13
+      ],
+      "physical": null,
+      "start_sha256": null,
+      "status": "blocked_predecessor"
+    }
+  ],
+  "registration": {
+    "baseline": "cae1e58fc2826edbb817dfc2c38fb9411270bf17514e6f309c063fd00965503d",
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "design": {
+      "arm_sha256": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+      "drive": "cubemars_ak80_64_kv80",
+      "inertia_kg_m2": 0.23121919999999999,
+      "mass_kg": 1.1656522832246154
+    },
+    "goals_m": [
+      [
+        0.4200593622617279,
+        0.2225413347900199,
+        0.07499846755254555
+      ],
+      [
+        0.39,
+        0.265,
+        0.13
+      ]
+    ],
+    "history_sha256": "217d7e2a1c477078947c35b960c4b37996c0b8e270dee0425d0b66e4e3bdb1da",
+    "limits": {
+      "displacement_limit_m": 5e-07,
+      "goal_limit_m": 0.001,
+      "stress_limit_pa": 100000.0,
+      "torque_cap_nm": 4.0
+    },
+    "payload_kg": 0.125,
+    "policy": "fff54923c9127f502daf18b72b0bb62f5b4b6e2d2788a66e08982a644664c310",
+    "rates_hz": [
+      32,
+      256
+    ],
+    "rule": "single arithmetic midpoint of initial achieved TCP and fixed registered pan; no replacements",
+    "sources": {
+      "embodiment-arch-commissioning-dynamics-v1.json": "1ecf80d5b7a9a1b46adbb4624447699d0af74cb783db78922d918086fb0bad5c",
+      "embodiment-dowel-gauge-retarget-v1.json": "4a3cbca8f85693ff867ac88691f7eade4222679a88f7400dc1cb081b20723066",
+      "embodiment-frame-axis-curriculum-v1.json": "aa5c5a12177254d02e845dbcdb454e3bc09ed5cb33e639e722aa55a01cf00dea",
+      "embodiment-frame-carton-rim-v1.json": "f79a900151c10b2beea19558790386b78b5611f172b8c548a20348205912264c",
+      "embodiment-frame-demo-transfer-v1.json": "7687399fa1e26c7cbe79fbbf0f3f67589a020cc1c3d3d5101dd2a2b2e4b81430",
+      "embodiment-frame-pan-release-transfer-v1.json": "9d6e49940efe11c7756c8cf6e56402a6ba72d8278f29a15306f518353f700c7f",
+      "embodiment-frame-weigh-pan-v1.json": "93c8a7aae455d4f1728fa66e2128b9e8c6f0e917204a59dc79beb671c5d1b800",
+      "embodiment-light-guide-intermediate-v1.json": "f8674cdf037aa256f09af3a696d75d690148c2138e7388ba064e26fc69caa8d6"
+    },
+    "start_sha256": "5f7724f39043e76a2fe75f542e15f76d30332d097a2c9f8ecf58670d66692df3",
+    "ticks": [
+      32,
+      32
+    ],
+    "training_sha256": "2d7c3857749ceea21ad5cefdc72469091e81e3a18b40e67a7af24a195367160c"
+  },
+  "registration_sha256": "0121521a6a8615d0b359fc12ad2a892cf93b107ef14500a5c680315c71b25d12",
+  "schema": "daedalus.frame_pan_midpoint.v1",
+  "scope": "Exploratory on reused pan, doubled maximum task duration. Deterministic waypoint, sealed policies, no fitting. Frozen queries conditional on adapted achieved states. No hardware or contact."
+}

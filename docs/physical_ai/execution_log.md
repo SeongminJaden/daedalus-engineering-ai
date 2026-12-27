@@ -24441,3 +24441,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Release transfer](frame-pan-release-transfer.md) reuses the pan goal from the original commissioning release. Both policies abstain at 151.413 mm displacement. Direct dynamics remain unknown. Three focused tests pass and replay is byte-identical.
 - [Paired motion review](paired-workcell-motion.md) binds declared WEB and APP returns under matching settings and checks APP cloud closure. Two synthetic tests pass. No service return was evaluated.
 - Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Diagonal policy support and paired separation
+
+- [Midpoint admission](frame-pan-midpoint.md) excludes the fixed waypoint at 9.825 mm historical separation. The second leg remains blocked.
+- [Diagonal curriculum](frame-diagonal-cube-transfer.md) adds eight synthetic cube labels. The adapted variants share one static passing endpoint for the 164.723 mm request. No dynamic rollout or hardware evaluation occurred.
+- [Paired motion review](paired-workcell-motion.md) now retains worst times and compares source-box separation. Synthetic controls have equal minimum gaps but different relative motion errors.
+- Seven focused tests pass and both research reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

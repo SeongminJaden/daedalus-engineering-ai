@@ -3652,3 +3652,5 @@ intervals do not bound the changed-plant simulations.
 [Deadline-conditioned route selection](docs/physical_ai/frame-carton-pan-choice.md) selects the adapted short arm under the revised carton deadline.
 
 [Commissioning-release transfer](docs/physical_ai/frame-pan-release-transfer.md) tests policy admission for a direct pan approach.
+
+[Diagonal curriculum](docs/physical_ai/frame-diagonal-cube-transfer.md) extends synthetic policy support for a static label-roll endpoint.

@@ -64,12 +64,27 @@ def compare(web_receipt, web_bytes, bundle, app_receipt, cloud_bytes, app_bytes,
         x, y = web["motion"].get(node, {}), app["motion"].get(node, {})
         xe, ye = x.get("max_error_mm"), y.get("max_error_mm")
         motion[node] = dict(web_status=x.get("status", "unresolved"), app_status=y.get("status", "unresolved"),
+                            web_worst_time_s=x.get("worst_time_s"), app_worst_time_s=y.get("worst_time_s"),
                             app_minus_web_mm=float(ye-xe) if finite(xe) and finite(ye) else None)
+    ws, aps = web["separation"], app["separation"]
+    separation = dict(status="unresolved")
+    if (ws.get("status") == aps.get("status") == "bounded_model"
+            and ws.get("source_sha256") == aps.get("source_sha256")
+            and ws.get("pins") == aps.get("pins")):
+        wg, ag = ws["candidate"]["minimum_gap_mm"], aps["candidate"]["minimum_gap_mm"]
+        we, ae = ws["max_relative_translation_error_mm"], aps["max_relative_translation_error_mm"]
+        if all(finite(v) for v in (wg, ag, we, ae)):
+            separation = dict(status="bounded_model", web_min_gap_mm=float(wg), app_min_gap_mm=float(ag),
+                              web_max_relative_error_mm=float(we), app_max_relative_error_mm=float(ae),
+                              app_minus_web_relative_error_mm=float(ae-we),
+                              web_worst_relative_time_s=ws.get("worst_relative_time_s"),
+                              app_worst_relative_time_s=aps.get("worst_relative_time_s"))
     result.update(status="declared_paired", source_sha256=web["source_sha256"],
                   web_output_sha256=web["output_sha256"], app_output_sha256=app["output_sha256"],
-                  motion=motion, exposure=paired,
+                  motion=motion, exposure=paired, separation=separation,
                   scope="Matched declared receipts and source-relative local metrics. Differences do not "
-                        "establish causality, identical execution environments or authenticated service results.")
+                        "establish causality, identical execution environments or authenticated service results. "
+                        "Separation uses translated source AABBs only and does not establish contact.")
     return result
 
 
