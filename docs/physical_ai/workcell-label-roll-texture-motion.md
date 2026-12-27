@@ -37,3 +37,13 @@ The combined 451,244-byte payload difference excludes runtime allocation, applic
 python -m scripts.preflight_app_label_roll_texture
 python -m pytest -q tests/test_preflight_app_label_roll_texture.py
 ```
+
+## Declared return review
+
+The [offline receipt reviewer](../../scripts/review_label_roll_texture_receipt.py) binds the input and output hashes before comparing static texture samples. APP review additionally requires a declared closed cloud session, and paired comparison requires distinct run IDs and matching build, preset and settings hashes. Evidence authenticity and spending authorization remain unverified. Synthetic receipt tests are not service results.
+
+```sh
+python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb
+python -m scripts.review_label_roll_texture_receipt --track app --receipt /path/to/receipt.json --candidate /path/to/returned.glb --app-bundle /path/to/bundle.json --cloud-receipt /path/to/cloud.json --plan-as-of 2026-12-28T00:00:00+09:00
+python -m pytest -q tests/test_label_roll_texture_receipt.py
+```

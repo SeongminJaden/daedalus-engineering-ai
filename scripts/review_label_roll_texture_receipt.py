@@ -1,0 +1,54 @@
+"""Review a declared beta return for the textured label-roll source, offline."""
+import argparse
+import json
+from pathlib import Path
+
+from scripts.prepare_label_roll_texture_motion import SOURCE_SHA
+from scripts.review_label_roll_texture_motion import compare
+from scripts.review_workcell_label_roll import MAX_BYTES, bind_receipt, bind_app_cloud, sha
+
+
+def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=None):
+    bind_receipt(receipt, candidate, track, expected_input=SOURCE_SHA)
+    result = dict(schema="daedalus.label_roll_texture_return.v1", track=track,
+                  run_id=receipt["run_id"], build=receipt["build"],
+                  preset=receipt["preset"], settings_sha256=receipt["settings_sha256"],
+                  evidence_authenticity_verified=False, spending_authorized=False)
+    if track == "app":
+        if bundle is None or cloud_bytes is None or not plan_as_of:
+            return dict(result, status="review_required", blockers=["missing_cloud_evidence"], review=None)
+        plan = bind_app_cloud(receipt, bundle, cloud_bytes, plan_as_of)
+        if plan["status"] != "declared_closed" or plan["blockers"]:
+            return dict(result, status="review_required", blockers=plan["blockers"], review=None)
+        result["cloud_receipt_sha256"] = sha(cloud_bytes)
+    return dict(result, status="declared_bound", review=compare(candidate))
+
+
+def pair(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of):
+    web = review(web_receipt, web_candidate, "web")
+    app = review(app_receipt, app_candidate, "app", bundle, cloud_bytes, plan_as_of)
+    if web["run_id"] == app["run_id"]:
+        raise ValueError("Distinct track run IDs required")
+    for key in ("build", "preset", "settings_sha256"):
+        if web[key] != app[key]:
+            raise ValueError("Unmatched comparison setting: " + key)
+    return dict(schema="daedalus.label_roll_texture_pair.v1", web=web, app=app,
+                status="declared_pair" if app["status"] == "declared_bound" else "review_required",
+                evidence_authenticity_verified=False, spending_authorized=False)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--track", choices=("web", "app"), required=True)
+    p.add_argument("--receipt", type=Path, required=True)
+    p.add_argument("--candidate", type=Path, required=True)
+    p.add_argument("--app-bundle", type=Path)
+    p.add_argument("--cloud-receipt", type=Path)
+    p.add_argument("--plan-as-of")
+    a = p.parse_args()
+    if a.candidate.stat().st_size > MAX_BYTES:
+        p.error("Candidate exceeds local size limit")
+    out = review(json.loads(a.receipt.read_text()), a.candidate.read_bytes(), a.track,
+                 json.loads(a.app_bundle.read_text()) if a.app_bundle else None,
+                 a.cloud_receipt.read_bytes() if a.cloud_receipt else None, a.plan_as_of)
+    print(json.dumps(out, indent=2, allow_nan=False))

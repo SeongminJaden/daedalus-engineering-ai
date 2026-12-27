@@ -24540,3 +24540,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Paired route dataset](route-policy-dataset.md) exports four design-policy candidates and eight marks in one retrospective development group. Two unique radial executions are observed; six dynamic labels remain null.
 - [APP input preflight](workcell-label-roll-texture-motion.md#app-input-payload-comparison) measures a 451,244-byte hypothetical packed payload increase for the textured source. Runtime VRAM and cloud costs are unverified.
 - Five focused tests pass and both reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Encoder index target and textured return binding
+
+- [Encoder index-face target](embodiment-encoder-index-target.md) admits all four design-policy pairs. Radial position errors are 0.032 and 0.006 mm; all endpoints exceed torque and stress limits. No rollout is authorized.
+- [Textured return review](workcell-label-roll-texture-motion.md#declared-return-review) binds declared input/output and APP cloud evidence. Synthetic controls cover shifted UV, mismatched settings and unverified host approval.
+- Four focused tests pass and the encoder report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -6931,3 +6931,5 @@ commissioning of the changed sections remains unassessed.
 [Noisy axis calibration](axis-scale-noise.md) compares paired frozen and calibrated commands across four evaluation noise draws. One training draw does not establish a training advantage.
 
 [Paired route dataset](route-policy-dataset.md) exports four design-policy candidates with censored dynamic labels and a shared development group.
+
+[Encoder index-face target](embodiment-encoder-index-target.md) tests a registered independent point. All four stationary combinations exceed torque and stress limits; no rollout is authorized.

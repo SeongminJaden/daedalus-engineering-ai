@@ -2527,3 +2527,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Texture cue visibility](workcell-label-roll-texture-motion.md#source-cue-visibility-during-motion) records source-only geometric visibility at five times. The along-slot view retains three sampled cues at 1 s. No service result was evaluated.
 
 [Textured motion payload comparison](workcell-label-roll-texture-motion.md#app-input-payload-comparison) measures local packed data differences. Runtime VRAM and service cost remain unverified.
+
+[Textured return review](workcell-label-roll-texture-motion.md#declared-return-review) binds declared input and output hashes. APP requires closed cloud evidence. No service return was evaluated.

@@ -3688,3 +3688,5 @@ intervals do not bound the changed-plant simulations.
 [Noisy axis calibration](docs/physical_ai/axis-scale-noise.md) compares paired frozen and calibrated commands across four evaluation noise draws. One training draw does not establish a training advantage.
 
 [Paired route dataset](docs/physical_ai/route-policy-dataset.md) exports four design-policy candidates with censored dynamic labels and a shared development group.
+
+[Encoder index-face target](docs/physical_ai/embodiment-encoder-index-target.md) tests four stationary design-policy combinations. All exceed torque and stress limits; no rollout is authorized.
