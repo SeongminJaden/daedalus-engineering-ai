@@ -3696,3 +3696,5 @@ intervals do not bound the changed-plant simulations.
 [Encoder load qualification](docs/physical_ai/encoder-load-qualification.md) selects a stationary candidate under explicit load requirements and preserves unknown motion outcomes.
 
 [Encoder motion commissioning](docs/physical_ai/encoder-empty-commission.md) carries an achieved zero-payload release into the frozen radial task. Loaded motion remains unassessed.
+
+[Encoder section selection](docs/physical_ai/encoder-section-pair.md) finds one stationary 100 g candidate among six. Its loaded motion remains unverified.

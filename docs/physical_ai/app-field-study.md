@@ -2818,3 +2818,13 @@ The [motion camera screen](workcell-label-roll-motion.md#camera-visibility-durin
 [Paired cue visibility](workcell-label-roll-texture-motion.md#paired-cue-visibility) compares registered cue identities as well as visible counts. Synthetic controls only.
 
 [Texture cue-loss attribution](workcell-label-roll-texture-motion.md#cue-loss-attribution-and-local-issue-drafts) distinguishes appearance and visibility losses. The WEB helper prepares local drafts only. No service issue was filed.
+
+## Provider terms recheck, 28 December 2026 KST
+
+The [Microsoft application walkthrough](https://learn.microsoft.com/en-us/startups/microsoft-for-startups/application) describes a USD 200 initial milestone and a transition to pay-as-you-go after credit exhaustion or expiry. A separate [activation FAQ](https://learn.microsoft.com/en-us/startups/benefits/azure-activation-faqs) still describes USD 1,000. Do not budget either amount without the account-specific offer. The [technical benefits guidance](https://learn.microsoft.com/en-us/startups/benefits/technical-benefits/technical-benefits-overview) makes GPU availability conditional. Verify the intended workstation SKU, quota, graphics license, storage and billing coverage before selection.
+
+[Google's Start tier](https://cloud.google.com/startup/benefits) still has age, funding-intent and prior-credit conditions. The funded tiers require verifiable funding. [Compute Engine GPU quotas](https://docs.cloud.google.com/compute/resource-usage) are regional and separate for standard and Spot usage. No account-specific grant or quota was verified.
+
+[Nebius Builder](https://dev.nebius.com/builders) still advertises USD 25 AI Cloud credit for experimentation. Its [compute grants](https://dev.nebius.com/builders-compute-grants) target open projects and builders across Europe. The [startup credit program](https://nebius.com/startups) requires approved venture funding. The small advertised credit remains conditional on actual redemption and eligible GPU usage. The [academic research grant](https://nebius.com/nebius-research-grants) has separate institutional eligibility.
+
+No application, credit redemption, billing change or resource launch was performed. The provider shortlist remains conditional on GRENETA host approval and a verified, time-limited full-cost quote.

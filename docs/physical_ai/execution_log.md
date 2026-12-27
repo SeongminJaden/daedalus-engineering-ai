@@ -24564,3 +24564,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Encoder motion](encoder-empty-commission.md) carries the achieved zero-payload release into one radial movement. Nine modeled gates pass, with 0.479 mm final error and 78.15 kPa peak stress. Loaded motion remains unassessed.
 - [Cue-loss attribution](workcell-label-roll-texture-motion.md#cue-loss-attribution-and-local-issue-drafts) separates appearance and visibility witnesses. A local WEB draft helper requires declared receipt binding and never submits.
 - Nine focused tests pass. Commissioning and cue controls replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Loaded encoder section selection
+
+- [Section comparison](encoder-section-pair.md) finds one stationary pass among six candidates. The short 40 × 90 × 3.5 mm section has 0.005008 N·m of target holding margin at 100 g. Loaded commissioning and installation fit remain unverified.
+- Provider terms were rechecked in the [APP study](app-field-study.md#provider-terms-recheck-28-december-2026-kst). No grant, billing coverage or GPU quota was verified.
+- Two focused tests pass and the section report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

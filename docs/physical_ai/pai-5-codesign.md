@@ -2171,3 +2171,5 @@ commissioning of the changed sections remains unassessed.
 [Encoder load qualification](encoder-load-qualification.md) retains sixteen stationary observations and null motion labels. The short radial candidate qualifies at 0 g only among the registered load requirements.
 
 [Encoder motion commissioning](encoder-empty-commission.md) passes nine modeled gates after an independently simulated zero-payload release. Loaded motion remains unassessed.
+
+[Encoder section selection](encoder-section-pair.md) identifies one stationary 100 g candidate among six sections and arm lengths. Its torque margin is 0.005008 N·m; loaded commissioning remains open.
