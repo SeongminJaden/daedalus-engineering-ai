@@ -2575,3 +2575,7 @@ Only synthetic controls were evaluated.
 [Sampled spool–jaw surface gaps](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps)
 adds bidirectional geometric witnesses to local WEB review. Synthetic controls
 only; no service return was evaluated.
+
+The [paired surface-gap comparison](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps)
+now preserves per-jaw WEB and APP differences on declared matched returns.
+No live return was evaluated.

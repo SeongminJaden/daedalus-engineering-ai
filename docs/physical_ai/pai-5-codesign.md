@@ -2220,3 +2220,6 @@ fixed causal mitigation on one new noise sequence. Torque remains above cap.
 
 [Constrained TCP controller selection](tcp-noise-control-choice.md) seals
 an abstention on development evidence and preserves the transfer results.
+
+[Sine-bar target admission](ak70-sine-bar-transfer.md) records the nearest
+historical witness and withholds inference when separation fails.

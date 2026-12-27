@@ -3749,3 +3749,6 @@ the registered limit.
 
 [Constrained TCP controller selection](docs/physical_ai/tcp-noise-control-choice.md)
 abstains when both candidates exceed the development torque cap.
+
+[Sine-bar target admission](docs/physical_ai/ak70-sine-bar-transfer.md)
+preserves a historical-spacing rejection with a hash-bound witness.

@@ -277,3 +277,9 @@ return was evaluated.
 .venv/bin/python -m scripts.review_label_roll_surface_gap --controls
 .venv/bin/python -m pytest -q tests/test_label_roll_surface_gap.py
 ```
+
+The paired reviewer also accepts `--surface-gap` independently of
+`--extended`. It reports each track's sampled minimum per jaw and the
+APP-minus-WEB difference. Missing or unsupported geometry blocks comparison.
+A synthetic inward jaw shift changes the right-side measurement while
+leaving the left-side measurement unchanged.

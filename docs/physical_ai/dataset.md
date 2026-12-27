@@ -3832,3 +3832,6 @@ control and filtered traces on the same new noise sequence.
 
 [Constrained TCP controller selection](tcp-noise-control-choice.md) retains
 development and retrospective transfer outcomes, including abstention.
+
+[Sine-bar target admission](ak70-sine-bar-transfer.md) retains registry hashes,
+nearest witnesses and null dynamic outcomes for an excluded goal.

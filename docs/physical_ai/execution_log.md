@@ -24667,3 +24667,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Controller choice](tcp-noise-control-choice.md) abstains on seed 8111. Both modes exceed the 3.700 N·m cap. Archived seed 8117 shows lower filtered torque, while seed 8111 shows a slight increase. Both share the same task and release.
 - [Surface-gap review](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps) compares sampled vertex-to-surface distances. A shifted right jaw reduces the sampled minimum from 1.000 to 0.068 mm. This does not establish collision or continuous clearance.
 - Eleven focused tests pass and the controller-choice report replays byte-identically. Organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.
+
+## 2026-12-28 KST — Sine-bar admission and paired surface gaps
+
+- [Sine-bar admission](ak70-sine-bar-transfer.md) rejects the fixed high-pin goal. Historical entry 255 is 12.582 mm away against a 20 mm requirement. Both training checks pass. No policy, IK or motion runs; dynamic labels remain null.
+- [Paired surface gaps](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps) can now retain per-jaw differences for matched declared WEB and APP returns. Synthetic shifted-jaw controls only.
+- Fourteen focused tests pass and the admission report replays byte-identically. Organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.

@@ -70,3 +70,12 @@ def test_extended_cue_loss_retains_appearance_witnesses():
     assert result["app"]["lost_visible_cue_occurrences"] > 0
     assert result["app"]["cue_loss_reasons"]["appearance"] > 0
     assert result["app"]["cue_loss_reasons"]["visibility"] == 0
+
+
+def test_optional_surface_gap_preserves_track_difference():
+    from scripts.review_label_roll_surface_gap import shifted_jaw_control
+
+    result = study.compare(*evidence(build(), shifted_jaw_control()), surface_gap=True)
+    assert result["status"] == "declared_comparison"
+    assert result["app_minus_web"]["sampled_surface_gap_mm"]["label-roll-jaw-right"] < -.9
+    assert abs(result["app_minus_web"]["sampled_surface_gap_mm"]["label-roll-jaw-left"]) < 1e-8

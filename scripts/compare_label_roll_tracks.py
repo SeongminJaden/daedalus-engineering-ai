@@ -19,6 +19,12 @@ def summary(review):
                 attenuated_source_visible_probe_ids=sorted(visible_ids),
                 rest_distance_status=scale["status"], median_rest_scale=scale["median_scale"],
                 max_scale_residual=scale["max_relative_residual"])
+    if "surface_gap" in review:
+        gap = review["surface_gap"]
+        if gap["status"] != "compared":
+            return None
+        result["sampled_surface_gap_mm"] = {n: min(r["distance_mm"] for r in rows)
+                                            for n, rows in gap["candidate"].items()}
     if any(k in review for k in ("jaw_clearance", "connectivity", "projection", "visibility")):
         jaw, topology = review.get("jaw_clearance"), review.get("connectivity")
         projection = review.get("projection")
@@ -44,10 +50,11 @@ def summary(review):
     return result
 
 
-def compare(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of, extended=False):
+def compare(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of, extended=False,
+            surface_gap=False):
     result = pair(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of,
                   mips=True, scale=True, jaw_clearance=extended, connectivity=extended, projection=extended,
-                  visibility=extended)
+                  visibility=extended, surface_gap=surface_gap)
     output = dict(schema="daedalus.label_roll_track_comparison.v1", status="review_required",
                   evidence_authenticity_verified=False, spending_authorized=False,
                   scope="Matched declared settings and source. Static texture, sampled source-visible cues, "
@@ -74,6 +81,11 @@ def compare(web_receipt, web_candidate, app_receipt, app_candidate, bundle, clou
             min_jaw_gap_mm=app["min_jaw_gap_mm"]-web["min_jaw_gap_mm"],
             component_counts={n: app["component_counts"][n]-web["component_counts"][n] for n in web["component_counts"]},
             boundary_counts={n: app["boundary_counts"][n]-web["boundary_counts"][n] for n in web["boundary_counts"]})
+    if surface_gap:
+        result["scope"] += " Surface-gap samples upper-bound distance at the sampled times."
+        result["app_minus_web"]["sampled_surface_gap_mm"] = {
+            n: app["sampled_surface_gap_mm"][n]-web["sampled_surface_gap_mm"][n]
+            for n in web["sampled_surface_gap_mm"]}
     return result
 
 
@@ -83,10 +95,12 @@ if __name__ == "__main__":
         p.add_argument("--"+name, required=True, type=Path)
     p.add_argument("--plan-as-of", required=True)
     p.add_argument("--extended", action="store_true", help="Include jaw separation, connectivity, projection and cue visibility")
+    p.add_argument("--surface-gap", action="store_true", help="Include sampled spool–jaw surface distances")
     a = p.parse_args()
     if any(p.stat().st_size > MAX_BYTES for p in (a.web_glb, a.app_glb)):
         p.error("Candidate exceeds local size limit")
     result = compare(json.loads(a.web_receipt.read_text()), a.web_glb.read_bytes(),
                      json.loads(a.app_receipt.read_text()), a.app_glb.read_bytes(),
-                     json.loads(a.app_bundle.read_text()), a.cloud_receipt.read_bytes(), a.plan_as_of, a.extended)
+                     json.loads(a.app_bundle.read_text()), a.cloud_receipt.read_bytes(), a.plan_as_of, a.extended,
+                     a.surface_gap)
     print(json.dumps(result, indent=2, allow_nan=False))

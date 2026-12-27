@@ -2870,3 +2870,7 @@ No APP runtime or service output was measured.
 [Sampled spool–jaw surface gaps](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps)
 is available for declared APP returns after closed cloud evidence is bound.
 No APP runtime or service output was measured.
+
+The [paired surface-gap comparison](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps)
+can retain per-jaw APP and WEB differences after closed cloud evidence is
+bound. No APP result was measured.
