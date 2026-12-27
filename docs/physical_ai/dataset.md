@@ -3663,3 +3663,5 @@ commissioning of the changed sections remains unassessed.
 [Mount bar study](grating-mount-bars.md) screens hypothetical bracket load and mass. The fixed anchor exceeds the illustrative deflection limit.
 
 [Rectangular anchor](grating-rectangular-anchor.md) passes the ideal deflection screen with a 4 × 4.5 mm section. Root and installed behavior remain unqualified.
+
+[Closed-loop grating transfer](grating-spring-feedback.md) passes both modeled starts with a 0.000264 N·m torque margin. Installed hardware remains unqualified.

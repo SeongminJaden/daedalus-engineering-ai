@@ -24198,3 +24198,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Rectangular anchor](grating-rectangular-anchor.md) passes the ideal 1 mm deflection screen at 0.813 mm. The added mass leaves 3.122 g for fittings.
 - [WEB seating case](web-bushing-seat-case.md) prepares a single synthetic high-detail input with a 5.700 m/s² directional support limit. Identity and receipt guards passed locally. No service output was evaluated.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Closed-loop spring transfer and APP tube preflight
+
+- [Closed-loop transfer](grating-spring-feedback.md) passes the modeled gates on two donor starts. Peak requested torque is 3.699736 N·m against 3.70 N·m. The spring and brackets are massless in the rollout.
+- [APP tube preflight](app-grating-tube.md) verifies a 32,768-triangle synthetic forearm locally. Cloud entitlement, billing and execution remain unverified.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

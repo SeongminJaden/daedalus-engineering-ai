@@ -2743,3 +2743,5 @@ host approval and Ubuntu 24.04 LTS. The detailed minimum is 12 cores,
 1 TB workspace and Vulkan for 3DGS rendering. Quitting deletes unfinished
 jobs and returns the license. Sign out before switching hosts. No approved
 cloud host, desktop run or billing was verified.
+
+[Grating tube APP candidate](app-grating-tube.md) checks a synthetic hollow forearm against the registered section. No APP run or cloud action occurred.
