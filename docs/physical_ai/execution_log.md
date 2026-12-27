@@ -23975,3 +23975,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Lower-wall relay](lower-wall-relay.md) passes the fixed original-reset task and updates discrete coverage to 6/8 for the 3.60 mm design.
 - [Bore sections](workcell-bore-sections.md) detect −1.075 µm radial clearance after a synthetic contraction. The local retessellation control preserves clearance.
 - Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Yaw indicator and tilt margin
+
+- [Yaw indicator](lower-wall-yaw-indicator.md) passes at 91.976201 kPa. Lower-wall coverage reaches 7/8 for the 3.60 mm design.
+- [Tilt margin](workcell-tilt-margin.md) brackets a synthetic clearance sign change and detects initial interference after contraction. APP input estimates remain local.
+- Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

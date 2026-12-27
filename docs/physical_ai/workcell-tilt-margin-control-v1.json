@@ -1,0 +1,178 @@
+{
+  "schema": "daedalus.workcell_tilt_margin_control.v1",
+  "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "node": "bushing-3-8",
+  "controls": {
+    "subdivided": {
+      "candidate_sha256": "52b59010546c48b413672b57f9ca9ae6340f0074d6656d4b1a46e09826d9c002",
+      "directions": [
+        {
+          "azimuth_deg": 0.0,
+          "source": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858069523865616e-05,
+            "nonpositive_um": -0.0007870037208729252
+          },
+          "candidate": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858069523865616e-05,
+            "nonpositive_um": -0.0007870037208729252
+          },
+          "transition_difference_deg": [
+            -2.4414062500003816e-06,
+            2.4414062500003816e-06
+          ]
+        },
+        {
+          "azimuth_deg": 90.0,
+          "source": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858066054418664e-05,
+            "nonpositive_um": -0.0007870037226076487
+          },
+          "candidate": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858066054418664e-05,
+            "nonpositive_um": -0.0007870037226076487
+          },
+          "transition_difference_deg": [
+            -2.4414062500003816e-06,
+            2.4414062500003816e-06
+          ]
+        },
+        {
+          "azimuth_deg": 180.0,
+          "source": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858069523865616e-05,
+            "nonpositive_um": -0.0007870037208729252
+          },
+          "candidate": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858069523865616e-05,
+            "nonpositive_um": -0.0007870037208729252
+          },
+          "transition_difference_deg": [
+            -2.4414062500003816e-06,
+            2.4414062500003816e-06
+          ]
+        },
+        {
+          "azimuth_deg": 270.0,
+          "source": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858066054418664e-05,
+            "nonpositive_um": -0.0007870037226076487
+          },
+          "candidate": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858066054418664e-05,
+            "nonpositive_um": -0.0007870037226076487
+          },
+          "transition_difference_deg": [
+            -2.4414062500003816e-06,
+            2.4414062500003816e-06
+          ]
+        }
+      ],
+      "app_input": {
+        "triangles": 402330,
+        "texture_pixels": 91136,
+        "below_reference_limits": true,
+        "hypothetical_payload_bytes": 4663688
+      }
+    },
+    "contracted": {
+      "candidate_sha256": "390535b32a9d51229b6e39c30510f65364ad3fc441ce4084bd00f76f0a44911a",
+      "directions": [
+        {
+          "azimuth_deg": 0.0,
+          "source": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858069523865616e-05,
+            "nonpositive_um": -0.0007870037208729252
+          },
+          "candidate": {
+            "status": "initial_interference",
+            "zero_um": -1.0749657346001418,
+            "upper_um": -4.474057684429253
+          },
+          "transition_difference_deg": null
+        },
+        {
+          "azimuth_deg": 90.0,
+          "source": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858066054418664e-05,
+            "nonpositive_um": -0.0007870037226076487
+          },
+          "candidate": {
+            "status": "initial_interference",
+            "zero_um": -1.0749657346001418,
+            "upper_um": -4.474057684429253
+          },
+          "transition_difference_deg": null
+        },
+        {
+          "azimuth_deg": 180.0,
+          "source": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858069523865616e-05,
+            "nonpositive_um": -0.0007870037208729252
+          },
+          "candidate": {
+            "status": "initial_interference",
+            "zero_um": -1.0749657346001418,
+            "upper_um": -4.474057684429253
+          },
+          "transition_difference_deg": null
+        },
+        {
+          "azimuth_deg": 270.0,
+          "source": {
+            "status": "bracketed",
+            "positive_deg": 0.0056201171875,
+            "nonpositive_deg": 0.00562255859375,
+            "positive_um": 4.2858066054418664e-05,
+            "nonpositive_um": -0.0007870037226076487
+          },
+          "candidate": {
+            "status": "initial_interference",
+            "zero_um": -1.0749657346001418,
+            "upper_um": -4.474057684429253
+          },
+          "transition_difference_deg": null
+        }
+      ],
+      "app_input": {
+        "triangles": 402330,
+        "texture_pixels": 91136,
+        "below_reference_limits": true,
+        "hypothetical_payload_bytes": 4663688
+      }
+    }
+  },
+  "scope": "One authored bushing, four azimuths. The contracted wall has initial interference. Local synthetic control only."
+}

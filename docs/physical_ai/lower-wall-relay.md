@@ -22,3 +22,5 @@ continuous tolerance, full-batch or hardware qualification is established.
 
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m projects.manipulator.embodiment_lower_wall_relay`
 reproduces the simulation. The coverage update reads the archived report.
+
+[Yaw indicator](lower-wall-yaw-indicator.md) adds the seventh lower-wall coverage cell for the 3.60 mm design.

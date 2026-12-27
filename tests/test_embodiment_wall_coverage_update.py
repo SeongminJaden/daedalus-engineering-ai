@@ -35,3 +35,24 @@ def test_reject_mismatched_or_modified_evidence():
             altered["result"]["run"]["trace"][-1]["error_m"] += .001
         with pytest.raises(ValueError):
             study.update(prior, altered)
+
+
+def test_yaw_indicator_adds_one_cell_and_preserves_unknown_relay():
+    report = study.audit_with_yaw()
+    decisions = report["decisions"]["registered"]
+    lower = decisions["lower_at_every_cell"]["designs"]
+    assert (lower["3.60"]["observed"], lower["3.60"]["required"]) == (7, 8)
+    assert (lower["3.66"]["observed"], lower["3.66"]["required"]) == (4, 8)
+    cells = {r["cell"]: r for r in lower["3.60"]["samples"]}
+    assert cells["yaw_indicator"]["status"] == "eligible"
+    assert cells["yaw_indicator"]["margins"]["stress_pa"] == pytest.approx(23.798740, abs=1e-5)
+    assert cells["yaw_relay"]["status"] == "unknown"
+    assert decisions["lower_at_every_cell"]["selected"] is None
+
+
+def test_reject_changed_yaw_trace():
+    prior, relay = sources()
+    yaw = study.lower.io.pinned(study.YAW)
+    yaw["result"]["run"]["trace"][-1]["error_m"] += .001
+    with pytest.raises(ValueError, match="yaw-wall trace"):
+        study.update(prior, relay, yaw)

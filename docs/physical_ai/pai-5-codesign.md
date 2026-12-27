@@ -1975,3 +1975,5 @@ commissioning of the changed sections remains unassessed.
 [Discrete wall coverage](four-cell-wall-coverage.md) retains missing offset and task combinations.
 
 [Lower-wall relay](lower-wall-relay.md) increases 3.60 mm nominal-plus-lower coverage to 6/8 cells.
+
+[Yaw indicator](lower-wall-yaw-indicator.md) adds the seventh lower-wall coverage cell for the 3.60 mm design.

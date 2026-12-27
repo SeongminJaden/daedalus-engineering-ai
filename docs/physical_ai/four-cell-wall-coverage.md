@@ -24,3 +24,5 @@ the continuous manufacturing interval or establish hardware feasibility.
 `env -u PYTHONPATH .venv/bin/python -m projects.manipulator.embodiment_four_cell_wall_coverage`.
 
 [Lower-wall relay](lower-wall-relay.md) increases 3.60 mm nominal-plus-lower coverage to 6/8 cells.
+
+[Yaw indicator](lower-wall-yaw-indicator.md) adds the seventh lower-wall coverage cell for the 3.60 mm design.

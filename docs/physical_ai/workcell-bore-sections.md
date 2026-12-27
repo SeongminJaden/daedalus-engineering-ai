@@ -19,3 +19,5 @@ service output. Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.study_workcell_bore_section_control`.
 Use `-m scripts.review_workcell_bore_sections RETURNED_FILE.glb` for an
 authorized local result.
+
+[Tilt margin](workcell-tilt-margin.md) brackets a local clearance transition and records APP input estimates. No service output was evaluated.
