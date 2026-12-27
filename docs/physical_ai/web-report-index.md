@@ -2545,3 +2545,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Contrast finding preparation](workcell-label-roll-texture-motion.md#local-contrast-finding-preparation) creates a local draft from bound evidence. No service issue was filed.
 
 [Rest-pose scale diagnosis](workcell-label-roll-texture-motion.md#rest-pose-scale-diagnosis) separates synthetic shared scale changes from local anchor drift. No service result was evaluated.
+
+[Matched WEB and APP comparison](workcell-label-roll-texture-motion.md#matched-web-and-app-comparison) requires declared matched settings and closed APP evidence. Only synthetic controls were tested.

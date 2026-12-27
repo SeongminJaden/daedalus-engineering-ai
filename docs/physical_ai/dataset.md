@@ -3801,3 +3801,5 @@ commissioning of the changed sections remains unassessed.
 [AK70 drain-collar transfer](ak70-drain-transfer.md) passes nine simulated gates on a previously studied synthetic fixture. This is not a new held-out family.
 
 [Paired encoder and drain drive selection](encoder-drain-drive-panel.md) preserves three observed task executions and one unknown comparator. AK70 qualifies at 3.70 N·m.
+
+[Sealed encoder drive selection](encoder-sealed-drive-transfer.md) evaluates the frozen choice on a previously studied drain task and preserves abstention under a tighter budget.

@@ -2836,3 +2836,5 @@ No application, credit redemption, billing change or resource launch was perform
 [Candidate texture contrast review](workcell-label-roll-texture-motion.md#candidate-texture-contrast-review) adds receipt-bound static cue measurements. Only synthetic controls were evaluated.
 
 [Rest-pose scale diagnosis](workcell-label-roll-texture-motion.md#rest-pose-scale-diagnosis) separates synthetic shared scale changes from local anchor drift. No service result was evaluated.
+
+[Matched WEB and APP comparison](workcell-label-roll-texture-motion.md#matched-web-and-app-comparison) requires declared matched settings and closed APP evidence. Only synthetic controls were tested.

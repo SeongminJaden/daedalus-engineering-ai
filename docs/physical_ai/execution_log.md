@@ -24606,3 +24606,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Drive panel](encoder-drain-drive-panel.md) joins three observed executions across two tasks and two drives. AK70 qualifies at 3.70 N·m. At 3.69 N·m no drive qualifies across both tasks. The AK80 drain cell remains unknown.
 - [Scale diagnosis](workcell-label-roll-texture-motion.md#rest-pose-scale-diagnosis) distinguishes synthetic shared scale, translation and local jaw drift using named centroid distances. The 1% threshold is diagnostic only.
 - Five focused tests pass and the reports replay byte-identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Sealed selection and matched track review
+
+- [Sealed selection](encoder-sealed-drive-transfer.md) chooses AK70 from encoder evidence at 3.70 N·m before opening the drain archive. The recorded drain task passes with 0.357721 N·m margin. At 3.69 N·m the selector abstains. AK80 drain remains unknown.
+- [Matched track review](workcell-label-roll-texture-motion.md#matched-web-and-app-comparison) compares declared WEB and APP measurements only after matching settings and closed APP evidence. Synthetic controls test missing cloud evidence and settings mismatch.
+- Seven focused tests pass and the protocol report replays byte-identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

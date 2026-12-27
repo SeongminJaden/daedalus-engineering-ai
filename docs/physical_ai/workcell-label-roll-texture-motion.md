@@ -127,3 +127,14 @@ python -m scripts.review_label_roll_scale --controls
 python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb --scale
 python -m pytest -q tests/test_label_roll_scale.py
 ```
+
+## Matched WEB and APP comparison
+
+The [local paired reviewer](../../scripts/compare_label_roll_tracks.py) requires matching declared source, build, preset and settings, distinct run IDs and closed APP cloud evidence. It reports each track's texture, motion, source-visible contrast and rest-distance diagnostics separately. Incomplete measurements or missing cloud evidence leave the comparison for review.
+
+The following command reads local evidence only. Keep receipts and cloud details private. Declared binding does not authenticate the service or authorize spending.
+
+```sh
+python -m scripts.compare_label_roll_tracks --web-receipt /path/web.json --web-glb /path/web.glb --app-receipt /path/app.json --app-glb /path/app.glb --app-bundle /path/bundle.json --cloud-receipt /path/cloud.json --plan-as-of "<verified ISO timestamp>"
+python -m pytest -q tests/test_compare_label_roll_tracks.py
+```

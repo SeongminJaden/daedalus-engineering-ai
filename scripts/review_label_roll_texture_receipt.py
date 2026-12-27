@@ -40,9 +40,10 @@ def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=
     return result
 
 
-def pair(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of):
-    web = review(web_receipt, web_candidate, "web")
-    app = review(app_receipt, app_candidate, "app", bundle, cloud_bytes, plan_as_of)
+def pair(web_receipt, web_candidate, app_receipt, app_candidate, bundle, cloud_bytes, plan_as_of,
+         visibility=False, mips=False, scale=False):
+    web = review(web_receipt, web_candidate, "web", visibility=visibility, mips=mips, scale=scale)
+    app = review(app_receipt, app_candidate, "app", bundle, cloud_bytes, plan_as_of, visibility, mips, scale)
     if web["run_id"] == app["run_id"]:
         raise ValueError("Distinct track run IDs required")
     for key in ("build", "preset", "settings_sha256"):
