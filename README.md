@@ -3580,3 +3580,5 @@ intervals do not bound the changed-plant simulations.
 [Schedule selection](docs/physical_ai/grating-schedule-choice.md) abstains at 2 s and selects the observed 2.5 s schedule when the deadline permits.
 
 [Joint turn and clock selection](docs/physical_ai/grating-turn-clock-choice.md) selects the observed 23-turn, 2.5 s schedule when permitted. The 24-turn, 2.5 s cell remains unknown.
+
+[Fixture-routed design selection](docs/physical_ai/fixture-routed-reset-transfer.md) evaluates fixed and fixture-specific choices across simulated resets. The comparison reuses archived traces.

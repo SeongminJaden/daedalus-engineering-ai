@@ -24244,3 +24244,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB seating](web-bushing-seat-case.md#connectivity-findings) separates component changes from remeshing. Synthetic controls do not establish a service defect.
 - [APP helix](app-grating-spring.md#declared-return-review) can draft pitch changes independently of missing sections. No APP return was evaluated.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Fixture routing and fixed-frame geometry
+
+- [Reset transfer](fixture-routed-reset-transfer.md) seals original-reset choices and evaluates the yaw reset on the same fixture traces. Combined caps favour fixture-specific selection.
+- [WEB pin fit](web-bushing-seat-case.md#fixed-axis-pin-clearance) separates fixed-frame clearance from co-moving bore shape. Controls are synthetic.
+- [APP spring review](app-grating-spring.md#axial-wire-section-control) adds a synthetic wire-section control and a receipt-bound draft.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

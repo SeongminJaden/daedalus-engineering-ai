@@ -2063,3 +2063,5 @@ commissioning of the changed sections remains unassessed.
 [Schedule selection](grating-schedule-choice.md) abstains at 2 s and selects the observed 2.5 s schedule when the deadline permits.
 
 [Joint turn and clock selection](grating-turn-clock-choice.md) selects the observed 23-turn, 2.5 s schedule when permitted. The 24-turn, 2.5 s cell remains unknown.
+
+[Fixture-routed reset transfer](fixture-routed-reset-transfer.md) compares fixed and fixture-specific choices on reused simulated traces. Under combined caps, routing passes both yaw cases while the fixed choice abstains.

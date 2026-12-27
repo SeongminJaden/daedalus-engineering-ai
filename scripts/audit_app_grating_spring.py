@@ -28,10 +28,11 @@ def dimensions():
     return selected["turns"], base["mean_coil_diameter_m"], base["wire_diameter_m"]
 
 
-def mesh_for(turns, diameter, wire, pitch_factor=1.1):
+def mesh_for(turns, diameter, wire, pitch_factor=1.1, wire_scale=1.):
     if (type(turns) is not int or not 2 <= turns <= 30 or not all(map(math.isfinite, (diameter, wire)))
             or not 0 < wire < diameter
-            or not math.isfinite(pitch_factor) or not 1.01 <= pitch_factor <= 2):
+            or not math.isfinite(pitch_factor) or not 1.01 <= pitch_factor <= 2
+            or not math.isfinite(wire_scale) or not .9 <= wire_scale <= 1.08 or wire_scale >= pitch_factor):
         raise ValueError("Invalid helix dimensions")
     pitch, radius = pitch_factor*wire, diameter/2
     steps = turns*SEGMENTS
@@ -45,7 +46,7 @@ def mesh_for(turns, diameter, wire, pitch_factor=1.1):
         center = radius*radial+np.array([0., 0., pitch*i/SEGMENTS])
         for j in range(SIDES):
             u = 2*math.pi*j/SIDES
-            vertices.append(center+wire/2*(math.cos(u)*radial+math.sin(u)*transverse))
+            vertices.append(center+wire*wire_scale/2*(math.cos(u)*radial+math.sin(u)*transverse))
     for i in range(steps):
         for j in range(SIDES):
             a, b = i*SIDES+j, i*SIDES+(j+1)%SIDES
@@ -132,6 +133,8 @@ def measure(blob):
                 negative_sections=len(negative), max_pitch_error_m=float(max(abs(spacings-pitch))) if len(spacings) else None,
                 min_pitch_m=float(min(spacings)) if len(spacings) else None,
                 max_pitch_m=float(max(spacings)) if len(spacings) else None,
+                min_wire_diameter_m=min((r["diameter_z_m"] for r in loops), default=None),
+                max_wire_diameter_m=max((r["diameter_z_m"] for r in loops), default=None),
                 max_wire_diameter_error_m=max(wire_errors, default=None),
                 max_radial_center_error_m=max(radial_errors, default=None), volume_m3=float(mesh.volume),
                 analytic_volume_m3=volume, relative_volume_error=volume_error, local_pass=passed)

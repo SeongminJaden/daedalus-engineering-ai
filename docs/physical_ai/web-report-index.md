@@ -2457,3 +2457,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Shared-pixel seating control](web-bushing-seat-case.md#shared-pixel-camera-control) measures visibility transitions on identical rays. No service return was evaluated.
 
 [Seating connectivity review](web-bushing-seat-case.md#connectivity-findings) separates component-count changes from remeshing. The draft is local and no service output was evaluated.
+
+[Fixed-axis pin clearance](web-bushing-seat-case.md#fixed-axis-pin-clearance) distinguishes source-frame registration from bore shape. The controls are synthetic and no WEB return was evaluated.

@@ -17,6 +17,8 @@
     "max_pitch_error_m": 3.689527511632762e-10,
     "min_pitch_m": 0.0006599997677705343,
     "max_pitch_m": 0.0006600003689527512,
+    "min_wire_diameter_m": 0.0006003666082903501,
+    "max_wire_diameter_m": 0.0006003675396129247,
     "max_wire_diameter_error_m": 3.675396129247969e-07,
     "max_radial_center_error_m": 3.5824294367424805e-06,
     "volume_m3": 1.193082095515814e-07,

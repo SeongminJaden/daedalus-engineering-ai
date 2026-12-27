@@ -46,3 +46,11 @@ mechanism. It does not establish a product defect.
 ```sh
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_app_grating_spring BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of YYYY-MM-DDTHH:MM:SS+09:00 --draft-pitch
 ```
+
+## Axial wire section control
+
+The reviewer can draft a wire-section finding with `--draft-wire` when the local screens isolate a diameter change. The synthetic 0.97× section control preserves pitch, turn count and radial center. Axial section diameter is a geometric proxy and does not establish spring stiffness or an APP defect.
+
+```sh
+python -m scripts.review_app_grating_spring BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of YYYY-MM-DDTHH:MM:SS+09:00 --draft-wire
+```

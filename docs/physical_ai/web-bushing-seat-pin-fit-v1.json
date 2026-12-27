@@ -1,0 +1,102 @@
+{
+  "schema": "daedalus.web_seat_pin_fit_controls.v1",
+  "identity": {
+    "schema": "daedalus.web_seat_pin_fit.v1",
+    "source_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+    "supplied_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+    "node": "bushing-0-0",
+    "axis_center_m": [
+      -0.04999999977648259,
+      0.7664999961853027,
+      -0.550000011920929
+    ],
+    "pin_radius_mm": 9.75,
+    "source": [
+      {
+        "depth_fraction": -0.2,
+        "status": "measured",
+        "clearance_um": 249.78375640881228
+      },
+      {
+        "depth_fraction": 0.0,
+        "status": "measured",
+        "clearance_um": 249.78626707185086
+      },
+      {
+        "depth_fraction": 0.2,
+        "status": "measured",
+        "clearance_um": 249.78384626813016
+      }
+    ],
+    "supplied": [
+      {
+        "depth_fraction": -0.2,
+        "status": "measured",
+        "clearance_um": 249.78375640881228
+      },
+      {
+        "depth_fraction": 0.0,
+        "status": "measured",
+        "clearance_um": 249.78626707185086
+      },
+      {
+        "depth_fraction": 0.2,
+        "status": "measured",
+        "clearance_um": 249.78384626813016
+      }
+    ],
+    "minimum_supplied_clearance_um": 249.78375640881228,
+    "status": "measured",
+    "scope": "Fixed source-axis circular gauge at three sections of an upright annular bushing. Negative clearance indicates radial interference in the sampled section. No continuous insertion, tilt, friction or service result is established."
+  },
+  "shifted": {
+    "schema": "daedalus.web_seat_pin_fit.v1",
+    "source_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+    "supplied_sha256": "c79daf305413e159a355d4d0c2e37afad6909aca9f638b801112ce34c3ede5d4",
+    "node": "bushing-0-0",
+    "axis_center_m": [
+      -0.04999999977648259,
+      0.7664999961853027,
+      -0.550000011920929
+    ],
+    "pin_radius_mm": 9.75,
+    "source": [
+      {
+        "depth_fraction": -0.2,
+        "status": "measured",
+        "clearance_um": 249.78375640881228
+      },
+      {
+        "depth_fraction": 0.0,
+        "status": "measured",
+        "clearance_um": 249.78626707185086
+      },
+      {
+        "depth_fraction": 0.2,
+        "status": "measured",
+        "clearance_um": 249.78384626813016
+      }
+    ],
+    "supplied": [
+      {
+        "depth_fraction": -0.2,
+        "status": "measured",
+        "clearance_um": -1750.151431522058
+      },
+      {
+        "depth_fraction": 0.0,
+        "status": "measured",
+        "clearance_um": -1750.1531949637977
+      },
+      {
+        "depth_fraction": 0.2,
+        "status": "measured",
+        "clearance_um": -1750.1514457565308
+      }
+    ],
+    "minimum_supplied_clearance_um": -1750.1531949637977,
+    "status": "measured",
+    "scope": "Fixed source-axis circular gauge at three sections of an upright annular bushing. Negative clearance indicates radial interference in the sampled section. No continuous insertion, tilt, friction or service result is established."
+  },
+  "service_result": false
+}

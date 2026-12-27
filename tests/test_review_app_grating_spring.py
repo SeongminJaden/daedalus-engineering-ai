@@ -32,6 +32,16 @@ def test_bound_lost_sections_and_cloud_guards(monkeypatch):
     pitch = review.draft_pitch(review.review({}, pitch_receipt, cloud, shifted_bytes, "synthetic"))
     assert pitch["mechanism"] == "pitch_change"
     assert pitch["observed_pitch_range_m"][0] > pitch["expected_pitch_m"]
+    thinner = trimesh.Scene()
+    thinner.add_geometry(spring.mesh_for(turns, diameter, wire, wire_scale=.97),
+                         node_name="grating-spring", geom_name="grating-spring")
+    thin_bytes = thinner.export(file_type="glb", include_normals=False)
+    thin_receipt = dict(receipt, output_sha256=spring.digest(thin_bytes))
+    thin = review.review({}, thin_receipt, cloud, thin_bytes, "synthetic")
+    wire_draft = review.draft_wire(thin)
+    assert wire_draft["mechanism"] == "axial_wire_diameter_change"
+    assert wire_draft["observed_axial_diameter_range_m"][1] < wire
+    assert review.draft_pitch(thin) is None and review.draft_wire(checked) is None
     assert review.review({}, receipt, cloud+b" ", returned, "synthetic")["measurement"] is None
     assert review.draft(dict(checked, measurement=dict(checked["measurement"], positive_sections=0, negative_sections=0))) is None
     monkeypatch.setattr(review, "planned_review", lambda *args: dict(status="review_required", blockers=["billing"]))

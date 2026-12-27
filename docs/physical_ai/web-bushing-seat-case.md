@@ -84,3 +84,14 @@ subdivision with a detached box.
 ```sh
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_bushing_seat_case --review RECEIPT.json RETURNED.glb --draft-components
 ```
+
+## Fixed-axis pin clearance
+
+The [pin-fit control](web-bushing-seat-pin-fit-v1.json) measures a 9.75 mm radius pin on the source fixture axis at three bore planes. The identity control has approximately 249.78 µm minimum signed radial clearance. An intentional 2 mm lateral bore shift gives approximately −1750.15 µm. Keeping the pin in the source frame exposes registration error that a co-moving shape measurement can miss.
+
+This is a synthetic geometric screen, not a full insertion or contact simulation. If the fixture axis is outside the resolved bore, the result is unresolved. No WEB return was evaluated.
+
+```sh
+python -m scripts.compare_web_seat_pin_fit
+python -m pytest -q tests/test_compare_web_seat_pin_fit.py
+```
