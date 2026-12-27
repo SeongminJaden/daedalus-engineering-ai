@@ -3554,3 +3554,5 @@ intervals do not bound the changed-plant simulations.
 [Shoulder drive requirements](docs/physical_ai/grating-drive-requirements.md) compares catalog mass and torque with the unchanged controller cap. A signed assistance interval is derived for four stationary holds.
 
 [Shoulder counterbalance](docs/physical_ai/grating-counterbalance.md) models one spring across four stationary holds. The torque screen passes conditionally; installed and dynamic qualification remain open.
+
+[Counterbalance motion screen](docs/physical_ai/grating-spring-motion.md) finds a 0.0110 N·m torque excess on both prescribed paths despite the passing stationary holds. Closed-loop tracking remains untested.

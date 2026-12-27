@@ -50,3 +50,11 @@ No WEB or APP return was evaluated.
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_bushing_support --acceleration-controls
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_bushing_support PRIVATE_RETURN.glb --accel-xz 4 0
 ```
+
+The integrated review can include the same acceleration assumption for a
+static 002 return. It binds the support result to the source and supplied
+hashes. The command does not authenticate a service run.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_complex_workcell_return complex-workcell-002.glb PRIVATE_RETURN.glb --support-accel-xz 4 0
+```

@@ -2437,3 +2437,5 @@ The [volume screen](beta-volume-report-screen.md#numeric-display-check) now chec
 The [bushing support screen](workcell-bushing-support.md) also measures signed projected COM margin. A synthetic overhang retains contact area while placing the COM outside the support hull. No service return was evaluated.
 
 The [bushing acceleration controls](workcell-bushing-support.md#horizontal-acceleration) distinguish contact area from a quasi-static load-line margin. No service return was evaluated.
+
+The static 002 return review now accepts the [bushing acceleration screen](workcell-bushing-support.md#horizontal-acceleration) with `--support-accel-xz`. This is a local assumption, not a service measurement.

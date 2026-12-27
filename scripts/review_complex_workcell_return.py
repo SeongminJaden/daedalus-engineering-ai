@@ -14,7 +14,15 @@ from scripts.compare_complex_bushing_materials import compare as compare_materia
 from scripts.compare_complex_pbr_factors import compare as compare_pbr
 
 
-def review(name, blob, include_colors=False, include_materials=False, include_support=False):
+def review(name, blob, include_colors=False, include_materials=False, include_support=False, support_accel_xz=None):
+    if support_accel_xz is not None:
+        from scripts.screen_workcell_bushing_support import acceleration_vector
+        support_accel_xz = acceleration_vector(support_accel_xz)
+        include_support = True
+    if include_support:
+        from scripts.screen_workcell_bushing_support import SOURCE
+        if name != SOURCE:
+            raise ValueError("Support screen requires its registered source")
     raw = source_bytes(name)
     if len(blob) > 256 * 1024 * 1024:
         raise ValueError("GLB exceeds local size limit")
@@ -46,10 +54,8 @@ def review(name, blob, include_colors=False, include_materials=False, include_su
                       "checks. Surface fingerprints change under remeshing. No continuous "
                       "contact, rendering, codec identity or service provenance is certified.")
     if include_support:
-        from scripts.screen_workcell_bushing_support import SOURCE, compare as support_compare
-        if name != SOURCE:
-            raise ValueError("Support screen requires its registered source")
-        result["bushing_support"] = support_compare(blob)
+        from scripts.screen_workcell_bushing_support import compare as support_compare
+        result["bushing_support"] = support_compare(blob, accel_xz=support_accel_xz)
     if include_colors:
         try:
             color = colors(name, blob)
@@ -97,10 +103,12 @@ if __name__ == "__main__":
     parser.add_argument("--colors", action="store_true")
     parser.add_argument("--materials", action="store_true")
     parser.add_argument("--support", action="store_true")
+    parser.add_argument("--support-accel-xz", type=float, nargs=2, metavar=("AX", "AZ"),
+                        help="Include quasi-static support screen at horizontal acceleration in m/s²")
     args = parser.parse_args()
     if (args.control and (args.source or args.candidate)) or (not args.control and not (args.source and args.candidate)):
         parser.error("Provide source and candidate, or --control")
-    if args.control and (args.colors or args.materials or args.support):
+    if args.control and (args.colors or args.materials or args.support or args.support_accel_xz is not None):
         parser.error("Optional reviews require a supplied GLB")
-    print(json.dumps(control() if args.control else review(args.source, args.candidate.read_bytes(), args.colors, args.materials, args.support),
+    print(json.dumps(control() if args.control else review(args.source, args.candidate.read_bytes(), args.colors, args.materials, args.support, args.support_accel_xz),
                      indent=2, allow_nan=False))

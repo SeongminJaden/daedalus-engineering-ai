@@ -34,3 +34,19 @@ def test_optional_color_review_on_identity():
     assert result["materials"]["changed_nodes"] == []
     assert result["materials"]["unassessed_nodes"] == []
     assert all(r["changed_color_rays"] == 0 for r in result["camera_colors"])
+
+
+def test_support_acceleration_review_and_source_guard():
+    from scripts.compare_complex_camera_pair import source_bytes
+    with pytest.raises(ValueError, match="registered source"):
+        review("complex-workcell-001.glb", b"", support_accel_xz=[4, 0])
+    with pytest.raises(ValueError, match="finite horizontal"):
+        review("complex-workcell-002.glb", b"", support_accel_xz=[float("nan"), 0])
+    name = "complex-workcell-002.glb"
+    result = review(name, source_bytes(name), support_accel_xz=[4, 0])
+    support = result["bushing_support"]
+    assert support["source_sha256"] == result["source_sha256"]
+    assert support["candidate_sha256"] == result["supplied_sha256"]
+    assert support["source"] == support["candidate"]
+    assert support["candidate"]["projected_load_margin_mm"] < support["candidate"]["projected_com_support_margin_mm"]
+    assert not result["service_provenance_verified"]

@@ -2037,3 +2037,5 @@ commissioning of the changed sections remains unassessed.
 [Shoulder drive requirements](grating-drive-requirements.md) compares catalog mass and torque with the unchanged controller cap. A signed assistance interval is derived for four stationary holds.
 
 [Shoulder counterbalance](grating-counterbalance.md) models one spring across four stationary holds. The torque screen passes conditionally; installed and dynamic qualification remain open.
+
+[Counterbalance motion screen](grating-spring-motion.md) finds a 0.0110 N·m torque excess on both prescribed paths despite the passing stationary holds. Closed-loop tracking remains untested.

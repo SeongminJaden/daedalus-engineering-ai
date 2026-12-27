@@ -24162,3 +24162,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Counterbalance](grating-counterbalance.md) lowers the peak sampled stationary demand to 3.6628 N·m. The conditional shoulder margin is at least 0.0314 N·m under the stated added-mass bound. Installed fit and dynamics remain unverified.
 - [Bushing acceleration controls](workcell-bushing-support.md#horizontal-acceleration) retain equal contact area while the shifted part's load-line margin changes sign between 4 and 8 m/s². These are quasi-static synthetic controls.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Counterbalance reference motion
+
+- [Reference motion](grating-spring-motion.md) reduces peak demand to 3.710998 N·m, exceeding the 3.70 N·m cap at tick 53 on both paths. This is prescribed inverse dynamics, not achieved tracking.
+- The static workcell return reviewer accepts the [acceleration support screen](workcell-bushing-support.md#horizontal-acceleration) and binds source and output hashes. Identity and invalid-input controls passed locally.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
