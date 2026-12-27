@@ -3574,3 +3574,5 @@ intervals do not bound the changed-plant simulations.
 [Robust spring selection](docs/physical_ai/grating-robust-rate.md) selects 23 active turns on a fixed-reference ±5% rate screen. Changed-rate closed-loop performance remains unverified.
 
 [23-turn closed-loop test](docs/physical_ai/grating-robust-feedback.md) exceeds the 3.70 N·m design cap by 0.000122 N·m on the weak plant. The fixed-reference screen did not predict this failure.
+
+[Retimed spring transfer](docs/physical_ai/grating-spring-retime.md) passes the modeled gates at 2.5 s. The original 2 s deadline remains unmet.

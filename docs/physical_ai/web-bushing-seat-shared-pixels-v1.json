@@ -1,0 +1,46 @@
+{
+  "schema": "daedalus.web_seat_shared_pixels.v1",
+  "view": "oblique",
+  "eye_m": [
+    0.060000000223517425,
+    0.8664999961853027,
+    -0.5100000119209289
+  ],
+  "aim_m": [
+    -0.009999999776482582,
+    0.7664999961853027,
+    -0.550000011920929
+  ],
+  "image_px": [
+    1280,
+    720
+  ],
+  "vertical_fov_deg": 50,
+  "authored_control": {
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "supplied_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+    "grid": 21,
+    "transitions": {
+      "target_miss_to_target_miss": 121,
+      "visible_to_target_miss": 154,
+      "target_miss_to_visible": 67,
+      "visible_to_visible": 67,
+      "target_miss_to_occluded": 32
+    },
+    "paired_visible_rays": 67,
+    "max_paired_visible_depth_error_mm": 51.294428135563024
+  },
+  "identity_control": {
+    "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "supplied_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+    "grid": 21,
+    "transitions": {
+      "target_miss_to_target_miss": 115,
+      "visible_to_visible": 326
+    },
+    "paired_visible_rays": 326,
+    "max_paired_visible_depth_error_mm": 0.0
+  },
+  "service_result": false,
+  "scope": "Shared sparse opaque rays over the union of projected bounds. The authored shift is intentional. No detector, calibrated camera or service output is measured."
+}

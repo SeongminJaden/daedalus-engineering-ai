@@ -24224,3 +24224,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB seating review](web-bushing-seat-case.md#directional-support-finding-draft) drafts a lost directional capability only after receipt checks. The synthetic shift control is not a service result.
 - [APP spring reviewer](app-grating-spring.md#declared-return-review) binds declared cloud closure and hashes before drafting a section deficit. Synthetic controls passed.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Retimed transfer and shared-pixel control
+
+- [Retimed transfer](grating-spring-retime.md) passes both weak-plant simulations at 2.5 s, with peak requested torque 3.680507 N·m. At 2 s the error is 3.698 mm, so the original deadline remains unmet.
+- [WEB shared-pixel control](web-bushing-seat-case.md#shared-pixel-camera-control) measures source and intentional offset on identical rays. No service return was evaluated.
+- [Cloud quota review](app-field-study.md#gpu-quota-and-credit-verification-27-december-2026) confirms Google Free Trial GPU quota is not granted by default. Nebius GPU credit terms remain unresolved.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

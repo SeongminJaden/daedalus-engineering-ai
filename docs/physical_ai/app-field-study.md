@@ -2745,3 +2745,18 @@ jobs and returns the license. Sign out before switching hosts. No approved
 cloud host, desktop run or billing was verified.
 
 [Grating tube APP candidate](app-grating-tube.md) checks a synthetic hollow forearm against the registered section. No APP run or cloud action occurred.
+
+## GPU quota and credit verification, 27 December 2026
+
+[Google Cloud's GPU troubleshooting guide](https://docs.cloud.google.com/deep-learning-vm/docs/troubleshooting)
+states that Free Trial accounts do not receive GPU quota by default, and
+normal and preemptible GPU quotas are separate and regional. A free-trial
+credit alone therefore does not establish a usable APP host. Confirm the
+specific regional quota and workstation configuration before considering a run.
+
+The [Nebius Builder page](https://dev.nebius.com/builders) still advertises
+USD 25 AI Cloud credit. [Section C of the terms](https://nebius.com/builders-terms-and-conditions)
+explicitly lists Token Factory and Tavily codes and refers AI Cloud redemption
+to separate terms. The discrepancy remains unresolved. Do not count the
+advertised amount as GPU credit until it is posted and the workload is covered.
+No account, application, terms acceptance or cloud resource was created.

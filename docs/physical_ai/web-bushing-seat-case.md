@@ -54,3 +54,20 @@ finding or submission is established.
 ```sh
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.prepare_web_bushing_seat_case --review RECEIPT.json RETURNED.glb --draft-support-at 5.6
 ```
+
+## Shared-pixel camera control
+
+The [shared-pixel control](web-bushing-seat-shared-pixels-v1.json) uses one
+21 × 21 ray grid over the union of the source and candidate projected bounds.
+The identity control has 326 paired visible rays with zero depth difference.
+For the intentional offset, 154 rays change from visible to target miss,
+67 from target miss to visible, and 32 from target miss to occluded.
+The 67 paired visible rays have a maximum depth difference of 51.294 mm.
+These counts depend on the selected view and grid. They do not measure detector
+accuracy or establish a WEB defect. A bound return can be screened with
+`--review RECEIPT.json RETURNED.glb`.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.compare_web_bushing_seat_pixels
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_compare_web_bushing_seat_pixels.py
+```
