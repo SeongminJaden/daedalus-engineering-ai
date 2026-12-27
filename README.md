@@ -3756,3 +3756,6 @@ preserves a historical-spacing rejection with a hash-bound witness.
 [AK80 drain section selection](docs/physical_ai/ak80-drain-section-pair.md)
 compares two commissioned forearms on one reused synthetic task. Both pass
 and the thinner section minimizes mass.
+
+[Mandatory-task AK80 selection](docs/physical_ai/ak80-multitask-sections.md)
+abstains when neither registered section passes both encoder and drain.

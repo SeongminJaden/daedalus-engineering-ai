@@ -2878,3 +2878,7 @@ bound. No APP result was measured.
 [Local review resource profile](workcell-label-roll-texture-motion.md#local-review-resource-profile)
 measures local CPU review cost only. APP GPU usage, runtime and cloud cost
 remain unmeasured.
+
+[Source reference for manual review](workcell-label-roll-texture-motion.md#source-reference-for-manual-review)
+provides the same source-only baseline for a future authorized APP return.
+No APP run or GPU measurement was performed.

@@ -1,0 +1,137 @@
+{
+  "caps": {
+    "mass_kg": 1.2,
+    "requested_torque_nm": 3.7,
+    "stress_pa": 92000.0
+  },
+  "design_mass_kg": {
+    "3.0_mm": 1.1422031384615385,
+    "3.5_mm": 1.1881544384615386
+  },
+  "drain_only": {
+    "evidence_sha256": "785bf87add0e5b8ebbba5100cf29b074b2da3f125a538b007deb4ddf8da75dde",
+    "mandatory": [
+      "drain"
+    ],
+    "selected": "3.0_mm",
+    "states": {
+      "3.0_mm": {
+        "drain": "passed"
+      },
+      "3.5_mm": {
+        "drain": "passed"
+      }
+    }
+  },
+  "encoder_choice": {
+    "evidence_sha256": "a199498989102ecfb4fa59fa1d07f57513dac830764ca074c56aef8bd186f836",
+    "mandatory": [
+      "encoder"
+    ],
+    "selected": null,
+    "states": {
+      "3.0_mm": {
+        "encoder": "withheld_static"
+      },
+      "3.5_mm": {
+        "encoder": "failed"
+      }
+    }
+  },
+  "encoder_choice_sha256": "31b2b3dcc34436b86b211acc0f804fb37c494e1dc68f2b40a74f093a238bad01",
+  "frozen_transfer": null,
+  "mandatory_pair": {
+    "evidence_sha256": "b8c9266dc98175d755277e0b5dcb610ba06b4b8f8182b9ca30c32f5a4629dab9",
+    "mandatory": [
+      "encoder",
+      "drain"
+    ],
+    "selected": null,
+    "states": {
+      "3.0_mm": {
+        "drain": "passed",
+        "encoder": "withheld_static"
+      },
+      "3.5_mm": {
+        "drain": "passed",
+        "encoder": "failed"
+      }
+    }
+  },
+  "rows": {
+    "drain": {
+      "3.0_mm": {
+        "dynamic": {
+          "error_m": 0.0007370047382798668,
+          "min_gap_mm": 29.08337928,
+          "stress_pa": 78727.87491826428,
+          "torque_nm": 3.249271272334792
+        },
+        "failed_gates": [],
+        "release_sha256": "c78bd32cf869f5661e77bf12ae7ccd7551c32d5536a0bcf866a0228a0ff0f89b",
+        "static_stress_pa": {
+          "start_static": 77311.0294382764,
+          "target_static": 75750.30222062542
+        },
+        "status": "passed",
+        "trace_sha256": "db1ee54b5dfc402225946cc141194adf404417e45c7c14e68a42b3f31446b66a"
+      },
+      "3.5_mm": {
+        "dynamic": {
+          "error_m": 0.0007362392721293334,
+          "min_gap_mm": 29.08349526,
+          "stress_pa": 70600.9747822597,
+          "torque_nm": 3.3625585292270257
+        },
+        "failed_gates": [],
+        "release_sha256": "e96cd21f7536ce8733864e00fefc6e195ae6250f6b15b79b7aa6694ae1b8f050",
+        "static_stress_pa": {
+          "start_static": 69191.27318752087,
+          "target_static": 67951.18165316105
+        },
+        "status": "passed",
+        "trace_sha256": "f2507353c0bd9f95414914ff7c6e1dd33e5e3099cb6b66368f9d39aff97cd129"
+      }
+    },
+    "encoder": {
+      "3.0_mm": {
+        "dynamic": null,
+        "failed_gates": [
+          "target_static.stress"
+        ],
+        "release_sha256": "c78bd32cf869f5661e77bf12ae7ccd7551c32d5536a0bcf866a0228a0ff0f89b",
+        "static_stress_pa": {
+          "start_static": 77311.0294382764,
+          "target_static": 95977.29800042113
+        },
+        "status": "withheld_static",
+        "trace_sha256": null
+      },
+      "3.5_mm": {
+        "dynamic": {
+          "error_m": 0.0004187226813592023,
+          "min_gap_mm": 51.08807637,
+          "stress_pa": 86648.13515423264,
+          "torque_nm": 3.7065697824209853
+        },
+        "failed_gates": [
+          "torque_budget"
+        ],
+        "release_sha256": "e96cd21f7536ce8733864e00fefc6e195ae6250f6b15b79b7aa6694ae1b8f050",
+        "static_stress_pa": {
+          "start_static": 69191.27318752087,
+          "target_static": 85718.01153549296
+        },
+        "status": "failed",
+        "trace_sha256": "052dba6af088cee4a9970465befbcc212b3760e7debaab58328368c280746120"
+      }
+    }
+  },
+  "schema": "daedalus.ak80_multitask_sections.v1",
+  "scope": "Previously evaluated synthetic task groups sharing each arm's commissioning release. Each task restarts there. No sequential route, new simulations or independent validation.",
+  "sources": {
+    "embodiment-ak80-drain-section-pair-v1.json": "8c26aea5b570495bdcb1673477348120bfe18d2016e39ba81c16354daed3a62c",
+    "embodiment-encoder-deep-commission-v1.json": "cfa7e47cd9790847dddd5010cbf3dd8bd8d13412332f9f9ec9ee3165c887c004",
+    "embodiment-encoder-light-gauge-v1.json": "cb243430a7724a8297df1d4eb3799ddb1588d2f596c8d23354c53e869d7f6be2"
+  }
+}

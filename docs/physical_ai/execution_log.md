@@ -24679,3 +24679,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [AK80 drain section selection](ak80-drain-section-pair.md) evaluates two independently commissioned sections on the same reused drain task. Both pass nine gates. The 3.0 mm section saves 45.951 g; the 3.5 mm section reduces peak stress by 8.127 kPa. Earlier encoder outcomes remain distinct.
 - [Local review profile](workcell-label-roll-texture-motion.md#local-review-resource-profile) measures projection and sampled gap review on the pinned synthetic source. One macOS CPU process peaked at 159.7 MiB. No GPU or service cost was measured.
 - Eight focused tests pass and the paired report replays byte-identically. Official WEB and APP guides reviewed. Organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.
+
+## 2026-12-28 KST — Mandatory-task selection and source reference
+
+- [AK80 mandatory-task selection](ak80-multitask-sections.md) abstains. The 3.0 mm encoder motion was withheld at 95.977 kPa and the 3.5 mm encoder motion exceeded 3.700 N·m. Both passed the drain task. No new simulation was performed.
+- [Source reference](workcell-label-roll-texture-motion.md#source-reference-for-manual-review) records candidate 006 geometry, motion and camera cues. All 32 probes are in frame, while overhead has zero visible non-background cues. This is source-only evidence.
+- Six focused tests pass and the decision report replays byte-identically. Official guides reviewed and organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.

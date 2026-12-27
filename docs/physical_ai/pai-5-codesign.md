@@ -2227,3 +2227,6 @@ historical witness and withholds inference when separation fails.
 [AK80 drain section selection](ak80-drain-section-pair.md) compares two
 qualified releases under the same frozen policy and task. Both pass the
 drain gates, while prior encoder outcomes remain distinct.
+
+[Mandatory-task AK80 selection](ak80-multitask-sections.md) joins the
+archived encoder and drain results. Neither section qualifies on both tasks.

@@ -2583,3 +2583,7 @@ No live return was evaluated.
 [Local review resource profile](workcell-label-roll-texture-motion.md#local-review-resource-profile)
 records CPU review time and process peak RSS for the pinned synthetic source.
 These are local measurements with no service job or credit use.
+
+[Source reference for manual review](workcell-label-roll-texture-motion.md#source-reference-for-manual-review)
+binds candidate 006 to source-only geometry, motion and camera measurements.
+No live job or issue was created.

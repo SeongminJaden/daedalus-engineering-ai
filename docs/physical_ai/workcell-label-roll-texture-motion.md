@@ -300,3 +300,23 @@ memory, cloud billing or APP runtime.
 .venv/bin/python -m scripts.profile_label_roll_review
 .venv/bin/python -m pytest -q tests/test_profile_label_roll_review.py
 ```
+
+## Source reference for manual review
+
+The [source reference](label-roll-source-reference-v1.json) binds the 006
+GLB to named topology, jaw X bounds, sampled surface witnesses, root motion
+and fixed-camera cue counts. All 32 probes are in frame in the three views,
+but the overhead view has zero visible non-background cues at all five
+times. The along-slot view has three. Visibility and frame inclusion are
+separate measurements.
+
+Use the reference to inspect a hash-bound return with the receipt reviewer.
+It is source-only evidence and does not establish a service result or
+authorize submission. The local source may be regenerated with the command
+below. Verify the live job list, quote and balance before any manual run.
+
+```sh
+.venv/bin/python -m scripts.build_label_roll_reference > /tmp/reference.json
+cmp /tmp/reference.json docs/physical_ai/label-roll-source-reference-v1.json
+.venv/bin/python -m pytest -q tests/test_label_roll_reference.py
+```

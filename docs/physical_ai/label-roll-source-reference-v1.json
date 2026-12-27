@@ -1,0 +1,431 @@
+{
+  "camera_views": {
+    "along_slot": [
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 3,
+        "time_s": 0.0,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 3,
+        "time_s": 0.5,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 3,
+        "time_s": 1.0,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 3,
+        "time_s": 1.5,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 3,
+        "time_s": 2.0,
+        "unresolved": 0
+      }
+    ],
+    "oblique": [
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 1,
+        "time_s": 0.0,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 0,
+        "time_s": 0.5,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 0,
+        "time_s": 1.0,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 2,
+        "time_s": 1.5,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 2,
+        "time_s": 2.0,
+        "unresolved": 0
+      }
+    ],
+    "overhead": [
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 0,
+        "time_s": 0.0,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 0,
+        "time_s": 0.5,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 0,
+        "time_s": 1.0,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 0,
+        "time_s": 1.5,
+        "unresolved": 0
+      },
+      {
+        "in_frame_probes": 32,
+        "source_visible_cues": 0,
+        "time_s": 2.0,
+        "unresolved": 0
+      }
+    ]
+  },
+  "jaw_x_bounds": {
+    "label-roll-jaw-left": {
+      "channels": [
+        "linear",
+        "linear"
+      ],
+      "min_x_gap_mm": 1.000046730041504,
+      "time_s": 0.0
+    },
+    "label-roll-jaw-right": {
+      "channels": [
+        "linear",
+        "linear"
+      ],
+      "min_x_gap_mm": 0.9999275207519531,
+      "time_s": 0.0
+    }
+  },
+  "named_topology": {
+    "label-roll-arbor": {
+      "boundary_edges": 0,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 0,
+      "triangles": 1024,
+      "welded_used_vertices": 514
+    },
+    "label-roll-jaw-left": {
+      "boundary_edges": 0,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 0,
+      "triangles": 12,
+      "welded_used_vertices": 8
+    },
+    "label-roll-jaw-right": {
+      "boundary_edges": 0,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 0,
+      "triangles": 12,
+      "welded_used_vertices": 8
+    },
+    "label-roll-spool": {
+      "boundary_edges": 0,
+      "components": 1,
+      "degenerate_triangles": 0,
+      "nonmanifold_edges": 0,
+      "triangles": 5120,
+      "welded_used_vertices": 2560
+    }
+  },
+  "root_translations_m": {
+    "0.0": {
+      "label-roll-jaw-left": [
+        -0.0,
+        0.06499999761581421,
+        0.0
+      ],
+      "label-roll-jaw-right": [
+        0.0,
+        0.06499999761581421,
+        0.0
+      ],
+      "label-roll-spool": [
+        0.0,
+        0.06499999761581421,
+        0.0
+      ]
+    },
+    "0.5": {
+      "label-roll-jaw-left": [
+        -0.0,
+        0.03500000014901161,
+        0.0
+      ],
+      "label-roll-jaw-right": [
+        0.0,
+        0.03500000014901161,
+        0.0
+      ],
+      "label-roll-spool": [
+        0.0,
+        0.03500000014901161,
+        0.0
+      ]
+    },
+    "1.0": {
+      "label-roll-jaw-left": [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      "label-roll-jaw-right": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "label-roll-spool": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "1.5": {
+      "label-roll-jaw-left": [
+        -0.02500000037252903,
+        0.0,
+        0.0
+      ],
+      "label-roll-jaw-right": [
+        0.02500000037252903,
+        0.0,
+        0.0
+      ],
+      "label-roll-spool": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "2.0": {
+      "label-roll-jaw-left": [
+        -0.02500000037252903,
+        0.06499999761581421,
+        0.0
+      ],
+      "label-roll-jaw-right": [
+        0.02500000037252903,
+        0.06499999761581421,
+        0.0
+      ],
+      "label-roll-spool": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "sampled_surface_gaps": {
+    "label-roll-jaw-left": [
+      {
+        "closest_m": [
+          1.4889999628067017,
+          0.9449999928474426,
+          -0.2014724761247635
+        ],
+        "direction": "spool_to_jaw",
+        "distance_mm": 1.0181665420532227,
+        "opposing_face_id": 11,
+        "point_m": [
+          1.4900181293487549,
+          0.9449999928474426,
+          -0.2014724761247635
+        ],
+        "sampled_vertices": 1024,
+        "time_s": 0.0,
+        "vertex_id": 7656
+      },
+      {
+        "closest_m": [
+          1.4889999628067017,
+          0.91499999538064,
+          -0.2014724761247635
+        ],
+        "direction": "spool_to_jaw",
+        "distance_mm": 1.0181665420532227,
+        "opposing_face_id": 11,
+        "point_m": [
+          1.4900181293487549,
+          0.91499999538064,
+          -0.2014724761247635
+        ],
+        "sampled_vertices": 1024,
+        "time_s": 0.5,
+        "vertex_id": 7656
+      },
+      {
+        "closest_m": [
+          1.4889999628067017,
+          0.8799999952316284,
+          -0.2014724761247635
+        ],
+        "direction": "spool_to_jaw",
+        "distance_mm": 1.0181665420532227,
+        "opposing_face_id": 11,
+        "point_m": [
+          1.4900181293487549,
+          0.8799999952316284,
+          -0.2014724761247635
+        ],
+        "sampled_vertices": 1024,
+        "time_s": 1.0,
+        "vertex_id": 7656
+      },
+      {
+        "closest_m": [
+          1.4639999624341726,
+          0.8799999952316284,
+          -0.2014724761247635
+        ],
+        "direction": "spool_to_jaw",
+        "distance_mm": 26.018166914582253,
+        "opposing_face_id": 11,
+        "point_m": [
+          1.4900181293487549,
+          0.8799999952316284,
+          -0.2014724761247635
+        ],
+        "sampled_vertices": 1024,
+        "time_s": 1.5,
+        "vertex_id": 7656
+      },
+      {
+        "closest_m": [
+          1.4639999624341726,
+          0.9125000238418579,
+          -0.1986011564731598
+        ],
+        "direction": "spool_to_jaw",
+        "distance_mm": 39.978140497857034,
+        "opposing_face_id": 5,
+        "point_m": [
+          1.4930171966552734,
+          0.8849999904632568,
+          -0.1986011564731598
+        ],
+        "sampled_vertices": 1024,
+        "time_s": 2.0,
+        "vertex_id": 7732
+      }
+    ],
+    "label-roll-jaw-right": [
+      {
+        "closest_m": [
+          1.6109999418258667,
+          0.9150000214576721,
+          -0.20000000298023224
+        ],
+        "direction": "spool_to_jaw",
+        "distance_mm": 0.9999275207519531,
+        "opposing_face_id": 0,
+        "point_m": [
+          1.6100000143051147,
+          0.9150000214576721,
+          -0.20000000298023224
+        ],
+        "sampled_vertices": 1024,
+        "time_s": 0.0,
+        "vertex_id": 15
+      },
+      {
+        "closest_m": [
+          1.6109999418258667,
+          0.8850000239908695,
+          -0.20000000298023224
+        ],
+        "direction": "spool_to_jaw",
+        "distance_mm": 0.9999275207519531,
+        "opposing_face_id": 0,
+        "point_m": [
+          1.6100000143051147,
+          0.8850000239908695,
+          -0.20000000298023224
+        ],
+        "sampled_vertices": 1024,
+        "time_s": 0.5,
+        "vertex_id": 15
+      },
+      {
+        "closest_m": [
+          1.6109999418258667,
+          0.8500000238418579,
+          -0.20000000298023224
+        ],
+        "direction": "spool_to_jaw",
+        "distance_mm": 0.9999275207519531,
+        "opposing_face_id": 0,
+        "point_m": [
+          1.6100000143051147,
+          0.8500000238418579,
+          -0.20000000298023224
+        ],
+        "sampled_vertices": 1024,
+        "time_s": 1.0,
+        "vertex_id": 15
+      },
+      {
+        "closest_m": [
+          1.6359999421983957,
+          0.8500000238418579,
+          -0.20000000298023224
+        ],
+        "direction": "spool_to_jaw",
+        "distance_mm": 25.999927893280983,
+        "opposing_face_id": 0,
+        "point_m": [
+          1.6100000143051147,
+          0.8500000238418579,
+          -0.20000000298023224
+        ],
+        "sampled_vertices": 1024,
+        "time_s": 1.5,
+        "vertex_id": 15
+      },
+      {
+        "closest_m": [
+          1.6359999421983957,
+          0.9125000238418579,
+          -0.20000000298023224
+        ],
+        "direction": "spool_to_jaw",
+        "distance_mm": 39.32234352871337,
+        "opposing_face_id": 0,
+        "point_m": [
+          1.6100000143051147,
+          0.8830000162124634,
+          -0.20000000298023224
+        ],
+        "sampled_vertices": 1024,
+        "time_s": 2.0,
+        "vertex_id": 15343
+      }
+    ]
+  },
+  "schema": "daedalus.label_roll_source_reference.v1",
+  "scope": "Synthetic source baseline. Surface samples upper-bound distance; camera cues use fixed pinhole rays and encoded RGB. No rendered detection, service output or APP runtime was measured.",
+  "service_result": false,
+  "source_bytes": 3831904,
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "spending_authorized": false
+}

@@ -3838,3 +3838,6 @@ nearest witnesses and null dynamic outcomes for an excluded goal.
 
 [AK80 drain section selection](ak80-drain-section-pair.md) retains both
 design-specific release states, full trajectories and the mass-based choice.
+
+[Mandatory-task AK80 selection](ak80-multitask-sections.md) preserves
+per-task failure, static withholding and null dynamic labels.
