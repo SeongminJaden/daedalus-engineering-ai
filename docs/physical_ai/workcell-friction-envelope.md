@@ -9,3 +9,12 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.screen_workcell_friction_envelope --con
 OPENBLAS_NUM_THREADS=1 python -m scripts.screen_workcell_friction_envelope --candidate RETURN.glb --direction-xz 1 0 --mu 0.6
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_screen_workcell_friction_envelope.py
 ```
+
+## Receipt-bound packet
+
+After producing a local WEB review with `--support-direction-xz 1 0`, or an APP pair review with the same option and declared closed cloud receipts, the packet helper intersects the recorded intervals. It checks source and output hash consistency and rejects malformed intervals. The coefficient remains an assumption. A changed bound alone does not establish a service defect or authenticate a receipt.
+
+```sh
+python -m scripts.review_workcell_friction_packet REVIEW.json --mu 0.6
+python -m pytest -q tests/test_review_workcell_friction_packet.py
+```

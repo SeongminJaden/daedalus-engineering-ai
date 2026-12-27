@@ -2485,3 +2485,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Blended return comparison](beta-blend-visibility.md#return-comparison) distinguishes synthetic alpha-mode changes from geometric hit changes. No service return was evaluated.
 
 [Friction-limited support](workcell-friction-envelope.md) intersects synthetic directional tipping and sliding bounds. No service result was evaluated.
+
+[Receipt-bound friction packets](workcell-friction-envelope.md#receipt-bound-packet) intersect declared friction and tipping limits after hash checks. No service return was evaluated.

@@ -24352,3 +24352,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Ceramic continuation](frame-ceramic-continuation.md) passes the third mark from the achieved dowel endpoint at 3.625 N·m and 86.480 kPa. The fixture was previously observed.
 - [Friction envelope](workcell-friction-envelope.md) distinguishes sliding and tipping under declared synthetic coefficients. No service return evaluated.
 - Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Busbar admission and friction packets
+
+- [Busbar admission](frame-busbar-transfer.md) excludes the fixed target at 12.124 mm against 20 mm required. Static short and nominal comparisons are separate from policy execution. The nominal design exceeds the mass cap.
+- [Friction packets](workcell-friction-envelope.md#receipt-bound-packet) validate declared review identities and interval bounds. Synthetic tests only.
+- Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

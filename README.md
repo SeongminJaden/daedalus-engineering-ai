@@ -3618,3 +3618,5 @@ intervals do not bound the changed-plant simulations.
 [APP stress screen](docs/physical_ai/app-grating-stress.md) measures illustrative bending stress on sampled synthetic sections. No APP return was evaluated.
 
 [Continuous ceramic transfer](docs/physical_ai/frame-ceramic-continuation.md) passes the third mark from the achieved dowel endpoint on a previously observed fixture.
+
+[Busbar admission](docs/physical_ai/frame-busbar-transfer.md) retains an excluded target and a separate static design comparison. No policy motion was assessed.

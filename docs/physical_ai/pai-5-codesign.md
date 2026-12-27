@@ -2097,3 +2097,5 @@ commissioning of the changed sections remains unassessed.
 [Continuous dowel execution](frame-selected-sequence.md) passes both marks at 24 ticks per mark with achieved-state handoff. Both frozen policies share the same two simulated motions. Held-out and hardware performance remain unassessed.
 
 [Ceramic continuation](frame-ceramic-continuation.md) passes the third mark from the achieved dowel endpoint. The fixture was previously observed; hardware and contact performance remain unassessed.
+
+[Busbar admission](frame-busbar-transfer.md) withholds a historically too-close target before policy inference. A separate static comparison finds the nominal arm exceeds the mass cap; dynamic transfer remains unassessed.
