@@ -23957,3 +23957,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The original-reset relay](original-reset-relay.md) completes four cells per arm. The 3.66 mm relay exceeds 3.59 N·m at both resets.
 - [Patch coverage](workcell-material-patch-coverage.md) finds a localized roughness fault missed by all three sparse probe counts. Texture-guided witnesses detect it in all twelve nodes.
 - Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Four-cell selection and texture witnesses
+
+- [Four-cell selection](four-cell-choice.md) chooses 3.60 mm under registered caps, 3.66 mm under a tighter stress cap, and abstains under combined tight limits. This is retrospective.
+- [Texture-guided witnesses](workcell-texture-witness.md) detect a localized roughness change on all twelve synthetic nodes after projecting onto candidate geometry.
+- Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

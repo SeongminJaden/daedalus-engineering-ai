@@ -16,3 +16,5 @@ The finite reference is not exhaustive.
 [Local report](workcell-material-patch-coverage-v1.json). No service output
 was evaluated. Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.study_workcell_material_patch_coverage`.
+
+[Texture-guided witnesses](workcell-texture-witness.md) project localized material differences onto candidate surfaces. No service output was evaluated.

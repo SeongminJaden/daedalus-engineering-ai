@@ -3486,3 +3486,5 @@ intervals do not bound the changed-plant simulations.
 [Conditional reset and fixture contrasts](docs/physical_ai/reset-fixture-contrasts.md) isolate the observed torque crossing at the yaw reset. [Retessellation controls](docs/physical_ai/workcell-surface-retessellation.md) test sparse material matching on a changed workcell mesh.
 
 [Complete reset and fixture comparison](docs/physical_ai/original-reset-relay.md) measures the missing relay cells. [Material patch coverage](docs/physical_ai/workcell-material-patch-coverage.md) records a sparse-probe blind spot and a texture-guided witness.
+
+[Four-cell design selection](docs/physical_ai/four-cell-choice.md) evaluates both resets and fixtures. [Texture-guided witnesses](docs/physical_ai/workcell-texture-witness.md) project localized material faults onto a retessellated surface.

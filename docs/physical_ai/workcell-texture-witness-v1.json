@@ -1,0 +1,248 @@
+{
+  "schema": "daedalus.workcell_texture_witness.v1",
+  "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "candidate_sha256": "82c86078c44d7fed73aa33924eca98ba7682609052adf1575444f7a12e97a331",
+  "nodes": {
+    "bushing-3-8": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 9.429091860568202e-09,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-3-7": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 1.2476672664416594e-08,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-3-6": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 9.429091860568202e-09,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-3-5": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 9.429091860568202e-09,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-3-4": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 1.2476672664416594e-08,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-3-3": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 9.429091860568202e-09,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-3-2": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 9.429091860568202e-09,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-3-1": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 1.2476672664416594e-08,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-3-0": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 9.429091860568202e-09,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-2-8": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 1.2476672664416594e-08,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-2-7": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 9.429091860568202e-09,
+      "normal_dot": 1.0000001192092896,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    },
+    "bushing-2-6": {
+      "changed_texels": 256,
+      "source_texel_xy": [
+        64,
+        48
+      ],
+      "distance_m": 9.78758828996458e-09,
+      "normal_dot": 1.0,
+      "status": "measured",
+      "absolute_error": [
+        0.8627450980392157,
+        0.0,
+        0.0
+      ],
+      "changed_channels": [
+        true,
+        false,
+        false
+      ]
+    }
+  },
+  "scope": "One source texture-guided witness per node, projected onto candidate triangles. Matching packed image dimensions required. UV-only changes and unmapped texture changes may be missed. Combine with geometric and sparse surface checks."
+}

@@ -19,3 +19,5 @@ full-batch duty or hardware performance.
 
 [Hash-bound report](embodiment-original-reset-relay-v1.json). Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m projects.manipulator.embodiment_original_reset_relay`.
+
+[Four-cell selection](four-cell-choice.md) retains unknown cells and compares explicit stress and torque caps.

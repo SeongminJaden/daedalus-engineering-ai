@@ -2393,3 +2393,5 @@ result is established.
 [Retessellation control](workcell-surface-retessellation.md) measures a changed synthetic bushing and checks local APP input limits. No service run is claimed.
 
 [Material patch coverage](workcell-material-patch-coverage.md) measures local sparse-probe misses and a texture-guided control. No service output was evaluated.
+
+[Texture-guided witnesses](workcell-texture-witness.md) project localized material differences onto candidate surfaces. No service output was evaluated.

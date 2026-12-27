@@ -30,8 +30,8 @@ def score(uv, a, b):
                 mean_absolute_error=delta.mean(axis=0).tolist())
 
 
-def pixel_witness(uv, center):
-    """Find a triangle containing a texel center, accounting for U wrap."""
+def pixel_location(uv, center):
+    """Find a triangle and barycentric weights for a wrapped texel center."""
     for shift in range(int(np.floor(uv[:, :, 0].min()))-1, int(np.ceil(uv[:, :, 0].max()))+2):
         point = center + [shift, 0]
         a = uv[:, 0]
@@ -44,8 +44,16 @@ def pixel_witness(uv, center):
         hits = valid & (u >= 0) & (w >= 0) & (u+w <= 1)
         if hits.any():
             i = int(np.flatnonzero(hits)[0])
-            return np.array([(1-u[i]-w[i])*uv[i, 0]+u[i]*uv[i, 1]+w[i]*uv[i, 2]])
+            return i, np.array([1-u[i]-w[i], u[i], w[i]])
     return None
+
+
+def pixel_witness(uv, center):
+    location = pixel_location(uv, center)
+    if location is None:
+        return None
+    index, weights = location
+    return (weights @ uv[index])[None, :]
 
 
 def texture_witness(a, b):
