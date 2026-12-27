@@ -6967,3 +6967,7 @@ excludes the target and no motion is evaluated.
 [Encoder sensor calibration](drive-calibrated-encoder.md) compares frozen
 and calibrated commands on two achieved drive states. The radial policy
 passes the stationary gates after calibration. New motion is unmeasured.
+
+[Calibrated AK70 replay](calibrated-ak70-replay.md) carries the adapted radial
+IK target into one 64-tick movement from the achieved release. It compares
+with the archived clean replay using simulated joint feedback.

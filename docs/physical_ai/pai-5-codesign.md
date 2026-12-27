@@ -2198,3 +2198,7 @@ choices and excludes a historically overlapping target before execution.
 [Encoder sensor calibration](drive-calibrated-encoder.md) evaluates two
 policies on two commissioned drives with and without the frozen calibration.
 Only the adapted radial cases pass all stationary gates.
+
+[Calibrated AK70 replay](calibrated-ak70-replay.md) passes nine simulated
+motion gates from the achieved 100 g release. The torque reserve is
+0.001163 N·m and continuous sensor distortion remains untested.

@@ -24630,3 +24630,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Encoder calibration](drive-calibrated-encoder.md) compares eight stationary cases on two commissioned drives. AK70 radial endpoint error falls from 3.682 to 0.032 mm. Calibrated regression still misses the 0.100 mm position gate. Both drives show the same pass pattern. New dynamics remain unmeasured.
 - [Jaw separation](workcell-label-roll-texture-motion.md#jaw-separation-over-the-clip) evaluates conservative X bounds over linear translation knots. The source has approximately 1 mm separation per jaw. A synthetic 60 mm shift flags lost separation on the right.
 - Ten focused tests pass and the calibration report replays byte-identically. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Calibrated AK70 motion and jaw finding preparation
+
+- [Calibrated AK70 replay](calibrated-ak70-replay.md) passes nine sampled gates from the achieved 100 g release. Final error is 0.449 mm and torque reserve is 0.001163 N·m. The entry command matches the clean command to numerical precision. Continuous distorted feedback remains unmeasured.
+- [Local jaw finding](workcell-label-roll-texture-motion.md#local-jaw-separation-finding) prepares one receipt-bound draft for a lost X-separation bound. Identity creates no draft. The synthetic control does not establish contact or a service defect.
+- Six focused tests pass and the replay report is byte-identical. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.

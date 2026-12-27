@@ -2551,3 +2551,7 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Jaw separation over the clip](workcell-label-roll-texture-motion.md#jaw-separation-over-the-clip)
 adds a receipt-bound geometric separation screen. Identity and shifted-jaw
 controls are synthetic. No service issue was filed.
+
+[Local jaw separation finding](workcell-label-roll-texture-motion.md#local-jaw-separation-finding)
+prepares a bound draft for a lost geometric separation bound. Synthetic
+controls only. No service issue was filed.

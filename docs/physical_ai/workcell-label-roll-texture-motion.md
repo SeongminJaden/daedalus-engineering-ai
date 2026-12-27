@@ -173,3 +173,17 @@ remain unresolved. No service output was evaluated.
 python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb --jaw-clearance
 python -m pytest -q tests/test_label_roll_jaw_clearance.py
 ```
+
+## Local jaw separation finding
+
+The [draft helper](../../scripts/draft_web_label_roll_jaw_issue.py) binds a
+declared completed WEB receipt to the source and return hashes. It creates a
+local draft only when the source has positive X separation and the return
+loses it. The synthetic shifted-jaw control produces one witness. Identity
+produces no draft. A lost bound does not prove contact. Verify the coordinate
+frame, service provenance and matched capture before submitting.
+
+```sh
+python -m scripts.draft_web_label_roll_jaw_issue /path/to/receipt.json /path/to/returned.glb
+python -m pytest -q tests/test_web_label_roll_jaw_issue.py
+```

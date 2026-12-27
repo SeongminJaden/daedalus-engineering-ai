@@ -3811,3 +3811,7 @@ three observed traces, with one null outcome and shared commissioning lineage.
 [Encoder sensor calibration](drive-calibrated-encoder.md) records policy and
 calibration provenance, distinct drive releases and null dynamic labels for
 eight stationary assessments.
+
+[Calibrated AK70 replay](calibrated-ak70-replay.md) links the stationary
+calibration record to a distinct simulated motion trace. The clean trace
+remains a separate control and continuous sensor robustness is unmeasured.

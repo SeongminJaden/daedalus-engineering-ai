@@ -2846,3 +2846,7 @@ host approval, device eligibility and billing remain unverified.
 [Jaw separation over the clip](workcell-label-roll-texture-motion.md#jaw-separation-over-the-clip)
 can also review an APP return after declared closed cloud evidence is bound.
 No APP output or runtime cost was measured.
+
+[Jaw separation](workcell-label-roll-texture-motion.md#jaw-separation-over-the-clip)
+can be checked on a declared APP return after closed cloud evidence is bound.
+No APP return or runtime cost was measured.

@@ -3725,3 +3725,7 @@ The frozen drive decisions retain unknown motion outcomes.
 compares frozen and calibrated policies on two commissioned drives. Radial
 stationary feasibility is restored under the modeled distortion. Calibrated
 dynamics remain unmeasured.
+
+[Calibrated AK70 replay](docs/physical_ai/calibrated-ak70-replay.md) passes
+nine sampled motion gates after a single corrected entry command. Continuous
+distorted sensor feedback and hardware performance remain unmeasured.
