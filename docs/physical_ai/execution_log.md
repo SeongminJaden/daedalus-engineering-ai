@@ -24703,3 +24703,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [AK70 payload envelope](ak70-payload-envelope.md) intersects all 768 signed sample constraints. The encoder limits the fixed-motion screen to 100.217 g at 3.700 N·m. Changed-load dynamics and hardware capacity remain unassessed.
 - [Local OBJ winding](workcell-label-roll-texture-motion.md#local-obj-winding-control) matches 505,338 oriented triangles. Shading, material fidelity and service output remain unmeasured.
 - Three focused tests pass. Official WEB and APP guides reviewed; organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Loaded commissioning and texture-index control
+
+- [110 g commissioning](ak70-loaded-task-pair.md) releases AK70 after movement and hold. Encoder is withheld at 3.748755 N·m static holding demand. Drain passes nine gates with 0.741 mm final error. Trace hashes and handoffs verified.
+- [Local OBJ texture control](workcell-label-roll-texture-motion.md#local-obj-texture-index-control) finds 12 invalid spool UV corners. A 16-index correction recovers source UVs; the diffuse image is unchanged. This is a local exporter observation.
+- Four focused tests pass. Official WEB and APP guides reviewed. WEB displays an expired session and APP approval is unverified. Organizer mail search returned no match. No service upload, debit, cloud action or APP run occurred.

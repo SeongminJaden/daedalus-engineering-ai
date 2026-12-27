@@ -3772,3 +3772,7 @@ dominant contribution at the encoder peak.
 intersects sampled signed torque limits for two fixed synthetic motions.
 The encoder task limits the joint envelope to 100.217 g at 3.700 N·m.
 Changed-load dynamics remain unassessed.
+
+[Changed-load commissioning](docs/physical_ai/ak70-loaded-task-pair.md)
+releases the AK70 at 110 g, then passes the drain task and withholds the
+encoder task at its holding-torque gate. This is synthetic simulation evidence.

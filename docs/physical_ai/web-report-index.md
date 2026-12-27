@@ -2593,3 +2593,6 @@ checks rest geometry and records animation loss. No service output was measured.
 
 The [local winding control](workcell-label-roll-texture-motion.md#local-obj-winding-control)
 matches oriented rest triangles. No service conversion was evaluated.
+
+The [local texture-index control](workcell-label-roll-texture-motion.md#local-obj-texture-index-control)
+finds invalid UV references in a local OBJ export. This is not a GRENETA issue receipt.

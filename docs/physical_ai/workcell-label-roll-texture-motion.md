@@ -345,3 +345,18 @@ hashes match the earlier local control. This does not establish shading-normal
 or material fidelity, animation preservation, or GRENETA behavior.
 
 Reproduce with `.venv/bin/python -m scripts.check_label_roll_obj_winding`.
+
+## Local OBJ texture-index control
+
+The [texture control](label-roll-obj-texture-v1.json) checks the local
+exporter's spool face corners and decoded diffuse image. The image is identical,
+but 12 corners reference UV indices outside the file and the remaining
+coordinates differ from the source by up to 1.0. Subtracting 16 from the
+spool's UV references in a hypothetical correction yields zero invalid corners
+and maximum coordinate error 4.91 × 10⁻⁹. The preceding 16 vertices have no UV
+entries. This indicates a local exporter index-offset problem for this scene.
+The correction is a diagnostic control and was not applied to a service asset.
+
+The earlier geometry and winding checks do not detect this error. Rendering,
+mipmaps, PBR equivalence and GRENETA conversion remain unmeasured.
+Reproduce with `.venv/bin/python -m scripts.check_label_roll_obj_texture`.

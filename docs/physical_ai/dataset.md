@@ -3850,3 +3850,6 @@ terms and source hashes for the two archived synthetic tasks.
 
 [The fixed-motion payload envelope](ak70-payload-envelope.md) records signed
 sample constraints and limiting witnesses. Changed-load execution is unassessed.
+
+[Changed-load commissioning](ak70-loaded-task-pair.md) records a new 110 g
+release and independent task outcomes. The withheld encoder has null dynamic labels.

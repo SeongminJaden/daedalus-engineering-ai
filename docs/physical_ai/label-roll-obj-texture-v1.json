@@ -1,0 +1,32 @@
+{
+  "schema": "daedalus.label_roll_obj_texture.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "obj_sha256": "f8006364eeb7dada889f0202126dbba3e462ce3dbd78d8fee768ff93838981b0",
+  "texture_file": "synthetic-spool-direction.png",
+  "texture_sha256": "154de05b7cc5d01a1b08163178215787c8c24c078b8a386ce070c09e448164f0",
+  "corners": {
+    "original": {
+      "triangles": 5120,
+      "max_position_error_m": 8.234429566029051e-09,
+      "invalid_uv_corners": 12,
+      "valid_uv_corners": 15348,
+      "max_valid_uv_error": 0.9999999920946872
+    },
+    "correction": {
+      "subtracted_index_offset": 16,
+      "result": {
+        "triangles": 5120,
+        "max_position_error_m": 8.234429566029051e-09,
+        "invalid_uv_corners": 0,
+        "valid_uv_corners": 15360,
+        "max_valid_uv_error": 4.901161199111215e-09
+      }
+    }
+  },
+  "image": {
+    "same_shape": true,
+    "identical": true,
+    "max_channel_error": 0
+  },
+  "scope": "Local spool face-corner UVs, a hypothetical index-offset control, and decoded diffuse pixels. Does not measure rendered appearance, mipmaps, PBR equivalence or service output."
+}
