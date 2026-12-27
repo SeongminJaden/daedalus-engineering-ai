@@ -2465,3 +2465,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Tilted pin clearance](beta-bushing-axis-tilt.md) compares fixed-source-axis gauge witnesses on synthetic WEB seating geometry. No service output was evaluated.
 
 [Camera translation controls](beta-camera-extrinsics.md) quantify target ownership changes caused by camera offset alone. No WEB return was evaluated.
+
+[Lift phase uncertainty](beta-lift-phase-uncertainty.md) bounds coordinated lift duration under a relative clock shift. No WEB return was evaluated.

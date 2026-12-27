@@ -2764,3 +2764,5 @@ No account, application, terms acceptance or cloud resource was created.
 [Animated workcell tilt review](beta-bushing-axis-tilt.md) binds a declared closed APP session before evaluating static bushing clearance. Local rounded controls are not APP results.
 
 [Animated camera controls](beta-camera-extrinsics.md) measure the effect of camera translation at 0.5 s. These are local synthetic controls, not APP results.
+
+[Lift phase uncertainty](beta-lift-phase-uncertainty.md) provides an APP receipt-bound motion review after declared cloud closure. Synthetic controls do not establish APP results.

@@ -3588,3 +3588,5 @@ intervals do not bound the changed-plant simulations.
 [Precedence-aware design search](docs/physical_ai/precedence-design-search.md) evaluates recorded two-mark routes under order and stress constraints.
 
 [Precedence continuation](docs/physical_ai/precedence-continuation-transfer.md) checks a sealed two-mark design choice against a third recorded fixture.
+
+[Micrometer reserve retiming](docs/physical_ai/micrometer-reserve-retime.md) compares a new 80-tick continuation with the failed 64-tick reserve check.

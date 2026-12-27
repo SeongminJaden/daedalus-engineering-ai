@@ -24270,3 +24270,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Precedence continuation](precedence-continuation-transfer.md) checks the sealed two-mark plan against a recorded third fixture. The 3.61 mm choice exceeds the 3.58 N·m reserve by 0.000472376 N·m. This is retrospective.
 - [Camera translation](beta-camera-extrinsics.md) isolates ±1 mm synthetic camera offsets. WEB identity loses 20–23 target cells; APP animated identity loses 105 in each direction. No service return was evaluated.
 - Both guides reviewed. WEB session expired, organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Reserve retiming and lift phase uncertainty
+
+- [Micrometer retiming](micrometer-reserve-retime.md) runs one exploratory 80-tick continuation on the selected arm. Peak requested torque is 3.561202 N·m. The 6.5 s route passes; at 6 s tracking error is 4.089 mm.
+- [Lift phase controls](beta-lift-phase-uncertainty.md) bound overlap under ±50 ms relative clock shift. The synthetic source retains approximately 200 ms worst-case overlap. Time-warp controls are not service results.
+- Both guides reviewed. WEB session expired, organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

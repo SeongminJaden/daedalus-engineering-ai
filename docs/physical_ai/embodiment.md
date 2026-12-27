@@ -6837,3 +6837,5 @@ commissioning of the changed sections remains unassessed.
 [Precedence-aware design search](precedence-design-search.md) compares recorded task orders and retains missing suffixes. Only the unordered task permits reordering.
 
 [Precedence continuation](precedence-continuation-transfer.md) seals the two-mark selection before scoring the recorded third-fixture handoff. The joint reserve fails by 0.000472376 N·m; the previously studied fixture is not fresh validation.
+
+[Micrometer reserve retiming](micrometer-reserve-retime.md) records one exploratory 80-tick continuation. The 6.5 s route passes the joint reserve; the original 6 s deadline remains unmet. Keep the failed deadline and reused fixture lineage.

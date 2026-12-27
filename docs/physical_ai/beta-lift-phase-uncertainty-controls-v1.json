@@ -1,0 +1,237 @@
+{
+  "schema": "daedalus.beta_lift_phase_controls.v1",
+  "service_result": false,
+  "identity": {
+    "schema": "daedalus.beta_lift_phase_uncertainty.v1",
+    "threshold_mm": 15.0,
+    "uncertainty_s": 0.05,
+    "required_overlap_s": 0.2,
+    "source": {
+      "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "intervals_s": {
+        "pin-00-0": [
+          [
+            0.12500000279396778,
+            0.6249999972060323
+          ]
+        ],
+        "pin-01-0": [
+          [
+            0.3750000027939678,
+            0.8749999972060323
+          ]
+        ]
+      },
+      "bound": {
+        "status": "bounded",
+        "minimum": {
+          "overlap_s": 0.1999999944120645,
+          "offset_s": 0.05
+        },
+        "maximum": {
+          "overlap_s": 0.2999999944120645,
+          "offset_s": -0.05
+        },
+        "critical_offsets_s": [
+          -0.05,
+          0.0,
+          0.05
+        ]
+      },
+      "worst_margin_s": -5.587935503204022e-09,
+      "meets_requirement": false
+    },
+    "supplied": {
+      "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "intervals_s": {
+        "pin-00-0": [
+          [
+            0.12500000279396778,
+            0.6249999972060323
+          ]
+        ],
+        "pin-01-0": [
+          [
+            0.3750000027939678,
+            0.8749999972060323
+          ]
+        ]
+      },
+      "bound": {
+        "status": "bounded",
+        "minimum": {
+          "overlap_s": 0.1999999944120645,
+          "offset_s": 0.05
+        },
+        "maximum": {
+          "overlap_s": 0.2999999944120645,
+          "offset_s": -0.05
+        },
+        "critical_offsets_s": [
+          -0.05,
+          0.0,
+          0.05
+        ]
+      },
+      "worst_margin_s": -5.587935503204022e-09,
+      "meets_requirement": false
+    },
+    "scope": "Exact duration bounds for piecewise-linear root lift intervals when only the second event clock shifts. Illustrative thresholds and offsets. No contact or safety result."
+  },
+  "delayed": {
+    "schema": "daedalus.beta_lift_phase_uncertainty.v1",
+    "threshold_mm": 15.0,
+    "uncertainty_s": 0.05,
+    "required_overlap_s": 0.2,
+    "source": {
+      "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "intervals_s": {
+        "pin-00-0": [
+          [
+            0.12500000279396778,
+            0.6249999972060323
+          ]
+        ],
+        "pin-01-0": [
+          [
+            0.3750000027939678,
+            0.8749999972060323
+          ]
+        ]
+      },
+      "bound": {
+        "status": "bounded",
+        "minimum": {
+          "overlap_s": 0.1999999944120645,
+          "offset_s": 0.05
+        },
+        "maximum": {
+          "overlap_s": 0.2999999944120645,
+          "offset_s": -0.05
+        },
+        "critical_offsets_s": [
+          -0.05,
+          0.0,
+          0.05
+        ]
+      },
+      "worst_margin_s": -5.587935503204022e-09,
+      "meets_requirement": false
+    },
+    "supplied": {
+      "sha256": "f4e37b42e8eba7df17bdae956c899e77e2c6411a1b9b59cc6e5828a1e1697295",
+      "intervals_s": {
+        "pin-00-0": [
+          [
+            0.12500000279396778,
+            0.6249999972060323
+          ]
+        ],
+        "pin-01-0": [
+          [
+            0.6035533868570637,
+            0.9330126926231241
+          ]
+        ]
+      },
+      "bound": {
+        "status": "bounded",
+        "minimum": {
+          "overlap_s": 0.0,
+          "offset_s": 0.021446610348968553
+        },
+        "maximum": {
+          "overlap_s": 0.0714466103489686,
+          "offset_s": -0.05
+        },
+        "critical_offsets_s": [
+          -0.05,
+          0.0,
+          0.021446610348968553,
+          0.05
+        ]
+      },
+      "worst_margin_s": -0.2,
+      "meets_requirement": false
+    },
+    "scope": "Exact duration bounds for piecewise-linear root lift intervals when only the second event clock shifts. Illustrative thresholds and offsets. No contact or safety result."
+  },
+  "advanced": {
+    "schema": "daedalus.beta_lift_phase_uncertainty.v1",
+    "threshold_mm": 15.0,
+    "uncertainty_s": 0.05,
+    "required_overlap_s": 0.2,
+    "source": {
+      "sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+      "intervals_s": {
+        "pin-00-0": [
+          [
+            0.12500000279396778,
+            0.6249999972060323
+          ]
+        ],
+        "pin-01-0": [
+          [
+            0.3750000027939678,
+            0.8749999972060323
+          ]
+        ]
+      },
+      "bound": {
+        "status": "bounded",
+        "minimum": {
+          "overlap_s": 0.1999999944120645,
+          "offset_s": 0.05
+        },
+        "maximum": {
+          "overlap_s": 0.2999999944120645,
+          "offset_s": -0.05
+        },
+        "critical_offsets_s": [
+          -0.05,
+          0.0,
+          0.05
+        ]
+      },
+      "worst_margin_s": -5.587935503204022e-09,
+      "meets_requirement": false
+    },
+    "supplied": {
+      "sha256": "2130d70a9716b13c31ab3bf49374c4e92796224f00e41950383db42817987792",
+      "intervals_s": {
+        "pin-00-0": [
+          [
+            0.12500000279396778,
+            0.6249999972060323
+          ]
+        ],
+        "pin-01-0": [
+          [
+            0.15625000209547585,
+            0.7812499951105564
+          ]
+        ]
+      },
+      "bound": {
+        "status": "bounded",
+        "minimum": {
+          "overlap_s": 0.41874999511055644,
+          "offset_s": 0.05
+        },
+        "maximum": {
+          "overlap_s": 0.4999999944120645,
+          "offset_s": -0.03124999930150807
+        },
+        "critical_offsets_s": [
+          -0.05,
+          -0.03124999930150807,
+          0.0,
+          0.05
+        ]
+      },
+      "worst_margin_s": 0.21874999511055643,
+      "meets_requirement": true
+    },
+    "scope": "Exact duration bounds for piecewise-linear root lift intervals when only the second event clock shifts. Illustrative thresholds and offsets. No contact or safety result."
+  }
+}
