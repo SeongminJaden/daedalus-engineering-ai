@@ -2778,3 +2778,5 @@ No account, application, terms acceptance or cloud resource was created.
 [Manual normal finding preparation](beta-normal-hierarchy-inputs.md#manual-finding-preparation) uses receipt-bound local measurements and an explicit screening threshold. No service result was evaluated or submitted.
 
 [Local tilt finding](beta-bushing-axis-tilt.md#local-clearance-finding) selects one margin-qualified clearance-sign witness from a bound review. Synthetic controls only. No service finding was submitted.
+
+[Section bending screen](app-grating-bending.md) compares sampled area moments on the synthetic forearm after declared APP cloud closure. Local rotation controls are not APP results.

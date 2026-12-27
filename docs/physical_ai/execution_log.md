@@ -24334,3 +24334,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Ceramic transfer](frame-ceramic-transfer.md) admits a predeclared synthetic target. Position passes at 0.714 mm, but stress exceeds the cap by 0.872 kPa. Both methods share one failed simulation.
 - [Blend return review](beta-blend-visibility.md#return-comparison) compares source-world alpha compositing and geometric hits. Identity and opaque controls are synthetic.
 - Both guides reviewed. WEB sign-in required, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Timing transfer and APP bending controls
+
+- [Timing transfer](frame-timing-transfer.md) selects 24 ticks from matched dowel starts. The known ceramic target passes retrospectively at 87.712 kPa. No full 24-tick sequence or hardware result.
+- [Bending controls](app-grating-bending.md) integrate sampled section moments. A synthetic 10° rotation changes the source-frame moments while preserving principal moments. No APP result.
+- Both guides reviewed. WEB sign-in required, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
