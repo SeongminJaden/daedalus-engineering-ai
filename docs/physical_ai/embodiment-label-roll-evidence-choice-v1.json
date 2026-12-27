@@ -1,0 +1,585 @@
+{
+  "decisions": [
+    {
+      "disposition": "selected",
+      "query": {
+        "deadline_s": 1.5,
+        "payload_g": 125,
+        "require_independent": true,
+        "stress_pa": 92000,
+        "torque_nm": 3.7
+      },
+      "results": [
+        {
+          "commissioned_g": 125,
+          "deadline_margin_s": 0.0,
+          "reasons": [],
+          "source": "abcc4c20dc335bbe5b759fab4acd8d91ad011489bd7cf68d7feb65d60c0a1567",
+          "status": "eligible",
+          "stress_margin_pa": 3727.672053485163,
+          "stress_phase": "task",
+          "task_trace": "59b9dbfe16128ad39eb57338ac5e3ba8625aaac168c556965842f417ee0c9957",
+          "ticks": 48,
+          "torque_margin_nm": 0.08634150908530369,
+          "torque_phase": "task"
+        },
+        {
+          "commissioned_g": null,
+          "deadline_margin_s": -0.5,
+          "reasons": [
+            "no_matching_observation",
+            "deadline"
+          ],
+          "source": null,
+          "status": "ineligible",
+          "stress_margin_pa": null,
+          "task_trace": null,
+          "ticks": 64,
+          "torque_margin_nm": null
+        }
+      ],
+      "roster_sha256": "3b7ee0e03df400cb5fd9255d24790581ee78592278748a875f0b0b88c35681ad",
+      "selected": {
+        "commissioned_g": 125,
+        "deadline_margin_s": 0.0,
+        "reasons": [],
+        "source": "abcc4c20dc335bbe5b759fab4acd8d91ad011489bd7cf68d7feb65d60c0a1567",
+        "status": "eligible",
+        "stress_margin_pa": 3727.672053485163,
+        "stress_phase": "task",
+        "task_trace": "59b9dbfe16128ad39eb57338ac5e3ba8625aaac168c556965842f417ee0c9957",
+        "ticks": 48,
+        "torque_margin_nm": 0.08634150908530369,
+        "torque_phase": "task"
+      }
+    },
+    {
+      "disposition": "insufficient_evidence",
+      "query": {
+        "deadline_s": 1.5,
+        "payload_g": 150,
+        "require_independent": true,
+        "stress_pa": 92000,
+        "torque_nm": 3.7
+      },
+      "results": [
+        {
+          "commissioned_g": null,
+          "deadline_margin_s": 0.0,
+          "reasons": [
+            "no_matching_observation"
+          ],
+          "source": null,
+          "status": "unknown",
+          "stress_margin_pa": null,
+          "task_trace": null,
+          "ticks": 48,
+          "torque_margin_nm": null
+        },
+        {
+          "commissioned_g": 125,
+          "deadline_margin_s": 0.0,
+          "reasons": [
+            "stress_budget",
+            "torque_budget",
+            "caller_torque",
+            "caller_stress",
+            "independent_commissioning_required"
+          ],
+          "source": "861c30bcb905b20cad0cb602df77655fb9fc28e4dd8b5f302fda3ab5b8afff4e",
+          "status": "conditional_only",
+          "stress_margin_pa": -583.0393788250658,
+          "stress_phase": "task",
+          "task_trace": "67b75a5bdd05ccb832e2d27d3bed0e6f01046824ca8365724416b4de64a28012",
+          "ticks": 48,
+          "torque_margin_nm": -0.026748847959433775,
+          "torque_phase": "task"
+        },
+        {
+          "commissioned_g": 125,
+          "deadline_margin_s": -0.5,
+          "reasons": [
+            "deadline",
+            "independent_commissioning_required"
+          ],
+          "source": "9beea0a23e186fac47562d73e6680310397ca61ee8f2cce7c2661eb9ad1591cb",
+          "status": "conditional_only",
+          "stress_margin_pa": 1937.6710227333242,
+          "stress_phase": "task",
+          "task_trace": "c7bc702ac4bce4ca4c52d31f2ad774d1273f7d64e33bc2e6808aa05b01237df3",
+          "ticks": 64,
+          "torque_margin_nm": 0.0774356475747009,
+          "torque_phase": "task"
+        },
+        {
+          "commissioned_g": 150,
+          "deadline_margin_s": -0.5,
+          "reasons": [
+            "deadline"
+          ],
+          "source": "a29300c3a6f29799a3dde44d221f52e8683363bdb18df167bd720ffff5c457d5",
+          "status": "ineligible",
+          "stress_margin_pa": 1878.8127360216167,
+          "stress_phase": "commissioning_move",
+          "task_trace": "493f316cbe43095720acd604c7a3b094618cfd4902d69bd9607f6990274cae7a",
+          "ticks": 64,
+          "torque_margin_nm": 0.07743884182207283,
+          "torque_phase": "task"
+        }
+      ],
+      "roster_sha256": "3b7ee0e03df400cb5fd9255d24790581ee78592278748a875f0b0b88c35681ad",
+      "selected": null
+    },
+    {
+      "disposition": "selected",
+      "query": {
+        "deadline_s": 2.0,
+        "payload_g": 150,
+        "require_independent": true,
+        "stress_pa": 92000,
+        "torque_nm": 3.7
+      },
+      "results": [
+        {
+          "commissioned_g": null,
+          "deadline_margin_s": 0.5,
+          "reasons": [
+            "no_matching_observation"
+          ],
+          "source": null,
+          "status": "unknown",
+          "stress_margin_pa": null,
+          "task_trace": null,
+          "ticks": 48,
+          "torque_margin_nm": null
+        },
+        {
+          "commissioned_g": 125,
+          "deadline_margin_s": 0.5,
+          "reasons": [
+            "stress_budget",
+            "torque_budget",
+            "caller_torque",
+            "caller_stress",
+            "independent_commissioning_required"
+          ],
+          "source": "861c30bcb905b20cad0cb602df77655fb9fc28e4dd8b5f302fda3ab5b8afff4e",
+          "status": "conditional_only",
+          "stress_margin_pa": -583.0393788250658,
+          "stress_phase": "task",
+          "task_trace": "67b75a5bdd05ccb832e2d27d3bed0e6f01046824ca8365724416b4de64a28012",
+          "ticks": 48,
+          "torque_margin_nm": -0.026748847959433775,
+          "torque_phase": "task"
+        },
+        {
+          "commissioned_g": 125,
+          "deadline_margin_s": 0.0,
+          "reasons": [
+            "independent_commissioning_required"
+          ],
+          "source": "9beea0a23e186fac47562d73e6680310397ca61ee8f2cce7c2661eb9ad1591cb",
+          "status": "conditional_only",
+          "stress_margin_pa": 1937.6710227333242,
+          "stress_phase": "task",
+          "task_trace": "c7bc702ac4bce4ca4c52d31f2ad774d1273f7d64e33bc2e6808aa05b01237df3",
+          "ticks": 64,
+          "torque_margin_nm": 0.0774356475747009,
+          "torque_phase": "task"
+        },
+        {
+          "commissioned_g": 150,
+          "deadline_margin_s": 0.0,
+          "reasons": [],
+          "source": "a29300c3a6f29799a3dde44d221f52e8683363bdb18df167bd720ffff5c457d5",
+          "status": "eligible",
+          "stress_margin_pa": 1878.8127360216167,
+          "stress_phase": "commissioning_move",
+          "task_trace": "493f316cbe43095720acd604c7a3b094618cfd4902d69bd9607f6990274cae7a",
+          "ticks": 64,
+          "torque_margin_nm": 0.07743884182207283,
+          "torque_phase": "task"
+        }
+      ],
+      "roster_sha256": "3b7ee0e03df400cb5fd9255d24790581ee78592278748a875f0b0b88c35681ad",
+      "selected": {
+        "commissioned_g": 150,
+        "deadline_margin_s": 0.0,
+        "reasons": [],
+        "source": "a29300c3a6f29799a3dde44d221f52e8683363bdb18df167bd720ffff5c457d5",
+        "status": "eligible",
+        "stress_margin_pa": 1878.8127360216167,
+        "stress_phase": "commissioning_move",
+        "task_trace": "493f316cbe43095720acd604c7a3b094618cfd4902d69bd9607f6990274cae7a",
+        "ticks": 64,
+        "torque_margin_nm": 0.07743884182207283,
+        "torque_phase": "task"
+      }
+    },
+    {
+      "disposition": "insufficient_evidence",
+      "query": {
+        "deadline_s": 2.0,
+        "payload_g": 150,
+        "require_independent": true,
+        "stress_pa": 92000,
+        "torque_nm": 3.62
+      },
+      "results": [
+        {
+          "commissioned_g": null,
+          "deadline_margin_s": 0.5,
+          "reasons": [
+            "no_matching_observation"
+          ],
+          "source": null,
+          "status": "unknown",
+          "stress_margin_pa": null,
+          "task_trace": null,
+          "ticks": 48,
+          "torque_margin_nm": null
+        },
+        {
+          "commissioned_g": 125,
+          "deadline_margin_s": 0.5,
+          "reasons": [
+            "stress_budget",
+            "torque_budget",
+            "caller_torque",
+            "caller_stress",
+            "independent_commissioning_required"
+          ],
+          "source": "861c30bcb905b20cad0cb602df77655fb9fc28e4dd8b5f302fda3ab5b8afff4e",
+          "status": "conditional_only",
+          "stress_margin_pa": -583.0393788250658,
+          "stress_phase": "task",
+          "task_trace": "67b75a5bdd05ccb832e2d27d3bed0e6f01046824ca8365724416b4de64a28012",
+          "ticks": 48,
+          "torque_margin_nm": -0.10674884795943385,
+          "torque_phase": "task"
+        },
+        {
+          "commissioned_g": 125,
+          "deadline_margin_s": 0.0,
+          "reasons": [
+            "caller_torque",
+            "independent_commissioning_required"
+          ],
+          "source": "9beea0a23e186fac47562d73e6680310397ca61ee8f2cce7c2661eb9ad1591cb",
+          "status": "conditional_only",
+          "stress_margin_pa": 1937.6710227333242,
+          "stress_phase": "task",
+          "task_trace": "c7bc702ac4bce4ca4c52d31f2ad774d1273f7d64e33bc2e6808aa05b01237df3",
+          "ticks": 64,
+          "torque_margin_nm": -0.0025643524252991767,
+          "torque_phase": "task"
+        },
+        {
+          "commissioned_g": 150,
+          "deadline_margin_s": 0.0,
+          "reasons": [
+            "caller_torque"
+          ],
+          "source": "a29300c3a6f29799a3dde44d221f52e8683363bdb18df167bd720ffff5c457d5",
+          "status": "ineligible",
+          "stress_margin_pa": 1878.8127360216167,
+          "stress_phase": "commissioning_move",
+          "task_trace": "493f316cbe43095720acd604c7a3b094618cfd4902d69bd9607f6990274cae7a",
+          "ticks": 64,
+          "torque_margin_nm": -0.0025611581779272363,
+          "torque_phase": "task"
+        }
+      ],
+      "roster_sha256": "3b7ee0e03df400cb5fd9255d24790581ee78592278748a875f0b0b88c35681ad",
+      "selected": null
+    },
+    {
+      "disposition": "selected",
+      "query": {
+        "deadline_s": 2.0,
+        "payload_g": 150,
+        "require_independent": false,
+        "stress_pa": 90080,
+        "torque_nm": 3.7
+      },
+      "results": [
+        {
+          "commissioned_g": 125,
+          "deadline_margin_s": 0.5,
+          "reasons": [
+            "stress_budget",
+            "torque_budget",
+            "caller_torque",
+            "caller_stress"
+          ],
+          "source": "861c30bcb905b20cad0cb602df77655fb9fc28e4dd8b5f302fda3ab5b8afff4e",
+          "status": "ineligible",
+          "stress_margin_pa": -2503.039378825066,
+          "stress_phase": "task",
+          "task_trace": "67b75a5bdd05ccb832e2d27d3bed0e6f01046824ca8365724416b4de64a28012",
+          "ticks": 48,
+          "torque_margin_nm": -0.026748847959433775,
+          "torque_phase": "task"
+        },
+        {
+          "commissioned_g": 125,
+          "deadline_margin_s": 0.0,
+          "reasons": [],
+          "source": "9beea0a23e186fac47562d73e6680310397ca61ee8f2cce7c2661eb9ad1591cb",
+          "status": "eligible",
+          "stress_margin_pa": 17.671022733324207,
+          "stress_phase": "task",
+          "task_trace": "c7bc702ac4bce4ca4c52d31f2ad774d1273f7d64e33bc2e6808aa05b01237df3",
+          "ticks": 64,
+          "torque_margin_nm": 0.0774356475747009,
+          "torque_phase": "task"
+        },
+        {
+          "commissioned_g": 150,
+          "deadline_margin_s": 0.0,
+          "reasons": [
+            "caller_stress"
+          ],
+          "source": "a29300c3a6f29799a3dde44d221f52e8683363bdb18df167bd720ffff5c457d5",
+          "status": "ineligible",
+          "stress_margin_pa": -41.18726397838327,
+          "stress_phase": "commissioning_move",
+          "task_trace": "493f316cbe43095720acd604c7a3b094618cfd4902d69bd9607f6990274cae7a",
+          "ticks": 64,
+          "torque_margin_nm": 0.07743884182207283,
+          "torque_phase": "task"
+        }
+      ],
+      "roster_sha256": "3b7ee0e03df400cb5fd9255d24790581ee78592278748a875f0b0b88c35681ad",
+      "selected": {
+        "commissioned_g": 125,
+        "deadline_margin_s": 0.0,
+        "reasons": [],
+        "source": "9beea0a23e186fac47562d73e6680310397ca61ee8f2cce7c2661eb9ad1591cb",
+        "status": "eligible",
+        "stress_margin_pa": 17.671022733324207,
+        "stress_phase": "task",
+        "task_trace": "c7bc702ac4bce4ca4c52d31f2ad774d1273f7d64e33bc2e6808aa05b01237df3",
+        "ticks": 64,
+        "torque_margin_nm": 0.0774356475747009,
+        "torque_phase": "task"
+      }
+    },
+    {
+      "disposition": "insufficient_evidence",
+      "query": {
+        "deadline_s": 2.0,
+        "payload_g": 175,
+        "require_independent": true,
+        "stress_pa": 92000,
+        "torque_nm": 3.7
+      },
+      "results": [
+        {
+          "commissioned_g": null,
+          "deadline_margin_s": 0.5,
+          "reasons": [
+            "no_matching_observation"
+          ],
+          "source": null,
+          "status": "unknown",
+          "stress_margin_pa": null,
+          "task_trace": null,
+          "ticks": 48,
+          "torque_margin_nm": null
+        },
+        {
+          "commissioned_g": null,
+          "deadline_margin_s": 0.0,
+          "reasons": [
+            "no_matching_observation"
+          ],
+          "source": null,
+          "status": "unknown",
+          "stress_margin_pa": null,
+          "task_trace": null,
+          "ticks": 64,
+          "torque_margin_nm": null
+        }
+      ],
+      "roster_sha256": "3b7ee0e03df400cb5fd9255d24790581ee78592278748a875f0b0b88c35681ad",
+      "selected": null
+    }
+  ],
+  "evidence": {
+    "clock_hz": 32,
+    "design": {
+      "arm_sha256": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3",
+      "drive": "cubemars_ak80_64_kv80",
+      "inertia_kg_m2": 0.23121919999999999,
+      "mass_kg": 1.1656522832246154
+    },
+    "goal_m": [
+      0.35,
+      0.275,
+      0.11
+    ],
+    "model": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+    "options": [
+      {
+        "checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "commissioned_g": 125,
+        "error_m": 0.0006881987224240227,
+        "payload_g": 125,
+        "phase_metrics": {
+          "commissioning_hold": {
+            "stress_pa": 84160.82178443532,
+            "torque_nm": 3.399063651950518,
+            "trace": "dbc64ff163defee9b78834167df0899f4efd52b11527cdd58beb68a89b4bd78c"
+          },
+          "commissioning_move": {
+            "stress_pa": 85834.38677343995,
+            "torque_nm": 3.4311582167839396,
+            "trace": "8aa7c354e2c7d9b5948b2371f43a809165a3b558d3e3861b72a8777a2ff8dd4a"
+          },
+          "task": {
+            "stress_pa": 88272.32794651484,
+            "torque_nm": 3.6136584909146965,
+            "trace": "59b9dbfe16128ad39eb57338ac5e3ba8625aaac168c556965842f417ee0c9957"
+          }
+        },
+        "release_sha256": "5f7724f39043e76a2fe75f542e15f76d30332d097a2c9f8ecf58670d66692df3",
+        "source": "abcc4c20dc335bbe5b759fab4acd8d91ad011489bd7cf68d7feb65d60c0a1567",
+        "ticks": 48
+      },
+      {
+        "checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": false,
+          "stress_pa": true,
+          "torque_budget": false,
+          "tracking": true,
+          "unclipped": true
+        },
+        "commissioned_g": 125,
+        "error_m": 0.000687045139252981,
+        "payload_g": 150,
+        "phase_metrics": {
+          "commissioning_hold": {
+            "stress_pa": 84160.82178443532,
+            "torque_nm": 3.399063651950518,
+            "trace": "dbc64ff163defee9b78834167df0899f4efd52b11527cdd58beb68a89b4bd78c"
+          },
+          "commissioning_move": {
+            "stress_pa": 85834.38677343995,
+            "torque_nm": 3.4311582167839396,
+            "trace": "8aa7c354e2c7d9b5948b2371f43a809165a3b558d3e3861b72a8777a2ff8dd4a"
+          },
+          "task": {
+            "stress_pa": 92583.03937882507,
+            "torque_nm": 3.726748847959434,
+            "trace": "67b75a5bdd05ccb832e2d27d3bed0e6f01046824ca8365724416b4de64a28012"
+          }
+        },
+        "release_sha256": "5f7724f39043e76a2fe75f542e15f76d30332d097a2c9f8ecf58670d66692df3",
+        "source": "861c30bcb905b20cad0cb602df77655fb9fc28e4dd8b5f302fda3ab5b8afff4e",
+        "ticks": 48
+      },
+      {
+        "checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "commissioned_g": 125,
+        "error_m": 0.00035712953889614437,
+        "payload_g": 150,
+        "phase_metrics": {
+          "commissioning_hold": {
+            "stress_pa": 84160.82178443532,
+            "torque_nm": 3.399063651950518,
+            "trace": "dbc64ff163defee9b78834167df0899f4efd52b11527cdd58beb68a89b4bd78c"
+          },
+          "commissioning_move": {
+            "stress_pa": 85834.38677343995,
+            "torque_nm": 3.4311582167839396,
+            "trace": "8aa7c354e2c7d9b5948b2371f43a809165a3b558d3e3861b72a8777a2ff8dd4a"
+          },
+          "task": {
+            "stress_pa": 90062.32897726668,
+            "torque_nm": 3.6225643524252993,
+            "trace": "c7bc702ac4bce4ca4c52d31f2ad774d1273f7d64e33bc2e6808aa05b01237df3"
+          }
+        },
+        "release_sha256": "5f7724f39043e76a2fe75f542e15f76d30332d097a2c9f8ecf58670d66692df3",
+        "source": "9beea0a23e186fac47562d73e6680310397ca61ee8f2cce7c2661eb9ad1591cb",
+        "ticks": 64
+      },
+      {
+        "checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "commissioned_g": 150,
+        "error_m": 0.00035712924642826243,
+        "payload_g": 150,
+        "phase_metrics": {
+          "commissioning_hold": {
+            "stress_pa": 88320.18339915077,
+            "torque_nm": 3.5095668786768757,
+            "trace": "37ad348eeb0e2ceb8cf9d005be54742e86efbfb7b4c6ff14a25ee8920cbcbe49"
+          },
+          "commissioning_move": {
+            "stress_pa": 90121.18726397838,
+            "torque_nm": 3.544357218921485,
+            "trace": "85b51de803e9551e4500da312872b09ffca58e200da7507d287052b8c3cd79e4"
+          },
+          "task": {
+            "stress_pa": 90062.1997441989,
+            "torque_nm": 3.6225611581779273,
+            "trace": "493f316cbe43095720acd604c7a3b094618cfd4902d69bd9607f6990274cae7a"
+          }
+        },
+        "release_sha256": "905a3f31259a454b959068dd35f77e3ac74e79a3906d868176610bdea2790b7c",
+        "source": "a29300c3a6f29799a3dde44d221f52e8683363bdb18df167bd720ffff5c457d5",
+        "ticks": 64
+      }
+    ],
+    "roster_sha256": "3b7ee0e03df400cb5fd9255d24790581ee78592278748a875f0b0b88c35681ad",
+    "roster_ticks": [
+      48,
+      64
+    ],
+    "sources": {
+      "embodiment-frame-label-roll-loaded-commission-v1.json": "a29300c3a6f29799a3dde44d221f52e8683363bdb18df167bd720ffff5c457d5",
+      "embodiment-frame-label-roll-loaded-retime-v1.json": "9beea0a23e186fac47562d73e6680310397ca61ee8f2cce7c2661eb9ad1591cb",
+      "embodiment-frame-label-roll-payload-v1.json": "861c30bcb905b20cad0cb602df77655fb9fc28e4dd8b5f302fda3ab5b8afff4e",
+      "embodiment-frame-label-roll-retime-v1.json": "abcc4c20dc335bbe5b759fab4acd8d91ad011489bd7cf68d7feb65d60c0a1567",
+      "embodiment-indicator-loaded-comparator-v1.json": "3cda8ac013308ff5e7729f9a1a64ea908dbd67953ee25e11bc618ac180961cf5",
+      "embodiment-light-guide-intermediate-v1.json": "f8674cdf037aa256f09af3a696d75d690148c2138e7388ba064e26fc69caa8d6"
+    }
+  },
+  "schema": "daedalus.label_roll_evidence_choice.v1",
+  "scope": "Fastest eligible observed task, independently loaded release preferred on ties. Deadline covers task movement only. Caller torque and stress caps cover commissioning and task; source gates remain mandatory. Missing cells are unassessed. Synthetic reused fixture, no interpolation or hardware qualification."
+}

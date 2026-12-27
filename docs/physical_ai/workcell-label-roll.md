@@ -55,3 +55,14 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.review_workcell_label_roll --control ri
 OPENBLAS_NUM_THREADS=1 python -m scripts.review_workcell_label_roll --candidate RETURN.glb --web-receipt PRIVATE_WEB.json --axial
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_workcell_label_roll.py
 ```
+
+## Local axial finding preparation
+
+The [draft controls](workcell-label-roll-axial-draft-controls-v1.json) select one specific witness when a declared receipt binds a source-positive full-height margin, a negative candidate full-height margin and a positive candidate midplane margin. The 1 µm screen is illustrative. The ridge is synthetic and the identity control produces no draft. APP additionally requires declared closed cloud evidence. No finding is submitted automatically and receipt authenticity requires manual verification.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.draft_label_roll_axial_finding --controls
+OPENBLAS_NUM_THREADS=1 python -m scripts.draft_label_roll_axial_finding --candidate RETURN.glb --web-receipt PRIVATE_WEB.json
+OPENBLAS_NUM_THREADS=1 python -m scripts.draft_label_roll_axial_finding --candidate RETURN.glb --app-receipt PRIVATE_APP.json --app-bundle PRIVATE_BUNDLE.json --cloud-receipt PRIVATE_CLOUD.json --plan-as-of 2026-12-28T12:00:00+09:00
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_draft_label_roll_axial_finding.py
+```

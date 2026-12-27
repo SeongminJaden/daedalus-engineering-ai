@@ -2507,3 +2507,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Label-roll axial screen](workcell-label-roll.md#full-shaft-height-surface-screen) detects a synthetic inward ridge missed by the midplane screen. No service return was evaluated.
 
 [Paired axial return review](workcell-label-roll.md#paired-axial-return-review) binds the full-height surface screen to declared receipts. The synthetic ridge GLB is a local control, with no service output evaluated.
+
+[Axial finding preparation](workcell-label-roll.md#local-axial-finding-preparation) drafts a single qualified midplane blind-spot witness from bound evidence. Controls are synthetic and no service issue was submitted.

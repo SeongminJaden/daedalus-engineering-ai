@@ -24478,3 +24478,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Independent commissioning](frame-label-roll-loaded-commission.md) verifies the archived 150 g commissioning release and runs one 64-tick label-roll movement. All nine modeled gates pass at 0.357129 mm, 3.622561 N·m and 90.062200 kPa. The original deadline remains missed.
 - [Paired axial review](workcell-label-roll.md#paired-axial-return-review) detects a synthetic ridge in a full scene GLB. The midplane remains positive while the full-height bound becomes negative. No service result evaluated.
 - Nine focused tests pass and the commissioning replay is byte-identical. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Evidence-bound schedule choice and axial drafts
+
+- [Schedule selection](label-roll-evidence-choice.md) chooses 48 ticks for 125 g at 1.5 s and 64 ticks for 150 g at 2 s. It abstains on unobserved independent 150 g / 1.5 s and 175 g cases. The tighter 90.080 kPa cap excludes the independent commissioning movement.
+- [Axial draft controls](workcell-label-roll.md#local-axial-finding-preparation) prepare one local finding for a synthetic full-height bound loss hidden by the midplane. The identity control produces no draft.
+- Six focused tests pass and the selector report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

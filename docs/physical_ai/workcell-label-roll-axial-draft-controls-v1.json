@@ -1,0 +1,30 @@
+{
+  "schema": "daedalus.label_roll_axial_draft_controls.v1",
+  "synthetic": true,
+  "cases": {
+    "identity": {
+      "status": "no_qualified_witness",
+      "reason": "midplane_blind_spot_not_established"
+    },
+    "ridge": {
+      "status": "draft_ready",
+      "track": "web",
+      "run_id": "synthetic-ridge",
+      "build": "synthetic",
+      "settings_sha256": "b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2",
+      "evidence": {
+        "source_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+        "candidate_sha256": "5bde99f91864f84be1c6a32112c2b4d6c7fc4f8f874eed66a92bb971aa9f22c0",
+        "source_axial_um": 19.14870763829353,
+        "candidate_axial_um": -30.856172512677,
+        "candidate_midplane_um": 19.148707638295264,
+        "limiting_y_m": 0.875,
+        "screen_um": 1.0
+      },
+      "title": "Label-roll bore loses the full-height positive radial bound",
+      "body": "The returned spool retains a positive midplane margin, while its full shaft-height radial surface bound is nonpositive. Inspect the inward surface near the recorded height and compare it with the source. This screen does not prove solid interference or contact. Reproduce with the same input and settings before attributing a cause.",
+      "authenticity_verified": false,
+      "submitted": false
+    }
+  }
+}
