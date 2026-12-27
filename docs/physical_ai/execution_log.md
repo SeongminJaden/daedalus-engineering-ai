@@ -24388,3 +24388,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Paired IK dataset](frame-ik-dataset.md) exports 18 records with 3 static passes and 15 failures. All counterfactual dynamic outcomes remain unobserved.
 - [APP tolerance drafts](workcell-pin-tolerance.md#bound-review-and-local-drafts) require declared closed sessions and a source-positive, candidate-lost margin witness. No service return evaluated.
 - Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Carton rim admission
+
+- [Carton rim](frame-carton-rim.md) passes geometric exclusions on both designs. Both policies abstain, issuing 0/4 commands. No IK or dynamics were run.
+- Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -6877,3 +6877,5 @@ commissioning of the changed sections remains unassessed.
 [Reciprocal IK](frame-cross-length-ik.md) reduces copied cross-length command errors from approximately 20 mm to under 0.002 mm. The nominal arm still fails the mass cap. These are static endpoint counterfactuals.
 
 [Paired IK dataset](frame-ik-dataset.md) exports 18 source-bound endpoint records, including 15 static failures. The single reused development group is excluded from training and all counterfactual dynamics remain null.
+
+[Carton rim admission](frame-carton-rim.md) records geometric admission followed by four policy abstentions. No endpoint or dynamic result is inferred.

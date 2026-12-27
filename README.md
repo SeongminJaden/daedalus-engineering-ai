@@ -3634,3 +3634,5 @@ intervals do not bound the changed-plant simulations.
 [Reciprocal IK](docs/physical_ai/frame-cross-length-ik.md) compares copied and retargeted cross-length references under static gates. No dynamics were evaluated.
 
 [Paired IK dataset](docs/physical_ai/frame-ik-dataset.md) exports 18 versioned endpoint records with failure gates, source lineage and unobserved dynamics preserved. The reused development group is not training data.
+
+[Carton rim admission](docs/physical_ai/frame-carton-rim.md) records geometric admission followed by four policy abstentions. No endpoint or dynamic result is inferred.

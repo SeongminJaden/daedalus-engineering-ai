@@ -1,0 +1,122 @@
+{
+  "registration": {
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "designs": {
+      "nominal": "81cebf5d6e7eb64559216c6413303c1d9d1c0f22bc3b6a3c8fc2c85d87272b50",
+      "short": "21a2894706591ce9c792d5047230edb4c58766886a08fb0f35691756eb85eca3"
+    },
+    "displacement_limit_m": 5e-07,
+    "geometry": {
+      "corner_mm": [
+        405,
+        235,
+        38
+      ],
+      "family": "synthetic folded carton front rim midpoint",
+      "frame": "robot base",
+      "goal_m": [
+        0.445,
+        0.235,
+        0.108
+      ],
+      "height_mm": 60,
+      "standoff_mm": 10,
+      "width_mm": 80
+    },
+    "history_distance_m": 0.02,
+    "history_sha256": "01c1d5575fda56f5f95681cf7b232d122f5dabb37919e4cda7d4b8e77cae9a68",
+    "ik_iterations_per_seed": 70,
+    "model": "cae1e58fc2826edbb817dfc2c38fb9411270bf17514e6f309c063fd00965503d",
+    "payload_kg": 0.125,
+    "position_tolerance_m": 0.0001,
+    "seed_q_rad": [
+      -0.08310346999095573,
+      -0.01375616920255081,
+      0.747592858976044,
+      -0.02856782068950076,
+      -1.7851627905521423,
+      -1.0910640393393293e-05
+    ],
+    "short_state_sha256": "df433abe2c343064d768865fe27035f4aca6b59afdaaf092f2262fa5bfde924c",
+    "sources": {
+      "embodiment-cap-plunger-curriculum-v1.json": "caa63c9eca17fb06b9a3f25fcf5ce305f64eb312cfdfba0dc5abb30015574b62",
+      "embodiment-frame-busbar-transfer-v1.json": "1dc05e9656cd5390786fd4f19a555946e22801993486109029e3c49319e9e036",
+      "embodiment-frame-ceramic-continuation-v1.json": "ac2c2e891e97eca947504590996aa5627a6546362edc0643aad0963258ba1d14",
+      "embodiment-frame-demo-transfer-v1.json": "7687399fa1e26c7cbe79fbbf0f3f67589a020cc1c3d3d5101dd2a2b2e4b81430",
+      "embodiment-frame-dowel-sequence-v1.json": "950ed332c497e7a669b1514f40be253a2622bed2035a08eb9d5655da39501923",
+      "embodiment-frame-selected-sequence-v1.json": "04f381fa2fec98ed5ef66dc56bfe8f58c60472b154d5aaa6c1316841b9db2b6f",
+      "embodiment-light-guide-intermediate-v1.json": "f8674cdf037aa256f09af3a696d75d690148c2138e7388ba064e26fc69caa8d6",
+      "embodiment-locator-fork-transfer-v1.json": "453882a33e2dbe03d66f126e08242fbe5bad7821f2ae4027fd59d4f95da0823b",
+      "embodiment-terminal-block-icosahedron-v1.json": "71cf9424da4b1c3a5e2fb788ef7c1af694528f4b349080262d6f8f9ca6765f72"
+    },
+    "training_distance_m": 0.004,
+    "training_sha256": "c0e88b00ae2ed14ecf861fbe9908e3cd16d505f6be7c961ab493d58deedc0cfe"
+  },
+  "registration_sha256": "f47eb8b5d2cdfba09bbbaf3a235d2998571d8a090d7553aff76720f6f5f42f26",
+  "rows": {
+    "nominal": {
+      "admission": {
+        "admitted": true,
+        "historical_goal_gap_m": 0.02422808287917143,
+        "history_separate": true,
+        "training_delta_gap_m": 0.009801908427363865,
+        "training_goal_gap_m": 0.08004042395454122
+      },
+      "decisions": {
+        "hull": {
+          "command_m": null,
+          "dynamic": null,
+          "endpoint": null,
+          "status": "abstained"
+        },
+        "radial": {
+          "command_m": null,
+          "dynamic": null,
+          "endpoint": null,
+          "status": "abstained"
+        }
+      },
+      "modeled_mass_kg": 1.2090523856246154,
+      "tool_m": [
+        0.45360929870349337,
+        0.17235731004554855,
+        0.042292621632486094
+      ]
+    },
+    "short": {
+      "admission": {
+        "admitted": true,
+        "historical_goal_gap_m": 0.02422808287917143,
+        "history_separate": true,
+        "training_delta_gap_m": 0.017026398372570646,
+        "training_goal_gap_m": 0.08004042395454122
+      },
+      "decisions": {
+        "hull": {
+          "command_m": null,
+          "dynamic": null,
+          "endpoint": null,
+          "status": "abstained"
+        },
+        "radial": {
+          "command_m": null,
+          "dynamic": null,
+          "endpoint": null,
+          "status": "abstained"
+        }
+      },
+      "modeled_mass_kg": 1.1656522832246154,
+      "tool_m": [
+        0.43880834820859893,
+        0.15896283558992552,
+        0.041059771882782585
+      ]
+    }
+  },
+  "schema": "daedalus.frame_carton_rim.v1",
+  "scope": "One fixed authored fixture point. Reused achieved short seed; same angles prescribed on nominal. Synthetic task shares policy and history. No path, carton CAD, contact or dynamics."
+}
