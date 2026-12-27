@@ -24231,3 +24231,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB shared-pixel control](web-bushing-seat-case.md#shared-pixel-camera-control) measures source and intentional offset on identical rays. No service return was evaluated.
 - [Cloud quota review](app-field-study.md#gpu-quota-and-credit-verification-27-december-2026) confirms Google Free Trial GPU quota is not granted by default. Nebius GPU credit terms remain unresolved.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Schedule selection and local preparation costs
+
+- [Schedule selection](grating-schedule-choice.md) uses paired, hash-pinned simulation records. It abstains at 2.00 and 2.49 s and selects the 80-tick schedule at 2.50 s. No new simulation ran.
+- [Focused local profiles](beta-focused-local-profile.md) measure CPU time and peak RSS for the WEB shared-pixel and APP helix controls. These do not estimate service or GPU cost.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -1,0 +1,30 @@
+{
+  "schema": "daedalus.beta_focused_local_profile.v1",
+  "environment": {
+    "system": "Darwin",
+    "machine": "arm64",
+    "python": "3.12.13",
+    "blas_threads": 1
+  },
+  "checks": [
+    {
+      "check": "web-seat-pixels",
+      "status": "measured",
+      "source_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+      "source_bytes": 3344692,
+      "wall_seconds": 3.430837457999587,
+      "cpu_seconds": 3.228304,
+      "peak_rss_bytes": 321486848
+    },
+    {
+      "check": "app-grating-spring",
+      "status": "measured",
+      "source_sha256": "c6e79ffcce067b42d247779aed15707239a9477103590a6050ca30edf17bd266",
+      "source_bytes": 849280,
+      "wall_seconds": 1.2760237089823931,
+      "cpu_seconds": 1.154164,
+      "peak_rss_bytes": 174686208
+    }
+  ],
+  "scope": "One isolated local process per check, including imports and source loading. Peak RSS is process high-water memory. No service, GPU or credit cost measured."
+}

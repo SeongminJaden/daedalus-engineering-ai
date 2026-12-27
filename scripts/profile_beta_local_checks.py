@@ -9,13 +9,26 @@ import sys
 import time
 
 CHECKS = ("web-target", "web-joint", "app-stress")
+FOCUSED = ("web-seat-pixels", "app-grating-spring")
 
 
 def worker(check):
-    if check not in CHECKS:
+    if check not in CHECKS + FOCUSED:
         raise ValueError("Unknown local check")
     wall, cpu = time.perf_counter(), time.process_time()
-    if check.startswith("web-"):
+    if check == "web-seat-pixels":
+        from scripts.compare_web_bushing_seat_pixels import plan
+        from scripts.prepare_web_bushing_seat_case import build
+        result = plan()
+        source_hash = result["authored_control"]["supplied_sha256"]
+        source_bytes = len(build())
+        status = "measured" if result["identity_control"]["max_paired_visible_depth_error_mm"] == 0 else "review_required"
+    elif check == "app-grating-spring":
+        from scripts.audit_app_grating_spring import audit, build
+        result = audit()
+        source_hash, source_bytes = result["input"]["sha256"], len(build())
+        status = "measured" if result["input"]["local_pass"] else "review_required"
+    elif check.startswith("web-"):
         from scripts.prepare_complex_workcell_motion import build
         source, _ = build()
         if check == "web-target":
@@ -47,7 +60,7 @@ def worker(check):
 
 
 def run_check(check, timeout_seconds=45):
-    if check not in CHECKS or not 1 <= timeout_seconds <= 120:
+    if check not in CHECKS + FOCUSED or not 1 <= timeout_seconds <= 120:
         raise ValueError("Invalid check or timeout")
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1")
     try:
@@ -67,17 +80,20 @@ def run_check(check, timeout_seconds=45):
         return dict(check=check, status="invalid_worker_output")
 
 
-def profile():
-    return dict(schema="daedalus.beta_local_profile.v1",
+def profile(focus=False):
+    return dict(schema="daedalus.beta_focused_local_profile.v1" if focus else "daedalus.beta_local_profile.v1",
                 environment=dict(system=platform.system(), machine=platform.machine(),
                                  python=platform.python_version(), blas_threads=1),
-                checks=[run_check(check) for check in CHECKS],
+                checks=[run_check(check) for check in (FOCUSED if focus else CHECKS)],
                 scope="One isolated local process per check, including imports and source loading. "
                       "Peak RSS is process high-water memory. No service, GPU or credit cost measured.")
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--worker", choices=CHECKS)
+    group = p.add_mutually_exclusive_group()
+    group.add_argument("--worker", choices=CHECKS + FOCUSED)
+    group.add_argument("--focus", action="store_true", help="Profile the current seating and spring controls")
     args = p.parse_args()
-    print(json.dumps(worker(args.worker) if args.worker else profile(), indent=2, allow_nan=False))
+    result = worker(args.worker) if args.worker else profile(args.focus)
+    print(json.dumps(result, indent=2, allow_nan=False))

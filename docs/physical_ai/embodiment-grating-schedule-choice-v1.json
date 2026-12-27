@@ -1,0 +1,256 @@
+{
+  "decisions": [
+    {
+      "deadline_s": 2.0,
+      "options": [
+        {
+          "deadline_pass": true,
+          "duration_s": 2.0,
+          "failed_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [
+              "requested"
+            ],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": [
+              "requested"
+            ]
+          },
+          "missing_donors": [],
+          "simulation": "failed",
+          "ticks": 64,
+          "unknown_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": []
+          }
+        },
+        {
+          "deadline_pass": false,
+          "duration_s": 2.5,
+          "failed_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": []
+          },
+          "missing_donors": [],
+          "simulation": "passed",
+          "ticks": 80,
+          "unknown_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": []
+          }
+        }
+      ],
+      "selected_ticks": null
+    },
+    {
+      "deadline_s": 2.49,
+      "options": [
+        {
+          "deadline_pass": true,
+          "duration_s": 2.0,
+          "failed_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [
+              "requested"
+            ],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": [
+              "requested"
+            ]
+          },
+          "missing_donors": [],
+          "simulation": "failed",
+          "ticks": 64,
+          "unknown_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": []
+          }
+        },
+        {
+          "deadline_pass": false,
+          "duration_s": 2.5,
+          "failed_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": []
+          },
+          "missing_donors": [],
+          "simulation": "passed",
+          "ticks": 80,
+          "unknown_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": []
+          }
+        }
+      ],
+      "selected_ticks": null
+    },
+    {
+      "deadline_s": 2.5,
+      "options": [
+        {
+          "deadline_pass": true,
+          "duration_s": 2.0,
+          "failed_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [
+              "requested"
+            ],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": [
+              "requested"
+            ]
+          },
+          "missing_donors": [],
+          "simulation": "failed",
+          "ticks": 64,
+          "unknown_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": []
+          }
+        },
+        {
+          "deadline_pass": true,
+          "duration_s": 2.5,
+          "failed_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": []
+          },
+          "missing_donors": [],
+          "simulation": "passed",
+          "ticks": 80,
+          "unknown_gates": {
+            "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8": [],
+            "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc": []
+          }
+        }
+      ],
+      "selected_ticks": 80
+    }
+  ],
+  "evidence": {
+    "candidate": {
+      "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+      "drive": "cubemars_ak80_64_kv80",
+      "inertia_kg_m2": 0.23121919999999999,
+      "mass_kg": 1.1881544384615386
+    },
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "donors": [
+      "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc",
+      "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8"
+    ],
+    "goal_m": [
+      0.46,
+      0.145,
+      0.135
+    ],
+    "limits": {
+      "displacement_limit_m": 5e-07,
+      "goal_limit_m": 0.001,
+      "stress_limit_pa": 100000.0,
+      "torque_cap_nm": 4.0
+    },
+    "payload_kg": 0.15,
+    "plant_factor": 0.95,
+    "rows": {
+      "64": [
+        {
+          "checks": {
+            "completed": true,
+            "displacement": true,
+            "mass": true,
+            "requested": false,
+            "stock": true,
+            "stress": true,
+            "terminal_joint": true,
+            "terminal_speed": true,
+            "tracking": true,
+            "unclipped": true
+          },
+          "donor": "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc",
+          "peak_requested_nm": 3.700121746770652,
+          "peak_stress_pa": 85902.15269630196,
+          "terminal_error_m": 8.877329922222664e-05,
+          "trace_sha256": "15488dada314970ff6fc257827847934228a9847f499c53b3543b1ed9232617b"
+        },
+        {
+          "checks": {
+            "completed": true,
+            "displacement": true,
+            "mass": true,
+            "requested": false,
+            "stock": true,
+            "stress": true,
+            "terminal_joint": true,
+            "terminal_speed": true,
+            "tracking": true,
+            "unclipped": true
+          },
+          "donor": "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8",
+          "peak_requested_nm": 3.700121757120815,
+          "peak_stress_pa": 85902.16472864994,
+          "terminal_error_m": 8.87739145952866e-05,
+          "trace_sha256": "33dbae6a07be7f2b18eb5b78a7b55d9f872561e21ed25962d40ef2116b85e7e9"
+        }
+      ],
+      "80": [
+        {
+          "checks": {
+            "completed": true,
+            "displacement": true,
+            "mass": true,
+            "requested": true,
+            "stock": true,
+            "stress": true,
+            "terminal_joint": true,
+            "terminal_speed": true,
+            "tracking": true,
+            "unclipped": true
+          },
+          "donor": "abb3e2d3a2501f4b86f875d8b23274e970f4175da3fc12f13f7cec219f9964fc",
+          "peak_requested_nm": 3.6805067602202124,
+          "peak_stress_pa": 85486.44913706815,
+          "terminal_error_m": 7.728785020700165e-05,
+          "trace_sha256": "d22517f4e94cf631d68d2304a0e5130d54978be7061958f0d4a07561961a95cb"
+        },
+        {
+          "checks": {
+            "completed": true,
+            "displacement": true,
+            "mass": true,
+            "requested": true,
+            "stock": true,
+            "stress": true,
+            "terminal_joint": true,
+            "terminal_speed": true,
+            "tracking": true,
+            "unclipped": true
+          },
+          "donor": "9f85f8fd7b859a23dd646beb8bb5a2d59beaa90ee3a9d6d8106ea757915cf5c8",
+          "peak_requested_nm": 3.6805067713246644,
+          "peak_stress_pa": 85486.4614969448,
+          "terminal_error_m": 7.728816737130683e-05,
+          "trace_sha256": "1775f2a40fb9ca6ff9dd473d81bbc5295dae044faea10b5ec035b8f45b1619b4"
+        }
+      ]
+    },
+    "sources": {
+      "embodiment-grating-robust-feedback-v1.json": "85fda39daabc58dbb915d4aedb5e53c810bbfbd51a698120ea5fbfb5b5824748",
+      "embodiment-grating-spring-retime-v1.json": "d08ec17ef8d32e81525eb8313f5119a81c03f18fdfa10549a940d8a8ea66f46d"
+    },
+    "spring": {
+      "active_turns": 23,
+      "anchor_xy_m": [
+        0.0,
+        0.05
+      ],
+      "density_kg_m3": 7850.0,
+      "free_pin_length_m": 0.045,
+      "initial_tension_n": 0.0,
+      "lug_radius_m": 0.025,
+      "mean_coil_diameter_m": 0.006,
+      "shear_modulus_pa": 79000000000.0,
+      "wire_diameter_m": 0.0006
+    }
+  },
+  "schema": "daedalus.grating_schedule_choice.v1",
+  "scope": "Fastest observed fully passing schedule across both prescribed donor starts. Reused ideal weak-plant simulations; other rates, durations, installations and hardware unassessed."
+}
