@@ -1,0 +1,2739 @@
+{
+  "schema": "daedalus.label_roll_motion_camera.v1",
+  "motion_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+  "static_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+  "times_s": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0
+  ],
+  "views": {
+    "overhead": {
+      "eye_m": [
+        1.55,
+        1.2,
+        -0.2
+      ],
+      "frozen": {
+        "clear_samples": 0,
+        "samples": [
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              665.7340830461146,
+              360.0
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              663.7751926142511,
+              369.84800722885547
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              658.1967446295253,
+              378.1967446295254
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              649.8480072288555,
+              383.77519261425107
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              640.0,
+              385.73408304611473
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              630.1519927711445,
+              383.77519261425107
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              621.8032553704747,
+              378.1967446295254
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              616.2248073857489,
+              369.84800722885547
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              614.2659169538854,
+              360.0
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              616.2248073857489,
+              350.15199277114453
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              621.8032553704747,
+              341.8032553704746
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              630.1519927711445,
+              336.22480738574893
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              640.0,
+              334.26591695388527
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              649.8480072288555,
+              336.22480738574893
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              658.1967446295253,
+              341.8032553704745
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              663.7751926142511,
+              350.15199277114453
+            ],
+            "blocker": "label-roll-arbor"
+          }
+        ]
+      },
+      "motion": [
+        {
+          "time_s": 0.0,
+          "clear_samples": 16,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                672.424944328876,
+                360.0
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                669.9567424082666,
+                372.40848899002134
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                662.9278980145444,
+                382.9278980145446
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                652.4084889900213,
+                389.9567424082666
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                392.42494432887617
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                627.5915110099787,
+                389.9567424082666
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                617.0721019854556,
+                382.9278980145446
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                610.0432575917334,
+                372.40848899002134
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                607.575055671124,
+                360.0
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                610.0432575917334,
+                347.59151100997866
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                617.0721019854556,
+                337.0721019854554
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                627.5915110099787,
+                330.0432575917334
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                327.57505567112383
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                652.4084889900213,
+                330.0432575917334
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                662.9278980145444,
+                337.07210198545533
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                669.9567424082666,
+                347.59151100997866
+              ],
+              "blocker": null
+            }
+          ]
+        },
+        {
+          "time_s": 0.5,
+          "clear_samples": 0,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                668.9508434422861,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                666.7470917052668,
+                371.07900813835846
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                660.4713377191105,
+                380.47133771911064
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                651.0790081383585,
+                386.7470917052668
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                388.95084344228627
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                628.9209918616415,
+                386.7470917052668
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                619.5286622808895,
+                380.47133771911064
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                613.2529082947332,
+                371.07900813835846
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                611.0491565577139,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                613.2529082947332,
+                348.92099186164154
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                619.5286622808895,
+                339.52866228088936
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                628.9209918616415,
+                333.2529082947332
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                331.04915655771373
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                651.0790081383585,
+                333.2529082947332
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                660.4713377191105,
+                339.52866228088925
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                666.7470917052668,
+                348.92099186164154
+              ],
+              "blocker": "label-roll-arbor"
+            }
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "clear_samples": 0,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                665.7340830461146,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                663.7751926142511,
+                369.84800722885547
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                658.1967446295253,
+                378.1967446295254
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                649.8480072288555,
+                383.77519261425107
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                385.73408304611473
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                630.1519927711445,
+                383.77519261425107
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                621.8032553704747,
+                378.1967446295254
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                616.2248073857489,
+                369.84800722885547
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                614.2659169538854,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                616.2248073857489,
+                350.15199277114453
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                621.8032553704747,
+                341.8032553704746
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                630.1519927711445,
+                336.22480738574893
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                334.26591695388527
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                649.8480072288555,
+                336.22480738574893
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                658.1967446295253,
+                341.8032553704745
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                663.7751926142511,
+                350.15199277114453
+              ],
+              "blocker": "label-roll-arbor"
+            }
+          ]
+        },
+        {
+          "time_s": 1.5,
+          "clear_samples": 0,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                665.7340830461146,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                663.7751926142511,
+                369.84800722885547
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                658.1967446295253,
+                378.1967446295254
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                649.8480072288555,
+                383.77519261425107
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                385.73408304611473
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                630.1519927711445,
+                383.77519261425107
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                621.8032553704747,
+                378.1967446295254
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                616.2248073857489,
+                369.84800722885547
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                614.2659169538854,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                616.2248073857489,
+                350.15199277114453
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                621.8032553704747,
+                341.8032553704746
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                630.1519927711445,
+                336.22480738574893
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                334.26591695388527
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                649.8480072288555,
+                336.22480738574893
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                658.1967446295253,
+                341.8032553704745
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                663.7751926142511,
+                350.15199277114453
+              ],
+              "blocker": "label-roll-arbor"
+            }
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "clear_samples": 0,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                665.7340830461146,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                663.7751926142511,
+                369.84800722885547
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                658.1967446295253,
+                378.1967446295254
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                649.8480072288555,
+                383.77519261425107
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                385.73408304611473
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                630.1519927711445,
+                383.77519261425107
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                621.8032553704747,
+                378.1967446295254
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                616.2248073857489,
+                369.84800722885547
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                614.2659169538854,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                616.2248073857489,
+                350.15199277114453
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                621.8032553704747,
+                341.8032553704746
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                630.1519927711445,
+                336.22480738574893
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                334.26591695388527
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                649.8480072288555,
+                336.22480738574893
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                658.1967446295253,
+                341.8032553704745
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                663.7751926142511,
+                350.15199277114453
+              ],
+              "blocker": "label-roll-arbor"
+            }
+          ]
+        }
+      ]
+    },
+    "oblique": {
+      "eye_m": [
+        1.85,
+        1.05,
+        -0.2
+      ],
+      "frozen": {
+        "clear_samples": 9,
+        "samples": [
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              613.3121937483423,
+              360.0
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              612.3960235842485,
+              369.29611562007943
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              609.8073397667455,
+              377.0778334134299
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              605.9884535042424,
+              382.1221587224094
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              601.5670197195549,
+              383.7053632413156
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              597.2331536661208,
+              381.68402318898575
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              593.6257468359328,
+              376.4580665096039
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              591.2486446560054,
+              368.8577683414479
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              590.4201444284377,
+              360.0
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              591.2486446560054,
+              351.1422316585521
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              593.6257468359328,
+              343.5419334903961
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              597.2331536661208,
+              338.31597681101425
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              601.5670197195549,
+              336.2946367586844
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              605.9884535042424,
+              337.8778412775906
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              609.8073397667455,
+              342.92216658657003
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              612.3960235842485,
+              350.70388437992057
+            ],
+            "blocker": null
+          }
+        ]
+      },
+      "motion": [
+        {
+          "time_s": 0.0,
+          "clear_samples": 16,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                467.3666899627169,
+                360.0
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                466.6776041824053,
+                370.35479560144296
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                464.7322901954947,
+                379.01023096515155
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                461.86717984134845,
+                384.60149206000807
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                458.55693181516733,
+                386.33261652575965
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                455.31943036033863,
+                384.06084550320463
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                452.63001981159096,
+                378.2454133280833
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                450.86051042264376,
+                369.8138265870294
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                450.244276006268,
+                360.0
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                450.86051042264376,
+                350.1861734129706
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                452.63001981159096,
+                341.7545866719167
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                455.31943036033863,
+                335.93915449679537
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                458.55693181516733,
+                333.66738347424035
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                461.86717984134845,
+                335.39850793999193
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                464.7322901954947,
+                340.9897690348484
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                466.6776041824053,
+                349.64520439855704
+              ],
+              "blocker": null
+            }
+          ]
+        },
+        {
+          "time_s": 0.5,
+          "clear_samples": 9,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                538.6589949898988,
+                360.0
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                537.8505099665117,
+                369.8377070214377
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                535.5671355562743,
+                378.0667118544824
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                532.2014503387788,
+                383.3915242517312
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                528.3088895623158,
+                385.05119601359183
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                524.497753104101,
+                382.9022219583673
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                521.3287185860311,
+                377.3745472154743
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                519.2421010188394,
+                369.34814062366445
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                518.5151464573362,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                519.2421010188394,
+                350.65185937633555
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                521.3287185860311,
+                342.6254527845257
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                524.497753104101,
+                337.0977780416327
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                528.3088895623158,
+                334.94880398640817
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                532.2014503387788,
+                336.6084757482688
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                535.5671355562743,
+                341.93328814551757
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                537.8505099665117,
+                350.1622929785623
+              ],
+              "blocker": null
+            }
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "clear_samples": 9,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                613.3121937483423,
+                360.0
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                612.3960235842485,
+                369.29611562007943
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                609.8073397667455,
+                377.0778334134299
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                605.9884535042424,
+                382.1221587224094
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                601.5670197195549,
+                383.7053632413156
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                597.2331536661208,
+                381.68402318898575
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                593.6257468359328,
+                376.4580665096039
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                591.2486446560054,
+                368.8577683414479
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                590.4201444284377,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                591.2486446560054,
+                351.1422316585521
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                593.6257468359328,
+                343.5419334903961
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                597.2331536661208,
+                338.31597681101425
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                601.5670197195549,
+                336.2946367586844
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                605.9884535042424,
+                337.8778412775906
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                609.8073397667455,
+                342.92216658657003
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                612.3960235842485,
+                350.70388437992057
+              ],
+              "blocker": null
+            }
+          ]
+        },
+        {
+          "time_s": 1.5,
+          "clear_samples": 9,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                613.3121937483423,
+                360.0
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                612.3960235842485,
+                369.29611562007943
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                609.8073397667455,
+                377.0778334134299
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                605.9884535042424,
+                382.1221587224094
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                601.5670197195549,
+                383.7053632413156
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                597.2331536661208,
+                381.68402318898575
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                593.6257468359328,
+                376.4580665096039
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                591.2486446560054,
+                368.8577683414479
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                590.4201444284377,
+                360.0
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                591.2486446560054,
+                351.1422316585521
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                593.6257468359328,
+                343.5419334903961
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                597.2331536661208,
+                338.31597681101425
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                601.5670197195549,
+                336.2946367586844
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                605.9884535042424,
+                337.8778412775906
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                609.8073397667455,
+                342.92216658657003
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                612.3960235842485,
+                350.70388437992057
+              ],
+              "blocker": null
+            }
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "clear_samples": 0,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                613.3121937483423,
+                360.0
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                612.3960235842485,
+                369.29611562007943
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                609.8073397667455,
+                377.0778334134299
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                605.9884535042424,
+                382.1221587224094
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                601.5670197195549,
+                383.7053632413156
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                597.2331536661208,
+                381.68402318898575
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                593.6257468359328,
+                376.4580665096039
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                591.2486446560054,
+                368.8577683414479
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                590.4201444284377,
+                360.0
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                591.2486446560054,
+                351.1422316585521
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                593.6257468359328,
+                343.5419334903961
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                597.2331536661208,
+                338.31597681101425
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                601.5670197195549,
+                336.2946367586844
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                605.9884535042424,
+                337.8778412775906
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                609.8073397667455,
+                342.92216658657003
+              ],
+              "blocker": "label-roll-jaw-right"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                612.3960235842485,
+                350.70388437992057
+              ],
+              "blocker": "label-roll-jaw-right"
+            }
+          ]
+        }
+      ]
+    },
+    "along_slot": {
+      "eye_m": [
+        1.55,
+        1.05,
+        0.15
+      ],
+      "frozen": {
+        "clear_samples": 9,
+        "samples": [
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              660.9713313881024,
+              324.6844800543435
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              659.5546994322068,
+              328.1420116297081
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              655.0851412665778,
+              331.12380107848935
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              648.2074854703291,
+              333.1426518746222
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              640.0,
+              333.8566873105339
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              631.7925145296709,
+              333.1426518746222
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              624.9148587334222,
+              331.12380107848935
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              620.4453005677932,
+              328.1420116297081
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              619.0286686118976,
+              324.6844800543435
+            ],
+            "blocker": null
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              620.8014585186941,
+              321.2899219532236
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              625.4186448751549,
+              318.4602077749727
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              632.1488178025857,
+              316.593494300167
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              640.0,
+              315.9424943893017
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              647.8511821974143,
+              316.593494300167
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              654.5813551248451,
+              318.4602077749727
+            ],
+            "blocker": "label-roll-arbor"
+          },
+          {
+            "status": "sampled",
+            "in_frame": true,
+            "pixel_xy": [
+              659.1985414813059,
+              321.2899219532236
+            ],
+            "blocker": "label-roll-arbor"
+          }
+        ]
+      },
+      "motion": [
+        {
+          "time_s": 0.0,
+          "clear_samples": 16,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                662.759843798763,
+                197.1087347334437
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                661.239197766249,
+                199.57882292257148
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                656.395813263623,
+                201.71218015974296
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                648.9247209877595,
+                203.15824709702542
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                203.67001845282272
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                631.0752790122405,
+                203.15824709702542
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                623.604186736377,
+                201.71218015974296
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                618.760802233751,
+                199.57882292257148
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                617.240156201237,
+                197.1087347334437
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                619.1803058573015,
+                194.68743421309856
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                624.1975969879574,
+                192.67190084782456
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                631.4949842629688,
+                191.3437144124506
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                190.88078735545335
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                648.5050157370312,
+                191.3437144124506
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                655.8024030120426,
+                192.67190084782456
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                660.8196941426985,
+                194.68743421309856
+              ],
+              "blocker": null
+            }
+          ]
+        },
+        {
+          "time_s": 0.5,
+          "clear_samples": 9,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                661.8979050581237,
+                258.5913817660123
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                660.4270537482112,
+                261.5627516319736
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                655.7636779251748,
+                264.12723058658094
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                648.5787164030098,
+                265.8645672750142
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                266.47923490840856
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                631.4212835969902,
+                265.8645672750142
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                624.2363220748252,
+                264.12723058658094
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                619.5729462517888,
+                261.5627516319736
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                618.1020949418763,
+                258.5913817660123
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                619.9612745935972,
+                255.67649910310882
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                624.7856234198746,
+                253.248435212133
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                631.8097847056039,
+                251.64757427822678
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                251.08945453879153
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                648.1902152943961,
+                251.64757427822678
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                655.2143765801254,
+                253.248435212133
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                660.0387254064028,
+                255.67649910310882
+              ],
+              "blocker": "label-roll-arbor"
+            }
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "clear_samples": 9,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                660.9713313881024,
+                324.6844800543435
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                659.5546994322068,
+                328.1420116297081
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                655.0851412665778,
+                331.12380107848935
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                648.2074854703291,
+                333.1426518746222
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                333.8566873105339
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                631.7925145296709,
+                333.1426518746222
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                624.9148587334222,
+                331.12380107848935
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                620.4453005677932,
+                328.1420116297081
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                619.0286686118976,
+                324.6844800543435
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                620.8014585186941,
+                321.2899219532236
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                625.4186448751549,
+                318.4602077749727
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                632.1488178025857,
+                316.593494300167
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                315.9424943893017
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                647.8511821974143,
+                316.593494300167
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                654.5813551248451,
+                318.4602077749727
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                659.1985414813059,
+                321.2899219532236
+              ],
+              "blocker": "label-roll-arbor"
+            }
+          ]
+        },
+        {
+          "time_s": 1.5,
+          "clear_samples": 9,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                660.9713313881024,
+                324.6844800543435
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                659.5546994322068,
+                328.1420116297081
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                655.0851412665778,
+                331.12380107848935
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                648.2074854703291,
+                333.1426518746222
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                333.8566873105339
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                631.7925145296709,
+                333.1426518746222
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                624.9148587334222,
+                331.12380107848935
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                620.4453005677932,
+                328.1420116297081
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                619.0286686118976,
+                324.6844800543435
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                620.8014585186941,
+                321.2899219532236
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                625.4186448751549,
+                318.4602077749727
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                632.1488178025857,
+                316.593494300167
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                315.9424943893017
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                647.8511821974143,
+                316.593494300167
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                654.5813551248451,
+                318.4602077749727
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                659.1985414813059,
+                321.2899219532236
+              ],
+              "blocker": "label-roll-arbor"
+            }
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "clear_samples": 9,
+          "samples": [
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                660.9713313881024,
+                324.6844800543435
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                659.5546994322068,
+                328.1420116297081
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                655.0851412665778,
+                331.12380107848935
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                648.2074854703291,
+                333.1426518746222
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                333.8566873105339
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                631.7925145296709,
+                333.1426518746222
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                624.9148587334222,
+                331.12380107848935
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                620.4453005677932,
+                328.1420116297081
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                619.0286686118976,
+                324.6844800543435
+              ],
+              "blocker": null
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                620.8014585186941,
+                321.2899219532236
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                625.4186448751549,
+                318.4602077749727
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                632.1488178025857,
+                316.593494300167
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                640.0,
+                315.9424943893017
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                647.8511821974143,
+                316.593494300167
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                654.5813551248451,
+                318.4602077749727
+              ],
+              "blocker": "label-roll-arbor"
+            },
+            {
+              "status": "sampled",
+              "in_frame": true,
+              "pixel_xy": [
+                659.1985414813059,
+                321.2899219532236
+              ],
+              "blocker": "label-roll-arbor"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "scope": "Fixed pinhole views and 16 double-sided lip rays per time. Source geometry only. No rendered detection, service output or physical camera measurement."
+}

@@ -3670,3 +3670,5 @@ intervals do not bound the changed-plant simulations.
 [Drain-collar transfer](docs/physical_ai/frame-drain-collar-transfer.md) passes one synthetic loaded point movement on the frozen radial policy. The convex-hull policy abstains.
 
 [Two-task design choice](docs/physical_ai/frame-multitask-design-choice.md) selects a shared observed design and policy under separate deadlines and shared physical limits.
+
+[Continuous label-to-drain handoff](docs/physical_ai/frame-label-drain-handoff.md) carries the achieved joint state into a second simulated task without resetting.

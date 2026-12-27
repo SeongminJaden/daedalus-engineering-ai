@@ -24496,3 +24496,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Two-task choice](frame-multitask-design-choice.md) selects the short arm and radial policy for independently started 150 g label-roll and drain-collar tasks at 2 s each. The hull abstains on the drain task. Tighter deadlines or missing payload evidence remain unresolved.
 - [Paired motion review](workcell-label-roll-motion.md#paired-web-and-app-return-review) checks declared input/output, settings and cloud closure before comparing translation errors. Identity/frozen synthetic controls only.
 - Thirteen focused tests pass and the decision report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Continuous task handoff and camera occlusion
+
+- [Label-to-drain handoff](frame-label-drain-handoff.md) passes the second 64-tick movement from the achieved first endpoint. Tracking is 0.555 mm, peak requested torque 3.614 N·m and stress 87.649 kPa.
+- [Motion camera screen](workcell-label-roll-motion.md#camera-visibility-during-insertion) finds the oblique view fully occluded by the right jaw at 2 s. An along-slot view retains 9/16 sampled lip rays.
+- Five focused tests pass. The handoff and camera reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

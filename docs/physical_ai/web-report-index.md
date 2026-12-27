@@ -2513,3 +2513,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Label-roll motion candidate](workcell-label-roll-motion.md) adds authored insertion and jaw withdrawal to the high-detail scene. Local identity and frozen controls are verified. No WEB job or service return is verified.
 
 [Paired label-roll motion review](workcell-label-roll-motion.md#paired-web-and-app-return-review) binds declared WEB and APP outputs to the animated source and matched settings. Only synthetic controls have been evaluated.
+
+[Motion camera screen](workcell-label-roll-motion.md#camera-visibility-during-insertion) identifies a source-only jaw occlusion at withdrawal and a candidate along-slot view. No WEB service output evaluated.

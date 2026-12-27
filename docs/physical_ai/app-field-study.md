@@ -2796,3 +2796,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) can
 [Label-roll motion preflight](workcell-label-roll-motion.md) records local input limits and hypothetical payload for the same synthetic scene. APP entitlement, device eligibility, runtime memory and billing remain unverified.
 
 [Paired motion review](workcell-label-roll-motion.md#paired-web-and-app-return-review) requires declared closed cloud evidence before comparing the APP return. No cloud resource or APP result was verified.
+
+The [motion camera screen](workcell-label-roll-motion.md#camera-visibility-during-insertion) is a local source control for the animated fixture. No APP return or cloud session was verified.

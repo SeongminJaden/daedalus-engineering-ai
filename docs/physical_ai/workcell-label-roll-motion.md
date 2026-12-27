@@ -24,3 +24,14 @@ The paired reviewer requires declared receipts bound to the exact motion input a
 OPENBLAS_NUM_THREADS=1 python -m scripts.review_label_roll_motion_receipts PRIVATE_WEB.json WEB.glb PRIVATE_BUNDLE.json PRIVATE_APP.json PRIVATE_CLOUD.json APP.glb --plan-as-of 2026-12-28T12:00:00+09:00
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_label_roll_motion_receipts.py
 ```
+
+## Camera visibility during insertion
+
+The [motion camera screen](workcell-label-roll-motion-camera-v1.json) evaluates 16 lip rays at five source times. At 0 s the lifted spool exposes all 16 samples in each view. At 2 s the overhead view sees none because of the arbor. The oblique view also sees none because the right jaw occludes the lip. A view along the jaw slot retains 9/16 samples at 2 s and at the three intermediate sampled times.
+
+The fixed view is a candidate for later verification. This is a geometric ray screen with a pinhole projection, not rendered detection or a measured camera result. The frozen control uses the default static scene.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.screen_label_roll_motion_camera
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_screen_label_roll_motion_camera.py
+```
