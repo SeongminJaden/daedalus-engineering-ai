@@ -2902,3 +2902,6 @@ provides a two-object UV reference for a future authorized APP comparison.
 
 The [local diffuse-pixel control](workcell-label-roll-texture-motion.md#local-obj-diffuse-pixel-control)
 provides an offline sampling reference. No APP run was performed.
+
+The [local tag raster](workcell-label-roll-texture-motion.md#local-tag-plane-raster-control)
+provides an orthographic reference for a future authorized comparison.

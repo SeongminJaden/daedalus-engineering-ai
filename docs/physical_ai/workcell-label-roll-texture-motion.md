@@ -392,3 +392,16 @@ match the source. Invalid faces are excluded from pixel comparisons.
 This test measures local texture addressing. It does not evaluate rendered
 appearance, a detector, or GRENETA output. Reproduce with
 `.venv/bin/python -m scripts.check_label_roll_obj_perception`.
+
+## Local tag-plane raster control
+
+The [tag-plane raster](label-roll-tag-raster-v1.json) projects the synthetic
+tag onto a 160 × 160 orthographic X/Z grid using nearest clamped diffuse
+texels. The original OBJ has no valid UV references on either tag triangle,
+so all 25,600 covered pixels are unknown. The corrected local export has
+25,600 known pixels and zero RGB differences against the source raster.
+
+Geometry is held at the source positions to isolate texture addressing.
+Unknown pixels are excluded from color-error scoring. The control does not
+model lighting, perspective, detector accuracy or GRENETA output. Reproduce
+with `.venv/bin/python -m scripts.check_label_roll_tag_raster`.

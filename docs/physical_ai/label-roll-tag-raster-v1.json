@@ -1,0 +1,27 @@
+{
+  "schema": "daedalus.label_roll_tag_raster.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "original_obj_sha256": "f8006364eeb7dada889f0202126dbba3e462ce3dbd78d8fee768ff93838981b0",
+  "corrected_obj_sha256": "59c9c6cbba52903436ddf8ff0c76d1310a880829f0e6af7e5f5d4b49a4124dd4",
+  "resolution_px": [
+    160,
+    160
+  ],
+  "results": {
+    "original": {
+      "covered_pixels": 25600,
+      "known_pixels": 0,
+      "unknown_pixels": 25600,
+      "changed_known_pixels": 0,
+      "max_channel_error": null
+    },
+    "corrected": {
+      "covered_pixels": 25600,
+      "known_pixels": 25600,
+      "unknown_pixels": 0,
+      "changed_known_pixels": 0,
+      "max_channel_error": 0
+    }
+  },
+  "scope": "Local orthographic X/Z tag plane, nearest clamped diffuse texels at pixel centers. Unknown UV faces remain unknown. No lighting, detector, camera calibration or service output."
+}

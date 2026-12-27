@@ -2603,3 +2603,7 @@ checks both textured objects. It is a local exporter control, not a service issu
 The [diffuse-pixel control](workcell-label-roll-texture-motion.md#local-obj-diffuse-pixel-control)
 measures local UV addressing errors and their correction. No service output
 or detector performance was measured.
+
+The [local tag raster](workcell-label-roll-texture-motion.md#local-tag-plane-raster-control)
+compares source and repaired diffuse pixels. No detector or service result
+was evaluated.

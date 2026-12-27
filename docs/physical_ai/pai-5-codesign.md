@@ -2249,3 +2249,7 @@ IK outcomes and a null selection. No connection or dynamics were assessed.
 [The forearm intervention](ak70-encoder-shorter-link.md) compares four paired
 static IK attempts after a 20 mm geometry change. Candidate dynamic labels
 remain null until commissioning and motion are assessed.
+
+[Shorter-link commissioning](ak70-short-link-commission.md) adds a new
+design-specific release and two independent 110 g task rollouts. Preserve
+the original encoder's withheld outcome and the new task traces separately.

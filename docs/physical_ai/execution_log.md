@@ -24721,3 +24721,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Shorter forearm](ak70-encoder-shorter-link.md) changes length by −20 mm and mass by −46.494 g. All four static IK seeds pass at 110 g. The selected endpoint needs 3.603094 N·m. Candidate commissioning and dynamics remain unassessed.
 - [Local diffuse sampling](workcell-label-roll-texture-motion.md#local-obj-diffuse-pixel-control) finds 530 changed valid spool samples and four invalid faces before repair. Corrected samples match the source. The tag's two faces also recover.
 - Three focused tests pass and reports replay byte-identically. Official guides reviewed; organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Shorter-link commissioning and tag raster
+
+- [Shorter-link commissioning](ak70-short-link-commission.md) releases the 125.462 mm AK70 at 110 g. Both tasks pass nine gates. Encoder peaks at 3.610254 N·m with 0.231 mm final error; drain peaks at 3.209970 N·m with 0.724 mm error. Trace hashes and release handoffs verified.
+- [Local tag raster](workcell-label-roll-texture-motion.md#local-tag-plane-raster-control) recovers all 25,600 source pixels after index repair. The original has no valid tag UV coverage. This is a local orthographic control.
+- Five focused tests pass. Official guides reviewed; organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

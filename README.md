@@ -3784,3 +3784,7 @@ dynamic result is inferred.
 [A 20 mm forearm reduction](docs/physical_ai/ak70-encoder-shorter-link.md)
 makes all four tested loaded encoder endpoints pass static gates. The
 shorter design still requires commissioning and dynamic validation.
+
+[Independent shorter-link commissioning](docs/physical_ai/ak70-short-link-commission.md)
+passes both simulated 110 g tasks. Encoder peak demand is 3.610254 N·m
+and final error is 0.231 mm. Physical validation remains open.
