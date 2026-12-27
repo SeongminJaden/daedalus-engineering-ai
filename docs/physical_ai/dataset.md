@@ -3701,3 +3701,5 @@ commissioning of the changed sections remains unassessed.
 [Micrometer center admission](micrometer-center-entry.md) verifies the commissioned center but finds no matching dynamic prefix. At least three new rollouts are needed if all gates pass; center performance remains unknown.
 
 [Frame-tagged demonstration transfer](frame-demo-transfer.md) checks coordinate conversion on 18 withheld synthetic lessons. The radial adapter issues 18 commands and the hull gate abstains on all 18. Physical performance remains unassessed.
+
+[Frame-tagged dowel screen](frame-dowel-screen.md) evaluates two morphologies on reused targets. Both policies select the short arm under the modeled mass cap. Motion and contact remain unassessed.

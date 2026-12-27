@@ -12,3 +12,12 @@ python -m scripts.screen_beta_bushing_axis_tilt --web RECEIPT.json RETURNED.glb
 python -m scripts.screen_beta_bushing_axis_tilt --app BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of YYYY-MM-DDTHH:MM:SS+09:00
 python -m pytest -q tests/test_screen_beta_bushing_axis_tilt.py
 ```
+
+## Local clearance finding
+
+The [draft helper](../../scripts/draft_beta_tilt_finding.py) reruns the receipt-bound review and selects one pose where the source has positive clearance and the return has negative clearance beyond an explicit local margin. It produces no draft for an unbound APP result or when no pose supports the finding. The margin is an analyst screen, not an official tolerance. Verify provenance and reproduction before submitting anything manually.
+
+```sh
+python -m scripts.draft_beta_tilt_finding --web RECEIPT.json RETURNED.glb --margin-um 1
+python -m scripts.draft_beta_tilt_finding --app BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of 2026-12-27T00:00:00Z --margin-um 1
+```

@@ -2085,3 +2085,5 @@ commissioning of the changed sections remains unassessed.
 [Micrometer wall pair](micrometer-wall-pair.md) adds a 3.59 mm endpoint rollout at 72 ticks. Both sampled walls pass 92 kPa; the lower wall fails 91.5 kPa. The center remains unknown.
 
 [Micrometer center admission](micrometer-center-entry.md) verifies the commissioned center but finds no matching dynamic prefix. At least three new rollouts are needed if all gates pass; center performance remains unknown.
+
+[Frame-tagged dowel screen](frame-dowel-screen.md) evaluates two morphologies on reused targets. Both policies select the short arm under the modeled mass cap. Motion and contact remain unassessed.

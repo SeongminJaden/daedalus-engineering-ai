@@ -3604,3 +3604,5 @@ intervals do not bound the changed-plant simulations.
 [Micrometer center admission](docs/physical_ai/micrometer-center-entry.md) verifies the center commissioning state and identifies two missing dynamic prefix legs. Center performance remains unknown.
 
 [Frame-tagged demonstration transfer](docs/physical_ai/frame-demo-transfer.md) checks coordinate conversion on 18 withheld synthetic lessons. The radial adapter issues 18 commands and the hull gate abstains on all 18. Physical performance remains unassessed.
+
+[Frame-tagged dowel screen](docs/physical_ai/frame-dowel-screen.md) evaluates two morphologies on reused targets. Both policies select the short arm under the modeled mass cap. Motion and contact remain unassessed.

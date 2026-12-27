@@ -24316,3 +24316,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Frame transfer](frame-demo-transfer.md) fits 12 synthetic lessons and scores 18 withheld lessons in a different declared fixture frame. Radial coverage is 18/18 and hull coverage 0/18. The frame-blind control differs by up to 122.474 mm. Physical execution remains unassessed.
 - [Normal finding drafts](beta-normal-hierarchy-inputs.md#manual-finding-preparation) require a bound local review and a declared screening threshold. Synthetic controls only.
 - Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Frame-tagged design screen and tilt findings
+
+- [Dowel design screen](frame-dowel-screen.md) evaluates two morphologies and two frozen policies. Both select the short arm on reused static targets. Four distinct endpoint assessments support eight decisions. No motion or contact result.
+- [Tilt finding helper](beta-bushing-axis-tilt.md#local-clearance-finding) prepares a single local draft for a margin-qualified sign loss. Synthetic controls only.
+- Both guides reviewed. WEB sign-in required, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

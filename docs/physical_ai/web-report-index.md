@@ -2477,3 +2477,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Normal hierarchy return review](beta-normal-hierarchy-inputs.md#source-relative-return-review) checks source-bound sampled normal angles. Identity and altered controls are synthetic. No service return was evaluated.
 
 [Manual normal finding preparation](beta-normal-hierarchy-inputs.md#manual-finding-preparation) uses receipt-bound local measurements and an explicit screening threshold. No service result was evaluated or submitted.
+
+[Local tilt finding](beta-bushing-axis-tilt.md#local-clearance-finding) selects one margin-qualified clearance-sign witness from a bound review. Synthetic controls only. No service finding was submitted.
