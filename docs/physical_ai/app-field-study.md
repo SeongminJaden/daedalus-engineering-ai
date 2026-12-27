@@ -2928,3 +2928,8 @@ local control only. APP access and output remain unverified.
 The [local screen profile](web-label-roll-rotation.md#local-screen-resource-profile)
 records CPU process cost for source analysis. It provides no GPU memory,
 cloud billing or APP runtime measurement.
+
+The authenticated desktop download page still states that host approval is
+required. Its specification table lists 32 GB VRAM while another section
+lists 16 GB. Account approval and a cloud host remain unverified. No
+installer, cloud resource or APP run was started.

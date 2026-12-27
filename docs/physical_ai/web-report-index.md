@@ -2626,3 +2626,17 @@ selected camera. Hidden pairs remain unassessed.
 [Local screen profile](web-label-roll-rotation.md#local-screen-resource-profile)
 records CPU timing and process peak RSS for the source screens. No service
 runtime was measured.
+
+## Authenticated free conversion check — 28 December 2026
+
+After sign-in, the existing `complex-workcell-001` asset was selected in
+Converter → OBJ. The button explicitly showed Free. After one Run, the UI
+showed “Something went wrong.” No converted output or new job appeared.
+The visible credit balance and 26-job count were unchanged. Drafts #771,
+#731 and #646 remained drafts. No optimization was started.
+
+The local reference is `complex-workcell-001.glb`, SHA-256
+`7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b`.
+The UI matched the name and rounded size, without exposing a server hash.
+The symptom resembles the existing converter/preview failure. The current
+screen provided no diagnostic cause, so no duplicate issue was filed.

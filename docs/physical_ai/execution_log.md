@@ -24757,3 +24757,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Tolerance dataset](ak70-tolerance-dataset.md) exports six unique task episodes, three commissioning records and four reused decisions. The strict reader keeps the cohort in one retrospective evaluation group and rejects altered provenance or split leakage.
 - [Local screen profile](web-label-roll-rotation.md#local-screen-resource-profile) records CPU stage times and process peak RSS. The report hashes match the archived camera screens. No GPU or service runtime was measured.
 - Eleven focused tests pass. Official guides reviewed and organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Authenticated WEB free conversion check
+
+- Login restored. The live history contains 26 jobs, including drafts #771, #731 and #646. The preflight for #771 displayed no numerical quote, so no paid optimization was started.
+- One explicitly Free OBJ conversion of the existing complex-workcell-001 asset ended on “Something went wrong.” No output or new job appeared and the balance was unchanged. The cause was not exposed. The [WEB evidence index](web-report-index.md#authenticated-free-conversion-check--28-december-2026) links the local source identity. No duplicate issue was filed.
+- The APP download page requires host approval. Its VRAM figures differ across sections. No APP install or cloud action was taken. Organizer mail search returned no new match.
