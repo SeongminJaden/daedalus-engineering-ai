@@ -24293,3 +24293,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Episode panel](continuation-episode-panel.md) joins four executed development continuations, one excluded locator and seven unobserved cells. Time and torque objectives select 72 and 80 ticks respectively. Transfer remains unknown.
 - [Surface normals](beta-surface-normals.md) compare synthetic affine controls on the WEB bushing and APP tube. No service result was evaluated.
 - Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Evidence bounds and scaled-parent inputs
+
+- [Continuation bounds](continuation-evidence-bounds.md) show no additional dynamics can qualify the fixed two-fixture registration. The shared history witness blocks all six options; physical locator outcomes remain unknown.
+- [Scaled-parent GLB inputs](beta-normal-hierarchy-inputs.md) generate and independently import separate WEB and APP synthetic candidates with explicit normals. Neither was uploaded.
+- Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No debit, cloud action or APP run occurred.

@@ -3596,3 +3596,5 @@ intervals do not bound the changed-plant simulations.
 [Locator-fork admission](docs/physical_ai/locator-fork-transfer.md) retains an excluded synthetic target before policy inference. Transfer performance remains unknown.
 
 [Continuation episode panel](docs/physical_ai/continuation-episode-panel.md) compares time and torque objectives while retaining excluded and unobserved transfer cells.
+
+[Continuation evidence bounds](docs/physical_ai/continuation-evidence-bounds.md) screens fixed-prefix and historical exclusions without inventing missing physical outcomes.

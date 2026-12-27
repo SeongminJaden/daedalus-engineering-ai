@@ -1,0 +1,31 @@
+{
+  "schema": "daedalus.beta_normal_hierarchy_inputs.v1",
+  "tracks": {
+    "web": {
+      "track": "web",
+      "source_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+      "glb_sha256": "04b18506745530b41972f33bf51a9f70387bc62666e35c7c45d31c46fd467e4d",
+      "bytes": 3419020,
+      "target": "bushing-0-0",
+      "vertices": 6144,
+      "triangles": 12288,
+      "normal_sha256": "eeb43b4d17d5361fb26cffc4f7e32318211d5fe9b3cad2d0f8325add99cb12da",
+      "max_world_transform_error_m": 3.0285708444981457e-16,
+      "submission_authorized": false,
+      "service_result_verified": false
+    },
+    "app": {
+      "track": "app",
+      "source_sha256": "cc2b19bed386d39b7f28a2fff6a62067b842ff98564fb80e620a0a671abf095b",
+      "glb_sha256": "8911d58ee0a32fa9a8968edb915764d43c8213e9af77eb2782b1be0455ddfc87",
+      "bytes": 787744,
+      "target": "grating-forearm",
+      "vertices": 16384,
+      "triangles": 32768,
+      "normal_sha256": "d840f5460a6bb03062335cf7972210b18a40fcfae8ed9edb693cf7fe2fd9528c",
+      "max_world_transform_error_m": 5.594315114139762e-17,
+      "submission_authorized": false,
+      "service_result_verified": false
+    }
+  }
+}

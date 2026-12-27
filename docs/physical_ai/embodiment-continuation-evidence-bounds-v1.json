@@ -1,0 +1,126 @@
+{
+  "assumptions": {
+    "caps": {
+      "micrometer_deadline_s": 6.5,
+      "stress_pa": 91500.0,
+      "torque_nm": 3.58
+    },
+    "fixed_goal_m": [
+      0.405,
+      0.248,
+      0.137
+    ],
+    "prefix_legs": [
+      "lattice",
+      "high"
+    ],
+    "unchanged_history_sha256": "9bc2a5f632d5915854565099e58020ca5f32a4ee5a9c96cf9612c0c8a30fee32"
+  },
+  "candidates": [
+    {
+      "additional_dynamics_could_change_two_fixture_eligibility": false,
+      "locator_physical_pass": null,
+      "locator_record": "unobserved",
+      "micrometer": "ineligible",
+      "necessary_failures": [
+        "prefix_stress",
+        "observed_route"
+      ],
+      "ticks": 64,
+      "two_fixture": "ineligible",
+      "wall_mm": "3.59"
+    },
+    {
+      "additional_dynamics_could_change_two_fixture_eligibility": false,
+      "locator_physical_pass": null,
+      "locator_record": "unobserved",
+      "micrometer": "ineligible",
+      "necessary_failures": [
+        "prefix_stress"
+      ],
+      "ticks": 72,
+      "two_fixture": "ineligible",
+      "wall_mm": "3.59"
+    },
+    {
+      "additional_dynamics_could_change_two_fixture_eligibility": false,
+      "locator_physical_pass": null,
+      "locator_record": "unobserved",
+      "micrometer": "ineligible",
+      "necessary_failures": [
+        "prefix_stress"
+      ],
+      "ticks": 80,
+      "two_fixture": "ineligible",
+      "wall_mm": "3.59"
+    },
+    {
+      "additional_dynamics_could_change_two_fixture_eligibility": false,
+      "locator_physical_pass": null,
+      "locator_record": "unobserved",
+      "micrometer": "ineligible",
+      "necessary_failures": [
+        "observed_route"
+      ],
+      "ticks": 64,
+      "two_fixture": "ineligible",
+      "wall_mm": "3.61"
+    },
+    {
+      "additional_dynamics_could_change_two_fixture_eligibility": false,
+      "locator_physical_pass": null,
+      "locator_record": "geometry_excluded",
+      "micrometer": "eligible",
+      "necessary_failures": [],
+      "ticks": 72,
+      "two_fixture": "ineligible",
+      "wall_mm": "3.61"
+    },
+    {
+      "additional_dynamics_could_change_two_fixture_eligibility": false,
+      "locator_physical_pass": null,
+      "locator_record": "unobserved",
+      "micrometer": "eligible",
+      "necessary_failures": [],
+      "ticks": 80,
+      "two_fixture": "ineligible",
+      "wall_mm": "3.61"
+    }
+  ],
+  "locator_guard": {
+    "distance_m": 0.01442220510185597,
+    "minimum_m": 0.02,
+    "status": "blocked",
+    "witness": [
+      0.405,
+      0.24,
+      0.125
+    ]
+  },
+  "potentially_decision_changing_dynamics": 0,
+  "prefix_lower_bounds": {
+    "3.59": {
+      "peak_stress_pa": 91782.28781143427,
+      "peak_torque_nm": 3.5641529403420047,
+      "traces": [
+        "a170dbfc015df44fee5895a08d42a563552032c2a3a3247fe7ab11d3492f07bf",
+        "0553ca194ae796c757be3227b3b0cc59662bcef39f301163c89c1db35903b372"
+      ]
+    },
+    "3.61": {
+      "peak_stress_pa": 91420.34296046798,
+      "peak_torque_nm": 3.5681141269874868,
+      "traces": [
+        "7664feba22c77d34e9ff1bb30497686add793b3bf820528d9e706f5138a73817",
+        "9a313c79588e3d31462aef072bb2527296307036b1b6c9cf046f7bdc1f95f420"
+      ]
+    }
+  },
+  "schema": "daedalus.continuation_evidence_bounds.v1",
+  "scope": "Identical registered locator goal, bank and 20 mm historical rule required for all six hypothetical options. Conditional protocol exclusions do not create physical observations. Native reports contain only one attempted locator registration. Time limit concerns the three-mark micrometer route; no locator travel time is inferred.",
+  "sources": {
+    "embodiment-continuation-episode-panel-v1.json": "3e1e68f90f6703668e05d28661ccc4cbeb726b910821d902598045580f475c6e",
+    "embodiment-locator-fork-transfer-v1.json": "453882a33e2dbe03d66f126e08242fbe5bad7821f2ae4027fd59d4f95da0823b",
+    "embodiment-micrometer-chain-choice-v1.json": "500721be351308782da6a2cdfe2869e1c92b3536ef16a9f755e0ebdbad7f4df9"
+  }
+}
