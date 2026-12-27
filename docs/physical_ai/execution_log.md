@@ -24156,3 +24156,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Drive requirements](grating-drive-requirements.md) compare three catalog drives. None removes the registered 3.70 N·m controller cap violation. Four stationary holds admit a signed constant assistance interval starting at 0.016253473 N·m. Installed fit and thermal duty remain unknown.
 - [Bushing support](workcell-bushing-support.md) adds a gravity-only projected COM margin. The 60 mm overhang retains 31.476% area but has a -10 mm margin. These are synthetic controls.
 - Both guides reviewed. WEB session expired, organizer search had no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Counterbalance and accelerating support
+
+- [Counterbalance](grating-counterbalance.md) lowers the peak sampled stationary demand to 3.6628 N·m. The conditional shoulder margin is at least 0.0314 N·m under the stated added-mass bound. Installed fit and dynamics remain unverified.
+- [Bushing acceleration controls](workcell-bushing-support.md#horizontal-acceleration) retain equal contact area while the shifted part's load-line margin changes sign between 4 and 8 m/s². These are quasi-static synthetic controls.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

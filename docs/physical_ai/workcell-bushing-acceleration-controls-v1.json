@@ -1,0 +1,201 @@
+{
+  "schema": "daedalus.workcell_bushing_acceleration_controls.v1",
+  "synthetic": true,
+  "cases": {
+    "stationary": {
+      "schema": "daedalus.workcell_bushing_support.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "nodes": [
+        "bushing-0-0",
+        "bin-0"
+      ],
+      "tolerance_mm": 0.01,
+      "source": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
+        "supported_fraction": 0.9999999999999959,
+        "projected_load_margin_mm": 25.999488438651298,
+        "required_friction_ratio": 0.0
+      },
+      "candidate": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
+        "supported_fraction": 0.9999999999999959,
+        "projected_load_margin_mm": 25.999488438651298,
+        "required_friction_ratio": 0.0
+      },
+      "supported_fraction_change": 0.0,
+      "service_provenance_verified": false,
+      "scope": "Horizontal downward bottom faces clipped to a static box top. Signed COM margin uses the convex hull of contact footprints under gravity. No contact pressure, fastening, friction or dynamic stability is established.",
+      "horizontal_accel_xz_m_s2": [
+        0.0,
+        0.0
+      ],
+      "gravity_m_s2": 9.80665,
+      "load_model": "Quasi-static accelerating support frame, +Y up, uniform density. The effective load line intersects the support plane. Friction and transient response are unverified."
+    },
+    "accelerating": {
+      "schema": "daedalus.workcell_bushing_support.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "nodes": [
+        "bushing-0-0",
+        "bin-0"
+      ],
+      "tolerance_mm": 0.01,
+      "source": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
+        "supported_fraction": 0.9999999999999959,
+        "projected_load_margin_mm": 18.98227340541511,
+        "required_friction_ratio": 0.4078864851911713
+      },
+      "candidate": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
+        "supported_fraction": 0.9999999999999959,
+        "projected_load_margin_mm": 18.98227340541511,
+        "required_friction_ratio": 0.4078864851911713
+      },
+      "supported_fraction_change": 0.0,
+      "service_provenance_verified": false,
+      "scope": "Horizontal downward bottom faces clipped to a static box top. Signed COM margin uses the convex hull of contact footprints under gravity. No contact pressure, fastening, friction or dynamic stability is established.",
+      "horizontal_accel_xz_m_s2": [
+        4.0,
+        0.0
+      ],
+      "gravity_m_s2": 9.80665,
+      "load_model": "Quasi-static accelerating support frame, +Y up, uniform density. The effective load line intersects the support plane. Friction and transient response are unverified."
+    },
+    "decelerating": {
+      "schema": "daedalus.workcell_bushing_support.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "nodes": [
+        "bushing-0-0",
+        "bin-0"
+      ],
+      "tolerance_mm": 0.01,
+      "source": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
+        "supported_fraction": 0.9999999999999959,
+        "projected_load_margin_mm": 18.98227456141884,
+        "required_friction_ratio": 0.4078864851911713
+      },
+      "candidate": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
+        "supported_fraction": 0.9999999999999959,
+        "projected_load_margin_mm": 18.98227456141884,
+        "required_friction_ratio": 0.4078864851911713
+      },
+      "supported_fraction_change": 0.0,
+      "service_provenance_verified": false,
+      "scope": "Horizontal downward bottom faces clipped to a static box top. Signed COM margin uses the convex hull of contact footprints under gravity. No contact pressure, fastening, friction or dynamic stability is established.",
+      "horizontal_accel_xz_m_s2": [
+        -4.0,
+        0.0
+      ],
+      "gravity_m_s2": 9.80665,
+      "load_model": "Quasi-static accelerating support frame, +Y up, uniform density. The effective load line intersects the support plane. Friction and transient response are unverified."
+    },
+    "edge_accelerating": {
+      "schema": "daedalus.workcell_bushing_support.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+      "nodes": [
+        "bushing-0-0",
+        "bin-0"
+      ],
+      "tolerance_mm": 0.01,
+      "source": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
+        "supported_fraction": 0.9999999999999959,
+        "projected_load_margin_mm": 18.98227340541511,
+        "required_friction_ratio": 0.4078864851911713
+      },
+      "candidate": {
+        "signed_gap_mm": 0.0,
+        "state": "partial_seat",
+        "bottom_area_mm2": 1743.5402197663627,
+        "footprint_overlap_mm2": 1194.747220319859,
+        "projected_com_support_margin_mm": 9.99999889593188,
+        "supported_fraction": 0.6852421336629431,
+        "projected_load_margin_mm": 2.982630227961712,
+        "required_friction_ratio": 0.4078864851911713
+      },
+      "supported_fraction_change": -0.3147578663370528,
+      "service_provenance_verified": false,
+      "scope": "Horizontal downward bottom faces clipped to a static box top. Signed COM margin uses the convex hull of contact footprints under gravity. No contact pressure, fastening, friction or dynamic stability is established.",
+      "horizontal_accel_xz_m_s2": [
+        4.0,
+        0.0
+      ],
+      "gravity_m_s2": 9.80665,
+      "load_model": "Quasi-static accelerating support frame, +Y up, uniform density. The effective load line intersects the support plane. Friction and transient response are unverified."
+    },
+    "edge_high_acceleration": {
+      "schema": "daedalus.workcell_bushing_support.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+      "nodes": [
+        "bushing-0-0",
+        "bin-0"
+      ],
+      "tolerance_mm": 0.01,
+      "source": {
+        "signed_gap_mm": 0.0,
+        "state": "seated",
+        "bottom_area_mm2": 1743.5402197663625,
+        "footprint_overlap_mm2": 1743.5402197663552,
+        "projected_com_support_margin_mm": 25.999488438651298,
+        "supported_fraction": 0.9999999999999959,
+        "projected_load_margin_mm": 11.965036568040537,
+        "required_friction_ratio": 0.8157729703823426
+      },
+      "candidate": {
+        "signed_gap_mm": 0.0,
+        "state": "partial_seat",
+        "bottom_area_mm2": 1743.5402197663627,
+        "footprint_overlap_mm2": 1194.747220319859,
+        "projected_com_support_margin_mm": 9.99999889593188,
+        "supported_fraction": 0.6852421336629431,
+        "projected_load_margin_mm": -4.034738440008456,
+        "required_friction_ratio": 0.8157729703823426
+      },
+      "supported_fraction_change": -0.3147578663370528,
+      "service_provenance_verified": false,
+      "scope": "Horizontal downward bottom faces clipped to a static box top. Signed COM margin uses the convex hull of contact footprints under gravity. No contact pressure, fastening, friction or dynamic stability is established.",
+      "horizontal_accel_xz_m_s2": [
+        8.0,
+        0.0
+      ],
+      "gravity_m_s2": 9.80665,
+      "load_model": "Quasi-static accelerating support frame, +Y up, uniform density. The effective load line intersects the support plane. Friction and transient response are unverified."
+    }
+  }
+}

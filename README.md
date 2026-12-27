@@ -3552,3 +3552,5 @@ intervals do not bound the changed-plant simulations.
 [Grating section redesign](docs/physical_ai/grating-deep-section.md) meets the sampled stress cap with a deeper section but exceeds the holding-torque cap.
 
 [Shoulder drive requirements](docs/physical_ai/grating-drive-requirements.md) compares catalog mass and torque with the unchanged controller cap. A signed assistance interval is derived for four stationary holds.
+
+[Shoulder counterbalance](docs/physical_ai/grating-counterbalance.md) models one spring across four stationary holds. The torque screen passes conditionally; installed and dynamic qualification remain open.

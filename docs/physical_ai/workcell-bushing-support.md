@@ -30,3 +30,23 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_work
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_complex_workcell_return complex-workcell-002.glb PRIVATE_RETURN.glb --support
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_screen_workcell_bushing_support.py
 ```
+
+## Horizontal acceleration
+
+The optional `--accel-xz AX AZ` screen uses a quasi-static accelerating support
+frame with +Y up. The effective load line intersects the support plane at
+the projected COM minus horizontal acceleration times COM height divided by
+9.80665 m/s². The signed margin is measured against the contact hull.
+The required friction ratio assumes friction alone resists horizontal load.
+Actual friction, fastening, and transient response remain unverified.
+
+The [synthetic acceleration controls](workcell-bushing-acceleration-controls-v1.json)
+show that the 40 mm shifted bushing retains the same overlap at 4 and 8 m/s²,
+while the load-line margin changes from about +2.98 mm to -4.03 mm.
+A negative margin indicates a potential tipping condition under this model.
+No WEB or APP return was evaluated.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_bushing_support --acceleration-controls
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_bushing_support PRIVATE_RETURN.glb --accel-xz 4 0
+```

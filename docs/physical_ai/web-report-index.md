@@ -2435,3 +2435,5 @@ The [volume screen](beta-volume-report-screen.md#numeric-display-check) now chec
 [Bushing support controls](workcell-bushing-support.md) distinguish seated, floating, penetrating and partially supported synthetic geometry. No service result was evaluated.
 
 The [bushing support screen](workcell-bushing-support.md) also measures signed projected COM margin. A synthetic overhang retains contact area while placing the COM outside the support hull. No service return was evaluated.
+
+The [bushing acceleration controls](workcell-bushing-support.md#horizontal-acceleration) distinguish contact area from a quasi-static load-line margin. No service return was evaluated.

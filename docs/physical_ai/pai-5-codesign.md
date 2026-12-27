@@ -2035,3 +2035,5 @@ commissioning of the changed sections remains unassessed.
 [Grating section redesign](grating-deep-section.md) meets the sampled stress cap with a deeper section but exceeds the holding-torque cap.
 
 [Shoulder drive requirements](grating-drive-requirements.md) compares catalog mass and torque with the unchanged controller cap. A signed assistance interval is derived for four stationary holds.
+
+[Shoulder counterbalance](grating-counterbalance.md) models one spring across four stationary holds. The torque screen passes conditionally; installed and dynamic qualification remain open.

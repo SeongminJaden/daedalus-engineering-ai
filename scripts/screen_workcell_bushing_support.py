@@ -56,10 +56,20 @@ def clipped_area(triangle, lo, hi):
                      - np.dot(p[:, 1], np.roll(p[:, 0], -1)))/2)
 
 
-def inspect(blob, tolerance_mm):
+def acceleration_vector(value):
+    if value is None:
+        return None
+    a = np.asarray(value, dtype=float)
+    if a.shape != (2,) or not np.isfinite(a).all():
+        raise ValueError("Expected finite horizontal acceleration in XZ")
+    return a
+
+
+def inspect(blob, tolerance_mm, accel_xz=None):
     if (type(tolerance_mm) not in (int, float) or not np.isfinite(tolerance_mm)
             or tolerance_mm < 0 or len(blob) > 256*1024*1024):
         raise ValueError("Invalid tolerance or GLB size")
+    accel = acceleration_vector(accel_xz)
     doc, _ = parse(blob)
     if doc.get("animations"):
         raise ValueError("Static support screen does not evaluate animation")
@@ -99,7 +109,7 @@ def inspect(blob, tolerance_mm):
     else:
         state = ("unsupported" if overlap <= 1e-15 else
                  "partial_seat" if overlap < area*(1-1e-8) else "seated")
-    margin = None
+    margin = load_margin = None
     if abs(gap) <= tolerance_mm and overlap > 1e-15:
         if closed_part.volume <= 0:
             raise ValueError("Bushing signed volume unresolved")
@@ -107,16 +117,27 @@ def inspect(blob, tolerance_mm):
         hull = ConvexHull(np.unique(points, axis=0))
         center = closed_part.center_mass[[0, 2]]
         margin = float(-np.max(hull.equations[:, :2] @ center + hull.equations[:, 2])*1000)
-    return dict(signed_gap_mm=gap, state=state, bottom_area_mm2=area*1e6,
+        if accel is not None:
+            height = closed_part.center_mass[1] - hi[1]
+            if height <= 0:
+                raise ValueError("Center of mass must be above the support plane")
+            intersection = center - accel * height / 9.80665
+            load_margin = float(-np.max(hull.equations[:, :2] @ intersection + hull.equations[:, 2])*1000)
+    result = dict(signed_gap_mm=gap, state=state, bottom_area_mm2=area*1e6,
                 footprint_overlap_mm2=overlap*1e6,
                 projected_com_support_margin_mm=margin,
                 supported_fraction=min(1., overlap/area) if abs(gap) <= tolerance_mm else 0.)
+    if accel is not None:
+        result["projected_load_margin_mm"] = load_margin
+        result["required_friction_ratio"] = float(np.linalg.norm(accel)/9.80665) if load_margin is not None else None
+    return result
 
 
-def compare(candidate, tolerance_mm=.01):
+def compare(candidate, tolerance_mm=.01, accel_xz=None):
     source = source_bytes(SOURCE)
-    a, b = inspect(source, tolerance_mm), inspect(candidate, tolerance_mm)
-    return dict(schema="daedalus.workcell_bushing_support.v1",
+    accel = acceleration_vector(accel_xz)
+    a, b = inspect(source, tolerance_mm, accel), inspect(candidate, tolerance_mm, accel)
+    result = dict(schema="daedalus.workcell_bushing_support.v1",
                 source_sha256=hashlib.sha256(source).hexdigest(),
                 candidate_sha256=hashlib.sha256(candidate).hexdigest(),
                 nodes=[BUSHING, SUPPORT], tolerance_mm=tolerance_mm, source=a, candidate=b,
@@ -125,6 +146,13 @@ def compare(candidate, tolerance_mm=.01):
                 scope="Horizontal downward bottom faces clipped to a static box top. "
                       "Signed COM margin uses the convex hull of contact footprints under gravity. "
                       "No contact pressure, fastening, friction or dynamic stability is established.")
+    if accel is not None:
+        result["horizontal_accel_xz_m_s2"] = accel.tolist()
+        result["gravity_m_s2"] = 9.80665
+        result["load_model"] = ("Quasi-static accelerating support frame, +Y up, uniform density. "
+                                "The effective load line intersects the support plane. "
+                                "Friction and transient response are unverified.")
+    return result
 
 
 def shifted(delta):
@@ -144,11 +172,29 @@ def controls():
                     ("overhang", shifted([-.06, 0, 0])))})
 
 
+def acceleration_controls():
+    return dict(schema="daedalus.workcell_bushing_acceleration_controls.v1", synthetic=True,
+                cases={name: compare(blob, accel_xz=accel) for name, blob, accel in (
+                    ("stationary", source_bytes(SOURCE), [0, 0]),
+                    ("accelerating", source_bytes(SOURCE), [4, 0]),
+                    ("decelerating", source_bytes(SOURCE), [-4, 0]),
+                    ("edge_accelerating", shifted([-.04, 0, 0]), [4, 0]),
+                    ("edge_high_acceleration", shifted([-.04, 0, 0]), [8, 0]))})
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("candidate", type=Path, nargs="?")
+    p.add_argument("--accel-xz", type=float, nargs=2, metavar=("AX", "AZ"))
+    p.add_argument("--acceleration-controls", action="store_true")
     args = p.parse_args()
+    if args.acceleration_controls and (args.candidate or args.accel_xz is not None):
+        p.error("Acceleration controls cannot be combined with a candidate or acceleration")
+    if args.accel_xz is not None and not args.candidate:
+        p.error("--accel-xz requires a candidate")
     if args.candidate and args.candidate.stat().st_size > 256*1024*1024:
         p.error("Candidate exceeds local size limit")
-    print(json.dumps(compare(args.candidate.read_bytes()) if args.candidate else controls(),
+    output = (acceleration_controls() if args.acceleration_controls else
+              compare(args.candidate.read_bytes(), accel_xz=args.accel_xz) if args.candidate else controls())
+    print(json.dumps(output,
                      indent=2, allow_nan=False))
