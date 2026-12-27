@@ -3602,3 +3602,5 @@ intervals do not bound the changed-plant simulations.
 [Micrometer wall pair](docs/physical_ai/micrometer-wall-pair.md) adds a 3.59 mm endpoint rollout at 72 ticks. Both sampled walls pass 92 kPa; the lower wall fails 91.5 kPa. The center remains unknown.
 
 [Micrometer center admission](docs/physical_ai/micrometer-center-entry.md) verifies the center commissioning state and identifies two missing dynamic prefix legs. Center performance remains unknown.
+
+[Frame-tagged demonstration transfer](docs/physical_ai/frame-demo-transfer.md) checks coordinate conversion on 18 withheld synthetic lessons. The radial adapter issues 18 commands and the hull gate abstains on all 18. Physical performance remains unassessed.

@@ -27,3 +27,12 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.review_beta_normal_hierarchy --app BUND
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_beta_normal_hierarchy.py
 ```
 These commands review locally supplied files only. No service result or cloud execution is verified by the controls.
+
+## Manual finding preparation
+
+The [local draft helper](../../scripts/draft_beta_normal_finding.py) rechecks a declared receipt and the returned GLB before preparing a manual finding. It requires complete sampled coverage and an explicit analyst-selected angular threshold. It produces no draft for identity controls, incomplete coverage or unbound APP evidence. The threshold is not a GRENETA specification. The helper does not authenticate service receipts or submit a report. Review the build, steps, screenshots and any private identifiers before manual submission.
+
+```sh
+python -m scripts.draft_beta_normal_finding --web RECEIPT.json RETURN.glb --threshold-deg 1
+python -m scripts.draft_beta_normal_finding --app BUNDLE.json RECEIPT.json CLOUD.json RETURN.glb --plan-as-of 2026-12-27T00:00:00Z --threshold-deg 1
+```

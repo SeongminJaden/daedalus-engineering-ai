@@ -2475,3 +2475,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Scaled-parent GLB inputs](beta-normal-hierarchy-inputs.md) provide explicit target normals and verified local transform identities. No service output was evaluated.
 
 [Normal hierarchy return review](beta-normal-hierarchy-inputs.md#source-relative-return-review) checks source-bound sampled normal angles. Identity and altered controls are synthetic. No service return was evaluated.
+
+[Manual normal finding preparation](beta-normal-hierarchy-inputs.md#manual-finding-preparation) uses receipt-bound local measurements and an explicit screening threshold. No service result was evaluated or submitted.
