@@ -1,0 +1,75 @@
+{
+  "schema": "daedalus.app_label_roll_texture_preflight.v1",
+  "plain": {
+    "sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+    "glb_bytes": 3461588,
+    "limits": {
+      "triangles": 505338,
+      "texture_pixels": 25600,
+      "image_dimensions": [
+        [
+          160,
+          160
+        ]
+      ],
+      "texture_count": 1,
+      "scene_nodes": 153,
+      "below_reference_limits": true
+    },
+    "payload": {
+      "unique_meshes": 153,
+      "unique_accessors": 173,
+      "packed_accessor_bytes": 3382032,
+      "rgba8_full_mip_bytes": 136520,
+      "hypothetical_payload_bytes": 3518552
+    },
+    "animation": {
+      "unique_animation_accessors": 4,
+      "additional_accessor_bytes": 360
+    }
+  },
+  "textured": {
+    "sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "glb_bytes": 3831904,
+    "limits": {
+      "triangles": 505338,
+      "texture_pixels": 58368,
+      "image_dimensions": [
+        [
+          160,
+          160
+        ],
+        [
+          256,
+          128
+        ]
+      ],
+      "texture_count": 2,
+      "scene_nodes": 153,
+      "below_reference_limits": true
+    },
+    "payload": {
+      "unique_meshes": 153,
+      "unique_accessors": 174,
+      "packed_accessor_bytes": 3658512,
+      "rgba8_full_mip_bytes": 311284,
+      "hypothetical_payload_bytes": 3969796
+    },
+    "animation": {
+      "unique_animation_accessors": 4,
+      "additional_accessor_bytes": 360
+    }
+  },
+  "delta": {
+    "glb_bytes": 370316,
+    "packed_accessor_bytes": 276480,
+    "rgba8_full_mip_bytes": 174764,
+    "hypothetical_payload_bytes": 451244
+  },
+  "spool_triangles_identical": true,
+  "animation_declarations_identical": true,
+  "host_approval_verified": false,
+  "device_eligibility_verified": false,
+  "billing_verified": false,
+  "scope": "Logical packed mesh accessors and hypothetical RGBA8 full texture mip chains. Animation accessors are separate. Driver allocations, runtime VRAM, application overhead and cloud costs are unmeasured. No APP run or provisioning."
+}

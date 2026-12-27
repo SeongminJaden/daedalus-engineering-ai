@@ -24534,3 +24534,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Noisy axis calibration](axis-scale-noise.md) compares six variants on 72 paired observations. Regression mean error is 3.493 mm frozen, 1.543 mm clean-calibrated and 1.532 mm noise-trained. One training draw cannot establish an advantage.
 - [Texture cue visibility](workcell-label-roll-texture-motion.md#source-cue-visibility-during-motion) finds three visible source cues along the slot at 1 s, with none in the other views. This is a geometric screen.
 - Five focused tests pass and both reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Paired route dataset and APP payload comparison
+
+- [Paired route dataset](route-policy-dataset.md) exports four design-policy candidates and eight marks in one retrospective development group. Two unique radial executions are observed; six dynamic labels remain null.
+- [APP input preflight](workcell-label-roll-texture-motion.md#app-input-payload-comparison) measures a 451,244-byte hypothetical packed payload increase for the textured source. Runtime VRAM and cloud costs are unverified.
+- Five focused tests pass and both reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

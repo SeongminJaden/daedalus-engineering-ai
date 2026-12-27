@@ -3686,3 +3686,5 @@ intervals do not bound the changed-plant simulations.
 [Axis-scale policy adaptation](docs/physical_ai/axis-scale-policy-adaptation.md) measures training-only calibration under synthetic sensor scaling. No dynamic or hardware outcome is assessed.
 
 [Noisy axis calibration](docs/physical_ai/axis-scale-noise.md) compares paired frozen and calibrated commands across four evaluation noise draws. One training draw does not establish a training advantage.
+
+[Paired route dataset](docs/physical_ai/route-policy-dataset.md) exports four design-policy candidates with censored dynamic labels and a shared development group.

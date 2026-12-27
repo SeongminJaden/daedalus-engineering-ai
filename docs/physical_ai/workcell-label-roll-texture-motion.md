@@ -26,3 +26,14 @@ These are geometric visibility counts for this source and fixed cameras. The sou
 python -m scripts.screen_label_roll_texture_visibility
 python -m pytest -q tests/test_screen_label_roll_texture_visibility.py
 ```
+
+## APP input payload comparison
+
+The [local preflight](app-label-roll-texture-preflight-v1.json) compares the plain and textured motion sources. The 505,338 triangles, spool triangle positions and animation declarations match. The textured GLB is 370,316 bytes larger. Its logical packed accessor payload grows by 276,480 bytes and its hypothetical RGBA8 mip payload by 174,764 bytes.
+
+The combined 451,244-byte payload difference excludes runtime allocation, application overhead and animation storage. Both inputs have 360 additional animation accessor bytes. These figures do not establish GPU memory use, cloud cost or APP eligibility.
+
+```sh
+python -m scripts.preflight_app_label_roll_texture
+python -m pytest -q tests/test_preflight_app_label_roll_texture.py
+```
