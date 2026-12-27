@@ -2828,3 +2828,5 @@ The [Microsoft application walkthrough](https://learn.microsoft.com/en-us/startu
 [Nebius Builder](https://dev.nebius.com/builders) still advertises USD 25 AI Cloud credit for experimentation. Its [compute grants](https://dev.nebius.com/builders-compute-grants) target open projects and builders across Europe. The [startup credit program](https://nebius.com/startups) requires approved venture funding. The small advertised credit remains conditional on actual redemption and eligible GPU usage. The [academic research grant](https://nebius.com/nebius-research-grants) has separate institutional eligibility.
 
 No application, credit redemption, billing change or resource launch was performed. The provider shortlist remains conditional on GRENETA host approval and a verified, time-limited full-cost quote.
+
+[Local textured candidate packet](workcell-label-roll-texture-motion.md#local-candidate-packet) contains the verified source and manifest. No service upload or run has occurred.

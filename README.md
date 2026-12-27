@@ -3698,3 +3698,5 @@ intervals do not bound the changed-plant simulations.
 [Encoder motion commissioning](docs/physical_ai/encoder-empty-commission.md) carries an achieved zero-payload release into the frozen radial task. Loaded motion remains unassessed.
 
 [Encoder section selection](docs/physical_ai/encoder-section-pair.md) finds one stationary 100 g candidate among six. Its loaded motion remains unverified.
+
+[Loaded encoder commissioning](docs/physical_ai/encoder-deep-commission.md) exposes a 0.006570 N·m dynamic torque-budget excess after stationary qualification.

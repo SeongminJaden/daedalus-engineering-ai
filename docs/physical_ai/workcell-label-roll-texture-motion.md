@@ -70,3 +70,16 @@ The visibility report records each lost probe identity and separates appearance 
 python -m scripts.draft_web_label_roll_texture_issue /path/to/receipt.json /path/to/returned.glb
 python -m pytest -q tests/test_web_label_roll_texture_issue.py
 ```
+
+## Local candidate packet
+
+The 006 packet has been generated locally with one GLB, its manifest and a handoff note. The 3,831,904-byte GLB matches the pinned source digest. The manifest found no match in the archived source index. Live job history, price and balance are unverified. The packet has not been uploaded.
+
+Recreate the file and manifest in a new location using
+
+```sh
+python -m scripts.prepare_label_roll_texture_motion --output /path/to/new/label-roll-texture-motion.glb
+python -m scripts.prepare_label_roll_texture_motion --manifest > /path/to/new/manifest.json
+```
+
+The output command refuses to overwrite an existing file. Before a WEB run, inspect the authenticated job list and quote. APP additionally requires verified host approval, device eligibility and explicit cloud authorization.

@@ -2535,3 +2535,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Paired cue visibility](workcell-label-roll-texture-motion.md#paired-cue-visibility) compares registered cue identities as well as visible counts. Synthetic controls only.
 
 [Texture cue-loss attribution](workcell-label-roll-texture-motion.md#cue-loss-attribution-and-local-issue-drafts) distinguishes appearance and visibility losses. The WEB helper prepares local drafts only. No service issue was filed.
+
+[Local textured candidate packet](workcell-label-roll-texture-motion.md#local-candidate-packet) contains the verified source and manifest. No service upload or run has occurred.

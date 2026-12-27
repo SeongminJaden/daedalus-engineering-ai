@@ -24570,3 +24570,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Section comparison](encoder-section-pair.md) finds one stationary pass among six candidates. The short 40 × 90 × 3.5 mm section has 0.005008 N·m of target holding margin at 100 g. Loaded commissioning and installation fit remain unverified.
 - Provider terms were rechecked in the [APP study](app-field-study.md#provider-terms-recheck-28-december-2026-kst). No grant, billing coverage or GPU quota was verified.
 - Two focused tests pass and the section report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Loaded encoder commissioning
+
+- [Loaded commissioning](encoder-deep-commission.md) passes both preparation phases, then fails the task torque budget at 3.706570 N·m against 3.700 N·m. Eight other gates pass; no retry was performed.
+- The verified synthetic textured GLB and manifest are ready in the local 006 packet. No upload or service run occurred. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified.
+- Two focused tests pass. The loaded report replays byte-identically. No debit or cloud action occurred.
