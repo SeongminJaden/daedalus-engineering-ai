@@ -2137,3 +2137,5 @@ commissioning of the changed sections remains unassessed.
 [Label-roll payload sensitivity](frame-label-roll-payload.md) records a conditional 150 g failure in torque and stress reserve despite passing tracking. Independent commissioning remains unassessed.
 
 [Loaded label-roll retiming](frame-label-roll-loaded-retime.md) passes the conditional 150 g simulation at 2 s, with the original deadline missed. Independent commissioning remains unassessed.
+
+[Independent loaded release](frame-label-roll-loaded-commission.md) passes the conditional label-roll task comparison from a separately simulated 150 g commissioning state. Hardware remains unassessed.

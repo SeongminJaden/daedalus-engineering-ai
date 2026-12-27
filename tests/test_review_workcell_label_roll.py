@@ -46,9 +46,19 @@ def test_receipts_and_closed_cloud_binding():
     raw = json.dumps(cloud).encode()
     app = receipt(blob, "app")
     app.update(cloud_session_id="a", cloud_run_id=cloud["run_id"], cloud_receipt_sha256=study.sha(raw))
-    result = study.review_app(app, blob, bundle, raw, NOW)
+    result = study.review_app(app, blob, bundle, raw, NOW, axial=True)
     assert result["status"] == "declared_bound" and not result["spending_authorized"]
+    assert result["review"]["axial"]["lost_positive_bound"] is False
     with pytest.raises(ValueError, match="hash"):
         study.review_app(app, blob, bundle, raw + b" ", NOW)
     bundle["hosts"][0]["evidence"]["host_approval"]["verified"] = False
     assert study.review_app(app, blob, bundle, raw, NOW)["review"] is None
+
+
+def test_bound_ridge_control_exposes_midplane_blind_spot():
+    blob = study.control("ridge")
+    result = study.review_web(receipt(blob, "web"), blob, axial=True)["review"]
+    assert result["candidate"]["margin_um"] > 19
+    assert result["lost_positive_bound"] is False
+    assert result["axial"]["candidate"]["radial_surface_margin_um"] < -30
+    assert result["axial"]["lost_positive_bound"] is True

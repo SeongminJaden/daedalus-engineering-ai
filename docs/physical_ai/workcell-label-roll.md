@@ -44,3 +44,14 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.screen_workcell_label_roll_axial --cont
 OPENBLAS_NUM_THREADS=1 python -m scripts.screen_workcell_label_roll_axial --candidate RETURN.glb
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_screen_workcell_label_roll_axial.py
 ```
+
+## Paired axial return review
+
+The existing return reviewer accepts `--axial` for WEB and APP receipts as well as local controls. The [paired GLB controls](workcell-label-roll-axial-paired-controls-v1.json) replace the spool primitive in the pinned scene with a synthetic inward ridge. The ridge retains a +19.149 µm midplane margin but changes the full-height surface margin to −30.856 µm. The identity control remains +19.149 µm. This is a lost positive bound, not proof of contact or a service defect.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.screen_workcell_label_roll_axial --paired-controls
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_workcell_label_roll --control ridge --axial
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_workcell_label_roll --candidate RETURN.glb --web-receipt PRIVATE_WEB.json --axial
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_workcell_label_roll.py
+```

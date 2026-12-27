@@ -1,0 +1,67 @@
+{
+  "schema": "daedalus.label_roll_axial_paired_controls.v1",
+  "source_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+  "cases": {
+    "identity": {
+      "candidate_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+      "midplane_margin_um": 19.14870763831955,
+      "axial": {
+        "source": {
+          "status": "bounded",
+          "shaft_slab_y_m": [
+            0.8199999928474426,
+            0.9399999976158142
+          ],
+          "midplane_margin_um": 19.14870763829353,
+          "radial_surface_margin_um": 19.14870763829353,
+          "limiting_y_m": 0.8450000286102295,
+          "shaft_radius_bound_mm": 9.980054254751067
+        },
+        "candidate": {
+          "status": "bounded",
+          "shaft_slab_y_m": [
+            0.8199999928474426,
+            0.9399999976158142
+          ],
+          "midplane_margin_um": 19.14870763829353,
+          "radial_surface_margin_um": 19.14870763829353,
+          "limiting_y_m": 0.8450000286102295,
+          "shaft_radius_bound_mm": 9.980054254751067
+        },
+        "margin_delta_um": 0.0,
+        "lost_positive_bound": false
+      }
+    },
+    "ridge": {
+      "candidate_sha256": "5bde99f91864f84be1c6a32112c2b4d6c7fc4f8f874eed66a92bb971aa9f22c0",
+      "midplane_margin_um": 19.148707638295264,
+      "axial": {
+        "source": {
+          "status": "bounded",
+          "shaft_slab_y_m": [
+            0.8199999928474426,
+            0.9399999976158142
+          ],
+          "midplane_margin_um": 19.14870763829353,
+          "radial_surface_margin_um": 19.14870763829353,
+          "limiting_y_m": 0.8450000286102295,
+          "shaft_radius_bound_mm": 9.980054254751067
+        },
+        "candidate": {
+          "status": "bounded",
+          "shaft_slab_y_m": [
+            0.8199999928474426,
+            0.9399999976158142
+          ],
+          "midplane_margin_um": 19.148707638272715,
+          "radial_surface_margin_um": -30.856172512677,
+          "limiting_y_m": 0.875,
+          "shaft_radius_bound_mm": 9.980054254751067
+        },
+        "margin_delta_um": -50.00488015097053,
+        "lost_positive_bound": true
+      }
+    }
+  },
+  "service_provenance_verified": false
+}

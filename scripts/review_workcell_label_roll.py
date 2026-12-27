@@ -107,7 +107,7 @@ def camera_compare(source, candidate):
     return dict(views=views, scope="Fixed source lip rays and double-sided triangles. No rendered detection.")
 
 
-def compare(candidate, camera=False):
+def compare(candidate, camera=False, axial=False):
     if len(candidate) > MAX_BYTES:
         raise ValueError("Candidate exceeds local size limit")
     source = build()
@@ -128,6 +128,16 @@ def compare(candidate, camera=False):
                       "A nonpositive bound does not prove interference. No full insertion or contact is assessed.")
     if camera:
         result["camera"] = camera_compare(source_scene, candidate_scene)
+    if axial:
+        from scripts.screen_workcell_label_roll_axial import screen
+        full_a, full_b = (screen(mesh_at(scene, NAMES[0]), mesh_at(scene, NAMES[1]))
+                          for scene in (source_scene, candidate_scene))
+        valid = full_a["status"] == full_b["status"] == "bounded"
+        result["axial"] = dict(source=full_a, candidate=full_b,
+                               margin_delta_um=(full_b["radial_surface_margin_um"] -
+                                                full_a["radial_surface_margin_um"]) if valid else None,
+                               lost_positive_bound=(full_a["radial_surface_margin_um"] > 0 and
+                                                    full_b["radial_surface_margin_um"] <= 0) if valid else None)
     return result
 
 
@@ -146,13 +156,13 @@ def bind_receipt(receipt, candidate, track):
     amount(receipt.get("elapsed_seconds"))
 
 
-def review_web(receipt, candidate, camera=False):
+def review_web(receipt, candidate, camera=False, axial=False):
     bind_receipt(receipt, candidate, "web")
     return dict(track="web", run_id=receipt["run_id"], build=receipt["build"],
-                settings_sha256=receipt["settings_sha256"], review=compare(candidate, camera))
+                settings_sha256=receipt["settings_sha256"], review=compare(candidate, camera, axial))
 
 
-def review_app(receipt, candidate, bundle, cloud_bytes, plan_as_of, camera=False):
+def review_app(receipt, candidate, bundle, cloud_bytes, plan_as_of, camera=False, axial=False):
     bind_receipt(receipt, candidate, "app")
     if receipt.get("cloud_receipt_sha256") != sha(cloud_bytes):
         raise ValueError("Cloud receipt hash mismatch")
@@ -167,11 +177,14 @@ def review_app(receipt, candidate, bundle, cloud_bytes, plan_as_of, camera=False
                     evidence_authenticity_verified=False, spending_authorized=False)
     return dict(track="app", status="declared_bound", run_id=receipt["run_id"], build=receipt["build"],
                 settings_sha256=receipt["settings_sha256"], cloud_receipt_sha256=sha(cloud_bytes),
-                review=compare(candidate, camera), evidence_authenticity_verified=False, spending_authorized=False)
+                review=compare(candidate, camera, axial), evidence_authenticity_verified=False, spending_authorized=False)
 
 
 def control(kind):
     source = build()
+    if kind == "ridge":
+        from scripts.screen_workcell_label_roll_axial import ridge_control
+        return ridge_control(source)
     if kind == "identity":
         return source
     doc, data = parse(source)
@@ -208,7 +221,7 @@ def controls():
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     group = p.add_mutually_exclusive_group(required=True)
-    group.add_argument("--control", choices=("identity", "shifted", "missing", "no_arbor"))
+    group.add_argument("--control", choices=("identity", "shifted", "missing", "no_arbor", "ridge"))
     group.add_argument("--controls", action="store_true")
     group.add_argument("--candidate", type=Path)
     p.add_argument("--web-receipt", type=Path)
@@ -217,6 +230,7 @@ if __name__ == "__main__":
     p.add_argument("--cloud-receipt", type=Path)
     p.add_argument("--plan-as-of")
     p.add_argument("--camera", action="store_true")
+    p.add_argument("--axial", action="store_true")
     args = p.parse_args()
     if args.web_receipt and not args.candidate:
         p.error("A WEB receipt requires a candidate")
@@ -231,9 +245,9 @@ if __name__ == "__main__":
     blob = control(args.control) if args.control else args.candidate.read_bytes()
     if args.app_receipt:
         result = review_app(json.loads(args.app_receipt.read_bytes()), blob, json.loads(args.app_bundle.read_bytes()),
-                            args.cloud_receipt.read_bytes(), args.plan_as_of, args.camera)
+                            args.cloud_receipt.read_bytes(), args.plan_as_of, args.camera, args.axial)
     elif args.web_receipt:
-        result = review_web(json.loads(args.web_receipt.read_bytes()), blob, args.camera)
+        result = review_web(json.loads(args.web_receipt.read_bytes()), blob, args.camera, args.axial)
     else:
-        result = compare(blob, args.camera)
+        result = compare(blob, args.camera, args.axial)
     print(json.dumps(result, indent=2, allow_nan=False))

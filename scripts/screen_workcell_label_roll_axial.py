@@ -9,8 +9,49 @@ import trimesh
 
 from scripts.check_complex_workcell_bore_resolution import bore_radius
 from scripts.prepare_workcell_label_roll import CENTER, build, fixture, lathe, sha
+from scripts.prepare_animated_slide import encode, parse
 from scripts.review_workcell_label_roll import mesh_at, MAX_BYTES
 from scripts.screen_workcell_label_roll_camera import SOURCE_SHA
+
+
+def ridge_mesh():
+    # The ridge at 875 mm is invisible to the 865 mm midplane check.
+    profile = np.array([(10,845),(57,845),(60,847),(60,850),(53,851),(53,879),
+                        (60,880),(60,883),(57,885),(10,885),(10,876),(9.95,875),
+                        (10,874),(10,845)])/1000
+    return lathe(profile)
+
+
+def ridge_control(source):
+    """Replace only the spool primitive in the pinned source GLB."""
+    if sha(source) != SOURCE_SHA:
+        raise ValueError("Changed label-roll source")
+    doc, data = parse(source)
+    node, = [n for n in doc["nodes"] if n.get("name") == "label-roll-spool"]
+    if any(k in node for k in ("matrix", "translation", "rotation", "scale")):
+        raise ValueError("Expected identity spool transform")
+    primitive, = doc["meshes"][node["mesh"]]["primitives"]
+    if set(primitive["attributes"]) != {"POSITION"}:
+        raise ValueError("Unexpected spool attributes")
+    mesh = ridge_mesh()
+    for array, kind, component, target in (
+            (mesh.vertices.astype("<f4"), "VEC3", 5126, 34962),
+            (mesh.faces.astype("<u4").reshape(-1), "SCALAR", 5125, 34963)):
+        data += bytes(-len(data) % 4)
+        view = len(doc["bufferViews"])
+        doc["bufferViews"].append(dict(buffer=0, byteOffset=len(data), byteLength=array.nbytes, target=target))
+        accessor = dict(bufferView=view, componentType=component, count=len(array), type=kind)
+        if kind == "VEC3":
+            accessor.update(min=array.min(axis=0).tolist(), max=array.max(axis=0).tolist())
+        index = len(doc["accessors"])
+        doc["accessors"].append(accessor)
+        if kind == "VEC3":
+            primitive["attributes"]["POSITION"] = index
+        else:
+            primitive["indices"] = index
+        data += array.tobytes()
+    doc["buffers"][0]["byteLength"] = len(data)
+    return encode(doc, data)
 
 
 def clip(poly, y, above):
@@ -101,28 +142,39 @@ def controls():
         raise ValueError("Changed label-roll source")
     reference = review(blob)["candidate"]
     parts = fixture()
-    # An inward ridge at 875 mm is invisible to the 865 mm mid-plane check.
-    profile = np.array([(10,845),(57,845),(60,847),(60,850),(53,851),(53,879),
-                        (60,880),(60,883),(57,885),(10,885),(10,876),(9.95,875),
-                        (10,874),(10,845)])/1000
-    ridge = lathe(profile)
-    control = screen(ridge, parts["label-roll-arbor"])
+    control = screen(ridge_mesh(), parts["label-roll-arbor"])
     return dict(schema="daedalus.label_roll_axial_screen.v1", source_sha256=sha(blob),
                 source=reference, synthetic_ridge=control,
                 scope="Fixed-axis surface bound over the shaft-height slab. A nonpositive bound does not prove interference. "
                       "No contact, motion, manufacturing or service output is assessed.")
 
 
+def paired_controls():
+    from scripts.review_workcell_label_roll import compare
+    source = build()
+    rows = {}
+    for name, blob in (("identity", source), ("ridge", ridge_control(source))):
+        result = compare(blob, axial=True)
+        rows[name] = dict(candidate_sha256=result["candidate_sha256"],
+                          midplane_margin_um=result["candidate"]["margin_um"],
+                          axial=result["axial"])
+    return dict(schema="daedalus.label_roll_axial_paired_controls.v1", source_sha256=sha(source),
+                cases=rows, service_provenance_verified=False)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     g = p.add_mutually_exclusive_group(required=True)
     g.add_argument("--controls", action="store_true")
+    g.add_argument("--paired-controls", action="store_true")
     g.add_argument("--candidate", type=Path)
     args = p.parse_args()
     if args.candidate:
         if args.candidate.stat().st_size > MAX_BYTES:
             p.error("Candidate exceeds local size limit")
         result = review(args.candidate.read_bytes())
+    elif args.paired_controls:
+        result = paired_controls()
     else:
         result = controls()
     print(json.dumps(result, indent=2, allow_nan=False))

@@ -2505,3 +2505,5 @@ The [paired motion reviewer](paired-workcell-motion.md) compares declared WEB an
 The [label-roll return reviewer](workcell-label-roll.md#local-return-review) compares fixed-axis clearance bounds, connectivity and sampled camera visibility. Synthetic controls only.
 
 [Label-roll axial screen](workcell-label-roll.md#full-shaft-height-surface-screen) detects a synthetic inward ridge missed by the midplane screen. No service return was evaluated.
+
+[Paired axial return review](workcell-label-roll.md#paired-axial-return-review) binds the full-height surface screen to declared receipts. The synthetic ridge GLB is a local control, with no service output evaluated.
