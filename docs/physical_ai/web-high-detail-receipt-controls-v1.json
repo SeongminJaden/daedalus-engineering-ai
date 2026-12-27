@@ -1,0 +1,72 @@
+{
+  "identity": {
+    "synthetic": true,
+    "review": {
+      "schema": "daedalus.web_high_detail_review.v1",
+      "track": "web",
+      "run_id": "synthetic-control",
+      "build": "synthetic",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "output_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "settings_sha256": "b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2",
+      "bore": {
+        "unresolved_nodes": [],
+        "changed_decisions": 0,
+        "maximum_absolute_delta_um": 0.0
+      },
+      "topology": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_count": 0,
+        "changed_bushing_topology": {}
+      },
+      "camera": {
+        "status": "sampled",
+        "rows": 18,
+        "transitions": {
+          "target_miss_to_target_miss": 258,
+          "visible_to_visible": 378,
+          "occluded_to_occluded": 246
+        },
+        "max_paired_visible_depth_error_mm": 0.0
+      },
+      "service_provenance_verified": false,
+      "scope": "Declared receipt consistency and local sampled checks only. Surface fingerprints can change under valid remeshing. No service authenticity, billing or continuous fit is certified."
+    }
+  },
+  "shifted": {
+    "synthetic": true,
+    "review": {
+      "schema": "daedalus.web_high_detail_review.v1",
+      "track": "web",
+      "run_id": "synthetic-control",
+      "build": "synthetic",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "output_sha256": "c60ccb6e9514f745845cc33ba40b57b7c0d96b54b2e46c5f557d44f3887c9f98",
+      "settings_sha256": "b3cc0475bb78a5026098858e9889acf666d31062d513d303314eca31d36e72f2",
+      "bore": {
+        "unresolved_nodes": [],
+        "changed_decisions": 6,
+        "maximum_absolute_delta_um": 4.999906010825714
+      },
+      "topology": {
+        "missing_nodes": [],
+        "added_nodes": [],
+        "changed_surface_count": 1,
+        "changed_bushing_topology": {}
+      },
+      "camera": {
+        "status": "sampled",
+        "rows": 18,
+        "transitions": {
+          "target_miss_to_target_miss": 258,
+          "visible_to_visible": 378,
+          "occluded_to_occluded": 246
+        },
+        "max_paired_visible_depth_error_mm": 0.04400331944570679
+      },
+      "service_provenance_verified": false,
+      "scope": "Declared receipt consistency and local sampled checks only. Surface fingerprints can change under valid remeshing. No service authenticity, billing or continuous fit is certified."
+    }
+  }
+}

@@ -1999,3 +1999,5 @@ commissioning of the changed sections remains unassessed.
 [Stepped gauge-block admission](stepped-gauge-transfer.md) records five excluded targets. Policy and dynamic outcomes remain unassessed.
 
 [Modular fixture admission](fixture-lattice-admission.md) screens 100 sites without policy queries or dynamics. Thirty-five pass the geometric checks.
+
+[Fixture datum execution](lattice-datum-execution.md) records two passing simulations with shared commands. The fallback was not exercised.

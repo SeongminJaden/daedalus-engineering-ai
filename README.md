@@ -3516,3 +3516,5 @@ intervals do not bound the changed-plant simulations.
 [Stepped gauge-block admission](docs/physical_ai/stepped-gauge-transfer.md) records five excluded targets. Policy and dynamic outcomes remain unassessed.
 
 [Modular fixture admission](docs/physical_ai/fixture-lattice-admission.md) screens 100 sites without policy queries or dynamics. Thirty-five pass the geometric checks.
+
+[Fixture datum execution](docs/physical_ai/lattice-datum-execution.md) records two passing simulations with shared commands. The fallback was not exercised.

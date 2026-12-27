@@ -27,3 +27,5 @@ unresolved. This screen covers sampled mid-plane offsets only.
 ```sh
 .venv/bin/python -m scripts.screen_app_workcell_fit PRIVATE_BOUND_REVIEW.json --max-delta-um 1
 ```
+
+The local 001/002 input and closed-session binding regressions were checked again on 27 December. No completed APP receipts or approved cloud host were verified. The paired plan remains unstarted.

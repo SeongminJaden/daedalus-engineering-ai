@@ -30,3 +30,21 @@ execution or cloud resource is implied by this preflight.
 
 Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.preflight_web_high_detail_workcell`.
+
+## Local return review
+
+The [receipt reviewer](../../scripts/review_web_high_detail_receipt.py)
+requires a completed declared WEB receipt bound to the 002 input and
+supplied output hashes. It checks sampled bore decisions, named surface
+and connectivity fingerprints, and sparse camera rays. It validates
+declared quote and debit consistency without authenticating the service.
+
+The [synthetic controls](web-high-detail-receipt-controls-v1.json) show
+zero fit changes for identity. A 5 µm shift of one bushing changes six
+sampled fit decisions and one surface fingerprint. Camera visibility
+counts remain unchanged across the 18 view-site rows. The shifted control
+has a maximum paired visible depth error of 0.044003 mm. These are authored
+faults, not WEB findings. Reproduce with
+`.venv/bin/python -m scripts.review_web_high_detail_receipt --control shifted`.
+For a real return, supply a private receipt JSON and the output GLB after
+verifying the service record. Keep private evidence out of version control.
