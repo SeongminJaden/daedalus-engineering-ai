@@ -2640,3 +2640,7 @@ The local reference is `complex-workcell-001.glb`, SHA-256
 The UI matched the name and rounded size, without exposing a server hash.
 The symptom resembles the existing converter/preview failure. The current
 screen provided no diagnostic cause, so no duplicate issue was filed.
+
+[High-detail tag turn](workcell-tag-turn.md) adds a textured rotation to
+the staggered pin lifts. The source-only control changes 5,120 texture pixels
+at 90 degrees. No WEB job was started.

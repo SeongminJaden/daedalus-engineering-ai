@@ -3168,3 +3168,9 @@ The [selection consumer](payload-decision-receipt.md) reconstructs six gauge cho
 The [prospective stepped coupon](stepped-datum-frontier-transfer.md) tests frozen gauge choices on three new synthetic 150 g targets. The 4 mm choice passes the 95 kPa cap at 87.548 kPa; the 3.5 mm comparator reaches 96.101 kPa. Three contexts retain abstentions. The 125 g target remains unassessed.
 
 [Frame-tagged demonstration transfer](frame-demo-transfer.md) checks coordinate conversion on 18 withheld synthetic lessons. The radial adapter issues 18 commands and the hull gate abstains on all 18. Physical performance remains unassessed.
+
+### Trend and residual adaptation
+
+[The offline comparison](trend-residual-policy.md) fits a scalar trend and
+a residual kernel on 32 synthetic labels. It matches the radial control on
+the two reused evaluation groups. No dynamic advantage is established.

@@ -3883,3 +3883,7 @@ sample, phase and trace hashes. Keep the three related lengths in one split.
 [The paired tolerance export](ak70-tolerance-dataset.md) packages six task
 episodes and three commissioning records with hash-bound lineage. All related
 lengths and tasks share one retrospective evaluation group.
+
+[Trend and residual adaptation](trend-residual-policy.md) preserves the
+training roster and separates teacher actions from geometric reference
+displacements. Both reused evaluation groups remain outside coefficient fitting.

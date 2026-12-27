@@ -2933,3 +2933,7 @@ The authenticated desktop download page still states that host approval is
 required. Its specification table lists 32 GB VRAM while another section
 lists 16 GB. Account approval and a cloud host remain unverified. No
 installer, cloud resource or APP run was started.
+
+[High-detail tag turn](workcell-tag-turn.md) provides a synthetic input
+with unchanged packed mesh and texture data. APP host approval, runtime
+memory and billing remain unverified.

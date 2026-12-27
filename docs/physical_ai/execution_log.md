@@ -24763,3 +24763,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Login restored. The live history contains 26 jobs, including drafts #771, #731 and #646. The preflight for #771 displayed no numerical quote, so no paid optimization was started.
 - One explicitly Free OBJ conversion of the existing complex-workcell-001 asset ended on “Something went wrong.” No output or new job appeared and the balance was unchanged. The cause was not exposed. The [WEB evidence index](web-report-index.md#authenticated-free-conversion-check--28-december-2026) links the local source identity. No duplicate issue was filed.
 - The APP download page requires host approval. Its VRAM figures differ across sections. No APP install or cloud action was taken. Organizer mail search returned no new match.
+
+## 2026-12-28 KST — Trend adaptation and high-detail tag turn
+
+- [Trend residual policy](trend-residual-policy.md) fits unit gain on 32 synthetic labels. The adapted policy matches the radial control on 18 teacher lessons and two geometric requests. No residual signal, fresh holdout or physical outcome is established.
+- [Tag-turn candidate](workcell-tag-turn.md) retains 499,146 triangles and staggered pin lifts. A 90-degree tag turn moves the outer vertex 100 mm and changes 5,120 source texture pixels. No service output was tested.
+- Five focused tests pass and reports replay byte-identically. Live history still shows 26 jobs. Reports #4 and #5 remain Resolved with no reply text; no new fix was independently verified. The optimizer import picker did not accept a file through the browser control. No upload, charged run or cloud action occurred. APP host approval remains unverified.

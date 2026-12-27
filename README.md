@@ -3810,3 +3810,7 @@ The [paired tolerance dataset](docs/physical_ai/ak70-tolerance-dataset.md)
 exports six simulated task episodes, three commissioning records and four
 reused budget decisions. Its single evaluation group prevents related
 designs from leaking across splits.
+
+[Trend and residual adaptation](docs/physical_ai/trend-residual-policy.md)
+matches the radial control on two reused synthetic evaluation groups.
+The result measures command error only.

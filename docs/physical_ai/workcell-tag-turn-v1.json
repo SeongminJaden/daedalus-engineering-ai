@@ -1,0 +1,82 @@
+{
+  "schema": "daedalus.workcell_tag_turn.v1",
+  "source_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "candidate_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "source_bytes": 3345576,
+  "candidate_bytes": 3346080,
+  "times_s": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "tag": "tag17",
+  "pivot_m": [
+    1.0999999642372131,
+    0.7501000165939331,
+    -0.6200000047683716
+  ],
+  "angles_deg": [
+    0,
+    0,
+    30,
+    60,
+    90
+  ],
+  "maximum_tag_vertex_displacement_m": [
+    0.0,
+    0.0,
+    0.03660254939140247,
+    0.0707106959292431,
+    0.1000000238418579
+  ],
+  "source_triangles": 499146,
+  "packed_payload_bytes": {
+    "unique_meshes": 147,
+    "unique_accessors": 161,
+    "packed_accessor_bytes": 3270456,
+    "rgba8_full_mip_bytes": 136520,
+    "hypothetical_payload_bytes": 3406976
+  },
+  "camera": {
+    "eye": [
+      1.0999999642372131,
+      1.3501000165939332,
+      -0.6200000047683716
+    ],
+    "target": [
+      1.0999999642372131,
+      0.7501000165939331,
+      -0.6200000047683716
+    ],
+    "up": [
+      0,
+      0,
+      -1
+    ],
+    "width": 1280,
+    "height": 720,
+    "vfov_deg": 50
+  },
+  "landmark_uv": [
+    0.23,
+    0.37
+  ],
+  "projected_landmark_shift_px": [
+    0.0,
+    0.0,
+    19.959203399214097,
+    38.55822028842746,
+    54.52955733883171
+  ],
+  "texture_quarter_turn": {
+    "width": 160,
+    "height": 160,
+    "changed_pixels": 5120
+  },
+  "archived_exact_matches": [],
+  "indexed_inputs": 23,
+  "live_novelty_verified": false,
+  "scope": "Synthetic rigid tag motion with unchanged high-detail geometry and texture. Vertex displacement is not visibility, detection, collision or service evidence."
+}
