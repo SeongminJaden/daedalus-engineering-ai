@@ -48,3 +48,14 @@ def test_draft_one_fit_witness_and_refuse_inconsistent_packet():
     bad["bore"]["changed_fit_samples"].pop()
     with pytest.raises(ValueError, match="Incomplete"):
         study.draft_bore_issue(bad)
+
+
+def test_bound_support_acceleration():
+    with pytest.raises(ValueError, match="finite horizontal"):
+        study.review({}, b"", support_accel_xz=[float("nan"), 0])
+    packet = study.control(support_accel_xz=[4, 0])["review"]
+    support = packet["bushing_support"]
+    assert support["source_sha256"] == packet["source_sha256"]
+    assert support["candidate_sha256"] == packet["output_sha256"]
+    assert support["candidate"]["projected_load_margin_mm"] < support["candidate"]["projected_com_support_margin_mm"]
+    assert packet["service_provenance_verified"] is False

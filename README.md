@@ -3558,3 +3558,5 @@ intervals do not bound the changed-plant simulations.
 [Counterbalance motion screen](docs/physical_ai/grating-spring-motion.md) finds a 0.0110 N·m torque excess on both prescribed paths despite the passing stationary holds. Closed-loop tracking remains untested.
 
 [Spring rate choice](docs/physical_ai/grating-spring-rate-choice.md) selects a conditional 24-turn candidate for the prescribed paths. The added-mass bound exceeds its torque margin.
+
+[Spring mount study](docs/physical_ai/grating-spring-mount.md) maps the proposed pins to the arm CAD. The zero-stand-off spring envelope overlaps the upper arm at all sampled poses.

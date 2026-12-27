@@ -2441,3 +2441,5 @@ The [bushing acceleration controls](workcell-bushing-support.md#horizontal-accel
 The static 002 return review now accepts the [bushing acceleration screen](workcell-bushing-support.md#horizontal-acceleration) with `--support-accel-xz`. This is a local assumption, not a service measurement.
 
 The standalone [002 support acceleration screen](workcell-bushing-support.md#horizontal-acceleration) remains available for a verified WEB return. No new WEB output was evaluated.
+
+The [high-detail WEB receipt reviewer](../../scripts/review_web_high_detail_receipt.py) can include the 002 bushing acceleration screen after receipt binding with `--support-accel-xz`. No service return was evaluated.

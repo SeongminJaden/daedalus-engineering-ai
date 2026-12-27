@@ -58,3 +58,5 @@ hashes. The command does not authenticate a service run.
 ```sh
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_complex_workcell_return complex-workcell-002.glb PRIVATE_RETURN.glb --support-accel-xz 4 0
 ```
+
+For a declared completed WEB 002 receipt, use `scripts.review_web_high_detail_receipt RECEIPT.json RETURNED.glb --support-accel-xz 4 0`. The reviewer checks the declared receipt and hashes before the local support screen.
