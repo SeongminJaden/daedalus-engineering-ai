@@ -3715,3 +3715,5 @@ commissioning of the changed sections remains unassessed.
 [Ceramic continuation](frame-ceramic-continuation.md) passes the third mark from the achieved dowel endpoint. The fixture was previously observed; hardware and contact performance remain unassessed.
 
 [Busbar admission](frame-busbar-transfer.md) withholds a historically too-close target before policy inference. A separate static comparison finds the nominal arm exceeds the mass cap; dynamic transfer remains unassessed.
+
+[Paired route paths](frame-route-length-paths.md) expose a nominal-arm stress failure between endpoints. The short arm passes sampled checks and has an archived dynamic pass; nominal dynamics remain unknown.

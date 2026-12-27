@@ -3620,3 +3620,7 @@ intervals do not bound the changed-plant simulations.
 [Continuous ceramic transfer](docs/physical_ai/frame-ceramic-continuation.md) passes the third mark from the achieved dowel endpoint on a previously observed fixture.
 
 [Busbar admission](docs/physical_ai/frame-busbar-transfer.md) retains an excluded target and a separate static design comparison. No policy motion was assessed.
+
+[Paired route paths](docs/physical_ai/frame-route-length-paths.md) reveal a nominal-arm static stress failure missed by the endpoint screen. The short arm passes sampled checks and has a separately archived dynamic pass.
+
+[APP load multipliers](docs/physical_ai/app-grating-load-capacity.md) scale illustrative bending loads to a declared allowable. No APP return was evaluated.

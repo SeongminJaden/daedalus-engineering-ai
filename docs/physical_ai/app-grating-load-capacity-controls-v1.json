@@ -1,0 +1,292 @@
+{
+  "schema": "daedalus.app_grating_load_capacity_controls.v1",
+  "synthetic": true,
+  "cases": {
+    "identity": {
+      "schema": "daedalus.app_grating_load_capacity.v1",
+      "allowable_pa": 100000.0,
+      "source_sha256": "cc2b19bed386d39b7f28a2fff6a62067b842ff98564fb80e620a0a671abf095b",
+      "output_sha256": "cc2b19bed386d39b7f28a2fff6a62067b842ff98564fb80e620a0a671abf095b",
+      "rows": [
+        {
+          "x_m": 0.03345615384615385,
+          "stress_first_moments_nm": [
+            1.0,
+            0.0
+          ],
+          "load_multiplier": {
+            "source": 1.9057469763305268,
+            "returned": 1.9057469763305268
+          },
+          "relative_capacity_change": 0.0
+        },
+        {
+          "x_m": 0.03345615384615385,
+          "stress_first_moments_nm": [
+            0.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 1.157178777805685,
+            "returned": 1.157178777805685
+          },
+          "relative_capacity_change": 0.0
+        },
+        {
+          "x_m": 0.03345615384615385,
+          "stress_first_moments_nm": [
+            1.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 0.7199945848830938,
+            "returned": 0.7199945848830938
+          },
+          "relative_capacity_change": 0.0
+        },
+        {
+          "x_m": 0.07418538461538463,
+          "stress_first_moments_nm": [
+            1.0,
+            0.0
+          ],
+          "load_multiplier": {
+            "source": 1.905746976330526,
+            "returned": 1.905746976330526
+          },
+          "relative_capacity_change": 0.0
+        },
+        {
+          "x_m": 0.07418538461538463,
+          "stress_first_moments_nm": [
+            0.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 1.1571787778056846,
+            "returned": 1.1571787778056846
+          },
+          "relative_capacity_change": 0.0
+        },
+        {
+          "x_m": 0.07418538461538463,
+          "stress_first_moments_nm": [
+            1.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 0.7199945848830935,
+            "returned": 0.7199945848830935
+          },
+          "relative_capacity_change": 0.0
+        },
+        {
+          "x_m": 0.1149146153846154,
+          "stress_first_moments_nm": [
+            1.0,
+            0.0
+          ],
+          "load_multiplier": {
+            "source": 1.9057469763305261,
+            "returned": 1.9057469763305261
+          },
+          "relative_capacity_change": 0.0
+        },
+        {
+          "x_m": 0.1149146153846154,
+          "stress_first_moments_nm": [
+            0.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 1.1571787778056841,
+            "returned": 1.1571787778056841
+          },
+          "relative_capacity_change": 0.0
+        },
+        {
+          "x_m": 0.1149146153846154,
+          "stress_first_moments_nm": [
+            1.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 0.7199945848830933,
+            "returned": 0.7199945848830933
+          },
+          "relative_capacity_change": 0.0
+        }
+      ],
+      "governing": {
+        "source": {
+          "x_m": 0.1149146153846154,
+          "stress_first_moments_nm": [
+            1.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 0.7199945848830933,
+            "returned": 0.7199945848830933
+          },
+          "relative_capacity_change": 0.0
+        },
+        "returned": {
+          "x_m": 0.1149146153846154,
+          "stress_first_moments_nm": [
+            1.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 0.7199945848830933,
+            "returned": 0.7199945848830933
+          },
+          "relative_capacity_change": 0.0
+        }
+      },
+      "scope": "Linear scaling of the prescribed illustrative bending resultants at sampled sections. The allowable is user supplied. No material qualification, buckling or hardware capacity is established."
+    },
+    "rotated_10deg": {
+      "schema": "daedalus.app_grating_load_capacity.v1",
+      "allowable_pa": 100000.0,
+      "source_sha256": "cc2b19bed386d39b7f28a2fff6a62067b842ff98564fb80e620a0a671abf095b",
+      "output_sha256": "63ffaf3b98f564c4eb7e1e768e42fe8b7112fc1ccb01ae7a5e36b57718071a94",
+      "rows": [
+        {
+          "x_m": 0.03345615384615385,
+          "stress_first_moments_nm": [
+            1.0,
+            0.0
+          ],
+          "load_multiplier": {
+            "source": 1.9057469763305268,
+            "returned": 1.4996586723743606
+          },
+          "relative_capacity_change": -0.2130861593904141
+        },
+        {
+          "x_m": 0.03345615384615385,
+          "stress_first_moments_nm": [
+            0.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 1.157178777805685,
+            "returned": 1.0613906479573334
+          },
+          "relative_capacity_change": -0.08277729568285985
+        },
+        {
+          "x_m": 0.03345615384615385,
+          "stress_first_moments_nm": [
+            1.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 0.7199945848830938,
+            "returned": 0.7640264130892136
+          },
+          "relative_capacity_change": 0.06115577690527951
+        },
+        {
+          "x_m": 0.07418538461538463,
+          "stress_first_moments_nm": [
+            1.0,
+            0.0
+          ],
+          "load_multiplier": {
+            "source": 1.905746976330526,
+            "returned": 1.499658672374361
+          },
+          "relative_capacity_change": -0.21308615939041342
+        },
+        {
+          "x_m": 0.07418538461538463,
+          "stress_first_moments_nm": [
+            0.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 1.1571787778056846,
+            "returned": 1.0613906479573327
+          },
+          "relative_capacity_change": -0.08277729568286007
+        },
+        {
+          "x_m": 0.07418538461538463,
+          "stress_first_moments_nm": [
+            1.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 0.7199945848830935,
+            "returned": 0.7640264130892134
+          },
+          "relative_capacity_change": 0.06115577690527951
+        },
+        {
+          "x_m": 0.1149146153846154,
+          "stress_first_moments_nm": [
+            1.0,
+            0.0
+          ],
+          "load_multiplier": {
+            "source": 1.9057469763305261,
+            "returned": 1.4996586723743592
+          },
+          "relative_capacity_change": -0.21308615939041442
+        },
+        {
+          "x_m": 0.1149146153846154,
+          "stress_first_moments_nm": [
+            0.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 1.1571787778056841,
+            "returned": 1.0613906479573347
+          },
+          "relative_capacity_change": -0.08277729568285808
+        },
+        {
+          "x_m": 0.1149146153846154,
+          "stress_first_moments_nm": [
+            1.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 0.7199945848830933,
+            "returned": 0.7640264130892143
+          },
+          "relative_capacity_change": 0.06115577690528107
+        }
+      ],
+      "governing": {
+        "source": {
+          "x_m": 0.1149146153846154,
+          "stress_first_moments_nm": [
+            1.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 0.7199945848830933,
+            "returned": 0.7640264130892143
+          },
+          "relative_capacity_change": 0.06115577690528107
+        },
+        "returned": {
+          "x_m": 0.07418538461538463,
+          "stress_first_moments_nm": [
+            1.0,
+            1.0
+          ],
+          "load_multiplier": {
+            "source": 0.7199945848830935,
+            "returned": 0.7640264130892134
+          },
+          "relative_capacity_change": 0.06115577690527951
+        }
+      },
+      "scope": "Linear scaling of the prescribed illustrative bending resultants at sampled sections. The allowable is user supplied. No material qualification, buckling or hardware capacity is established."
+    }
+  }
+}
