@@ -3456,3 +3456,7 @@ intervals do not bound the changed-plant simulations.
 ### Relay release authorization
 
 [The gate](docs/physical_ai/relay-release-authorization.md) withholds a successor after a failed return and records initial-state sensitivity.
+
+### Design-specific return transfer
+
+[The matched-clock study](docs/physical_ai/heavy-return-transfer.md) passes the modeled return gates on the 3.66 mm arm. A fresh relay may start from the achieved state; archived replay and full duty remain unverified.

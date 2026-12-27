@@ -23903,3 +23903,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The release gate](relay-release-authorization.md) withholds the relay after the stress violation. An offline fixed-torque comparison shows 0.1184 rad/s² maximum acceleration sensitivity.
 - [The exposure screen](shutter-exposure-phase.md) covers 64.67% of possible 30 Hz phases and all 60 Hz phases for a full exposure within the fixed-ray shutter interval.
 - Guides reviewed. WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Design-specific return and camera selection
+
+- [The 3.66 mm return](heavy-return-transfer.md) passes the modeled gates at 91.719 kPa and 0.209 mm tracking error. Fresh relay initialization is authorized; archived replay is not exact. Full duty remains unverified.
+- [The camera selector](shutter-camera-selection.md) prefers the original view for local review. Its shutter-only fraction is zero on 21 target-hit rays, compared with 0.3055 on 25 elevated-view rays.
+- Guides reviewed. WEB session expired; organizer search showed no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

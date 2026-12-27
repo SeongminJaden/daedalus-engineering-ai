@@ -2362,3 +2362,7 @@ obtained and no category grants automatic approval.
 ### Shutter exposure phase
 
 [The phase screen](shutter-exposure-phase.md) evaluates fixed-ray intersection under periodic exposures. No service result is established.
+
+### Camera selection
+
+[The local selector](shutter-camera-selection.md) compares shutter-only intersection on two views. No service result is established.

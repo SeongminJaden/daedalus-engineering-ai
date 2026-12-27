@@ -2676,3 +2676,8 @@ The official [download page](https://greneta.ai/download), reviewed 27 December 
 ### Shutter exposure phase
 
 [The phase screen](shutter-exposure-phase.md) evaluates fixed-ray intersection under periodic exposures. No service result is established.
+
+### Local camera selection control
+
+[The shutter selector](shutter-camera-selection.md) is a local workcell
+control. It establishes no APP result or device eligibility.

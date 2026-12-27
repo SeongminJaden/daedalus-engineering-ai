@@ -40,7 +40,9 @@ def interval(eye, end, low, high, delta):
     return [max(0., min(float(p[1]) for p in poly)), min(1., max(float(p[1]) for p in poly))]
 
 
-def audit():
+def audit(view="elevated"):
+    if view not in ("original", "elevated"):
+        raise ValueError("Unknown registered camera view")
     moving, _, omission = shutter.prepare()
     doc, binary = parse(moving)
     node, = [n for n in doc["nodes"] if n.get("name") == shutter.screen.SCREEN]
@@ -74,7 +76,7 @@ def audit():
     target_vertices, triangles = p0[shutter.screen.TARGET]
     if not np.array_equal(target_vertices, p1[shutter.screen.TARGET][0]):
         raise ValueError("Target must remain stationary on this interval")
-    eye = np.asarray(VIEWS["elevated"])
+    eye = np.asarray(VIEWS[view])
     rows = []
     for pixel, ray, in_frame in camera_rays(target_vertices, eye):
         hit = first_hit(triangles, eye, ray) if in_frame else np.inf
@@ -87,7 +89,7 @@ def audit():
     if common and common[0] > common[1]:
         common = None
     return dict(schema="daedalus.shutter_ray_intervals.v1", source_sha256=shutter.screen.digest(moving),
-                view="elevated", target=shutter.screen.TARGET, interval_s=[t0, t1],
+                view=view, target=shutter.screen.TARGET, interval_s=[t0, t1],
                 target_rays=len(spans), all_ray_blocked_interval_s=common,
                 common_duration_s=common[1]-common[0] if common else 0., rays=rows,
                 scope="Continuous shutter-only intersection of fixed rays during a stationary target plateau. "

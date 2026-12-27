@@ -1,0 +1,26 @@
+{
+  "schema": "daedalus.shutter_camera_selection.v1",
+  "source_sha256": "62894d06fbd597013ec5183a77bbb3e041946c18a24985f37326af93f5b6c429",
+  "interval_s": [
+    0.25,
+    0.5
+  ],
+  "target": "pin-00-0",
+  "minimum_hit_rays": 20,
+  "views": {
+    "original": {
+      "target_rays": 21,
+      "total_rays": 25,
+      "mean_shutter_fraction": 0.0,
+      "eligible": true
+    },
+    "elevated": {
+      "target_rays": 25,
+      "total_rays": 25,
+      "mean_shutter_fraction": 0.305454970528581,
+      "eligible": true
+    }
+  },
+  "preferred_for_local_review": "original",
+  "scope": "Ranks shutter-only ray-time intersection under an illustrative hit-count gate. Different views sample different rays. Other blockers and detection remain unassessed."
+}
