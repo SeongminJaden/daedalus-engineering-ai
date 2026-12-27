@@ -2862,3 +2862,7 @@ comparison. Closed cloud evidence remains required.
 [Fixed-camera projection comparison](workcell-label-roll-texture-motion.md#fixed-camera-projection-comparison)
 is available for a declared APP return with closed cloud evidence.
 No APP runtime or service output was measured.
+
+[Matched visible-cue attribution](workcell-label-roll-texture-motion.md#matched-visible-cue-attribution)
+can compare declared APP cue visibility after closed cloud evidence is bound.
+No APP runtime or service output was measured.

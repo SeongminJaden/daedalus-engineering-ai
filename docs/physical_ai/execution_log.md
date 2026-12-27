@@ -24655,3 +24655,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [TCP noise trial](tcp-feedback-noise.md) reproduces the clean trace and evaluates one fixed 1 mm Gaussian sequence. Tracking passes at 0.339 mm, but peak requested torque reaches 3.707958 N·m against 3.700 N·m. This is one synthetic sequence, not a failure-rate estimate.
 - [Projection comparison](workcell-label-roll-texture-motion.md#fixed-camera-projection-comparison) adds three-view, five-time probe measurements to the paired review. Identity peaks at 0.000334 px and a 10 mm synthetic motion shift at 29.097 px.
 - Fifteen focused tests pass. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.
+
+## 2026-12-28 KST — Causal TCP filter and paired cue attribution
+
+- [TCP filter transfer](tcp-noise-filter-transfer.md) evaluates a fixed two-sample error mean on seed 8117. Peak requested torque falls from 3.722284 to 3.709916 N·m, still above the 3.700 N·m cap. Both runs pass the other sampled gates. One sequence does not estimate failure probability.
+- [Matched visible-cue attribution](workcell-label-roll-texture-motion.md#matched-visible-cue-attribution) adds loss reasons to extended WEB and APP comparisons. The synthetic UV shift produces appearance losses. Unresolved rays block comparison.
+- Fifteen focused tests pass and the filter report replays byte-identically. Organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.

@@ -2567,3 +2567,7 @@ returns. Only synthetic controls were evaluated.
 [Fixed-camera projection comparison](workcell-label-roll-texture-motion.md#fixed-camera-projection-comparison)
 adds synthetic projection controls and receipt-bound WEB and APP review.
 No live result or camera detection was measured.
+
+[Matched visible-cue attribution](workcell-label-roll-texture-motion.md#matched-visible-cue-attribution)
+adds per-view and per-time loss counts and witnesses to the paired review.
+Only synthetic controls were evaluated.

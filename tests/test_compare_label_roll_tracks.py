@@ -58,3 +58,15 @@ def test_extended_missing_cloud_blocks_comparison():
     args[5] = None
     result = study.compare(*args, extended=True)
     assert result["status"] == "review_required" and "app_minus_web" not in result
+
+
+def test_extended_cue_loss_retains_appearance_witnesses():
+    from scripts.prepare_label_roll_texture_motion import shifted_control
+
+    source = build()
+    result = study.compare(*evidence(source, shifted_control(source)), extended=True)
+    assert result["status"] == "declared_comparison"
+    assert result["web"]["lost_visible_cue_occurrences"] == 0
+    assert result["app"]["lost_visible_cue_occurrences"] > 0
+    assert result["app"]["cue_loss_reasons"]["appearance"] > 0
+    assert result["app"]["cue_loss_reasons"]["visibility"] == 0

@@ -241,3 +241,18 @@ include the required closed cloud record. No service return was evaluated.
 .venv/bin/python -m scripts.review_label_roll_projection --controls
 .venv/bin/python -m pytest -q tests/test_label_roll_projection.py
 ```
+
+## Matched visible-cue attribution
+
+The extended paired reviewer also compares sampled geometric visibility and
+texture cue presence. It reports visible, lost and gained cue occurrences
+across views and times, with loss witnesses classified as appearance,
+visibility or both. A probe may contribute at multiple times and views.
+Unresolved rays block the paired summary. A synthetic UV shift produces
+appearance losses with unchanged geometry. These are geometric and texel
+screens, not measured detector performance or verified service defects.
+
+```sh
+.venv/bin/python -m scripts.review_label_roll_texture_visibility --controls
+.venv/bin/python -m pytest -q tests/test_compare_label_roll_tracks.py
+```

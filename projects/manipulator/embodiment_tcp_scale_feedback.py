@@ -36,7 +36,7 @@ def feedback_error(posture_error,tcp_error,jac):
     return posture_error+jac.T@np.linalg.solve(jac@jac.T+DAMPING**2*np.eye(3),residual)
 
 
-def movement(arm, measure, state, target, goal, inertia, protocol, sensor, mode, *, noise_local_m=None):
+def movement(arm, measure, state, target, goal, inertia, protocol, sensor, mode, *, noise_local_m=None, mean_two_tcp_errors=False):
     ticks,mass=64,.100
     if noise_local_m is not None:
         noise_local_m=np.asarray(noise_local_m,dtype=float)
@@ -53,6 +53,7 @@ def movement(arm, measure, state, target, goal, inertia, protocol, sensor, mode,
     q,v = map(np.array,(state["q_rad"],state["qd_rad_s"]))
     rows, samples, stocks = [], [], []
     previous = stop = None
+    previous_tcp_error = None
     for tick in range(ticks+1):
         ref, speed, acc = plant.loaded.reference(knots,[ticks],tick)
         row = dict(tick=tick,time_s=tick/32,q_rad=q.tolist(),qd_rad_s=v.tolist(),
@@ -65,12 +66,20 @@ def movement(arm, measure, state, target, goal, inertia, protocol, sensor, mode,
             measured=sensor_tcp(origin,tcp,sensor,mode,noise_local_m=None if noise_local_m is None else noise_local_m[tick])
             tcp_ref=forward_kinematics(arm,ref).tool_position()
             jac=position_jacobian(arm,q)
-            e=feedback_error(ref-q,tcp_ref-measured,jac)
+            tcp_error=tcp_ref-measured
+            raw_error=tcp_error
+            if mean_two_tcp_errors and previous_tcp_error is not None:
+                tcp_error=(tcp_error+previous_tcp_error)/2
+            if mean_two_tcp_errors:
+                previous_tcp_error=raw_error
+            e=feedback_error(ref-q,tcp_error,jac)
             accel = acc + 36*e + 12*(speed-v)
             rigid = plant.loaded.payload.torque(arm,q,v,accel,mass)
             request = plant.payload.controller.compensate(rigid,accel,shoulder,inertia)
             row["observation"]=dict(measured_tcp_m=measured.tolist(),true_tcp_m=tcp.tolist(),reference_tcp_m=tcp_ref.tolist(),
                 position_feedback_rad=e.tolist(),sensor_error_m=float(np.linalg.norm(measured-tcp)))
+            if mean_two_tcp_errors:
+                row["observation"]["filtered_tcp_error_m"]=tcp_error.tolist()
             cap = limits["torque_cap_nm"]
             applied = np.clip(request,-cap,cap)
             row["command"] = dict(requested_nm=request.tolist(),applied_nm=applied.tolist(),

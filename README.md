@@ -3742,3 +3742,7 @@ calibration passes all gates on the reused synthetic task.
 [Calibrated TCP noise trial](docs/physical_ai/tcp-feedback-noise.md)
 replays one fixed 1 mm sensor-noise sequence. Tracking passes while the
 requested torque exceeds the registered cap.
+
+[Two-sample TCP error filtering](docs/physical_ai/tcp-noise-filter-transfer.md)
+reduces peak requested torque on one new noise sequence but remains above
+the registered limit.
