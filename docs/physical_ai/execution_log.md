@@ -24558,3 +24558,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Encoder qualification](encoder-load-qualification.md) exports four candidates and sixteen stationary observations. The short radial candidate is selected for 0 g static holding; motion remains unknown. No candidate qualifies for all registered loaded cases.
 - [Paired cue visibility](workcell-label-roll-texture-motion.md#paired-cue-visibility) detects two lost cue identities at 1 s along the slot despite unchanged visible cue counts in the shifted UV control.
 - Eight focused tests pass and the qualification report replays byte-identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Zero-payload commissioning and cue-loss attribution
+
+- [Encoder motion](encoder-empty-commission.md) carries the achieved zero-payload release into one radial movement. Nine modeled gates pass, with 0.479 mm final error and 78.15 kPa peak stress. Loaded motion remains unassessed.
+- [Cue-loss attribution](workcell-label-roll-texture-motion.md#cue-loss-attribution-and-local-issue-drafts) separates appearance and visibility witnesses. A local WEB draft helper requires declared receipt binding and never submits.
+- Nine focused tests pass. Commissioning and cue controls replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

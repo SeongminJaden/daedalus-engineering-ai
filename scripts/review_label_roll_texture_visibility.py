@@ -48,6 +48,19 @@ def visible(points, shifts, meshes, base_max, eye):
     return result
 
 
+def loss_witness(index, source_visible, candidate_visible, source_rgb, candidate_rgb):
+    """Separate a lost cue's appearance and geometric visibility conditions."""
+    if not source_visible or not np.any(source_rgb != BACKGROUND):
+        return None
+    appearance = not bool(np.any(candidate_rgb != BACKGROUND))
+    visibility = not candidate_visible
+    if not appearance and not visibility:
+        return None
+    return dict(probe_id=index, reason="appearance_and_visibility" if appearance and visibility else
+                "appearance" if appearance else "visibility", source_rgb=source_rgb.tolist(),
+                candidate_rgb=candidate_rgb.tolist(), candidate_visible=bool(candidate_visible))
+
+
 def compare(candidate):
     if len(candidate) > MAX_BYTES:
         raise ValueError("Candidate exceeds local size limit")
@@ -74,7 +87,8 @@ def compare(candidate):
                 a = visible(points, offsets(source, time), sm, sb, eye)
                 b = visible(actual_points, offsets(candidate, time), cm, cb, eye)
                 known = [i for i in range(len(points)) if valid[i] and a[i] is not None and b[i] is not None]
-                rows.append(dict(time_s=time, unresolved=len(points)-len(known),
+                losses = [w for i in known if (w := loss_witness(i, a[i], b[i], ref_rgb[i], rgb[i])) is not None]
+                rows.append(dict(time_s=time, unresolved=len(points)-len(known), losses=losses,
                     source_visible_cues=sum(bool(a[i] and ref_cues[i]) for i in known),
                     candidate_visible_cues=sum(bool(b[i] and cues[i]) for i in known),
                     lost_visible_cues=sum(bool(a[i] and ref_cues[i] and not (b[i] and cues[i])) for i in known),

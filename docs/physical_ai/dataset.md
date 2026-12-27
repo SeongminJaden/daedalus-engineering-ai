@@ -3785,3 +3785,5 @@ commissioning of the changed sections remains unassessed.
 [Encoder payload attribution](encoder-payload-attribution.md) isolates stress as a limiting constraint at 100 g for the short radial posture. No motion or hardware is qualified.
 
 [Encoder load qualification](encoder-load-qualification.md) retains sixteen stationary observations and null motion labels. The short radial candidate qualifies at 0 g only among the registered load requirements.
+
+[Encoder motion commissioning](encoder-empty-commission.md) passes nine modeled gates after an independently simulated zero-payload release. Loaded motion remains unassessed.

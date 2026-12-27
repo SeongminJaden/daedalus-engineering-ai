@@ -14,6 +14,8 @@ def test_identity_and_uv_shift_preserve_geometry_but_change_cues():
     assert all(row["unresolved"] == 0 for view in shifted["views"].values() for row in view)
     assert shifted["views"]["along_slot"][2]["lost_visible_cues"] == 2
     assert shifted["views"]["along_slot"][2]["candidate_visible_cues"] == 3
+    losses = shifted["views"]["along_slot"][2]["losses"]
+    assert len(losses) == 2 and all(w["reason"] == "appearance" for w in losses)
 
 
 def test_frozen_channel_contract_is_unresolved():
@@ -21,3 +23,12 @@ def test_frozen_channel_contract_is_unresolved():
     del doc["animations"]
     result = review.compare(encode(doc, data))
     assert result["status"] == "unresolved" and not result["views"]
+
+
+def test_loss_reasons_remain_separate():
+    import numpy as np
+    bg = np.array(review.BACKGROUND)
+    cue = np.array([255, 0, 0])
+    assert review.loss_witness(0, True, False, cue, cue)["reason"] == "visibility"
+    assert review.loss_witness(1, True, False, cue, bg)["reason"] == "appearance_and_visibility"
+    assert review.loss_witness(2, False, False, cue, bg) is None

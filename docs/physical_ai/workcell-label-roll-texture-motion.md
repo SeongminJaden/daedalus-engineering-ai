@@ -61,3 +61,12 @@ python -m scripts.review_label_roll_texture_visibility --controls
 python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb --visibility
 python -m pytest -q tests/test_label_roll_texture_visibility_return.py
 ```
+
+## Cue-loss attribution and local issue drafts
+
+The visibility report records each lost probe identity and separates appearance loss, geometric visibility loss, and their combination. In the shifted-UV control the two lost along-slot cues at 1 s are appearance losses. The [WEB draft helper](../../scripts/draft_web_label_roll_texture_issue.py) selects one mechanism and includes a witness, hashes and reproduction steps. It produces a local draft only after declared receipt binding. Identity creates no draft. Actual service provenance and matched captures require manual verification before any submission.
+
+```sh
+python -m scripts.draft_web_label_roll_texture_issue /path/to/receipt.json /path/to/returned.glb
+python -m pytest -q tests/test_web_label_roll_texture_issue.py
+```

@@ -2816,3 +2816,5 @@ The [motion camera screen](workcell-label-roll-motion.md#camera-visibility-durin
 [Textured return review](workcell-label-roll-texture-motion.md#declared-return-review) now checks root translation channels alongside static UV samples. A frozen synthetic control requires review. No service result was evaluated.
 
 [Paired cue visibility](workcell-label-roll-texture-motion.md#paired-cue-visibility) compares registered cue identities as well as visible counts. Synthetic controls only.
+
+[Texture cue-loss attribution](workcell-label-roll-texture-motion.md#cue-loss-attribution-and-local-issue-drafts) distinguishes appearance and visibility losses. The WEB helper prepares local drafts only. No service issue was filed.
