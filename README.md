@@ -3658,3 +3658,5 @@ intervals do not bound the changed-plant simulations.
 [Label-roll replay](docs/physical_ai/frame-label-roll-replay.md) tests the selected command dynamically. The [workcell fixture](docs/physical_ai/workcell-label-roll.md) provides a separate synthetic mesh for beta preflight.
 
 [Label-roll retiming](docs/physical_ai/frame-label-roll-retime.md) passes the synthetic gates at 1.50 s. [Workcell return review](docs/physical_ai/workcell-label-roll.md#local-return-review) supports declared WEB and APP evidence.
+
+[Label-roll payload sensitivity](docs/physical_ai/frame-label-roll-payload.md) records a conditional 150 g failure in torque and stress reserve despite passing tracking. Independent commissioning remains unassessed.

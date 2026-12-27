@@ -24461,3 +24461,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Retiming](frame-label-roll-retime.md) passes all nine modeled gates at 1.50 s. The original deadline is missed at 32.050 mm error. No intermediate schedule was evaluated.
 - [Workcell return review](workcell-label-roll.md#local-return-review) binds declared WEB and APP evidence. A synthetic 30 µm shift loses the positive clearance bound while preserving sampled visibility. Removing the arbor changes visibility.
 - Five focused tests pass and the retiming replay is byte-identical. Both guides reviewed. WEB session expired and refreshed organizer search found no match. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Label-roll payload sensitivity
+
+- [Conditional load step](frame-label-roll-payload.md) holds the 48-tick command and design fixed. At 150 g, tracking passes at 0.687 mm, but 3.727 N·m requested torque and 92.583 kPa stress exceed their reserves. Both stationary endpoints pass. No qualified handoff or independent 150 g commissioning.
+- Two focused tests pass and the report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
