@@ -2449,3 +2449,5 @@ The bound reviewer accepts `--support-direction-xz` for the [directional acceler
 The bound reviewer can draft a [directional support capability finding](workcell-bushing-support.md#support-capability-finding-drafts) after receipt checks. Synthetic controls are not service defects.
 
 [Workcell seating case](web-bushing-seat-case.md) prepares one authored 499,146-triangle source and a source-relative return review. Live novelty and quote remain unverified.
+
+[Seating camera plan](web-bushing-seat-case.md#fixed-camera-selection) selects an oblique synthetic view with visible source and candidate samples. No WEB output was evaluated.

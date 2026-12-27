@@ -26,3 +26,19 @@ env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/tes
 
 The receipt checks are local consistency checks. They do not authenticate
 service execution. No WEB submission or APP result is recorded for this case.
+
+## Fixed camera selection
+
+The [camera plan](web-bushing-seat-camera-v1.json) compares three synthetic
+1280 × 720 views at 50° vertical field of view. The oblique view has 36/49
+visible source rays and 30/49 visible candidate rays. The reverse view has no
+visible rays in either condition. The projected bounding-box center shift in
+the oblique view is 178.24 px. Rays sample each object's own projected box,
+so these counts do not measure same-pixel correspondence or detector accuracy.
+The view is a local inspection aid for the intentional offset. No WEB result
+or calibrated camera measurement is established.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.plan_web_bushing_seat_camera
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m pytest -q tests/test_plan_web_bushing_seat_camera.py
+```

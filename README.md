@@ -3570,3 +3570,5 @@ intervals do not bound the changed-plant simulations.
 [Closed-loop grating transfer](docs/physical_ai/grating-spring-feedback.md) passes both modeled starts with a 0.000264 N·m torque margin. Installed hardware remains unqualified.
 
 [Spring-rate mismatch](docs/physical_ai/grating-spring-mismatch.md) retains both failed torque gates under an illustrative 5% weaker plant. Tracking passes in both simulated starts; hardware remains unqualified.
+
+[Robust spring selection](docs/physical_ai/grating-robust-rate.md) selects 23 active turns on a fixed-reference ±5% rate screen. Changed-rate closed-loop performance remains unverified.

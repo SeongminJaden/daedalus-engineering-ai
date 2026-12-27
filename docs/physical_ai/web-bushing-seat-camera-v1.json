@@ -1,0 +1,84 @@
+{
+  "schema": "daedalus.web_bushing_seat_camera_plan.v1",
+  "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+  "candidate_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+  "image_px": [
+    1280,
+    720
+  ],
+  "vertical_fov_deg": 50,
+  "grid": 7,
+  "views": [
+    {
+      "view": "axial",
+      "eye_m": [
+        -0.009999999776482582,
+        0.8864999961853027,
+        -0.550000011920929
+      ],
+      "aim_m": [
+        -0.009999999776482582,
+        0.7664999961853027,
+        -0.550000011920929
+      ],
+      "source_rays": {
+        "target_miss": 17,
+        "visible": 32
+      },
+      "candidate_rays": {
+        "target_miss": 11,
+        "visible": 25,
+        "occluded": 13
+      },
+      "projected_bbox_center_shift_px": 262.5859712691331
+    },
+    {
+      "view": "oblique",
+      "eye_m": [
+        0.060000000223517425,
+        0.8664999961853027,
+        -0.5100000119209289
+      ],
+      "aim_m": [
+        -0.009999999776482582,
+        0.7664999961853027,
+        -0.550000011920929
+      ],
+      "source_rays": {
+        "target_miss": 13,
+        "visible": 36
+      },
+      "candidate_rays": {
+        "target_miss": 12,
+        "visible": 30,
+        "occluded": 7
+      },
+      "projected_bbox_center_shift_px": 178.24468839920138
+    },
+    {
+      "view": "reverse",
+      "eye_m": [
+        -0.009999999776482582,
+        0.6464999961853027,
+        -0.550000011920929
+      ],
+      "aim_m": [
+        -0.009999999776482582,
+        0.7664999961853027,
+        -0.550000011920929
+      ],
+      "source_rays": {
+        "target_miss": 13,
+        "occluded": 36
+      },
+      "candidate_rays": {
+        "target_miss": 13,
+        "occluded": 36
+      },
+      "projected_bbox_center_shift_px": 304.9062512013648
+    }
+  ],
+  "selected_view": "oblique",
+  "service_result": false,
+  "scope": "Synthetic fixed-view opaque ray samples and projected bounding-box displacement. No detector, camera calibration, temporal visibility or WEB result is established."
+}

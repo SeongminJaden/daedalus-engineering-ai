@@ -1,0 +1,28 @@
+{
+  "schema": "daedalus.app_grating_spring_preflight.v1",
+  "design_source_sha256": "02f71197148fdd592c68d18e3ff35dabe84f78dc9874c485288d7f1771cb8be6",
+  "dimensions_turns_diameter_wire_m": [
+    23,
+    0.006,
+    0.0006
+  ],
+  "pitch_factor": 1.1,
+  "input": {
+    "sha256": "c6e79ffcce067b42d247779aed15707239a9477103590a6050ca30edf17bd266",
+    "triangles": 47136,
+    "watertight": true,
+    "winding_consistent": true,
+    "positive_sections": 23,
+    "negative_sections": 23,
+    "max_pitch_error_m": 2.7164303705723425e-10,
+    "max_wire_diameter_error_m": 3.675396129247969e-07,
+    "volume_m3": 1.193082095515814e-07,
+    "analytic_volume_m3": 1.2265560464517695e-07,
+    "relative_volume_error": 0.027291008048747695,
+    "local_pass": true
+  },
+  "host_approved": false,
+  "submission_authorized": false,
+  "service_result": false,
+  "scope": "Synthetic cut-wire helix without hooks, with illustrative pitch. Installed extension, strength and GPU performance are not modeled. No APP result is established."
+}
