@@ -2924,3 +2924,7 @@ camera configuration and service results remain unverified.
 The [paired rotation screen](web-label-roll-rotation.md#paired-rotation-discrimination)
 finds two source pairs above a 5 px projection threshold. It provides a
 local control only. APP access and output remain unverified.
+
+The [local screen profile](web-label-roll-rotation.md#local-screen-resource-profile)
+records CPU process cost for source analysis. It provides no GPU memory,
+cloud billing or APP runtime measurement.

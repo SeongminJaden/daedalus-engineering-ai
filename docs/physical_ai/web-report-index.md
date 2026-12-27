@@ -2622,3 +2622,7 @@ selected pose has four of 12 visible source samples. No WEB output was tested.
 [Paired rotation discrimination](web-label-roll-rotation.md#paired-rotation-discrimination)
 finds two visible source pairs above the illustrative 5 px screen at the
 selected camera. Hidden pairs remain unassessed.
+
+[Local screen profile](web-label-roll-rotation.md#local-screen-resource-profile)
+records CPU timing and process peak RSS for the source screens. No service
+runtime was measured.

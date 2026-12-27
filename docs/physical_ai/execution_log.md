@@ -24751,3 +24751,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Tolerance decision](ak70-tolerance-decision.md) verifies twelve phase traces across three lengths. The nominal design passes registered limits. A 3.670 N·m cap rejects the +1 mm encoder sample by 0.000398 N·m. Missing coverage yields no selection.
 - [Paired rotation screen](web-label-roll-rotation.md#paired-rotation-discrimination) compares visible source anchors under rotation and translation. Three pairs are jointly visible and two exceed 5 px. This is a geometric control.
 - Seven focused tests pass. Decision and camera reports replay byte-identically. Official guides reviewed and organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Paired tolerance dataset and local screen profile
+
+- [Tolerance dataset](ak70-tolerance-dataset.md) exports six unique task episodes, three commissioning records and four reused decisions. The strict reader keeps the cohort in one retrospective evaluation group and rejects altered provenance or split leakage.
+- [Local screen profile](web-label-roll-rotation.md#local-screen-resource-profile) records CPU stage times and process peak RSS. The report hashes match the archived camera screens. No GPU or service runtime was measured.
+- Eleven focused tests pass. Official guides reviewed and organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

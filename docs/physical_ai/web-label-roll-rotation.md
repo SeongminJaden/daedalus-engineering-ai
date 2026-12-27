@@ -66,3 +66,14 @@ null displacement. This is geometric projection evidence, without rendering,
 recognition or a service result.
 
 Reproduce with `.venv/bin/python -m scripts.audit_selected_spool_rotation`.
+
+## Local screen resource profile
+
+The [single-run profile](selected-spool-screen-profile-v1.json) measured
+0.165 s for camera selection and 0.126 s for paired discrimination, with
+205,848,576 bytes of cumulative process peak RSS. The process includes
+imports and source construction. Report hashes match the archived screens.
+Timing is environment dependent and the RSS is not GPU memory. No APP or
+WEB runtime or cloud cost was measured.
+
+Reproduce with `.venv/bin/python -m scripts.profile_selected_spool_screen`.

@@ -1,0 +1,776 @@
+{
+  "commissioning": {
+    "4450e6f2f171fcead03290a05435295ee87bf910eb4c9cdcc7b6828a645ff004": {
+      "phases": {
+        "hold": {
+          "failures": [],
+          "metrics": {
+            "mass_kg": 0.8126604384615386,
+            "stress_pa": 67061.88899359806,
+            "torque_nm": 3.2544917559098656
+          },
+          "pointer": "/commissioning/hold/run/trace",
+          "status": "passed",
+          "trace_sha256": "5149d12384c26779c0fe1797eed54d7a7655b1a7a1ff1daf0d22a824651029e4"
+        },
+        "movement": {
+          "failures": [],
+          "metrics": {
+            "mass_kg": 0.8126604384615386,
+            "stress_pa": 68275.83032579768,
+            "torque_nm": 3.2852331065763503
+          },
+          "pointer": "/commissioning/movement/run/trace",
+          "status": "passed",
+          "trace_sha256": "ff41ad812fcaa11ca3b1331b4ed6ae6703937cd5836aab5a869bfc1768c189da"
+        }
+      },
+      "release_pointer": "/release",
+      "release_sha256": "5aaefce74d3f5e2062947edcc1be5c2cc43b489eb4afe9f317a213c0fb50fd42",
+      "source": "embodiment-ak70-short-link-120g-v1.json"
+    },
+    "98fe7aec9a2f3ca7466d820cb9274518586841f7841395d56da4b0ca522edf76": {
+      "phases": {
+        "hold": {
+          "failures": [],
+          "metrics": {
+            "mass_kg": 0.8103357384615386,
+            "stress_pa": 66824.26161648551,
+            "torque_nm": 3.2459194168646497
+          },
+          "pointer": "/samples/0/commissioning/hold/run/trace",
+          "status": "passed",
+          "trace_sha256": "b8d5fbce96d072db2f17ef2dc555a23fc5595e9cc7a83dd8b361be6cb6d0f36a"
+        },
+        "movement": {
+          "failures": [],
+          "metrics": {
+            "mass_kg": 0.8103357384615386,
+            "stress_pa": 68027.71634771448,
+            "torque_nm": 3.276420805092576
+          },
+          "pointer": "/samples/0/commissioning/movement/run/trace",
+          "status": "passed",
+          "trace_sha256": "b403d2cb41811930c2b950ac192966fef46712ca68647b2c20598950545e0907"
+        }
+      },
+      "release_pointer": "/samples/0/release",
+      "release_sha256": "eff180545115fbca613857aef079573a84b0737e00ef3370b8916e9fdf3fb1ae",
+      "source": "embodiment-ak70-length-tolerance-v1.json"
+    },
+    "e830d6761407c8585394171721c5a99ab2734deba6f08cecc1cb69f4a0e88df5": {
+      "phases": {
+        "hold": {
+          "failures": [],
+          "metrics": {
+            "mass_kg": 0.8149851384615385,
+            "stress_pa": 67300.62079158638,
+            "torque_nm": 3.2630882804670125
+          },
+          "pointer": "/samples/1/commissioning/hold/run/trace",
+          "status": "passed",
+          "trace_sha256": "b1400fd94921bec9e790578b3bba016ad4363f11e99177ca5774eadec1fafc76"
+        },
+        "movement": {
+          "failures": [],
+          "metrics": {
+            "mass_kg": 0.8149851384615385,
+            "stress_pa": 68525.10918115149,
+            "torque_nm": 3.2940716236071355
+          },
+          "pointer": "/samples/1/commissioning/movement/run/trace",
+          "status": "passed",
+          "trace_sha256": "e6e5263328e2421cabd1eb17792f98e98fc71c5471b09f2d1667ff07cae52c14"
+        }
+      },
+      "release_pointer": "/samples/1/release",
+      "release_sha256": "19df515de3c3f7f5619a4d756ac6f1e79819a1c0489222d6db2d52bc03a711a7",
+      "source": "embodiment-ak70-length-tolerance-v1.json"
+    }
+  },
+  "decisions": {
+    "mass_budget": {
+      "receipt": {
+        "caps": {
+          "mass_kg": 0.814,
+          "stress_pa": 92000.0,
+          "task_error_m": 0.001,
+          "torque_nm": 3.7
+        },
+        "failed": [
+          {
+            "margin": -0.0009851384615385816,
+            "offset_mm": 1,
+            "phase": "movement",
+            "reason": "mass_kg"
+          },
+          {
+            "margin": -0.0009851384615385816,
+            "offset_mm": 1,
+            "phase": "hold",
+            "reason": "mass_kg"
+          },
+          {
+            "margin": -0.0009851384615385816,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "reason": "mass_kg"
+          },
+          {
+            "margin": -0.0009851384615385816,
+            "offset_mm": 1,
+            "phase": "drain",
+            "reason": "mass_kg"
+          }
+        ],
+        "selected_design": null,
+        "status": "ineligible",
+        "unknown": [],
+        "worst": {
+          "mass_kg": {
+            "margin": -0.0009851384615385816,
+            "offset_mm": 1,
+            "phase": "movement",
+            "trace_sha256": "e6e5263328e2421cabd1eb17792f98e98fc71c5471b09f2d1667ff07cae52c14",
+            "value": 0.8149851384615385
+          },
+          "stress_pa": {
+            "margin": 6092.317744868662,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+            "value": 85907.68225513134
+          },
+          "task_error_m": {
+            "margin": 0.0002798486377267632,
+            "offset_mm": 1,
+            "phase": "drain",
+            "trace_sha256": "fa1bee0cf234fb56fe37ebf4d7fd554fce0337926445516c236a49d42db6018e",
+            "value": 0.0007201513622732368
+          },
+          "torque_nm": {
+            "margin": 0.029601954921543605,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+            "value": 3.6703980450784566
+          }
+        }
+      },
+      "source": "embodiment-ak70-tolerance-decision-v1.json",
+      "source_pointer": "/decisions/mass_budget"
+    },
+    "registered": {
+      "receipt": {
+        "caps": {
+          "mass_kg": 1.2,
+          "stress_pa": 92000.0,
+          "task_error_m": 0.001,
+          "torque_nm": 3.7
+        },
+        "failed": [],
+        "selected_design": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "status": "eligible",
+        "unknown": [],
+        "worst": {
+          "mass_kg": {
+            "margin": 0.38501486153846143,
+            "offset_mm": 1,
+            "phase": "movement",
+            "trace_sha256": "e6e5263328e2421cabd1eb17792f98e98fc71c5471b09f2d1667ff07cae52c14",
+            "value": 0.8149851384615385
+          },
+          "stress_pa": {
+            "margin": 6092.317744868662,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+            "value": 85907.68225513134
+          },
+          "task_error_m": {
+            "margin": 0.0002798486377267632,
+            "offset_mm": 1,
+            "phase": "drain",
+            "trace_sha256": "fa1bee0cf234fb56fe37ebf4d7fd554fce0337926445516c236a49d42db6018e",
+            "value": 0.0007201513622732368
+          },
+          "torque_nm": {
+            "margin": 0.029601954921543605,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+            "value": 3.6703980450784566
+          }
+        }
+      },
+      "source": "embodiment-ak70-tolerance-decision-v1.json",
+      "source_pointer": "/decisions/registered"
+    },
+    "stress_budget": {
+      "receipt": {
+        "caps": {
+          "mass_kg": 1.2,
+          "stress_pa": 85800.0,
+          "task_error_m": 0.001,
+          "torque_nm": 3.7
+        },
+        "failed": [
+          {
+            "margin": -107.68225513133802,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "reason": "stress_pa"
+          }
+        ],
+        "selected_design": null,
+        "status": "ineligible",
+        "unknown": [],
+        "worst": {
+          "mass_kg": {
+            "margin": 0.38501486153846143,
+            "offset_mm": 1,
+            "phase": "movement",
+            "trace_sha256": "e6e5263328e2421cabd1eb17792f98e98fc71c5471b09f2d1667ff07cae52c14",
+            "value": 0.8149851384615385
+          },
+          "stress_pa": {
+            "margin": -107.68225513133802,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+            "value": 85907.68225513134
+          },
+          "task_error_m": {
+            "margin": 0.0002798486377267632,
+            "offset_mm": 1,
+            "phase": "drain",
+            "trace_sha256": "fa1bee0cf234fb56fe37ebf4d7fd554fce0337926445516c236a49d42db6018e",
+            "value": 0.0007201513622732368
+          },
+          "torque_nm": {
+            "margin": 0.029601954921543605,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+            "value": 3.6703980450784566
+          }
+        }
+      },
+      "source": "embodiment-ak70-tolerance-decision-v1.json",
+      "source_pointer": "/decisions/stress_budget"
+    },
+    "torque_reserve": {
+      "receipt": {
+        "caps": {
+          "mass_kg": 1.2,
+          "stress_pa": 92000.0,
+          "task_error_m": 0.001,
+          "torque_nm": 3.67
+        },
+        "failed": [
+          {
+            "margin": -0.0003980450784566436,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "reason": "torque_nm"
+          }
+        ],
+        "selected_design": null,
+        "status": "ineligible",
+        "unknown": [],
+        "worst": {
+          "mass_kg": {
+            "margin": 0.38501486153846143,
+            "offset_mm": 1,
+            "phase": "movement",
+            "trace_sha256": "e6e5263328e2421cabd1eb17792f98e98fc71c5471b09f2d1667ff07cae52c14",
+            "value": 0.8149851384615385
+          },
+          "stress_pa": {
+            "margin": 6092.317744868662,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+            "value": 85907.68225513134
+          },
+          "task_error_m": {
+            "margin": 0.0002798486377267632,
+            "offset_mm": 1,
+            "phase": "drain",
+            "trace_sha256": "fa1bee0cf234fb56fe37ebf4d7fd554fce0337926445516c236a49d42db6018e",
+            "value": 0.0007201513622732368
+          },
+          "torque_nm": {
+            "margin": -0.0003980450784566436,
+            "offset_mm": 1,
+            "phase": "encoder",
+            "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c",
+            "value": 3.6703980450784566
+          }
+        }
+      },
+      "source": "embodiment-ak70-tolerance-decision-v1.json",
+      "source_pointer": "/decisions/torque_reserve"
+    }
+  },
+  "episodes": [
+    {
+      "episode_pointer": "/samples/0/tasks/encoder",
+      "group_id": "0a3a2a35aa284933d84672cb3246c3f5ce6301b787cfdb7b11059a24fc8e11eb",
+      "id": "1ddcd2facdb0164c8171af427e5cc2b5c900318ccb97b1d2459bcb3e811177be",
+      "input": {
+        "commissioning_id": "98fe7aec9a2f3ca7466d820cb9274518586841f7841395d56da4b0ca522edf76",
+        "design_sha256": "94d711b03a64b6b8c288105febbf1f01b02cd0fac03cbab6cdc42c360fc4c0d3",
+        "drive": "cubemars_ak70_10_kv100",
+        "goal_m": [
+          0.54,
+          0.22,
+          0.095
+        ],
+        "ik_seed_rule": "wrist_pitch_plus",
+        "length_m": 0.12446153846153848,
+        "mass_kg": 0.8103357384615386,
+        "material_id": "alsi10mg_slm",
+        "nominal_design_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "offset_mm": -1,
+        "payload_kg": 0.12,
+        "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+        "rates_hz": [
+          32,
+          256
+        ],
+        "release_sha256": "eff180545115fbca613857aef079573a84b0737e00ef3370b8916e9fdf3fb1ae",
+        "section": {
+          "outer_height_m": 0.09,
+          "outer_width_m": 0.04,
+          "wall_thickness_m": 0.0035
+        },
+        "task": "encoder",
+        "ticks": 64
+      },
+      "output": {
+        "command_m": [
+          0.54,
+          0.21999999999999997,
+          0.09499999999999999
+        ],
+        "dynamic_pass": true,
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8103357384615386,
+          "stress_pa": 85415.48854572551,
+          "task_error_m": 0.00021571531140388055,
+          "torque_nm": 3.657134109604023
+        },
+        "seed_rad": [
+          -0.03977622978712652,
+          0.019040830534569744,
+          0.7541679520950494,
+          -0.012931389410021461,
+          -0.8846411556989615,
+          -2.131989525803668e-06
+        ],
+        "simulation_checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "status": "passed",
+        "trace_sha256": "5bd4516a04efa91f43f4d0311ca90796d47c27cbee778fe9e8c9ad18bd5c929e"
+      },
+      "role": "retrospective_design_evaluation",
+      "source": "embodiment-ak70-length-tolerance-v1.json",
+      "trace_pointer": "/samples/0/tasks/encoder/run/trace"
+    },
+    {
+      "episode_pointer": "/samples/0/tasks/drain",
+      "group_id": "0a3a2a35aa284933d84672cb3246c3f5ce6301b787cfdb7b11059a24fc8e11eb",
+      "id": "c65930dcaf9cb1a9e76d23815628164ae41ac57230aad9a8d7e0e5c30f09ce5e",
+      "input": {
+        "commissioning_id": "98fe7aec9a2f3ca7466d820cb9274518586841f7841395d56da4b0ca522edf76",
+        "design_sha256": "94d711b03a64b6b8c288105febbf1f01b02cd0fac03cbab6cdc42c360fc4c0d3",
+        "drive": "cubemars_ak70_10_kv100",
+        "goal_m": [
+          0.375,
+          0.11,
+          0.145
+        ],
+        "ik_seed_rule": "carried",
+        "length_m": 0.12446153846153848,
+        "mass_kg": 0.8103357384615386,
+        "material_id": "alsi10mg_slm",
+        "nominal_design_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "offset_mm": -1,
+        "payload_kg": 0.12,
+        "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+        "rates_hz": [
+          32,
+          256
+        ],
+        "release_sha256": "eff180545115fbca613857aef079573a84b0737e00ef3370b8916e9fdf3fb1ae",
+        "section": {
+          "outer_height_m": 0.09,
+          "outer_width_m": 0.04,
+          "wall_thickness_m": 0.0035
+        },
+        "task": "drain",
+        "ticks": 64
+      },
+      "output": {
+        "command_m": [
+          0.375,
+          0.11,
+          0.145
+        ],
+        "dynamic_pass": true,
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8103357384615386,
+          "stress_pa": 67178.01676488284,
+          "task_error_m": 0.0007182118810695411,
+          "torque_nm": 3.2455827258150487
+        },
+        "seed_rad": [
+          -0.03977622978712652,
+          0.019040830534569744,
+          0.7541679520950494,
+          -0.012931389410021461,
+          -1.5846411556989615,
+          -2.131989525803668e-06
+        ],
+        "simulation_checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "status": "passed",
+        "trace_sha256": "38feb6c453326260d29822787dd1e196d826268ab547dd805e3cf60c07521474"
+      },
+      "role": "retrospective_design_evaluation",
+      "source": "embodiment-ak70-length-tolerance-v1.json",
+      "trace_pointer": "/samples/0/tasks/drain/run/trace"
+    },
+    {
+      "episode_pointer": "/tasks/encoder",
+      "group_id": "0a3a2a35aa284933d84672cb3246c3f5ce6301b787cfdb7b11059a24fc8e11eb",
+      "id": "68fe3ae58145ee1659fcef2172eeb1793753c43fe55a88326ff2acd324dc28ca",
+      "input": {
+        "commissioning_id": "4450e6f2f171fcead03290a05435295ee87bf910eb4c9cdcc7b6828a645ff004",
+        "design_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "drive": "cubemars_ak70_10_kv100",
+        "goal_m": [
+          0.54,
+          0.22,
+          0.095
+        ],
+        "ik_seed_rule": "wrist_pitch_plus",
+        "length_m": 0.12546153846153849,
+        "mass_kg": 0.8126604384615386,
+        "material_id": "alsi10mg_slm",
+        "nominal_design_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "offset_mm": 0,
+        "payload_kg": 0.12,
+        "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+        "rates_hz": [
+          32,
+          256
+        ],
+        "release_sha256": "5aaefce74d3f5e2062947edcc1be5c2cc43b489eb4afe9f317a213c0fb50fd42",
+        "section": {
+          "outer_height_m": 0.09,
+          "outer_width_m": 0.04,
+          "wall_thickness_m": 0.0035
+        },
+        "task": "encoder",
+        "ticks": 64
+      },
+      "output": {
+        "command_m": [
+          0.54,
+          0.21999999999999997,
+          0.095
+        ],
+        "dynamic_pass": true,
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8126604384615386,
+          "stress_pa": 85662.98732233713,
+          "task_error_m": 0.00023198674472252795,
+          "torque_nm": 3.6637604102793637
+        },
+        "seed_rad": [
+          -0.03976674333065431,
+          0.019007679253163344,
+          0.7541389284160703,
+          -0.012959301455662835,
+          -0.890751588795273,
+          -1.9731630087392638e-06
+        ],
+        "simulation_checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "status": "passed",
+        "trace_sha256": "1e8bd342338eed1421d4fda079172cbc66a73be8d06f8f6241d98ccd84c13c56"
+      },
+      "role": "retrospective_design_evaluation",
+      "source": "embodiment-ak70-short-link-120g-v1.json",
+      "trace_pointer": "/tasks/encoder/run/trace"
+    },
+    {
+      "episode_pointer": "/tasks/drain",
+      "group_id": "0a3a2a35aa284933d84672cb3246c3f5ce6301b787cfdb7b11059a24fc8e11eb",
+      "id": "e256848f31fe4d91472ae18b741c8cc306bb38a7ed7003e12ae351df3ddf8eed",
+      "input": {
+        "commissioning_id": "4450e6f2f171fcead03290a05435295ee87bf910eb4c9cdcc7b6828a645ff004",
+        "design_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "drive": "cubemars_ak70_10_kv100",
+        "goal_m": [
+          0.375,
+          0.11,
+          0.145
+        ],
+        "ik_seed_rule": "carried",
+        "length_m": 0.12546153846153849,
+        "mass_kg": 0.8126604384615386,
+        "material_id": "alsi10mg_slm",
+        "nominal_design_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "offset_mm": 0,
+        "payload_kg": 0.12,
+        "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+        "rates_hz": [
+          32,
+          256
+        ],
+        "release_sha256": "5aaefce74d3f5e2062947edcc1be5c2cc43b489eb4afe9f317a213c0fb50fd42",
+        "section": {
+          "outer_height_m": 0.09,
+          "outer_width_m": 0.04,
+          "wall_thickness_m": 0.0035
+        },
+        "task": "drain",
+        "ticks": 64
+      },
+      "output": {
+        "command_m": [
+          0.375,
+          0.11000000000000001,
+          0.145
+        ],
+        "dynamic_pass": true,
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8126604384615386,
+          "stress_pa": 67448.13429058927,
+          "task_error_m": 0.0007191915384473884,
+          "torque_nm": 3.254151582081673
+        },
+        "seed_rad": [
+          -0.03976674333065431,
+          0.019007679253163344,
+          0.7541389284160703,
+          -0.012959301455662835,
+          -1.590751588795273,
+          -1.9731630087392638e-06
+        ],
+        "simulation_checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "status": "passed",
+        "trace_sha256": "6e2590a90b4f11085c863d1d017a89c54636eb804af603df8e07b50336a4c43e"
+      },
+      "role": "retrospective_design_evaluation",
+      "source": "embodiment-ak70-short-link-120g-v1.json",
+      "trace_pointer": "/tasks/drain/run/trace"
+    },
+    {
+      "episode_pointer": "/samples/1/tasks/encoder",
+      "group_id": "0a3a2a35aa284933d84672cb3246c3f5ce6301b787cfdb7b11059a24fc8e11eb",
+      "id": "602c7eb15d153c59a0de47147ae4ee8aade18042029eecf6580f20ce0b377e77",
+      "input": {
+        "commissioning_id": "e830d6761407c8585394171721c5a99ab2734deba6f08cecc1cb69f4a0e88df5",
+        "design_sha256": "d4f4b844490f4b0384315eb650735c81ebf6bd364b117830eacd44973c638981",
+        "drive": "cubemars_ak70_10_kv100",
+        "goal_m": [
+          0.54,
+          0.22,
+          0.095
+        ],
+        "ik_seed_rule": "wrist_pitch_plus",
+        "length_m": 0.1264615384615385,
+        "mass_kg": 0.8149851384615385,
+        "material_id": "alsi10mg_slm",
+        "nominal_design_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "offset_mm": 1,
+        "payload_kg": 0.12,
+        "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+        "rates_hz": [
+          32,
+          256
+        ],
+        "release_sha256": "19df515de3c3f7f5619a4d756ac6f1e79819a1c0489222d6db2d52bc03a711a7",
+        "section": {
+          "outer_height_m": 0.09,
+          "outer_width_m": 0.04,
+          "wall_thickness_m": 0.0035
+        },
+        "task": "encoder",
+        "ticks": 64
+      },
+      "output": {
+        "command_m": [
+          0.54,
+          0.22,
+          0.09499999999999999
+        ],
+        "dynamic_pass": true,
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8149851384615385,
+          "stress_pa": 85907.68225513134,
+          "task_error_m": 0.00024621464455670583,
+          "torque_nm": 3.6703980450784566
+        },
+        "seed_rad": [
+          -0.03975754165481392,
+          0.0189521314699543,
+          0.7541188681374419,
+          -0.012986897948667028,
+          -0.8968313299794601,
+          -1.8153332009851156e-06
+        ],
+        "simulation_checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "status": "passed",
+        "trace_sha256": "ae3469091884906ddd1267c963a9fcaf9cc8ae6c52fea197e1a2bafad5c6d66c"
+      },
+      "role": "retrospective_design_evaluation",
+      "source": "embodiment-ak70-length-tolerance-v1.json",
+      "trace_pointer": "/samples/1/tasks/encoder/run/trace"
+    },
+    {
+      "episode_pointer": "/samples/1/tasks/drain",
+      "group_id": "0a3a2a35aa284933d84672cb3246c3f5ce6301b787cfdb7b11059a24fc8e11eb",
+      "id": "6c31af5c2e5cdc7c3458d18237c43b0b74cfe00d5058a6648a7485222fd3111d",
+      "input": {
+        "commissioning_id": "e830d6761407c8585394171721c5a99ab2734deba6f08cecc1cb69f4a0e88df5",
+        "design_sha256": "d4f4b844490f4b0384315eb650735c81ebf6bd364b117830eacd44973c638981",
+        "drive": "cubemars_ak70_10_kv100",
+        "goal_m": [
+          0.375,
+          0.11,
+          0.145
+        ],
+        "ik_seed_rule": "carried",
+        "length_m": 0.1264615384615385,
+        "mass_kg": 0.8149851384615385,
+        "material_id": "alsi10mg_slm",
+        "nominal_design_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "offset_mm": 1,
+        "payload_kg": 0.12,
+        "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+        "rates_hz": [
+          32,
+          256
+        ],
+        "release_sha256": "19df515de3c3f7f5619a4d756ac6f1e79819a1c0489222d6db2d52bc03a711a7",
+        "section": {
+          "outer_height_m": 0.09,
+          "outer_width_m": 0.04,
+          "wall_thickness_m": 0.0035
+        },
+        "task": "drain",
+        "ticks": 64
+      },
+      "output": {
+        "command_m": [
+          0.375,
+          0.11000000000000001,
+          0.14499999999999996
+        ],
+        "dynamic_pass": true,
+        "failures": [],
+        "metrics": {
+          "mass_kg": 0.8149851384615385,
+          "stress_pa": 67721.86377376666,
+          "task_error_m": 0.0007201513622732368,
+          "torque_nm": 3.262744638738845
+        },
+        "seed_rad": [
+          -0.03975754165481392,
+          0.0189521314699543,
+          0.7541188681374419,
+          -0.012986897948667028,
+          -1.59683132997946,
+          -1.8153332009851156e-06
+        ],
+        "simulation_checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "status": "passed",
+        "trace_sha256": "fa1bee0cf234fb56fe37ebf4d7fd554fce0337926445516c236a49d42db6018e"
+      },
+      "role": "retrospective_design_evaluation",
+      "source": "embodiment-ak70-length-tolerance-v1.json",
+      "trace_pointer": "/samples/1/tasks/drain/run/trace"
+    }
+  ],
+  "policy": "frozen radial Cartesian policy",
+  "provenance": "synthetic_closed_loop_simulation",
+  "schema": "daedalus.embodiment.ak70_tolerance_episodes.v1",
+  "sources": {
+    "embodiment-ak70-length-tolerance-v1.json": "41ec20de861565f4854e7321f53b0680753769c45062c5afe9783e649a42a6e9",
+    "embodiment-ak70-short-link-120g-v1.json": "4bba30df3adb29e95d0ef83b680d1647edbf35cfcf8ab63ef6ec26282e55e877",
+    "embodiment-ak70-tolerance-decision-v1.json": "238c69482776fb7f252c1de2afc1ecb2c4a8f3f3fba68f73743a2caeec1f9d31"
+  },
+  "split_group": {
+    "id": "0a3a2a35aa284933d84672cb3246c3f5ce6301b787cfdb7b11059a24fc8e11eb",
+    "role": "retrospective_design_evaluation",
+    "rule": "Keep both tasks and all three related lengths together. No independent fold within cohort."
+  },
+  "usage": "Paired design evaluation only. Four budget decisions reuse six task episodes and three commissioning events. Discrete samples; no policy-training, continuous-tolerance or hardware labels."
+}

@@ -3805,3 +3805,8 @@ margin. Continuous tolerance and hardware performance remain unverified.
 [The sampled-tolerance decision](docs/physical_ai/ak70-tolerance-decision.md)
 qualifies the nominal design across three observed lengths at 120 g.
 A 3.670 N·m torque cap rejects it. Missing samples yield no selection.
+
+The [paired tolerance dataset](docs/physical_ai/ak70-tolerance-dataset.md)
+exports six simulated task episodes, three commissioning records and four
+reused budget decisions. Its single evaluation group prevents related
+designs from leaking across splits.

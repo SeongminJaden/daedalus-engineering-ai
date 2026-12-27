@@ -1,0 +1,20 @@
+{
+  "schema": "daedalus.selected_spool_screen_profile.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "candidate_sha256": "d29a9365923a918270d0a6f815880bf9a3d7bf4d6d08df762c1a6822a2743758",
+  "selection_sha256": "b4516db3542960d85a64087576c9cb451063f9e105a36d1a70097fd939d52e21",
+  "stages": {
+    "camera_selection": {
+      "elapsed_s": 0.16535145789384842,
+      "report_sha256": "da9fa63f7bd03895b7969daa2ef6e2e078fd1ca0cb4fdc5a4f531bde4bd59005"
+    },
+    "paired_discrimination": {
+      "elapsed_s": 0.12611249997280538,
+      "report_sha256": "8e5b6184c9941afa7334766351f615ac6aa58d8a0a0b73b018282f44aa2842e4"
+    }
+  },
+  "process_peak_rss_bytes": 205848576,
+  "python": "3.12.13",
+  "system": "Darwin",
+  "scope": "One local CPU process, including imports and source construction. Peak RSS is cumulative. No GPU, APP runtime, service cost or credits measured."
+}

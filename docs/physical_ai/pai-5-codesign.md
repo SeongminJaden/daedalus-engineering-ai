@@ -2270,3 +2270,6 @@ establish a continuous manufacturing tolerance.
 [The sampled-tolerance decision](ak70-tolerance-decision.md) verifies
 commissioning and task traces before selecting the nominal design. A
 3.670 N·m cap rejects it; missing samples yield no selection.
+
+[The tolerance dataset](ak70-tolerance-dataset.md) exports the paired inputs,
+trace-linked outcomes and reused budget decisions as one evaluation cohort.

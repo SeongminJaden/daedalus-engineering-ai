@@ -3879,3 +3879,7 @@ Group the nominal and perturbed designs together when splitting data.
 
 [The tolerance decision](ak70-tolerance-decision.md) links each decision to
 sample, phase and trace hashes. Keep the three related lengths in one split.
+
+[The paired tolerance export](ak70-tolerance-dataset.md) packages six task
+episodes and three commissioning records with hash-bound lineage. All related
+lengths and tasks share one retrospective evaluation group.
