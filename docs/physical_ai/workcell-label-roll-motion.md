@@ -15,3 +15,12 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.audit_label_roll_motion --controls
 OPENBLAS_NUM_THREADS=1 python -m scripts.audit_label_roll_motion --candidate RETURN.glb
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_label_roll_motion.py
 ```
+
+## Paired WEB and APP return review
+
+The paired reviewer requires declared receipts bound to the exact motion input and each output, distinct run IDs, and matching build, preset and settings. APP also requires a matching declared closed cloud session. It compares source-relative translation errors and their worst times for each named node. Synthetic identity/frozen tests exercise the review. No service return has been evaluated, and receipt authenticity requires manual verification.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_label_roll_motion_receipts PRIVATE_WEB.json WEB.glb PRIVATE_BUNDLE.json PRIVATE_APP.json PRIVATE_CLOUD.json APP.glb --plan-as-of 2026-12-28T12:00:00+09:00
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_label_roll_motion_receipts.py
+```

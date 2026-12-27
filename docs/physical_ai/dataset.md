@@ -3759,3 +3759,5 @@ commissioning of the changed sections remains unassessed.
 [Label-roll evidence choice](label-roll-evidence-choice.md) selects observed schedules under caller limits and preserves missing commissioning evidence.
 
 [Drain-collar transfer](frame-drain-collar-transfer.md) passes one synthetic loaded point movement on the frozen radial policy. The convex-hull policy abstains.
+
+[Two-task design choice](frame-multitask-design-choice.md) selects a shared observed design and policy under separate deadlines and shared physical limits.

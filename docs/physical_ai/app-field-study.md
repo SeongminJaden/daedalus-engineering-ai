@@ -2794,3 +2794,5 @@ The [label-roll workcell](workcell-label-roll.md) includes a local input-limit a
 The [label-roll return reviewer](workcell-label-roll.md#local-return-review) can bind a declared APP return to a closed cloud session. No APP result or cloud action has been verified.
 
 [Label-roll motion preflight](workcell-label-roll-motion.md) records local input limits and hypothetical payload for the same synthetic scene. APP entitlement, device eligibility, runtime memory and billing remain unverified.
+
+[Paired motion review](workcell-label-roll-motion.md#paired-web-and-app-return-review) requires declared closed cloud evidence before comparing the APP return. No cloud resource or APP result was verified.

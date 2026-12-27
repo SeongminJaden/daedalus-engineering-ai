@@ -3668,3 +3668,5 @@ intervals do not bound the changed-plant simulations.
 [Label-roll evidence choice](docs/physical_ai/label-roll-evidence-choice.md) selects observed schedules under caller limits and preserves missing commissioning evidence.
 
 [Drain-collar transfer](docs/physical_ai/frame-drain-collar-transfer.md) passes one synthetic loaded point movement on the frozen radial policy. The convex-hull policy abstains.
+
+[Two-task design choice](docs/physical_ai/frame-multitask-design-choice.md) selects a shared observed design and policy under separate deadlines and shared physical limits.

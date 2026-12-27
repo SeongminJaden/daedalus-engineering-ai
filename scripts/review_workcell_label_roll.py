@@ -141,10 +141,10 @@ def compare(candidate, camera=False, axial=False):
     return result
 
 
-def bind_receipt(receipt, candidate, track):
+def bind_receipt(receipt, candidate, track, expected_input=SOURCE_SHA):
     if (track not in ("web", "app") or len(candidate) > MAX_BYTES
             or receipt.get("schema") != "daedalus.beta_run_receipt.v1" or receipt.get("track") != track
-            or receipt.get("status") != "completed" or valid_sha(receipt.get("input_sha256")) != SOURCE_SHA
+            or receipt.get("status") != "completed" or valid_sha(receipt.get("input_sha256")) != valid_sha(expected_input)
             or valid_sha(receipt.get("output_sha256")) != sha(candidate)):
         raise ValueError("Incomplete or mismatched receipt")
     for key in ("run_id", "build", "preset", "receipt_reference"):
@@ -162,8 +162,7 @@ def review_web(receipt, candidate, camera=False, axial=False):
                 settings_sha256=receipt["settings_sha256"], review=compare(candidate, camera, axial))
 
 
-def review_app(receipt, candidate, bundle, cloud_bytes, plan_as_of, camera=False, axial=False):
-    bind_receipt(receipt, candidate, "app")
+def bind_app_cloud(receipt, bundle, cloud_bytes, plan_as_of):
     if receipt.get("cloud_receipt_sha256") != sha(cloud_bytes):
         raise ValueError("Cloud receipt hash mismatch")
     cloud = json.loads(cloud_bytes)
@@ -171,7 +170,12 @@ def review_app(receipt, candidate, bundle, cloud_bytes, plan_as_of, camera=False
     if (not isinstance(session, str) or not session.strip() or cloud.get("session_id") != session
             or not receipt.get("cloud_run_id") or receipt["cloud_run_id"] != cloud.get("run_id")):
         raise ValueError("Cloud session or run mismatch")
-    plan = planned_app_review(bundle, session, cloud, plan_as_of)
+    return planned_app_review(bundle, session, cloud, plan_as_of)
+
+
+def review_app(receipt, candidate, bundle, cloud_bytes, plan_as_of, camera=False, axial=False):
+    bind_receipt(receipt, candidate, "app")
+    plan = bind_app_cloud(receipt, bundle, cloud_bytes, plan_as_of)
     if plan["status"] != "declared_closed" or plan["blockers"]:
         return dict(track="app", status="review_required", blockers=plan["blockers"], review=None,
                     evidence_authenticity_verified=False, spending_authorized=False)
