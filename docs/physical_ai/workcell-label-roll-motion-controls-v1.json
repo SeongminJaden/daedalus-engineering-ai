@@ -1,0 +1,73 @@
+{
+  "schema": "daedalus.label_roll_motion_controls.v1",
+  "source_screen": {
+    "source_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+    "shaft_radial_surface_margin_um": 19.14870763829353,
+    "min_jaw_spool_x_gap_mm": {
+      "left": 1.000046730041504,
+      "right": 0.9999275207519531
+    },
+    "min_moving_pedestal_y_gap_mm": 25.000035762786865,
+    "min_fixture_base_x_gap_mm": 149.9999761581421,
+    "scope": "Conservative axis-aligned gaps for the authored translations. The fixed-axis radial bound covers the source spool profile. No contact, grasp or dynamic simulation."
+  },
+  "identity": {
+    "schema": "daedalus.label_roll_motion_review.v1",
+    "source_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+    "candidate_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+    "channel_contract": "within_contract",
+    "tracks": {
+      "label-roll-spool": {
+        "status": "linear",
+        "duration_s": 2.0,
+        "max_error_mm": 0.0,
+        "worst_time_s": 0.0
+      },
+      "label-roll-jaw-left": {
+        "status": "linear",
+        "duration_s": 2.0,
+        "max_error_mm": 0.0,
+        "worst_time_s": 0.0
+      },
+      "label-roll-jaw-right": {
+        "status": "linear",
+        "duration_s": 2.0,
+        "max_error_mm": 0.0,
+        "worst_time_s": 0.0
+      }
+    },
+    "service_provenance_verified": false,
+    "scope": "Root translation only over source seconds 0\u20132. Geometry, playback, contact and rendering unverified.",
+    "status": "compared"
+  },
+  "frozen": {
+    "schema": "daedalus.label_roll_motion_review.v1",
+    "source_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+    "candidate_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+    "channel_contract": "review_contract",
+    "tracks": {
+      "label-roll-spool": {
+        "status": "static_without_channel",
+        "duration_s": null,
+        "max_error_mm": 64.99999761581421,
+        "worst_time_s": 0.0
+      },
+      "label-roll-jaw-left": {
+        "status": "static_without_channel",
+        "duration_s": null,
+        "max_error_mm": 69.6419392943814,
+        "worst_time_s": 2.0
+      },
+      "label-roll-jaw-right": {
+        "status": "static_without_channel",
+        "duration_s": null,
+        "max_error_mm": 69.6419392943814,
+        "worst_time_s": 2.0
+      }
+    },
+    "service_provenance_verified": false,
+    "scope": "Root translation only over source seconds 0\u20132. Geometry, playback, contact and rendering unverified.",
+    "status": "review_required"
+  },
+  "synthetic": true
+}

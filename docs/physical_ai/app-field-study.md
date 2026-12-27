@@ -2792,3 +2792,5 @@ No account, application, terms acceptance or cloud resource was created.
 The [label-roll workcell](workcell-label-roll.md) includes a local input-limit and hypothetical payload screen. It does not verify APP entitlement, GPU suitability, runtime VRAM or cloud cost.
 
 The [label-roll return reviewer](workcell-label-roll.md#local-return-review) can bind a declared APP return to a closed cloud session. No APP result or cloud action has been verified.
+
+[Label-roll motion preflight](workcell-label-roll-motion.md) records local input limits and hypothetical payload for the same synthetic scene. APP entitlement, device eligibility, runtime memory and billing remain unverified.

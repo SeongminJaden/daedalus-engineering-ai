@@ -6909,3 +6909,5 @@ commissioning of the changed sections remains unassessed.
 [Independent loaded release](frame-label-roll-loaded-commission.md) passes the conditional label-roll task comparison from a separately simulated 150 g commissioning state. Hardware remains unassessed.
 
 [Label-roll evidence choice](label-roll-evidence-choice.md) selects observed schedules under caller limits and preserves missing commissioning evidence.
+
+[Drain-collar transfer](frame-drain-collar-transfer.md) passes one synthetic loaded point movement on the frozen radial policy. The convex-hull policy abstains.

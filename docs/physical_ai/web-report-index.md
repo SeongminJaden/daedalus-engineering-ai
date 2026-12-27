@@ -2509,3 +2509,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) com
 [Paired axial return review](workcell-label-roll.md#paired-axial-return-review) binds the full-height surface screen to declared receipts. The synthetic ridge GLB is a local control, with no service output evaluated.
 
 [Axial finding preparation](workcell-label-roll.md#local-axial-finding-preparation) drafts a single qualified midplane blind-spot witness from bound evidence. Controls are synthetic and no service issue was submitted.
+
+[Label-roll motion candidate](workcell-label-roll-motion.md) adds authored insertion and jaw withdrawal to the high-detail scene. Local identity and frozen controls are verified. No WEB job or service return is verified.

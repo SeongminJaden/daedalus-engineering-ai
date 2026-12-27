@@ -24484,3 +24484,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Schedule selection](label-roll-evidence-choice.md) chooses 48 ticks for 125 g at 1.5 s and 64 ticks for 150 g at 2 s. It abstains on unobserved independent 150 g / 1.5 s and 175 g cases. The tighter 90.080 kPa cap excludes the independent commissioning movement.
 - [Axial draft controls](workcell-label-roll.md#local-axial-finding-preparation) prepare one local finding for a synthetic full-height bound loss hidden by the midplane. The identity control produces no draft.
 - Six focused tests pass and the selector report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Drain-collar transfer and animated workcell
+
+- [Drain-collar transfer](frame-drain-collar-transfer.md) admits a distinct synthetic target from the independently loaded release. The hull policy abstains. One radial-policy simulation passes nine gates at 0.712 mm, 3.511 N·m and 89.054 kPa.
+- [Label-roll motion](workcell-label-roll-motion.md) prepares a separate 2 s insertion and jaw-withdrawal GLB. Local source bounds and identity/frozen controls are recorded. APP payload is hypothetical.
+- Nine focused tests pass and the transfer report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -1,0 +1,200 @@
+{
+  "schema": "daedalus.workcell_label_roll_motion.v1",
+  "source_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+  "motion_sha256": "5841c6c85205042a3f76fa4158d077e4609c9a82522a752ce228ed61fc5ff4e8",
+  "bytes": 3461588,
+  "times_s": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    1.75,
+    2.0
+  ],
+  "translations_m": {
+    "label-roll-spool": [
+      [
+        0.0,
+        0.065,
+        0.0
+      ],
+      [
+        0.0,
+        0.055,
+        0.0
+      ],
+      [
+        0.0,
+        0.035,
+        0.0
+      ],
+      [
+        0.0,
+        0.012,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "label-roll-jaw-left": [
+      [
+        -0.0,
+        0.065,
+        0.0
+      ],
+      [
+        -0.0,
+        0.055,
+        0.0
+      ],
+      [
+        -0.0,
+        0.035,
+        0.0
+      ],
+      [
+        -0.0,
+        0.012,
+        0.0
+      ],
+      [
+        -0.0,
+        0.0,
+        0.0
+      ],
+      [
+        -0.012,
+        0.0,
+        0.0
+      ],
+      [
+        -0.025,
+        0.0,
+        0.0
+      ],
+      [
+        -0.025,
+        0.03,
+        0.0
+      ],
+      [
+        -0.025,
+        0.065,
+        0.0
+      ]
+    ],
+    "label-roll-jaw-right": [
+      [
+        0.0,
+        0.065,
+        0.0
+      ],
+      [
+        0.0,
+        0.055,
+        0.0
+      ],
+      [
+        0.0,
+        0.035,
+        0.0
+      ],
+      [
+        0.0,
+        0.012,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.012,
+        0.0,
+        0.0
+      ],
+      [
+        0.025,
+        0.0,
+        0.0
+      ],
+      [
+        0.025,
+        0.03,
+        0.0
+      ],
+      [
+        0.025,
+        0.065,
+        0.0
+      ]
+    ]
+  },
+  "input_limits": {
+    "triangles": 505338,
+    "texture_pixels": 25600,
+    "image_dimensions": [
+      [
+        160,
+        160
+      ]
+    ],
+    "texture_count": 1,
+    "scene_nodes": 153,
+    "below_reference_limits": true
+  },
+  "animation": {
+    "unique_animation_accessors": 4,
+    "additional_accessor_bytes": 360
+  },
+  "hypothetical_app_payload": {
+    "unique_meshes": 153,
+    "unique_accessors": 173,
+    "packed_accessor_bytes": 3382032,
+    "rgba8_full_mip_bytes": 136520,
+    "hypothetical_payload_bytes": 3518552
+  },
+  "archived_scene_check": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "live_job_list_verified": false,
+  "app_approval_verified": false,
+  "device_verified": false,
+  "billing_verified": false,
+  "scope": "Authored linear translations for insertion and jaw withdrawal. No grasp, contact, dynamics, service result or runtime GPU requirement is established."
+}

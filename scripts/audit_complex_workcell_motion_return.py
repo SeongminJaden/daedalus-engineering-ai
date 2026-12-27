@@ -10,7 +10,7 @@ from scripts.prepare_animated_slide import parse
 from scripts.prepare_complex_workcell_motion import TRACKS, build
 
 
-def tracks(blob):
+def tracks(blob, names=TRACKS):
     doc, data = parse(blob)
     roots = set(doc["scenes"][doc.get("scene", 0)]["nodes"])
     clips = doc.get("animations", [])
@@ -35,7 +35,7 @@ def tracks(blob):
         return values
 
     result = {}
-    for name in TRACKS:
+    for name in names:
         matches = [i for i,n in enumerate(doc["nodes"]) if n.get("name") == name]
         if len(matches) != 1:
             result[name] = None
