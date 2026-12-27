@@ -3796,3 +3796,8 @@ Both designs pass in simulation; the shorter arm reduces torque and stress.
 [The 120 g payload trial](docs/physical_ai/ak70-short-link-120g.md) passes
 both simulated tasks on the shorter arm. Encoder torque margin falls to
 0.036240 N·m. Maximum payload and hardware capacity remain unverified.
+
+[The length-tolerance study](docs/physical_ai/ak70-length-tolerance.md)
+independently commissions ±1 mm forearm samples at 120 g. Both pass the
+simulated task gates. The longer sample leaves 0.029602 N·m of encoder torque
+margin. Continuous tolerance and hardware performance remain unverified.

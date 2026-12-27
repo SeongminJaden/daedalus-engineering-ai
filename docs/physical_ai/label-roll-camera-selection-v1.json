@@ -1,0 +1,624 @@
+{
+  "schema": "daedalus.label_roll_camera_selection.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "candidate_sha256": "d29a9365923a918270d0a6f815880bf9a3d7bf4d6d08df762c1a6822a2743758",
+  "selected": "right",
+  "candidates": [
+    {
+      "name": "reference",
+      "order": 0,
+      "eye_m": [
+        1.85,
+        1.05,
+        -0.2
+      ],
+      "min_visible": 0,
+      "total_visible": 3,
+      "min_spacing_px": 0.0,
+      "unresolved": 0,
+      "rows": [
+        {
+          "time_s": 0.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            466.96765276205167,
+            311.4936723375769
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            501.3253582257562,
+            233.7257177451756
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            557.7065830996464,
+            414.4925755088501
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "purple_band",
+          "status": "visible",
+          "pixel_xy": [
+            521.4822595123501,
+            487.83480340292385
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            588.830438748277,
+            395.0972479356649
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            597.2648233638245,
+            292.6456166411178
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            703.3620518193267,
+            307.76179944849184
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "purple_band",
+          "status": "occluded",
+          "pixel_xy": [
+            701.2791647360466,
+            419.4855607629346
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            615.396334758819,
+            459.61220336457563
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            586.1936133615912,
+            369.69007304024865
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "arrow",
+          "status": "visible",
+          "pixel_xy": [
+            663.5391652619955,
+            246.73160261861574
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "purple_band",
+          "status": "visible",
+          "pixel_xy": [
+            705.9814824351978,
+            319.15567010351526
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lower",
+      "order": 1,
+      "eye_m": [
+        1.85,
+        0.9,
+        -0.2
+      ],
+      "min_visible": 0,
+      "total_visible": 3,
+      "min_spacing_px": 0.0,
+      "unresolved": 0,
+      "rows": [
+        {
+          "time_s": 0.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            481.776800931449,
+            309.0804555619237
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            472.06368057687394,
+            223.97369952602625
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            454.97302797494916,
+            421.33564972637294
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "purple_band",
+          "status": "visible",
+          "pixel_xy": [
+            466.12484356900814,
+            499.8550782886639
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            627.3106521733911,
+            399.4234891050434
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            629.336472077005,
+            283.8736032042052
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            657.1493631938546,
+            295.95800285290244
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "purple_band",
+          "status": "occluded",
+          "pixel_xy": [
+            656.5580826766032,
+            432.8059236278981
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            633.7776988726528,
+            474.10798930785904
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            626.6824424884762,
+            370.8635629250405
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "arrow",
+          "status": "visible",
+          "pixel_xy": [
+            646.1747039109243,
+            225.41570661872964
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "purple_band",
+          "status": "visible",
+          "pixel_xy": [
+            657.8957523278426,
+            309.82152044754577
+          ]
+        }
+      ]
+    },
+    {
+      "name": "left",
+      "order": 2,
+      "eye_m": [
+        1.85,
+        1.0,
+        -0.45
+      ],
+      "min_visible": 0,
+      "total_visible": 3,
+      "min_spacing_px": 0.0,
+      "unresolved": 0,
+      "rows": [
+        {
+          "time_s": 0.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            492.4527173915295,
+            307.13762302896885
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "green_band",
+          "status": "visible",
+          "pixel_xy": [
+            509.81480225942676,
+            299.2359227334535
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            558.0638062659943,
+            483.48794278463015
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "purple_band",
+          "status": "occluded",
+          "pixel_xy": [
+            541.1755244133662,
+            482.8027056739115
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            605.6757117162333,
+            337.8250572871497
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            609.3720967763484,
+            269.6593617935099
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            682.1999300745279,
+            381.3092682302438
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "purple_band",
+          "status": "occluded",
+          "pixel_xy": [
+            678.0218566277448,
+            448.7102110882496
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            624.410594784691,
+            403.3160697960669
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            603.2228153545057,
+            317.296115505335
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "arrow",
+          "status": "visible",
+          "pixel_xy": [
+            656.74036707838,
+            300.4741377138087
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "purple_band",
+          "status": "visible",
+          "pixel_xy": [
+            683.5480609656148,
+            391.0998149262111
+          ]
+        }
+      ]
+    },
+    {
+      "name": "right",
+      "order": 3,
+      "eye_m": [
+        1.85,
+        1.0,
+        0.05
+      ],
+      "min_visible": 1,
+      "total_visible": 4,
+      "min_spacing_px": 0.0,
+      "unresolved": 0,
+      "rows": [
+        {
+          "time_s": 0.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            501.6008762344741,
+            346.597059637729
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            529.2584054117577,
+            259.9596547865889
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            552.4467238752304,
+            297.6912304923781
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "purple_band",
+          "status": "visible",
+          "pixel_xy": [
+            523.9322263045361,
+            393.0296928489205
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            603.9753090769528,
+            433.6008140907122
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            612.074709910556,
+            352.72513907913043
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            679.4483127289088,
+            273.8387046387659
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "purple_band",
+          "status": "visible",
+          "pixel_xy": [
+            681.0602389342012,
+            345.3834041523784
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "orange_band",
+          "status": "visible",
+          "pixel_xy": [
+            622.1521075644044,
+            457.5862314392968
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            602.7278847069522,
+            416.9501823258617
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            654.4127171417058,
+            269.9932940231714
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "purple_band",
+          "status": "visible",
+          "pixel_xy": [
+            681.3151239063969,
+            278.40399059568546
+          ]
+        }
+      ]
+    },
+    {
+      "name": "lower_left",
+      "order": 4,
+      "eye_m": [
+        1.85,
+        0.8,
+        -0.4
+      ],
+      "min_visible": 0,
+      "total_visible": 3,
+      "min_spacing_px": 0.0,
+      "unresolved": 0,
+      "rows": [
+        {
+          "time_s": 0.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            538.2237781933079,
+            260.8287211184214
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "green_band",
+          "status": "visible",
+          "pixel_xy": [
+            503.446063866343,
+            241.12571008530165
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            476.0174552618812,
+            437.8697463827498
+          ]
+        },
+        {
+          "time_s": 0.0,
+          "anchor": "purple_band",
+          "status": "occluded",
+          "pixel_xy": [
+            508.0605674074236,
+            445.5801301772631
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            659.548970449956,
+            338.59320917365363
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            657.5048273931332,
+            258.5972255260562
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "arrow",
+          "status": "occluded",
+          "pixel_xy": [
+            614.762102884847,
+            380.37475605606244
+          ]
+        },
+        {
+          "time_s": 1.0,
+          "anchor": "purple_band",
+          "status": "occluded",
+          "pixel_xy": [
+            617.3507767420849,
+            462.72731874795477
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "orange_band",
+          "status": "occluded",
+          "pixel_xy": [
+            648.9751507069511,
+            412.85433401286446
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "green_band",
+          "status": "occluded",
+          "pixel_xy": [
+            660.920786022086,
+            315.1139627700245
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "arrow",
+          "status": "visible",
+          "pixel_xy": [
+            630.14087455616,
+            286.3132428960832
+          ]
+        },
+        {
+          "time_s": 2.0,
+          "anchor": "purple_band",
+          "status": "visible",
+          "pixel_xy": [
+            613.9370371327531,
+            392.1595085472411
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "Fixed pinhole views, four UV anchors at 0, 1 and 2 s. Double-sided first-hit rays only. No rendering, detector or service evaluation."
+}

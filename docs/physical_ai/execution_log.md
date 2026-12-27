@@ -24739,3 +24739,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [120 g load trial](ak70-short-link-120g.md) independently commissions the shorter AK70 arm. Both tasks pass nine gates. Encoder peak request rises to 3.663760 N·m, leaving 0.036240 N·m margin. This is a discrete simulation result.
 - [Rotating cue visibility](web-label-roll-rotation.md#sampled-texture-cue-visibility) finds zero of 12 overhead anchors visible in either case. Oblique sees four translation-only and three rotating samples. These are point-ray controls.
 - Three focused tests pass. Release and trace hashes verified; cue report replays byte-identically. Official guides reviewed and organizer mail search returned no match. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Length tolerance and fixed-camera selection
+
+- [Length tolerance](ak70-length-tolerance.md) independently commissions the ±1 mm AK70 samples at 120 g. Both pass nine gates on both tasks. The +1 mm encoder sample leaves 0.029602 N·m of torque margin. Three discrete samples do not certify continuous tolerance or hardware.
+- [Camera selection](web-label-roll-rotation.md#fixed-camera-selection) screens five source-only poses. The right-hand pose alone retains a visible anchor at every sampled time, with four of 12 visible samples. This is geometric visibility only.
+- Five focused tests pass. Task traces and commissioning handoffs verified; the camera report replays byte-identically. Official guides reviewed. WEB session remains expired and APP approval unverified. No upload, debit, cloud action or APP run occurred.

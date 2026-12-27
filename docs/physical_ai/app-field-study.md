@@ -2915,3 +2915,8 @@ measured. Reproduce with
 
 The [rotating-source cue screen](web-label-roll-rotation.md#sampled-texture-cue-visibility)
 is a local geometric reference for a possible authorized APP comparison.
+
+The [fixed-camera source screen](web-label-roll-rotation.md#fixed-camera-selection)
+selects a pose with at least one visible anchor at each of three sampled times.
+It is a local control for a future explicitly configured experiment. APP access,
+camera configuration and service results remain unverified.

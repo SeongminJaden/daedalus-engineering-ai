@@ -2261,3 +2261,8 @@ excluded from length selection and was previously studied with the policy.
 [The 120 g trial](ak70-short-link-120g.md) adds a separately commissioned
 load case with paired task traces. Keep both loads grouped by design and task
 when constructing data splits. Two loads do not establish a continuous bound.
+
+[Length-tolerance sampling](ak70-length-tolerance.md) commissions ±1 mm
+forearm variants at 120 g before evaluating both tasks. The longer sample
+has 0.029602 N·m of encoder torque margin. These discrete results do not
+establish a continuous manufacturing tolerance.

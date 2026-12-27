@@ -2614,3 +2614,7 @@ controls are available. No WEB job or issue was submitted.
 
 [Texture-cue visibility](web-label-roll-rotation.md#sampled-texture-cue-visibility)
 screens the rotating source with fixed-camera rays. It adds no service result.
+
+[Fixed-camera selection](web-label-roll-rotation.md#fixed-camera-selection)
+finds one of five poses with a visible anchor at every sampled time. The
+selected pose has four of 12 visible source samples. No WEB output was tested.

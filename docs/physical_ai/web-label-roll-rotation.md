@@ -40,3 +40,17 @@ At 1 s the purple anchor becomes occluded in the rotating case. These are
 point visibility checks, not rendered pixel or detector accuracy results.
 
 Reproduce with `.venv/bin/python -m scripts.screen_label_roll_rotation_cues`.
+
+## Fixed-camera selection
+
+The [camera selection study](label-roll-camera-selection-v1.json) screens five
+fixed poses using the same four anchors and three times. The right-hand view
+is the only candidate with at least one visible anchor at every sampled time.
+It exposes four of 12 samples, versus three for the reference oblique view.
+This is a geometric source screen. The minimum spacing score is zero because
+at least one frame has only one visible anchor. It does not establish cue
+recognition or continuous visibility.
+
+Reproduce with `.venv/bin/python -m scripts.select_label_roll_camera`.
+The selected pose is a local candidate for an explicitly configured camera
+experiment. No service camera setting or output has been verified.
