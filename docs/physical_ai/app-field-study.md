@@ -2882,3 +2882,8 @@ remain unmeasured.
 [Source reference for manual review](workcell-label-roll-texture-motion.md#source-reference-for-manual-review)
 provides the same source-only baseline for a future authorized APP return.
 No APP run or GPU measurement was performed.
+
+[Azure APP budget estimate](azure-app-budget-quote.md) rechecks the public
+Korea Central Linux retail meters. The proposed session plan totals USD
+99.36 with assumed extras and reserve before tax. Account-specific pricing,
+GPU quota, credit coverage and authorization remain unverified.

@@ -3759,3 +3759,7 @@ and the thinner section minimizes mass.
 
 [Mandatory-task AK80 selection](docs/physical_ai/ak80-multitask-sections.md)
 abstains when neither registered section passes both encoder and drain.
+
+[Joint drive and section selection](docs/physical_ai/section-drive-task-choice.md)
+finds one observed design passing both tasks at 3.700 N·m, with a narrow
+encoder torque margin. The tighter cap produces abstention.

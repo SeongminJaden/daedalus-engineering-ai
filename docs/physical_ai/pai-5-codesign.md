@@ -2230,3 +2230,6 @@ drain gates, while prior encoder outcomes remain distinct.
 
 [Mandatory-task AK80 selection](ak80-multitask-sections.md) joins the
 archived encoder and drain results. Neither section qualifies on both tasks.
+
+[Joint drive and section selection](section-drive-task-choice.md) compares
+observed designs across both tasks and preserves the uncommissioned option.

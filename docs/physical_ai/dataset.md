@@ -3841,3 +3841,6 @@ design-specific release states, full trajectories and the mass-based choice.
 
 [Mandatory-task AK80 selection](ak80-multitask-sections.md) preserves
 per-task failure, static withholding and null dynamic labels.
+
+[Joint drive and section selection](section-drive-task-choice.md) retains
+task-specific evidence, release lineage and unobserved combinations.
