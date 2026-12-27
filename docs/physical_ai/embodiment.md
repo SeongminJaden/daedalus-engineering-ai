@@ -6733,3 +6733,5 @@ commissioning of the changed sections remains unassessed.
 [Matched-clock transfer](matched-clock-transfer.md) adds the missing 64-tick development execution and preserves sealed relay scoring.
 
 [Conditional contrasts](reset-fixture-contrasts.md) preserve the missing original-reset relay cell and unknown interaction.
+
+[Original-reset relay](original-reset-relay.md) completes the four-cell comparison.

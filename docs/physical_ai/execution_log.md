@@ -23951,3 +23951,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Conditional contrasts](reset-fixture-contrasts.md) identify the fixture-associated torque crossing at the shared yaw reset. The missing cell prevents interaction estimation.
 - [Retessellation control](workcell-surface-retessellation.md) scores 32 probes in each direction and checks APP input limits locally. No service output is measured.
 - Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Complete reset contrast and localized material faults
+
+- [The original-reset relay](original-reset-relay.md) completes four cells per arm. The 3.66 mm relay exceeds 3.59 N·m at both resets.
+- [Patch coverage](workcell-material-patch-coverage.md) finds a localized roughness fault missed by all three sparse probe counts. Texture-guided witnesses detect it in all twelve nodes.
+- Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -19,3 +19,5 @@ time-aligned torque mechanism. Full-batch duty and hardware remain unverified.
 
 [Download the hash-bound contrast report](embodiment-reset-fixture-contrasts-v1.json).
 Reproduce with `env -u PYTHONPATH .venv/bin/python -m projects.manipulator.embodiment_reset_fixture_contrasts`.
+
+[Original-reset relay](original-reset-relay.md) completes the four-cell comparison.

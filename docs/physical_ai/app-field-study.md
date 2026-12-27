@@ -2708,3 +2708,5 @@ device eligibility or APP execution.
 [Material surface screening](workcell-material-surface.md) provides a sparse local control for changed tessellations. No service output was evaluated.
 
 [Retessellation control](workcell-surface-retessellation.md) measures a changed synthetic bushing and checks local APP input limits. No service run is claimed.
+
+[Material patch coverage](workcell-material-patch-coverage.md) measures local sparse-probe misses and a texture-guided control. No service output was evaluated.

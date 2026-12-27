@@ -1,0 +1,931 @@
+{
+  "schema": "daedalus.workcell_material_patch_coverage.v1",
+  "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "candidate_sha256": "d8d8b00993f10414368e3b8269ebe8f8215dc4df4952db618e4f7cfa6c3e6d8a",
+  "patch_xyxy": [
+    64,
+    48,
+    80,
+    64
+  ],
+  "channels": [
+    "roughness",
+    "metalness",
+    "occlusion"
+  ],
+  "nodes": {
+    "bushing-3-8": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-3-7": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-3-6": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-3-5": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-3-4": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-3-3": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-3-2": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-3-1": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-3-0": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-2-8": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-2-7": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "bushing-2-6": {
+      "reference": {
+        "samples": 10128,
+        "changed_samples": [
+          4,
+          0,
+          0
+        ],
+        "mean_absolute_error": [
+          0.0003407366106000062,
+          0.0,
+          0.0
+        ]
+      },
+      "texture_guided_witness": {
+        "changed_texels": 256,
+        "texel_xy": [
+          64,
+          48
+        ],
+        "score": {
+          "samples": 1,
+          "changed_samples": [
+            1,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.8627450980392157,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "sparse": {
+        "8": {
+          "samples": 8,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "32": {
+          "samples": 32,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "64": {
+          "samples": 64,
+          "changed_samples": [
+            0,
+            0,
+            0
+          ],
+          "mean_absolute_error": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Authored texture fault with unchanged geometry and UVs. Dense triangle samples are a finite reference, not exhaustive texel coverage. Texture-guided review compares matching packed images and searches up to 64 changed texels for a mapped witness. No service output or rendered lighting is evaluated."
+}
