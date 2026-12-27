@@ -95,3 +95,11 @@ This is a synthetic geometric screen, not a full insertion or contact simulation
 python -m scripts.compare_web_seat_pin_fit
 python -m pytest -q tests/test_compare_web_seat_pin_fit.py
 ```
+
+## Fixed-axis interference draft
+
+After binding a declared WEB receipt, `--draft-interference` identifies a sampled source-clear to return-interfering transition. It records the worst section and source axis. The synthetic shifted control exercises the draft; the source fixture assumption and cause require review before reporting.
+
+```sh
+python -m scripts.compare_web_seat_pin_fit --review RECEIPT.json RETURNED.glb --draft-interference
+```

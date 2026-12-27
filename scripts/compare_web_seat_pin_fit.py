@@ -99,18 +99,50 @@ def plan():
                 shifted=compare(source, shifted_control(source)), service_result=False)
 
 
+def review(receipt, supplied):
+    bound = case.review(receipt, supplied)
+    return dict(schema="daedalus.web_seat_pin_fit_review.v1", run_id=bound["run_id"],
+                build=bound["build"], settings_sha256=bound["settings_sha256"],
+                measurement=compare(case.build(), supplied), service_provenance_verified=False)
+
+
+def draft_interference(packet):
+    if packet.get("schema") != "daedalus.web_seat_pin_fit_review.v1":
+        raise ValueError("Expected a bound pin-fit review")
+    m = packet["measurement"]
+    if m["source_sha256"] != case.digest(case.build()):
+        raise ValueError("Unexpected seating source")
+    if m["status"] != "measured":
+        return None
+    source = min(r["clearance_um"] for r in m["source"])
+    witness = min(m["supplied"], key=lambda r: r["clearance_um"])
+    if source < 0 or witness["clearance_um"] >= 0:
+        return None
+    return dict(schema="daedalus.web_seat_pin_fit_issue_draft.v1", mechanism="fixed_axis_radial_interference",
+                run_id=packet["run_id"], build=packet["build"], settings_sha256=packet["settings_sha256"],
+                source_sha256=m["source_sha256"], output_sha256=m["supplied_sha256"], node=m["node"],
+                axis_center_m=m["axis_center_m"], pin_radius_mm=m["pin_radius_mm"],
+                source_min_clearance_um=source, returned_witness=witness,
+                reproduction="Verify receipt and hashes, then measure the source-axis gauge on the recorded "
+                             "bore section. Inspect registration and confirm the fixture assumption before filing.",
+                service_provenance_verified=False, submission_authorized=False)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--review", nargs=2, type=Path, metavar=("RECEIPT", "RETURNED"))
+    p.add_argument("--draft-interference", action="store_true")
     args = p.parse_args()
+    if args.draft_interference and not args.review:
+        p.error("A draft requires --review")
     if args.review:
         receipt, returned = args.review
         if returned.stat().st_size > 256*1024*1024:
             p.error("Return exceeds local size limit")
         supplied = returned.read_bytes()
-        bound = case.review(json.loads(receipt.read_bytes()), supplied)
-        result = dict(run_id=bound["run_id"], settings_sha256=bound["settings_sha256"],
-                      measurement=compare(case.build(), supplied), service_result=False)
+        result = review(json.loads(receipt.read_bytes()), supplied)
+        if args.draft_interference:
+            result = draft_interference(result)
     else:
         result = plan()
     print(json.dumps(result, indent=2, allow_nan=False))

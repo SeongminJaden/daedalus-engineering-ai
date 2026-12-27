@@ -52,7 +52,7 @@ def draft(checked):
     if (not m["watertight"] or not m["winding_consistent"] or not (
             1 < m["positive_sections"] == m["negative_sections"] < turns)
             or any(m[k] is None or m[k] > 1e-6 for k in
-                   ("max_pitch_error_m", "max_wire_diameter_error_m"))
+                   ("max_pitch_error_m", "max_wire_diameter_error_m", "max_radial_width_error_m"))
             or m["max_radial_center_error_m"] is None
             or m["max_radial_center_error_m"] > spring.RADIAL_CENTER_TOL_M):
         return None
@@ -76,6 +76,7 @@ def draft_pitch(checked):
             or m["positive_sections"] != turns or m["negative_sections"] != turns
             or m["max_pitch_error_m"] is None or m["max_pitch_error_m"] <= 1e-6
             or m["max_wire_diameter_error_m"] is None or m["max_wire_diameter_error_m"] > 1e-6
+            or m["max_radial_width_error_m"] is None or m["max_radial_width_error_m"] > 1e-6
             or m["max_radial_center_error_m"] is None
             or m["max_radial_center_error_m"] > spring.RADIAL_CENTER_TOL_M):
         return None
@@ -112,6 +113,29 @@ def draft_wire(checked):
                 evidence_authenticity_verified=False, submitted=False)
 
 
+def draft_radial(checked):
+    if checked.get("schema") != "daedalus.app_grating_spring_review.v1" or checked.get("status") != "declared_bound":
+        return None
+    m = checked["measurement"]
+    turns, _, wire = spring.dimensions()
+    if (not m["watertight"] or not m["winding_consistent"]
+            or m["positive_sections"] != turns or m["negative_sections"] != turns
+            or any(m[k] is None or m[k] > 1e-6 for k in ("max_pitch_error_m", "max_wire_diameter_error_m"))
+            or m["max_radial_width_error_m"] is None or m["max_radial_width_error_m"] <= 1e-6
+            or m["max_radial_center_error_m"] is None
+            or m["max_radial_center_error_m"] > spring.RADIAL_CENTER_TOL_M):
+        return None
+    return dict(schema="daedalus.app_grating_spring_issue_draft.v1", mechanism="radial_section_width_change",
+                run_id=checked["run_id"], build=checked["build"], preset=checked["preset"],
+                source_sha256=checked["source_sha256"], output_sha256=checked["output_sha256"],
+                cloud_run_id=checked["cloud_run_id"], cloud_receipt_sha256=checked["cloud_receipt_sha256"],
+                settings_sha256=checked["settings_sha256"], nominal_wire_diameter_m=wire,
+                observed_radial_width_range_m=[m["min_radial_width_m"], m["max_radial_width_m"]],
+                reproduction="Verify the actual receipt and repeat fixed-plane radial and axial section widths. "
+                             "Confirm geometry and cause before reporting.",
+                evidence_authenticity_verified=False, submitted=False)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("bundle", type=Path)
@@ -123,11 +147,12 @@ if __name__ == "__main__":
     drafts.add_argument("--draft-issue", action="store_true")
     drafts.add_argument("--draft-pitch", action="store_true")
     drafts.add_argument("--draft-wire", action="store_true")
+    drafts.add_argument("--draft-radial", action="store_true")
     a = p.parse_args()
     if a.returned.stat().st_size > 256*1024*1024:
         p.error("Return exceeds local size limit")
     result = review(json.loads(a.bundle.read_bytes()), json.loads(a.receipt.read_bytes()), a.cloud.read_bytes(),
                     a.returned.read_bytes(), a.plan_as_of)
     output = (draft(result) if a.draft_issue else draft_pitch(result) if a.draft_pitch
-              else draft_wire(result) if a.draft_wire else result)
+              else draft_wire(result) if a.draft_wire else draft_radial(result) if a.draft_radial else result)
     print(json.dumps(output, indent=2, allow_nan=False))

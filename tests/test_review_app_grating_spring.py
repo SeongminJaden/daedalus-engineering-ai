@@ -42,6 +42,17 @@ def test_bound_lost_sections_and_cloud_guards(monkeypatch):
     assert wire_draft["mechanism"] == "axial_wire_diameter_change"
     assert wire_draft["observed_axial_diameter_range_m"][1] < wire
     assert review.draft_pitch(thin) is None and review.draft_wire(checked) is None
+    elliptical = trimesh.Scene()
+    elliptical.add_geometry(spring.mesh_for(turns, diameter, wire, radial_scale=.95),
+                            node_name="grating-spring", geom_name="grating-spring")
+    elliptical_bytes = elliptical.export(file_type="glb", include_normals=False)
+    elliptical_receipt = dict(receipt, output_sha256=spring.digest(elliptical_bytes))
+    elliptical_review = review.review({}, elliptical_receipt, cloud, elliptical_bytes, "synthetic")
+    radial_draft = review.draft_radial(elliptical_review)
+    assert radial_draft["mechanism"] == "radial_section_width_change"
+    assert radial_draft["observed_radial_width_range_m"][1] < wire
+    assert review.draft_radial(thin) is None and review.draft_radial(checked) is None
+    assert review.draft_pitch(elliptical_review) is None
     assert review.review({}, receipt, cloud+b" ", returned, "synthetic")["measurement"] is None
     assert review.draft(dict(checked, measurement=dict(checked["measurement"], positive_sections=0, negative_sections=0))) is None
     monkeypatch.setattr(review, "planned_review", lambda *args: dict(status="review_required", blockers=["billing"]))

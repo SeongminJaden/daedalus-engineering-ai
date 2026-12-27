@@ -2065,3 +2065,5 @@ commissioning of the changed sections remains unassessed.
 [Joint turn and clock selection](grating-turn-clock-choice.md) selects the observed 23-turn, 2.5 s schedule when permitted. The 24-turn, 2.5 s cell remains unknown.
 
 [Fixture-routed reset transfer](fixture-routed-reset-transfer.md) compares fixed and fixture-specific choices on reused simulated traces. Under combined caps, routing passes both yaw cases while the fixed choice abstains.
+
+[Ejector policy tie transfer](ejector-policy-tie-transfer.md) retains equally light development choices and scores them on the lattice family. The combined policy passes 2/3 conditions versus 1/3 for the frozen-first tie rule. Shared traces must remain grouped.

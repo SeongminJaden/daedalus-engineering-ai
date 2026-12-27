@@ -54,3 +54,11 @@ The reviewer can draft a wire-section finding with `--draft-wire` when the local
 ```sh
 python -m scripts.review_app_grating_spring BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of YYYY-MM-DDTHH:MM:SS+09:00 --draft-wire
 ```
+
+## Radial section width control
+
+The local screen also records radial section width on the fixed plane. The synthetic elliptical control scales only the radial section by 0.95 while retaining axial width and pitch. The `--draft-radial` option isolates this mechanism after declared receipt and cloud closure checks. The measured width is a section proxy, not a stiffness measurement.
+
+```sh
+python -m scripts.review_app_grating_spring BUNDLE.json RECEIPT.json CLOUD.json RETURNED.glb --plan-as-of YYYY-MM-DDTHH:MM:SS+09:00 --draft-radial
+```

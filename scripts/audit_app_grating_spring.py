@@ -28,11 +28,12 @@ def dimensions():
     return selected["turns"], base["mean_coil_diameter_m"], base["wire_diameter_m"]
 
 
-def mesh_for(turns, diameter, wire, pitch_factor=1.1, wire_scale=1.):
+def mesh_for(turns, diameter, wire, pitch_factor=1.1, wire_scale=1., radial_scale=1.):
     if (type(turns) is not int or not 2 <= turns <= 30 or not all(map(math.isfinite, (diameter, wire)))
             or not 0 < wire < diameter
             or not math.isfinite(pitch_factor) or not 1.01 <= pitch_factor <= 2
-            or not math.isfinite(wire_scale) or not .9 <= wire_scale <= 1.08 or wire_scale >= pitch_factor):
+            or not math.isfinite(wire_scale) or not .9 <= wire_scale <= 1.08 or wire_scale >= pitch_factor
+            or not math.isfinite(radial_scale) or not .9 <= radial_scale <= 1.08):
         raise ValueError("Invalid helix dimensions")
     pitch, radius = pitch_factor*wire, diameter/2
     steps = turns*SEGMENTS
@@ -46,7 +47,7 @@ def mesh_for(turns, diameter, wire, pitch_factor=1.1, wire_scale=1.):
         center = radius*radial+np.array([0., 0., pitch*i/SEGMENTS])
         for j in range(SIDES):
             u = 2*math.pi*j/SIDES
-            vertices.append(center+wire*wire_scale/2*(math.cos(u)*radial+math.sin(u)*transverse))
+            vertices.append(center+wire*wire_scale/2*(radial_scale*math.cos(u)*radial+math.sin(u)*transverse))
     for i in range(steps):
         for j in range(SIDES):
             a, b = i*SIDES+j, i*SIDES+(j+1)%SIDES
@@ -99,6 +100,7 @@ def plane_loops(mesh):
         p = np.asarray(group)
         loops.append(dict(x_m=float((p[:, 0].min()+p[:, 0].max())/2),
                           z_m=float((p[:, 2].min()+p[:, 2].max())/2),
+                          diameter_x_m=float(np.ptp(p[:, 0])),
                           diameter_z_m=float(np.ptp(p[:, 2]))))
     return sorted(loops, key=lambda r: r["z_m"])
 
@@ -119,6 +121,7 @@ def measure(blob):
     pitch = 1.1*wire
     spacings = np.concatenate([np.diff([r["z_m"] for r in group]) for group in (positive, negative)])
     wire_errors = [abs(r["diameter_z_m"]-wire) for r in loops]
+    radial_width_errors = [abs(r["diameter_x_m"]-wire) for r in loops]
     radial_errors = [abs(abs(r["x_m"])-diameter/2) for r in loops]
     length = turns*math.hypot(math.pi*diameter, pitch)
     volume = math.pi*(wire/2)**2*length
@@ -126,6 +129,7 @@ def measure(blob):
     counts_ok = len(positive) == turns and len(negative) == turns
     passed = bool(mesh.is_watertight and mesh.is_winding_consistent and counts_ok and len(spacings)
                   and np.max(abs(spacings-pitch)) <= 1e-6 and max(wire_errors, default=math.inf) <= 1e-6
+                  and max(radial_width_errors, default=math.inf) <= 1e-6
                   and max(radial_errors, default=math.inf) <= RADIAL_CENTER_TOL_M
                   and volume_error <= .04)
     return dict(sha256=digest(blob), triangles=len(mesh.faces), watertight=bool(mesh.is_watertight),
@@ -136,6 +140,9 @@ def measure(blob):
                 min_wire_diameter_m=min((r["diameter_z_m"] for r in loops), default=None),
                 max_wire_diameter_m=max((r["diameter_z_m"] for r in loops), default=None),
                 max_wire_diameter_error_m=max(wire_errors, default=None),
+                min_radial_width_m=min((r["diameter_x_m"] for r in loops), default=None),
+                max_radial_width_m=max((r["diameter_x_m"] for r in loops), default=None),
+                max_radial_width_error_m=max(radial_width_errors, default=None),
                 max_radial_center_error_m=max(radial_errors, default=None), volume_m3=float(mesh.volume),
                 analytic_volume_m3=volume, relative_volume_error=volume_error, local_pass=passed)
 

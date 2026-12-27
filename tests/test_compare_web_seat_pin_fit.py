@@ -26,3 +26,20 @@ def test_axis_outside_bore_is_unresolved_and_segments_can_be_reversed():
     assert len(a) == len(b) == 4
     with pytest.raises(ValueError):
         study.ordered_contour(edges[:-1])
+
+
+def test_bound_interference_draft_requires_positive_source_and_negative_return():
+    source = study.case.build()
+    shifted = study.shifted_control(source)
+    receipt = dict(schema="daedalus.beta_run_receipt.v1", track="web", status="completed",
+                   input_sha256=study.case.digest(source), output_sha256=study.case.digest(shifted),
+                   run_id="synthetic", build="synthetic", preset="synthetic", receipt_reference="local",
+                   settings_sha256=study.case.digest(b"settings"), quoted_credits=0,
+                   posted_debit=0, elapsed_seconds=0)
+    packet = study.review(receipt, shifted)
+    draft = study.draft_interference(packet)
+    assert draft["source_min_clearance_um"] > 0 > draft["returned_witness"]["clearance_um"]
+    assert not draft["submission_authorized"]
+    assert study.draft_interference(study.review(dict(receipt, output_sha256=study.case.digest(source)), source)) is None
+    with pytest.raises(ValueError):
+        study.review(receipt, source)

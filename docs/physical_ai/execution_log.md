@@ -24251,3 +24251,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB pin fit](web-bushing-seat-case.md#fixed-axis-pin-clearance) separates fixed-frame clearance from co-moving bore shape. Controls are synthetic.
 - [APP spring review](app-grating-spring.md#axial-wire-section-control) adds a synthetic wire-section control and a receipt-bound draft.
 - Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Policy tie transfer and beta review controls
+
+- [Ejector policy tie transfer](ejector-policy-tie-transfer.md) retains two equally light development choices. Held-out lattice coverage is 1/3 for frozen-first and 2/3 for combined, using four unique target traces. No new simulation or training ran.
+- [WEB pin-fit draft](web-bushing-seat-case.md#fixed-axis-interference-draft) requires a bound source-clear to return-interfering witness. The shifted control is synthetic.
+- [APP radial screen](app-grating-spring.md#radial-section-width-control) distinguishes radial section changes from axial and pitch changes. Synthetic controls passed.
+- Both guides reviewed. WEB session expired, organizer search showed no matching reply, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
