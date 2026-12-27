@@ -35,3 +35,14 @@ The fixed view is a candidate for later verification. This is a geometric ray sc
 OPENBLAS_NUM_THREADS=1 python -m scripts.screen_label_roll_motion_camera
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_screen_label_roll_motion_camera.py
 ```
+
+## Candidate camera review
+
+The [synthetic controls](workcell-label-roll-motion-camera-controls-v1.json) compare source-visible lip samples against candidate geometry and motion for three fixed views at five times. A source sample must lie within 1 µm of the candidate spool surface. Missing samples remain unresolved. The frozen control loses 16 overhead samples at 0 s and gains nine oblique samples at 2 s, illustrating how a false visible region can hide a motion error.
+
+The paired reviewer accepts `--camera` to include these counts after receipt binding. This is a geometric visibility screen, with no rendered detection or physical camera claim. No service output was evaluated.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_label_roll_motion_camera --controls
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_label_roll_motion_camera.py tests/test_review_label_roll_motion_receipts.py
+```

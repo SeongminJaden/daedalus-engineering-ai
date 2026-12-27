@@ -24502,3 +24502,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Label-to-drain handoff](frame-label-drain-handoff.md) passes the second 64-tick movement from the achieved first endpoint. Tracking is 0.555 mm, peak requested torque 3.614 N·m and stress 87.649 kPa.
 - [Motion camera screen](workcell-label-roll-motion.md#camera-visibility-during-insertion) finds the oblique view fully occluded by the right jaw at 2 s. An along-slot view retains 9/16 sampled lip rays.
 - Five focused tests pass. The handoff and camera reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Tray-rim gate and frozen regression
+
+- [Tray-rim handoff](frame-tray-rim-handoff.md) reaches the static target but withholds movement at 97.303 kPa against 92 kPa.
+- [Frozen Cartesian regression](frozen-cartesian-regression.md) fits 32 synthetic lessons. Its mean cap error is 0.519 mm across 18 withheld requests. Radial is more accurate; hull abstains on drain-collar. No new dynamics or physical results.
+- [Candidate camera review](workcell-label-roll-motion.md#candidate-camera-review) adds optional paired visibility counts. Identity and frozen controls are synthetic.
+- Nine focused tests pass and all three reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -3763,3 +3763,7 @@ commissioning of the changed sections remains unassessed.
 [Two-task design choice](frame-multitask-design-choice.md) selects a shared observed design and policy under separate deadlines and shared physical limits.
 
 [Continuous label-to-drain handoff](frame-label-drain-handoff.md) carries the achieved joint state into a second simulated task without resetting.
+
+[Tray-rim handoff](frame-tray-rim-handoff.md) withholds a third movement at the static stress gate.
+
+[Frozen Cartesian regression](frozen-cartesian-regression.md) fits 32 synthetic lessons and compares withheld requests against radial and hull controls. No physical outcomes are measured.

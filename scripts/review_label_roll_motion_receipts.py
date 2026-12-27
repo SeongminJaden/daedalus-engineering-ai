@@ -8,7 +8,7 @@ from scripts import review_workcell_label_roll as binding
 from scripts.prepare_workcell_label_roll_motion import MOTION_SHA
 
 
-def compare(web_receipt, web_blob, bundle, app_receipt, cloud_bytes, app_blob, as_of):
+def compare(web_receipt, web_blob, bundle, app_receipt, cloud_bytes, app_blob, as_of, camera=False):
     result = dict(schema="daedalus.label_roll_motion_paired.v1", status="review_required",
                   blockers=[], evidence_authenticity_verified=False, spending_authorized=False)
     for field in ("input_sha256", "build", "preset", "settings_sha256"):
@@ -45,6 +45,19 @@ def compare(web_receipt, web_blob, bundle, app_receipt, cloud_bytes, app_blob, a
                   web_status=web["status"], app_status=app["status"], tracks=rows,
                   scope="Declared matched settings and source-relative root translations only. "
                         "Geometry, runtime playback and causal attribution remain unverified.")
+    if camera:
+        from scripts import review_label_roll_motion_camera as camera_review
+        a, b = camera_review.compare(web_blob), camera_review.compare(app_blob)
+        result["camera"] = dict(web_status=a["status"], app_status=b["status"], views={})
+        if a["status"] == b["status"] == "compared":
+            for view in a["views"]:
+                result["camera"]["views"][view] = [
+                    dict(time_s=x["time_s"], web_lost_visible=x["lost_visible"],
+                         app_lost_visible=y["lost_visible"], web_gained_visible=x["gained_visible"],
+                         app_gained_visible=y["gained_visible"], web_unresolved=x["unresolved"],
+                         app_unresolved=y["unresolved"])
+                    for x, y in zip(a["views"][view], b["views"][view], strict=True)]
+        result["camera"]["scope"] = "Sampled source-relative lip visibility; no rendered detection claim."
     return result
 
 
@@ -53,10 +66,11 @@ if __name__ == "__main__":
     for name in ("web_receipt", "web_glb", "app_bundle", "app_receipt", "cloud_receipt", "app_glb"):
         p.add_argument(name, type=Path)
     p.add_argument("--plan-as-of", required=True)
+    p.add_argument("--camera", action="store_true", help="Also compare sampled source-relative lip visibility")
     a = p.parse_args()
     if any(path.stat().st_size > motion.MAX_BYTES for path in (a.web_glb, a.app_glb)):
         p.error("Candidate exceeds local size limit")
     result = compare(json.loads(a.web_receipt.read_bytes()), a.web_glb.read_bytes(),
                      json.loads(a.app_bundle.read_bytes()), json.loads(a.app_receipt.read_bytes()),
-                     a.cloud_receipt.read_bytes(), a.app_glb.read_bytes(), a.plan_as_of)
+                     a.cloud_receipt.read_bytes(), a.app_glb.read_bytes(), a.plan_as_of, camera=a.camera)
     print(json.dumps(result, indent=2, allow_nan=False))

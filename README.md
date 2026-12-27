@@ -3672,3 +3672,7 @@ intervals do not bound the changed-plant simulations.
 [Two-task design choice](docs/physical_ai/frame-multitask-design-choice.md) selects a shared observed design and policy under separate deadlines and shared physical limits.
 
 [Continuous label-to-drain handoff](docs/physical_ai/frame-label-drain-handoff.md) carries the achieved joint state into a second simulated task without resetting.
+
+[Tray-rim handoff](docs/physical_ai/frame-tray-rim-handoff.md) withholds a third movement at the static stress gate.
+
+[Frozen Cartesian regression](docs/physical_ai/frozen-cartesian-regression.md) fits 32 synthetic lessons and compares withheld requests against radial and hull controls. No physical outcomes are measured.

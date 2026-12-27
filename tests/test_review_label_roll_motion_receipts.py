@@ -35,3 +35,13 @@ def test_settings_and_cloud_mismatch_block_pairing():
     assert paired.compare(*changed)["status"] == "review_required"
     args[2]["hosts"][0]["evidence"]["host_approval"]["verified"] = False
     assert paired.compare(*args)["status"] == "review_required"
+
+
+def test_paired_camera_distinguishes_frozen_control():
+    result = paired.compare(*inputs_for_test(), camera=True)
+    camera = result["camera"]
+    assert camera["web_status"] == camera["app_status"] == "compared"
+    first = camera["views"]["overhead"][0]
+    assert first["web_lost_visible"] == 0
+    assert first["app_lost_visible"] == 16
+    assert first["app_unresolved"] == 0

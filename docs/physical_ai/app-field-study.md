@@ -2798,3 +2798,5 @@ The [label-roll return reviewer](workcell-label-roll.md#local-return-review) can
 [Paired motion review](workcell-label-roll-motion.md#paired-web-and-app-return-review) requires declared closed cloud evidence before comparing the APP return. No cloud resource or APP result was verified.
 
 The [motion camera screen](workcell-label-roll-motion.md#camera-visibility-during-insertion) is a local source control for the animated fixture. No APP return or cloud session was verified.
+
+[Candidate motion camera review](workcell-label-roll-motion.md#candidate-camera-review) compares sampled visibility only after declared receipt binding in the paired reviewer. Synthetic controls are not service results.
