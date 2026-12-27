@@ -3738,3 +3738,7 @@ declared noiseless distortion.
 [Drive and calibration selection](docs/physical_ai/tcp-scale-drive-pair.md)
 compares the two drives under matched feedback modes. Only AK70 with
 calibration passes all gates on the reused synthetic task.
+
+[Calibrated TCP noise trial](docs/physical_ai/tcp-feedback-noise.md)
+replays one fixed 1 mm sensor-noise sequence. Tracking passes while the
+requested torque exceeds the registered cap.

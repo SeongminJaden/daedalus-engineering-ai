@@ -13,13 +13,18 @@ DAMPING=.01  # m/rad, same for every case; finite response near singular posture
 MODES=("clean","uncorrected","corrected")
 
 
-def sensor_tcp(origin,true_tcp,sensor,mode):
+def sensor_tcp(origin,true_tcp,sensor,mode,*,noise_local_m=None):
     if mode not in MODES:
         raise ValueError("Unknown observation mode")
     rot=sensor["rotation"]
     local=rot.T@(true_tcp-origin)
     if mode!="clean":
         local=sensor["scale"]*local
+    if noise_local_m is not None:
+        noise=np.asarray(noise_local_m,dtype=float)
+        if noise.shape!=(3,) or not np.isfinite(noise).all():
+            raise ValueError("Expected a finite local XYZ noise vector in meters")
+        local=local+noise
     if mode=="corrected":
         local=sensor["coeff"]*local
     return origin+rot@local
@@ -31,8 +36,12 @@ def feedback_error(posture_error,tcp_error,jac):
     return posture_error+jac.T@np.linalg.solve(jac@jac.T+DAMPING**2*np.eye(3),residual)
 
 
-def movement(arm, measure, state, target, goal, inertia, protocol, sensor, mode):
+def movement(arm, measure, state, target, goal, inertia, protocol, sensor, mode, *, noise_local_m=None):
     ticks,mass=64,.100
+    if noise_local_m is not None:
+        noise_local_m=np.asarray(noise_local_m,dtype=float)
+        if noise_local_m.shape!=(ticks,3) or not np.isfinite(noise_local_m).all():
+            raise ValueError("Expected one finite local XYZ noise vector per controller tick")
     origin=forward_kinematics(arm,state["q_rad"]).tool_position()
     limits = protocol["limits"]
     shoulder, = [i for i,j in enumerate(arm.actuated_joints()) if j.name == "j2_shoulder"]
@@ -53,7 +62,7 @@ def movement(arm, measure, state, target, goal, inertia, protocol, sensor, mode)
         applied = None
         if tick < ticks:
             tcp=forward_kinematics(arm,q).tool_position()
-            measured=sensor_tcp(origin,tcp,sensor,mode)
+            measured=sensor_tcp(origin,tcp,sensor,mode,noise_local_m=None if noise_local_m is None else noise_local_m[tick])
             tcp_ref=forward_kinematics(arm,ref).tool_position()
             jac=position_jacobian(arm,q)
             e=feedback_error(ref-q,tcp_ref-measured,jac)

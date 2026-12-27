@@ -223,3 +223,21 @@ python -m pytest -q tests/test_compare_label_roll_tracks.py
 
 The comparison uses declared receipts. No live service provenance or APP
 runtime was verified.
+
+## Fixed-camera projection comparison
+
+The [projection reviewer](../../scripts/review_label_roll_projection.py)
+projects registered spool surface probes into three fixed 1280 × 720 pinhole
+views at five times. It retains per-view in-frame counts and maximum and RMS
+pixel displacement. The identity control peaks at 0.000334 px. A synthetic
+10 mm translation of the spool animation peaks at 29.097 px. Projection
+does not establish occlusion, rendered detection or physical camera accuracy.
+
+Use `--projection` on the receipt reviewer or `--extended` on the matched
+WEB and APP reviewer to include this measurement. APP evidence must still
+include the required closed cloud record. No service return was evaluated.
+
+```sh
+.venv/bin/python -m scripts.review_label_roll_projection --controls
+.venv/bin/python -m pytest -q tests/test_label_roll_projection.py
+```

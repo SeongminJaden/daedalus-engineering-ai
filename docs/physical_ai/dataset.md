@@ -3823,3 +3823,6 @@ The fixture and controller are shared across the three modes.
 [Drive and calibration selection](tcp-scale-drive-pair.md) links two reused
 AK70 traces and two AK80 simulations. The record retains failed outcomes and
 a retrospective fixed-order budget replay.
+
+[Calibrated TCP noise trial](tcp-feedback-noise.md) retains the fixed noise
+draws and full measured trace alongside the clean reference summary.

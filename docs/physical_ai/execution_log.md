@@ -24649,3 +24649,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Two AK70 traces are reused and two AK80 traces are newly simulated. The retrospective fixed-order budget replay finds the joint choice at four 64-tick slots. No choice passes at two slots. The reused fixture is not an independent holdout.
 - [Extended track comparison](workcell-label-roll-texture-motion.md#extended-matched-track-comparison) adds jaw separation and connectivity to matched declared WEB and APP evidence. Synthetic controls test a shifted jaw and missing cloud evidence.
 - Seven focused tests pass and the paired report replays byte-identically. Both guides reviewed. WEB session expired, organizer search showed no match, and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.
+
+## 2026-12-28 KST — Sensor-noise margin and camera projection
+
+- [TCP noise trial](tcp-feedback-noise.md) reproduces the clean trace and evaluates one fixed 1 mm Gaussian sequence. Tracking passes at 0.339 mm, but peak requested torque reaches 3.707958 N·m against 3.700 N·m. This is one synthetic sequence, not a failure-rate estimate.
+- [Projection comparison](workcell-label-roll-texture-motion.md#fixed-camera-projection-comparison) adds three-view, five-time probe measurements to the paired review. Identity peaks at 0.000334 px and a 10 mm synthetic motion shift at 29.097 px.
+- Fifteen focused tests pass. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.

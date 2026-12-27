@@ -2563,3 +2563,7 @@ No service issue was filed.
 [Extended matched track comparison](workcell-label-roll-texture-motion.md#extended-matched-track-comparison)
 retains separate jaw and connectivity measurements for declared WEB and APP
 returns. Only synthetic controls were evaluated.
+
+[Fixed-camera projection comparison](workcell-label-roll-texture-motion.md#fixed-camera-projection-comparison)
+adds synthetic projection controls and receipt-bound WEB and APP review.
+No live result or camera detection was measured.

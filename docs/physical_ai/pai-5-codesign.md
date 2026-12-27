@@ -2211,3 +2211,6 @@ with a narrow torque reserve.
 drives and feedback treatments under the same nine gates. Only the joint
 AK70 calibrated choice passes. The fixed-order budget replay requires four
 slots to reach that choice.
+
+[Calibrated TCP noise trial](tcp-feedback-noise.md) compares a clean replay
+with one fixed noisy sequence. Tracking passes, but the torque cap fails.
