@@ -24037,3 +24037,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Ejector-plate transfer](ejector-plate-transfer.md) selects a fixed geometric datum before inference. Both wall designs pass the 150 g simulation. The policies issue identical commands and the four cells share two plant runs.
 - [Stereo registration](web-3dgs-camera-calibration.md#stereo-registration) finds millimetre-scale synthetic reconstruction error despite a small reprojection residual. The APP preflight retains the calibration control without claiming a conversion.
 - Official notice index and organizer search reviewed. WEB session expired with no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+
+## 2026-12-27 KST — Stepped gauge-block admission
+
+- [Stepped gauge-block admission](stepped-gauge-transfer.md) excludes all five registered treads at the 20 mm historical spacing gate. Neither policy was queried and no dynamic run occurred.
+- Official guidance and notice index reviewed. WEB session expired and organizer search returned no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

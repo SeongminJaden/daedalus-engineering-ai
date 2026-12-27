@@ -3609,3 +3609,5 @@ commissioning of the changed sections remains unassessed.
 [Combined lesson adapter](combined-lesson-adapter.md) records 16/24 issued commands, matching the existing shell fallback. No dynamics were evaluated.
 
 [Ejector-plate transfer](ejector-plate-transfer.md) tests two design releases. Both policies use the same base command, leaving fallback benefit unmeasured.
+
+[Stepped gauge-block admission](stepped-gauge-transfer.md) records five excluded targets. Policy and dynamic outcomes remain unassessed.

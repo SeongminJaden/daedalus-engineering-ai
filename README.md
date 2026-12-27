@@ -3512,3 +3512,5 @@ intervals do not bound the changed-plant simulations.
 [Combined lesson adapter](docs/physical_ai/combined-lesson-adapter.md) compares frozen and adapted commands on 24 synthetic translations.
 
 [Ejector-plate transfer](docs/physical_ai/ejector-plate-transfer.md) records two passing simulated designs and the shared policy commands.
+
+[Stepped gauge-block admission](docs/physical_ai/stepped-gauge-transfer.md) records five excluded targets. Policy and dynamic outcomes remain unassessed.
