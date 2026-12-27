@@ -18,14 +18,24 @@ def bind(receipt, source, candidate):
         raise ValueError("Incomplete or mismatched declared WEB receipt")
 
 
-def draft(receipt, source, candidate):
+def draft(receipt, source, candidate, mechanism=None):
+    if mechanism not in (None, "bore_clearance", "material"):
+        raise ValueError("Unsupported finding mechanism")
     bind(receipt, source, candidate)
     result = gate.review(source, candidate)
     decision = result["decision"]
     if decision["status"] != "fail":
         return dict(status="no_draft", decision=decision["status"], service_provenance_verified=False)
     failures = decision["failures"]
-    if any("bore clearance" in f for f in failures):
+    supported = {
+        "bore_clearance": any("bore clearance" in f for f in failures),
+        "material": any("texture witness" in f for f in failures),
+    }
+    chosen = mechanism or next((k for k, found in supported.items() if found), None)
+    if chosen is not None and not supported[chosen]:
+        return dict(status="no_draft", decision="fail", reason="Requested mechanism lacks a witness",
+                    service_provenance_verified=False)
+    if chosen == "bore_clearance":
         kind = "bore_clearance"
         report = gate.bore.compare(source, candidate)
         witnesses = []
@@ -39,7 +49,7 @@ def draft(receipt, source, candidate):
         expected = "Centered rigid-pin clearance remains positive and changes by at most 0.5 µm at the sampled sections."
         details = [f"- {w['node']}, depth {w['depth']}: {w['source_um']:.3f} to {w['candidate_um']:.3f} µm."
                    for w in witnesses]
-    elif any("texture witness" in f for f in failures):
+    elif chosen == "material":
         kind = "material"
         report = gate.texture.review(source, candidate)
         witnesses = [dict(node=n, error=r["absolute_error"], channels=r["changed_channels"])
@@ -67,7 +77,7 @@ def draft(receipt, source, candidate):
                 service_provenance_verified=False, submission_authorized=False)
 
 
-def control(kind):
+def control(kind, mechanism=None):
     from scripts import study_workcell_bore_section_control as bore
     from scripts import study_workcell_material_patch_coverage as patch
     from scripts import study_workcell_surface_retessellation as retess
@@ -77,11 +87,15 @@ def control(kind):
     v = gate.surface.material.binding(doc, binary, name)[0].reshape(-1, 3).astype(float)
     center = (v.min(axis=0)+v.max(axis=0))/2
     subdivided = retess.retessellate(source, name)
-    candidate = bore.contract(subdivided, name, center) if kind == "bore" else patch.fault(subdivided)
+    if kind not in ("bore", "material", "both"):
+        raise ValueError("Unsupported synthetic control")
+    candidate = bore.contract(subdivided, name, center) if kind in ("bore", "both") else subdivided
+    if kind in ("material", "both"):
+        candidate = patch.fault(candidate)
     receipt = dict(schema="daedalus.workcell_bushing_receipt.v1", track="WEB", status="completed",
                    source_sha256=sha(source), output_sha256=sha(candidate),
                    settings_sha256=sha(b"synthetic control"), run_id="synthetic-control", build="synthetic control")
-    result = draft(receipt, source, candidate)
+    result = draft(receipt, source, candidate, mechanism)
     return dict(synthetic=True, draft=result)
 
 
@@ -89,15 +103,16 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("receipt", type=Path, nargs="?")
     p.add_argument("candidate", type=Path, nargs="?")
-    p.add_argument("--control", choices=("bore", "material"))
+    p.add_argument("--control", choices=("bore", "material", "both"))
+    p.add_argument("--mechanism", choices=("bore_clearance", "material"))
     args = p.parse_args()
     if bool(args.receipt) != bool(args.candidate) or bool(args.control) == bool(args.receipt):
         p.error("Provide a receipt and candidate, or one synthetic control")
     if args.candidate and args.candidate.stat().st_size > MAX_BYTES:
         p.error("Candidate exceeds local size limit")
     if args.control:
-        result = control(args.control)
+        result = control(args.control, args.mechanism)
     else:
         source, _ = gate.surface.material.build()
-        result = draft(json.loads(args.receipt.read_text()), source, args.candidate.read_bytes())
+        result = draft(json.loads(args.receipt.read_text()), source, args.candidate.read_bytes(), args.mechanism)
     print(json.dumps(result, indent=2, allow_nan=False))

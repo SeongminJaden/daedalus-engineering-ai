@@ -18,3 +18,12 @@ and `--control material` exercise separate synthetic faults. For a local
 return, pass the receipt JSON and GLB paths instead. The tool does not submit
 reports, upload files or spend credits. No service defect has been established
 by the synthetic controls.
+
+## Concurrent findings
+
+A synthetic combined control can contain both a bore contraction and a localized
+texture fault. Use `--control both --mechanism bore_clearance` or
+`--control both --mechanism material` to prepare one finding at a time.
+For a declared return, `--mechanism` selects an observed witness; a missing
+mechanism yields no draft. Multiple local findings do not prove independent
+service causes. Verify each against the actual receipt before reporting.

@@ -1981,3 +1981,5 @@ commissioning of the changed sections remains unassessed.
 [Yaw relay](lower-wall-yaw-relay.md) completes the nominal-plus-lower coverage for the 3.60 mm design.
 
 [Upper-wall indicator](upper-wall-indicator.md) adds the ninth discrete case; three upper cases remain unobserved.
+
+[Upper-wall relay](upper-wall-relay.md) adds the tenth discrete case. Both upper yaw cases remain unobserved.

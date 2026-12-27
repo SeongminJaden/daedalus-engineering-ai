@@ -23993,3 +23993,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Upper-wall indicator](upper-wall-indicator.md) passes at 91.615118 kPa and 3.560545 N·m. Discrete coverage reaches 9/12; three upper cells remain unknown.
 - [Local WEB issue drafts](web-bushing-issue-draft.md) separate clearance and material findings using declared receipt and file hashes. Synthetic controls do not establish service defects.
 - Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Upper-wall relay and concurrent WEB findings
+
+- [Upper-wall relay](upper-wall-relay.md) reproduces commissioning and passes at 3.588634 N·m and 89.255554 kPa. Discrete coverage reaches 10/12; both upper yaw cases remain unknown.
+- [WEB issue drafts](web-bushing-issue-draft.md) now isolate a selected mechanism when synthetic clearance and material faults coexist. No service defect is established.
+- Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
