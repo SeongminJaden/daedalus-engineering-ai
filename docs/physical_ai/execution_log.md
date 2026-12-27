@@ -24382,3 +24382,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Reciprocal IK](frame-cross-length-ik.md) reduces approximately 20 mm copied endpoint error to under 0.002 mm. The nominal design still exceeds the mass cap. No dynamic transfer tested.
 - [Pin tolerance review](workcell-pin-tolerance.md#bound-review-and-local-drafts) prepares one local WEB witness and requires closed APP receipts. Synthetic tests only.
 - Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Paired IK dataset and APP tolerance drafts
+
+- [Paired IK dataset](frame-ik-dataset.md) exports 18 records with 3 static passes and 15 failures. All counterfactual dynamic outcomes remain unobserved.
+- [APP tolerance drafts](workcell-pin-tolerance.md#bound-review-and-local-drafts) require declared closed sessions and a source-positive, candidate-lost margin witness. No service return evaluated.
+- Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

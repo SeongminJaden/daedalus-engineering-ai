@@ -6875,3 +6875,5 @@ commissioning of the changed sections remains unassessed.
 [Mount noise study](frame-mount-noise.md) compares clean- and noise-trained corrections on four held-out noise seeds. Both issue 38/72 commands; the clean-trained correction has 1.638 mm mean issued error.
 
 [Reciprocal IK](frame-cross-length-ik.md) reduces copied cross-length command errors from approximately 20 mm to under 0.002 mm. The nominal arm still fails the mass cap. These are static endpoint counterfactuals.
+
+[Paired IK dataset](frame-ik-dataset.md) exports 18 source-bound endpoint records, including 15 static failures. The single reused development group is excluded from training and all counterfactual dynamics remain null.

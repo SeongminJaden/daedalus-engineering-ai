@@ -22,3 +22,5 @@ The [APP reviewer](../../scripts/review_app_pin_tolerance.py) requires both decl
 OPENBLAS_NUM_THREADS=1 python -m scripts.draft_workcell_pin_tolerance RECEIPT.json RETURN.glb --bounds-um 1 1 1
 OPENBLAS_NUM_THREADS=1 python -m scripts.review_app_pin_tolerance BUNDLE.json RECEIPTS.json CLOUD_FILES.json OUTPUTS.json SETTINGS.json --build BUILD --plan-as-of 2026-12-27T00:00:00Z --bounds-um 1 1 1
 ```
+
+The APP reviewer also prepares a [local draft](../../scripts/review_app_pin_tolerance.py) with `--draft` after declared receipt binding and a lost-margin witness. The draft does not establish a service defect.

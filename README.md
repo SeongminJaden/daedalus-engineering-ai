@@ -3632,3 +3632,5 @@ intervals do not bound the changed-plant simulations.
 [Mount noise study](docs/physical_ai/frame-mount-noise.md) compares frozen and corrected commands with synthetic noise and reports abstentions.
 
 [Reciprocal IK](docs/physical_ai/frame-cross-length-ik.md) compares copied and retargeted cross-length references under static gates. No dynamics were evaluated.
+
+[Paired IK dataset](docs/physical_ai/frame-ik-dataset.md) exports 18 versioned endpoint records with failure gates, source lineage and unobserved dynamics preserved. The reused development group is not training data.

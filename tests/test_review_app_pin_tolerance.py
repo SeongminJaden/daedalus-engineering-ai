@@ -15,3 +15,16 @@ def test_bound_hash_mismatch_rejected(monkeypatch):
     with pytest.raises(ValueError, match="Changed"):
         study.review({}, [dict(file=study.bore.SOURCE, source_sha256="a", output_sha256="c")],
                      {}, {study.bore.SOURCE: b""}, b"", "test", "2026-12-27T00:00:00Z", [1, 1, 1])
+
+
+def test_draft_requires_bound_evidence_and_loss():
+    with pytest.raises(ValueError):
+        study.draft(dict(status="review_required"))
+    p = dict(schema="daedalus.app_pin_tolerance.v1", status="declared_bound", witness=None)
+    assert study.draft(p) is None
+    p["witness"] = dict(source_lower_um=1, candidate_lower_um=0)
+    with pytest.raises(KeyError):
+        study.draft(p)
+    p["witness"]["source_lower_um"] = 0
+    with pytest.raises(ValueError):
+        study.draft(p)
