@@ -3640,3 +3640,5 @@ intervals do not bound the changed-plant simulations.
 [Policy support diagnosis](docs/physical_ai/frame-support-diagnosis.md) quantifies radial and directional gaps on archived requests. Longer-displacement demonstrations remain untested.
 
 [Signed-axis curriculum](docs/physical_ai/frame-axis-curriculum.md) extends radial support on the reused carton request. The short arm passes static checks and the nominal arm fails mass. Dynamics remain unassessed.
+
+[Closed-loop carton replay](docs/physical_ai/frame-carton-replay.md) fails tracking, torque and stress budgets despite a passing static endpoint. No qualified handoff is produced.

@@ -46,3 +46,14 @@ The [record](web-3dgs-stereo-registration-v1.json) uses known correspondences
 and ideal pinhole geometry. It excludes detection, occlusion, real calibration
 and AeroPyle conversion. Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_3dgs_stereo_registration`.
+
+## Paired mesh surface control
+
+The [local comparator](../../scripts/compare_3dgs_mesh_pair.py) measures one-sided distances from the 378 authored splat centers to each supplied triangle surface in the source world frame. It groups plate, rail and guard coverage at 5 mm. The [synthetic control](web-3dgs-mesh-pair-control-v1.json) contains 98 fewer covered guard centers in the deliberately damaged mesh and no change to plate or rail coverage. The two meshes are constructed locally and are not converter outputs.
+
+The camera-present and camera-absent labels describe the caller’s declared conditions. A future comparison requires matching source, build, settings, coordinate frame and verified camera provenance. One-sided distances cannot detect extra surfaces or establish topology, appearance or a causal camera effect. APP and WEB service behavior remains unverified.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.compare_3dgs_mesh_pair --control
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_compare_3dgs_mesh_pair.py
+```

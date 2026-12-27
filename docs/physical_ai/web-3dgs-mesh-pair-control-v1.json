@@ -1,0 +1,62 @@
+{
+  "schema": "daedalus.synthetic_3dgs_mesh_pair.v1",
+  "source_sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
+  "tolerance_m": 0.005,
+  "camera_present": {
+    "sha256": "f025db07caff5b95d3964dd66494dd727da3816a0ebb599880a2bfefa36de522",
+    "triangles": 378,
+    "groups": {
+      "guard": {
+        "centers": 98,
+        "within_5mm": 98,
+        "rms_mm": 9.645516785662984e-19,
+        "max_mm": 6.7518617499640884e-18
+      },
+      "plate": {
+        "centers": 240,
+        "within_5mm": 240,
+        "rms_mm": 4.750735894131341e-16,
+        "max_mm": 6.938893903907228e-15
+      },
+      "rail": {
+        "centers": 40,
+        "within_5mm": 40,
+        "rms_mm": 0.0,
+        "max_mm": 0.0
+      }
+    }
+  },
+  "camera_absent": {
+    "sha256": "c4acd7e20063a07de0428668a7f14494d5d55d8450242311b487075ea54efb03",
+    "triangles": 280,
+    "groups": {
+      "guard": {
+        "centers": 98,
+        "within_5mm": 0,
+        "rms_mm": 118.36611866390626,
+        "max_mm": 157.28636826811234
+      },
+      "plate": {
+        "centers": 240,
+        "within_5mm": 240,
+        "rms_mm": 4.750735894131341e-16,
+        "max_mm": 6.938893903907228e-15
+      },
+      "rail": {
+        "centers": 40,
+        "within_5mm": 40,
+        "rms_mm": 0.0,
+        "max_mm": 0.0
+      }
+    }
+  },
+  "coverage_delta": {
+    "guard": 98,
+    "plate": 0,
+    "rail": 0
+  },
+  "service_provenance_verified": false,
+  "spending_authorized": false,
+  "scope": "Declared paired meshes in the source world frame, in meters. One-sided center-to-surface distances do not measure excess surfaces, topology, appearance or causal camera effects. The synthetic splat centers are not a physical ground-truth surface. Verify actual receipts and frames separately.",
+  "synthetic_control": true
+}

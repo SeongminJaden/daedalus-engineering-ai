@@ -30,3 +30,5 @@ The [combined local preflight](app-3dgs-camera-stereo-plan-v1.json) was built
 with `--observability --stereo`. A 5 mm pose error can produce millimetre
 position errors despite a small reprojection residual. This is a synthetic
 calibration check and supplies no APP conversion result.
+
+The [paired mesh comparator](web-3dgs-camera-calibration.md#paired-mesh-surface-control) can score declared camera-present and camera-absent meshes locally after source-frame and provenance checks. Its synthetic control does not establish an APP conversion result.
