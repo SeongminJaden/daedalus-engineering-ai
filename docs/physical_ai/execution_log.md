@@ -24522,3 +24522,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Route design choice](route-policy-design.md) selects the short radial arm from four registered design-policy combinations. Regression fails the first static position gate; nominal exceeds the mass cap and lacks a verified release.
 - [Right-jaw connectivity](workcell-label-roll-motion.md#right-jaw-surface-connectivity) detects a synthetic 0.500 mm split despite the retained node identity. Paired receipt review can include this screen.
 - Twelve focused tests pass. The decision report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Axis calibration and textured motion source
+
+- [Axis-scale adaptation](axis-scale-policy-adaptation.md) fits 32 synthetic lessons. On 18 previously studied evaluation lessons, calibration reduces regression command error from 3.115 to 0.519 mm. The radial control reaches numerical precision.
+- [Textured label-roll motion](workcell-label-roll-texture-motion.md) adds a directional texture to the high-detail animated source. A synthetic UV shift changes 61 of 128 registered flank samples. No service result is available.
+- Six focused tests pass and both reports replay byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

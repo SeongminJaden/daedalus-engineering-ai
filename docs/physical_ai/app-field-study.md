@@ -2804,3 +2804,5 @@ The [motion camera screen](workcell-label-roll-motion.md#camera-visibility-durin
 [Jaw synchronization](workcell-label-roll-motion.md#relative-jaw-synchronization) detects a synthetic timing error despite matching end poses. Paired review is optional and no service return was evaluated.
 
 [Right-jaw connectivity](workcell-label-roll-motion.md#right-jaw-surface-connectivity) detects a synthetic disconnected jaw within a preserved node. No service result was evaluated.
+
+[Textured label-roll motion](workcell-label-roll-texture-motion.md) supplies a distinct synthetic source and spatial UV controls. No service result or live quote is verified.

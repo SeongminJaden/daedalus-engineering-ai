@@ -1,0 +1,36 @@
+{
+  "schema": "daedalus.label_roll_texture_controls.v1",
+  "synthetic": true,
+  "identity": {
+    "schema": "daedalus.label_roll_texture_review.v1",
+    "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "candidate_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "surface_tolerance_m": 1e-06,
+    "service_provenance_verified": false,
+    "scope": "Nearest-texel RGB on registered static spool flank points. Root motion, lighting, mipmaps, rendered detection and physical performance are unverified.",
+    "status": "compared",
+    "probes": 128,
+    "matched": 128,
+    "unresolved": 0,
+    "changed_rgb": 0,
+    "mean_absolute_rgb_error": 0.0,
+    "max_rgb_error": 0,
+    "max_surface_distance_m": 1.195940897925786e-07
+  },
+  "shifted_uv": {
+    "schema": "daedalus.label_roll_texture_review.v1",
+    "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+    "candidate_sha256": "c2f067e5d321b62757c5a3dc320a56a616a74db7366f820db249931519edbb50",
+    "surface_tolerance_m": 1e-06,
+    "service_provenance_verified": false,
+    "scope": "Nearest-texel RGB on registered static spool flank points. Root motion, lighting, mipmaps, rendered detection and physical performance are unverified.",
+    "status": "compared",
+    "probes": 128,
+    "matched": 128,
+    "unresolved": 0,
+    "changed_rgb": 61,
+    "mean_absolute_rgb_error": 44.53125,
+    "max_rgb_error": 210,
+    "max_surface_distance_m": 1.195940897925786e-07
+  }
+}

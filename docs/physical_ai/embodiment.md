@@ -6925,3 +6925,5 @@ commissioning of the changed sections remains unassessed.
 [Learned drain replay](learned-drain-replay.md) withholds the frozen regression at the task-position gate. The archived radial movement passes; learned dynamics remain unassessed.
 
 [Continuous route design choice](route-policy-design.md) selects the only fully observed feasible design and policy from the registered candidates.
+
+[Axis-scale policy adaptation](axis-scale-policy-adaptation.md) measures training-only calibration under synthetic sensor scaling. No dynamic or hardware outcome is assessed.
