@@ -29,3 +29,5 @@ cannot serve as an untouched test for this adaptation.
 
 Reproduce with
 `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m projects.manipulator.embodiment_combined_lesson_adapter`.
+
+[Ejector-plate transfer](ejector-plate-transfer.md) tests two design releases. Both policies use the same base command, leaving fallback benefit unmeasured.

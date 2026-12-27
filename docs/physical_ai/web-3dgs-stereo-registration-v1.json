@@ -1,0 +1,53 @@
+{
+  "schema": "daedalus.synthetic_stereo_registration.v1",
+  "source_sha256": "47e62d445cd3d66ff561e4da4836fbd7a1d3fa915198b37324b138c737d8c199",
+  "perturbation_world_m": [
+    0.005,
+    0.0,
+    0.0
+  ],
+  "results": {
+    "matched": {
+      "all": {
+        "points": 378,
+        "rms_position_mm": 1.9521363882627444e-13,
+        "max_position_mm": 1.2876238650895959e-12,
+        "rms_reprojection_px": 2.4216627353027774e-14
+      },
+      "plate": {
+        "points": 240,
+        "rms_position_mm": 1.9249913992694137e-13,
+        "max_position_mm": 5.54528459695015e-13,
+        "rms_reprojection_px": 2.3858242471816208e-14
+      },
+      "guard": {
+        "points": 98,
+        "rms_position_mm": 2.1458764782707428e-13,
+        "max_position_mm": 1.2876238650895959e-12,
+        "rms_reprojection_px": 2.59238325569294e-14
+      }
+    },
+    "first_view_shifted": {
+      "all": {
+        "points": 378,
+        "rms_position_mm": 4.345436007323251,
+        "max_position_mm": 5.388560364322896,
+        "rms_reprojection_px": 0.0742176014302636
+      },
+      "plate": {
+        "points": 240,
+        "rms_position_mm": 4.394691955931589,
+        "max_position_mm": 5.33348157246562,
+        "rms_reprojection_px": 0.07568100000244161
+      },
+      "guard": {
+        "points": 98,
+        "rms_position_mm": 4.189021359630728,
+        "max_position_mm": 4.5081171254159935,
+        "rms_reprojection_px": 0.0684052977979618
+      }
+    }
+  },
+  "service_result_verified": false,
+  "scope": "Exact synthetic center correspondences and pinhole DLT. One assumed camera pose is translated. No detection, occlusion, capture or service conversion is measured."
+}

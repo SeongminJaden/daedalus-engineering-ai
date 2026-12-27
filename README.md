@@ -3510,3 +3510,5 @@ intervals do not bound the changed-plant simulations.
 [Flange-circle transfer](docs/physical_ai/flange-circle-transfer.md) records a paired policy abstention on a new registered target.
 
 [Combined lesson adapter](docs/physical_ai/combined-lesson-adapter.md) compares frozen and adapted commands on 24 synthetic translations.
+
+[Ejector-plate transfer](docs/physical_ai/ejector-plate-transfer.md) records two passing simulated designs and the shared policy commands.

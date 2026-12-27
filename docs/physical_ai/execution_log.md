@@ -24031,3 +24031,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Combined lesson adapter](combined-lesson-adapter.md) fits 30 synthetic training observations and issues 16/24 separate command requests, matching the shell fallback and exceeding the frozen policy's 8/24. No physical outcomes are measured.
 - [Camera observability](web-3dgs-camera-calibration.md#local-calibration-observability) checks the linearized pose and focal spectrum on synthetic correspondences.
 - Official notice index and organizer search reviewed. WEB session expired with no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Ejector-plate paired simulation
+
+- [Ejector-plate transfer](ejector-plate-transfer.md) selects a fixed geometric datum before inference. Both wall designs pass the 150 g simulation. The policies issue identical commands and the four cells share two plant runs.
+- [Stereo registration](web-3dgs-camera-calibration.md#stereo-registration) finds millimetre-scale synthetic reconstruction error despite a small reprojection residual. The APP preflight retains the calibration control without claiming a conversion.
+- Official notice index and organizer search reviewed. WEB session expired with no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

@@ -9,7 +9,7 @@ from scripts import prepare_web_3dgs_fixture as fixture
 from scripts import screen_3dgs_camera_calibration as camera
 
 
-def plan(include_observability=False):
+def plan(include_observability=False, include_stereo=False):
     source = fixture.encode()
     if hashlib.sha256(source).hexdigest() != ply.SOURCE_SHA:
         raise ValueError("Changed synthetic source")
@@ -43,6 +43,13 @@ def plan(include_observability=False):
                                        parameter_scales=measured["parameter_scales"],
                                        views=measured["views"],
                                        scope=measured["scope"])
+    if include_stereo:
+        from scripts import screen_3dgs_stereo_registration as stereo
+        measured = stereo.audit()
+        if measured["source_sha256"] != result["source_sha256"]:
+            raise ValueError("Stereo source mismatch")
+        result["stereo_control"] = dict(perturbation_world_m=measured["perturbation_world_m"],
+                                        results=measured["results"], scope=measured["scope"])
     return result
 
 
@@ -51,5 +58,6 @@ if __name__ == "__main__":
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--observability", action="store_true")
+    parser.add_argument("--stereo", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(plan(args.observability), indent=2, allow_nan=False))
+    print(json.dumps(plan(args.observability, args.stereo), indent=2, allow_nan=False))

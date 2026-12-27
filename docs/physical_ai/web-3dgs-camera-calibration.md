@@ -32,3 +32,17 @@ for the plate. The smaller guard provides weaker conditioning under these
 scales. The [spectrum record](web-3dgs-camera-observability-v1.json) assumes
 exact correspondences and excludes occlusion, detection noise and lens
 distortion. It does not establish real camera calibration accuracy.
+
+## Stereo registration
+
+The [stereo control](../../scripts/screen_3dgs_stereo_registration.py)
+triangulates exact synthetic center correspondences from both pinhole views.
+With matched calibration the maximum position error is below 10⁻⁸ mm.
+Moving only the first assumed camera by 5 mm produces 4.189 mm RMS guard
+position error, while the fitted reprojection RMS is 0.0684 pixels.
+A small reprojection residual alone can conceal a spatial registration error.
+
+The [record](web-3dgs-stereo-registration-v1.json) uses known correspondences
+and ideal pinhole geometry. It excludes detection, occlusion, real calibration
+and AeroPyle conversion. Reproduce with
+`env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_3dgs_stereo_registration`.

@@ -24,3 +24,9 @@ for the same synthetic source. Its [record](app-3dgs-camera-observability-plan-v
 can identify weak geometric controls before a proposed trial. It assumes
 known correspondences and does not verify real camera accuracy or vendor
 compatibility. All authorization blockers remain in force.
+
+The optional `--stereo` control adds synthetic triangulation sensitivity.
+The [combined local preflight](app-3dgs-camera-stereo-plan-v1.json) was built
+with `--observability --stereo`. A 5 mm pose error can produce millimetre
+position errors despite a small reprojection residual. This is a synthetic
+calibration check and supplies no APP conversion result.

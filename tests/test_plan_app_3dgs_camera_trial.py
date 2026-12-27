@@ -29,3 +29,11 @@ def test_observability_is_local_and_bound_to_input():
             assert row["rank"] == saved["rank"]
             assert row["singular_px_per_scaled_step"] == pytest.approx(saved["singular_px_per_scaled_step"])
     assert not result["execution_verified"] and not result["spending_authorized"]
+
+
+def test_stereo_preflight_keeps_service_blockers():
+    result = study.plan(include_stereo=True)
+    guard = result["stereo_control"]["results"]["first_view_shifted"]["guard"]
+    assert guard["rms_position_mm"] > 4
+    assert "camera_file_format_unverified" in result["blockers"]
+    assert not result["execution_verified"]
