@@ -1,0 +1,54 @@
+{
+  "schema": "daedalus.web_high_detail_preflight.v1",
+  "inputs": [
+    {
+      "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+      "inventory": {
+        "bytes": 1220000,
+        "nodes": 147,
+        "triangles": 167370,
+        "bushings": 36
+      },
+      "archived_exact_jobs": [
+        400
+      ],
+      "mid_bore": {
+        "min_radial_clearance_um": 16.952853989751077,
+        "max_radial_clearance_um": 16.966251718340818
+      }
+    },
+    {
+      "sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "inventory": {
+        "bytes": 3344668,
+        "nodes": 147,
+        "triangles": 499146,
+        "bushings": 36
+      },
+      "archived_exact_jobs": [],
+      "mid_bore": {
+        "min_radial_clearance_um": 19.784469122282808,
+        "max_radial_clearance_um": 19.790461285775635
+      }
+    }
+  ],
+  "candidate_archived_scene_check": {
+    "checked_jobs": [
+      402,
+      405,
+      407,
+      411,
+      413,
+      415
+    ],
+    "matching_jobs": []
+  },
+  "indexed_job_count": 23,
+  "bore_evidence_sha256": "760b3cbffa75e08fbba69ad53deda6eec0ebbd0d9ba9cb60476a2b4892da28c6",
+  "historical_draft_reference": "731 (observed 2026-12-24; current state unverified)",
+  "live_jobs_verified": false,
+  "quote_verified": false,
+  "balance_verified": false,
+  "submission_authorized": false,
+  "scope": "Authored source inventories and pinned mid-bore measurements only. The high-detail asset derives from job 400's source. Historical hash misses do not establish live novelty or an available draft. No WEB return was measured."
+}

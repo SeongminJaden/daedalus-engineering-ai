@@ -1,0 +1,32 @@
+# High-detail workcell WEB preflight
+
+The [local preflight](../../scripts/preflight_web_high_detail_workcell.py)
+binds the authored workcell pair to archived input hashes and pinned
+mid-bore measurements. It does not upload either file.
+
+| Source | Bytes | Triangles | Mid-bore radial clearance |
+| --- | ---: | ---: | --- |
+| 001 | 1,220,000 | 167,370 | 16.953–16.966 µm |
+| 002 | 3,344,668 | 499,146 | 19.784–19.790 µm |
+
+Both sources have 147 nodes and 36 bushings. Source 001 matches completed
+WEB job 400 and must not be resubmitted. Source 002 is a higher-detail
+derivative of 001, with a different circumferential mesh. It has no exact
+match in the 23 indexed historical jobs and no canonical match among the
+six archived source GLBs checked. This does not establish live novelty.
+Draft 731 was observed on 24 December. Its current state is unverified.
+
+The [preflight record](web-high-detail-preflight-v1.json) retains the hashes
+and source measurements. The clearance uses a centered rigid 19.96 mm pin
+at the mid-plane. It supplies no optimizer output or full-depth clearance
+certificate. Before any operation, verify the live job list, relevant
+fixes, exact input and settings, quote, balance and outstanding commitments.
+The expired session prevents those checks. No submission is authorized.
+
+APP remains a separate cloud-only track. Its
+[paired plan](app-workcell-pair-plan-v1.json) requires a verified baseline before
+the high-detail case, along with host and spending authorization. No APP
+execution or cloud resource is implied by this preflight.
+
+Reproduce with
+`env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.preflight_web_high_detail_workcell`.

@@ -24043,3 +24043,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Stepped gauge-block admission](stepped-gauge-transfer.md) excludes all five registered treads at the 20 mm historical spacing gate. Neither policy was queried and no dynamic run occurred.
 - Official guidance and notice index reviewed. WEB session expired and organizer search returned no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Modular fixture and high-detail preflight
+
+- [Modular fixture admission](fixture-lattice-admission.md) screens 100 sites and admits 35. The fixed travel rule recommends (475, 220, 20) mm. No policy, IK or dynamics were evaluated.
+- [WEB high-detail preflight](web-high-detail-preflight.md) verifies the source pair and historical job 400 match. The 002 derivative has 499,146 triangles. No current draft, quote or balance was verified.
+- Official guidance and notice index reviewed. WEB session expired and organizer search returned no actionable reply. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

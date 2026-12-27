@@ -3514,3 +3514,5 @@ intervals do not bound the changed-plant simulations.
 [Ejector-plate transfer](docs/physical_ai/ejector-plate-transfer.md) records two passing simulated designs and the shared policy commands.
 
 [Stepped gauge-block admission](docs/physical_ai/stepped-gauge-transfer.md) records five excluded targets. Policy and dynamic outcomes remain unassessed.
+
+[Modular fixture admission](docs/physical_ai/fixture-lattice-admission.md) screens 100 sites without policy queries or dynamics. Thirty-five pass the geometric checks.
