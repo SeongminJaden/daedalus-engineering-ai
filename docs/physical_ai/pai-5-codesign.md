@@ -2093,3 +2093,5 @@ commissioning of the changed sections remains unassessed.
 [Ceramic-nest transfer](frame-ceramic-transfer.md) reaches the authored target but fails the 92 kPa stress gate by 0.872 kPa. Both frozen methods issue the same command.
 
 [Timing transfer](frame-timing-transfer.md) selects 24 ticks on matched dowel starts. The known ceramic case passes retrospectively at 87.712 kPa; a full 24-tick sequence remains untested.
+
+[Continuous dowel execution](frame-selected-sequence.md) passes both marks at 24 ticks per mark with achieved-state handoff. Both frozen policies share the same two simulated motions. Held-out and hardware performance remain unassessed.

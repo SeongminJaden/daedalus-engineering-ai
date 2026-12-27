@@ -1,0 +1,598 @@
+{
+  "schema": "daedalus.app_grating_stress_controls.v1",
+  "service_result": false,
+  "identity": {
+    "schema": "daedalus.app_grating_bending_stress.v1",
+    "source_sha256": "cc2b19bed386d39b7f28a2fff6a62067b842ff98564fb80e620a0a671abf095b",
+    "output_sha256": "cc2b19bed386d39b7f28a2fff6a62067b842ff98564fb80e620a0a671abf095b",
+    "rows": [
+      {
+        "x_m": 0.03345615384615385,
+        "stress_first_moments_nm": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "peak_abs_pa": 52472.86299913106,
+          "signed_peak_pa": -52472.86299913106,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            -9.724536607403292e-12
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 52472.86299913106,
+          "signed_peak_pa": -52472.86299913106,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            -9.724536607403292e-12
+          ]
+        },
+        "relative_peak_change": 0.0
+      },
+      {
+        "x_m": 0.03345615384615385,
+        "stress_first_moments_nm": [
+          0.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 86417.07048035073,
+          "signed_peak_pa": -86417.07048035073,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            -9.72453660740329e-12,
+            4320853.620596141
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 86417.07048035073,
+          "signed_peak_pa": -86417.07048035073,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            -9.72453660740329e-12,
+            4320853.620596141
+          ]
+        },
+        "relative_peak_change": 0.0
+      },
+      {
+        "x_m": 0.03345615384615385,
+        "stress_first_moments_nm": [
+          1.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 138889.93347948178,
+          "signed_peak_pa": -138889.93347948178,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            4320853.620596141
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 138889.93347948178,
+          "signed_peak_pa": -138889.93347948178,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            4320853.620596141
+          ]
+        },
+        "relative_peak_change": 0.0
+      },
+      {
+        "x_m": 0.07418538461538463,
+        "stress_first_moments_nm": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "peak_abs_pa": 52472.86299913109,
+          "signed_peak_pa": 52472.86299913109,
+          "witness_yz_m": [
+            0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            1.389219515343838e-12
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 52472.86299913109,
+          "signed_peak_pa": 52472.86299913109,
+          "witness_yz_m": [
+            0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            1.389219515343838e-12
+          ]
+        },
+        "relative_peak_change": 0.0
+      },
+      {
+        "x_m": 0.07418538461538463,
+        "stress_first_moments_nm": [
+          0.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 86417.07048035077,
+          "signed_peak_pa": 86417.07048035077,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1.389219515343838e-12,
+            4320853.6205961425
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 86417.07048035077,
+          "signed_peak_pa": 86417.07048035077,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1.389219515343838e-12,
+            4320853.6205961425
+          ]
+        },
+        "relative_peak_change": 0.0
+      },
+      {
+        "x_m": 0.07418538461538463,
+        "stress_first_moments_nm": [
+          1.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 138889.93347948184,
+          "signed_peak_pa": 138889.93347948184,
+          "witness_yz_m": [
+            0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            4320853.6205961425
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 138889.93347948184,
+          "signed_peak_pa": 138889.93347948184,
+          "witness_yz_m": [
+            0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            4320853.6205961425
+          ]
+        },
+        "relative_peak_change": 0.0
+      },
+      {
+        "x_m": 0.1149146153846154,
+        "stress_first_moments_nm": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "peak_abs_pa": 52472.86299913108,
+          "signed_peak_pa": -52472.86299913108,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.5758677095,
+            -4.7233463521673774e-11
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 52472.86299913108,
+          "signed_peak_pa": -52472.86299913108,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.5758677095,
+            -4.7233463521673774e-11
+          ]
+        },
+        "relative_peak_change": 0.0
+      },
+      {
+        "x_m": 0.1149146153846154,
+        "stress_first_moments_nm": [
+          0.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 86417.0704803508,
+          "signed_peak_pa": 86417.0704803508,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            -4.7233463521673774e-11,
+            4320853.620596143
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 86417.0704803508,
+          "signed_peak_pa": 86417.0704803508,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            -4.7233463521673774e-11,
+            4320853.620596143
+          ]
+        },
+        "relative_peak_change": 0.0
+      },
+      {
+        "x_m": 0.1149146153846154,
+        "stress_first_moments_nm": [
+          1.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 138889.93347948187,
+          "signed_peak_pa": 138889.93347948187,
+          "witness_yz_m": [
+            0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.5758677095,
+            4320853.620596143
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 138889.93347948187,
+          "signed_peak_pa": 138889.93347948187,
+          "witness_yz_m": [
+            0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.5758677095,
+            4320853.620596143
+          ]
+        },
+        "relative_peak_change": 0.0
+      }
+    ],
+    "service_result_verified": false,
+    "scope": "Linear axial stress from prescribed unit bending resultants on three sampled convex hollow sections. No shear, torsion, buckling, material allowable or hardware result."
+  },
+  "rotated_10deg": {
+    "schema": "daedalus.app_grating_bending_stress.v1",
+    "source_sha256": "cc2b19bed386d39b7f28a2fff6a62067b842ff98564fb80e620a0a671abf095b",
+    "output_sha256": "63ffaf3b98f564c4eb7e1e768e42fe8b7112fc1ccb01ae7a5e36b57718071a94",
+    "rows": [
+      {
+        "x_m": 0.03345615384615385,
+        "stress_first_moments_nm": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "peak_abs_pa": 52472.86299913106,
+          "signed_peak_pa": -52472.86299913106,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            -9.724536607403292e-12
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 66681.84023613404,
+          "signed_peak_pa": 66681.84023613404,
+          "witness_yz_m": [
+            0.0477893128991127,
+            -0.011881986632943153
+          ],
+          "gradient_pa_per_m": [
+            1261191.9899355238,
+            -539500.8260216205
+          ]
+        },
+        "relative_peak_change": 0.2707871540616771
+      },
+      {
+        "x_m": 0.03345615384615385,
+        "stress_first_moments_nm": [
+          0.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 86417.07048035073,
+          "signed_peak_pa": -86417.07048035073,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            -9.72453660740329e-12,
+            4320853.620596141
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 94216.0176297501,
+          "signed_peak_pa": -94216.0176297501,
+          "witness_yz_m": [
+            -0.04084338620305061,
+            -0.027510322630405426
+          ],
+          "gradient_pa_per_m": [
+            -539500.8260216207,
+            4225725.004596311
+          ]
+        },
+        "relative_peak_change": 0.09024776130513112
+      },
+      {
+        "x_m": 0.03345615384615385,
+        "stress_first_moments_nm": [
+          1.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 138889.93347948178,
+          "signed_peak_pa": -138889.93347948178,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            4320853.620596141
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 130885.5273676556,
+          "signed_peak_pa": -130885.5273676556,
+          "witness_yz_m": [
+            -0.04084338620305061,
+            -0.027510322630405426
+          ],
+          "gradient_pa_per_m": [
+            721691.1639139031,
+            3686224.17857469
+          ]
+        },
+        "relative_peak_change": -0.057631290557199955
+      },
+      {
+        "x_m": 0.07418538461538463,
+        "stress_first_moments_nm": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "peak_abs_pa": 52472.86299913109,
+          "signed_peak_pa": 52472.86299913109,
+          "witness_yz_m": [
+            0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            1.389219515343838e-12
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 66681.84023613403,
+          "signed_peak_pa": -66681.84023613403,
+          "witness_yz_m": [
+            -0.0477893128991127,
+            0.011881986632943153
+          ],
+          "gradient_pa_per_m": [
+            1261191.9899355236,
+            -539500.8260216204
+          ]
+        },
+        "relative_peak_change": 0.2707871540616762
+      },
+      {
+        "x_m": 0.07418538461538463,
+        "stress_first_moments_nm": [
+          0.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 86417.07048035077,
+          "signed_peak_pa": 86417.07048035077,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1.389219515343838e-12,
+            4320853.6205961425
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 94216.01762975015,
+          "signed_peak_pa": 94216.01762975015,
+          "witness_yz_m": [
+            0.04084338620305061,
+            0.027510322630405426
+          ],
+          "gradient_pa_per_m": [
+            -539500.8260216204,
+            4225725.004596312
+          ]
+        },
+        "relative_peak_change": 0.0902477613051309
+      },
+      {
+        "x_m": 0.07418538461538463,
+        "stress_first_moments_nm": [
+          1.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 138889.93347948184,
+          "signed_peak_pa": 138889.93347948184,
+          "witness_yz_m": [
+            0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.575867709,
+            4320853.6205961425
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 130885.52736765562,
+          "signed_peak_pa": 130885.52736765562,
+          "witness_yz_m": [
+            0.04084338620305061,
+            0.027510322630405426
+          ],
+          "gradient_pa_per_m": [
+            721691.1639139031,
+            3686224.178574691
+          ]
+        },
+        "relative_peak_change": -0.05763129055720018
+      },
+      {
+        "x_m": 0.1149146153846154,
+        "stress_first_moments_nm": [
+          1.0,
+          0.0
+        ],
+        "source": {
+          "peak_abs_pa": 52472.86299913108,
+          "signed_peak_pa": -52472.86299913108,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            -0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.5758677095,
+            -4.7233463521673774e-11
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 66681.8402361341,
+          "signed_peak_pa": 66681.8402361341,
+          "witness_yz_m": [
+            0.0477893128991127,
+            -0.011881986632943153
+          ],
+          "gradient_pa_per_m": [
+            1261191.9899355248,
+            -539500.8260216222
+          ]
+        },
+        "relative_peak_change": 0.27078715406167775
+      },
+      {
+        "x_m": 0.1149146153846154,
+        "stress_first_moments_nm": [
+          0.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 86417.0704803508,
+          "signed_peak_pa": 86417.0704803508,
+          "witness_yz_m": [
+            -0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            -4.7233463521673774e-11,
+            4320853.620596143
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 94216.01762974999,
+          "signed_peak_pa": -94216.01762974999,
+          "witness_yz_m": [
+            -0.04084338620305061,
+            -0.027510322630405426
+          ],
+          "gradient_pa_per_m": [
+            -539500.8260216222,
+            4225725.004596308
+          ]
+        },
+        "relative_peak_change": 0.09024776130512868
+      },
+      {
+        "x_m": 0.1149146153846154,
+        "stress_first_moments_nm": [
+          1.0,
+          1.0
+        ],
+        "source": {
+          "peak_abs_pa": 138889.93347948187,
+          "signed_peak_pa": 138889.93347948187,
+          "witness_yz_m": [
+            0.04500000178813934,
+            0.019999999552965164
+          ],
+          "gradient_pa_per_m": [
+            1166063.5758677095,
+            4320853.620596143
+          ]
+        },
+        "returned": {
+          "peak_abs_pa": 130885.52736765548,
+          "signed_peak_pa": -130885.52736765548,
+          "witness_yz_m": [
+            -0.04084338620305061,
+            -0.027510322630405426
+          ],
+          "gradient_pa_per_m": [
+            721691.1639139027,
+            3686224.1785746855
+          ]
+        },
+        "relative_peak_change": -0.0576312905572014
+      }
+    ],
+    "service_result_verified": false,
+    "scope": "Linear axial stress from prescribed unit bending resultants on three sampled convex hollow sections. No shear, torsion, buckling, material allowable or hardware result."
+  }
+}

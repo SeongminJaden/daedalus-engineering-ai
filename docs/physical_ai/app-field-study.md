@@ -2780,3 +2780,5 @@ No account, application, terms acceptance or cloud resource was created.
 [Local tilt finding](beta-bushing-axis-tilt.md#local-clearance-finding) selects one margin-qualified clearance-sign witness from a bound review. Synthetic controls only. No service finding was submitted.
 
 [Section bending screen](app-grating-bending.md) compares sampled area moments on the synthetic forearm after declared APP cloud closure. Local rotation controls are not APP results.
+
+[Section stress screen](app-grating-stress.md) compares illustrative bending loads on three sampled APP forearm sections. Synthetic rotation controls change peak stress by -5.76% to +27.08%. No APP return was evaluated.

@@ -3612,3 +3612,7 @@ intervals do not bound the changed-plant simulations.
 [Ceramic-nest transfer](docs/physical_ai/frame-ceramic-transfer.md) reaches the authored target but fails the 92 kPa stress gate by 0.872 kPa. Both frozen methods issue the same command.
 
 [Timing transfer](docs/physical_ai/frame-timing-transfer.md) selects 24 ticks on matched dowel starts. The known ceramic case passes retrospectively at 87.712 kPa; a full 24-tick sequence remains untested.
+
+[Continuous dowel execution](docs/physical_ai/frame-selected-sequence.md) passes both marks on the reused development route with actual state handoff. Both policies share the same commands.
+
+[APP stress screen](docs/physical_ai/app-grating-stress.md) measures illustrative bending stress on sampled synthetic sections. No APP return was evaluated.

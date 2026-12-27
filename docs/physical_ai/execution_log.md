@@ -24340,3 +24340,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Timing transfer](frame-timing-transfer.md) selects 24 ticks from matched dowel starts. The known ceramic target passes retrospectively at 87.712 kPa. No full 24-tick sequence or hardware result.
 - [Bending controls](app-grating-bending.md) integrate sampled section moments. A synthetic 10° rotation changes the source-frame moments while preserving principal moments. No APP result.
 - Both guides reviewed. WEB sign-in required, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Continuous selected schedule and APP stress controls
+
+- [Continuous dowel execution](frame-selected-sequence.md) passes both marks in 1.50 s with actual state handoff. Two simulations serve four policy decisions. No ceramic or hardware trial.
+- [APP stress controls](app-grating-stress.md) show a -5.76% to +27.08% peak change under synthetic rotation and illustrative loads. No service return evaluated.
+- Both guides reviewed. WEB sign-in required, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
