@@ -2681,3 +2681,9 @@ The official [download page](https://greneta.ai/download), reviewed 27 December 
 
 [The shutter selector](shutter-camera-selection.md) is a local workcell
 control. It establishes no APP result or device eligibility.
+
+### Full-scene visibility control
+
+[The local scene screen](shutter-scene-visibility.md) provides sparse
+visibility measurements for the synthetic workcell. APP execution and
+device eligibility remain unverified.

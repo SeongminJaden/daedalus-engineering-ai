@@ -2366,3 +2366,8 @@ obtained and no category grants automatic approval.
 ### Camera selection
 
 [The local selector](shutter-camera-selection.md) compares shutter-only intersection on two views. No service result is established.
+
+### Scene visibility and sampling density
+
+[The full-scene screen](shutter-scene-visibility.md) compares two grid
+densities with scene blockers included. No service result is established.

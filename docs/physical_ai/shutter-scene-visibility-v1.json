@@ -1,0 +1,128 @@
+{
+  "schema": "daedalus.shutter_scene_visibility.v1",
+  "source_sha256": "62894d06fbd597013ec5183a77bbb3e041946c18a24985f37326af93f5b6c429",
+  "omission_sha256": "a5b37892c60d847442b121ba7822c3db0d16162dbe26457aafc39075c2d31fa0",
+  "rows": [
+    {
+      "time_s": 0.25,
+      "view": "original",
+      "grid": 5,
+      "outside_frame": 0,
+      "target_miss": 4,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 21
+    },
+    {
+      "time_s": 0.25,
+      "view": "original",
+      "grid": 9,
+      "outside_frame": 0,
+      "target_miss": 12,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 69
+    },
+    {
+      "time_s": 0.25,
+      "view": "elevated",
+      "grid": 5,
+      "outside_frame": 0,
+      "target_miss": 0,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 25
+    },
+    {
+      "time_s": 0.25,
+      "view": "elevated",
+      "grid": 9,
+      "outside_frame": 0,
+      "target_miss": 7,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 74
+    },
+    {
+      "time_s": 0.375,
+      "view": "original",
+      "grid": 5,
+      "outside_frame": 0,
+      "target_miss": 4,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 21
+    },
+    {
+      "time_s": 0.375,
+      "view": "original",
+      "grid": 9,
+      "outside_frame": 0,
+      "target_miss": 12,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 69
+    },
+    {
+      "time_s": 0.375,
+      "view": "elevated",
+      "grid": 5,
+      "outside_frame": 0,
+      "target_miss": 0,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 25
+    },
+    {
+      "time_s": 0.375,
+      "view": "elevated",
+      "grid": 9,
+      "outside_frame": 0,
+      "target_miss": 7,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 74
+    },
+    {
+      "time_s": 0.5,
+      "view": "original",
+      "grid": 5,
+      "outside_frame": 0,
+      "target_miss": 4,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 21
+    },
+    {
+      "time_s": 0.5,
+      "view": "original",
+      "grid": 9,
+      "outside_frame": 0,
+      "target_miss": 12,
+      "scene_blocked": 0,
+      "shutter_blocked": 0,
+      "visible": 69
+    },
+    {
+      "time_s": 0.5,
+      "view": "elevated",
+      "grid": 5,
+      "outside_frame": 0,
+      "target_miss": 0,
+      "scene_blocked": 0,
+      "shutter_blocked": 25,
+      "visible": 0
+    },
+    {
+      "time_s": 0.5,
+      "view": "elevated",
+      "grid": 9,
+      "outside_frame": 0,
+      "target_miss": 7,
+      "scene_blocked": 0,
+      "shutter_blocked": 74,
+      "visible": 0
+    }
+  ],
+  "scope": "Sparse opaque scene rays with stationary or translated source pins and an axis-aligned shutter box. Counts are not rendered pixel coverage or detection performance."
+}

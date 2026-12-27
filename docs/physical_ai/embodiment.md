@@ -6709,3 +6709,7 @@ commissioning of the changed sections remains unassessed.
 ### Design-specific return transfer
 
 [The matched-clock study](heavy-return-transfer.md) passes the modeled return gates on the 3.66 mm arm. A fresh relay may start from the achieved state; archived replay and full duty remain unverified.
+
+### Fresh relay from the achieved state
+
+[The successor trial](heavy-relay-successor.md) passes the task gates on the 3.66 mm arm. The measured prefix exceeds the shoulder RMS budget; full duty remains unknown.
