@@ -24466,3 +24466,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Conditional load step](frame-label-roll-payload.md) holds the 48-tick command and design fixed. At 150 g, tracking passes at 0.687 mm, but 3.727 N·m requested torque and 92.583 kPa stress exceed their reserves. Both stationary endpoints pass. No qualified handoff or independent 150 g commissioning.
 - Two focused tests pass and the report replays byte-identically. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-28 KST — Loaded label-roll retiming and axial screen
+
+- [Loaded retiming](frame-label-roll-loaded-retime.md) passes nine modeled gates at 2 s, with 0.357 mm error, 3.623 N·m torque and 90.062 kPa stress. Error at 1.50 s is 15.463 mm. Independent 150 g commissioning remains unassessed.
+- [Axial screen](workcell-label-roll.md#full-shaft-height-surface-screen) detects a synthetic inward ridge missed at the midplane. No service output or physical contact was evaluated.
+- Four focused tests pass and the loaded replay is byte-identical. Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

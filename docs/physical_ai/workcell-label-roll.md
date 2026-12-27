@@ -32,3 +32,15 @@ OPENBLAS_NUM_THREADS=1 python -m scripts.review_workcell_label_roll --candidate 
 OPENBLAS_NUM_THREADS=1 python -m scripts.review_workcell_label_roll --candidate RETURN.glb --app-receipt PRIVATE_APP.json --app-bundle PRIVATE_BUNDLE.json --cloud-receipt PRIVATE_CLOUD.json --plan-as-of 2026-12-28T12:00:00+09:00 --camera
 OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_workcell_label_roll.py
 ```
+
+## Full shaft-height surface screen
+
+The [axial screen](workcell-label-roll-axial-controls-v1.json) clips spool triangles to the arbor height interval and minimizes radial distance over the projected polygons. It subtracts a conservative arbor radius bound. The pinned source gives 19.149 µm. An authored inward ridge at 875 mm leaves the 865 mm midplane at +19.247 µm while the full-slab surface margin falls to −30.749 µm. The ridge control uses the procedural fixture at native precision.
+
+The screen requires closed oriented meshes and a recognizable central bore section. Unrecognized geometry remains unresolved. A nonpositive radial surface bound does not prove collision. No insertion, contact, real tolerance or service result is established. The candidate command records the input hash and does not authenticate its provenance.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.screen_workcell_label_roll_axial --controls
+OPENBLAS_NUM_THREADS=1 python -m scripts.screen_workcell_label_roll_axial --candidate RETURN.glb
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_screen_workcell_label_roll_axial.py
+```

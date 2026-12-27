@@ -6903,3 +6903,5 @@ commissioning of the changed sections remains unassessed.
 [Label-roll retiming](frame-label-roll-retime.md) passes the modeled gates at 1.50 s, after missing the original deadline.
 
 [Label-roll payload sensitivity](frame-label-roll-payload.md) records a conditional 150 g failure in torque and stress reserve despite passing tracking. Independent commissioning remains unassessed.
+
+[Loaded label-roll retiming](frame-label-roll-loaded-retime.md) passes the conditional 150 g simulation at 2 s, with the original deadline missed. Independent commissioning remains unassessed.

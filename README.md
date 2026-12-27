@@ -3660,3 +3660,5 @@ intervals do not bound the changed-plant simulations.
 [Label-roll retiming](docs/physical_ai/frame-label-roll-retime.md) passes the synthetic gates at 1.50 s. [Workcell return review](docs/physical_ai/workcell-label-roll.md#local-return-review) supports declared WEB and APP evidence.
 
 [Label-roll payload sensitivity](docs/physical_ai/frame-label-roll-payload.md) records a conditional 150 g failure in torque and stress reserve despite passing tracking. Independent commissioning remains unassessed.
+
+[Loaded label-roll retiming](docs/physical_ai/frame-label-roll-loaded-retime.md) passes the conditional 150 g simulation at 2 s, with the original deadline missed. Independent commissioning remains unassessed.

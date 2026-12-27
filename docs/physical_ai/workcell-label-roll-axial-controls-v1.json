@@ -1,0 +1,27 @@
+{
+  "schema": "daedalus.label_roll_axial_screen.v1",
+  "source_sha256": "15ef6d9f7e9c88ac96dec326f9f0b11fc32672150310a066540bb7a820792553",
+  "source": {
+    "status": "bounded",
+    "shaft_slab_y_m": [
+      0.8199999928474426,
+      0.9399999976158142
+    ],
+    "midplane_margin_um": 19.14870763829353,
+    "radial_surface_margin_um": 19.14870763829353,
+    "limiting_y_m": 0.8450000286102295,
+    "shaft_radius_bound_mm": 9.980054254751067
+  },
+  "synthetic_ridge": {
+    "status": "bounded",
+    "shaft_slab_y_m": [
+      0.8200000000000001,
+      0.94
+    ],
+    "midplane_margin_um": 19.24701839118269,
+    "radial_surface_margin_um": -30.749216700702576,
+    "limiting_y_m": 0.875,
+    "shaft_radius_bound_mm": 9.980000000000102
+  },
+  "scope": "Fixed-axis surface bound over the shaft-height slab. A nonpositive bound does not prove interference. No contact, motion, manufacturing or service output is assessed."
+}
