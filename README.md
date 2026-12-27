@@ -3648,3 +3648,5 @@ intervals do not bound the changed-plant simulations.
 [Terminal settling](docs/physical_ai/frame-carton-settle.md) passes the synthetic carton task gates at 1.25 s. The original deadline remains missed.
 
 [Weigh-pan transfer](docs/physical_ai/frame-weigh-pan.md) passes the synthetic task gates with identical frozen and adapted commands.
+
+[Deadline-conditioned route selection](docs/physical_ai/frame-carton-pan-choice.md) selects the adapted short arm under the revised carton deadline.

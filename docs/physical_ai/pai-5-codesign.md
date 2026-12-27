@@ -2123,3 +2123,5 @@ commissioning of the changed sections remains unassessed.
 [Terminal settling](frame-carton-settle.md) passes the synthetic carton task gates at 1.25 s. The original deadline remains missed.
 
 [Weigh-pan transfer](frame-weigh-pan.md) passes the synthetic task gates with identical frozen and adapted commands.
+
+[Deadline-conditioned route selection](frame-carton-pan-choice.md) selects the adapted short arm only when the 1.25 s carton deadline is permitted.

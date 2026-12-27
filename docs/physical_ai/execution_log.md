@@ -24429,3 +24429,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Weigh-pan transfer](frame-weigh-pan.md) passes at 1 s with 0.804 mm tracking error. Frozen and adapted radial commands are identical. One shared simulation was run.
 - [Synthetic camera bundle](web-3dgs-camera-calibration.md#synthetic-camera-bundle) provides two rendered views and 378 exact tracks. Local reprojection residual is below 4 × 10⁻¹⁴ px. Vendor compatibility is unverified.
 - Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Deadline-conditioned route selection
+
+- [Route selection](frame-carton-pan-choice.md) selects the adapted short arm at 1.25 s carton and 1 s pan. No registered option qualifies at 1 s per task. Three existing synthetic traces support the decision; no new dynamics or training ran.
+- Three focused tests pass and the decision report replays byte-identically.
+- Both guides reviewed. WEB session expired, refreshed organizer search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
