@@ -24097,3 +24097,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Reverse route](lattice-to-high.md) passes the first lattice mark on both designs. Both policies abstain on the second request from the achieved state. No suffix plant run occurred.
 - [Camera witness](web-high-detail-preflight.md#localizing-a-camera-witness) localizes a synthetic depth discrepancy to ray 32. A matching review and witness produce a local draft for manual review only.
 - WEB session remains expired. Organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Midpoint admission and camera sampling
+
+- [Midpoint admission](lattice-midpoint-bridge.md) rejects the fixed bridge at 9.097 mm from a historical goal against a 20 mm minimum. Both designs pass the reach and training-separation checks. No inference or new plant run occurs.
+- [Camera sampling](web-high-detail-preflight.md#camera-grid-sensitivity) finds the synthetic depth discrepancy across all four grids. The sampled maximum changes from 0.044003 to 0.067169 mm with grid placement. No service defect is established.
+- WEB session remains expired. Organizer search showed no matching reply. APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

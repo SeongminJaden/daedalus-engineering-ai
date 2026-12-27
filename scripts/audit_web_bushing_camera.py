@@ -28,7 +28,10 @@ def geometry(blob):
     return vertices, triangles, others
 
 
-def rays(vertices, eye, center):
+def rays(vertices, eye, center, size=GRID, phase=(.5, .5)):
+    if (type(size) is not int or not 1 <= size <= 21 or len(phase) != 2
+            or any(not 0 < x < 1 for x in phase)):
+        raise ValueError("Expected a bounded grid and interior cell phases")
     forward = center-eye
     forward /= np.linalg.norm(forward)
     up_hint = np.array([0., 0., 1.])
@@ -42,8 +45,8 @@ def rays(vertices, eye, center):
     xy = np.column_stack((delta @ right / depth, delta @ up / depth))
     low, high = xy.min(axis=0), xy.max(axis=0)
     limit = np.tan(np.deg2rad(50)/2)
-    for y in low[1]+(np.arange(GRID)+.5)*(high[1]-low[1])/GRID:
-        for x in low[0]+(np.arange(GRID)+.5)*(high[0]-low[0])/GRID:
+    for y in low[1]+(np.arange(size)+phase[1])*(high[1]-low[1])/size:
+        for x in low[0]+(np.arange(size)+phase[0])*(high[0]-low[0])/size:
             ray = forward+x*right+y*up
             yield ray/np.linalg.norm(ray), abs(x) <= limit*1280/720 and abs(y) <= limit
 

@@ -55,3 +55,7 @@ establish APP performance or approval.
 The [camera witness localizer](web-high-detail-preflight.md#localizing-a-camera-witness)
 can inspect a single site in an APP return after its session and output
 identities have been checked. It does not authenticate the session.
+
+The [grid sensitivity study](web-high-detail-preflight.md#camera-grid-sensitivity)
+can check a localized APP witness after its receipt is bound. It is a local
+sampling control and provides no APP execution evidence.

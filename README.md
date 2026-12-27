@@ -3532,3 +3532,5 @@ intervals do not bound the changed-plant simulations.
 [Route-horizon design choice](docs/physical_ai/route-horizon-design-choice.md) distinguishes independently initialized jobs from a mandatory continuous route. Neither design qualifies for the continuous route.
 
 [Reversed route](docs/physical_ai/lattice-to-high.md) passes the first lattice mark but both policies abstain on the second request. The suffix remains unmeasured.
+
+[Midpoint admission](docs/physical_ai/lattice-midpoint-bridge.md) rejects the fixed bridge before policy inference because it is too close to a historical goal.

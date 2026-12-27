@@ -141,3 +141,21 @@ creates a local draft for manual review and never submits a report.
 ```sh
 env -u PYTHONPATH .venv/bin/python -m scripts.draft_workcell_camera_issue PRIVATE_REVIEW.json PRIVATE_WITNESS.json --max-depth-error-mm 0.001
 ```
+
+## Camera grid sensitivity
+
+The [sampling study](../../scripts/audit_workcell_camera_sampling.py) repeats
+one registered site and view with two shifted 7×7 grid phases and a centered
+14×14 grid. The [synthetic controls](workcell-camera-sampling-v1.json) retain
+the source and candidate identities, visibility transitions and worst rays.
+
+For the axial 5 µm shift, the centered 7×7 grid found 12 paired depth errors
+above 0.001 mm, with a maximum of 0.044003 mm. Both shifted phases found 14
+each, with a maximum of 0.067169 mm. The centered 14×14 grid found 56, with
+the same maximum to the displayed precision. Identity had zero exceedances
+in all four grids. Counts depend on sample placement and density. These rays
+do not represent independent images or a rendered pixel error.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_workcell_camera_sampling --control shifted --max-depth-error-mm 0.001
+```
