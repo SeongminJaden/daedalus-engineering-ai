@@ -24299,3 +24299,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Continuation bounds](continuation-evidence-bounds.md) show no additional dynamics can qualify the fixed two-fixture registration. The shared history witness blocks all six options; physical locator outcomes remain unknown.
 - [Scaled-parent GLB inputs](beta-normal-hierarchy-inputs.md) generate and independently import separate WEB and APP synthetic candidates with explicit normals. Neither was uploaded.
 - Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Wall endpoints and normal return review
+
+- [Wall pair](micrometer-wall-pair.md) adds one lower-wall simulation. Both endpoints pass at 92 kPa, but the lower wall exceeds 91.5 kPa. The center remains untested.
+- [Normal return review](beta-normal-hierarchy-inputs.md#source-relative-return-review) checks sampled world-space normals after receipt binding. Synthetic controls pass; no service return was evaluated.
+- Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

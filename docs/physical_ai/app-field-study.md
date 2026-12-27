@@ -2772,3 +2772,5 @@ No account, application, terms acceptance or cloud resource was created.
 [Surface-normal controls](beta-surface-normals.md) compare inverse-transpose and direct normal transforms on synthetic geometry. No service output was evaluated.
 
 [Scaled-parent GLB inputs](beta-normal-hierarchy-inputs.md) provide explicit target normals and verified local transform identities. No service output was evaluated.
+
+[Normal hierarchy return review](beta-normal-hierarchy-inputs.md#source-relative-return-review) checks source-bound sampled normal angles. Identity and altered controls are synthetic. No service return was evaluated.

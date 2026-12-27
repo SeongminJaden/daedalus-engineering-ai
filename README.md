@@ -3598,3 +3598,5 @@ intervals do not bound the changed-plant simulations.
 [Continuation episode panel](docs/physical_ai/continuation-episode-panel.md) compares time and torque objectives while retaining excluded and unobserved transfer cells.
 
 [Continuation evidence bounds](docs/physical_ai/continuation-evidence-bounds.md) screens fixed-prefix and historical exclusions without inventing missing physical outcomes.
+
+[Micrometer wall pair](docs/physical_ai/micrometer-wall-pair.md) adds a 3.59 mm endpoint rollout at 72 ticks. Both sampled walls pass 92 kPa; the lower wall fails 91.5 kPa. The center remains unknown.

@@ -13,3 +13,17 @@ OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_prepare_beta_normal_hierar
 ```
 
 Verify the generated digest against the manifest. WEB submission requires a live job-list novelty check, authenticated quote and balance. APP requires verified host approval, an eligible explicitly authorized cloud session and the official workflow. No upload or run was performed. Do not infer either track's result from the local import check.
+
+## Source-relative return review
+
+The [reviewer](../../scripts/review_beta_normal_hierarchy.py) checks the declared input/output hashes and track receipt. APP also requires a declared closed cloud session bound to its plan. It samples 64 source face centroids, finds the nearest returned target surface and compares interpolated world-space explicit normals. Samples beyond 0.1 mm retain distance and a null angle. Missing or unsupported target geometry or normals remain unresolved. The local proximity calculation uses micrometre coordinates to avoid small-triangle tolerance errors.
+
+[Controls](beta-normal-hierarchy-review-controls-v1.json) reproduce identity to below 1e-7° and detect the synthetic direct-transform error at up to 3.492° for WEB and 3.140° for APP. A sampled comparison does not establish complete mesh, texture, animation or service provenance. The target must retain its name and a supported explicit-normal triangle primitive.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_beta_normal_hierarchy
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_beta_normal_hierarchy --web RECEIPT.json RETURN.glb
+OPENBLAS_NUM_THREADS=1 python -m scripts.review_beta_normal_hierarchy --app BUNDLE.json RECEIPT.json CLOUD.json RETURN.glb --plan-as-of 2026-12-27T00:00:00Z
+OPENBLAS_NUM_THREADS=1 python -m pytest -q tests/test_review_beta_normal_hierarchy.py
+```
+These commands review locally supplied files only. No service result or cloud execution is verified by the controls.

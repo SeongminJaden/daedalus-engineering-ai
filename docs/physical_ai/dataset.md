@@ -3695,3 +3695,5 @@ commissioning of the changed sections remains unassessed.
 [Continuation episode panel](continuation-episode-panel.md) compares time and torque objectives while retaining excluded and unobserved transfer cells.
 
 [Continuation evidence bounds](continuation-evidence-bounds.md) screens fixed-prefix and historical exclusions without inventing missing physical outcomes.
+
+[Micrometer wall pair](micrometer-wall-pair.md) adds a 3.59 mm endpoint rollout at 72 ticks. Both sampled walls pass 92 kPa; the lower wall fails 91.5 kPa. The center remains unknown.
