@@ -105,3 +105,5 @@ python -m scripts.compare_web_seat_pin_fit --review RECEIPT.json RETURNED.glb --
 ```
 
 [Tilted gauge controls](beta-bushing-axis-tilt.md) extend the fixed-axis screen to full-surface distances at sampled orientations.
+
+[Camera translation controls](beta-camera-extrinsics.md) compare identical geometry under fixed-orientation camera offsets and an intentional geometry shift.

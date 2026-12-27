@@ -3586,3 +3586,5 @@ intervals do not bound the changed-plant simulations.
 [Ejector policy tie transfer](docs/physical_ai/ejector-policy-tie-transfer.md) compares equally light policies on a held-out lattice family, retaining abstentions and shared trace lineage.
 
 [Precedence-aware design search](docs/physical_ai/precedence-design-search.md) evaluates recorded two-mark routes under order and stress constraints.
+
+[Precedence continuation](docs/physical_ai/precedence-continuation-transfer.md) checks a sealed two-mark design choice against a third recorded fixture.

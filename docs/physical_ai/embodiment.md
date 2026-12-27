@@ -6835,3 +6835,5 @@ commissioning of the changed sections remains unassessed.
 [Ejector policy tie transfer](ejector-policy-tie-transfer.md) retains equally light development choices and scores them on the lattice family. The combined policy passes 2/3 conditions versus 1/3 for the frozen-first tie rule. Shared traces must remain grouped.
 
 [Precedence-aware design search](precedence-design-search.md) compares recorded task orders and retains missing suffixes. Only the unordered task permits reordering.
+
+[Precedence continuation](precedence-continuation-transfer.md) seals the two-mark selection before scoring the recorded third-fixture handoff. The joint reserve fails by 0.000472376 N·m; the previously studied fixture is not fresh validation.

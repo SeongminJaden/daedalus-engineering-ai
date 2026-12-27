@@ -24264,3 +24264,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Precedence search](precedence-design-search.md) selects the recorded lattice-first route at 4 s when order is free. Mandatory high-first and a 3.9 s deadline produce no qualifying plan. No new simulation ran.
 - [WEB and APP tilt controls](beta-bushing-axis-tilt.md) measure source-frame full-surface gauge clearance at nine poses. The synthetic WEB source changes sign at 1°; the APP rounded control retains signs. No service return was evaluated.
 - Both guides reviewed. WEB session expired, organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Third-fixture continuation and camera calibration controls
+
+- [Precedence continuation](precedence-continuation-transfer.md) checks the sealed two-mark plan against a recorded third fixture. The 3.61 mm choice exceeds the 3.58 N·m reserve by 0.000472376 N·m. This is retrospective.
+- [Camera translation](beta-camera-extrinsics.md) isolates ±1 mm synthetic camera offsets. WEB identity loses 20–23 target cells; APP animated identity loses 105 in each direction. No service return was evaluated.
+- Both guides reviewed. WEB session expired, organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
