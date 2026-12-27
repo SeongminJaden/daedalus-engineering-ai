@@ -1,0 +1,52 @@
+{
+  "schema": "daedalus.workcell_surface_retessellation.v1",
+  "node": "bushing-3-8",
+  "source_sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+  "candidate_sha256": "52b59010546c48b413672b57f9ca9ae6340f0074d6656d4b1a46e09826d9c002",
+  "source_triangles": 3376,
+  "candidate_triangles": 13504,
+  "source_bytes": 4180784,
+  "candidate_bytes": 5153628,
+  "exact_status": "unresolved",
+  "app_input_limits": [
+    {
+      "sha256": "60625af9935ae65b65e7641bbbb306b2d9b25946c3a8f83a5f8c47f399e2be50",
+      "triangle_instances": 392202,
+      "conservative_pixels": 91136,
+      "within_conservative_limits": true
+    },
+    {
+      "sha256": "52b59010546c48b413672b57f9ca9ae6340f0074d6656d4b1a46e09826d9c002",
+      "triangle_instances": 402330,
+      "conservative_pixels": 91136,
+      "within_conservative_limits": true
+    }
+  ],
+  "forward": {
+    "probes": 32,
+    "within_distance": 32,
+    "oriented_matches": 32,
+    "max_distance_m": 3.3562347691933056e-08,
+    "mean_distance_m": 6.722869374050479e-09,
+    "ambiguous": 0,
+    "scored": 32,
+    "mean_absolute_error": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max_absolute_error": [
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "reverse": {
+    "probes": 32,
+    "within_distance": 32,
+    "oriented_matches": 32,
+    "max_distance_m": 3.356195976133849e-08,
+    "mean_distance_m": 7.927794842819776e-09
+  },
+  "scope": "One authored bushing is subdivided. Local synthetic control, no service result."
+}

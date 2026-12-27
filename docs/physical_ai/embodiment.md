@@ -6731,3 +6731,5 @@ commissioning of the changed sections remains unassessed.
 [The sealed selection study](task-reset-transfer.md) evaluates a distinct relay reset. Tighter limits expose a torque violation in the selected arm.
 
 [Matched-clock transfer](matched-clock-transfer.md) adds the missing 64-tick development execution and preserves sealed relay scoring.
+
+[Conditional contrasts](reset-fixture-contrasts.md) preserve the missing original-reset relay cell and unknown interaction.

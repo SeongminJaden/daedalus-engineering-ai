@@ -23945,3 +23945,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The matched-clock study](matched-clock-transfer.md) adds the 64-tick 3.66 mm execution. The tighter-limit selection exceeds relay torque by 0.008839 N·m. Reset and fixture effects remain confounded.
 - [Surface screening](workcell-material-surface.md) matches 384 identity probes in each direction with zero material error. This is a local sparse control.
 - Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Conditional contrasts and retessellation
+
+- [Conditional contrasts](reset-fixture-contrasts.md) identify the fixture-associated torque crossing at the shared yaw reset. The missing cell prevents interaction estimation.
+- [Retessellation control](workcell-surface-retessellation.md) scores 32 probes in each direction and checks APP input limits locally. No service output is measured.
+- Guide and organizer search reviewed. WEB session expired and no actionable reply was found. APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

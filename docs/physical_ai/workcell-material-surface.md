@@ -22,3 +22,5 @@ No optimizer output or service behavior was measured.
 Run `env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_workcell_material_surface RETURNED_FILE.glb`
 to compare an authorized returned file with the authored source. Do not
 interpret an unmatched or ambiguous probe as a successful material check.
+
+[Retessellation control](workcell-surface-retessellation.md) measures a changed synthetic bushing and checks local APP input limits. No service run is claimed.
