@@ -24080,3 +24080,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Sequential handoff](high-to-lattice.md) carries achieved joint position, velocity and reference from the passing datum leg. The combined adapter abstains at the lattice target. No suffix plant run occurred.
 - [WEB local profile](web-high-detail-preflight.md#local-review-cost) measures two isolated CPU controls at about 10 s each. No service cost is inferred.
 - Official requirements and notice index reviewed. WEB session expired, organizer search found no actionable reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Route horizon and camera return screening
+
+- [Route-horizon selection](route-horizon-design-choice.md) selects a wall for separately initialized jobs but neither for the continuous route. Suffix physical outcomes remain unknown.
+- [Camera controls](web-high-detail-preflight.md#sampled-camera-return-screening) leave six blind reverse views unresolved and detect two depth-cap exceedances after a synthetic shift. No service defect is established.
+- Official desktop requirements and tester guidance reviewed. WEB session expired, organizer search showed no matching reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.

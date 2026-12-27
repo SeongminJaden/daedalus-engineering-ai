@@ -51,7 +51,7 @@ def review(receipt, candidate):
                 transitions[key] = transitions.get(key, 0) + value
         worst = max((r for r in rows if r["max_paired_visible_depth_error_mm"] is not None),
                     key=lambda r: r["max_paired_visible_depth_error_mm"], default=None)
-        camera_summary = dict(status="sampled", rows=len(rows), transitions=transitions,
+        camera_summary = dict(status="sampled", rows=len(rows), samples=rows, transitions=transitions,
                               worst_depth_site=({k: worst[k] for k in
                                   ("node", "view", "max_paired_visible_depth_error_mm")} if worst else None),
                               max_paired_visible_depth_error_mm=max(

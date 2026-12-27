@@ -46,3 +46,8 @@ review. All receipt and output paths should remain private. The regression
 uses synthetic evidence and establishes no APP execution.
 
 The [cross-source control](web-high-detail-preflight.md#cross-source-identity-control) checks for byte-identical swaps between the paired sources before APP fit screening. A match requires manual review. It does not authenticate the output.
+
+The [sampled camera screen](web-high-detail-preflight.md#sampled-camera-return-screening)
+also accepts the declared-bound APP pair when camera rows are present.
+Unbound sessions remain unresolved. The local synthetic controls do not
+establish APP performance or approval.

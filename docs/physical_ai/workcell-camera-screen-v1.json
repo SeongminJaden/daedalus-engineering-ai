@@ -1,0 +1,116 @@
+{
+  "schema": "daedalus.workcell_camera_controls.v1",
+  "synthetic": true,
+  "cap_mm": 0.001,
+  "runs": {
+    "identity": {
+      "schema": "daedalus.workcell_camera_screen.v1",
+      "status": "unresolved",
+      "max_depth_error_mm": 0.001,
+      "cases": [
+        {
+          "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "output_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "camera": {
+            "status": "unresolved",
+            "witnesses": [],
+            "unresolved": [
+              {
+                "node": "bushing-0-0",
+                "view": "reverse"
+              },
+              {
+                "node": "bushing-0-8",
+                "view": "reverse"
+              },
+              {
+                "node": "bushing-1-4",
+                "view": "reverse"
+              },
+              {
+                "node": "bushing-2-4",
+                "view": "reverse"
+              },
+              {
+                "node": "bushing-3-0",
+                "view": "reverse"
+              },
+              {
+                "node": "bushing-3-8",
+                "view": "reverse"
+              }
+            ]
+          }
+        }
+      ],
+      "spending_authorized": false,
+      "evidence_authenticity_verified": false,
+      "scope": "Static sampled visibility and paired depth only. No detector or continuous image guarantee."
+    },
+    "shifted": {
+      "schema": "daedalus.workcell_camera_screen.v1",
+      "status": "failed",
+      "max_depth_error_mm": 0.001,
+      "cases": [
+        {
+          "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+          "output_sha256": "c60ccb6e9514f745845cc33ba40b57b7c0d96b54b2e46c5f557d44f3887c9f98",
+          "camera": {
+            "status": "failed",
+            "witnesses": [
+              {
+                "node": "bushing-0-0",
+                "view": "axial",
+                "lost": 0,
+                "gained": 0,
+                "max_paired_visible_depth_error_mm": 0.04400331944570679,
+                "reasons": [
+                  "depth_cap_exceeded"
+                ]
+              },
+              {
+                "node": "bushing-0-0",
+                "view": "oblique",
+                "lost": 0,
+                "gained": 0,
+                "max_paired_visible_depth_error_mm": 0.020983184555040113,
+                "reasons": [
+                  "depth_cap_exceeded"
+                ]
+              }
+            ],
+            "unresolved": [
+              {
+                "node": "bushing-0-0",
+                "view": "reverse"
+              },
+              {
+                "node": "bushing-0-8",
+                "view": "reverse"
+              },
+              {
+                "node": "bushing-1-4",
+                "view": "reverse"
+              },
+              {
+                "node": "bushing-2-4",
+                "view": "reverse"
+              },
+              {
+                "node": "bushing-3-0",
+                "view": "reverse"
+              },
+              {
+                "node": "bushing-3-8",
+                "view": "reverse"
+              }
+            ]
+          }
+        }
+      ],
+      "spending_authorized": false,
+      "evidence_authenticity_verified": false,
+      "scope": "Static sampled visibility and paired depth only. No detector or continuous image guarantee."
+    }
+  }
+}

@@ -2011,3 +2011,5 @@ commissioning of the changed sections remains unassessed.
 [Stratified episode evidence](stratified-episode-dataset.md) preserves eight records, two unique traces and censored outcomes.
 
 [Sequential datum-to-lattice handoff](high-to-lattice.md) records a passing first leg and a withheld second action for the combined adapter. The suffix physical outcome is unknown.
+
+[Route-horizon design choice](route-horizon-design-choice.md) distinguishes independently initialized jobs from a mandatory continuous route. Neither design qualifies for the continuous route.

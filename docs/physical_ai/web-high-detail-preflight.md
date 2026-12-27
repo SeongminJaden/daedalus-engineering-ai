@@ -88,3 +88,26 @@ distribution. These are local measurements, with no service, GPU or credit cost.
 ```sh
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.profile_web_high_detail_review
 ```
+
+## Sampled camera return screening
+
+The [camera screen](../../scripts/screen_workcell_camera_return.py) retains
+site and view witnesses for visibility loss, added visibility and paired depth
+error. WEB reviews must include camera samples. For APP, use a declared-bound
+pair review with camera evidence enabled. Missing paired depth remains
+unresolved. The depth cap must be fixed for the intended task before review.
+
+In the [synthetic controls](workcell-camera-screen-v1.json), the identity
+control is unresolved at six reverse-view sites with no paired visible rays.
+A 5 µm bushing shift exceeds the illustrative 0.001 mm depth cap at two
+views, with maxima of 0.044003 and 0.020983 mm. No visibility transitions
+were observed at those witnesses. This is a static, sparse-ray measurement,
+not a rendered image or a service result. A failed screen warrants inspection
+of the source geometry and viewing angle before a report.
+
+```sh
+env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_camera_return --control --max-depth-error-mm 0.001
+```
+
+For a private WEB review or declared-bound APP review, replace `--control`
+with the review JSON path. The screen grants no spending authority.

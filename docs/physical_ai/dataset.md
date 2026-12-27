@@ -3625,3 +3625,5 @@ commissioning of the changed sections remains unassessed.
 [Stratified episode evidence](stratified-episode-dataset.md) preserves eight records, two unique traces and censored outcomes.
 
 [Sequential handoff](high-to-lattice.md) retains achieved state and abstention evidence in its registered replay. It adds no new plant episodes.
+
+[Route-horizon design choice](route-horizon-design-choice.md) distinguishes independently initialized jobs from a mandatory continuous route. Neither design qualifies for the continuous route.
