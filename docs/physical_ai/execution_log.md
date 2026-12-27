@@ -24322,3 +24322,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Dowel design screen](frame-dowel-screen.md) evaluates two morphologies and two frozen policies. Both select the short arm on reused static targets. Four distinct endpoint assessments support eight decisions. No motion or contact result.
 - [Tilt finding helper](beta-bushing-axis-tilt.md#local-clearance-finding) prepares a single local draft for a margin-qualified sign loss. Synthetic controls only.
 - Both guides reviewed. WEB sign-in required, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Ordered dowel simulation and blend control
+
+- [Ordered motion](frame-dowel-sequence.md) passes both marks with achieved-state handoff on the short arm. The second leg has 0.007915 N·m torque headroom. Two unique motions serve four policy decisions. The nominal arm remains dynamically unassessed.
+- [Blend control](beta-blend-visibility.md) measures synthetic background compositing through a bushing. No service output was evaluated.
+- Both guides reviewed. WEB sign-in required, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.

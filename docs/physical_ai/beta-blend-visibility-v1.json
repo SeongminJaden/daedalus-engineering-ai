@@ -1,0 +1,26 @@
+{
+  "schema": "daedalus.beta_blend_visibility.v1",
+  "source_sha256": "7ad596258ce2b7fc11c15ad497a4f42b0d86b17f167a1baba2f8b9a05edb3b8a",
+  "grid": 24,
+  "alpha_factor": 0.5,
+  "views": {
+    "axial": {
+      "rays": 576,
+      "geometric_hits": 388,
+      "partially_transmitting": 388,
+      "mean_background_on_hits": 0.32244009062247936,
+      "opaque_control_background_on_hits": 0.0,
+      "max_layers": 2
+    },
+    "side": {
+      "rays": 576,
+      "geometric_hits": 418,
+      "partially_transmitting": 340,
+      "mean_background_on_hits": 0.37792032287252686,
+      "opaque_control_background_on_hits": 0.0,
+      "max_layers": 4
+    }
+  },
+  "service_result": false,
+  "scope": "Double-sided isolated synthetic bushing, fixed orthographic rays and a virtual background. Coincident triangle hits are merged. Straight-alpha background coefficient excludes lighting, refraction, other objects and detector behavior."
+}

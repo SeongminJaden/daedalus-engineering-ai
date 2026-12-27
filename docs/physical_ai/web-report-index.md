@@ -2479,3 +2479,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Manual normal finding preparation](beta-normal-hierarchy-inputs.md#manual-finding-preparation) uses receipt-bound local measurements and an explicit screening threshold. No service result was evaluated or submitted.
 
 [Local tilt finding](beta-bushing-axis-tilt.md#local-clearance-finding) selects one margin-qualified clearance-sign witness from a bound review. Synthetic controls only. No service finding was submitted.
+
+[Blended visibility control](beta-blend-visibility.md) measures synthetic straight-alpha background contribution through an isolated bushing. No service output was evaluated.

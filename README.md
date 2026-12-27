@@ -3606,3 +3606,5 @@ intervals do not bound the changed-plant simulations.
 [Frame-tagged demonstration transfer](docs/physical_ai/frame-demo-transfer.md) checks coordinate conversion on 18 withheld synthetic lessons. The radial adapter issues 18 commands and the hull gate abstains on all 18. Physical performance remains unassessed.
 
 [Frame-tagged dowel screen](docs/physical_ai/frame-dowel-screen.md) evaluates two morphologies on reused targets. Both policies select the short arm under the modeled mass cap. Motion and contact remain unassessed.
+
+[Ordered dowel simulation](docs/physical_ai/frame-dowel-sequence.md) carries achieved state across two marks on the selected short arm. Both policies share the same commands; the second leg has 0.007915 N·m torque headroom.
