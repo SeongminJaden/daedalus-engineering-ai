@@ -1,0 +1,282 @@
+{
+  "dataset": {
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "drives": {
+      "ak70": {
+        "commissioning_traces": [
+          "98f89fc855f39869e59420b8d2e2c8f7d79fbbb9e733a190e764d8cd8c88b055",
+          "a59a96aa318f88e6f7dfe81ff0a0938a60e8e345248b68b688e09c2bb6b5fdc9"
+        ],
+        "design": {
+          "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+          "drive": "cubemars_ak70_10_kv100",
+          "inertia_kg_m2": 0.007534787999999999,
+          "mass_kg": 0.8591544384615386
+        },
+        "release_sha256": "ce54234c33e60ece30672aa1cebd20f5343848874e1e7cd84bf86e349aa049aa"
+      },
+      "ak80": {
+        "commissioning_traces": [
+          "58c063546f15fc8a5833d13b675e47ea72498913e02a972cb67ecb6c5b93ea2a",
+          "d289de5d37d337f784471668fcf10df69693e135dde74a7b8e21f13b0f45d0c3"
+        ],
+        "design": {
+          "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+          "drive": "cubemars_ak80_64_kv80",
+          "inertia_kg_m2": 0.23121919999999999,
+          "mass_kg": 1.1881544384615386
+        },
+        "release_sha256": "e96cd21f7536ce8733864e00fefc6e195ae6250f6b15b79b7aa6694ae1b8f050"
+      }
+    },
+    "goals_m": {
+      "drain": [
+        0.375,
+        0.11,
+        0.145
+      ],
+      "encoder": [
+        0.54,
+        0.22,
+        0.095
+      ]
+    },
+    "limits": {
+      "displacement_limit_m": 5e-07,
+      "goal_limit_m": 0.001,
+      "stress_limit_pa": 100000.0,
+      "torque_cap_nm": 4.0
+    },
+    "payload_kg": 0.1,
+    "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+    "rates_hz": [
+      32,
+      256
+    ],
+    "role": {
+      "drain": "previously_studied_transfer",
+      "encoder": "reused_design_development"
+    },
+    "rows": [
+      {
+        "checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": false,
+          "tracking": true,
+          "unclipped": true
+        },
+        "drive": "ak80",
+        "dynamic_pass": false,
+        "metrics": {
+          "goal_error_m": 0.0004187226813592023,
+          "min_gap_mm": 51.08807637,
+          "stress_pa": 86648.13515423264,
+          "torque_nm": 3.7065697824209853
+        },
+        "release_sha256": "e96cd21f7536ce8733864e00fefc6e195ae6250f6b15b79b7aa6694ae1b8f050",
+        "source": "embodiment-encoder-deep-commission-v1.json",
+        "task": "encoder",
+        "trace_sha256": "052dba6af088cee4a9970465befbcc212b3760e7debaab58328368c280746120"
+      },
+      {
+        "checks": null,
+        "drive": "ak80",
+        "dynamic_pass": null,
+        "metrics": null,
+        "release_sha256": "e96cd21f7536ce8733864e00fefc6e195ae6250f6b15b79b7aa6694ae1b8f050",
+        "source": null,
+        "task": "drain",
+        "trace_sha256": null
+      },
+      {
+        "checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "drive": "ak70",
+        "dynamic_pass": true,
+        "metrics": {
+          "goal_error_m": 0.00044880336779360856,
+          "min_gap_mm": 51.08760517,
+          "stress_pa": 86667.4286467699,
+          "torque_nm": 3.698837345316587
+        },
+        "release_sha256": "ce54234c33e60ece30672aa1cebd20f5343848874e1e7cd84bf86e349aa049aa",
+        "source": "embodiment-encoder-ak70-v1.json",
+        "task": "encoder",
+        "trace_sha256": "37f850b60be422497a3af80a20cf020e65664ef0b5702e20fee5a6a194b41e9d"
+      },
+      {
+        "checks": {
+          "completed": true,
+          "displacement_m": true,
+          "mass": true,
+          "stock": true,
+          "stress_budget": true,
+          "stress_pa": true,
+          "torque_budget": true,
+          "tracking": true,
+          "unclipped": true
+        },
+        "drive": "ak70",
+        "dynamic_pass": true,
+        "metrics": {
+          "goal_error_m": 0.0007465303029412003,
+          "min_gap_mm": 29.08868851,
+          "stress_pa": 70593.67510909187,
+          "torque_nm": 3.342279270192074
+        },
+        "release_sha256": "ce54234c33e60ece30672aa1cebd20f5343848874e1e7cd84bf86e349aa049aa",
+        "source": "embodiment-ak70-drain-transfer-v1.json",
+        "task": "drain",
+        "trace_sha256": "f22ce256d532b79e648f29200e616c7c7f65e227b07fa9ee8360ac6509259534"
+      }
+    ],
+    "schema": "daedalus.encoder_drain_drive_panel.v1",
+    "section_mm": [
+      40,
+      90,
+      3.5
+    ],
+    "sources": {
+      "embodiment-ak70-drain-transfer-v1.json": "f20353e2ccdef7f36cf810168046c6a315c9a2f8c758c1bbbbef5daf2932ffbb",
+      "embodiment-encoder-ak70-v1.json": "18e92fffb562c7886b03183a5bdb3c673a3d3740b25db5454fb4dc008fcc598d",
+      "embodiment-encoder-deep-commission-v1.json": "cfa7e47cd9790847dddd5010cbf3dd8bd8d13412332f9f9ec9ee3165c887c004"
+    },
+    "task_ticks": 64
+  },
+  "dataset_sha256": "3ceae331120c29f9da2d1646bed5e2ecdc46ad89c64e95bbb8f583449e481734",
+  "decisions": [
+    {
+      "candidates": {
+        "ak70": {
+          "failed": [],
+          "status": "eligible",
+          "unobserved": []
+        },
+        "ak80": {
+          "failed": [
+            {
+              "gates": [
+                "torque_budget"
+              ],
+              "task": "encoder"
+            }
+          ],
+          "status": "ineligible",
+          "unobserved": [
+            "drain"
+          ]
+        }
+      },
+      "selected_observed": "ak70",
+      "tasks": [
+        "encoder",
+        "drain"
+      ],
+      "torque_cap_nm": 3.7
+    },
+    {
+      "candidates": {
+        "ak70": {
+          "failed": [
+            {
+              "gates": [
+                "torque_budget"
+              ],
+              "task": "encoder"
+            }
+          ],
+          "status": "ineligible",
+          "unobserved": []
+        },
+        "ak80": {
+          "failed": [
+            {
+              "gates": [
+                "torque_budget"
+              ],
+              "task": "encoder"
+            }
+          ],
+          "status": "ineligible",
+          "unobserved": [
+            "drain"
+          ]
+        }
+      },
+      "selected_observed": null,
+      "tasks": [
+        "encoder",
+        "drain"
+      ],
+      "torque_cap_nm": 3.69
+    },
+    {
+      "candidates": {
+        "ak70": {
+          "failed": [],
+          "status": "eligible",
+          "unobserved": []
+        },
+        "ak80": {
+          "failed": [],
+          "status": "unknown",
+          "unobserved": [
+            "drain"
+          ]
+        }
+      },
+      "selected_observed": "ak70",
+      "tasks": [
+        "drain"
+      ],
+      "torque_cap_nm": 3.7
+    },
+    {
+      "candidates": {
+        "ak70": {
+          "failed": [
+            {
+              "gates": [
+                "torque_budget"
+              ],
+              "task": "drain"
+            }
+          ],
+          "status": "ineligible",
+          "unobserved": []
+        },
+        "ak80": {
+          "failed": [],
+          "status": "unknown",
+          "unobserved": [
+            "drain"
+          ]
+        }
+      },
+      "selected_observed": null,
+      "tasks": [
+        "drain"
+      ],
+      "torque_cap_nm": 3.3
+    }
+  ],
+  "scope": "Smallest forearm-plus-drive mass among observed fully passing candidates. Two tasks start independently; AK70 shares one commissioning event across both. Incomplete comparator coverage, reused synthetic tasks, no installed-hardware evidence."
+}

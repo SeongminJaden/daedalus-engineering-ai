@@ -3708,3 +3708,5 @@ intervals do not bound the changed-plant simulations.
 [Loaded encoder actuator substitution](docs/physical_ai/encoder-ak70-commission.md) passes nine simulated gates with the AK70-10 at the original deadline. Torque margin is 0.001163 N·m; installed qualification remains open.
 
 [AK70 drain-collar transfer](docs/physical_ai/ak70-drain-transfer.md) passes nine simulated gates on a previously studied synthetic fixture. This is not a new held-out family.
+
+[Paired encoder and drain drive selection](docs/physical_ai/encoder-drain-drive-panel.md) preserves three observed task executions and one unknown comparator. AK70 qualifies at 3.70 N·m.

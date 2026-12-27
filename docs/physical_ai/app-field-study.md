@@ -2834,3 +2834,5 @@ No application, credit redemption, billing change or resource launch was perform
 [Texture mip and visible cue screen](workcell-label-roll-texture-motion.md#texture-mip-and-visible-cue-screen) models source-only cue attenuation and spool mip bytes. No service result or GPU residency is verified.
 
 [Candidate texture contrast review](workcell-label-roll-texture-motion.md#candidate-texture-contrast-review) adds receipt-bound static cue measurements. Only synthetic controls were evaluated.
+
+[Rest-pose scale diagnosis](workcell-label-roll-texture-motion.md#rest-pose-scale-diagnosis) separates synthetic shared scale changes from local anchor drift. No service result was evaluated.

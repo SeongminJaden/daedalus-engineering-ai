@@ -115,3 +115,15 @@ The [WEB draft helper](../../scripts/draft_web_label_roll_mip_issue.py) requires
 python -m scripts.draft_web_label_roll_mip_issue /path/to/receipt.json /path/to/returned.glb
 python -m pytest -q tests/test_web_label_roll_mip_issue.py
 ```
+
+## Rest-pose scale diagnosis
+
+The [synthetic controls](workcell-label-roll-scale-controls-v1.json) compare six pair distances among surface centroids of the spool, arbor and two jaws. A shared 2× scale produces a median ratio of 2 with zero relative residual. A shared translation preserves the distances. A 10 mm right-jaw displacement produces a nonuniform residual above the 1% diagnostic tolerance.
+
+The receipt reviewer accepts `--scale` after evidence binding. The diagnostic can distinguish some shared scale changes from local changes. Centroid shifts can also reflect remeshing, and consistent pair distances do not verify units, absolute placement, animation or clearance. No service result was evaluated.
+
+```sh
+python -m scripts.review_label_roll_scale --controls
+python -m scripts.review_label_roll_texture_receipt --track web --receipt /path/to/receipt.json --candidate /path/to/returned.glb --scale
+python -m pytest -q tests/test_label_roll_scale.py
+```

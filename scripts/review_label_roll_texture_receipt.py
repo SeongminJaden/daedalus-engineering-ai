@@ -9,7 +9,8 @@ from scripts.review_label_roll_texture_motion import compare
 from scripts.review_workcell_label_roll import MAX_BYTES, bind_receipt, bind_app_cloud, sha
 
 
-def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=None, visibility=False, mips=False):
+def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=None, visibility=False, mips=False,
+           scale=False):
     bind_receipt(receipt, candidate, track, expected_input=SOURCE_SHA)
     result = dict(schema="daedalus.label_roll_texture_return.v1", track=track,
                   run_id=receipt["run_id"], build=receipt["build"],
@@ -33,6 +34,9 @@ def review(receipt, candidate, track, bundle=None, cloud_bytes=None, plan_as_of=
     if mips:
         from scripts.review_label_roll_texture_mips import compare as compare_mips
         result["mips"] = compare_mips(candidate)
+    if scale:
+        from scripts.review_label_roll_scale import compare as compare_scale
+        result["scale"] = compare_scale(candidate)
     return result
 
 
@@ -59,10 +63,12 @@ if __name__ == "__main__":
     p.add_argument("--plan-as-of")
     p.add_argument("--visibility", action="store_true")
     p.add_argument("--mips", action="store_true")
+    p.add_argument("--scale", action="store_true")
     a = p.parse_args()
     if a.candidate.stat().st_size > MAX_BYTES:
         p.error("Candidate exceeds local size limit")
     out = review(json.loads(a.receipt.read_text()), a.candidate.read_bytes(), a.track,
                  json.loads(a.app_bundle.read_text()) if a.app_bundle else None,
-                 a.cloud_receipt.read_bytes() if a.cloud_receipt else None, a.plan_as_of, a.visibility, a.mips)
+                 a.cloud_receipt.read_bytes() if a.cloud_receipt else None, a.plan_as_of, a.visibility, a.mips,
+                 a.scale)
     print(json.dumps(out, indent=2, allow_nan=False))
