@@ -2579,3 +2579,7 @@ only; no service return was evaluated.
 The [paired surface-gap comparison](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps)
 now preserves per-jaw WEB and APP differences on declared matched returns.
 No live return was evaluated.
+
+[Local review resource profile](workcell-label-roll-texture-motion.md#local-review-resource-profile)
+records CPU review time and process peak RSS for the pinned synthetic source.
+These are local measurements with no service job or credit use.

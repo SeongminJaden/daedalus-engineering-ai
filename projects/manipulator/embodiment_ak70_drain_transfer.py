@@ -20,9 +20,14 @@ def release(doc):
 
 
 def report():
+    verified = enc.io.pinned(AK70)
+    return execute(verified, release(verified), AK70, expected_gates=set(verified["checks"]))
+
+
+def execute(verified, state, commission_source, *, expected_gates):
+    """Replay the registered task from a caller-verified, design-specific commissioning release."""
     io,cube=enc.io,enc.cube
-    verified,fixture=map(io.pinned,(AK70,DRAIN))
-    state=release(verified)
+    fixture=io.pinned(DRAIN)
     p,reg=verified["plan"],fixture["registration"]
     if (io.digest(reg)!=fixture["registration_sha256"] or reg["ticks"]!=64 or reg["limits"]!=p["limits"]
             or reg["caps"]!=p["caps"] or reg["model_sha256"]!=p["policy_sha256"] or reg["rates_hz"]!=p["rates_hz"]):
@@ -35,7 +40,7 @@ def report():
     source_arm=geo.section_arm(bc._changed_forearm_length(bc.build_arm(),-.02),tuple(donor["section_mm"]))
     arm=geo.section_arm(source_arm,p["section_mm"])
     props=geo.properties(arm)
-    if props!=verified["properties"] or props["design_sha256"]!=p["design"]["arm_sha256"]:
+    if ("properties" in verified and props!=verified["properties"]) or props["design_sha256"]!=p["design"]["arm_sha256"]:
         raise ValueError("Changed design geometry")
     hist,train=cube.pan.banks(source_arm,docs[cube.pan.prior.curriculum.audit.CARTON[0]],
                               docs[enc.cam.learned.SLIDES[0]]["training_rows"])
@@ -53,7 +58,7 @@ def report():
     tool=forward_kinematics(arm,state["q_rad"]).tool_position()
     if tool.tolist()!=verified["tool_m"]:
         raise ValueError("Different Cartesian release")
-    plan=dict(sources=dict((AK70,DRAIN)),registration_sha256=fixture["registration_sha256"],design=p["design"],
+    plan=dict(sources=dict((commission_source,DRAIN)),registration_sha256=fixture["registration_sha256"],design=p["design"],
               release_sha256=io.digest(state),hold_trace=verified["commissioning"]["hold"]["run"]["trace_sha256"],
               geometry=reg["geometry"],model=p["policy_sha256"],payload_kg=p["payload_kg"],ticks=64,rates_hz=p["rates_hz"],
               caps=p["caps"],limits=p["limits"],history_sha256=io.digest(hist),training_sha256=io.digest(train),
@@ -61,7 +66,7 @@ def report():
     seal=io.digest(plan)
     gate=cube.pan.fixture.prior.s.admission(goal,tool,hist,train)
     gate["admitted"]=gate["admitted"] and gate["historical_goal_gap_m"]>=plan["history_min_m"]
-    out=dict(schema="daedalus.ak70_drain_transfer.v1",plan=plan,plan_sha256=seal,start=state,tool_m=tool.tolist(),
+    out=dict(schema="daedalus.ak70_drain_transfer.v1" if commission_source==AK70 else "daedalus.section_drain_transfer.v1",plan=plan,plan_sha256=seal,start=state,tool_m=tool.tolist(),
              admission=gate,status="excluded",command_m=None,ik=None,start_static=None,target_static=None,run=None,checks=None,
              scope="Previously evaluated drain-collar fixture, distinct from encoder selection. Independent task from the same "
                    "commissioning release, not a continuation from the encoder endpoint or a new held-out family.")
@@ -91,7 +96,7 @@ def report():
     checks={k:v for k,v in run["checks"].items() if k not in ("terminal_joint","terminal_speed")}
     checks.update(mass=out["target_static"]["checks"]["mass"],torque_budget=run["peak_requested_nm"]<=p["caps"]["requested_torque_nm"],
                   stress_budget=run["stress_pa"]<=p["caps"]["stress_pa"])
-    if set(checks)!=set(verified["checks"]):
+    if set(checks)!=expected_gates:
         raise ValueError("Task gate roster mismatch")
     out.update(checks=checks,run=run,status="passed" if all(checks.values()) else "failed")
     return out

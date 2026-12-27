@@ -283,3 +283,20 @@ The paired reviewer also accepts `--surface-gap` independently of
 APP-minus-WEB difference. Missing or unsupported geometry blocks comparison.
 A synthetic inward jaw shift changes the right-side measurement while
 leaving the left-side measurement unchanged.
+
+## Local review resource profile
+
+The [local profile](label-roll-local-review-profile-v1.json) measures one
+CPU process reviewing the pinned 3,831,904-byte synthetic source. On the
+recorded macOS run, projection took 0.175 s and sampled surface gaps took
+3.294 s. Process peak RSS was 159.7 MiB. RSS includes source construction
+and imports and cannot be attributed to either review individually.
+
+The profiler runs in a subprocess with a 120 s timeout. Timings vary by
+machine and are not AeroPyle processing times. It does not measure GPU
+memory, cloud billing or APP runtime.
+
+```sh
+.venv/bin/python -m scripts.profile_label_roll_review
+.venv/bin/python -m pytest -q tests/test_profile_label_roll_review.py
+```

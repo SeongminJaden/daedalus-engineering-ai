@@ -3835,3 +3835,6 @@ development and retrospective transfer outcomes, including abstention.
 
 [Sine-bar target admission](ak70-sine-bar-transfer.md) retains registry hashes,
 nearest witnesses and null dynamic outcomes for an excluded goal.
+
+[AK80 drain section selection](ak80-drain-section-pair.md) retains both
+design-specific release states, full trajectories and the mass-based choice.

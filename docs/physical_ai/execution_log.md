@@ -24673,3 +24673,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Sine-bar admission](ak70-sine-bar-transfer.md) rejects the fixed high-pin goal. Historical entry 255 is 12.582 mm away against a 20 mm requirement. Both training checks pass. No policy, IK or motion runs; dynamic labels remain null.
 - [Paired surface gaps](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps) can now retain per-jaw differences for matched declared WEB and APP returns. Synthetic shifted-jaw controls only.
 - Fourteen focused tests pass and the admission report replays byte-identically. Organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.
+
+## 2026-12-28 KST — AK80 section selection and local review costs
+
+- [AK80 drain section selection](ak80-drain-section-pair.md) evaluates two independently commissioned sections on the same reused drain task. Both pass nine gates. The 3.0 mm section saves 45.951 g; the 3.5 mm section reduces peak stress by 8.127 kPa. Earlier encoder outcomes remain distinct.
+- [Local review profile](workcell-label-roll-texture-motion.md#local-review-resource-profile) measures projection and sampled gap review on the pinned synthetic source. One macOS CPU process peaked at 159.7 MiB. No GPU or service cost was measured.
+- Eight focused tests pass and the paired report replays byte-identically. Official WEB and APP guides reviewed. Organizer mail search returned no match. The last WEB session check was expired and APP approval remains unverified. No upload, debit, cloud action, APP run or service issue occurred.

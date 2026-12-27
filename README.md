@@ -3752,3 +3752,7 @@ abstains when both candidates exceed the development torque cap.
 
 [Sine-bar target admission](docs/physical_ai/ak70-sine-bar-transfer.md)
 preserves a historical-spacing rejection with a hash-bound witness.
+
+[AK80 drain section selection](docs/physical_ai/ak80-drain-section-pair.md)
+compares two commissioned forearms on one reused synthetic task. Both pass
+and the thinner section minimizes mass.

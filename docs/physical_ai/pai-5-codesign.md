@@ -2223,3 +2223,7 @@ an abstention on development evidence and preserves the transfer results.
 
 [Sine-bar target admission](ak70-sine-bar-transfer.md) records the nearest
 historical witness and withholds inference when separation fails.
+
+[AK80 drain section selection](ak80-drain-section-pair.md) compares two
+qualified releases under the same frozen policy and task. Both pass the
+drain gates, while prior encoder outcomes remain distinct.

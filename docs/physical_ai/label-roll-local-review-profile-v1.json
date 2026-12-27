@@ -1,0 +1,21 @@
+{
+  "schema": "daedalus.local_label_roll_profile.v1",
+  "source_sha256": "34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020",
+  "source_bytes": 3831904,
+  "reviews": {
+    "projection": {
+      "status": "compared",
+      "elapsed_s": 0.17467854195274413,
+      "report_sha256": "ccc1ed856b277c0d4f6d484dbc351e11b00a65589cdd8ea7b6c397d15b44d6e6"
+    },
+    "surface_gap": {
+      "status": "compared",
+      "elapsed_s": 3.2943505418952554,
+      "report_sha256": "b77227700b12c62df1541619af4f324526b56c8834f325fb0a501a4a2e574053"
+    }
+  },
+  "process_peak_rss_bytes": 167444480,
+  "python": "3.12.13",
+  "system": "Darwin",
+  "scope": "One local CPU process, including imports and source construction. RSS is process peak, not per-review memory. Timing is environment dependent. No service, GPU, cloud cost or APP runtime measurement."
+}

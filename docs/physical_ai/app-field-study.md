@@ -2874,3 +2874,7 @@ No APP runtime or service output was measured.
 The [paired surface-gap comparison](workcell-label-roll-texture-motion.md#sampled-spooljaw-surface-gaps)
 can retain per-jaw APP and WEB differences after closed cloud evidence is
 bound. No APP result was measured.
+
+[Local review resource profile](workcell-label-roll-texture-motion.md#local-review-resource-profile)
+measures local CPU review cost only. APP GPU usage, runtime and cloud cost
+remain unmeasured.
