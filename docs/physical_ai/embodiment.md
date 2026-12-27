@@ -6795,3 +6795,5 @@ commissioning of the changed sections remains unassessed.
 [Grating-holder transfer](grating-holder-transfer.md) admits a new fixture corner but withholds both motions on the load forecast. Target feasibility remains unassessed.
 
 [Gravity attribution](grating-gravity-attribution.md) identifies a stationary stress violation at both loaded grating endpoints. Retiming alone cannot remove it at the same posture.
+
+[Grating posture alternatives](grating-posture-choice.md) test eight seeded IK solutions. None passes the stationary stress cap; other postures remain open.

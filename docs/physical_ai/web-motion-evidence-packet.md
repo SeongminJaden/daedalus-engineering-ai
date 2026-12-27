@@ -76,3 +76,12 @@ pass identity and flag six of eight frozen intervals at an illustrative
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_workcell_pointwise_clearance --control frozen --max-change-mm 0.1
 env -u PYTHONPATH OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.review_workcell_motion_receipt PRIVATE_RECEIPT.json PRIVATE_RETURN.glb --pointwise-clearance-mm 0.1
 ```
+
+### Duration above the clearance-change cap
+
+The same-time screen also bounds the duration above the cap for each
+interval. It intersects signed Lipschitz cones to obtain guaranteed and
+possible exceedance fractions. Sum seconds only within a node's disjoint
+intervals. Overlapping nodes must not be summed as wall-clock duration.
+The frozen control gives about 0.315 to 0.748 seconds per pin above the
+illustrative 0.1 mm cap. These are bounds, not measured continuous durations.

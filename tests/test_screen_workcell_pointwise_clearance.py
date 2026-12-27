@@ -3,7 +3,7 @@ import math
 
 import pytest
 
-from scripts.screen_workcell_pointwise_clearance import pointwise, screen
+from scripts.screen_workcell_pointwise_clearance import exceedance_fraction, pointwise, screen
 from scripts.screen_workcell_clearance_change import interval_change
 
 
@@ -17,6 +17,7 @@ def test_reversed_timing_is_visible_despite_equal_minima():
     assert interval_change(source, candidate, .1)["status"] == "within_cap"
     result = pointwise(source, candidate, .1)
     assert result["status"] == "failed" and result["max_change_range_mm"][0] == 2.
+    assert exceedance_fraction(source, candidate, 1.) == pytest.approx([.5, .5])
 
 
 def test_uncertainty_and_invalid_motion():
@@ -25,6 +26,8 @@ def test_uncertainty_and_invalid_motion():
         pointwise(row(1., 4., 1.), row(1., 1., 0.), 1.)
     with pytest.raises(ValueError):
         pointwise(row(1., 1., 0.), row(1., 1., 0.), math.nan)
+    assert exceedance_fraction(row(2., 2., 2.), row(2., 2., 2.), .1) == pytest.approx([0., .95])
+    assert exceedance_fraction(row(3., 3., 0.), row(1., 1., 0.), 2.) == [0., 0.]
 
 
 def test_identity_requires_matching_bytes_and_intervals():

@@ -16,7 +16,15 @@
           0.0,
           0.0
         ],
-        "status": "within_cap"
+        "status": "within_cap",
+        "exceedance_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "exceedance_seconds_range": [
+          0.0,
+          0.0
+        ]
       },
       {
         "node": "pin-00-0",
@@ -26,7 +34,15 @@
           0.0,
           0.0
         ],
-        "status": "within_cap"
+        "status": "within_cap",
+        "exceedance_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "exceedance_seconds_range": [
+          0.0,
+          0.0
+        ]
       },
       {
         "node": "pin-00-0",
@@ -36,7 +52,15 @@
           0.0,
           0.0
         ],
-        "status": "within_cap"
+        "status": "within_cap",
+        "exceedance_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "exceedance_seconds_range": [
+          0.0,
+          0.0
+        ]
       },
       {
         "node": "pin-00-0",
@@ -46,7 +70,15 @@
           0.0,
           0.0
         ],
-        "status": "within_cap"
+        "status": "within_cap",
+        "exceedance_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "exceedance_seconds_range": [
+          0.0,
+          0.0
+        ]
       },
       {
         "node": "pin-01-0",
@@ -56,7 +88,15 @@
           0.0,
           0.0
         ],
-        "status": "within_cap"
+        "status": "within_cap",
+        "exceedance_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "exceedance_seconds_range": [
+          0.0,
+          0.0
+        ]
       },
       {
         "node": "pin-01-0",
@@ -66,7 +106,15 @@
           0.0,
           0.0
         ],
-        "status": "within_cap"
+        "status": "within_cap",
+        "exceedance_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "exceedance_seconds_range": [
+          0.0,
+          0.0
+        ]
       },
       {
         "node": "pin-01-0",
@@ -76,7 +124,15 @@
           0.0,
           0.0
         ],
-        "status": "within_cap"
+        "status": "within_cap",
+        "exceedance_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "exceedance_seconds_range": [
+          0.0,
+          0.0
+        ]
       },
       {
         "node": "pin-01-0",
@@ -86,7 +142,15 @@
           0.0,
           0.0
         ],
-        "status": "within_cap"
+        "status": "within_cap",
+        "exceedance_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "exceedance_seconds_range": [
+          0.0,
+          0.0
+        ]
       }
     ],
     "scope": "Same-time unsigned surface-distance change under linear root translations. Bounds do not certify solid contact, camera visibility or service provenance."
@@ -106,7 +170,15 @@
           3.9999764412641525,
           16.99998888535595
         ],
-        "status": "failed"
+        "status": "failed",
+        "exceedance_fraction_range": [
+          0.12999921761451394,
+          0.9966666665921609
+        ],
+        "exceedance_seconds_range": [
+          0.032499804403628485,
+          0.2491666666480402
+        ]
       },
       {
         "node": "pin-00-0",
@@ -116,7 +188,15 @@
           3.9999764412641525,
           3.9999774412641527
         ],
-        "status": "failed"
+        "status": "failed",
+        "exceedance_fraction_range": [
+          1.0,
+          1.0
+        ],
+        "exceedance_seconds_range": [
+          0.25,
+          0.25
+        ]
       },
       {
         "node": "pin-00-0",
@@ -126,7 +206,15 @@
           3.9999764412641525,
           16.99998888535595
         ],
-        "status": "failed"
+        "status": "failed",
+        "exceedance_fraction_range": [
+          0.12999921761451402,
+          0.9966666665921609
+        ],
+        "exceedance_seconds_range": [
+          0.032499804403628506,
+          0.2491666666480402
+        ]
       },
       {
         "node": "pin-00-0",
@@ -136,7 +224,15 @@
           0.0,
           1e-06
         ],
-        "status": "within_cap"
+        "status": "within_cap",
+        "exceedance_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "exceedance_seconds_range": [
+          0.0,
+          0.0
+        ]
       },
       {
         "node": "pin-01-0",
@@ -146,7 +242,15 @@
           0.0,
           1e-06
         ],
-        "status": "within_cap"
+        "status": "within_cap",
+        "exceedance_fraction_range": [
+          0.0,
+          0.0
+        ],
+        "exceedance_seconds_range": [
+          0.0,
+          0.0
+        ]
       },
       {
         "node": "pin-01-0",
@@ -156,7 +260,15 @@
           3.9999764412641525,
           16.99998888535595
         ],
-        "status": "failed"
+        "status": "failed",
+        "exceedance_fraction_range": [
+          0.12999921761451394,
+          0.9966666665921609
+        ],
+        "exceedance_seconds_range": [
+          0.032499804403628485,
+          0.2491666666480402
+        ]
       },
       {
         "node": "pin-01-0",
@@ -166,7 +278,15 @@
           3.9999764412641525,
           3.9999774412641527
         ],
-        "status": "failed"
+        "status": "failed",
+        "exceedance_fraction_range": [
+          1.0,
+          1.0
+        ],
+        "exceedance_seconds_range": [
+          0.25,
+          0.25
+        ]
       },
       {
         "node": "pin-01-0",
@@ -176,7 +296,15 @@
           3.9999764412641525,
           16.99998888535595
         ],
-        "status": "failed"
+        "status": "failed",
+        "exceedance_fraction_range": [
+          0.12999921761451402,
+          0.9966666665921609
+        ],
+        "exceedance_seconds_range": [
+          0.032499804403628506,
+          0.2491666666480402
+        ]
       }
     ],
     "scope": "Same-time unsigned surface-distance change under linear root translations. Bounds do not certify solid contact, camera visibility or service provenance."

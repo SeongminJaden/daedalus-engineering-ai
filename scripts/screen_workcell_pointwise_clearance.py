@@ -30,6 +30,40 @@ def pointwise(source, candidate, cap_mm):
     return dict(max_change_range_mm=[lower, upper], status=status)
 
 
+def exceedance_fraction(source, candidate, cap_mm):
+    """Bound the fraction of an interval above the absolute change cap."""
+    pointwise(source, candidate, cap_mm)  # Validate samples and travel.
+    f0 = source["start_gap_mm"] - candidate["start_gap_mm"]
+    f1 = source["end_gap_mm"] - candidate["end_gap_mm"]
+    speed = source["travel_mm"] + candidate["travel_mm"]
+
+    def intersection(lines):
+        lo, hi = 0., 1.
+        for intercept, slope in lines:
+            if slope > 0:
+                lo = max(lo, -intercept / slope)
+            elif slope < 0:
+                hi = min(hi, -intercept / slope)
+            elif intercept <= 0:
+                return None
+        return (lo, hi) if hi > lo else None
+
+    def length(ranges):
+        end = total = 0.
+        for lo, hi in sorted(r for r in ranges if r is not None):
+            total += max(0., hi - max(lo, end))
+            end = max(end, hi)
+        return min(1., total)
+
+    # Signed Lipschitz cones give sufficient and necessary conditions for
+    # exceeding the cap. Open endpoints have zero duration.
+    guaranteed = [intersection([(sign*f0-cap_mm, -speed)]) for sign in (1, -1)]
+    guaranteed += [intersection([(sign*f1-speed-cap_mm, speed)]) for sign in (1, -1)]
+    possible = [intersection([(sign*f0-cap_mm, speed),
+                              (sign*f1+speed-cap_mm, -speed)]) for sign in (1, -1)]
+    return [length(guaranteed), length(possible)]
+
+
 def screen(report, cap_mm):
     if type(cap_mm) not in (int, float) or not math.isfinite(cap_mm) or cap_mm < 0:
         raise ValueError("Finite nonnegative clearance cap required")
@@ -53,9 +87,13 @@ def screen(report, cap_mm):
         return dict(result, reason="interval_correspondence_unresolved")
     for key in sorted(a):
         row = pointwise(a[key], b[key], cap_mm)
+        fractions = exceedance_fraction(a[key], b[key], cap_mm)
         if report["source_sha256"] == report["supplied_sha256"]:
             row.update(max_change_range_mm=[0., 0.], status="within_cap")
-        result["intervals"].append(dict(node=key[0], start_s=key[1], end_s=key[2], **row))
+            fractions = [0., 0.]
+        result["intervals"].append(dict(node=key[0], start_s=key[1], end_s=key[2], **row,
+                                        exceedance_fraction_range=fractions,
+                                        exceedance_seconds_range=[x*(key[2]-key[1]) for x in fractions]))
     statuses = {r["status"] for r in result["intervals"]}
     result["status"] = "failed" if "failed" in statuses else "unresolved" if "unresolved" in statuses else "within_cap"
     result["scope"] = ("Same-time unsigned surface-distance change under linear root translations. "

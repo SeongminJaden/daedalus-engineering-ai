@@ -24138,3 +24138,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Gravity attribution](grating-gravity-attribution.md) finds both loaded endpoint holding stresses above the cap. Empty-payload controls pass sampled holds. No dynamic run occurred.
 - [Same-time clearance](web-motion-evidence-packet.md#same-time-clearance-change) flags six frozen intervals and passes identity. APP motion review can bind the cloud run and request this screen. These are local synthetic controls.
 - Both official guides were reviewed. WEB session remains expired, organizer search showed no matching reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Grating posture alternatives and clearance duration
+
+- [Posture alternatives](grating-posture-choice.md) reach the target in eight seeded solutions. All fail stationary stress; no transition ran.
+- [Clearance duration bounds](web-motion-evidence-packet.md#duration-above-the-clearance-change-cap) add guaranteed and possible exceedance time to the synthetic WEB and APP review. The frozen control gives about 0.315–0.748 s per pin.
+- Both official guides were reviewed. WEB session remains expired, organizer search showed no matching reply, and APP host approval remains unverified. No upload, debit, cloud action or APP run occurred.
