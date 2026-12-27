@@ -1,0 +1,153 @@
+{
+  "schema": "daedalus.workcell_friction_controls.v1",
+  "synthetic": true,
+  "cases": {
+    "identity": {
+      "schema": "daedalus.workcell_friction_envelope.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "direction_xz": [
+        1.0,
+        0.0
+      ],
+      "friction_coefficient": 0.6,
+      "gravity_m_s2": 9.80665,
+      "tipping": {
+        "source": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 14.820369239535108,
+          "lower_face": null,
+          "upper_face": 0
+        },
+        "candidate": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 14.820369239535108,
+          "lower_face": null,
+          "upper_face": 0
+        }
+      },
+      "combined": {
+        "source": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 5.88399,
+          "upper_limit": "sliding"
+        },
+        "candidate": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 5.88399,
+          "upper_limit": "sliding"
+        }
+      },
+      "service_result_verified": false,
+      "scope": "Quasi-static rigid body, horizontal support, isotropic Coulomb friction, uniform density and no fastening. Pressure, transients and real friction are unverified."
+    },
+    "edge_tipping": {
+      "schema": "daedalus.workcell_friction_envelope.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+      "direction_xz": [
+        1.0,
+        0.0
+      ],
+      "friction_coefficient": 0.6,
+      "gravity_m_s2": 9.80665,
+      "tipping": {
+        "source": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 14.820369239535108,
+          "lower_face": null,
+          "upper_face": 0
+        },
+        "candidate": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 5.70014167365926,
+          "lower_face": null,
+          "upper_face": 0
+        }
+      },
+      "combined": {
+        "source": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 5.88399,
+          "upper_limit": "sliding"
+        },
+        "candidate": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 5.70014167365926,
+          "upper_limit": "tipping"
+        }
+      },
+      "service_result_verified": false,
+      "scope": "Quasi-static rigid body, horizontal support, isotropic Coulomb friction, uniform density and no fastening. Pressure, transients and real friction are unverified."
+    },
+    "edge_sliding": {
+      "schema": "daedalus.workcell_friction_envelope.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "5687c52f508c2e6265d208161e9fdf754fad11e430f0aa0a7ebfc2c6b201d814",
+      "direction_xz": [
+        1.0,
+        0.0
+      ],
+      "friction_coefficient": 0.4,
+      "gravity_m_s2": 9.80665,
+      "tipping": {
+        "source": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 14.820369239535108,
+          "lower_face": null,
+          "upper_face": 0
+        },
+        "candidate": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 5.70014167365926,
+          "lower_face": null,
+          "upper_face": 0
+        }
+      },
+      "combined": {
+        "source": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 3.92266,
+          "upper_limit": "sliding"
+        },
+        "candidate": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 3.92266,
+          "upper_limit": "sliding"
+        }
+      },
+      "service_result_verified": false,
+      "scope": "Quasi-static rigid body, horizontal support, isotropic Coulomb friction, uniform density and no fastening. Pressure, transients and real friction are unverified."
+    },
+    "overhang": {
+      "schema": "daedalus.workcell_friction_envelope.v1",
+      "source_sha256": "e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032",
+      "candidate_sha256": "496e92df4e466af63b9e5901bc67e06c046db1b825bd3a5c0402aa636b0e9fc8",
+      "direction_xz": [
+        1.0,
+        0.0
+      ],
+      "friction_coefficient": 0.6,
+      "gravity_m_s2": 9.80665,
+      "tipping": {
+        "source": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 14.820369239535108,
+          "lower_face": null,
+          "upper_face": 0
+        },
+        "candidate": null
+      },
+      "combined": {
+        "source": {
+          "min_m_s2": 0.0,
+          "max_m_s2": 5.88399,
+          "upper_limit": "sliding"
+        },
+        "candidate": null
+      },
+      "service_result_verified": false,
+      "scope": "Quasi-static rigid body, horizontal support, isotropic Coulomb friction, uniform density and no fastening. Pressure, transients and real friction are unverified."
+    }
+  }
+}

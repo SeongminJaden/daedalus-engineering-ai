@@ -6863,3 +6863,5 @@ commissioning of the changed sections remains unassessed.
 [Timing transfer](frame-timing-transfer.md) selects 24 ticks on matched dowel starts. The known ceramic case passes retrospectively at 87.712 kPa; a full 24-tick sequence remains untested.
 
 [Continuous dowel execution](frame-selected-sequence.md) passes both marks at 24 ticks per mark with achieved-state handoff. Both frozen policies share the same two simulated motions. Held-out and hardware performance remain unassessed.
+
+[Ceramic continuation](frame-ceramic-continuation.md) passes the third mark from the achieved dowel endpoint. The fixture was previously observed; hardware and contact performance remain unassessed.

@@ -3616,3 +3616,5 @@ intervals do not bound the changed-plant simulations.
 [Continuous dowel execution](docs/physical_ai/frame-selected-sequence.md) passes both marks on the reused development route with actual state handoff. Both policies share the same commands.
 
 [APP stress screen](docs/physical_ai/app-grating-stress.md) measures illustrative bending stress on sampled synthetic sections. No APP return was evaluated.
+
+[Continuous ceramic transfer](docs/physical_ai/frame-ceramic-continuation.md) passes the third mark from the achieved dowel endpoint on a previously observed fixture.

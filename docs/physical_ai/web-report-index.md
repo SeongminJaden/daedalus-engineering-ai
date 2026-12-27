@@ -2483,3 +2483,5 @@ The [seating review](web-bushing-seat-case.md#directional-support-finding-draft)
 [Blended visibility control](beta-blend-visibility.md) measures synthetic straight-alpha background contribution through an isolated bushing. No service output was evaluated.
 
 [Blended return comparison](beta-blend-visibility.md#return-comparison) distinguishes synthetic alpha-mode changes from geometric hit changes. No service return was evaluated.
+
+[Friction-limited support](workcell-friction-envelope.md) intersects synthetic directional tipping and sliding bounds. No service result was evaluated.

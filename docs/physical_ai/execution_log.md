@@ -24346,3 +24346,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Continuous dowel execution](frame-selected-sequence.md) passes both marks in 1.50 s with actual state handoff. Two simulations serve four policy decisions. No ceramic or hardware trial.
 - [APP stress controls](app-grating-stress.md) show a -5.76% to +27.08% peak change under synthetic rotation and illustrative loads. No service return evaluated.
 - Both guides reviewed. WEB sign-in required, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
+
+## 2026-12-27 KST — Achieved-state ceramic continuation and friction bounds
+
+- [Ceramic continuation](frame-ceramic-continuation.md) passes the third mark from the achieved dowel endpoint at 3.625 N·m and 86.480 kPa. The fixture was previously observed.
+- [Friction envelope](workcell-friction-envelope.md) distinguishes sliding and tipping under declared synthetic coefficients. No service return evaluated.
+- Both guides reviewed. WEB session expired, refreshed organizer email search found no match, and APP approval remains unverified. No upload, debit, cloud action or APP run occurred.
