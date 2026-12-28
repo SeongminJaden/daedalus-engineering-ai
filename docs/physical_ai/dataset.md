@@ -3962,3 +3962,13 @@ sensor dataset. Reuse does not increase the number of independent trials.
 ```sh
 python -m projects.manipulator.embodiment_annular_direction_pair
 ```
+
+## Paired positive sweep builds
+
+The [build pair](embodiment-annular-positive-build-pair-v1.json) aligns
+192 simulated commands per build by phase, knot and timed reference hash.
+Retain both records in the same evaluation split as the direction pair
+because the low-preload positive trajectory occurs in both analyses.
+Each peak has a trace and sample location. RMS uses all applied commands.
+
+`python -m projects.manipulator.embodiment_annular_positive_build_pair`

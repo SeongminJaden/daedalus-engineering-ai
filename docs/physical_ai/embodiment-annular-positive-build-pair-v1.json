@@ -1,0 +1,728 @@
+{
+  "builds": {
+    "high_preload": {
+      "achieved_terminal_sha256": "b5cdd2def5c69eae79bd9530ea56d109e440e67c7ed0331d2f615175886ea7ab",
+      "commands": 192,
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "margins": {
+        "displacement_m": {
+          "knot": 1,
+          "limit": 5e-07,
+          "margin": 3.1421037654765095e-07,
+          "observed": 1.8578962345234903e-07,
+          "phase": "second_index",
+          "route_tick": 128,
+          "side": "outgoing",
+          "tick": 0,
+          "trace_sha256": "1f758d4270c2ca3a01ba71176f5bffe1b33a5c8a674e67c37d86af934c172d7e"
+        },
+        "requested_nm": {
+          "axis_index": 1,
+          "knot": 1,
+          "limit": 3.7,
+          "margin": 0.5165592852975438,
+          "observed": 3.1834407147024564,
+          "phase": "first_index",
+          "route_tick": 12,
+          "signed_nm": 3.1834407147024564,
+          "tick": 12,
+          "trace_sha256": "a990335a94477fa741ac7fa551adde0968b22e48927adcb291fc9029db8a4a78"
+        },
+        "shoulder_rms_nm": {
+          "axis_index": 1,
+          "command_count": 192,
+          "limit": 3.2834999999999996,
+          "margin": 0.12460699206688597,
+          "observed": 3.1588930079331137
+        },
+        "stress_pa": {
+          "knot": 1,
+          "limit": 92000.0,
+          "margin": 13654.39980795914,
+          "observed": 78345.60019204086,
+          "phase": "first_index",
+          "route_tick": 13,
+          "side": "incoming",
+          "tick": 13,
+          "trace_sha256": "a990335a94477fa741ac7fa551adde0968b22e48927adcb291fc9029db8a4a78"
+        }
+      },
+      "movements": [
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "knot": 1,
+          "min_gap_mm": 55.83877702,
+          "peak_requested_nm": 3.1834407147024564,
+          "phase": "first_index",
+          "reference_sha256": "4295443dab9e2db842c3b4c1b684fa51a7312193fdac6aa59da94a7f7797d9a3",
+          "start_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "stress_pa": 78345.60019204086,
+          "terminal_error_m": 0.00010211678929928082,
+          "trace_sha256": "a990335a94477fa741ac7fa551adde0968b22e48927adcb291fc9029db8a4a78"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "knot": 2,
+          "min_gap_mm": 55.69390028,
+          "peak_requested_nm": 3.1802045361504168,
+          "phase": "first_index",
+          "reference_sha256": "2f2682bc9367a95ff1767237cc099cf1803c30e74918c551a61b93affacf23fb",
+          "start_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "stress_pa": 78081.34078860449,
+          "terminal_error_m": 0.00017073524642938526,
+          "trace_sha256": "b2caa395ffe6fda19f4a784b492061517718c4059556e92c466850951091cda4"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "knot": 3,
+          "min_gap_mm": 55.60624631,
+          "peak_requested_nm": 3.1799148613050896,
+          "phase": "first_index",
+          "reference_sha256": "14bada90ada3282deadee031979f25cacee852ab7cdf9b29bb3985590abda9f2",
+          "start_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "stress_pa": 77973.46481058936,
+          "terminal_error_m": 0.0001944242220905644,
+          "trace_sha256": "e1b23fef639b5f19179453d207acaa3f9914b2ec1282bd0011f6ab54301b1c55"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22801051430974675,
+            -0.021210783933435375,
+            0.7200342396284063,
+            -0.077600794155754,
+            -1.5043437920842833,
+            1.1230019425505104e-06
+          ],
+          "knot": 4,
+          "min_gap_mm": 55.55816432,
+          "peak_requested_nm": 3.1822677845970784,
+          "phase": "first_index",
+          "reference_sha256": "713d7e14d4dbdfde03b885d3942e2e71767f7eccd37afbdf88cd5b38e3eb2fdf",
+          "start_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "stress_pa": 78017.15658657701,
+          "terminal_error_m": 0.0002137794284443288,
+          "trace_sha256": "b4ccfbb2a96e7a6813cb6afdd9ff15b671713181a0ef7d55b9aa65f6d1c0d722"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 64,
+          "end_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "knot": null,
+          "min_gap_mm": 55.55816432,
+          "peak_requested_nm": 3.1800064287772556,
+          "phase": "return",
+          "reference_sha256": "96831166c56505899a450455b62a079fc41197666086659b6142fec2301233a8",
+          "start_reference_rad": [
+            -0.22801051430974675,
+            -0.021210783933435375,
+            0.7200342396284063,
+            -0.077600794155754,
+            -1.5043437920842833,
+            1.1230019425505104e-06
+          ],
+          "stress_pa": 78152.12106081868,
+          "terminal_error_m": 0.00018524949503850125,
+          "trace_sha256": "5feb9559e6cbda26ab0130cf98f468a80d991760286d6487cc8b4c8bde16c352"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "knot": 1,
+          "min_gap_mm": 55.83811382,
+          "peak_requested_nm": 3.18336239642099,
+          "phase": "second_index",
+          "reference_sha256": "4295443dab9e2db842c3b4c1b684fa51a7312193fdac6aa59da94a7f7797d9a3",
+          "start_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "stress_pa": 78341.92182959529,
+          "terminal_error_m": 8.001176274335485e-05,
+          "trace_sha256": "1f758d4270c2ca3a01ba71176f5bffe1b33a5c8a674e67c37d86af934c172d7e"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "knot": 2,
+          "min_gap_mm": 55.69383183,
+          "peak_requested_nm": 3.180193692949557,
+          "phase": "second_index",
+          "reference_sha256": "2f2682bc9367a95ff1767237cc099cf1803c30e74918c551a61b93affacf23fb",
+          "start_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "stress_pa": 78080.87768459108,
+          "terminal_error_m": 0.0001677614249660626,
+          "trace_sha256": "23213ed87223cae7e730fde88931ecae75ee4232826d769b20457ea38eae3ec1"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "knot": 3,
+          "min_gap_mm": 55.60623932,
+          "peak_requested_nm": 3.179913590503155,
+          "phase": "second_index",
+          "reference_sha256": "14bada90ada3282deadee031979f25cacee852ab7cdf9b29bb3985590abda9f2",
+          "start_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "stress_pa": 77973.4161507374,
+          "terminal_error_m": 0.0001940518560825301,
+          "trace_sha256": "f097b6a4e017dae8a918c89c10d79fc322c73c9c98df850a4d1164c8ad0a3986"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22801051430974675,
+            -0.021210783933435375,
+            0.7200342396284063,
+            -0.077600794155754,
+            -1.5043437920842833,
+            1.1230019425505104e-06
+          ],
+          "knot": 4,
+          "min_gap_mm": 55.55816368,
+          "peak_requested_nm": 3.1822676350791337,
+          "phase": "second_index",
+          "reference_sha256": "713d7e14d4dbdfde03b885d3942e2e71767f7eccd37afbdf88cd5b38e3eb2fdf",
+          "start_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "stress_pa": 78017.15174518155,
+          "terminal_error_m": 0.0002137336111420433,
+          "trace_sha256": "6a7fd0ffcb4d2945d94ea3982500422bd46543ec7cb844178c3b4dbbba8a36c7"
+        }
+      ],
+      "reading_nm": 0.336,
+      "six_second_rms_nm": [
+        0.003138819430533909,
+        3.1588930079331137,
+        1.3196879332477671,
+        0.021369392353381127,
+        0.28245260923745286,
+        4.5712497021689304e-07
+      ]
+    },
+    "low_preload": {
+      "achieved_terminal_sha256": "ad2ec12cea8065213175ecea9e4d11fb86850d73824f294bd241cdc4a1cf61fc",
+      "commands": 192,
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "margins": {
+        "displacement_m": {
+          "knot": 1,
+          "limit": 5e-07,
+          "margin": 3.142148390276791e-07,
+          "observed": 1.8578516097232086e-07,
+          "phase": "second_index",
+          "route_tick": 128,
+          "side": "outgoing",
+          "tick": 0,
+          "trace_sha256": "670caadeaceca037fdde02ce5b7e81af10d57e2e88bcfe5d2bf04967e19dcfca"
+        },
+        "requested_nm": {
+          "axis_index": 1,
+          "knot": 1,
+          "limit": 3.7,
+          "margin": 0.48460057705356263,
+          "observed": 3.2153994229464375,
+          "phase": "first_index",
+          "route_tick": 12,
+          "signed_nm": 3.2153994229464375,
+          "tick": 12,
+          "trace_sha256": "65ca466976e348139eeb21fb11f2c4e4feffead693b00ab311b088664a385b33"
+        },
+        "shoulder_rms_nm": {
+          "axis_index": 1,
+          "command_count": 192,
+          "limit": 3.2834999999999996,
+          "margin": 0.09268351547817133,
+          "observed": 3.1908164845218283
+        },
+        "stress_pa": {
+          "knot": 1,
+          "limit": 92000.0,
+          "margin": 13655.198131761717,
+          "observed": 78344.80186823828,
+          "phase": "first_index",
+          "route_tick": 13,
+          "side": "incoming",
+          "tick": 13,
+          "trace_sha256": "65ca466976e348139eeb21fb11f2c4e4feffead693b00ab311b088664a385b33"
+        }
+      },
+      "movements": [
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "knot": 1,
+          "min_gap_mm": 55.83880686,
+          "peak_requested_nm": 3.2153994229464375,
+          "phase": "first_index",
+          "reference_sha256": "4295443dab9e2db842c3b4c1b684fa51a7312193fdac6aa59da94a7f7797d9a3",
+          "start_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "stress_pa": 78344.80186823828,
+          "terminal_error_m": 0.00010282993345704091,
+          "trace_sha256": "65ca466976e348139eeb21fb11f2c4e4feffead693b00ab311b088664a385b33"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "knot": 2,
+          "min_gap_mm": 55.69382473,
+          "peak_requested_nm": 3.21202528970844,
+          "phase": "first_index",
+          "reference_sha256": "2f2682bc9367a95ff1767237cc099cf1803c30e74918c551a61b93affacf23fb",
+          "start_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "stress_pa": 78082.77619681257,
+          "terminal_error_m": 0.00016911388320734207,
+          "trace_sha256": "4fc74d6c95484da86b4aa93bfc37e85166821691dfa04057de027238436c104e"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "knot": 3,
+          "min_gap_mm": 55.60605162,
+          "peak_requested_nm": 3.211640929604761,
+          "phase": "first_index",
+          "reference_sha256": "14bada90ada3282deadee031979f25cacee852ab7cdf9b29bb3985590abda9f2",
+          "start_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "stress_pa": 77978.48580715877,
+          "terminal_error_m": 0.00019239401590245823,
+          "trace_sha256": "16dda6f4d9da6d6eb4267ca43d6c766b036575c2dccffdcfdd66d9c2accee9ff"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22801051430974675,
+            -0.021210783933435375,
+            0.7200342396284063,
+            -0.077600794155754,
+            -1.5043437920842833,
+            1.1230019425505104e-06
+          ],
+          "knot": 4,
+          "min_gap_mm": 55.55787622,
+          "peak_requested_nm": 3.2139040212460612,
+          "phase": "first_index",
+          "reference_sha256": "713d7e14d4dbdfde03b885d3942e2e71767f7eccd37afbdf88cd5b38e3eb2fdf",
+          "start_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "stress_pa": 78026.4709295368,
+          "terminal_error_m": 0.00021463685838139725,
+          "trace_sha256": "c503f2554c9c1f361e4a301e39e3a1d411def3cfa66fbb0d249f312785863206"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 64,
+          "end_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "knot": null,
+          "min_gap_mm": 55.55787622,
+          "peak_requested_nm": 3.2121207356235018,
+          "phase": "return",
+          "reference_sha256": "96831166c56505899a450455b62a079fc41197666086659b6142fec2301233a8",
+          "start_reference_rad": [
+            -0.22801051430974675,
+            -0.021210783933435375,
+            0.7200342396284063,
+            -0.077600794155754,
+            -1.5043437920842833,
+            1.1230019425505104e-06
+          ],
+          "stress_pa": 78150.81102303788,
+          "terminal_error_m": 0.00018622149845139702,
+          "trace_sha256": "dfd60315fff580ed5ade3c6496597dc9b00f7d7aa579f60254d0e8ad8f93c78d"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "knot": 1,
+          "min_gap_mm": 55.8381583,
+          "peak_requested_nm": 3.2152843679667895,
+          "phase": "second_index",
+          "reference_sha256": "4295443dab9e2db842c3b4c1b684fa51a7312193fdac6aa59da94a7f7797d9a3",
+          "start_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "stress_pa": 78340.64004357412,
+          "terminal_error_m": 8.112482480817268e-05,
+          "trace_sha256": "670caadeaceca037fdde02ce5b7e81af10d57e2e88bcfe5d2bf04967e19dcfca"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "knot": 2,
+          "min_gap_mm": 55.69376088,
+          "peak_requested_nm": 3.2120105376533274,
+          "phase": "second_index",
+          "reference_sha256": "2f2682bc9367a95ff1767237cc099cf1803c30e74918c551a61b93affacf23fb",
+          "start_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "stress_pa": 78082.2875538966,
+          "terminal_error_m": 0.00016628767722926807,
+          "trace_sha256": "b7bd39b25e36d06363c704a09d55c7d3598b6885dca9de93dea24eee66030233"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "knot": 3,
+          "min_gap_mm": 55.60604531,
+          "peak_requested_nm": 3.211639272855117,
+          "phase": "second_index",
+          "reference_sha256": "14bada90ada3282deadee031979f25cacee852ab7cdf9b29bb3985590abda9f2",
+          "start_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "stress_pa": 77978.43676966861,
+          "terminal_error_m": 0.00019206532486927335,
+          "trace_sha256": "af961853bb4cfc8040632a958f679931d2547d288611c515c0bf6ae2608a0be9"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22801051430974675,
+            -0.021210783933435375,
+            0.7200342396284063,
+            -0.077600794155754,
+            -1.5043437920842833,
+            1.1230019425505104e-06
+          ],
+          "knot": 4,
+          "min_gap_mm": 55.55787566,
+          "peak_requested_nm": 3.213903828258596,
+          "phase": "second_index",
+          "reference_sha256": "713d7e14d4dbdfde03b885d3942e2e71767f7eccd37afbdf88cd5b38e3eb2fdf",
+          "start_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "stress_pa": 78026.466292765,
+          "terminal_error_m": 0.0002146004668289876,
+          "trace_sha256": "c359eb0cf751c9c9bb96034c6c55d0129993f2f5ac0dfd3fc860fa107faec9b5"
+        }
+      ],
+      "reading_nm": 0.304,
+      "six_second_rms_nm": [
+        0.0031388901434949105,
+        3.1908164845218283,
+        1.3198171093777746,
+        0.02137648557724913,
+        0.2823713337428959,
+        4.571004496155439e-07
+      ]
+    }
+  },
+  "design": {
+    "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+    "drive": "cubemars_ak70_10_kv100",
+    "inertia_kg_m2": 0.007534787999999999,
+    "mass_kg": 0.8591544384615386
+  },
+  "limiting_build": {
+    "displacement_m": "high_preload",
+    "requested_nm": "low_preload",
+    "shoulder_rms_nm": "low_preload",
+    "stress_pa": "high_preload"
+  },
+  "nominal_spring": [
+    0.32,
+    0.5
+  ],
+  "paired_movements": [
+    {
+      "high_trace_sha256": "a990335a94477fa741ac7fa551adde0968b22e48927adcb291fc9029db8a4a78",
+      "knot": 1,
+      "low_trace_sha256": "65ca466976e348139eeb21fb11f2c4e4feffead693b00ab311b088664a385b33",
+      "phase": "first_index",
+      "reference_sha256": "4295443dab9e2db842c3b4c1b684fa51a7312193fdac6aa59da94a7f7797d9a3"
+    },
+    {
+      "high_trace_sha256": "b2caa395ffe6fda19f4a784b492061517718c4059556e92c466850951091cda4",
+      "knot": 2,
+      "low_trace_sha256": "4fc74d6c95484da86b4aa93bfc37e85166821691dfa04057de027238436c104e",
+      "phase": "first_index",
+      "reference_sha256": "2f2682bc9367a95ff1767237cc099cf1803c30e74918c551a61b93affacf23fb"
+    },
+    {
+      "high_trace_sha256": "e1b23fef639b5f19179453d207acaa3f9914b2ec1282bd0011f6ab54301b1c55",
+      "knot": 3,
+      "low_trace_sha256": "16dda6f4d9da6d6eb4267ca43d6c766b036575c2dccffdcfdd66d9c2accee9ff",
+      "phase": "first_index",
+      "reference_sha256": "14bada90ada3282deadee031979f25cacee852ab7cdf9b29bb3985590abda9f2"
+    },
+    {
+      "high_trace_sha256": "b4ccfbb2a96e7a6813cb6afdd9ff15b671713181a0ef7d55b9aa65f6d1c0d722",
+      "knot": 4,
+      "low_trace_sha256": "c503f2554c9c1f361e4a301e39e3a1d411def3cfa66fbb0d249f312785863206",
+      "phase": "first_index",
+      "reference_sha256": "713d7e14d4dbdfde03b885d3942e2e71767f7eccd37afbdf88cd5b38e3eb2fdf"
+    },
+    {
+      "high_trace_sha256": "5feb9559e6cbda26ab0130cf98f468a80d991760286d6487cc8b4c8bde16c352",
+      "knot": null,
+      "low_trace_sha256": "dfd60315fff580ed5ade3c6496597dc9b00f7d7aa579f60254d0e8ad8f93c78d",
+      "phase": "return",
+      "reference_sha256": "96831166c56505899a450455b62a079fc41197666086659b6142fec2301233a8"
+    },
+    {
+      "high_trace_sha256": "1f758d4270c2ca3a01ba71176f5bffe1b33a5c8a674e67c37d86af934c172d7e",
+      "knot": 1,
+      "low_trace_sha256": "670caadeaceca037fdde02ce5b7e81af10d57e2e88bcfe5d2bf04967e19dcfca",
+      "phase": "second_index",
+      "reference_sha256": "4295443dab9e2db842c3b4c1b684fa51a7312193fdac6aa59da94a7f7797d9a3"
+    },
+    {
+      "high_trace_sha256": "23213ed87223cae7e730fde88931ecae75ee4232826d769b20457ea38eae3ec1",
+      "knot": 2,
+      "low_trace_sha256": "b7bd39b25e36d06363c704a09d55c7d3598b6885dca9de93dea24eee66030233",
+      "phase": "second_index",
+      "reference_sha256": "2f2682bc9367a95ff1767237cc099cf1803c30e74918c551a61b93affacf23fb"
+    },
+    {
+      "high_trace_sha256": "f097b6a4e017dae8a918c89c10d79fc322c73c9c98df850a4d1164c8ad0a3986",
+      "knot": 3,
+      "low_trace_sha256": "af961853bb4cfc8040632a958f679931d2547d288611c515c0bf6ae2608a0be9",
+      "phase": "second_index",
+      "reference_sha256": "14bada90ada3282deadee031979f25cacee852ab7cdf9b29bb3985590abda9f2"
+    },
+    {
+      "high_trace_sha256": "6a7fd0ffcb4d2945d94ea3982500422bd46543ec7cb844178c3b4dbbba8a36c7",
+      "knot": 4,
+      "low_trace_sha256": "c359eb0cf751c9c9bb96034c6c55d0129993f2f5ac0dfd3fc860fa107faec9b5",
+      "phase": "second_index",
+      "reference_sha256": "713d7e14d4dbdfde03b885d3942e2e71767f7eccd37afbdf88cd5b38e3eb2fdf"
+    }
+  ],
+  "payload_kg": 0.11,
+  "registration_sha256": "10a7acfd5ece394aed1ef351c80c788d6fad115a0368ad78fb5a21cc513ab25b",
+  "schema": "daedalus.annular-positive-build-pair.v1",
+  "scope": "Two simulated builds, each with its own registered calibration, on one positive sweep. Peak requests use all six motor axes; beam demands use incoming and outgoing sampled loads. Margins reference registered engineering limits. No continuous-time or hardware qualification.",
+  "sources": {
+    "embodiment-annular-opposite-first-v1.json": "a426324649d1fde5cbb0253a4aedaf07eb94f373b2be3f4c0749f2af2a9eb707",
+    "embodiment-annular-opposite-high-repeat-v1.json": "852b048b9def47ebbcb3460e33acc0bdaf0be0ee087e02b83df4f253a7141a22",
+    "embodiment-annular-opposite-high-return-v1.json": "c7aae89ed714a0deacd94ad526216398e888e6f0399d107d6212b08c764339fa",
+    "embodiment-annular-opposite-high-v1.json": "6f240389acaf3d8a31abf47eb87c037be20f4cacaae1808e3c85060d9b1c24af",
+    "embodiment-annular-opposite-index-v1.json": "462fcb133f9b08eeadc8e421548fccbff2c504664130a6a37669fdfe6fed0653",
+    "embodiment-annular-opposite-repeat-v1.json": "c29aa9b702466ec102763d82503d9c21c8b789afbd4babf0c859fb3f9ae3e8c9",
+    "embodiment-annular-opposite-return-v1.json": "62e52e6a425fc0710125a834e88e2412984d301f7a0642e26ea31d581d636df1",
+    "embodiment-annular-task-transfer-v1.json": "977c7120711b7f14976567fa41a6e5c468492c4b80109c64a690533b5c109f11"
+  },
+  "start_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca"
+}

@@ -25062,3 +25062,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [second index](pai-5-codesign.md#high-preload-repeated-index) passed from the achieved return. Verified nine linked traces, matched references and six-second RMS from applied commands. Next compare low and high builds on the same positive sweep, including worst-case structural and actuator margins.
 - [Fixed-phase refinement](app-field-study.md#retaining-existing-rim-rays) recovered coverage in the near-tangent synthetic control at 2,688 rays. 40 focused tests passed across both studies.
 - WEB showed 19 reports with pricing still unresolved. APP authorization remains unverified. No service jobs, uploads, GPU sessions or charges.
+
+## 2026-12-28 KST — Paired spring margins and diagonal contacts
+
+- [Paired builds](pai-5-codesign.md#positive-sweep-across-spring-builds) matched all nine references. Independently checked beam maxima, requests and RMS across 384 commands. Next test a crossed calibration on the first positive segment while keeping the physical build fixed.
+- [Offset panel](app-field-study.md#offset-direction-and-sampling-limits) found four unresolved diagonal shifts at 17 µm. A direct cast confirmed a missed phase at 45°. 13 focused tests passed.
+- WEB pricing remains unresolved among 19 reports. APP access remains unverified. No uploads, service jobs, GPU sessions or charges.

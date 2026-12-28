@@ -3252,3 +3252,14 @@ On the isolated source bushing with 128 initial rays, shifts of 17, 18 and
 checked 64 phases per proposed layout. These synthetic controls estimate
 sampling cost before any desktop run. The geometry-specific checks must
 be repeated on returned meshes.
+
+## Offset direction and sampling limits
+
+Run `python -m scripts.workcell_rim_direction` to reproduce the
+[direction panel](workcell-rim-direction-v1.json) on bushing 0-0.
+For each offset, the search checks the same uniform grid across 24
+directions in the XZ plane. An 18 µm offset admits 256 rays at every
+sampled direction. At 17 µm, four diagonal directions have no passing
+multiple of 128 through 4,096. A direct cast at 45° confirms a missed
+contact at 4,096 rays. Retain unresolved cases for geometric inspection.
+The panel covers discrete synthetic translations, with no desktop output.

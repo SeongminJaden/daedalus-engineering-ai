@@ -2858,3 +2858,7 @@ grid alignment on the source mesh. They do not establish an optimizer defect.
 preserves the existing samples. At a 17 µm synthetic shift, 2,560 extra
 rays close the angular gaps in the 128-ray layout. This offline result
 does not change the findings for WEB 400.
+
+The [direction panel](app-field-study.md#offset-direction-and-sampling-limits)
+shows that the 2,688-ray solution for a 17 µm X shift cannot be applied
+to diagonal shifts of the same magnitude. This is a source geometry control.

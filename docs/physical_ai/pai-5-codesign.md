@@ -3113,3 +3113,24 @@ torque was 3.15765 N·m on the repeat and 3.15889 N·m across the full
 and cannot establish continuous thermal performance.
 
 Reproduce with `python -m projects.manipulator.embodiment_annular_opposite_high_repeat`.
+
+## Positive sweep across spring builds
+
+The [paired simulation](embodiment-annular-positive-build-pair-v1.json)
+holds the release state, 110 g payload and all nine timed references
+fixed. Each build uses its own calibration. Values below are remaining
+margins, calculated as the registered limit minus the measured demand
+in each simulation.
+
+| Constraint | Low preload | High preload |
+|---|---:|---:|
+| Peak motor request (N·m) | 0.484601 | 0.516559 |
+| Six-second shoulder RMS (N·m) | 0.092684 | 0.124607 |
+| Peak beam stress (kPa) | 13.655198 | 13.654400 |
+| Peak beam deflection (µm) | 0.314215 | 0.314210 |
+
+The low build leaves 2.82% of the shoulder RMS limit unused. Its peak
+request occurs at command 12. Both builds have nearly identical structural
+demands. The stress difference is below 1 Pa and does not establish a
+physical difference. The two calibrated builds confound spring parameters
+with the controller reading. Crossed readings would isolate that effect.
