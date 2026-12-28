@@ -3923,3 +3923,24 @@ estimate or hardware measurements.
 .venv/bin/python -m projects.manipulator.embodiment_annular_arbor_dataset > /tmp/paired.json
 cmp /tmp/paired.json docs/physical_ai/embodiment-annular-arbor-dataset-v1.json
 ```
+
+## Matched sensor resolution
+
+The [evaluation dataset](embodiment-annular-tare-dataset-v1.json) links eight archived
+simulation episodes to 150 pairs on the same route. For each of two spring
+builds, the union of both sensors' rounding boundaries partitions stationary
+bias from −0.020 to +0.020 N·m into 38 points and 37 open intervals.
+Each pair shares the initial state, build and bias. Its episode identifiers
+follow the order 0.005 then 0.002 N·m. Trace hashes link reused segments.
+
+On the low-preload build the coarse sensor fails in 12 open intervals
+of total width 0.008 N·m and at eight boundary values. The failed episode
+ends after 48 ticks. Its return and repeat are blocked and its six-second
+RMS is unknown. The fine sensor passes throughout. Both sensors pass on
+the high-preload build. Counts carry no probability weights. Keep the entire
+group together for retrospective evaluation because the pairs reuse trajectories.
+
+```sh
+python -m projects.manipulator.embodiment_annular_tare_dataset > /tmp/tare-pairs.json
+cmp /tmp/tare-pairs.json docs/physical_ai/embodiment-annular-tare-dataset-v1.json
+```

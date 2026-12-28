@@ -24984,3 +24984,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Fine sensor transfer](pai-5-codesign.md#fine-sensor-transfer) passed all four simulations. Independently checked source hashes, handoffs and applied shoulder torque for 768 commands. The aggregate reproduced byte-for-byte. Next pair coarse failures and fine successes by build and task in the design dataset, preserving the controller and calibration provenance.
 - [Axial corrections](app-field-study.md#axial-correction-of-gripper-teeth) reduce peak travel from 2.50 to 1.25 mm when two left teeth can move. The offline report reproduced exactly. 58 focused tests passed.
 - WEB showed 19 reports with no quote clarification. APP access remains unverified. No uploads, service tests, debits or cloud resources.
+
+## 2026-12-28 KST — Matched sensor dataset and discrete jaw adjustment
+
+- [Matched sensor resolution](dataset.md#matched-sensor-resolution) links eight archived simulations across 150 paired conditions. The low-preload failure spans 0.008 N·m of bias. Next test selection under declared uncertainty intervals while retaining censored outcomes and avoiding frequency weights.
+- [Discrete adjustment](app-field-study.md#discrete-jaw-adjustment) requires 1.40 mm peak travel with two moving teeth. 63 focused tests passed.
+- WEB still showed 19 reports and no quote clarification. APP access remains unverified. No uploads, optimization jobs, credit debits or GPU launches.

@@ -1,0 +1,135 @@
+{
+  "schema": "daedalus.gripper_pad_grid.v1",
+  "grid_mm": 0.1,
+  "build_mm": 0.1,
+  "placement_error_mm": 0.25,
+  "pad_mm": 4.0,
+  "max_steps": 30,
+  "centers_mm": [
+    25.0,
+    45.0,
+    65.0,
+    85.0,
+    105.0,
+    125.0
+  ],
+  "moving_budgets": [
+    0,
+    1,
+    2
+  ],
+  "cases": {
+    "source": {
+      "sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "solutions": [
+        {
+          "peak_steps": 0,
+          "part_steps": 0,
+          "left_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "peak_steps": 0,
+          "part_steps": 0,
+          "left_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "peak_steps": 0,
+          "part_steps": 0,
+          "left_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "single": {
+      "sha256": "9aedbb002684014b5617a9d114eeb2e1e94f422e692b4029a9f8b91eb7e81f7c",
+      "solutions": [
+        {
+          "peak_steps": 0,
+          "part_steps": 14,
+          "left_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "peak_steps": 0,
+          "part_steps": 14,
+          "left_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "peak_steps": 0,
+          "part_steps": 14,
+          "left_steps": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    "opposed": {
+      "sha256": "43e366e92cfdba0d62fb8f83f70df239b21ae3563fc9783782fe11316db1f1df",
+      "solutions": [
+        null,
+        {
+          "peak_steps": 28,
+          "part_steps": -14,
+          "left_steps": [
+            0,
+            0,
+            -28,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "peak_steps": 14,
+          "part_steps": 0,
+          "left_steps": [
+            0,
+            0,
+            -14,
+            14,
+            0,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

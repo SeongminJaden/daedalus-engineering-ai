@@ -1,0 +1,4923 @@
+{
+  "arc_cap_m": 0.0005,
+  "caps": {
+    "mass_kg": 1.2,
+    "requested_torque_nm": 3.7,
+    "stress_pa": 92000.0
+  },
+  "design": {
+    "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+    "drive": "cubemars_ak70_10_kv100",
+    "inertia_kg_m2": 0.007534787999999999,
+    "mass_kg": 0.8591544384615386
+  },
+  "episodes": {
+    "high_preload/0.002/0.336": {
+      "max_sampled_arc_m": 0.00040278111164281034,
+      "observed_ticks": 192,
+      "passed": true,
+      "phase_status": {
+        "first_index": "passed",
+        "return": "passed",
+        "second_index": "passed"
+      },
+      "six_second_rms_nm": [
+        0.004829712859688704,
+        3.225782269383647,
+        1.3820454132913411,
+        0.01875569517222281,
+        0.32312213326325406,
+        9.7801501242474e-07
+      ],
+      "source_sha256": "46b66db5dc11db26d5300d4c5d985bca2c89709987bfee363e4e5fc460ffd96b",
+      "trace_sha256": [
+        "52c0b8a74b600d5aabce235385eae1a733048727b62ad6fadddaa5314590ea45",
+        "cb211f20ddda8c7701db5d2719eb3f29f6c61ce33f91599823ea4082116bec70",
+        "92ad9201b15a3b02caab6f1f7f691ba7add52f92915739a885205172a07184e3",
+        "0876794c303e1bc6e18dd8ee0250f698c0cdc427a0fa4bf32ee76da2343a00d0",
+        "f1f456a4adfaab19633e03b53dfb91acaedd89eb7a53347df9e7978dfc22c104",
+        "978a11bd44db054fc0363051af150f7a275143d4d1c5dd13ca264c70b2c7e7a5",
+        "9dc3216157a8cf53eb6cdff4e1d1c43a80c62e4b627282c4da11bf047cc15704",
+        "0bcb47c81e7cfb29a40ba0732fbcf27268a266b91e17acc725f5903ff51d3bcc",
+        "c1dbd7b758b263578736972e7a07f7e6545dcd0a88b27367da94a3a7437b5d4a"
+      ]
+    },
+    "high_preload/0.002/0.338": {
+      "max_sampled_arc_m": 0.00029314053703879695,
+      "observed_ticks": 192,
+      "passed": true,
+      "phase_status": {
+        "first_index": "passed",
+        "return": "passed",
+        "second_index": "passed"
+      },
+      "six_second_rms_nm": [
+        0.004827596492015922,
+        3.2240973344175043,
+        1.381265055298879,
+        0.01871794443532559,
+        0.3234433071232414,
+        9.744728688445422e-07
+      ],
+      "source_sha256": "964ffeab70e3756459bdbdd1f9e71df80eba7aa0e40f8b499f0e062179bad016",
+      "trace_sha256": [
+        "7455727009b53dbb96f1ac6a632f095e9c5c0fca545673824b648de4b5ed6e35",
+        "cc229844621c2c8dd4d4ffc67cec4953cb59134390150cbcda7377b5913edb7c",
+        "cff3f9bdead13bce69539c789ccece770b1175bca5f7d8afe93f9aeb12c5034c",
+        "f9520d219a8dd25ac0701f3877f278e87914b8f3bbc6c07ee12a015fd7df9fb6",
+        "5d37cc23b872afb44e4458b8e4baa7f7afd027a8eb17a59ce08d2cace3941e22",
+        "752da6d3fc9ba716d314e293fb2611471666d62a6fe8f548d4007ce54cf31376",
+        "7f2eff9d76fe2af9464e921f10cbb8fc1188c0a776c5db7539de054964fd11a1",
+        "49c6c1e9da7631cd42f45b599c41ab9d202832761abc52525e34dd0f5b28c53f",
+        "d31f98f71b67cbaac112be40502ce35468a1f314798e577fd41d39a7152ae25a"
+      ]
+    },
+    "high_preload/0.005/0.335": {
+      "max_sampled_arc_m": 0.00045779178615220544,
+      "observed_ticks": 192,
+      "passed": true,
+      "phase_status": {
+        "first_index": "passed",
+        "return": "passed",
+        "second_index": "passed"
+      },
+      "six_second_rms_nm": [
+        0.0048307844784175515,
+        3.226627078227944,
+        1.3824397347517117,
+        0.018774673713555116,
+        0.32296175029587787,
+        9.797697425408175e-07
+      ],
+      "source_sha256": "b21eb55896eacc8b887ddb98a0181d59887d26d91f4eb99b79e841e2998ff26c",
+      "trace_sha256": [
+        "5cbbdd645662d091cf57ae2682b5af71b1dfffd22cc7e8b0c67e759e33e72999",
+        "1dcab209986de0ae1f0b7017323c5e7f6872ba1ade5ab7e18a8243919fa5d287",
+        "96d14d420011a83f8a17143a75563791e78abb16cd52aae22a0f703695e59e7c",
+        "4a4cbd24e5ba95c541783cf93f218e054a41d292bd1488f280185a7192f66a0e",
+        "bd8c9da16d21bf910d66308be800db9fd9579fdf1a7c80903de7f76f1fe6b02a",
+        "0f1163d9884c3f6d0ca725e736c85fd687205404be8cb7b0e25527aceedb5129",
+        "63e35e279533fed0977bcb6738f3f7f1f466fb8fc239e70ce8fd811fef793940",
+        "353ad6272dd547d36229444134a3e8340e03418896dee7f48260922ed08d4cc4",
+        "9adbaf581e377e52a133e3fb16a451722e0cda75b6537fad53beca6447f6e5ac"
+      ]
+    },
+    "high_preload/0.005/0.340": {
+      "max_sampled_arc_m": 0.0002072041475501375,
+      "observed_ticks": 192,
+      "passed": true,
+      "phase_status": {
+        "first_index": "passed",
+        "return": "passed",
+        "second_index": "passed"
+      },
+      "six_second_rms_nm": [
+        0.004825515416879724,
+        3.222418597746874,
+        1.3804956548415712,
+        0.018680465882205188,
+        0.323764979284474,
+        9.708878440241534e-07
+      ],
+      "source_sha256": "b21eb55896eacc8b887ddb98a0181d59887d26d91f4eb99b79e841e2998ff26c",
+      "trace_sha256": [
+        "4a14cfadd4a7a4bfae0ae7296a17aa3e914a88b221a5ed8cbeab3dcf2313fca2",
+        "f8e856aa0fec6d92f4e901fb3165544e59a1af796fb077857c6ea1eb7ed6eeb9",
+        "94147b14a1fe0c8f30bf13141d7dd66e98e86d295508fca91f1b3b3bbcc169a8",
+        "adf2cb1e1617f2b1a933e8c0c174b07f0194c1c06401cdfff821423e7a9ed4dc",
+        "61b178bf1b0df27d791f04ce9e08affed98b7990fef483ae95f60efb402d0d57",
+        "33173901c377b71f4f71ca1ad469717523b713603e6c251acf0852b2c4ff25ba",
+        "ec65b4792fb9f41914b21a9dd71debfdcad0620073174199cee2c23882c5e74f",
+        "1e47c55557f3c35a650d95d173fb7c5751da0ad1a39c8dbb2f0ebdc06f531909",
+        "481201d580c6c28fecfdc99f852ce962cba299e2697267671dc1086243a6594e"
+      ]
+    },
+    "low_preload/0.002/0.304": {
+      "max_sampled_arc_m": 0.000395980718266493,
+      "observed_ticks": 192,
+      "passed": true,
+      "phase_status": {
+        "first_index": "passed",
+        "return": "passed",
+        "second_index": "passed"
+      },
+      "six_second_rms_nm": [
+        0.004829540023449964,
+        3.2577915565417586,
+        1.3820096924055627,
+        0.01875392336513297,
+        0.3231376752398211,
+        9.777206006872766e-07
+      ],
+      "source_sha256": "85c7d5b9f33162b433fd6a3868ab4a59becf25056cdc4f180f4e8157b6d06a04",
+      "trace_sha256": [
+        "94521a475c9b23dfa348fbb78052eb7d538e30ca59895151630b3e0c51e036f4",
+        "4922be098716e5d087a2a74e513e58b8cd173d6d4e1ffbffd67a937104aa7a21",
+        "e22bba930f34b8b0638c02a53110cbe26a8032a16b96e2efc5412cbb457d6266",
+        "66378a645aa2b8ef4303880aecd41890349a477256a89d2195b8d0363ead9123",
+        "5b0fbe6d2280522f657a3b61c271591a16804a44a5ecd9ede67e8be7ff5ad711",
+        "aa74fb5898535a6702b0b4c666802c1e3b13c566f7cf067b9138562380ccc387",
+        "e90c5cda2c7b70119b57d38de59344b1a9c9326b64db11215f1810cea2e3b3be",
+        "c09374628c455aa255af0af173d2ccba60d7afbd79710d202d32b065bca05082",
+        "987edcff507a82f4ccc772b270b7827e27bbe0c8ccfedc898ab39420f0865739"
+      ]
+    },
+    "low_preload/0.002/0.306": {
+      "max_sampled_arc_m": 0.00029160021756473726,
+      "observed_ticks": 192,
+      "passed": true,
+      "phase_status": {
+        "first_index": "passed",
+        "return": "passed",
+        "second_index": "passed"
+      },
+      "six_second_rms_nm": [
+        0.004827520024411834,
+        3.2560921678528287,
+        1.3812650423703825,
+        0.018717885032134386,
+        0.3234443640150548,
+        9.743315934312593e-07
+      ],
+      "source_sha256": "1935dbfc18e606db3c666c9a6b802699879e7f2b87121301d017070cf825857a",
+      "trace_sha256": [
+        "572b048bcb2f2f6c1b11a339e27e83ed9d0cb9125c1dad865a66904a3e82e89f",
+        "770cb4c7fe3adea62cff9de6de590abbbf6c852e0972d21d6371fe8cb4a66806",
+        "c9cfe319be7c36a7cb56b7648d8735bdeba728fbb0ca136c09a1903656c4c411",
+        "bd423c0961830699e86f6408f272549133e637fcadbd73cd69add86435610f6e",
+        "94c369a943b6e6444e3669384f2423097acbb5fa867eb7e049d8ac896f155142",
+        "bbb9ad60460bd83d625e23c94e0eae5429d4339924e19a79cfcdda680f95fd45",
+        "d613e6146e578bf6cb08abdcb5f6cc4aa56a4c753bd04dba779e5c836926c7e0",
+        "1745c85ab08999d5d31f91586a13642bdf3add965c0e51c6467f817ba560e247",
+        "acad8b9b341486d2a954503e155b3978717f7d38feb1bb302806e89f82c57742"
+      ]
+    },
+    "low_preload/0.005/0.300": {
+      "max_sampled_arc_m": 0.0005633068462171139,
+      "observed_ticks": 48,
+      "passed": false,
+      "phase_status": {
+        "first_index": "failed",
+        "return": "blocked_predecessor",
+        "second_index": "blocked_predecessor"
+      },
+      "six_second_rms_nm": null,
+      "source_sha256": "13d8e5707a7089938416f43de89cd788f0ef5662287259711b081e87938e3793",
+      "trace_sha256": [
+        "f6c2d4045e23d4c0b5725bc35b5db5b89a446ffcbf9504baaec5fac48de7e0c4",
+        "45d208a1ea74a6b1ac53c0f81c48f714c4af2c47cbd804d2f5975708356cd951",
+        "8dcb1170c737e1c69d21535a72cf53a7a843aab91c05a118b54187e3ac8073c3"
+      ]
+    },
+    "low_preload/0.005/0.305": {
+      "max_sampled_arc_m": 0.0003437321836655822,
+      "observed_ticks": 192,
+      "passed": true,
+      "phase_status": {
+        "first_index": "passed",
+        "return": "passed",
+        "second_index": "passed"
+      },
+      "six_second_rms_nm": [
+        0.004828526022140808,
+        3.2569411480662303,
+        1.381636130751778,
+        0.018735873784611303,
+        0.3232909539146022,
+        9.76031080780242e-07
+      ],
+      "source_sha256": "13d8e5707a7089938416f43de89cd788f0ef5662287259711b081e87938e3793",
+      "trace_sha256": [
+        "066a7ef8ab92b48c653a7bccfd2eabdf82f4317de761b4881de6b5f795a22e1c",
+        "ec19b631c5c7d288e09d3a848325adf9376c379869f838777d7ff76ea2acfd11",
+        "88f2e2afcd857078016ce519717b7ab3b3db8d516c83c728f9b2ff3d74deb06a",
+        "37d48bcb85bb4730fd8080eefb46daba63dcfc8d632bd2f6769209d20a4dfa4b",
+        "5384ad2e08fe3842341fcce34593e7bf697244063a4566604cb1cbff41697b47",
+        "7e4439ce6e8d6eb1cb1fbadccfec48fdde15ebdb4336ad03b7dc5faac0631906",
+        "08f93f788cab286baec44f035a61a1891e3ad806292845cd9556964b946b481d",
+        "aa69c8285f81b7261fae454eb48b5b8a0c0ed95d20d3a3b30ce7af89cef9fdaa",
+        "aca375a7d810d63e11f048ba9c76fafb278bdb714d6f1cd1121ab43c4bb02ac5"
+      ]
+    }
+  },
+  "evaluation_group": "station-index-return-repeat/shared-release",
+  "limits": {
+    "displacement_limit_m": 5e-07,
+    "goal_limit_m": 0.001,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4.0
+  },
+  "nominal_spring": [
+    0.32,
+    0.5
+  ],
+  "pairs": [
+    {
+      "bounds_nm": [
+        "-0.020",
+        "-0.020"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 63,
+          "unloaded": -4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 158,
+          "unloaded": -10
+        }
+      ],
+      "witness_bias_nm": "-0.020"
+    },
+    {
+      "bounds_nm": [
+        "-0.020",
+        "-0.0190"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 63,
+          "unloaded": -4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 158,
+          "unloaded": -10
+        }
+      ],
+      "witness_bias_nm": "-0.0195"
+    },
+    {
+      "bounds_nm": [
+        "-0.0190",
+        "-0.0190"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.338"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 63,
+          "unloaded": -4
+        },
+        {
+          "difference": 169,
+          "estimate_nm": "0.338",
+          "loaded": 159,
+          "unloaded": -10
+        }
+      ],
+      "witness_bias_nm": "-0.0190"
+    },
+    {
+      "bounds_nm": [
+        "-0.0190",
+        "-0.0185"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 63,
+          "unloaded": -4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 159,
+          "unloaded": -9
+        }
+      ],
+      "witness_bias_nm": "-0.01875"
+    },
+    {
+      "bounds_nm": [
+        "-0.0185",
+        "-0.0185"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 64,
+          "unloaded": -4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 159,
+          "unloaded": -9
+        }
+      ],
+      "witness_bias_nm": "-0.0185"
+    },
+    {
+      "bounds_nm": [
+        "-0.0185",
+        "-0.0175"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 64,
+          "unloaded": -4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 159,
+          "unloaded": -9
+        }
+      ],
+      "witness_bias_nm": "-0.0180"
+    },
+    {
+      "bounds_nm": [
+        "-0.0175",
+        "-0.0175"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 64,
+          "unloaded": -4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 159,
+          "unloaded": -9
+        }
+      ],
+      "witness_bias_nm": "-0.0175"
+    },
+    {
+      "bounds_nm": [
+        "-0.0175",
+        "-0.0170"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 64,
+          "unloaded": -3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 159,
+          "unloaded": -9
+        }
+      ],
+      "witness_bias_nm": "-0.01725"
+    },
+    {
+      "bounds_nm": [
+        "-0.0170",
+        "-0.0170"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.338"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 64,
+          "unloaded": -3
+        },
+        {
+          "difference": 169,
+          "estimate_nm": "0.338",
+          "loaded": 160,
+          "unloaded": -9
+        }
+      ],
+      "witness_bias_nm": "-0.0170"
+    },
+    {
+      "bounds_nm": [
+        "-0.0170",
+        "-0.0150"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 64,
+          "unloaded": -3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 160,
+          "unloaded": -8
+        }
+      ],
+      "witness_bias_nm": "-0.0160"
+    },
+    {
+      "bounds_nm": [
+        "-0.0150",
+        "-0.0150"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.338"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 64,
+          "unloaded": -3
+        },
+        {
+          "difference": 169,
+          "estimate_nm": "0.338",
+          "loaded": 161,
+          "unloaded": -8
+        }
+      ],
+      "witness_bias_nm": "-0.0150"
+    },
+    {
+      "bounds_nm": [
+        "-0.0150",
+        "-0.0135"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 64,
+          "unloaded": -3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 161,
+          "unloaded": -7
+        }
+      ],
+      "witness_bias_nm": "-0.01425"
+    },
+    {
+      "bounds_nm": [
+        "-0.0135",
+        "-0.0135"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 65,
+          "unloaded": -3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 161,
+          "unloaded": -7
+        }
+      ],
+      "witness_bias_nm": "-0.0135"
+    },
+    {
+      "bounds_nm": [
+        "-0.0135",
+        "-0.0130"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 65,
+          "unloaded": -3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 161,
+          "unloaded": -7
+        }
+      ],
+      "witness_bias_nm": "-0.01325"
+    },
+    {
+      "bounds_nm": [
+        "-0.0130",
+        "-0.0130"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.338"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 65,
+          "unloaded": -3
+        },
+        {
+          "difference": 169,
+          "estimate_nm": "0.338",
+          "loaded": 162,
+          "unloaded": -7
+        }
+      ],
+      "witness_bias_nm": "-0.0130"
+    },
+    {
+      "bounds_nm": [
+        "-0.0130",
+        "-0.0125"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 65,
+          "unloaded": -3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 162,
+          "unloaded": -6
+        }
+      ],
+      "witness_bias_nm": "-0.01275"
+    },
+    {
+      "bounds_nm": [
+        "-0.0125",
+        "-0.0125"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 65,
+          "unloaded": -3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 162,
+          "unloaded": -6
+        }
+      ],
+      "witness_bias_nm": "-0.0125"
+    },
+    {
+      "bounds_nm": [
+        "-0.0125",
+        "-0.0110"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 65,
+          "unloaded": -2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 162,
+          "unloaded": -6
+        }
+      ],
+      "witness_bias_nm": "-0.01175"
+    },
+    {
+      "bounds_nm": [
+        "-0.0110",
+        "-0.0110"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.338"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 65,
+          "unloaded": -2
+        },
+        {
+          "difference": 169,
+          "estimate_nm": "0.338",
+          "loaded": 163,
+          "unloaded": -6
+        }
+      ],
+      "witness_bias_nm": "-0.0110"
+    },
+    {
+      "bounds_nm": [
+        "-0.0110",
+        "-0.0090"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 65,
+          "unloaded": -2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 163,
+          "unloaded": -5
+        }
+      ],
+      "witness_bias_nm": "-0.0100"
+    },
+    {
+      "bounds_nm": [
+        "-0.0090",
+        "-0.0090"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.338"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 65,
+          "unloaded": -2
+        },
+        {
+          "difference": 169,
+          "estimate_nm": "0.338",
+          "loaded": 164,
+          "unloaded": -5
+        }
+      ],
+      "witness_bias_nm": "-0.0090"
+    },
+    {
+      "bounds_nm": [
+        "-0.0090",
+        "-0.0085"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 65,
+          "unloaded": -2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 164,
+          "unloaded": -4
+        }
+      ],
+      "witness_bias_nm": "-0.00875"
+    },
+    {
+      "bounds_nm": [
+        "-0.0085",
+        "-0.0085"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 66,
+          "unloaded": -2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 164,
+          "unloaded": -4
+        }
+      ],
+      "witness_bias_nm": "-0.0085"
+    },
+    {
+      "bounds_nm": [
+        "-0.0085",
+        "-0.0075"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 66,
+          "unloaded": -2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 164,
+          "unloaded": -4
+        }
+      ],
+      "witness_bias_nm": "-0.0080"
+    },
+    {
+      "bounds_nm": [
+        "-0.0075",
+        "-0.0075"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 66,
+          "unloaded": -2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 164,
+          "unloaded": -4
+        }
+      ],
+      "witness_bias_nm": "-0.0075"
+    },
+    {
+      "bounds_nm": [
+        "-0.0075",
+        "-0.0070"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 66,
+          "unloaded": -1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 164,
+          "unloaded": -4
+        }
+      ],
+      "witness_bias_nm": "-0.00725"
+    },
+    {
+      "bounds_nm": [
+        "-0.0070",
+        "-0.0070"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.338"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 66,
+          "unloaded": -1
+        },
+        {
+          "difference": 169,
+          "estimate_nm": "0.338",
+          "loaded": 165,
+          "unloaded": -4
+        }
+      ],
+      "witness_bias_nm": "-0.0070"
+    },
+    {
+      "bounds_nm": [
+        "-0.0070",
+        "-0.0050"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 66,
+          "unloaded": -1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 165,
+          "unloaded": -3
+        }
+      ],
+      "witness_bias_nm": "-0.0060"
+    },
+    {
+      "bounds_nm": [
+        "-0.0050",
+        "-0.0050"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.338"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 66,
+          "unloaded": -1
+        },
+        {
+          "difference": 169,
+          "estimate_nm": "0.338",
+          "loaded": 166,
+          "unloaded": -3
+        }
+      ],
+      "witness_bias_nm": "-0.0050"
+    },
+    {
+      "bounds_nm": [
+        "-0.0050",
+        "-0.0035"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 66,
+          "unloaded": -1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 166,
+          "unloaded": -2
+        }
+      ],
+      "witness_bias_nm": "-0.00425"
+    },
+    {
+      "bounds_nm": [
+        "-0.0035",
+        "-0.0035"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 67,
+          "unloaded": -1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 166,
+          "unloaded": -2
+        }
+      ],
+      "witness_bias_nm": "-0.0035"
+    },
+    {
+      "bounds_nm": [
+        "-0.0035",
+        "-0.0030"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 67,
+          "unloaded": -1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 166,
+          "unloaded": -2
+        }
+      ],
+      "witness_bias_nm": "-0.00325"
+    },
+    {
+      "bounds_nm": [
+        "-0.0030",
+        "-0.0030"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.338"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 67,
+          "unloaded": -1
+        },
+        {
+          "difference": 169,
+          "estimate_nm": "0.338",
+          "loaded": 167,
+          "unloaded": -2
+        }
+      ],
+      "witness_bias_nm": "-0.0030"
+    },
+    {
+      "bounds_nm": [
+        "-0.0030",
+        "-0.0025"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 67,
+          "unloaded": -1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 167,
+          "unloaded": -1
+        }
+      ],
+      "witness_bias_nm": "-0.00275"
+    },
+    {
+      "bounds_nm": [
+        "-0.0025",
+        "-0.0025"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 67,
+          "unloaded": -1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 167,
+          "unloaded": -1
+        }
+      ],
+      "witness_bias_nm": "-0.0025"
+    },
+    {
+      "bounds_nm": [
+        "-0.0025",
+        "-0.0010"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 67,
+          "unloaded": 0
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 167,
+          "unloaded": -1
+        }
+      ],
+      "witness_bias_nm": "-0.00175"
+    },
+    {
+      "bounds_nm": [
+        "-0.0010",
+        "-0.0010"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.338"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 67,
+          "unloaded": 0
+        },
+        {
+          "difference": 169,
+          "estimate_nm": "0.338",
+          "loaded": 168,
+          "unloaded": -1
+        }
+      ],
+      "witness_bias_nm": "-0.0010"
+    },
+    {
+      "bounds_nm": [
+        "-0.0010",
+        "0.0010"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 67,
+          "unloaded": 0
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 168,
+          "unloaded": 0
+        }
+      ],
+      "witness_bias_nm": "0.0000"
+    },
+    {
+      "bounds_nm": [
+        "0.0010",
+        "0.0010"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 67,
+          "unloaded": 0
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 169,
+          "unloaded": 1
+        }
+      ],
+      "witness_bias_nm": "0.0010"
+    },
+    {
+      "bounds_nm": [
+        "0.0010",
+        "0.0015"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 67,
+          "unloaded": 0
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 169,
+          "unloaded": 1
+        }
+      ],
+      "witness_bias_nm": "0.00125"
+    },
+    {
+      "bounds_nm": [
+        "0.0015",
+        "0.0015"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 68,
+          "unloaded": 0
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 169,
+          "unloaded": 1
+        }
+      ],
+      "witness_bias_nm": "0.0015"
+    },
+    {
+      "bounds_nm": [
+        "0.0015",
+        "0.0025"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 68,
+          "unloaded": 0
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 169,
+          "unloaded": 1
+        }
+      ],
+      "witness_bias_nm": "0.0020"
+    },
+    {
+      "bounds_nm": [
+        "0.0025",
+        "0.0025"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 68,
+          "unloaded": 1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 169,
+          "unloaded": 1
+        }
+      ],
+      "witness_bias_nm": "0.0025"
+    },
+    {
+      "bounds_nm": [
+        "0.0025",
+        "0.0030"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 68,
+          "unloaded": 1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 169,
+          "unloaded": 1
+        }
+      ],
+      "witness_bias_nm": "0.00275"
+    },
+    {
+      "bounds_nm": [
+        "0.0030",
+        "0.0030"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 68,
+          "unloaded": 1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 170,
+          "unloaded": 2
+        }
+      ],
+      "witness_bias_nm": "0.0030"
+    },
+    {
+      "bounds_nm": [
+        "0.0030",
+        "0.0050"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 68,
+          "unloaded": 1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 170,
+          "unloaded": 2
+        }
+      ],
+      "witness_bias_nm": "0.0040"
+    },
+    {
+      "bounds_nm": [
+        "0.0050",
+        "0.0050"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 68,
+          "unloaded": 1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 171,
+          "unloaded": 3
+        }
+      ],
+      "witness_bias_nm": "0.0050"
+    },
+    {
+      "bounds_nm": [
+        "0.0050",
+        "0.0065"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 68,
+          "unloaded": 1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 171,
+          "unloaded": 3
+        }
+      ],
+      "witness_bias_nm": "0.00575"
+    },
+    {
+      "bounds_nm": [
+        "0.0065",
+        "0.0065"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 69,
+          "unloaded": 1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 171,
+          "unloaded": 3
+        }
+      ],
+      "witness_bias_nm": "0.0065"
+    },
+    {
+      "bounds_nm": [
+        "0.0065",
+        "0.0070"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 69,
+          "unloaded": 1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 171,
+          "unloaded": 3
+        }
+      ],
+      "witness_bias_nm": "0.00675"
+    },
+    {
+      "bounds_nm": [
+        "0.0070",
+        "0.0070"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 69,
+          "unloaded": 1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 172,
+          "unloaded": 4
+        }
+      ],
+      "witness_bias_nm": "0.0070"
+    },
+    {
+      "bounds_nm": [
+        "0.0070",
+        "0.0075"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 69,
+          "unloaded": 1
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 172,
+          "unloaded": 4
+        }
+      ],
+      "witness_bias_nm": "0.00725"
+    },
+    {
+      "bounds_nm": [
+        "0.0075",
+        "0.0075"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 69,
+          "unloaded": 2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 172,
+          "unloaded": 4
+        }
+      ],
+      "witness_bias_nm": "0.0075"
+    },
+    {
+      "bounds_nm": [
+        "0.0075",
+        "0.0090"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 69,
+          "unloaded": 2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 172,
+          "unloaded": 4
+        }
+      ],
+      "witness_bias_nm": "0.00825"
+    },
+    {
+      "bounds_nm": [
+        "0.0090",
+        "0.0090"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 69,
+          "unloaded": 2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 173,
+          "unloaded": 5
+        }
+      ],
+      "witness_bias_nm": "0.0090"
+    },
+    {
+      "bounds_nm": [
+        "0.0090",
+        "0.0110"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 69,
+          "unloaded": 2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 173,
+          "unloaded": 5
+        }
+      ],
+      "witness_bias_nm": "0.0100"
+    },
+    {
+      "bounds_nm": [
+        "0.0110",
+        "0.0110"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 69,
+          "unloaded": 2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 174,
+          "unloaded": 6
+        }
+      ],
+      "witness_bias_nm": "0.0110"
+    },
+    {
+      "bounds_nm": [
+        "0.0110",
+        "0.0115"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 69,
+          "unloaded": 2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 174,
+          "unloaded": 6
+        }
+      ],
+      "witness_bias_nm": "0.01125"
+    },
+    {
+      "bounds_nm": [
+        "0.0115",
+        "0.0115"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 70,
+          "unloaded": 2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 174,
+          "unloaded": 6
+        }
+      ],
+      "witness_bias_nm": "0.0115"
+    },
+    {
+      "bounds_nm": [
+        "0.0115",
+        "0.0125"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 70,
+          "unloaded": 2
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 174,
+          "unloaded": 6
+        }
+      ],
+      "witness_bias_nm": "0.0120"
+    },
+    {
+      "bounds_nm": [
+        "0.0125",
+        "0.0125"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 70,
+          "unloaded": 3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 174,
+          "unloaded": 6
+        }
+      ],
+      "witness_bias_nm": "0.0125"
+    },
+    {
+      "bounds_nm": [
+        "0.0125",
+        "0.0130"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 70,
+          "unloaded": 3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 174,
+          "unloaded": 6
+        }
+      ],
+      "witness_bias_nm": "0.01275"
+    },
+    {
+      "bounds_nm": [
+        "0.0130",
+        "0.0130"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 70,
+          "unloaded": 3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 175,
+          "unloaded": 7
+        }
+      ],
+      "witness_bias_nm": "0.0130"
+    },
+    {
+      "bounds_nm": [
+        "0.0130",
+        "0.0150"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 70,
+          "unloaded": 3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 175,
+          "unloaded": 7
+        }
+      ],
+      "witness_bias_nm": "0.0140"
+    },
+    {
+      "bounds_nm": [
+        "0.0150",
+        "0.0150"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 70,
+          "unloaded": 3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 176,
+          "unloaded": 8
+        }
+      ],
+      "witness_bias_nm": "0.0150"
+    },
+    {
+      "bounds_nm": [
+        "0.0150",
+        "0.0165"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 70,
+          "unloaded": 3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 176,
+          "unloaded": 8
+        }
+      ],
+      "witness_bias_nm": "0.01575"
+    },
+    {
+      "bounds_nm": [
+        "0.0165",
+        "0.0165"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 71,
+          "unloaded": 3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 176,
+          "unloaded": 8
+        }
+      ],
+      "witness_bias_nm": "0.0165"
+    },
+    {
+      "bounds_nm": [
+        "0.0165",
+        "0.0170"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 71,
+          "unloaded": 3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 176,
+          "unloaded": 8
+        }
+      ],
+      "witness_bias_nm": "0.01675"
+    },
+    {
+      "bounds_nm": [
+        "0.0170",
+        "0.0170"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 71,
+          "unloaded": 3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 177,
+          "unloaded": 9
+        }
+      ],
+      "witness_bias_nm": "0.0170"
+    },
+    {
+      "bounds_nm": [
+        "0.0170",
+        "0.0175"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.340",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 68,
+          "estimate_nm": "0.340",
+          "loaded": 71,
+          "unloaded": 3
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 177,
+          "unloaded": 9
+        }
+      ],
+      "witness_bias_nm": "0.01725"
+    },
+    {
+      "bounds_nm": [
+        "0.0175",
+        "0.0175"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 71,
+          "unloaded": 4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 177,
+          "unloaded": 9
+        }
+      ],
+      "witness_bias_nm": "0.0175"
+    },
+    {
+      "bounds_nm": [
+        "0.0175",
+        "0.0190"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 71,
+          "unloaded": 4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 177,
+          "unloaded": 9
+        }
+      ],
+      "witness_bias_nm": "0.01825"
+    },
+    {
+      "bounds_nm": [
+        "0.0190",
+        "0.0190"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 71,
+          "unloaded": 4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 178,
+          "unloaded": 10
+        }
+      ],
+      "witness_bias_nm": "0.0190"
+    },
+    {
+      "bounds_nm": [
+        "0.0190",
+        "0.020"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 71,
+          "unloaded": 4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 178,
+          "unloaded": 10
+        }
+      ],
+      "witness_bias_nm": "0.0195"
+    },
+    {
+      "bounds_nm": [
+        "0.020",
+        "0.020"
+      ],
+      "build": "high_preload",
+      "episode_ids": [
+        "high_preload/0.005/0.335",
+        "high_preload/0.002/0.336"
+      ],
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 67,
+          "estimate_nm": "0.335",
+          "loaded": 71,
+          "unloaded": 4
+        },
+        {
+          "difference": 168,
+          "estimate_nm": "0.336",
+          "loaded": 178,
+          "unloaded": 10
+        }
+      ],
+      "witness_bias_nm": "0.020"
+    },
+    {
+      "bounds_nm": [
+        "-0.020",
+        "-0.020"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 57,
+          "unloaded": -4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 142,
+          "unloaded": -10
+        }
+      ],
+      "witness_bias_nm": "-0.020"
+    },
+    {
+      "bounds_nm": [
+        "-0.020",
+        "-0.0190"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 57,
+          "unloaded": -4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 142,
+          "unloaded": -10
+        }
+      ],
+      "witness_bias_nm": "-0.0195"
+    },
+    {
+      "bounds_nm": [
+        "-0.0190",
+        "-0.0190"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.306"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 57,
+          "unloaded": -4
+        },
+        {
+          "difference": 153,
+          "estimate_nm": "0.306",
+          "loaded": 143,
+          "unloaded": -10
+        }
+      ],
+      "witness_bias_nm": "-0.0190"
+    },
+    {
+      "bounds_nm": [
+        "-0.0190",
+        "-0.0175"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 57,
+          "unloaded": -4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 143,
+          "unloaded": -9
+        }
+      ],
+      "witness_bias_nm": "-0.01825"
+    },
+    {
+      "bounds_nm": [
+        "-0.0175",
+        "-0.0175"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 57,
+          "unloaded": -4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 143,
+          "unloaded": -9
+        }
+      ],
+      "witness_bias_nm": "-0.0175"
+    },
+    {
+      "bounds_nm": [
+        "-0.0175",
+        "-0.0170"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 57,
+          "unloaded": -3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 143,
+          "unloaded": -9
+        }
+      ],
+      "witness_bias_nm": "-0.01725"
+    },
+    {
+      "bounds_nm": [
+        "-0.0170",
+        "-0.0170"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.306"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 57,
+          "unloaded": -3
+        },
+        {
+          "difference": 153,
+          "estimate_nm": "0.306",
+          "loaded": 144,
+          "unloaded": -9
+        }
+      ],
+      "witness_bias_nm": "-0.0170"
+    },
+    {
+      "bounds_nm": [
+        "-0.0170",
+        "-0.0165"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 57,
+          "unloaded": -3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 144,
+          "unloaded": -8
+        }
+      ],
+      "witness_bias_nm": "-0.01675"
+    },
+    {
+      "bounds_nm": [
+        "-0.0165",
+        "-0.0165"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 58,
+          "unloaded": -3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 144,
+          "unloaded": -8
+        }
+      ],
+      "witness_bias_nm": "-0.0165"
+    },
+    {
+      "bounds_nm": [
+        "-0.0165",
+        "-0.0150"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 58,
+          "unloaded": -3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 144,
+          "unloaded": -8
+        }
+      ],
+      "witness_bias_nm": "-0.01575"
+    },
+    {
+      "bounds_nm": [
+        "-0.0150",
+        "-0.0150"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.306"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 58,
+          "unloaded": -3
+        },
+        {
+          "difference": 153,
+          "estimate_nm": "0.306",
+          "loaded": 145,
+          "unloaded": -8
+        }
+      ],
+      "witness_bias_nm": "-0.0150"
+    },
+    {
+      "bounds_nm": [
+        "-0.0150",
+        "-0.0130"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 58,
+          "unloaded": -3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 145,
+          "unloaded": -7
+        }
+      ],
+      "witness_bias_nm": "-0.0140"
+    },
+    {
+      "bounds_nm": [
+        "-0.0130",
+        "-0.0130"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.306"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 58,
+          "unloaded": -3
+        },
+        {
+          "difference": 153,
+          "estimate_nm": "0.306",
+          "loaded": 146,
+          "unloaded": -7
+        }
+      ],
+      "witness_bias_nm": "-0.0130"
+    },
+    {
+      "bounds_nm": [
+        "-0.0130",
+        "-0.0125"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 58,
+          "unloaded": -3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 146,
+          "unloaded": -6
+        }
+      ],
+      "witness_bias_nm": "-0.01275"
+    },
+    {
+      "bounds_nm": [
+        "-0.0125",
+        "-0.0125"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 58,
+          "unloaded": -3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 146,
+          "unloaded": -6
+        }
+      ],
+      "witness_bias_nm": "-0.0125"
+    },
+    {
+      "bounds_nm": [
+        "-0.0125",
+        "-0.0115"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 58,
+          "unloaded": -2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 146,
+          "unloaded": -6
+        }
+      ],
+      "witness_bias_nm": "-0.0120"
+    },
+    {
+      "bounds_nm": [
+        "-0.0115",
+        "-0.0115"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 59,
+          "unloaded": -2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 146,
+          "unloaded": -6
+        }
+      ],
+      "witness_bias_nm": "-0.0115"
+    },
+    {
+      "bounds_nm": [
+        "-0.0115",
+        "-0.0110"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 59,
+          "unloaded": -2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 146,
+          "unloaded": -6
+        }
+      ],
+      "witness_bias_nm": "-0.01125"
+    },
+    {
+      "bounds_nm": [
+        "-0.0110",
+        "-0.0110"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.306"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 59,
+          "unloaded": -2
+        },
+        {
+          "difference": 153,
+          "estimate_nm": "0.306",
+          "loaded": 147,
+          "unloaded": -6
+        }
+      ],
+      "witness_bias_nm": "-0.0110"
+    },
+    {
+      "bounds_nm": [
+        "-0.0110",
+        "-0.0090"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 59,
+          "unloaded": -2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 147,
+          "unloaded": -5
+        }
+      ],
+      "witness_bias_nm": "-0.0100"
+    },
+    {
+      "bounds_nm": [
+        "-0.0090",
+        "-0.0090"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.306"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 59,
+          "unloaded": -2
+        },
+        {
+          "difference": 153,
+          "estimate_nm": "0.306",
+          "loaded": 148,
+          "unloaded": -5
+        }
+      ],
+      "witness_bias_nm": "-0.0090"
+    },
+    {
+      "bounds_nm": [
+        "-0.0090",
+        "-0.0075"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 59,
+          "unloaded": -2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 148,
+          "unloaded": -4
+        }
+      ],
+      "witness_bias_nm": "-0.00825"
+    },
+    {
+      "bounds_nm": [
+        "-0.0075",
+        "-0.0075"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 59,
+          "unloaded": -2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 148,
+          "unloaded": -4
+        }
+      ],
+      "witness_bias_nm": "-0.0075"
+    },
+    {
+      "bounds_nm": [
+        "-0.0075",
+        "-0.0070"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 59,
+          "unloaded": -1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 148,
+          "unloaded": -4
+        }
+      ],
+      "witness_bias_nm": "-0.00725"
+    },
+    {
+      "bounds_nm": [
+        "-0.0070",
+        "-0.0070"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.306"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 59,
+          "unloaded": -1
+        },
+        {
+          "difference": 153,
+          "estimate_nm": "0.306",
+          "loaded": 149,
+          "unloaded": -4
+        }
+      ],
+      "witness_bias_nm": "-0.0070"
+    },
+    {
+      "bounds_nm": [
+        "-0.0070",
+        "-0.0065"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 59,
+          "unloaded": -1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 149,
+          "unloaded": -3
+        }
+      ],
+      "witness_bias_nm": "-0.00675"
+    },
+    {
+      "bounds_nm": [
+        "-0.0065",
+        "-0.0065"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 60,
+          "unloaded": -1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 149,
+          "unloaded": -3
+        }
+      ],
+      "witness_bias_nm": "-0.0065"
+    },
+    {
+      "bounds_nm": [
+        "-0.0065",
+        "-0.0050"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 60,
+          "unloaded": -1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 149,
+          "unloaded": -3
+        }
+      ],
+      "witness_bias_nm": "-0.00575"
+    },
+    {
+      "bounds_nm": [
+        "-0.0050",
+        "-0.0050"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.306"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 60,
+          "unloaded": -1
+        },
+        {
+          "difference": 153,
+          "estimate_nm": "0.306",
+          "loaded": 150,
+          "unloaded": -3
+        }
+      ],
+      "witness_bias_nm": "-0.0050"
+    },
+    {
+      "bounds_nm": [
+        "-0.0050",
+        "-0.0030"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 60,
+          "unloaded": -1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 150,
+          "unloaded": -2
+        }
+      ],
+      "witness_bias_nm": "-0.0040"
+    },
+    {
+      "bounds_nm": [
+        "-0.0030",
+        "-0.0030"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.306"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 60,
+          "unloaded": -1
+        },
+        {
+          "difference": 153,
+          "estimate_nm": "0.306",
+          "loaded": 151,
+          "unloaded": -2
+        }
+      ],
+      "witness_bias_nm": "-0.0030"
+    },
+    {
+      "bounds_nm": [
+        "-0.0030",
+        "-0.0025"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 60,
+          "unloaded": -1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 151,
+          "unloaded": -1
+        }
+      ],
+      "witness_bias_nm": "-0.00275"
+    },
+    {
+      "bounds_nm": [
+        "-0.0025",
+        "-0.0025"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 60,
+          "unloaded": -1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 151,
+          "unloaded": -1
+        }
+      ],
+      "witness_bias_nm": "-0.0025"
+    },
+    {
+      "bounds_nm": [
+        "-0.0025",
+        "-0.0015"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 60,
+          "unloaded": 0
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 151,
+          "unloaded": -1
+        }
+      ],
+      "witness_bias_nm": "-0.0020"
+    },
+    {
+      "bounds_nm": [
+        "-0.0015",
+        "-0.0015"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 61,
+          "unloaded": 0
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 151,
+          "unloaded": -1
+        }
+      ],
+      "witness_bias_nm": "-0.0015"
+    },
+    {
+      "bounds_nm": [
+        "-0.0015",
+        "-0.0010"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 61,
+          "unloaded": 0
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 151,
+          "unloaded": -1
+        }
+      ],
+      "witness_bias_nm": "-0.00125"
+    },
+    {
+      "bounds_nm": [
+        "-0.0010",
+        "-0.0010"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.306"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 61,
+          "unloaded": 0
+        },
+        {
+          "difference": 153,
+          "estimate_nm": "0.306",
+          "loaded": 152,
+          "unloaded": -1
+        }
+      ],
+      "witness_bias_nm": "-0.0010"
+    },
+    {
+      "bounds_nm": [
+        "-0.0010",
+        "0.0010"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 61,
+          "unloaded": 0
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 152,
+          "unloaded": 0
+        }
+      ],
+      "witness_bias_nm": "0.0000"
+    },
+    {
+      "bounds_nm": [
+        "0.0010",
+        "0.0010"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 61,
+          "unloaded": 0
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 153,
+          "unloaded": 1
+        }
+      ],
+      "witness_bias_nm": "0.0010"
+    },
+    {
+      "bounds_nm": [
+        "0.0010",
+        "0.0025"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 61,
+          "unloaded": 0
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 153,
+          "unloaded": 1
+        }
+      ],
+      "witness_bias_nm": "0.00175"
+    },
+    {
+      "bounds_nm": [
+        "0.0025",
+        "0.0025"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 61,
+          "unloaded": 1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 153,
+          "unloaded": 1
+        }
+      ],
+      "witness_bias_nm": "0.0025"
+    },
+    {
+      "bounds_nm": [
+        "0.0025",
+        "0.0030"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 61,
+          "unloaded": 1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 153,
+          "unloaded": 1
+        }
+      ],
+      "witness_bias_nm": "0.00275"
+    },
+    {
+      "bounds_nm": [
+        "0.0030",
+        "0.0030"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 61,
+          "unloaded": 1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 154,
+          "unloaded": 2
+        }
+      ],
+      "witness_bias_nm": "0.0030"
+    },
+    {
+      "bounds_nm": [
+        "0.0030",
+        "0.0035"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 61,
+          "unloaded": 1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 154,
+          "unloaded": 2
+        }
+      ],
+      "witness_bias_nm": "0.00325"
+    },
+    {
+      "bounds_nm": [
+        "0.0035",
+        "0.0035"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 62,
+          "unloaded": 1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 154,
+          "unloaded": 2
+        }
+      ],
+      "witness_bias_nm": "0.0035"
+    },
+    {
+      "bounds_nm": [
+        "0.0035",
+        "0.0050"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 62,
+          "unloaded": 1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 154,
+          "unloaded": 2
+        }
+      ],
+      "witness_bias_nm": "0.00425"
+    },
+    {
+      "bounds_nm": [
+        "0.0050",
+        "0.0050"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 62,
+          "unloaded": 1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 155,
+          "unloaded": 3
+        }
+      ],
+      "witness_bias_nm": "0.0050"
+    },
+    {
+      "bounds_nm": [
+        "0.0050",
+        "0.0070"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 62,
+          "unloaded": 1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 155,
+          "unloaded": 3
+        }
+      ],
+      "witness_bias_nm": "0.0060"
+    },
+    {
+      "bounds_nm": [
+        "0.0070",
+        "0.0070"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 62,
+          "unloaded": 1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 156,
+          "unloaded": 4
+        }
+      ],
+      "witness_bias_nm": "0.0070"
+    },
+    {
+      "bounds_nm": [
+        "0.0070",
+        "0.0075"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 62,
+          "unloaded": 1
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 156,
+          "unloaded": 4
+        }
+      ],
+      "witness_bias_nm": "0.00725"
+    },
+    {
+      "bounds_nm": [
+        "0.0075",
+        "0.0075"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 62,
+          "unloaded": 2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 156,
+          "unloaded": 4
+        }
+      ],
+      "witness_bias_nm": "0.0075"
+    },
+    {
+      "bounds_nm": [
+        "0.0075",
+        "0.0085"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 62,
+          "unloaded": 2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 156,
+          "unloaded": 4
+        }
+      ],
+      "witness_bias_nm": "0.0080"
+    },
+    {
+      "bounds_nm": [
+        "0.0085",
+        "0.0085"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 63,
+          "unloaded": 2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 156,
+          "unloaded": 4
+        }
+      ],
+      "witness_bias_nm": "0.0085"
+    },
+    {
+      "bounds_nm": [
+        "0.0085",
+        "0.0090"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 63,
+          "unloaded": 2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 156,
+          "unloaded": 4
+        }
+      ],
+      "witness_bias_nm": "0.00875"
+    },
+    {
+      "bounds_nm": [
+        "0.0090",
+        "0.0090"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 63,
+          "unloaded": 2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 157,
+          "unloaded": 5
+        }
+      ],
+      "witness_bias_nm": "0.0090"
+    },
+    {
+      "bounds_nm": [
+        "0.0090",
+        "0.0110"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 63,
+          "unloaded": 2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 157,
+          "unloaded": 5
+        }
+      ],
+      "witness_bias_nm": "0.0100"
+    },
+    {
+      "bounds_nm": [
+        "0.0110",
+        "0.0110"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 63,
+          "unloaded": 2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 158,
+          "unloaded": 6
+        }
+      ],
+      "witness_bias_nm": "0.0110"
+    },
+    {
+      "bounds_nm": [
+        "0.0110",
+        "0.0125"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 63,
+          "unloaded": 2
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 158,
+          "unloaded": 6
+        }
+      ],
+      "witness_bias_nm": "0.01175"
+    },
+    {
+      "bounds_nm": [
+        "0.0125",
+        "0.0125"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 63,
+          "unloaded": 3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 158,
+          "unloaded": 6
+        }
+      ],
+      "witness_bias_nm": "0.0125"
+    },
+    {
+      "bounds_nm": [
+        "0.0125",
+        "0.0130"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 63,
+          "unloaded": 3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 158,
+          "unloaded": 6
+        }
+      ],
+      "witness_bias_nm": "0.01275"
+    },
+    {
+      "bounds_nm": [
+        "0.0130",
+        "0.0130"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 63,
+          "unloaded": 3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 159,
+          "unloaded": 7
+        }
+      ],
+      "witness_bias_nm": "0.0130"
+    },
+    {
+      "bounds_nm": [
+        "0.0130",
+        "0.0135"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 63,
+          "unloaded": 3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 159,
+          "unloaded": 7
+        }
+      ],
+      "witness_bias_nm": "0.01325"
+    },
+    {
+      "bounds_nm": [
+        "0.0135",
+        "0.0135"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 64,
+          "unloaded": 3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 159,
+          "unloaded": 7
+        }
+      ],
+      "witness_bias_nm": "0.0135"
+    },
+    {
+      "bounds_nm": [
+        "0.0135",
+        "0.0150"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 64,
+          "unloaded": 3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 159,
+          "unloaded": 7
+        }
+      ],
+      "witness_bias_nm": "0.01425"
+    },
+    {
+      "bounds_nm": [
+        "0.0150",
+        "0.0150"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 64,
+          "unloaded": 3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 160,
+          "unloaded": 8
+        }
+      ],
+      "witness_bias_nm": "0.0150"
+    },
+    {
+      "bounds_nm": [
+        "0.0150",
+        "0.0170"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 64,
+          "unloaded": 3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 160,
+          "unloaded": 8
+        }
+      ],
+      "witness_bias_nm": "0.0160"
+    },
+    {
+      "bounds_nm": [
+        "0.0170",
+        "0.0170"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 64,
+          "unloaded": 3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 161,
+          "unloaded": 9
+        }
+      ],
+      "witness_bias_nm": "0.0170"
+    },
+    {
+      "bounds_nm": [
+        "0.0170",
+        "0.0175"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 64,
+          "unloaded": 3
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 161,
+          "unloaded": 9
+        }
+      ],
+      "witness_bias_nm": "0.01725"
+    },
+    {
+      "bounds_nm": [
+        "0.0175",
+        "0.0175"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 64,
+          "unloaded": 4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 161,
+          "unloaded": 9
+        }
+      ],
+      "witness_bias_nm": "0.0175"
+    },
+    {
+      "bounds_nm": [
+        "0.0175",
+        "0.0185"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.300",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 60,
+          "estimate_nm": "0.300",
+          "loaded": 64,
+          "unloaded": 4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 161,
+          "unloaded": 9
+        }
+      ],
+      "witness_bias_nm": "0.0180"
+    },
+    {
+      "bounds_nm": [
+        "0.0185",
+        "0.0185"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 65,
+          "unloaded": 4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 161,
+          "unloaded": 9
+        }
+      ],
+      "witness_bias_nm": "0.0185"
+    },
+    {
+      "bounds_nm": [
+        "0.0185",
+        "0.0190"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 65,
+          "unloaded": 4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 161,
+          "unloaded": 9
+        }
+      ],
+      "witness_bias_nm": "0.01875"
+    },
+    {
+      "bounds_nm": [
+        "0.0190",
+        "0.0190"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 65,
+          "unloaded": 4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 162,
+          "unloaded": 10
+        }
+      ],
+      "witness_bias_nm": "0.0190"
+    },
+    {
+      "bounds_nm": [
+        "0.0190",
+        "0.020"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "open_interval",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 65,
+          "unloaded": 4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 162,
+          "unloaded": 10
+        }
+      ],
+      "witness_bias_nm": "0.0195"
+    },
+    {
+      "bounds_nm": [
+        "0.020",
+        "0.020"
+      ],
+      "build": "low_preload",
+      "episode_ids": [
+        "low_preload/0.005/0.305",
+        "low_preload/0.002/0.304"
+      ],
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "kind": "point",
+      "readings": [
+        {
+          "difference": 61,
+          "estimate_nm": "0.305",
+          "loaded": 65,
+          "unloaded": 4
+        },
+        {
+          "difference": 152,
+          "estimate_nm": "0.304",
+          "loaded": 162,
+          "unloaded": 10
+        }
+      ],
+      "witness_bias_nm": "0.020"
+    }
+  ],
+  "payload_kg": 0.11,
+  "schema": "daedalus.embodiment.annular-tare-paired.v1",
+  "scope": "Each pair shares its build, release, route and bias. Open intervals exclude both endpoints. Cells reuse episodes and carry no probability weights.",
+  "shoulder_rms_cap_nm": 3.2834999999999996,
+  "sources": {
+    "embodiment-annular-tare-repeat-v1.json": "b21eb55896eacc8b887ddb98a0181d59887d26d91f4eb99b79e841e2998ff26c",
+    "embodiment-annular-tare-return-v1.json": "1d03eb61f787d9df2277b5cec863aabcb6be5c48d88683396fe3f41955645efb",
+    "embodiment-annular-tare-route-v1.json": "5d4ada41b9d40220b39312899be84bbf535ad5155507b20bbeb2ab7799fe7c15",
+    "embodiment-annular-tare-summary-v1.json": "d1651b4e272107f6552f4d7a52b84941d7313224771ab79825053caad48c792c",
+    "embodiment-annular-tare-transfer-v1.json": "13d8e5707a7089938416f43de89cd788f0ef5662287259711b081e87938e3793"
+  },
+  "split": "reused_simulation_evaluation_only",
+  "start_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca",
+  "step_order_nm": [
+    "0.005",
+    "0.002"
+  ]
+}

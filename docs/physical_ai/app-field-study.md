@@ -3091,3 +3091,18 @@ Values are rounded. The limiting solutions use the entire error allowance.
 These cross-sections do not establish grip stability or jaw strength.
 
 Run `python -m scripts.gripper_pad_relief` to reproduce the offline comparison.
+
+## Discrete jaw adjustment
+
+The [grid study](gripper-pad-grid-v1.json) restricts left tooth and workpiece
+translations to 0.1 mm increments within ±3 mm. Each tooth on either jaw
+can independently shift by ±0.10 mm during fabrication. Combined with
+±0.25 mm placement error, each 4 mm pad requires 2.35 mm support on
+each side of its commanded center. For each workpiece setting, select
+the smallest feasible integer displacement for each left tooth.
+
+Under opposed shifts, the minimum peak correction increases from 2.50
+to 2.80 mm with one movable tooth and from 1.25 to 1.40 mm with two.
+Both settings one increment below these limits fail exhaustive checks.
+The assumed grid and build errors are illustrative. Run
+`python -m scripts.gripper_pad_grid` for the offline section analysis.

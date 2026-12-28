@@ -3925,3 +3925,8 @@ The larger reading occurs only at signed rounding ties.
 The [low-preload replay](docs/physical_ai/pai-5-codesign.md#fine-sensor-transfer)
 passes at both 0.304 and 0.306 N·m. Across all four readings the largest
 sampled arc error is 0.403 mm and the highest shoulder RMS is 3.2578 N·m.
+
+[Matched calibration data](docs/physical_ai/dataset.md#matched-sensor-resolution)
+pair two sensor resolutions under identical bias and spring conditions.
+Eight archived simulations supply the 150 comparisons, including the failed
+48-tick trajectory.

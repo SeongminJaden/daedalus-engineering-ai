@@ -2746,3 +2746,5 @@ The [source exposure control](workcell-tag-turn.md#exposure-duration) identifies
 [Uniform pitch adjustment](app-field-study.md#uniform-pitch-adjustment) tests whether workpiece redesign recovers the six-pad placement. Opposed tooth shifts still exclude 4 mm pads. This is a local control for future comparisons.
 
 [Axial tooth correction](app-field-study.md#axial-correction-of-gripper-teeth) estimates the redesign needed to recover pad coverage on synthetic controls. No service output entered this calculation.
+
+[Discrete jaw adjustment](app-field-study.md#discrete-jaw-adjustment) supplies a local comparison for future returned meshes under fabrication and placement error. No optimizer output was used.
