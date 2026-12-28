@@ -24918,3 +24918,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Calibrated indexing](pai-5-codesign.md#continuation-after-tare) stopped after segment two. An independent 100,001-point arc comparison confirmed the 0.597 mm maximum at tick 25. Next isolate preload quantization from stiffness mismatch using matched controls.
 - [OpenCV recognition](workcell-tag-turn.md#projected-apriltag-recognition) recovered all nine guarded views at 60° despite five failures at the earlier 400 mm placement. Both reports reproduced byte-identically. 29 focused tests passed.
 - WEB listed 19 reports with no reply on #3. APP approval remains unverified. No upload, service run, debit or cloud action occurred.
+
+## 2026-12-28 KST — Spring calibration sensitivity and marker orientation
+
+- [Two-segment ablation](pai-5-codesign.md#preload-and-stiffness-ablation) held the simulated plant fixed. Exact preload alone cleared the arc limit. Exact stiffness alone failed. Next evaluate finite sensor resolution with independently rounded tare and loaded readings.
+- [Guarded marker angles](workcell-tag-turn.md#directed-marker-orientation) identified three intermediate errors near 15° despite correct IDs throughout. Both local archives reproduced byte-identically. 56 focused tests passed and the generated site matched its sources.
+- WEB listed 19 reports with no reply on preflight pricing. APP host approval remains unverified. No upload, debit, service test or cloud action occurred.

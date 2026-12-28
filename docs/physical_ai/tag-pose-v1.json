@@ -1,0 +1,182 @@
+{
+  "schema": "daedalus.tag_pose.v1",
+  "opencv": "4.11.0",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "step_sha256": "5a84124a6e26f37c1eec4d7c239312e8b0a95a862a6855a89b656bb327dddea5",
+  "vfov_deg": 60,
+  "offset_m": 0.5411616449757595,
+  "scope": "Synthetic guarded image angles, clockwise from image right. Null for ambiguous or missing ID 17.",
+  "frames": [
+    {
+      "time_s": 0.0,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "projected_deg": 0.0,
+        "detected_deg": 0.0
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "projected_deg": 0.0,
+        "detected_deg": 0.0
+      },
+      "step_minus_linear_projected_deg": 0.0,
+      "step_minus_linear_detected_deg": 0.0
+    },
+    {
+      "time_s": 0.125,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "projected_deg": 0.0,
+        "detected_deg": 0.0
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "projected_deg": 0.0,
+        "detected_deg": 0.0
+      },
+      "step_minus_linear_projected_deg": 0.0,
+      "step_minus_linear_detected_deg": 0.0
+    },
+    {
+      "time_s": 0.25,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "projected_deg": 0.0,
+        "detected_deg": 0.0
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "projected_deg": 0.0,
+        "detected_deg": 0.0
+      },
+      "step_minus_linear_projected_deg": 0.0,
+      "step_minus_linear_detected_deg": 0.0
+    },
+    {
+      "time_s": 0.375,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -15.000000120055859,
+        "detected_deg": -14.886266708374023
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "projected_deg": 0.0,
+        "detected_deg": 0.0
+      },
+      "step_minus_linear_projected_deg": 15.000000120055859,
+      "step_minus_linear_detected_deg": 14.886266708374023
+    },
+    {
+      "time_s": 0.5,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -30.000000240111635,
+        "detected_deg": -30.004920959472656
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -30.000000240111635,
+        "detected_deg": -30.004920959472656
+      },
+      "step_minus_linear_projected_deg": 0.0,
+      "step_minus_linear_detected_deg": 0.0
+    },
+    {
+      "time_s": 0.625,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -45.00000056534789,
+        "detected_deg": -45.0
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -30.000000240111635,
+        "detected_deg": -30.004920959472656
+      },
+      "step_minus_linear_projected_deg": 15.000000325236243,
+      "step_minus_linear_detected_deg": 14.995079040527344
+    },
+    {
+      "time_s": 0.75,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -60.00000089058413,
+        "detected_deg": -60.340885162353516
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -60.0000008905841,
+        "detected_deg": -60.340885162353516
+      },
+      "step_minus_linear_projected_deg": 2.842170943040401e-14,
+      "step_minus_linear_detected_deg": 0.0
+    },
+    {
+      "time_s": 0.875,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -75.00000044529213,
+        "detected_deg": -75.29169464111328
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -60.0000008905841,
+        "detected_deg": -60.340885162353516
+      },
+      "step_minus_linear_projected_deg": 14.99999955470804,
+      "step_minus_linear_detected_deg": 14.950809478759766
+    },
+    {
+      "time_s": 1.0,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -90.0,
+        "detected_deg": -90.0
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "projected_deg": -90.0,
+        "detected_deg": -90.0
+      },
+      "step_minus_linear_projected_deg": 0.0,
+      "step_minus_linear_detected_deg": 0.0
+    }
+  ]
+}

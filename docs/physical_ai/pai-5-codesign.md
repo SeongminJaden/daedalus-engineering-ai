@@ -2698,3 +2698,30 @@ The largest deviation occurred at tick 25 (0.78125 s). Shoulder RMS was
 were withheld, so the complete index endpoint and duty remain unknown.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_index`.
+
+## Preload and stiffness ablation
+
+The [matched comparison](embodiment-annular-tare-ablation-v1.json) fixes
+the simulated spring at 0.336 N·m preload and 0.475 N·m/rad stiffness.
+All four controllers share the original start and two reference segments.
+Each carries its achieved state into segment two. The archived baseline
+uses a 33-count estimate and nominal stiffness.
+
+| Controller preload (N·m) | Stiffness (N·m/rad) | Peak sampled arc error (mm) | Second endpoint error (mm) | Arc ≤ 0.500 mm |
+| ---: | ---: | ---: | ---: | --- |
+| 0.330 | 0.500 | 0.597 | 0.515 | Fail |
+| 0.330 | 0.475 | 0.587 | 0.503 | Fail |
+| 0.336 | 0.500 | 0.316 | 0.225 | Pass |
+| 0.336 | 0.475 | 0.312 | 0.220 | Pass |
+
+Supplying exact preload alone reduced peak sampled error by 0.281 mm.
+Supplying exact stiffness alone reduced it by 0.010 mm. All four trials
+passed the structural and torque checks. Shoulder RMS over the observed
+second ranged from 3.201 to 3.204 N·m.
+
+Exact values were supplied for diagnosis. This single failure case leaves
+sensor accuracy and later motion unresolved. The next comparison should
+vary tare resolution under the same stationary bias and retain both
+rounded readings before subtraction.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_ablation`.

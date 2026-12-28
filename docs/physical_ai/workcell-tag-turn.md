@@ -292,3 +292,22 @@ noise or lens distortion. No optimizer output or physical camera was used.
 
 Run `python -m scripts.tag_turn_decode` in the project environment with
 `opencv-python-headless==4.11.0.86` available.
+
+## Directed marker orientation
+
+The [paired frames](tag-pose-v1.json) hold the guard and 60° camera fixed.
+Only rotation interpolation changes from LINEAR to STEP. Both clips return
+ID 17 in all nine frames. At 0.375, 0.625 and 0.875 s, STEP lags the
+source by 14.89°, 15.00° and 14.95° respectively. The projected difference
+is 15° at those times. The other six frame pairs agree.
+
+For each detection we sum the two directed horizontal edges in marker
+coordinates and measure the resulting image angle clockwise from the right.
+We wrap paired differences to [−180°, 180°). Missing or ambiguous IDs
+have no angle. The largest absolute angle error against each clip's own
+projection is 0.341°. A recognition-only check would accept all three
+incorrect intermediate orientations.
+
+Run `python -m scripts.tag_turn_pose` with the detector version above.
+The experiment uses synthetic planar projections and a deliberately altered
+animation. It measures neither full 3D pose nor service behavior.

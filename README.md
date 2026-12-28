@@ -3932,3 +3932,8 @@ readings remains untested.
 reveals a path error on the second segment. The endpoint meets its 1 mm
 limit, but sampled deviation from the arc reaches 0.597 mm against a
 0.500 mm requirement. The two remaining segments were withheld.
+
+In a [matched simulation](docs/physical_ai/pai-5-codesign.md#preload-and-stiffness-ablation),
+giving the controller the exact spring preload reduced peak sampled
+error to 0.316 mm. Exact stiffness alone left 0.587 mm. The experiment
+isolates sensitivity to calibration on the first two segments.

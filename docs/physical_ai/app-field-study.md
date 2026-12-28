@@ -2996,3 +2996,5 @@ The [full tag visibility audit](workcell-tag-turn.md#border-visibility) identifi
 The [single-camera field of view](workcell-tag-turn.md#single-camera-field-of-view) covers all 900 synthetic cell observations at 60° vertical field and 541.16 mm lateral offset.
 
 [Local AprilTag recognition](workcell-tag-turn.md#projected-apriltag-recognition) recovered ID 17 in nine guarded frames at the selected wider field, compared with four at the narrower offset view.
+
+[Offline orientation control](workcell-tag-turn.md#directed-marker-orientation) retains all IDs under a synthetic STEP substitution while three intermediate orientations differ by approximately 15°. No APP run was involved.
