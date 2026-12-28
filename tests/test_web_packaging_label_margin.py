@@ -18,6 +18,8 @@ def test_margin_boundary_tie_and_interior_cube():
 
 
 def test_archive_every_texel_and_distinct_material_indices():
+    if not (study.DATA / study.RETURN[0]).is_file():
+        pytest.skip("Requires the private WEB 392 export")
     d=study.report()
     assert len(d["materials"])==7 and d["texels"]==271068
     assert [r["material_index"] for r in d["materials"]]==list(range(7))
