@@ -14,3 +14,11 @@ def test_missing_pivot_is_not_an_identity():
     next(n for n in doc["nodes"] if n.get("name") == "tag17-pivot")["name"] = "unknown"
     with pytest.raises(ValueError):
         channel.sample(channel.tag.encode(doc, raw))
+
+
+def test_step_left_limits_and_continuous_identity():
+    report = channel.audit(channel.control.build()[0], edges=True)
+    assert report["keys_s"] == [.25, .5, .75, 1.]
+    assert report["before_deg"] == pytest.approx([0, 30, 30, 30], abs=1e-5)
+    assert max(report["at_deg"]) < 1e-8
+    assert max(channel.audit(channel.tag.build(), edges=True)["before_deg"]) < 1e-8

@@ -3863,3 +3863,7 @@ and hold raises indexing to 69.23% of modeled active time.
 depend on forearm length and precision. With a 0.35 mm arbor endpoint limit
 and illustrative RMS budgets, only the longer segmented design qualifies
 at 17.9% to 24.4% indexing by task count in simulation.
+
+At [19.42% indexing](docs/physical_ai/pai-5-codesign.md#sensitivity-to-rms-limits),
+joints 1 and 2 limit the longer arm. Tightening all six illustrative RMS
+limits by 1% rules out every mix under the tighter precision requirement.

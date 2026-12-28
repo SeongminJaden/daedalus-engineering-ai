@@ -74,3 +74,16 @@ Run `.venv/bin/python -m scripts.audit_tag_turn_channel` for the control or
 append a candidate GLB path to compare its named pivot against the pinned
 source. This measures local rotation only. Check parent transforms, mesh
 identity and camera visibility separately. No service output was used.
+
+## Key transitions
+
+The [offline transition check](tag-pivot-edges-v1.json) compares the two
+tracks at every nonzero key in either clip and at the preceding representable
+double-precision time. On the matched STEP file, local error approaches
+30 degrees immediately before 0.50, 0.75 and 1.00 s and drops below
+1e-12 degrees at those keys. Midpoint sampling records only half this error.
+These probes do not model a camera frame rate or bound arbitrary motion
+between keys.
+
+Run `.venv/bin/python -m scripts.audit_tag_turn_channel --edges` with the
+optional candidate path to check a returned GLB.

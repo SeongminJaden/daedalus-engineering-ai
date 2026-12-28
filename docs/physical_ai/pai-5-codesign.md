@@ -2367,3 +2367,25 @@ starts from a separate reset. Return travel, idle time and thermal response
 remain unmeasured. These intervals cannot establish continuous motor ratings.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_mix_limits`.
+
+## Sensitivity to RMS limits
+
+For each joint, squared RMS torque divided by its squared budget varies
+linearly with the indexing share of active time. Evaluate the largest of
+these six ratios at both endpoints and every pairwise intersection. Its
+minimum square root gives the smallest common multiplier on the budgets.
+Convert active time back to task counts using the two measured simulation
+durations, including indexing setup.
+
+| Four-segment reference | Best indexing count share | Common multiplier | Passes 0.35 mm arbor and 0.50 mm arc |
+| --- | ---: | ---: | --- |
+| 125.462 mm | 17.55% | 0.938249 | No |
+| 145.462 mm | 19.42% | 0.992292 | Yes |
+
+The [full sensitivity calculation](embodiment-annular-mix-margin-v1.json)
+retains failed references. Joints 1 and 2 bind at the longer arm's optimum.
+A uniform 1% reduction exceeds its 0.77% margin. This result depends on the
+illustrative budgets and continuous count fractions. It excludes reset,
+return and idle time and gives no motor temperature estimate.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_mix_margin`.

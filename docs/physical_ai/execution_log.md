@@ -24834,3 +24834,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Task mix bounds](pai-5-codesign.md#feasible-task-mixes) matched direct RMS calculations at 1,001 fractions in each of 12 design and precision cases. Only the longer segmented arm met the tighter paired specification, at approximately 17.9% to 24.4% indexing. Next evaluate sensitivity to the illustrative joint budgets.
 - The [offline pivot audit](workcell-tag-turn.md#local-rotation-channel-audit) detected three 15-degree midpoint discrepancies despite matching keys. Both reports replayed byte-identically. Nine focused tests passed.
 - Guide and account review found 27 WEB jobs and 19 reports. Draft #1017 remains unstarted. No new reply on #3 or verified APP approval. Await a relevant fix or organizer response before retesting. No upload, charge or cloud action occurred.
+
+## 2026-12-28 KST — Joint budget sensitivity and key transitions
+
+- The [RMS sensitivity study](pai-5-codesign.md#sensitivity-to-rms-limits) leaves 0.77% common margin for the precise arbor and arc pair. The inverse solver confirmed each of four minima at ±1e-9 in multiplier. Next check integer batch sizes against the continuous optimum.
+- [Synthetic STEP transitions](workcell-tag-turn.md#key-transitions) reach twice the midpoint discrepancy immediately before three keys. The original channel report still replays byte-identically. 21 focused tests passed.
+- WEB shows 23 completed jobs and 19 reports. No reply appeared on #3. No new fix or APP approval was established. No service test, upload, debit or cloud action occurred.

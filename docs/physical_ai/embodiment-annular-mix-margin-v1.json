@@ -1,0 +1,269 @@
+{
+  "include_index_setup": true,
+  "method": "Minimize the largest ratio of joint RMS to its registered cap. Evaluate all pairwise squared-ratio crossings and endpoints in indexing active-time share; convert the complete minimizer interval to task-count fraction. Exact rational comparisons precede output rounding. A failed task gate cannot be repaired by scaling RMS limits. These simulated active phases exclude reset, return and idle time. Thermal capability and achievable integer production schedules remain unassessed.",
+  "precision_caps": {
+    "arc_and_precise_arbor": {
+      "annular_caps": {
+        "arc_m": 0.0005,
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "arbor_caps": {
+        "endpoint_m": 0.00035,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      }
+    },
+    "arc_path": {
+      "annular_caps": {
+        "arc_m": 0.0005,
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "arbor_caps": {
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      }
+    },
+    "point_endpoints": {
+      "annular_caps": {
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "arbor_caps": {
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      }
+    }
+  },
+  "rms_limits_nm": [
+    0.023,
+    3.3,
+    1.4,
+    0.02,
+    0.4,
+    0.001
+  ],
+  "scenarios": {
+    "arc_and_precise_arbor": {
+      "125.462_mm/endpoint": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9375052807997541,
+          "optimal_index_count_fraction": [
+            0.169585545000938,
+            0.169585545000938
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": null,
+        "paired_task_gate": "failed",
+        "status": "infeasible"
+      },
+      "125.462_mm/segmented": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9382489977042818,
+          "optimal_index_count_fraction": [
+            0.17554758835512252,
+            0.17554758835512252
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": null,
+        "paired_task_gate": "failed",
+        "status": "infeasible"
+      },
+      "145.462_mm/endpoint": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9913629444617919,
+          "optimal_index_count_fraction": [
+            0.18687814725011073,
+            0.18687814725011073
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": null,
+        "paired_task_gate": "failed",
+        "status": "infeasible"
+      },
+      "145.462_mm/segmented": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9922921202021746,
+          "optimal_index_count_fraction": [
+            0.19419698652646425,
+            0.19419698652646425
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": 0.9922921202021746,
+        "paired_task_gate": "passed",
+        "status": "observed_minimum"
+      }
+    },
+    "arc_path": {
+      "125.462_mm/endpoint": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9375052807997541,
+          "optimal_index_count_fraction": [
+            0.169585545000938,
+            0.169585545000938
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": null,
+        "paired_task_gate": "failed",
+        "status": "infeasible"
+      },
+      "125.462_mm/segmented": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9382489977042818,
+          "optimal_index_count_fraction": [
+            0.17554758835512252,
+            0.17554758835512252
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": 0.9382489977042818,
+        "paired_task_gate": "passed",
+        "status": "observed_minimum"
+      },
+      "145.462_mm/endpoint": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9913629444617919,
+          "optimal_index_count_fraction": [
+            0.18687814725011073,
+            0.18687814725011073
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": null,
+        "paired_task_gate": "failed",
+        "status": "infeasible"
+      },
+      "145.462_mm/segmented": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9922921202021746,
+          "optimal_index_count_fraction": [
+            0.19419698652646425,
+            0.19419698652646425
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": 0.9922921202021746,
+        "paired_task_gate": "passed",
+        "status": "observed_minimum"
+      }
+    },
+    "point_endpoints": {
+      "125.462_mm/endpoint": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9375052807997541,
+          "optimal_index_count_fraction": [
+            0.169585545000938,
+            0.169585545000938
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": 0.9375052807997541,
+        "paired_task_gate": "passed",
+        "status": "observed_minimum"
+      },
+      "125.462_mm/segmented": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9382489977042818,
+          "optimal_index_count_fraction": [
+            0.17554758835512252,
+            0.17554758835512252
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": 0.9382489977042818,
+        "paired_task_gate": "passed",
+        "status": "observed_minimum"
+      },
+      "145.462_mm/endpoint": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9913629444617919,
+          "optimal_index_count_fraction": [
+            0.18687814725011073,
+            0.18687814725011073
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": 0.9913629444617919,
+        "paired_task_gate": "passed",
+        "status": "observed_minimum"
+      },
+      "145.462_mm/segmented": {
+        "duty_only": {
+          "limiting_axes_at_lowest_fraction": [
+            1,
+            2
+          ],
+          "minimum_multiplier": 0.9922921202021746,
+          "optimal_index_count_fraction": [
+            0.19419698652646425,
+            0.19419698652646425
+          ],
+          "zero_limit_axes": []
+        },
+        "eligible_multiplier": 0.9922921202021746,
+        "paired_task_gate": "passed",
+        "status": "observed_minimum"
+      }
+    }
+  },
+  "schema": "daedalus.annular-mix-margin.v1",
+  "sources": {
+    "embodiment-annular-mix-duty-v1.json": "edc2044cb50ef086b242316bfb3693c8aa1e45cdfe1669c047d854888e3f6aac",
+    "embodiment-annular-mix-limits-v1.json": "39c50483048bffee93884c5ad7cb6d8b6dddc3a710507a8d39ac6a6ff0e20220"
+  }
+}

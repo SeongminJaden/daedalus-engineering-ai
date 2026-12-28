@@ -1,0 +1,24 @@
+{
+  "schema": "daedalus.tag_pivot_edges.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "candidate_sha256": "5a84124a6e26f37c1eec4d7c239312e8b0a95a862a6855a89b656bb327dddea5",
+  "keys_s": [
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "before_deg": [
+    0.0,
+    30.000000240111707,
+    30.000000650472373,
+    29.999999109415896
+  ],
+  "at_deg": [
+    0.0,
+    2.7814701997368567e-15,
+    5.358999731246448e-15,
+    1.162707419929554e-15
+  ],
+  "scope": "Local rotation at and immediately before nonzero keys. No rendering."
+}
