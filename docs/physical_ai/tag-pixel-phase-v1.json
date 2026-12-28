@@ -1,0 +1,76 @@
+{
+  "schema": "daedalus.tag_pixel_phase.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "candidate_sha256": "5a84124a6e26f37c1eec4d7c239312e8b0a95a862a6855a89b656bb327dddea5",
+  "offsets_px": [
+    0,
+    0.25,
+    0.5,
+    0.75
+  ],
+  "rows": [
+    {
+      "width": 1280,
+      "height": 720,
+      "clean_source_frames": 144,
+      "source_frames": 144,
+      "clean_moving_frames": 48,
+      "held_errors_range": [
+        9,
+        11
+      ],
+      "clean_key_frames": 80,
+      "clean_key_disagreements": 0
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "clean_source_frames": 144,
+      "source_frames": 144,
+      "clean_moving_frames": 48,
+      "held_errors_range": [
+        9,
+        13
+      ],
+      "clean_key_frames": 80,
+      "clean_key_disagreements": 0
+    },
+    {
+      "width": 320,
+      "height": 180,
+      "clean_source_frames": 144,
+      "source_frames": 144,
+      "clean_moving_frames": 48,
+      "held_errors_range": [
+        8,
+        16
+      ],
+      "clean_key_frames": 80,
+      "clean_key_disagreements": 0
+    },
+    {
+      "width": 160,
+      "height": 90,
+      "clean_source_frames": 144,
+      "source_frames": 144,
+      "clean_moving_frames": 48,
+      "held_errors_range": [
+        4,
+        15
+      ],
+      "clean_key_frames": 80,
+      "clean_key_disagreements": 0
+    },
+    {
+      "width": 80,
+      "height": 45,
+      "clean_source_frames": 0,
+      "source_frames": 144,
+      "clean_moving_frames": 0,
+      "held_errors_range": null,
+      "clean_key_frames": 0,
+      "clean_key_disagreements": null
+    }
+  ],
+  "scope": "Matched image-plane offsets on both axes. Count STEP errors only where all 36 source probes agree. Synthetic nearest samples without detection or rendering."
+}

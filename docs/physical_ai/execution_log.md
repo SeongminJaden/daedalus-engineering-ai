@@ -24870,3 +24870,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Sequence duty](pai-5-codesign.md#six-second-indexing-duty) exceeded the illustrative shoulder RMS limit on both arms. Independent integration matched all 24 axis results. Next isolate static gravity loading from the motion contribution before selecting a design change.
 - [Synthetic tag sampling](workcell-tag-turn.md#payload-cell-sampling) found 10 changed cells at each moving STEP midpoint and none under the 3 mm pivot offset. Both reports reproduced byte-identically. 25 focused tests passed.
 - WEB listed 19 reports, including #3 with no reply. APP host approval remains unverified. No service test, upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Gravity loading and camera sampling
+
+- [Gravity decomposition](pai-5-codesign.md#gravity-and-residual-torque) places the loaded holding term above both shoulder budgets. A static tip force check matched the payload contribution at all 384 configurations. Next bound the shoulder assistance required on the recorded traces before testing a counterbalance design.
+- [Pixel phase controls](workcell-tag-turn.md#sensitivity-to-camera-sampling) exclude the smallest resolution. The two new reports and previous payload result reproduced byte-identically. 23 focused tests passed.
+- WEB showed 19 reports and no reply to #3. APP host approval remains unverified. No service test, upload, charge or cloud action occurred.

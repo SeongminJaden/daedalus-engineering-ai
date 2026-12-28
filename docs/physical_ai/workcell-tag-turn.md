@@ -161,3 +161,18 @@ Position and cell agreement therefore need separate checks. These synthetic
 samples omit pose estimation, occlusion and filtering. They do not measure
 AprilTag detection or establish a service defect. Reproduce with
 `.venv/bin/python -m scripts.tag_turn_payload`.
+
+## Sensitivity to camera sampling
+
+The [pixel phase sweep](tag-pixel-phase-v1.json) applies the same horizontal
+and vertical offsets to source and candidate. Each axis takes four offsets
+spaced by a quarter pixel. At each resolution the 16 offsets and nine times
+give 144 source frames. A frame qualifies only if all 36 source cells agree.
+
+At 1280 × 720 all source frames qualify. STEP changes 9 to 11 cells across
+the 48 moving midpoint observations. At 160 × 90 all source frames still
+qualify but the range widens to 4 to 15. At 80 × 45 no source frame qualifies,
+so a comparison at that resolution is inconclusive. All qualifying key frames
+agree. These are nearest-sample projections without filtering or detection.
+
+Reproduce with `.venv/bin/python -m scripts.tag_turn_pixel_phase`.

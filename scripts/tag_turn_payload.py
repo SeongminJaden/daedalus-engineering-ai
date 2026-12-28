@@ -35,7 +35,7 @@ def sample(reference, candidate, pixels):
     return np.count_nonzero(pixels[y, x] != pixels[row, col], axis=1).tolist()
 
 
-def report():
+def inputs():
     blob = tag.build()
     receipt = json.loads((Path(__file__).resolve().parents[1] /
                           "docs/physical_ai/workcell-tag-turn-v1.json").read_bytes())
@@ -48,12 +48,17 @@ def report():
     rgb = np.asarray(Image.open(io.BytesIO(raw[start:start+view["byteLength"]])).convert("RGB"))
     if rgb.shape != (160,160,3) or tag.sha(rgb.tobytes()) != TAG_RGB_SHA256:
         raise ValueError("Changed tag texture")
-    ref = projection(blob, receipt["camera"])
+    return blob, receipt["camera"], rgb[:, :, 0]
+
+
+def report():
+    blob, camera, pixels = inputs()
+    ref = projection(blob, camera)
     cases = {}
     for key, candidate in (("identity", blob), ("step", audit.channel.control.build()[0]),
                            ("pivot", audit.control.shifted(blob, .003)), ("mirror", orientation.mirror(blob))):
-        pose = projection(candidate, receipt["camera"])
-        cases[key] = dict(sha256=tag.sha(candidate), wrong_cells=sample(ref, pose, rgb[:,:,0]))
+        pose = projection(candidate, camera)
+        cases[key] = dict(sha256=tag.sha(candidate), wrong_cells=sample(ref, pose, pixels))
     return dict(schema="daedalus.tag_payload.v1", times_s=audit.channel.TIMES.tolist(), cells=36,
                 cases=cases, scope="Source-locked pixel centers with nearest sampling on the synthetic plate. "
                 "No pose refit, filtering, occlusion, detector or service output.")

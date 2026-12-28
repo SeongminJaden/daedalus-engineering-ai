@@ -2708,3 +2708,5 @@ The [three-landmark orientation control](workcell-tag-turn.md#projected-landmark
 The [texel addressing control](workcell-tag-turn.md#texture-addressing-and-apparent-reflection) shows why a UV reversal alone cannot establish a visible defect. No service run was involved.
 
 [Offline payload probes](workcell-tag-turn.md#payload-cell-sampling) separate pose drift from changes to the 36 sampled tag cells.
+
+The [local pixel phase sweep](workcell-tag-turn.md#sensitivity-to-camera-sampling) excludes 80 × 45 comparisons because every source frame fails the payload check.

@@ -3893,3 +3893,8 @@ Only the longer arm also meets the separate arbor precision requirement.
 [Six-second indexing duty](docs/physical_ai/pai-5-codesign.md#six-second-indexing-duty)
 exceeds the illustrative 3.30 N·m shoulder RMS limit on both arms despite
 passing the movement checks. This sequence excludes the lighter arbor task.
+
+[Gravity at the recorded poses](docs/physical_ai/pai-5-codesign.md#gravity-and-residual-torque)
+accounts for nearly all simulated shoulder torque. With the 110 g payload,
+holding torque alone reaches 3.398 and 3.561 N·m RMS. Both designs exceed
+the illustrative shoulder budget even before adding the residual.

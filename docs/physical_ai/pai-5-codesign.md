@@ -2500,3 +2500,27 @@ arbor movements and use a different averaging interval. Neither calculation
 predicts motor temperature.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_sequence_duty`.
+
+## Gravity and residual torque
+
+At each of 192 interval starts per arm, the [gravity calculation](embodiment-annular-gravity-v1.json)
+evaluates the achieved joint configuration with and without a 110 g point
+mass at the tool center. Both comparisons use the same recorded commands.
+The residual is applied torque minus the modeled holding torque.
+
+| Shoulder RMS (N·m) | 125.462 mm | 145.462 mm |
+| --- | ---: | ---: |
+| Applied | 3.397979 | 3.560897 |
+| Arm gravity | 2.852688 | 3.015761 |
+| Payload gravity | 0.544948 | 0.544839 |
+| Combined gravity | 3.397620 | 3.560579 |
+| Residual after combined gravity | 0.008667 | 0.007483 |
+
+RMS terms do not add directly. Including twice the mean product of gravity
+and residual reconstructs mean-square torque within 1.43 × 10⁻¹⁴ (N·m)²
+across both arms and all axes. The loaded holding term alone exceeds the
+illustrative 3.30 N·m budget. This motivates a shoulder assistance study.
+The residual includes control and sampling effects. No unloaded trajectory,
+counterbalance mechanism or motor temperature was simulated.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_gravity`.
