@@ -43,6 +43,27 @@ Report status alone does not establish an independent reproduction of a fix.
 | [400 and 619](cable-web-619.json) | Cable inspection path changes with scene context | Hold preset and path fixed |
 | [400](workcell-web-400-jaw-center.json) | Cylindrical parts lose a common grasp center | Compare the center across jaw orientations |
 
+## Reproduce WEB 348 and 615
+
+Run from the repository root with [the beta dependencies](../../requirements-beta.txt).
+The encoder aperture analysis also imports SciPy (tested with 1.18.1).
+Use the original downloaded GLBs as the two arguments below. The repository
+contains the source models and reference hashes. A later export has a
+different identity and must be evaluated separately.
+
+```sh
+python -m scripts.check_stage_draco JOB_348.glb
+python scripts/replay_inspection_stage.py JOB_348.glb
+python -m scripts.check_encoder_report JOB_615.glb
+python -m scripts.encoder_apertures JOB_615.glb
+```
+
+For 348, sum `beyond_declared` across the returned primitives (15 faces).
+The second command checks the archived checkerboard probes independently.
+For 615, expect 20,254 returned vertices and six apertures below 75% of
+nominal width. The WEB and PDF summary values are manual observations.
+The GLB cannot reconstruct either display.
+
 ## Triage
 
 For [346](helical-sleeve-web-346.json), GRENETA reported that the rerun

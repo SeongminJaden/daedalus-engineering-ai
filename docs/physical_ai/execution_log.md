@@ -25167,3 +25167,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - Earlier material checks left emissive maps untested. A [synthetic status panel](web-report-index.md#battery-indicator-001) now isolates the emission channel. Two local tests passed for the source, dimmed signal, missing map and displaced panel.
 - No upload, job or charge. Hold for a compatible route. The animation draft remains first in the queue.
+
+## 2026-12-28 KST — Reproduction dependencies
+
+- [WEB 348 and 615](web-report-index.md#reproduce-web-348-and-615) replayed against the archived returns. The geometry and count commands also ran from a temporary copy of the tracked inputs and code using the existing Python environment. Two regression tests passed.
+- Documented the extra SciPy dependency for optical measurements. No clean installation or service rerun was performed.
