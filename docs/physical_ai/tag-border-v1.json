@@ -1,0 +1,132 @@
+{
+  "schema": "daedalus.tag_border.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "offsets_m": [
+    -0.4,
+    0.4
+  ],
+  "region_sizes": {
+    "payload": 36,
+    "border": 28,
+    "margin": 36
+  },
+  "views": {
+    "minus_x": {
+      "payload": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ],
+      "border": [
+        28,
+        28,
+        28,
+        26,
+        25,
+        25,
+        25,
+        26,
+        28
+      ],
+      "margin": [
+        26,
+        26,
+        26,
+        28,
+        29,
+        29,
+        29,
+        28,
+        26
+      ]
+    },
+    "plus_x": {
+      "payload": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ],
+      "border": [
+        28,
+        28,
+        28,
+        26,
+        25,
+        25,
+        25,
+        26,
+        28
+      ],
+      "margin": [
+        26,
+        26,
+        26,
+        28,
+        29,
+        29,
+        29,
+        28,
+        26
+      ]
+    },
+    "union": {
+      "payload": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ],
+      "border": [
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28,
+        28
+      ],
+      "margin": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ]
+    }
+  },
+  "scope": "Synthetic 70 mm guard. Cell-center visibility in matched source views. Union assumes known cell correspondence. No image fusion or tag decoding."
+}

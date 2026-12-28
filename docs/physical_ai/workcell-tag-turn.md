@@ -239,3 +239,18 @@ three. The interval covers the guard and frame only. Other mesh occlusion
 and texture agreement were checked at the five listed positions.
 
 Reproduce with `.venv/bin/python -m scripts.tag_turn_mount`.
+
+## Border visibility
+
+The [full tag audit](tag-border-v1.json) extends the 36 payload probes
+to the 28 dark border cells and 36 white margin cells. Both overhead views
+at ±400 mm see every payload center at all nine times. Each view loses
+up to three border centers and ten margin centers behind the 70 mm guard.
+The payload-only camera window therefore does not guarantee a complete
+marker view.
+
+Taking the union by known cell identity recovers all 100 centers at every
+sample. This assumes exact correspondence between cameras. It does not
+demonstrate image fusion, tag detection or service performance.
+
+Reproduce with `.venv/bin/python -m scripts.tag_turn_border`.

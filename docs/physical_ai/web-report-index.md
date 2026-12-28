@@ -2718,3 +2718,5 @@ A [synthetic guard](workcell-tag-turn.md#guard-occlusion) hides every STEP disag
 The [alternate camera study](workcell-tag-turn.md#alternate-camera-position) recovers all 324 synthetic payload probes behind a 70 mm guard by shifting the camera 400 mm.
 
 [Camera mounting bounds](workcell-tag-turn.md#camera-mounting-tolerance) separate guard occlusion from image clipping in the synthetic workcell.
+
+The [full tag visibility audit](workcell-tag-turn.md#border-visibility) identifies missing border and margin cells despite full synthetic payload coverage.

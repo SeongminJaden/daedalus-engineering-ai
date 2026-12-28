@@ -3917,3 +3917,8 @@ tested tolerance corners exceed 1 mm endpoint error on the first segment.
 reduces the largest endpoint error from 1.391 to 0.220 mm on the same four
 simulated builds. The controller uses one synthetic preload reading and
 retains nominal stiffness. Only the first half-second segment was tested.
+
+[Sensor bias](docs/physical_ai/pai-5-codesign.md#preload-sensor-bias) exposes
+a limit of one-point calibration. Both new simulated spring builds pass
+without bias. A −0.02 N·m offset raises one endpoint error to 1.030 mm,
+above the 1 mm requirement.

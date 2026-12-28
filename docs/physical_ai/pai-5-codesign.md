@@ -2628,3 +2628,25 @@ It does not identify stiffness or test sensor bias, independent builds,
 assisted commissioning, sustained duty or physical hardware.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_spring_calibration`.
+
+## Preload sensor bias
+
+The [bias study](embodiment-annular-spring-bias-v1.json) tests two new
+combinations of preload and stiffness inside the earlier tolerance box.
+The same 145.462 mm arm executes the first 0.5 s segment from its archived
+release. A fixed bias enters the separate zero-angle observation before
+rounding to 0.01 N·m. Controller stiffness stays at 0.5 N·m/rad.
+
+| Preload / stiffness | Error at −0.02 N·m bias | Error at zero bias | Error at +0.02 N·m bias |
+| --- | ---: | ---: | ---: |
+| 95% / 105% | 1.030 mm | 0.279 mm | 0.487 mm |
+| 105% / 95% | 0.748 mm | 0.080 mm | 0.797 mm |
+
+The first build has 0.304 N·m true preload. Negative bias and rounding
+produce a reading of 0.28 N·m. This case alone fails the 1 mm endpoint
+check. All six shoulder RMS values remain below 3.2835 N·m. These samples
+do not establish a continuous bias tolerance or performance beyond this
+segment. A zero-angle reading by itself cannot distinguish preload from
+an additive sensor offset.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_spring_bias`.

@@ -26,9 +26,10 @@ def blocked(eye, targets, triangles):
     return np.array(result)
 
 
-def probe_targets(blob, camera):
+def probe_targets(blob, camera, uv=None):
     origin, basis = payload.projection(blob, camera)
-    uv = (np.indices((6, 6))[::-1].reshape(2, -1)+2.5)/10
+    if uv is None:
+        uv = (np.indices((6, 6))[::-1].reshape(2, -1)+2.5)/10
     pixels = np.floor(origin[:, :, None]+basis@uv)+.5
     actual = np.linalg.solve(basis, pixels-origin[:, :, None])
     if not np.all((actual>0)&(actual<1)):
@@ -52,7 +53,7 @@ def workcell_mask(blob, camera, targets):
     eye = np.asarray(camera["eye"])
     times = payload.audit.channel.TIMES
     offsets = [sample(motion, t) for t in times]
-    flags = np.zeros((len(times),36), dtype=bool)
+    flags = np.zeros((len(times), targets.shape[1]), dtype=bool)
     blockers = {}
     for name, tri in sorted(objects.items()):
         if name in TRACKS:
