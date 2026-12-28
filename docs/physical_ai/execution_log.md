@@ -25132,3 +25132,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Process elbow](web-report-index.md#process-elbow-001) passed the local 19 mm radius sweep. The oversized sphere and a simulated obstruction triggered the collision checks. Four new tests passed.
 - The latest four WEB reports and the quote request remain New. No upload, billed run or APP session. Review replies and existing deliveries before expanding the queue.
+
+## 2026-12-28 KST — Archived camera assembly export
+
+- [WEB 348 Draco counts](web-report-index.md#web-348-draco-point-counts) disagree with GLB declarations on the camera post and lens. Two decoder interfaces agree on point counts. The source and wrong-file regression passed.
+- The manual SaaS Optimizer report appeared as New with the original synthetic source selected and a pinned script link in the description. No new optimization or automatic job log. Await the organizer's check on the newer build. The earlier checker texture fix remains separate.
