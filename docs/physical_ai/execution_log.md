@@ -24864,3 +24864,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both [second indexing passes](pai-5-codesign.md#second-indexing-pass) retained the 0.50 mm sampled arc criterion without resetting. Independent comparison confirmed all eight state handoffs and each reference sample. Next compare the cumulative joint duty of index, return and second index with the reset-based estimate.
 - [Synthetic texel addressing](workcell-tag-turn.md#texture-addressing-and-apparent-reflection) changed 16% of samples for a single reversal and none for two compensating reversals. 22 focused tests passed.
 - WEB showed 19 reports with no new reply on #3. APP host approval remains unverified. No service test, upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Six-second duty and tag payload sampling
+
+- [Sequence duty](pai-5-codesign.md#six-second-indexing-duty) exceeded the illustrative shoulder RMS limit on both arms. Independent integration matched all 24 axis results. Next isolate static gravity loading from the motion contribution before selecting a design change.
+- [Synthetic tag sampling](workcell-tag-turn.md#payload-cell-sampling) found 10 changed cells at each moving STEP midpoint and none under the 3 mm pivot offset. Both reports reproduced byte-identically. 25 focused tests passed.
+- WEB listed 19 reports, including #3 with no reply. APP host approval remains unverified. No service test, upload, debit or cloud action occurred.

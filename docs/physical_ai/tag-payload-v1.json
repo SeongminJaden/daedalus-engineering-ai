@@ -1,0 +1,74 @@
+{
+  "schema": "daedalus.tag_payload.v1",
+  "times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "cells": 36,
+  "cases": {
+    "identity": {
+      "sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+      "wrong_cells": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "step": {
+      "sha256": "5a84124a6e26f37c1eec4d7c239312e8b0a95a862a6855a89b656bb327dddea5",
+      "wrong_cells": [
+        0,
+        0,
+        0,
+        10,
+        0,
+        10,
+        0,
+        10,
+        0
+      ]
+    },
+    "pivot": {
+      "sha256": "e90f377d667cb26726ea1715a51c8d60171deeeb24e63ed0b17709ed1473ae73",
+      "wrong_cells": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "mirror": {
+      "sha256": "e9cbdda44e51b2967f147038357c6d02aa483d9af3efb597b074694ec5a8c224",
+      "wrong_cells": [
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16,
+        16
+      ]
+    }
+  },
+  "scope": "Source-locked pixel centers with nearest sampling on the synthetic plate. No pose refit, filtering, occlusion, detector or service output."
+}

@@ -2478,3 +2478,25 @@ Continuous path error, transfer to the arbor, repeated returns, thermal
 stability and hardware performance remain unmeasured.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_second_index`.
+
+## Six-second indexing duty
+
+The [sequence report](embodiment-annular-sequence-duty-v1.json) integrates
+192 applied torque commands per axis across the first index, station return
+and second index. Each command lasts 1/32 s. The reset comparison substitutes
+the first index trace for the second and assigns zero time and torque to
+the imposed reset. Both calculations omit setup, arbor work and idle time.
+
+| Forearm | Shoulder RMS, carried state | Shoulder RMS, imposed reset | Peak requested shoulder torque |
+| --- | ---: | ---: | ---: |
+| 125.462 mm | 3.397979 N·m | 3.397964 N·m | 3.477364 N·m |
+| 145.462 mm | 3.560897 N·m | 3.560878 N·m | 3.632533 N·m |
+
+Only the shoulder exceeds its illustrative RMS budget. The 3.30 N·m limit
+is exceeded by 0.098 and 0.261 N·m respectively. The reset changes shoulder
+RMS by less than 0.000020 N·m in both simulations. These results apply to
+a concentrated indexing sequence. The mixed-task counts above include
+arbor movements and use a different averaging interval. Neither calculation
+predicts motor temperature.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_sequence_duty`.

@@ -2706,3 +2706,5 @@ The [world landmark audit](workcell-tag-turn.md#world-landmark-audit) distinguis
 The [three-landmark orientation control](workcell-tag-turn.md#projected-landmark-orientation) detects a synthetic UV reflection that preserves the rotation channel.
 
 The [texel addressing control](workcell-tag-turn.md#texture-addressing-and-apparent-reflection) shows why a UV reversal alone cannot establish a visible defect. No service run was involved.
+
+[Offline payload probes](workcell-tag-turn.md#payload-cell-sampling) separate pose drift from changes to the 36 sampled tag cells.

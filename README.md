@@ -3889,3 +3889,7 @@ utilization among batches of 2 through 32 independently initialized tasks.
 uses the achieved return state without resetting the arm. Both simulated
 forearms remain below 0.40 mm sampled arc error with the same commands.
 Only the longer arm also meets the separate arbor precision requirement.
+
+[Six-second indexing duty](docs/physical_ai/pai-5-codesign.md#six-second-indexing-duty)
+exceeds the illustrative 3.30 N·m shoulder RMS limit on both arms despite
+passing the movement checks. This sequence excludes the lighter arbor task.

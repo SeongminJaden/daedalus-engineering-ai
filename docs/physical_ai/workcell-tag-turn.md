@@ -146,3 +146,18 @@ before reporting a mirrored appearance. The reversed storage case is a
 local indexing calculation. It does not model filtering, rendering or
 detector accuracy. Reproduce with
 `.venv/bin/python -m scripts.tag_turn_reflection_control`.
+
+## Payload cell sampling
+
+The [payload comparison](tag-payload-v1.json) uses the reference camera
+and pose to locate the nearest image pixel center for each of 36 payload
+cells. At those fixed pixels it samples the candidate's embedded texture
+through the inverse planar projection. The source matches at all nine
+times. STEP interpolation changes 10 of 36 cells at each moving midpoint
+and none at the keys. The reflected UV control changes 16 cells throughout.
+The 3 mm pivot shift changes none despite its 5.459 px final displacement.
+
+Position and cell agreement therefore need separate checks. These synthetic
+samples omit pose estimation, occlusion and filtering. They do not measure
+AprilTag detection or establish a service defect. Reproduce with
+`.venv/bin/python -m scripts.tag_turn_payload`.
