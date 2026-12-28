@@ -25162,3 +25162,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - The organizer's reply covers the four constant finishes. Inspection of both archived GLBs confirmed the absence of metallic-roughness maps. The [campaign](web-industrial-campaign.md#material-follow-up-after-web-396) now distinguishes this fix from spatial texture retention.
 - The existing packed-material source matched its recorded hash. Five local tests passed, including channel swaps and missing occlusion. No new asset, submission or charge.
+
+## 2026-12-28 KST — Battery indicator control
+
+- Earlier material checks left emissive maps untested. A [synthetic status panel](web-report-index.md#battery-indicator-001) now isolates the emission channel. Two local tests passed for the source, dimmed signal, missing map and displaced panel.
+- No upload, job or charge. Hold for a compatible route. The animation draft remains first in the queue.

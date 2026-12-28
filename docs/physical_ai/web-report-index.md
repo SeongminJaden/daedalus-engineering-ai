@@ -3191,3 +3191,22 @@ inset box and the archived export contributes 85.401224 mm². Both yield
 zero at −100, 0 and +75 µm. These four static poses do not measure swept
 insertion or forces. The report is marked Resolved without a written
 reply. The checker pins the old delivery and rejects other files.
+
+## battery-indicator-001
+
+Run `python -m scripts.web_battery_indicator` to generate and check the
+original synthetic panel in memory. The 4,220-byte GLB has SHA-256
+`1a0e522f11d2f8c4e1c01997fcd1203901eb569394fdd475fb7cbcc566040f23`.
+No WEB submission or camera capture has occurred.
+
+A 256 × 64 emission map carries four indicators on an 80 mm housing.
+At X = −24, −8, 8 and 24 mm, Y = −6 mm, Z = 1 mm, the decoded linear
+green levels are 1, 0, 0.527115 and 1. The chosen threshold of 0.25
+reads 1011. Scaling emission to 0.4 changes only the third decision,
+yielding 1001. This tests the material input before lighting or exposure.
+It does not measure luminance or represent actual battery telemetry.
+
+Stop if the panel is missing, moved, remapped to an unsupported UV set
+or ambiguously sampled. If the emission map disappears, check for a
+different representation before reporting loss. Use only a route that
+documents support for emission.

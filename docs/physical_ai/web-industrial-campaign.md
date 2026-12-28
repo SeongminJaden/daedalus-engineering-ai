@@ -52,7 +52,7 @@ third-party or customer data on the strength of a local file path.
 | Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [Local control only](web-report-index.md#process-elbow-001) |
 | Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [Local control only](workcell-packed-material.md), behind the animated draft |
 | Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Compare open-hole count and fixture datum error against flat sheet | Planned |
-| Battery module | Copper busbars, insulators, mirrored terminals and thermal pads | Check terminal separation and polarity alignment against single cell | Planned |
+| Battery inspection | Copper busbar, insulator and emissive display | Read four status lights at fixed panel coordinates | [Local display control](web-report-index.md#battery-indicator-001), terminal geometry deferred |
 | Outdoor mobile robot yard | Rough concrete, wet patches, mesh fencing and ramp edges | Compare traversable width and visibility at two fixed sun angles with dry baseline | Planned |
 | Precision metrology | Cast housing, tool marks, dense fillets and narrow slots | Compare section profiles and datum distances against CAD tessellation at two resolutions | Planned |
 
