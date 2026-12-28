@@ -24797,3 +24797,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [APP specification review](app-field-study.md#download-page-specification-review--28-december-2026) found a 32 GB recommended-card VRAM figure and a 96 GB ideal-table figure. Host approval remains required. Cloud eligibility and costs were not verified by provisioning.
 
 - Eight focused tests now pass, including archived station trace handoffs. An independent full station replay exceeded the 360 s local bound, so a second byte-identical full replay remains unverified.
+
+## 2026-12-28 KST — Task-dependent indexing selection
+
+- [The selector](annular-reference-choice.md) uses pinned station and arc traces to compare four design/reference options. The endpoint task selects the short arm with one segment; a 0.50 mm sampled arc cap selects four. Tightening torque to 3.46 N·m or stress to 77.5 kPa leaves no passing option.
+- Seven focused tests pass, including invalid and missing evidence. The decision receipt replays byte-identically. The result covers one reused simulated station.
+- WEB read-only review found 27 jobs, 19 issues, and no new reply on #3–#5. Organizer mail search returned no new match. A changelog navigation failed in the browser, so no new release was verified. APP host approval remains unverified. No upload, charged run or cloud action occurred.

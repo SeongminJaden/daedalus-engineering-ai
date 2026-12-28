@@ -2273,3 +2273,10 @@ commissioning and task traces before selecting the nominal design. A
 
 [The tolerance dataset](ak70-tolerance-dataset.md) exports the paired inputs,
 trace-linked outcomes and reused budget decisions as one evaluation cohort.
+
+## Task-dependent indexing reference selection
+
+[The paired selector](annular-reference-choice.md) compares two forearms
+and two references using archived index traces. The endpoint task selects the
+short arm with one segment. A 0.50 mm sampled arc cap selects four segments.
+Tighter torque or stress caps leave no passing option in this example.

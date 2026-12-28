@@ -3836,3 +3836,8 @@ achieved state through four segments of the same two-second index. Maximum
 sampled arc error falls from about 3.1 mm to 0.4 mm on both arms. The
 segmented reference also changes speed at its knots. Continuous tracking
 and hardware performance remain unassessed.
+
+[Task-dependent reference selection](docs/physical_ai/annular-reference-choice.md)
+compares paired designs and references. Adding a 0.50 mm sampled arc limit
+switches the selected short arm from one reference segment to four. Tighter
+torque or stress limits can leave no qualifying option.
