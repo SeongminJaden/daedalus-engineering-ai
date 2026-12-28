@@ -3957,3 +3957,7 @@ is 3.1908 N·m for the low-preload build at the 0.304 N·m reading.
 The [paired direction dataset](docs/physical_ai/dataset.md#matched-annular-directions)
 checks all 384 simulated commands. The negative sweep retains its original
 evaluation group so the same episode cannot count as an independent test.
+
+The [high-preload positive sweep](docs/physical_ai/pai-5-codesign.md#positive-sweep-at-high-preload)
+passes 64 outward commands with 0.304 mm peak sampled arc error.
+The low- and high-preload cases use identical timed joint references.

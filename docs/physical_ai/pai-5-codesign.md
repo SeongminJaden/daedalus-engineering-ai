@@ -3070,3 +3070,22 @@ builds on the positive sweep remain untested.
 ```sh
 python -m projects.manipulator.embodiment_annular_opposite_repeat
 ```
+
+## Positive sweep at high preload
+
+The [high-preload index](embodiment-annular-opposite-high-v1.json) uses
+the same station release and all four timed reference sequences as the
+[low-preload index](embodiment-annular-opposite-index-v1.json). Both
+complete 64 commands without clipping.
+
+| Build | Estimate (N·m) | Peak sampled arc error (mm) | Shoulder RMS (N·m) |
+|---|---:|---:|---:|
+| Low | 0.304 | 0.311 | 3.1895 |
+| High | 0.336 | 0.304 | 3.1577 |
+
+Spring stiffness and preload change together. These two simulations cannot
+isolate either parameter. The high-preload return and repeat remain open.
+
+```sh
+python -m projects.manipulator.embodiment_annular_opposite_high
+```

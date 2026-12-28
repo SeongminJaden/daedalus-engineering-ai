@@ -2838,3 +2838,8 @@ the largest count among possible labels uses 6,144 rays and peaks at
 1,024 per frame. The calculation assumes correctly positioned axes.
 It measures sample demand on archived isolated surfaces, without timing
 a renderer or accounting for occlusion.
+
+[Transfer controls](app-field-study.md#validating-the-frozen-rim-allocation)
+show why a layout covering WEB 400 needs a fresh check on another mesh.
+A 17 µm translation of a source bushing leaves a missed phase even with
+512 rays. No service output was generated for these controls.

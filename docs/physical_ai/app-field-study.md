@@ -3202,3 +3202,30 @@ allocation before inspecting a new workcell return. Keep a uniform
 returned surface before accepting reduced counts. A missing site or a
 changed axis invalidates the label-only uncertainty model. No desktop
 measurement enters the [reference allocation](workcell-web-400-rim-budget.json).
+
+## Validating the frozen rim allocation
+
+The [candidate reader](../../scripts/workcell_rim_transfer.py) takes a GLB
+and a separately recorded SHA-256. It brackets first contact on each
+isolated bushing around the original pin axis and intersects the rim with
+surfaces reached within another 50 µm. It checks all angular offsets of
+the assigned ray layout and a uniform 512-ray control. Empty travel
+receives its own label. A gap in both layouts leaves coverage unresolved.
+
+```sh
+python -m scripts.workcell_rim_transfer FILE.glb SHA256
+python -m pytest -q tests/test_workcell_rim_transfer.py
+```
+
+All 36 source sites had clear travel. Translating source bushing 0-0
+along +X gives the following synthetic controls. A separate check casts
+rays at 64 offsets per layout to locate missed contacts.
+
+| Translation (µm) | 128 rays | 512 rays |
+|---:|---|---|
+| 17 | Gap | Gap |
+| 18 | Gap | Covered |
+| 20 | Covered | Covered |
+
+Near tangency a smaller interference can be harder to detect. These results
+concern isolated projected surfaces and exclude occlusion from other parts.

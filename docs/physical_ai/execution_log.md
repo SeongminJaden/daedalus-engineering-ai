@@ -25044,3 +25044,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Matched directions](dataset.md#matched-annular-directions) verified 384 commands. All nine timed references differ across sectors. Reused traces retain the original calibration split. Next evaluate a second build on the registered positive sweep at the high-preload 0.336 N·m reading with the same reference schedule.
 - [Rim budget](web-report-index.md#rim-ray-allocation-across-36-sites) reduces the retrospective count from 18,432 to 5,120 with correct labels. APP transfer needs a fresh phase check. 27 focused tests passed.
 - WEB still showed 19 reports without a pricing reply. APP eligibility remains unverified. No service uploads, GPU sessions or charges.
+
+## 2026-12-28 KST — High-preload outward transfer and rim coverage
+
+- [High preload](pai-5-codesign.md#positive-sweep-at-high-preload) passed the outward index. Verified all four references, achieved handoffs and applied shoulder RMS. Next carry the achieved fourth-knot state into the 64-command station return with the same 0.336 N·m reading.
+- [Transfer controls](app-field-study.md#validating-the-frozen-rim-allocation) revealed an uncovered phase at 512 rays near tangency. All 36 uncompressed source sites had clear travel. 26 focused tests passed.
+- WEB still showed 19 reports without a pricing reply. APP access remains unverified. No service run, upload, debit or GPU session.
