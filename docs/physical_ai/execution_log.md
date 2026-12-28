@@ -25117,3 +25117,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [WEB 400](web-report-index.md#web-400-report-export-and-vertex-accounting) exported a readable three-page report. Independent decoding matched triangle and texture-byte figures. Position entries declined 39.15% compared with 69.7% for reported vertices. The accounting stage is unverified. Two public tests passed.
 - Pricing, platform attribution and preview inquiries remain New. No duplicate issue, upload, new optimization or charge. APP access remains unverified.
+
+## 2026-12-28 KST — Direct WEB delivery check
+
+- [WEB 409](web-report-index.md#web-409-direct-delivery-check) delivered the same raw GLB as the archive via Reports. Byte comparison, SHA-256 and header checks agreed. The negative-control regression passed.
+- No new issue, run or charge. The QA stage, pricing, preview and platform inquiries remain pending. APP access remains unverified.

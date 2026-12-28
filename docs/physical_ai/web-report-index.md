@@ -2920,8 +2920,8 @@ back from a different job. The QA row displayed raw file data with 1,292
 input bytes and 8,761 output bytes (+578.096%). The growth panel showed
 “— → 8,761”. The December 11 [archived download](mirrored-jaws-web-409.json)
 contains 6,532 bytes (+405.573%). Both GLB headers match their file lengths.
-QA exceeds the archived GLB by 2,229 bytes. The QA processing stage and
-current download identity are unknown. The labels report (392) displayed
+QA exceeds the archived GLB by 2,229 bytes. The QA processing stage remains unknown. The
+[delivery check](#web-409-direct-delivery-check) verified the current file. The labels report (392) displayed
 both sizes and growth. This concerns provenance and missing display fields,
 independently of whether optimization reduced file size.
 
@@ -3043,3 +3043,14 @@ JPEGs. This corroborates the existing marker evidence.
 
 Reproduce with `python -m scripts.web_400_delivery` using the archived
 pair. Public controls cover instancing and an embedded texture.
+
+## WEB 409 direct delivery check
+
+On December 28 the Jobs export action produced no verified local file.
+Reports → mirrored → Export → Download delivered one raw GLB without
+opening a 3D viewer. Its 6,532 bytes matched the December 11 archive
+byte for byte. The GLB header length and [archived SHA-256](mirrored-jaws-web-409.json)
+also matched. The direct download thus rules out a changed file or a ZIP
+envelope on this route as explanations for the 2,229-byte difference.
+It does not identify the processing stage behind the QA figure. Retain
+this evidence for the existing inquiry. No new optimization was run.
