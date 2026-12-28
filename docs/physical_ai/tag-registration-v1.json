@@ -1,0 +1,168 @@
+{
+  "schema": "daedalus.tag_registration.v1",
+  "opencv": "4.11.0",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "step_sha256": "5a84124a6e26f37c1eec4d7c239312e8b0a95a862a6855a89b656bb327dddea5",
+  "vfov_deg": 60,
+  "offset_m": 0.5411616449757595,
+  "scope": "Synthetic guarded detector estimates against LINEAR material points. Known plate geometry and source plane calibration. No depth estimation.",
+  "frames": [
+    {
+      "time_s": 0.0,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951466338,
+        "landmark_error_mm": 0.26637417308266553
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951466338,
+        "landmark_error_mm": 0.26637417308266553
+      }
+    },
+    {
+      "time_s": 0.125,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951466338,
+        "landmark_error_mm": 0.26637417308266553
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951466338,
+        "landmark_error_mm": 0.26637417308266553
+      }
+    },
+    {
+      "time_s": 0.25,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951466338,
+        "landmark_error_mm": 0.26637417308266553
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951466338,
+        "landmark_error_mm": 0.26637417308266553
+      }
+    },
+    {
+      "time_s": 0.375,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951468854,
+        "landmark_error_mm": 0.3219615028432224
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951468854,
+        "landmark_error_mm": 7.699124613326429
+      }
+    },
+    {
+      "time_s": 0.5,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951463945,
+        "landmark_error_mm": 0.22687871655879865
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951463945,
+        "landmark_error_mm": 0.22687871655879865
+      }
+    },
+    {
+      "time_s": 0.625,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951463155,
+        "landmark_error_mm": 0.22445620755057605
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951463155,
+        "landmark_error_mm": 7.79201172376658
+      }
+    },
+    {
+      "time_s": 0.75,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951463108,
+        "landmark_error_mm": 0.11687491978153886
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951463108,
+        "landmark_error_mm": 0.11687491978153886
+      }
+    },
+    {
+      "time_s": 0.875,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951464714,
+        "landmark_error_mm": 0.22833317121597202
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951464714,
+        "landmark_error_mm": 7.8940512320837435
+      }
+    },
+    {
+      "time_s": 1.0,
+      "linear": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951466338,
+        "landmark_error_mm": 0.2858076255970778
+      },
+      "step": {
+        "ids": [
+          17
+        ],
+        "center_error_mm": 0.10423238951466338,
+        "landmark_error_mm": 0.2858076255970778
+      }
+    }
+  ],
+  "landmark_uv": [
+    0.23,
+    0.37
+  ]
+}

@@ -311,3 +311,26 @@ incorrect intermediate orientations.
 Run `python -m scripts.tag_turn_pose` with the detector version above.
 The experiment uses synthetic planar projections and a deliberately altered
 animation. It measures neither full 3D pose nor service behavior.
+
+## Material point registration
+
+The [registration experiment](tag-registration-v1.json) measures how
+the orientation discrepancy affects a target away from the rotation axis.
+OpenCV's four detected corners span the inner eight cells of the ten-cell
+texture. Bilinear interpolation locates the center and the original
+material coordinate (0.23, 0.37). We map both estimates to the source
+plane using the known camera projection and plate dimensions.
+
+| Time (s) | LINEAR target error (mm) | STEP target error (mm) |
+| ---: | ---: | ---: |
+| 0.375 | 0.322 | 7.699 |
+| 0.625 | 0.224 | 7.792 |
+| 0.875 | 0.228 | 7.894 |
+
+Center error rounds to 0.104 mm in all 18 images. The other six pairs
+give identical target estimates. A centered inspection would miss a
+displacement of over 7 mm at this off-axis target. This comparison uses a
+synthetic hold and a calibrated plane. Depth, robot execution and service
+processing remain unmeasured.
+
+Reproduce with `python -m scripts.tag_turn_registration` using OpenCV 4.11.0.

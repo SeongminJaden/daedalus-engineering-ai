@@ -27,7 +27,7 @@ def delta(a, b):
     return (a - b + 180) % 360 - 180
 
 
-def report():
+def evaluate(score, schema, scope):
     import cv2
     from scripts.prepare_fiducial_target import detect
 
@@ -49,14 +49,24 @@ def report():
         for label, (origin, axes) in (("linear", original), ("step", held)):
             frame = study.frame(camera, origin, axes, pixels, xy)
             ids, corners = detect(frame, dictionary)
-            row[label] = dict(ids=ids, projected_deg=angle(axes[:, 0]), detected_deg=observed(ids, corners))
+            row[label] = score(ids, corners, axes, original)
+        rows.append(row)
+    return dict(schema=schema, opencv=cv2.__version__, source_sha256=lens["source_sha256"],
+                step_sha256=payload.tag.sha(step), vfov_deg=camera["vfov_deg"], offset_m=lens["offset_m"],
+                scope=scope,
+                frames=rows)
+
+
+def report():
+    def score(ids, corners, axes, original):
+        return dict(ids=ids, projected_deg=angle(axes[:, 0]), detected_deg=observed(ids, corners))
+
+    result = evaluate(score, "daedalus.tag_pose.v1",
+                      "Synthetic guarded image angles, clockwise from image right. Null for ambiguous or missing ID 17.")
+    for row in result["frames"]:
         for key in ("projected_deg", "detected_deg"):
             row["step_minus_linear_" + key] = delta(row["step"][key], row["linear"][key])
-        rows.append(row)
-    return dict(schema="daedalus.tag_pose.v1", opencv=cv2.__version__, source_sha256=lens["source_sha256"],
-                step_sha256=payload.tag.sha(step), vfov_deg=camera["vfov_deg"], offset_m=lens["offset_m"],
-                scope="Synthetic guarded image angles, clockwise from image right. Null for ambiguous or missing ID 17.",
-                frames=rows)
+    return result
 
 
 if __name__ == "__main__":

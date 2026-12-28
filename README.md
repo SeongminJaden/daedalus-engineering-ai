@@ -3937,3 +3937,7 @@ In a [matched simulation](docs/physical_ai/pai-5-codesign.md#preload-and-stiffne
 giving the controller the exact spring preload reduced peak sampled
 error to 0.316 mm. Exact stiffness alone left 0.587 mm. The experiment
 isolates sensitivity to calibration on the first two segments.
+
+With [independently rounded sensor readings](docs/physical_ai/pai-5-codesign.md#finite-tare-resolution),
+a 0.005 N·m step kept peak sampled error below 0.364 mm across the
+modeled stationary bias range for this build and two-segment motion.

@@ -2725,3 +2725,30 @@ vary tare resolution under the same stationary bias and retain both
 rounded readings before subtraction.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_ablation`.
+
+## Finite tare resolution
+
+The [finite sensor experiment](embodiment-annular-tare-resolution-v1.json)
+retains the same simulated build, nominal controller stiffness and first
+two segments. Unloaded and loaded readings share a constant bias within
+±0.020 N·m. We round each independently to the nearest count, breaking
+ties away from zero, then subtract the unloaded count. We enumerate each
+rounding boundary and every intervening interval.
+
+| Step (N·m) | Possible estimates (N·m) | Worst sampled arc error (mm) | All estimates pass |
+| ---: | --- | ---: | --- |
+| 0.010 | 0.330, 0.340 | 0.597 | No |
+| 0.005 | 0.335, 0.340 | 0.363 | Yes |
+| 0.002 | 0.336, 0.338 | 0.316 | Yes |
+
+At 0.002 N·m, a bias of −0.001 N·m maps the unloaded and loaded
+readings to −1 and 168 counts. The difference gives 0.338 N·m.
+Every open interval gives 0.336 N·m. Sampling only interval interiors
+would omit the second estimate.
+
+Five distinct controller inputs required ten segments. Five traces came
+from identical archived inputs. Of the three tested steps, 0.005 N·m is
+the coarsest that passes both segments for every modeled bias. This
+result excludes drift, other builds, later segments and sensor hardware.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_resolution`.

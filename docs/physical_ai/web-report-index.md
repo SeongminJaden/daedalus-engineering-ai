@@ -2726,3 +2726,5 @@ The [single-camera field of view](workcell-tag-turn.md#single-camera-field-of-vi
 [Local AprilTag recognition](workcell-tag-turn.md#projected-apriltag-recognition) recovered ID 17 in nine guarded frames at the selected wider field, compared with four at the narrower offset view.
 
 [Guarded orientation control](workcell-tag-turn.md#directed-marker-orientation) shows why future WEB outputs should be compared between keyframes even when every marker ID matches.
+
+[Material point registration](workcell-tag-turn.md#material-point-registration) adds a local comparison for future WEB returns. Center error stays below 0.11 mm while the held animation misses the off-axis target by over 7 mm at three midpoints.

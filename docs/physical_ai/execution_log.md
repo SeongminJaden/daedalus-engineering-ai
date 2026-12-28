@@ -24924,3 +24924,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Two-segment ablation](pai-5-codesign.md#preload-and-stiffness-ablation) held the simulated plant fixed. Exact preload alone cleared the arc limit. Exact stiffness alone failed. Next evaluate finite sensor resolution with independently rounded tare and loaded readings.
 - [Guarded marker angles](workcell-tag-turn.md#directed-marker-orientation) identified three intermediate errors near 15° despite correct IDs throughout. Both local archives reproduced byte-identically. 56 focused tests passed and the generated site matched its sources.
 - WEB listed 19 reports with no reply on preflight pricing. APP host approval remains unverified. No upload, debit, service test or cloud action occurred.
+
+## 2026-12-28 KST — Finite tare resolution and target registration
+
+- [Finite sensor resolution](pai-5-codesign.md#finite-tare-resolution) reduced the worst two-segment arc error to 0.363 mm at 0.005 N·m per count. Next carry both reachable estimates through the remaining two segments and check full-index duty.
+- [Target registration](workcell-tag-turn.md#material-point-registration) measured 7.699–7.894 mm off-axis error in the three synthetic held midpoints. All 62 focused tests passed. Both archives and the earlier angle report reproduced byte-identically. Site generation verified.
+- WEB still showed 19 reports and no reply to the pricing question. APP approval remains unverified. No job, upload, debit or cloud action occurred.

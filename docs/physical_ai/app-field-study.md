@@ -2998,3 +2998,5 @@ The [single-camera field of view](workcell-tag-turn.md#single-camera-field-of-vi
 [Local AprilTag recognition](workcell-tag-turn.md#projected-apriltag-recognition) recovered ID 17 in nine guarded frames at the selected wider field, compared with four at the narrower offset view.
 
 [Offline orientation control](workcell-tag-turn.md#directed-marker-orientation) retains all IDs under a synthetic STEP substitution while three intermediate orientations differ by approximately 15°. No APP run was involved.
+
+For a future APP export, retain both the center and [off-axis target](workcell-tag-turn.md#material-point-registration) in the paired comparison. The synthetic animation control quantifies their different sensitivity to rotation.
