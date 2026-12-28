@@ -25002,3 +25002,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Build identification](pai-5-codesign.md#identifying-the-spring-before-sensor-selection) preserves ambiguity at the inclusive boundary. Next connect the design decision to independent task selection and quantify how much evidence is shared across candidate routes before making transfer claims.
 - [Encoder reference error](web-report-index.md#independent-encoder-reference-error) uses archived WEB 615 results. The APP bundle review now rejects remote session evidence expiring mid-run. 47 focused tests passed.
 - WEB had 19 reports with no response on pricing or encoder slots. APP approval remains unverified. No uploads, charges or cloud resources.
+
+## 2026-12-28 KST — Opposite sector registration and matched encoder phases
+
+- [Second sector](pai-5-codesign.md#opposite-sector-transfer-protocol) shares one station and no index prefix. Next verify the sealed registration, solve the four new IK targets sequentially and retain failed joint or stock checks before dynamic replay.
+- [Matched encoder phases](web-report-index.md#clock-phase-overlap-on-web-615) reproduced the archived WEB 615 comparison using the local source. The future APP reader requires a pinned mesh digest. 43 focused tests passed.
+- WEB still displayed 19 reports without pricing or encoder replies. APP approval remains unverified. No service run, upload, credit debit or cloud session.

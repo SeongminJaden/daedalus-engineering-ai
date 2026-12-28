@@ -1,0 +1,41 @@
+{
+  "schema": "daedalus.encoder_phase_pair.v1",
+  "web_archive_sha256": "98e7bb9fb8e5becc860efd635c96b66bdf70206b40d7a63f1405647b4885637d",
+  "candidate_sha256": "c49f3a9f4b1aa7d60e963edde97d3b2c3739543d3d7b0c75bce943d8ebdeb447",
+  "pairs": [
+    {
+      "exposure_us": 4.39,
+      "fractions": {
+        "neither": 0.993315328956669,
+        "first_only": 0.006684671043331036,
+        "second_only": 0.0,
+        "both": 0.0
+      }
+    },
+    {
+      "exposure_us": 5.0,
+      "fractions": {
+        "neither": 0.34096916110866005,
+        "first_only": 0.65903083889134,
+        "second_only": 0.0,
+        "both": 0.0
+      }
+    },
+    {
+      "exposure_us": 5.26,
+      "fractions": {
+        "neither": 0.0005156861661816947,
+        "first_only": 0.9994843138338183,
+        "second_only": 0.0,
+        "both": 0.0
+      }
+    }
+  ],
+  "web_439_vs_500": {
+    "neither": 0.34096916110866005,
+    "first_only": 0.0,
+    "second_only": 0.6523461678480089,
+    "both": 0.006684671043331036
+  },
+  "scope": "WEB 615 first, supplied mesh second. Same uniform phase, one turn, deficit below 2048 counts. Cross-exposure control compares WEB 4.39 and 5.00 us. No hardware data."
+}

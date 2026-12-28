@@ -2771,3 +2771,13 @@ compliance and ±80 leaves the decision ambiguous. A 360-count residual
 remains outside the limit through ±278 counts. At ±279 it could reach
 81 counts exactly. Run `python -m scripts.encoder_reference_guard` to
 reproduce this offline comparison. No physical accuracy was measured.
+
+## Clock phase overlap on WEB 615
+
+The [matched phase analysis](encoder-web-615-phase-pair.json) compares
+one-turn deficits at identical clock offsets. At 6000 rpm and a 120 µm
+beam, every phase with a deficit at 4.39 µs also has a deficit at 5.00 µs.
+The longer exposure adds 65.235 percentage points of phase coverage with
+a deficit. The source GLB has no deficit at either exposure or at 5.26 µs.
+These fractions measure intervals of initial phase in a model. No new
+optimization or physical experiment took place.

@@ -2972,3 +2972,21 @@ are hypothetical and the build roster contains only two simulations.
 ```sh
 python -m projects.manipulator.embodiment_annular_tare_identification --observation .320 .016
 ```
+
+## Opposite sector transfer protocol
+
+The [second route](embodiment-annular-task-transfer-v1.json) changes the
+sign of the 30° sweep while retaining the fixture, station, release,
+design and command schedule. Only the station coincides among the five
+boundaries. The nearest pair of nonstation targets is 15.663 mm apart.
+The first four directed segments have no common prefix.
+
+The prior 150 bias cells reference eight episodes and 66 distinct trace
+hashes in one evaluation group. Seven episodes passed. No episode covers
+the new route. Its sensor choice remains open pending four endpoint IK
+solutions, stock clearance checks and sequential simulation with return
+and repeat. The shared release limits claims of task independence.
+
+```sh
+python -m projects.manipulator.embodiment_annular_task_transfer
+```

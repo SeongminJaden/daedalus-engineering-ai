@@ -3126,3 +3126,17 @@ This is a candidate configuration. No cloud session has been verified.
 The bundle review checks each provider-specific record through the planned
 session end. A synthetic Lambda session with remote graphics evidence
 expiring halfway through now fails even if that evidence is valid at launch.
+
+## Encoder phase comparison
+
+For an authorized future return in the original encoder frame, supply
+its independently recorded SHA-256 to the [comparison](../../scripts/encoder_phase_pair.py).
+The first scene is the archived WEB 615 result. The second is the supplied
+mesh. The two exclusive phase fractions distinguish shifted failures even
+when aggregate counts match. A missing slot or ambiguous track assignment
+requires a separate geometric review. The following local control uses the
+uncompressed source as the second scene.
+
+```sh
+python -m scripts.encoder_phase_pair docs/physical_ai/encoder-disk-001.glb c49f3a9f4b1aa7d60e963edde97d3b2c3739543d3d7b0c75bce943d8ebdeb447
+```

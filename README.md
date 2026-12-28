@@ -3939,3 +3939,8 @@ simulated builds requires 0.002 N·m.
 An [independent preload reading](docs/physical_ai/pai-5-codesign.md#identifying-the-spring-before-sensor-selection)
 can narrow the sensor choice. The evaluator retains both simulated builds
 when their measurement intervals meet and abstains outside both ranges.
+
+The [opposite 30° sector](docs/physical_ai/pai-5-codesign.md#opposite-sector-transfer-protocol)
+shares the release station and changes all four Cartesian targets. Its
+registration keeps the original route's sensor decision separate until
+the new motions are tested.

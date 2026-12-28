@@ -1,0 +1,158 @@
+{
+  "archived": {
+    "bias_cells": 150,
+    "distinct_trace_hashes": 66,
+    "episodes": 8,
+    "evaluation_group": "station-index-return-repeat/shared-release",
+    "fixed_full_bias_selection": "0.002",
+    "passing_episodes": 7
+  },
+  "geometry_overlap": {
+    "matching_directed_index_prefix_segments": 0,
+    "min_new_knot_to_prior_knot_m": 0.01566314306640618,
+    "nearest_prior_boundary_per_new_knot_m": [
+      0.007848375507617142,
+      0.01566314306640619,
+      0.023410838641935362,
+      0.031058285412302458
+    ],
+    "shared_boundary_index_pairs": [
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "proposed": {
+    "episode_count": 0,
+    "executed_trace_count": 0,
+    "physical_pass": null,
+    "selected_sensor_step_nm": null,
+    "status": "unassessed",
+    "transferable_route_outcome_count": 0,
+    "unassessed": [
+      "design-specific IK and stock checks",
+      "achieved-state motions and returns",
+      "sampled arc and structural gates",
+      "six-second motor duty per reading"
+    ]
+  },
+  "registration": {
+    "arc_cap_m": 0.0005,
+    "builds": {
+      "high_preload": [
+        1.05,
+        0.95
+      ],
+      "low_preload": [
+        0.95,
+        1.05
+      ]
+    },
+    "caps": {
+      "mass_kg": 1.2,
+      "requested_torque_nm": 3.7,
+      "stress_pa": 92000.0
+    },
+    "center_m": [
+      0.52,
+      0.16,
+      0.12
+    ],
+    "design": {
+      "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+      "drive": "cubemars_ak70_10_kv100",
+      "inertia_kg_m2": 0.007534787999999999,
+      "mass_kg": 0.8591544384615386
+    },
+    "frame": "arm_base_xyz_m",
+    "limits": {
+      "displacement_limit_m": 5e-07,
+      "goal_limit_m": 0.001,
+      "stress_limit_pa": 100000.0,
+      "torque_cap_nm": 4.0
+    },
+    "nominal_spring": [
+      0.32,
+      0.5
+    ],
+    "payload_kg": 0.11,
+    "phase_ticks": [
+      [
+        16,
+        16,
+        16,
+        16
+      ],
+      [
+        64
+      ],
+      [
+        16,
+        16,
+        16,
+        16
+      ]
+    ],
+    "phases": [
+      "four_arc_knots",
+      "point_to_point_return_to_station",
+      "repeat_four_arc_knots"
+    ],
+    "radius_m": 0.06,
+    "rates_hz": [
+      32,
+      256
+    ],
+    "reference_rule": "Solve four new endpoint IKs from the shared initial state; carry achieved q/qd/reference sequentially. Return to the registered station reference.",
+    "release_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca",
+    "rule": "Reverse the sign of the registered sweep about the same center, from the same station.",
+    "sensor_steps_nm": [
+      "0.005",
+      "0.002"
+    ],
+    "shoulder_rms_cap_nm": 3.2834999999999996,
+    "start_rad": 2.356194490192345,
+    "stationary_bias_interval_nm": [
+      "-.020",
+      ".020"
+    ],
+    "sweep_rad": 0.5235987755982988,
+    "task": "annular_opposite_sector_index_return_repeat",
+    "xyz_boundaries_m": [
+      [
+        0.47757359312880715,
+        0.20242640687119284,
+        0.12
+      ],
+      [
+        0.4723987995825259,
+        0.19652568574052326,
+        0.12
+      ],
+      [
+        0.46803847577293367,
+        0.19,
+        0.12
+      ],
+      [
+        0.4645672280493228,
+        0.1829610059419054,
+        0.12
+      ],
+      [
+        0.4620444504226559,
+        0.17552914270615128,
+        0.12
+      ]
+    ]
+  },
+  "registration_sha256": "10a7acfd5ece394aed1ef351c80c788d6fad115a0368ad78fb5a21cc513ab25b",
+  "schema": "daedalus.annular-task-transfer.v1",
+  "scope": "One derived Cartesian route with a shared fixture, station, release and design lineage. Geometric separation is measured against the archived index only. Source bias cells and trace hashes count reused evidence; neither provides a new independent task trial.",
+  "sources": {
+    "embodiment-annular-arc-replay-v1.json": "81afe0cd0d95bb988ab609763ee944aa599dc7c085882dbda29640bfdb3ba333",
+    "embodiment-annular-tare-dataset-v1.json": "6cabe4185e85ea41c9cb5bfc5400ab67742410702fda781d09de9d5d3d4d48fa",
+    "embodiment-annular-tare-transfer-v1.json": "13d8e5707a7089938416f43de89cd788f0ef5662287259711b081e87938e3793"
+  }
+}
