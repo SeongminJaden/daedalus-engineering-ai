@@ -2793,3 +2793,24 @@ positions, velocities and references. Repeated duty and temperature
 remain unmeasured.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_return`.
+
+## Second index after return
+
+The [second index](embodiment-annular-tare-repeat-v1.json) repeats the
+four original references from the simulated position, velocity and
+reference reached after the direct return. Both preload estimates
+complete all four segments. The six-second window contains 192 applied
+motor commands across the first index, direct return and second index.
+
+| Preload estimate (N·m) | First peak arc error (mm) | Second peak arc error (mm) | Second endpoint error (mm) | Six-second shoulder RMS (N·m) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0.335 | 0.458 | 0.458 | 0.361 | 3.227 |
+| 0.340 | 0.184 | 0.207 | 0.087 | 3.222 |
+
+At 0.340 N·m the largest second-index deviation occurs at tick zero,
+before the first new command. Reusing the first index would miss this
+handoff effect. Both records remain within the 0.500 mm sampled arc and
+3.2835 N·m shoulder RMS limits. Neither record includes setup, a second
+return, thermal behavior or sensor drift.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_repeat`.

@@ -16385,3 +16385,26 @@ clock quantization or hardware measurements.
 Run `python -m scripts.encoder_edge_balance` against the archived exposure
 records and `python -m pytest tests/test_encoder_edge_balance.py` for the
 constructed examples.
+
+### Encoder error at a geared joint
+
+The [joint readout calculation](encoder-web-615-joint-readout.json) maps
+the archived one-second clock records to an illustrative motor encoder
+with 2048 counts per revolution, a 100:1 reduction and a 200 mm radius.
+At 6000 rpm the motor completes 100 turns. For a deficit of d counts,
+the estimated tip differs from the expected position by
+400 |sin(π d / 204800)| mm. The first 0.5 mm exceedance occurs at 82 counts.
+
+| Integration | Source, five clocks | WEB 615, nominal clock | WEB 615, four offset clocks |
+| --- | ---: | ---: | ---: |
+| 4.39 µs | 0 mm | 2.454 mm | 0.012 mm |
+| 5 µs | 0 mm | 4.909 mm | 2.209–2.283 mm |
+
+Six of ten returned-geometry estimates exceed the illustrative limit.
+The five clocks use the same initial phase. These are selected conditions,
+so the fraction cannot estimate a failure probability. The model omits
+index correction, compliance and feedback. The discrepancy applies to
+the inferred endpoint. Actual link motion was never measured.
+
+Run `python -m scripts.encoder_joint_readout` against the
+[free-running clock archive](encoder-web-615-frequency.json).

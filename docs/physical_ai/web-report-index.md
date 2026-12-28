@@ -2732,3 +2732,5 @@ The [single-camera field of view](workcell-tag-turn.md#single-camera-field-of-vi
 The [source exposure control](workcell-tag-turn.md#exposure-duration) identifies a potential confound in moving-frame comparisons. Record shutter duration before attributing marker angle error to WEB processing.
 
 [Encoder edge balance](pai-2-compression.md#encoder-edge-balance) distinguishes reverse steps and missing edges at the same signed count. This extends the existing WEB 615 evidence through offline analysis.
+
+[Encoder readout at a geared joint](pai-2-compression.md#encoder-error-at-a-geared-joint) translates WEB 615 clock records into hypothetical endpoint discrepancies. The underlying WEB report is unchanged.

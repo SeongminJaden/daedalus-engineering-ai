@@ -1,0 +1,191 @@
+{
+  "schema": "daedalus.encoder_joint_readout.v1",
+  "parent_sha256": "4f33977e2a1e49cd1a6d869b353cb801263e371533e3eed687faff234252b79b",
+  "reduction": 100,
+  "radius_mm": 200,
+  "limit_mm": 0.5,
+  "max_missing_on_first_half_turn": 81,
+  "rows": [
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": 0,
+      "missing": 0,
+      "output_lag_deg": 0.0,
+      "tip_error_mm": 0.0,
+      "within_limit": true
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": -1,
+      "missing": 0,
+      "output_lag_deg": 0.0,
+      "tip_error_mm": 0.0,
+      "within_limit": true
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": 1,
+      "missing": 0,
+      "output_lag_deg": 0.0,
+      "tip_error_mm": 0.0,
+      "within_limit": true
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": -65.536,
+      "missing": 0,
+      "output_lag_deg": 0.0,
+      "tip_error_mm": 0.0,
+      "within_limit": true
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": 65.536,
+      "missing": 0,
+      "output_lag_deg": 0.0,
+      "tip_error_mm": 0.0,
+      "within_limit": true
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": 0,
+      "missing": 0,
+      "output_lag_deg": 0.0,
+      "tip_error_mm": 0.0,
+      "within_limit": true
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": -1,
+      "missing": 0,
+      "output_lag_deg": 0.0,
+      "tip_error_mm": 0.0,
+      "within_limit": true
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": 1,
+      "missing": 0,
+      "output_lag_deg": 0.0,
+      "tip_error_mm": 0.0,
+      "within_limit": true
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": -65.536,
+      "missing": 0,
+      "output_lag_deg": 0.0,
+      "tip_error_mm": 0.0,
+      "within_limit": true
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": 65.536,
+      "missing": 0,
+      "output_lag_deg": 0.0,
+      "tip_error_mm": 0.0,
+      "within_limit": true
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": 0,
+      "missing": 400,
+      "output_lag_deg": 0.703125,
+      "tip_error_mm": 2.45435385966179,
+      "within_limit": false
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": -1,
+      "missing": 2,
+      "output_lag_deg": 0.003515625,
+      "tip_error_mm": 0.012271846301160008,
+      "within_limit": true
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": 1,
+      "missing": 2,
+      "output_lag_deg": 0.003515625,
+      "tip_error_mm": 0.012271846301160008,
+      "within_limit": true
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": -65.536,
+      "missing": 2,
+      "output_lag_deg": 0.003515625,
+      "tip_error_mm": 0.012271846301160008,
+      "within_limit": true
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": 65.536,
+      "missing": 2,
+      "output_lag_deg": 0.003515625,
+      "tip_error_mm": 0.012271846301160008,
+      "within_limit": true
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": 0,
+      "missing": 800,
+      "output_lag_deg": 1.40625,
+      "tip_error_mm": 4.90861531428797,
+      "within_limit": false
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": -1,
+      "missing": 368,
+      "output_lag_deg": 0.646875,
+      "tip_error_mm": 2.258007727225165,
+      "within_limit": false
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": 1,
+      "missing": 366,
+      "output_lag_deg": 0.643359375,
+      "tip_error_mm": 2.2457360753917195,
+      "within_limit": false
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": -65.536,
+      "missing": 360,
+      "output_lag_deg": 0.6328125,
+      "tip_error_mm": 2.208921107254941,
+      "within_limit": false
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": 65.536,
+      "missing": 372,
+      "output_lag_deg": 0.65390625,
+      "tip_error_mm": 2.282551024504533,
+      "within_limit": false
+    }
+  ],
+  "scope": "Ideal motor-side encoder, one second at 6000 rpm, 100:1 reduction, no reset. End-of-window position estimate only. No physical tip motion or feedback simulation."
+}
