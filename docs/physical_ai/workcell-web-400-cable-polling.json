@@ -1,0 +1,176 @@
+{
+  "schema": "daedalus.workcell_cable_polling.v1",
+  "parent_sha256": "11eaf70e04a890809894a13c944516ae131e4c501c0fde0740f1020a226dd537",
+  "sample_hz": 500,
+  "rows": [
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 1,
+      "delay_ms": 0,
+      "minimum_sufficient_poll_hz": 48,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 1,
+      "delay_ms": 1,
+      "minimum_sufficient_poll_hz": 50,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 1,
+      "delay_ms": 3,
+      "minimum_sufficient_poll_hz": 55,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 2,
+      "delay_ms": 0,
+      "minimum_sufficient_poll_hz": 59,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 2,
+      "delay_ms": 1,
+      "minimum_sufficient_poll_hz": 62,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 2,
+      "delay_ms": 3,
+      "minimum_sufficient_poll_hz": 71,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 4,
+      "delay_ms": 0,
+      "minimum_sufficient_poll_hz": 109,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 4,
+      "delay_ms": 1,
+      "minimum_sufficient_poll_hz": 122,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 4,
+      "delay_ms": 3,
+      "minimum_sufficient_poll_hz": 161,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 8,
+      "delay_ms": 0,
+      "minimum_sufficient_poll_hz": 806,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 8,
+      "delay_ms": 1,
+      "minimum_sufficient_poll_hz": 4153,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 8,
+      "delay_ms": 3,
+      "minimum_sufficient_poll_hz": null,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 1,
+      "delay_ms": 0,
+      "minimum_sufficient_poll_hz": 298,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 1,
+      "delay_ms": 1,
+      "minimum_sufficient_poll_hz": 425,
+      "covered_at_500hz": true
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 1,
+      "delay_ms": 3,
+      "minimum_sufficient_poll_hz": 2795,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 2,
+      "delay_ms": 0,
+      "minimum_sufficient_poll_hz": null,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 2,
+      "delay_ms": 1,
+      "minimum_sufficient_poll_hz": null,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 2,
+      "delay_ms": 3,
+      "minimum_sufficient_poll_hz": null,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 4,
+      "delay_ms": 0,
+      "minimum_sufficient_poll_hz": null,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 4,
+      "delay_ms": 1,
+      "minimum_sufficient_poll_hz": null,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 4,
+      "delay_ms": 3,
+      "minimum_sufficient_poll_hz": null,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 8,
+      "delay_ms": 0,
+      "minimum_sufficient_poll_hz": null,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 8,
+      "delay_ms": 1,
+      "minimum_sufficient_poll_hz": null,
+      "covered_at_500hz": false
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 8,
+      "delay_ms": 3,
+      "minimum_sufficient_poll_hz": null,
+      "covered_at_500hz": false
+    }
+  ],
+  "scope": "Latched five-hit alarm, one packet loss, bounded ordered delivery delay and one full asynchronous poll period. Null means no guarantee from the common interval. No stopping dynamics."
+}

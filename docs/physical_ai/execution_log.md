@@ -24990,3 +24990,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Matched sensor resolution](dataset.md#matched-sensor-resolution) links eight archived simulations across 150 paired conditions. The low-preload failure spans 0.008 N·m of bias. Next test selection under declared uncertainty intervals while retaining censored outcomes and avoiding frequency weights.
 - [Discrete adjustment](app-field-study.md#discrete-jaw-adjustment) requires 1.40 mm peak travel with two moving teeth. 63 focused tests passed.
 - WEB still showed 19 reports and no quote clarification. APP access remains unverified. No uploads, optimization jobs, credit debits or GPU launches.
+
+## 2026-12-28 KST — Sensor choice and controller polling
+
+- [Bounded bias](pai-5-codesign.md#selecting-sensor-resolution-under-bounded-bias) shows a single endpoint changes the coarsest passing sensor choice. Next compare a fixed sensor choice against a build-conditioned choice with uncertain build identification, keeping evaluation groups intact.
+- [Polling](web-report-index.md#controller-polling-after-packet-loss) separates packet availability from alarm consumption on archived WEB 400. [Lambda screening](app-field-study.md#lambda-a10-desktop-screening) now requires remote session and license return evidence. 47 focused tests passed.
+- WEB showed 19 reports and no pricing reply. APP approval remains unverified. No uploads, charges or cloud sessions.

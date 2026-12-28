@@ -54,3 +54,21 @@ def test_guide_installation_and_rendering_prerequisites():
     assert {"memory_overclock_disabled_unverified", "vulkan_unverified"} <= set(screen(record, NOW)["blockers"])
     record["hardware"].update(memory_overclock_disabled=True, vulkan_available=True)
     assert screen(record, NOW)["status"] == "review_required"
+
+
+def test_lambda_remote_session_and_license_return():
+    record = fixture()
+    record.update(provider="lambda", workflow="3dgs")
+    hw = record["hardware"]
+    hw.update(cpu_threads=30, ram_gib=226, exposed_vram_gib=24, vulkan_available=True)
+    del hw["physical_cpu_cores"]
+    needed = ("remote_desktop", "license_return_plan", "remote_nvidia_vulkan")
+    blockers = screen(record, NOW)["blockers"]
+    assert "below_or_unknown:physical_cpu_cores" in blockers
+    assert all("unverified:" + key in blockers for key in needed)
+    hw["physical_cpu_cores"] = 15
+    for key in needed:
+        record["evidence"][key] = dict(record["evidence"]["billing"], reference="synthetic:" + key)
+    assert screen(record, NOW)["status"] == "review_required"
+    record["evidence"]["remote_nvidia_vulkan"]["host_id"] = "other"
+    assert screen(record, NOW)["blockers"] == ["unverified:remote_nvidia_vulkan"]

@@ -3106,3 +3106,19 @@ to 2.80 mm with one movable tooth and from 1.25 to 1.40 mm with two.
 Both settings one increment below these limits fail exhaustive checks.
 The assumed grid and build errors are illustrative. Run
 `python -m scripts.gripper_pad_grid` for the offline section analysis.
+
+## Lambda A10 desktop screening
+
+The [single A10 listing](https://docs.lambda.com/products/instances/)
+specifies 30 vCPUs, 226 GiB RAM, 24 GB GPU memory and 1.3 TiB root
+storage. [Ubuntu 24.04 x86-64](https://docs.lambda.com/products/instances/base-images/)
+and [remote desktop setup](https://docs.lambda.com/products/instances/connecting-desktop-environment/)
+are documented separately. Free workspace, physical cores, GPU driver,
+licensing and remote graphics still require host evidence.
+
+For provider `lambda`, the offline host screen additionally requires
+`remote_desktop` and `license_return_plan` evidence bound to the host.
+For 3DGS, `remote_nvidia_vulkan` must identify the NVIDIA device in the
+remote session. Plan to release the desktop license before instance
+termination. The shutdown deadline applies even if license return fails.
+This is a candidate configuration. No cloud session has been verified.

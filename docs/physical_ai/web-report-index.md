@@ -2748,3 +2748,15 @@ The [source exposure control](workcell-tag-turn.md#exposure-duration) identifies
 [Axial tooth correction](app-field-study.md#axial-correction-of-gripper-teeth) estimates the redesign needed to recover pad coverage on synthetic controls. No service output entered this calculation.
 
 [Discrete jaw adjustment](app-field-study.md#discrete-jaw-adjustment) supplies a local comparison for future returned meshes under fabrication and placement error. No optimizer output was used.
+
+## Controller polling after packet loss
+
+The [polling screen](workcell-web-400-cable-polling.json) reuses the
+[WEB 400 packet bounds](workcell-web-400-cable-packets.json). Subtract
+ordered transport delay and one full asynchronous controller period from
+the 500 Hz acquisition margin. At 1.25° tilt, single-sample packets leave
+3.358 ms before these costs. A 500 Hz controller covers 1 ms delay but
+loses the guarantee at 3 ms. At zero tilt even zero delay cannot guarantee
+an eight-sample packet reaches the next 500 Hz poll in time. The model
+assumes a latched alarm and excludes braking time. This is an offline
+timing calculation. Reproduce with `python -m scripts.workcell_cable_polling`.

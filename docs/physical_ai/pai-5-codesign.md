@@ -2938,3 +2938,22 @@ Intermediate spring parameters and hardware performance remain untested.
 ```sh
 python -m projects.manipulator.embodiment_annular_tare_summary docs/physical_ai/annular-fine-low_preload-0.306.json 1935dbfc18e606db3c666c9a6b802699879e7f2b87121301d017070cf825857a
 ```
+
+## Selecting sensor resolution under bounded bias
+
+The [selector](embodiment-annular-tare-selection-v1.json) reads the
+[paired simulations](dataset.md#matched-sensor-resolution) and takes the
+largest tested sensor step passing every intersecting bias cell on every
+requested build. The high-preload build alone admits 0.005 N·m over
+±0.020 N·m of stationary bias. Covering both builds requires 0.002 N·m.
+
+For both builds the interval [0, 0.0025) N·m admits 0.005 N·m. Closing
+the upper endpoint admits the low-preload 0.300 N·m estimate, which failed
+at tick 48. This single rounding tie changes the selection to 0.002 N·m.
+The comparison reuses simulated episodes on one route. It cannot establish
+transfer across intermediate spring parameters, changing bias or other tasks.
+
+```sh
+python -m projects.manipulator.embodiment_annular_tare_selection --interval 0 .0025 --open-upper
+python -m projects.manipulator.embodiment_annular_tare_selection --interval 0 .0025
+```

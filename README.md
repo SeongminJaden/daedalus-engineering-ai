@@ -3930,3 +3930,8 @@ sampled arc error is 0.403 mm and the highest shoulder RMS is 3.2578 N·m.
 pair two sensor resolutions under identical bias and spring conditions.
 Eight archived simulations supply the 150 comparisons, including the failed
 48-tick trajectory.
+
+[Sensor selection](docs/physical_ai/pai-5-codesign.md#selecting-sensor-resolution-under-bounded-bias)
+uses the paired archive to choose the coarsest passing step. At ±0.020 N·m
+stationary bias the high-preload build allows 0.005 N·m. Covering both
+simulated builds requires 0.002 N·m.

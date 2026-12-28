@@ -1,0 +1,386 @@
+{
+  "before_positive_tie": {
+    "builds": [
+      "high_preload",
+      "low_preload"
+    ],
+    "cell_count_by_build": {
+      "high_preload": 5,
+      "low_preload": 3
+    },
+    "interval_nm": [
+      "0",
+      "0.0025"
+    ],
+    "lower_closed": true,
+    "options": {
+      "0.002": {
+        "episode_ids": [
+          "high_preload/0.002/0.336",
+          "low_preload/0.002/0.304"
+        ],
+        "failed_cells": [],
+        "failed_ids": [],
+        "feasible": true,
+        "unknown_ids": []
+      },
+      "0.005": {
+        "episode_ids": [
+          "high_preload/0.005/0.335",
+          "high_preload/0.005/0.340",
+          "low_preload/0.005/0.305"
+        ],
+        "failed_cells": [],
+        "failed_ids": [],
+        "feasible": true,
+        "unknown_ids": []
+      }
+    },
+    "schema": "daedalus.annular-tare-selection.v1",
+    "scope": "station-index-return-repeat/shared-release",
+    "selected_step_nm": "0.005",
+    "source": {
+      "embodiment-annular-tare-dataset-v1.json": "6cabe4185e85ea41c9cb5bfc5400ab67742410702fda781d09de9d5d3d4d48fa"
+    },
+    "split": "reused_simulation_evaluation_only",
+    "start_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca",
+    "upper_closed": false
+  },
+  "full_domain_both_builds": {
+    "builds": [
+      "high_preload",
+      "low_preload"
+    ],
+    "cell_count_by_build": {
+      "high_preload": 75,
+      "low_preload": 75
+    },
+    "interval_nm": [
+      "-0.020",
+      "0.020"
+    ],
+    "lower_closed": true,
+    "options": {
+      "0.002": {
+        "episode_ids": [
+          "high_preload/0.002/0.336",
+          "high_preload/0.002/0.338",
+          "low_preload/0.002/0.304",
+          "low_preload/0.002/0.306"
+        ],
+        "failed_cells": [],
+        "failed_ids": [],
+        "feasible": true,
+        "unknown_ids": []
+      },
+      "0.005": {
+        "episode_ids": [
+          "high_preload/0.005/0.335",
+          "high_preload/0.005/0.340",
+          "low_preload/0.005/0.300",
+          "low_preload/0.005/0.305"
+        ],
+        "failed_cells": [
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "-0.0175",
+              "-0.0170"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "-0.0170",
+              "-0.0170"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "point"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "-0.0170",
+              "-0.0165"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "-0.0125",
+              "-0.0115"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "-0.0075",
+              "-0.0070"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "-0.0070",
+              "-0.0070"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "point"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "-0.0070",
+              "-0.0065"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "-0.0025",
+              "-0.0015"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0025",
+              "0.0025"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "point"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0025",
+              "0.0030"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0030",
+              "0.0030"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "point"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0030",
+              "0.0035"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0075",
+              "0.0075"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "point"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0075",
+              "0.0085"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0125",
+              "0.0125"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "point"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0125",
+              "0.0130"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0130",
+              "0.0130"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "point"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0130",
+              "0.0135"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0175",
+              "0.0175"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "point"
+          },
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0175",
+              "0.0185"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "open_interval"
+          }
+        ],
+        "failed_ids": [
+          "low_preload/0.005/0.300"
+        ],
+        "feasible": false,
+        "unknown_ids": []
+      }
+    },
+    "schema": "daedalus.annular-tare-selection.v1",
+    "scope": "station-index-return-repeat/shared-release",
+    "selected_step_nm": "0.002",
+    "source": {
+      "embodiment-annular-tare-dataset-v1.json": "6cabe4185e85ea41c9cb5bfc5400ab67742410702fda781d09de9d5d3d4d48fa"
+    },
+    "split": "reused_simulation_evaluation_only",
+    "start_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca",
+    "upper_closed": true
+  },
+  "full_domain_high_build": {
+    "builds": [
+      "high_preload"
+    ],
+    "cell_count_by_build": {
+      "high_preload": 75
+    },
+    "interval_nm": [
+      "-0.020",
+      "0.020"
+    ],
+    "lower_closed": true,
+    "options": {
+      "0.002": {
+        "episode_ids": [
+          "high_preload/0.002/0.336",
+          "high_preload/0.002/0.338"
+        ],
+        "failed_cells": [],
+        "failed_ids": [],
+        "feasible": true,
+        "unknown_ids": []
+      },
+      "0.005": {
+        "episode_ids": [
+          "high_preload/0.005/0.335",
+          "high_preload/0.005/0.340"
+        ],
+        "failed_cells": [],
+        "failed_ids": [],
+        "feasible": true,
+        "unknown_ids": []
+      }
+    },
+    "schema": "daedalus.annular-tare-selection.v1",
+    "scope": "station-index-return-repeat/shared-release",
+    "selected_step_nm": "0.005",
+    "source": {
+      "embodiment-annular-tare-dataset-v1.json": "6cabe4185e85ea41c9cb5bfc5400ab67742410702fda781d09de9d5d3d4d48fa"
+    },
+    "split": "reused_simulation_evaluation_only",
+    "start_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca",
+    "upper_closed": true
+  },
+  "including_positive_tie": {
+    "builds": [
+      "high_preload",
+      "low_preload"
+    ],
+    "cell_count_by_build": {
+      "high_preload": 6,
+      "low_preload": 4
+    },
+    "interval_nm": [
+      "0",
+      "0.0025"
+    ],
+    "lower_closed": true,
+    "options": {
+      "0.002": {
+        "episode_ids": [
+          "high_preload/0.002/0.336",
+          "low_preload/0.002/0.304"
+        ],
+        "failed_cells": [],
+        "failed_ids": [],
+        "feasible": true,
+        "unknown_ids": []
+      },
+      "0.005": {
+        "episode_ids": [
+          "high_preload/0.005/0.335",
+          "high_preload/0.005/0.340",
+          "low_preload/0.005/0.300",
+          "low_preload/0.005/0.305"
+        ],
+        "failed_cells": [
+          {
+            "build": "low_preload",
+            "cell_bounds_nm": [
+              "0.0025",
+              "0.0025"
+            ],
+            "episode_id": "low_preload/0.005/0.300",
+            "kind": "point"
+          }
+        ],
+        "failed_ids": [
+          "low_preload/0.005/0.300"
+        ],
+        "feasible": false,
+        "unknown_ids": []
+      }
+    },
+    "schema": "daedalus.annular-tare-selection.v1",
+    "scope": "station-index-return-repeat/shared-release",
+    "selected_step_nm": "0.002",
+    "source": {
+      "embodiment-annular-tare-dataset-v1.json": "6cabe4185e85ea41c9cb5bfc5400ab67742410702fda781d09de9d5d3d4d48fa"
+    },
+    "split": "reused_simulation_evaluation_only",
+    "start_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca",
+    "upper_closed": true
+  }
+}

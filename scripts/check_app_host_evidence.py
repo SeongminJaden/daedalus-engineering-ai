@@ -7,7 +7,7 @@ import re
 
 from scripts.check_app_cloud_session_plan import timestamp
 
-PROVIDERS = ("azure", "google_cloud", "nebius")
+PROVIDERS = ("azure", "google_cloud", "nebius", "lambda")
 REQUIRED = ("host_approval", "desktop_license", "graphics_license", "hardware_inventory",
             "shutdown", "billing")
 
@@ -32,7 +32,12 @@ def screen(record, as_of):
     if not isinstance(host,str) or not host.strip():
         blockers.append("missing_host_id")
     evidence = record.get("evidence", {})
-    for key in REQUIRED:
+    required = REQUIRED
+    if record.get("provider") == "lambda":
+        required += ("remote_desktop", "license_return_plan")
+        if record.get("workflow") == "3dgs":
+            required += ("remote_nvidia_vulkan",)
+    for key in required:
         item = evidence.get(key, {})
         if (not isinstance(item,dict) or item.get("verified") is not True
                 or not host or item.get("host_id") != host
