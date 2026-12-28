@@ -25020,3 +25020,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [First motion](pai-5-codesign.md#first-motion-on-the-opposite-sector) passed 16 commands. Verified source hashes, finite-arc distance, shoulder RMS and achieved handoff. Next continue knots 2–4 sequentially from that state with the same 0.304 N·m reading. Preserve the first failure and block later motions if needed.
 - [Home registration](app-field-study.md#registering-encoder-slots-to-the-home-track) recovered the missing index across two synthetic rotations. 32 focused tests passed.
 - WEB still showed 19 reports without a pricing reply. APP access remains unconfirmed. No service run, upload, credit debit or GPU launch.
+
+## 2026-12-28 KST — Complete outward index and bushing inspection coverage
+
+- [Outward index](pai-5-codesign.md#opposite-sector-outward-index) passed all 64 commands. Independently verified handoffs and applied torque RMS. Next simulate the 64-command return to the station from the achieved fourth knot, retaining the same spring and calibration.
+- [Inspection coverage](web-report-index.md#four-site-inspection-of-the-bushing-bank) measures missed interference across candidate layouts. The source GLB passed the offline reader. 26 focused tests passed. Updated the separate workcell_400_audit digest after verifying that the earlier archive redaction left geometry unchanged. The inspection reader pins the source GLB and contact archive directly.
+- WEB showed 19 reports without pricing clarification. APP eligibility remains unverified. No upload, service job, credit debit or GPU launch.

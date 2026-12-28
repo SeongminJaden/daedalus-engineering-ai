@@ -3945,4 +3945,6 @@ shares the release station and changes all four Cartesian targets. All four
 [static checks](docs/physical_ai/pai-5-codesign.md#opposite-sector-static-checks)
 pass with a minimum sampled stock gap of 55.555 mm. The
 [first 16 commands](docs/physical_ai/pai-5-codesign.md#first-motion-on-the-opposite-sector)
-pass with a peak sampled arc error of 0.162 mm. Full-route transfer remains open.
+pass with a peak sampled arc error of 0.162 mm. The
+[complete outward index](docs/physical_ai/pai-5-codesign.md#opposite-sector-outward-index)
+reaches 0.311 mm across 64 commands. Return and repeat remain open.

@@ -1,0 +1,347 @@
+{
+  "schema": "daedalus.bore_inspection.v1",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "archive_sha256": "573466f9e311fbc072f7e6bf3bc84fac16ab4d7ac413b00d9ac8d325eac6348d",
+  "cases": [
+    {
+      "radius_reduction_um": 0,
+      "blocked": [
+        "bushing-0-0",
+        "bushing-0-1",
+        "bushing-0-2",
+        "bushing-0-3",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-6",
+        "bushing-0-7",
+        "bushing-0-8",
+        "bushing-1-0",
+        "bushing-1-1",
+        "bushing-1-2",
+        "bushing-1-3",
+        "bushing-1-4",
+        "bushing-1-5",
+        "bushing-1-6",
+        "bushing-1-7",
+        "bushing-1-8",
+        "bushing-2-0",
+        "bushing-2-1",
+        "bushing-2-2",
+        "bushing-2-3",
+        "bushing-2-4",
+        "bushing-2-5",
+        "bushing-2-6",
+        "bushing-2-7",
+        "bushing-2-8",
+        "bushing-3-0",
+        "bushing-3-1",
+        "bushing-3-2",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-5",
+        "bushing-3-6",
+        "bushing-3-7",
+        "bushing-3-8"
+      ],
+      "layouts": {
+        "one_column": {
+          "total": 9,
+          "all_clear": 0,
+          "false_clear": 0,
+          "first_clear_columns": null
+        },
+        "distinct_columns": {
+          "total": 3024,
+          "all_clear": 0,
+          "false_clear": 0,
+          "first_clear_columns": null
+        },
+        "unrestricted": {
+          "total": 6561,
+          "all_clear": 0,
+          "false_clear": 0,
+          "first_clear_columns": null
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 50,
+      "blocked": [
+        "bushing-0-0",
+        "bushing-0-1",
+        "bushing-0-2",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-0-6",
+        "bushing-1-0",
+        "bushing-1-1",
+        "bushing-1-2",
+        "bushing-1-3",
+        "bushing-1-4",
+        "bushing-1-7",
+        "bushing-1-8",
+        "bushing-2-1",
+        "bushing-2-2",
+        "bushing-2-3",
+        "bushing-2-4",
+        "bushing-2-6",
+        "bushing-2-7",
+        "bushing-2-8",
+        "bushing-3-0",
+        "bushing-3-1",
+        "bushing-3-2",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-5",
+        "bushing-3-6",
+        "bushing-3-7",
+        "bushing-3-8"
+      ],
+      "layouts": {
+        "one_column": {
+          "total": 9,
+          "all_clear": 0,
+          "false_clear": 0,
+          "first_clear_columns": null
+        },
+        "distinct_columns": {
+          "total": 3024,
+          "all_clear": 0,
+          "false_clear": 0,
+          "first_clear_columns": null
+        },
+        "unrestricted": {
+          "total": 6561,
+          "all_clear": 0,
+          "false_clear": 0,
+          "first_clear_columns": null
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 100,
+      "blocked": [
+        "bushing-0-1",
+        "bushing-0-2",
+        "bushing-0-4",
+        "bushing-0-5",
+        "bushing-1-2",
+        "bushing-1-4",
+        "bushing-1-7",
+        "bushing-1-8",
+        "bushing-2-1",
+        "bushing-2-6",
+        "bushing-2-8",
+        "bushing-3-0",
+        "bushing-3-1",
+        "bushing-3-2",
+        "bushing-3-3",
+        "bushing-3-4",
+        "bushing-3-5",
+        "bushing-3-7",
+        "bushing-3-8"
+      ],
+      "layouts": {
+        "one_column": {
+          "total": 9,
+          "all_clear": 0,
+          "false_clear": 0,
+          "first_clear_columns": null
+        },
+        "distinct_columns": {
+          "total": 3024,
+          "all_clear": 64,
+          "false_clear": 64,
+          "first_clear_columns": [
+            0,
+            1,
+            2,
+            6
+          ]
+        },
+        "unrestricted": {
+          "total": 6561,
+          "all_clear": 150,
+          "false_clear": 150,
+          "first_clear_columns": [
+            0,
+            0,
+            0,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 150,
+      "blocked": [
+        "bushing-1-2",
+        "bushing-1-4",
+        "bushing-2-1",
+        "bushing-2-8",
+        "bushing-3-0",
+        "bushing-3-3",
+        "bushing-3-7"
+      ],
+      "layouts": {
+        "one_column": {
+          "total": 9,
+          "all_clear": 2,
+          "false_clear": 2,
+          "first_clear_columns": [
+            5,
+            5,
+            5,
+            5
+          ]
+        },
+        "distinct_columns": {
+          "total": 3024,
+          "all_clear": 1272,
+          "false_clear": 1272,
+          "first_clear_columns": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        "unrestricted": {
+          "total": 6561,
+          "all_clear": 2646,
+          "false_clear": 2646,
+          "first_clear_columns": [
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 200,
+      "blocked": [
+        "bushing-1-2",
+        "bushing-3-7"
+      ],
+      "layouts": {
+        "one_column": {
+          "total": 9,
+          "all_clear": 7,
+          "false_clear": 7,
+          "first_clear_columns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_columns": {
+          "total": 3024,
+          "all_clear": 2394,
+          "false_clear": 2394,
+          "first_clear_columns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "unrestricted": {
+          "total": 6561,
+          "all_clear": 5184,
+          "false_clear": 5184,
+          "first_clear_columns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 250,
+      "blocked": [
+        "bushing-3-7"
+      ],
+      "layouts": {
+        "one_column": {
+          "total": 9,
+          "all_clear": 8,
+          "false_clear": 8,
+          "first_clear_columns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_columns": {
+          "total": 3024,
+          "all_clear": 2688,
+          "false_clear": 2688,
+          "first_clear_columns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "unrestricted": {
+          "total": 6561,
+          "all_clear": 5832,
+          "false_clear": 5832,
+          "first_clear_columns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 350,
+      "blocked": [],
+      "layouts": {
+        "one_column": {
+          "total": 9,
+          "all_clear": 9,
+          "false_clear": 0,
+          "first_clear_columns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "distinct_columns": {
+          "total": 3024,
+          "all_clear": 3024,
+          "false_clear": 0,
+          "first_clear_columns": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "unrestricted": {
+          "total": 6561,
+          "all_clear": 6561,
+          "false_clear": 0,
+          "first_clear_columns": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    }
+  ],
+  "scope": "One site per row. Analytical radius reduction from 9980 um at fixed mid-bore axes. Layout counts have no probability weights. No insertion or load test."
+}

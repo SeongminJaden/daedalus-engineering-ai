@@ -9,7 +9,7 @@ from scripts.workcell_bore_entry import CONTACT_SHA256, ROOT, ROSTER, load, plan
 from scripts.workcell_collision_layer import bushing_name
 from scripts.workcell_diagonal_entry import read
 
-JOB = "18381fa8faab6c981e8c4598bd87551ac6807d85c050a77dad09df6c3ed4d5a0"
+JOB = "507bfe0e42a52c3c7158c77f078300811417712ff574d62b3022f6c8905c4a7b"
 DEPTH = "e93dbf881ebc009b302d5b37864254033b71fc3e8a0ab4f11ca0c2c636e2f976"
 
 

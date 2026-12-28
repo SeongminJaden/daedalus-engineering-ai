@@ -3021,3 +3021,17 @@ inherit the achieved state. Six-second duty and sensor transfer remain open.
 ```sh
 python -m projects.manipulator.embodiment_annular_opposite_first
 ```
+
+## Opposite sector outward index
+
+The [remaining three segments](embodiment-annular-opposite-index-v1.json)
+carry achieved joint position, velocity and reference across each boundary.
+At 0.304 N·m estimated preload the four successive peak sampled errors
+were 0.162, 0.207, 0.268 and 0.311 mm against 0.500 mm. Shoulder RMS
+over 64 commands was 3.190 N·m against 3.2835 N·m. The 0.215 mm endpoint
+error measures distance to the target. No torque command clipped.
+Return, repeat and six-second duty remain open.
+
+```sh
+python -m projects.manipulator.embodiment_annular_opposite_index
+```

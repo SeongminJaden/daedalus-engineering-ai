@@ -2792,3 +2792,13 @@ slot loss from phase-dependent readout error without a new optimizer run.
 converts raw missing slot indices 17 and 511 to index 0 after rotating
 the blocked control by +17 and −1 pitches. This local check leaves the
 archived WEB 615 phase measurements unchanged.
+
+## Four-site inspection of the bushing bank
+
+The [layout enumeration](workcell-web-400-inspection.json) holds WEB 400
+visual axes fixed and varies pin radius analytically against the source
+collision layer. Reducing radius by 100 µm from 9.980 mm leaves 19 of 36
+sites blocked at mid-bore. Of 3,024 layouts inspecting one site per row
+in distinct columns, 64 miss every blocked site. At 250 µm reduction only
+one site remains blocked and 2,688 layouts miss it. These are exhaustive
+counts on one scene. They do not estimate production failure probabilities.

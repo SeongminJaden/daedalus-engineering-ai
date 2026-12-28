@@ -3166,3 +3166,12 @@ Optical phase comparisons retain the original frame.
 
 Run `python -m scripts.encoder_slot_loss --home` for the blocked control.
 Append `--candidate FILE.glb SHA256` to inspect a separately pinned return.
+
+## Four-site inspection control
+
+Run `python -m scripts.workcell_bore_inspection` for the archived WEB 400
+comparison or append `--candidate FILE.glb SHA256` for a pinned visual
+return in the same frame. The local source control clears all 36 sites.
+Candidate box centers are evaluated against 128 fixed source bore planes.
+This tests visual-axis registration at mid-bore. It does not establish
+full insertion, returned mesh contact behavior or desktop performance.
