@@ -3891,3 +3891,15 @@ displacements. Both reused evaluation groups remain outside coefficient fitting.
 [Annular indexing](annular-waypoint-policy.md) records separate synthetic
 calibration and evaluation fixtures, signed directions and unsupported
 requests. The analytic teacher is shared across the groups.
+
+## Timed indexing evidence
+
+The [station transition receipt](annular-station-index.md) pairs two design
+traces for one selected synthetic query. Keep the approach, hold and index
+together under the same task group. Its controller samples are simulated
+outcomes and must not be labeled physical demonstrations or independent
+held-out episodes.
+
+The [arc replay](annular-arc-replay.md) extends the same station group with
+four state-carried segments per design. Keep baseline and segmented traces
+in that group. These are simulation samples, not independent demonstrations.

@@ -2941,3 +2941,17 @@ memory and billing remain unverified.
 The [tag-turn source](workcell-tag-turn.md) is a local high-detail APP
 candidate with unchanged packed mesh and texture payload. No APP run,
 host approval, GPU memory measurement or cloud billing was verified.
+
+## Download-page specification review — 28 December 2026
+
+The authenticated [download page](https://greneta.ai/download) still requires
+host approval. Its Recommended specs card lists 16 cores, 128 GB RAM, 32 GB
+VRAM and R580 or later. The detailed Minimum / Ideal table lists 12 cores,
+64 GB RAM, 16 GB VRAM and driver 570.26 or later as minimum, and 64 cores,
+256 GB RAM, 96 GB VRAM and R620 LTS as ideal. Both specify Ubuntu 24.04;
+the page also asks for at least 1 TB workspace.
+
+The card and ideal table differ. Use the explicit minimum for eligibility
+screening and confirm the intended ideal and cloud-host policy with the
+organizer before sizing an ideal deployment. Existing cloud estimates remain
+illustrative and do not establish eligibility or authorize provisioning.

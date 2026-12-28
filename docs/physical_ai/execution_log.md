@@ -24782,3 +24782,18 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Three focused tests pass. The full report replays byte-identically and the generated site check passes.
 - [WEB follow-up](web-report-index.md#read-only-follow-up--28-december-2026) found 27 jobs and 19 reports. #3 remains New; #4/#5 remain Resolved without reply text. No new fix was independently verified. No upload or charged run occurred.
 - Official guides were reviewed. APP host approval remains unverified and no cloud resource or APP run was started. Organizer mail search returned no new match.
+
+## 2026-12-28 KST — Timed station indexing
+
+- [Timed transition](annular-station-index.md) passes sampled gates on both designs for one selected station. The 125.462 mm arm ends 0.133 mm from the waypoint at 3.453 N·m peak requested torque. The 145.462 mm arm ends 0.164 mm away at 3.612 N·m. Both carry achieved state through approach, hold and index.
+- [WEB tool review](web-report-index.md#parts-tool-availability--28-december-2026) confirmed 27 jobs, 19 reports and no new reply to #3. Parts & Geometry requires a Meshy-generated model and displayed 30 credits. No run, upload or debit occurred.
+- Official guides and APP download requirements were reviewed. Host approval remains unverified. No cloud resource or APP run was started. Organizer mail search returned no new match.
+
+## 2026-12-28 KST — Sampled arc replay
+
+- [Four-segment replay](annular-arc-replay.md) reduces maximum sampled arc deviation from 3.163 to 0.395 mm on the short arm and from 3.049 to 0.397 mm on the original. Both complete all segments in two seconds. Reference speed changes at knots, so geometry and timing effects are coupled.
+- Trace handoffs, hashes, gate results and sample statistics were independently checked. Seven focused tests passed. No continuous or hardware accuracy is established.
+
+- The [APP specification review](app-field-study.md#download-page-specification-review--28-december-2026) found a 32 GB recommended-card VRAM figure and a 96 GB ideal-table figure. Host approval remains required. Cloud eligibility and costs were not verified by provisioning.
+
+- Eight focused tests now pass, including archived station trace handoffs. An independent full station replay exceeded the 360 s local bound, so a second byte-identical full replay remains unverified.

@@ -2666,3 +2666,11 @@ The authenticated history contains draft #1017 and 27 jobs. The issue list
 contains 19 reports. #3 remains New and #4/#5 remain Resolved without reply
 text. No new service output or fix was verified. No optimization, upload or
 credit-bearing action was started.
+
+## Parts tool availability — 28 December 2026
+
+The authenticated Parts & Geometry screen offered Meshy AI Split at 30
+credits and required a Meshy-generated task. It did not accept uploaded
+GLBs and displayed no eligible models. No operation was started. The
+existing optimizer draft #1017 remains unstarted, and issue #3 remains
+unanswered. No new output or credit debit was observed.

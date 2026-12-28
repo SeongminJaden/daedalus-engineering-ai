@@ -3825,3 +3825,14 @@ checks prescribed start and waypoint poses under the same 110 g load.
 The 125.462 mm forearm passes 7 of 12 issued requests and the 145.462 mm
 forearm passes 5. Both abstain on 12 out-of-range requests. Motion between
 the poses remains unassessed.
+
+[Timed indexing](docs/physical_ai/annular-station-index.md) carries the
+achieved state through approach, hold and one preissued waypoint on both
+forearms. Both pass the sampled simulation gates at 110 g. Circular-path
+tracking and hardware performance remain unassessed.
+
+[Sampled arc replay](docs/physical_ai/annular-arc-replay.md) carries the
+achieved state through four segments of the same two-second index. Maximum
+sampled arc error falls from about 3.1 mm to 0.4 mm on both arms. The
+segmented reference also changes speed at its knots. Continuous tracking
+and hardware performance remain unassessed.

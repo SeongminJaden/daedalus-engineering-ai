@@ -3189,3 +3189,18 @@ measured.
 start and waypoint poses for the frozen indexing policy. The shorter arm
 passes 7 of 12 issued requests and the original passes 5. Both abstain on
 12 out-of-range requests. No dynamic or hardware result is established.
+
+### Timed indexing transition
+
+[The paired transition](annular-station-index.md) executes the first common
+static pass from each arm's commissioned release. Both arms pass the sampled
+gates after a 64-tick approach, 16-tick hold and 64-tick index. The single
+endpoint command does not constrain the intervening path to a circular arc.
+
+### Sampled arc replay
+
+[Four-segment replay](annular-arc-replay.md) completes the selected 30°
+index on both arms within the original two-second deadline. Maximum sampled
+arc deviation drops from approximately 3.1 mm to 0.4 mm. The segmented
+reference changes speed near the knots, and continuous tracking remains
+unassessed.
