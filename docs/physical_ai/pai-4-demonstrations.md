@@ -3182,3 +3182,10 @@ and radial features on a calibration ring. On a separate plate, 12 supported
 requests match the analytic teacher and 12 out-of-range requests abstain.
 The matched scalar control retains 30 mm mean error. No dynamic result is
 measured.
+
+### Static design screen for indexing
+
+[The paired design screen](annular-design-screen.md) checks prescribed
+start and waypoint poses for the frozen indexing policy. The shorter arm
+passes 7 of 12 issued requests and the original passes 5. Both abstain on
+12 out-of-range requests. No dynamic or hardware result is established.

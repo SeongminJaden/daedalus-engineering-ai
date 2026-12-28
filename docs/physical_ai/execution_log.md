@@ -24775,3 +24775,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Annular indexing](annular-waypoint-policy.md) fits 32 analytic training labels. Twelve supported requests match the teacher to numerical precision; twelve outside the radius range abstain. The matched scalar control has 30 mm mean error on the common requests. No physical outcome was measured.
 - [Tag-turn preflight](web-report-index.md#uploaded-tag-turn-preflight--28-december-2026) imported one verified synthetic GLB and created draft #1017. GLB animation retention is stated by the UI. The preflight exposed no numeric quote, so no optimization was started. The balance was unchanged.
 - Issue #3 remains New and #4/#5 remain Resolved without reply text. APP host approval remains unverified. No cloud action occurred. Three focused policy tests passed and the report replays byte-identically.
+
+## 2026-12-28 KST — Static indexing design screen
+
+- [Paired design screen](annular-design-screen.md) evaluates the frozen indexing policy at prescribed start and waypoint poses with 110 g payload. The short arm passes 7 of 12 issued requests and the original passes 5. Both abstain on the other 12. Motion, fixture collision and hardware remain unassessed.
+- Three focused tests pass. The full report replays byte-identically and the generated site check passes.
+- [WEB follow-up](web-report-index.md#read-only-follow-up--28-december-2026) found 27 jobs and 19 reports. #3 remains New; #4/#5 remain Resolved without reply text. No new fix was independently verified. No upload or charged run occurred.
+- Official guides were reviewed. APP host approval remains unverified and no cloud resource or APP run was started. Organizer mail search returned no new match.

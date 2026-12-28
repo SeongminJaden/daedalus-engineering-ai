@@ -2659,3 +2659,10 @@ when the job starts. No optimization was started. The visible balance was
 unchanged after import. Existing issue #3 covers the ambiguous run action;
 no duplicate was filed. The draft remains available for review when pricing
 is clarified.
+
+## Read-only follow-up — 28 December 2026
+
+The authenticated history contains draft #1017 and 27 jobs. The issue list
+contains 19 reports. #3 remains New and #4/#5 remain Resolved without reply
+text. No new service output or fix was verified. No optimization, upload or
+credit-bearing action was started.

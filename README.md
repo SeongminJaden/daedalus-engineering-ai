@@ -3819,3 +3819,9 @@ The result measures command error only.
 tests clockwise and counterclockwise synthetic requests on a separate plate.
 The fitted policy matches the analytic teacher on 12 supported requests and
 abstains on 12 outside its radius range. Physical tracking remains untested.
+
+[The indexing design screen](docs/physical_ai/annular-design-screen.md)
+checks prescribed start and waypoint poses under the same 110 g load.
+The 125.462 mm forearm passes 7 of 12 issued requests and the 145.462 mm
+forearm passes 5. Both abstain on 12 out-of-range requests. Motion between
+the poses remains unassessed.
