@@ -1,0 +1,57 @@
+{
+  "schema": "daedalus.gripper_tooth_overlap.v1",
+  "rows": [
+    {
+      "case": "source",
+      "sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "screens": {
+        "aperture": "within_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "opposing_length_mm": [
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        7.99999,
+        7.99999
+      ]
+    },
+    {
+      "case": "shifted",
+      "sha256": "9aedbb002684014b5617a9d114eeb2e1e94f422e692b4029a9f8b91eb7e81f7c",
+      "screens": {
+        "aperture": "within_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "opposing_length_mm": [
+        8.0,
+        8.0,
+        5.0,
+        8.0,
+        7.99999,
+        7.99999
+      ]
+    },
+    {
+      "case": "absent",
+      "sha256": "f24d946eaa18a9b54b079000f4a8cef0127aa3588e68072203c96e304f47f437",
+      "screens": {
+        "aperture": "outside_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "opposing_length_mm": [
+        8.0,
+        8.0,
+        0.0,
+        8.0,
+        7.99999,
+        7.99999
+      ]
+    }
+  ],
+  "scope": "Synthetic box teeth at x = \u00b120 mm and z = 0. Opposing length per right tooth. No pressure, stability or optimizer measurement."
+}

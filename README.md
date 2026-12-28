@@ -3957,3 +3957,7 @@ extends the [drift analysis](docs/physical_ai/pai-5-codesign.md#drift-between-ca
 Across the modeled tare biases, drift from −0.001 N·m inclusive to
 +0.009 N·m exclusive yields one of three verified controller readings
 for this simulated build.
+
+At the [opposite spring tolerance corner](docs/physical_ai/pai-5-codesign.md#transfer-to-the-opposite-spring-tolerance-corner),
+one of two possible sensor readings produces 0.563 mm sampled arc error
+against a 0.500 mm limit. The other completes the six-second sequence.

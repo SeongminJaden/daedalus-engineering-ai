@@ -2862,3 +2862,25 @@ the subsequent controller input remains fixed. No physical drift was measured.
 
 Run `python -m projects.manipulator.embodiment_annular_tare_witness`
 and `python -m pytest tests/test_embodiment_annular_tare_drift.py`.
+
+## Transfer to the opposite spring tolerance corner
+
+The [transfer experiment](embodiment-annular-tare-transfer-v1.json)
+reverses the two manufacturing deviations. Preload falls to 0.304 N·m
+and stiffness rises to 0.525 N·m/rad. The controller retains nominal
+stiffness, a 0.005 N·m sensor step and the original motion references.
+The same stationary bias affects both readings.
+
+| Estimated preload (N·m) | Peak sampled arc error (mm) | Commands executed | Six-second shoulder RMS (N·m) |
+| ---: | ---: | ---: | ---: |
+| 0.300 | 0.563 | 48 | Withheld |
+| 0.305 | 0.344 | 192 | 3.257 |
+
+At 0.300 N·m the third segment ends within 0.4611 mm of its target,
+yet its path breaches the 0.500 mm arc limit. The remaining segment,
+return and repeat are blocked. The bias intervals yielding this reading
+have combined width 0.008 N·m out of the 0.040 N·m range. No probability
+distribution over bias is assumed. The other reading passes the full
+sequence. A 0.005 N·m step therefore fails to cover both simulated builds.
+
+Reproduce with `python -m projects.manipulator.embodiment_annular_tare_transfer`.

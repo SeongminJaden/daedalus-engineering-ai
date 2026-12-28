@@ -2738,3 +2738,5 @@ The [source exposure control](workcell-tag-turn.md#exposure-duration) identifies
 [One lost cable sample](pai-2-compression.md#cable-contact-with-one-lost-sample) changes the sufficient clock rate for five consecutive detections under 1.25° tilt. This reuses WEB 400 geometry and adds no new issue.
 
 [Packet delivery timing](pai-2-compression.md#delivery-of-cable-contact-samples) extends the archived WEB 400 cable analysis to a lost packet and unknown acquisition alignment.
+
+[Opposing tooth length](app-field-study.md#opposing-tooth-length) is an offline control for future paired gripper tests. The box-tooth fixture differs from the smooth fingers in WEB 356, so its measurements do not revise that report.

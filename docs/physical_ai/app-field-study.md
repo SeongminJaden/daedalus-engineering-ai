@@ -3010,3 +3010,24 @@ The [geared-joint readout](pai-2-compression.md#encoder-error-at-a-geared-joint)
 The [cable dropout control](pai-2-compression.md#cable-contact-with-one-lost-sample) distinguishes retained samples from consecutive detections. Recompute the common contact interval for any future APP export before applying the timing rule.
 
 The [packet timing comparison](pai-2-compression.md#delivery-of-cable-contact-samples) supplies a local acquisition control for future cable tests. An APP measurement would require independent geometry and timing records.
+
+### Opposing tooth length
+
+A [synthetic control](gripper-tooth-overlap-v1.json) moves the third
+left tooth 3 mm along the jaw. The eleven aperture and height sections
+and the sampled face normals still pass. To measure what changed, we
+intersect the closed tooth boxes at x = ±20 mm and z = 0, then compute
+the length shared by the two sides along y.
+
+| Control | Third opposing length | Aperture screen |
+| --- | ---: | --- |
+| Source | 8 mm | Pass |
+| Shifted tooth | 5 mm | Pass |
+| Removed tooth | 0 mm | Fail |
+
+The shifted tooth loses 37.5% of its opposing length while the other
+five pairs retain their original lengths. These measurements describe
+the synthetic box fixture only. They do not establish contact pressure,
+grasp stability or APP behavior.
+
+Run `python -m scripts.gripper_tooth_overlap` to regenerate the controls.

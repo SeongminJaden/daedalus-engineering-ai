@@ -57,6 +57,17 @@ def report(root=io.ROOT):
     if (any(saved["sources"][n]!=h for n,h in refs[1:3]) or old["sources"][refs[3][0]]!=refs[3][1]
             or res["design"]!=saved["design"] or old["design"]!=res["design"] or old["build_factors"]!=res["build_factors"]):
         raise ValueError("Incompatible witness or design")
+    result,extra_sources=replay(old,res,ring,ret,old["build_factors"],estimate)
+    return dict(schema="daedalus.annular-tare-witness.v1",sources=dict((*refs,*extra_sources)),
+                witness=w,design=old["design"],build_factors=old["build_factors"],nominal_spring=old["nominal_spring"],
+                start_sha256=res["start_sha256"],arc_cap_m=old["arc_cap_m"],shoulder_rms_cap_nm=old["shoulder_rms_cap_nm"],
+                caps=ring["plan"]["caps"],limits=ring["plan"]["limits"],result=result,
+                scope="One upper-bound witness on the previously studied build. Drift occurs between the two "
+                      "calibration readings; the resulting controller estimate is fixed for all executed intervals. "
+                      "Point-to-point return and sampled arc requirements are unchanged. No other drift or build tested.")
+
+
+def replay(old,res,ring,ret,factors,estimate):
     name="145.462_mm"
     orig=ring["cases"][name]
     control=ret["cases"][name]
@@ -75,7 +86,7 @@ def report(root=io.ROOT):
             or old["reference_sha256"]!=[s["run"]["source_reference_sha256"] for s in knots]):
         raise ValueError("Unmatched task, plant or release")
     stock=dowel.sim.rail.edge.prior.transfer.prior.sizing.physics.schedule.stock_evaluator(arm)
-    plant=route.prior.previous.Spring(*old["nominal_spring"],*old["build_factors"])
+    plant=route.prior.previous.Spring(*old["nominal_spring"],*factors)
     hook=SimpleNamespace(nominal=lambda q:estimate-plant.stiffness*q,actual=plant.actual)
     def move(state,target,goal,ticks=16):
         return enc.route.drain.loaded.timed.prior.mass_plant.movement(arm,arm,stock,state,target,goal,ticks,
@@ -102,13 +113,7 @@ def report(root=io.ROOT):
             raise ValueError("Wrong return gates")
         end=repeat.returning.accounting.state(r["trace"][-1]) if all(checks.values()) else None
         return dict(run=r,checks=checks),end,[r]
-    return dict(schema="daedalus.annular-tare-witness.v1",sources=dict((*refs,src.parent.PREP,arms.loaded.source.AK70)),
-                witness=w,design=design,build_factors=old["build_factors"],nominal_spring=old["nominal_spring"],
-                start_sha256=res["start_sha256"],arc_cap_m=old["arc_cap_m"],shoulder_rms_cap_nm=old["shoulder_rms_cap_nm"],
-                caps=reg["caps"],limits=reg["limits"],result=sequence(orig["start"],index,back,old["shoulder_rms_cap_nm"]),
-                scope="One upper-bound witness on the previously studied build. Drift occurs between the two "
-                      "calibration readings; the resulting controller estimate is fixed for all executed intervals. "
-                      "Point-to-point return and sampled arc requirements are unchanged. No other drift or build tested.")
+    return sequence(orig["start"],index,back,old["shoulder_rms_cap_nm"]), (src.parent.PREP,arms.loaded.source.AK70)
 
 
 if __name__=="__main__":

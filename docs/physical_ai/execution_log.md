@@ -24960,3 +24960,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Upper drift replay](pai-5-codesign.md#upper-drift-boundary-replay) passed at 0.345 N·m. Verified the archive hashes, all motion handoffs and shoulder RMS from 192 commands. Independent rounding tests extend the interval to [−0.001, +0.009) N·m. Next test whether the same calibration protocol transfers to the opposite spring tolerance corner.
 - [Cable packet timing](pai-2-compression.md#delivery-of-cable-contact-samples) reproduced byte-identically. One lost pair raises the sufficient rate from 429 to 514 Hz at 1.25°. 62 focused tests passed and site generation matched.
 - WEB showed 19 reports with no preflight pricing reply. APP host approval remains unverified. No service run, upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Opposite spring tolerance and gripper tooth registration
+
+- [Spring transfer](pai-5-codesign.md#transfer-to-the-opposite-spring-tolerance-corner) failed at 0.300 N·m and passed at 0.305 N·m. Verified source hashes, handoffs and the 192-command RMS. Next evaluate a finer sensor step across both simulated builds using the same controller and gates.
+- [Opposing tooth length](app-field-study.md#opposing-tooth-length) fell from 8 to 5 mm while sampled gap, height and face checks passed. The synthetic report reproduced byte-identically. 69 focused tests passed and the site matched its sources.
+- Reviewed both official guides. WEB instructs users to check the credit amount before running. The list showed 19 reports and no pricing reply. Desktop host approval remains unverified. No service run, upload, debit or cloud action occurred.
