@@ -25177,3 +25177,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [WEB 409](web-report-index.md#web-409-report-size-provenance) reproduced in a temporary directory with the regenerated original and archived return. Both GLB chunk totals match. The recorded QA byte count fails the four-byte alignment condition for a standalone GLB v2 file.
 - The QA representation remains unknown. Retain this detail for the existing report. No duplicate submission or service run.
+
+## 2026-12-29 KST — Workcell playback
+
+- [Three.js playback](workcell-tag-turn.md#independent-playback-of-the-source) confirmed the staggered pin lifts and tag rotation between source keys. The terminal corner displacement agrees with the geometric prediction within 0.001 mm.
+- The existing WEB draft remains on hold pending a numeric quote. No service run or new upload.

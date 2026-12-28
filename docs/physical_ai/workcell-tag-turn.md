@@ -356,3 +356,25 @@ the instantaneous reference and 1/120 s control for future comparisons.
 This synthetic model excludes rolling shutter, noise and camera response.
 
 Reproduce with `python -m scripts.tag_turn_exposure` using OpenCV 4.11.0.
+
+## Independent playback of the source
+
+Three.js r187 loaded the GLB matching `candidate_sha256` in the source report.
+For a motion-only check, skip image loading, load the clip with GLTFLoader
+and play its three tracks with AnimationMixer. Use LoopOnce and clamp at
+the end to avoid sampling the first frame at 1 s. At each time, update
+world matrices and compare the pivot rotation and pin lifts to time zero.
+
+| Time (s) | Tag yaw (°) | pin-00-0 lift (mm) | pin-01-0 lift (mm) |
+| ---: | ---: | ---: | ---: |
+| 0.375 | 15 | 30 | 15 |
+| 0.625 | 45 | 15 | 30 |
+| 0.875 | 75 | 0 | 15 |
+| 1.000 | 90 | 0 | 0 |
+
+The tracked tag corner moved 100.000020 mm in world space at 1 s.
+For a return with renamed or flattened nodes, compare corresponding
+world-space landmarks before concluding that motion was lost. If the
+landmarks cannot be matched, leave the comparison unresolved. This local
+check used an external Three.js installation and did not evaluate pixels
+or a WEB delivery.
