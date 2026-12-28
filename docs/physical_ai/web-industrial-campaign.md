@@ -33,9 +33,10 @@ third-party or customer data on the strength of a local file path.
    3DGS Editor remains inaccessible here despite its Resolved label.
    The workcell PDF and direct report download both worked. Keep
    exports private. The 409 GLB matched its archive. Wait for a reply
-   before further delivery checks. Next review the archived 615 encoder
-   response and whether the reported optical loss has a documented fix.
-   If unchanged, prioritize a distinct eligible industrial task.
+   before further delivery checks. The 615 optical issue remains open.
+   A separate impossible vertex count was reproduced and reported once.
+   Next prioritize the process plant case if live operations remain blocked.
+   Check existing pipe and hose assets first. Avoid further report variants.
 4. When a run is possible, use one asset and a single stated target.
    Confirm the quote, balance and job history. Compare a returned file to
    its source in a second tool. Treat conversion format limitations separately

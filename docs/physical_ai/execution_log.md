@@ -25122,3 +25122,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [WEB 409](web-report-index.md#web-409-direct-delivery-check) delivered the same raw GLB as the archive via Reports. Byte comparison, SHA-256 and header checks agreed. The negative-control regression passed.
 - No new issue, run or charge. The QA stage, pricing, preview and platform inquiries remain pending. APP access remains unverified.
+
+## 2026-12-28 KST — Encoder report cross-check
+
+- [WEB 615 vertex counts](web-report-index.md#encoder-vertex-count-in-the-summary-and-qa-table) disagreed between the summary and QA in both browser and PDF. The decoded GLB and its accessor agreed with QA. A job-linked SaaS issue with the source GLB, automatic log and verification script link appeared as New. The original optical report remains separate and pending.
+- The source and wrong-return regression passed. No optimization rerun or charge. APP access remains unverified.
