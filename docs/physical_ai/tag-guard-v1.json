@@ -1,0 +1,130 @@
+{
+  "schema": "daedalus.tag_guard.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "candidate_sha256": "5a84124a6e26f37c1eec4d7c239312e8b0a95a862a6855a89b656bb327dddea5",
+  "times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "unmasked": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    10,
+    0,
+    10,
+    0
+  ],
+  "rows": [
+    {
+      "width_mm": 10,
+      "visible": [
+        24,
+        24,
+        24,
+        28,
+        28,
+        30,
+        28,
+        28,
+        24
+      ],
+      "mismatches": [
+        0,
+        0,
+        0,
+        9,
+        0,
+        10,
+        0,
+        9,
+        0
+      ]
+    },
+    {
+      "width_mm": 30,
+      "visible": [
+        12,
+        12,
+        12,
+        14,
+        12,
+        12,
+        12,
+        14,
+        12
+      ],
+      "mismatches": [
+        0,
+        0,
+        0,
+        6,
+        0,
+        4,
+        0,
+        7,
+        0
+      ]
+    },
+    {
+      "width_mm": 50,
+      "visible": [
+        0,
+        0,
+        0,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "mismatches": [
+        null,
+        null,
+        null,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null
+      ]
+    },
+    {
+      "width_mm": 70,
+      "visible": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "mismatches": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "scope": "Synthetic centered stationary guard on shared rays over the same tag plane. Null means no visible probes. No service run or detection measurement."
+}

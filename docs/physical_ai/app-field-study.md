@@ -2984,3 +2984,5 @@ The [texel addressing control](workcell-tag-turn.md#texture-addressing-and-appar
 The [local pixel phase sweep](workcell-tag-turn.md#sensitivity-to-camera-sampling) excludes 80 × 45 comparisons because every source frame fails the payload check.
 
 All 324 [source payload rays](workcell-tag-turn.md#source-line-of-sight) clear the surrounding synthetic workcell. Returned geometry remains untested.
+
+A [synthetic guard](workcell-tag-turn.md#guard-occlusion) hides every STEP disagreement while leaving two visible probes at each moving midpoint.

@@ -2547,3 +2547,28 @@ assume unchanged motion. A physical counterbalance would require new
 checks for added inertia, mounting loads, joint travel and tracking.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_assist`.
+
+## Passive shoulder spring
+
+The [spring screen](embodiment-annular-spring-v1.json) evaluates six
+combinations of preload (0.29, 0.32 or 0.35 N·m at zero joint angle) and
+stiffness (0.5 or 1.0 N·m/rad). The ideal spring supplies P − kq against
+the parent link. Each build keeps a fixed preload and stiffness, each
+within ±10% of nominal. Motor RMS and peak magnitude are convex in these
+parameters. Evaluating the four corners bounds both metrics over the box.
+
+Four combinations meet the 3.2835 N·m RMS and 3.70 N·m peak limits and
+retain positive support. Both 0.29 N·m candidates exceed the longer arm's
+RMS limit. Ranking by preload then stiffness selects 0.32 N·m and
+0.5 N·m/rad, corresponding to a nominal free angle of 0.64 rad.
+
+| Forearm | Worst RMS (N·m) | Worst peak (N·m) | Minimum support (N·m) |
+| --- | ---: | ---: | ---: |
+| 125.462 mm | 3.107747 | 3.185398 | 0.289025 |
+| 145.462 mm | 3.273878 | 3.343557 | 0.285480 |
+
+Only 0.009622 N·m of RMS margin remains on the longer arm. This calculation
+holds motion fixed. Spring mounting, inertia, friction, assisted tracking
+and motor temperatures remain untested.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_spring`.

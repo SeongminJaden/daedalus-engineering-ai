@@ -3903,3 +3903,7 @@ the illustrative shoulder budget even before adding the residual.
 finds that +0.29 N·m nominal assistance meets both arms' illustrative
 limits on the recorded motion under ±10% delivery error. The longer arm
 has only 0.000090 N·m RMS margin. Assisted motion remains untested.
+
+[Passive shoulder spring](docs/physical_ai/pai-5-codesign.md#passive-shoulder-spring)
+compares six ideal designs on recorded motion. Four meet the tighter torque
+limits. The lowest qualifying preload is 0.32 N·m at 0.5 N·m/rad stiffness.

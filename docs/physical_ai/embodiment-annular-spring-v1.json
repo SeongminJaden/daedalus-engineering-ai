@@ -1,0 +1,857 @@
+{
+  "angle_datum_rad": 0.0,
+  "lineage": {
+    "125.462_mm": {
+      "angle_range_rad": [
+        -0.00934144259962315,
+        -0.0022783358201594493
+      ],
+      "design": {
+        "arm_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "drive": "cubemars_ak70_10_kv100",
+        "inertia_kg_m2": 0.007534787999999999,
+        "mass_kg": 0.8126604384615386
+      },
+      "trace_ids": [
+        "6b439d2a5fc4539a82ee9264e9b0efcb8e9712d0b0f24efc726659d8c88978f8",
+        "06f326afa16b52cb8be833060b38a9962e81375bc2db2dbb0676edb27027676b",
+        "f59f8ae0c604d87a88f8d737ae14a5e9f3f194cbde048d069521d3e5b72f8734",
+        "a75f2205df41eef882a99e7fe4fa95be3b6978abbfd8c3c87f95429587a2d556",
+        "550b6202a6a5638fd695a24b92cd0f28ac53061ca2c445d75abc7f9c2f7fadba",
+        "29befa6f0751227d545a3fce1f0ff492660d191eb589e11107cced08d16af7e2",
+        "477fb26c19592b4c25f8329d38b62a107233ba445fe73c436ebe17d8d92d3cbd",
+        "74def4694264bf74691095a9013746d7b6531aecc963b3f66dbbb508d8203a94",
+        "1dc5c63bed428ff85b2d615ebb54394a5fe1bb99bde6b83e0a855e96d0dafb9d"
+      ]
+    },
+    "145.462_mm": {
+      "angle_range_rad": [
+        -0.0026482560814868757,
+        0.004582611842346572
+      ],
+      "design": {
+        "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+        "drive": "cubemars_ak70_10_kv100",
+        "inertia_kg_m2": 0.007534787999999999,
+        "mass_kg": 0.8591544384615386
+      },
+      "trace_ids": [
+        "c967957f93ffc130051a02723f67898be0ae270f0d341f499f108ad0f1e688a8",
+        "05a26f04b1bd16779c052803d0f7c75c1fde4535c2f9d7f8d8f1e3e2fc2ad6d3",
+        "e6a3c5ff992449a3075ddb668853ea329e1f7a5c96eefe4fd824b0a6bcbc4956",
+        "f7c87e67d009ec3b13cc3b3fbc858030d21f4cd30a3dbbc4de94f3bdd9dc3238",
+        "c40162769cf9f5b4f5b3f606f78f5331b5473dd54e54f822285c63a9be5b5a2a",
+        "b667c1a81c74ba4a5f5efdc62778275ed9762f21fbd268f42c37884fab462008",
+        "33d2fff46266e50141f4450af92de7697ef5afe4faaebadf9213d283fbccd9ff",
+        "0ce597597c648690eec93f5263cfac02d0ccbefa86e5f563f06508fec679e341",
+        "15be0ee3e12ac1fa4cc06f20643b82ee07b2c327ab60dae276145d1de0754e60"
+      ]
+    }
+  },
+  "peak_cap_nm": 3.7,
+  "preload_tolerance": 0.1,
+  "rms_cap_nm": 3.2834999999999996,
+  "roster": [
+    {
+      "arms": {
+        "125.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.58,
+              "minimum_support_nm": 0.26202525111907177,
+              "peak_nm": 3.2123975580599238,
+              "preload_nm": 0.261,
+              "rms_nm": 3.134745157795956,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.47454545454545455,
+              "minimum_support_nm": 0.2622530847010877,
+              "peak_nm": 3.211516110013643,
+              "preload_nm": 0.261,
+              "rms_nm": 3.1342450864158913,
+              "stiffness_nm_per_rad": 0.55
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.7088888888888889,
+              "minimum_support_nm": 0.32002525111907176,
+              "peak_nm": 3.154397558059924,
+              "preload_nm": 0.319,
+              "rms_nm": 3.076749153402501,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.58,
+              "minimum_support_nm": 0.3202530847010877,
+              "peak_nm": 3.153516110013643,
+              "preload_nm": 0.319,
+              "rms_nm": 3.076249043566822,
+              "stiffness_nm_per_rad": 0.55
+            }
+          ],
+          "failed_gates": [],
+          "minimum_support_nm": 0.26202525111907177,
+          "passed": true,
+          "worst_peak_nm": 3.2123975580599238,
+          "worst_rms_nm": 3.134745157795956
+        },
+        "145.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": false
+              },
+              "free_angle_rad": 0.58,
+              "minimum_support_nm": 0.25893782467094406,
+              "peak_nm": 3.3705565804400264,
+              "preload_nm": 0.261,
+              "rms_nm": 3.300700757614911,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": false
+              },
+              "free_angle_rad": 0.47454545454545455,
+              "minimum_support_nm": 0.2584795634867094,
+              "peak_nm": 3.3703395932299247,
+              "preload_nm": 0.261,
+              "rms_nm": 3.300876567897815,
+              "stiffness_nm_per_rad": 0.55
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.7088888888888889,
+              "minimum_support_nm": 0.31693782467094406,
+              "peak_nm": 3.312556580440026,
+              "preload_nm": 0.319,
+              "rms_nm": 3.2427036963083493,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.58,
+              "minimum_support_nm": 0.3164795634867094,
+              "peak_nm": 3.312339593229925,
+              "preload_nm": 0.319,
+              "rms_nm": 3.2428794759034596,
+              "stiffness_nm_per_rad": 0.55
+            }
+          ],
+          "failed_gates": [
+            "rms"
+          ],
+          "minimum_support_nm": 0.2584795634867094,
+          "passed": false,
+          "worst_peak_nm": 3.3705565804400264,
+          "worst_rms_nm": 3.300876567897815
+        }
+      },
+      "nominal_free_angle_rad": 0.58,
+      "passed": false,
+      "preload_nm": 0.29,
+      "stiffness_nm_per_rad": 0.5
+    },
+    {
+      "arms": {
+        "125.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.29,
+              "minimum_support_nm": 0.2630505022381435,
+              "peak_nm": 3.208431041851659,
+              "preload_nm": 0.261,
+              "rms_nm": 3.1324949722141353,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.23727272727272727,
+              "minimum_support_nm": 0.2635061694021754,
+              "peak_nm": 3.206668145759097,
+              "preload_nm": 0.261,
+              "rms_nm": 3.131495001778951,
+              "stiffness_nm_per_rad": 1.1
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.35444444444444445,
+              "minimum_support_nm": 0.3210505022381435,
+              "peak_nm": 3.1504310418516592,
+              "preload_nm": 0.319,
+              "rms_nm": 3.0744987972303432,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.29,
+              "minimum_support_nm": 0.3215061694021754,
+              "peak_nm": 3.1486681457590966,
+              "preload_nm": 0.319,
+              "rms_nm": 3.0734987530113256,
+              "stiffness_nm_per_rad": 1.1
+            }
+          ],
+          "failed_gates": [],
+          "minimum_support_nm": 0.2630505022381435,
+          "passed": true,
+          "worst_peak_nm": 3.208431041851659,
+          "worst_rms_nm": 3.1324949722141353
+        },
+        "145.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": false
+              },
+              "free_angle_rad": 0.29,
+              "minimum_support_nm": 0.2568756493418881,
+              "peak_nm": 3.3695801379945696,
+              "preload_nm": 0.261,
+              "rms_nm": 3.3014920518110777,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": false
+              },
+              "free_angle_rad": 0.23727272727272727,
+              "minimum_support_nm": 0.25595912697341877,
+              "peak_nm": 3.3691461635743667,
+              "preload_nm": 0.261,
+              "rms_nm": 3.301843860179975,
+              "stiffness_nm_per_rad": 1.1
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.35444444444444445,
+              "minimum_support_nm": 0.3148756493418881,
+              "peak_nm": 3.3115801379945697,
+              "preload_nm": 0.319,
+              "rms_nm": 3.2434948550806664,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.29,
+              "minimum_support_nm": 0.31395912697341877,
+              "peak_nm": 3.311146163574367,
+              "preload_nm": 0.319,
+              "rms_nm": 3.2438466054647144,
+              "stiffness_nm_per_rad": 1.1
+            }
+          ],
+          "failed_gates": [
+            "rms"
+          ],
+          "minimum_support_nm": 0.25595912697341877,
+          "passed": false,
+          "worst_peak_nm": 3.3695801379945696,
+          "worst_rms_nm": 3.301843860179975
+        }
+      },
+      "nominal_free_angle_rad": 0.29,
+      "passed": false,
+      "preload_nm": 0.29,
+      "stiffness_nm_per_rad": 1.0
+    },
+    {
+      "arms": {
+        "125.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.64,
+              "minimum_support_nm": 0.2890252511190718,
+              "peak_nm": 3.185397558059924,
+              "preload_nm": 0.28800000000000003,
+              "rms_nm": 3.107746999266461,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.5236363636363637,
+              "minimum_support_nm": 0.28925308470108774,
+              "peak_nm": 3.184516110013643,
+              "preload_nm": 0.28800000000000003,
+              "rms_nm": 3.1072469101602467,
+              "stiffness_nm_per_rad": 0.55
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.7822222222222223,
+              "minimum_support_nm": 0.3530252511190718,
+              "peak_nm": 3.121397558059924,
+              "preload_nm": 0.35200000000000004,
+              "rms_nm": 3.0437514947299373,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.64,
+              "minimum_support_nm": 0.35325308470108774,
+              "peak_nm": 3.120516110013643,
+              "preload_nm": 0.35200000000000004,
+              "rms_nm": 3.0432513623712962,
+              "stiffness_nm_per_rad": 0.55
+            }
+          ],
+          "failed_gates": [],
+          "minimum_support_nm": 0.2890252511190718,
+          "passed": true,
+          "worst_peak_nm": 3.185397558059924,
+          "worst_rms_nm": 3.107746999266461
+        },
+        "145.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.64,
+              "minimum_support_nm": 0.2859378246709441,
+              "peak_nm": 3.3435565804400262,
+              "preload_nm": 0.28800000000000003,
+              "rms_nm": 3.2737021126734427,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.5236363636363637,
+              "minimum_support_nm": 0.28547956348670944,
+              "peak_nm": 3.3433395932299246,
+              "preload_nm": 0.28800000000000003,
+              "rms_nm": 3.2738779088066083,
+              "stiffness_nm_per_rad": 0.55
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.7822222222222223,
+              "minimum_support_nm": 0.3499378246709441,
+              "peak_nm": 3.279556580440026,
+              "preload_nm": 0.35200000000000004,
+              "rms_nm": 3.20970541572654,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.64,
+              "minimum_support_nm": 0.34947956348670944,
+              "peak_nm": 3.279339593229925,
+              "preload_nm": 0.35200000000000004,
+              "rms_nm": 3.2098811773637848,
+              "stiffness_nm_per_rad": 0.55
+            }
+          ],
+          "failed_gates": [],
+          "minimum_support_nm": 0.28547956348670944,
+          "passed": true,
+          "worst_peak_nm": 3.3435565804400262,
+          "worst_rms_nm": 3.2738779088066083
+        }
+      },
+      "nominal_free_angle_rad": 0.64,
+      "passed": true,
+      "preload_nm": 0.32,
+      "stiffness_nm_per_rad": 0.5
+    },
+    {
+      "arms": {
+        "125.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.32,
+              "minimum_support_nm": 0.29005050223814355,
+              "peak_nm": 3.181431041851659,
+              "preload_nm": 0.28800000000000003,
+              "rms_nm": 3.105496735051122,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.26181818181818184,
+              "minimum_support_nm": 0.29050616940217544,
+              "peak_nm": 3.1796681457590967,
+              "preload_nm": 0.28800000000000003,
+              "rms_nm": 3.104496730605522,
+              "stiffness_nm_per_rad": 1.1
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.39111111111111113,
+              "minimum_support_nm": 0.35405050223814355,
+              "peak_nm": 3.117431041851659,
+              "preload_nm": 0.35200000000000004,
+              "rms_nm": 3.041501038644263,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.32,
+              "minimum_support_nm": 0.35450616940217544,
+              "peak_nm": 3.1156681457590967,
+              "preload_nm": 0.35200000000000004,
+              "rms_nm": 3.0405009512098427,
+              "stiffness_nm_per_rad": 1.1
+            }
+          ],
+          "failed_gates": [],
+          "minimum_support_nm": 0.29005050223814355,
+          "passed": true,
+          "worst_peak_nm": 3.181431041851659,
+          "worst_rms_nm": 3.105496735051122
+        },
+        "145.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.32,
+              "minimum_support_nm": 0.28387564934188814,
+              "peak_nm": 3.3425801379945694,
+              "preload_nm": 0.28800000000000003,
+              "rms_nm": 3.2744933444274,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.26181818181818184,
+              "minimum_support_nm": 0.2829591269734188,
+              "peak_nm": 3.3421461635743666,
+              "preload_nm": 0.28800000000000003,
+              "rms_nm": 3.2748451260601827,
+              "stiffness_nm_per_rad": 1.1
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.39111111111111113,
+              "minimum_support_nm": 0.34787564934188814,
+              "peak_nm": 3.2785801379945694,
+              "preload_nm": 0.35200000000000004,
+              "rms_nm": 3.2104964952517965,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.32,
+              "minimum_support_nm": 0.3469591269734188,
+              "peak_nm": 3.2781461635743665,
+              "preload_nm": 0.35200000000000004,
+              "rms_nm": 3.210848211704534,
+              "stiffness_nm_per_rad": 1.1
+            }
+          ],
+          "failed_gates": [],
+          "minimum_support_nm": 0.2829591269734188,
+          "passed": true,
+          "worst_peak_nm": 3.3425801379945694,
+          "worst_rms_nm": 3.2748451260601827
+        }
+      },
+      "nominal_free_angle_rad": 0.32,
+      "passed": true,
+      "preload_nm": 0.32,
+      "stiffness_nm_per_rad": 1.0
+    },
+    {
+      "arms": {
+        "125.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.7,
+              "minimum_support_nm": 0.31602525111907176,
+              "peak_nm": 3.158397558059924,
+              "preload_nm": 0.315,
+              "rms_nm": 3.080748873013539,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.5727272727272726,
+              "minimum_support_nm": 0.3162530847010877,
+              "peak_nm": 3.157516110013643,
+              "preload_nm": 0.315,
+              "rms_nm": 3.0802487658756785,
+              "stiffness_nm_per_rad": 0.55
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.8555555555555555,
+              "minimum_support_nm": 0.38602525111907177,
+              "peak_nm": 3.088397558059924,
+              "preload_nm": 0.385,
+              "rms_nm": 3.0107538873807753,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.7,
+              "minimum_support_nm": 0.3862530847010877,
+              "peak_nm": 3.087516110013643,
+              "preload_nm": 0.385,
+              "rms_nm": 3.010253732013916,
+              "stiffness_nm_per_rad": 0.55
+            }
+          ],
+          "failed_gates": [],
+          "minimum_support_nm": 0.31602525111907176,
+          "passed": true,
+          "worst_peak_nm": 3.158397558059924,
+          "worst_rms_nm": 3.080748873013539
+        },
+        "145.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.7,
+              "minimum_support_nm": 0.31293782467094405,
+              "peak_nm": 3.316556580440026,
+              "preload_nm": 0.315,
+              "rms_nm": 3.2467034902690872,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.5727272727272726,
+              "minimum_support_nm": 0.3124795634867094,
+              "peak_nm": 3.316339593229925,
+              "preload_nm": 0.315,
+              "rms_nm": 3.2468792720159767,
+              "stiffness_nm_per_rad": 0.55
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.8555555555555555,
+              "minimum_support_nm": 0.38293782467094406,
+              "peak_nm": 3.2465565804400263,
+              "preload_nm": 0.385,
+              "rms_nm": 3.176707170866828,
+              "stiffness_nm_per_rad": 0.45
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.7,
+              "minimum_support_nm": 0.3824795634867094,
+              "peak_nm": 3.2463395932299246,
+              "preload_nm": 0.385,
+              "rms_nm": 3.1768829141711743,
+              "stiffness_nm_per_rad": 0.55
+            }
+          ],
+          "failed_gates": [],
+          "minimum_support_nm": 0.3124795634867094,
+          "passed": true,
+          "worst_peak_nm": 3.316556580440026,
+          "worst_rms_nm": 3.2468792720159767
+        }
+      },
+      "nominal_free_angle_rad": 0.7,
+      "passed": true,
+      "preload_nm": 0.35,
+      "stiffness_nm_per_rad": 0.5
+    },
+    {
+      "arms": {
+        "125.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.35,
+              "minimum_support_nm": 0.3170505022381435,
+              "peak_nm": 3.154431041851659,
+              "preload_nm": 0.315,
+              "rms_nm": 3.0784985288090554,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.2863636363636363,
+              "minimum_support_nm": 0.3175061694021754,
+              "peak_nm": 3.1526681457590966,
+              "preload_nm": 0.315,
+              "rms_nm": 3.0774984897663553,
+              "stiffness_nm_per_rad": 1.1
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.42777777777777776,
+              "minimum_support_nm": 0.3870505022381435,
+              "peak_nm": 3.084431041851659,
+              "preload_nm": 0.385,
+              "rms_nm": 3.008503329228245,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.35,
+              "minimum_support_nm": 0.3875061694021754,
+              "peak_nm": 3.0826681457590968,
+              "preload_nm": 0.385,
+              "rms_nm": 3.00750319764647,
+              "stiffness_nm_per_rad": 1.1
+            }
+          ],
+          "failed_gates": [],
+          "minimum_support_nm": 0.3170505022381435,
+          "passed": true,
+          "worst_peak_nm": 3.154431041851659,
+          "worst_rms_nm": 3.0784985288090554
+        },
+        "145.462_mm": {
+          "corners": [
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.35,
+              "minimum_support_nm": 0.3108756493418881,
+              "peak_nm": 3.3155801379945697,
+              "preload_nm": 0.315,
+              "rms_nm": 3.2474946585370943,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.2863636363636363,
+              "minimum_support_nm": 0.30995912697341876,
+              "peak_nm": 3.315146163574367,
+              "preload_nm": 0.315,
+              "rms_nm": 3.2478464129869304,
+              "stiffness_nm_per_rad": 1.1
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.42777777777777776,
+              "minimum_support_nm": 0.3808756493418881,
+              "peak_nm": 3.2455801379945695,
+              "preload_nm": 0.385,
+              "rms_nm": 3.1774981694901703,
+              "stiffness_nm_per_rad": 0.9
+            },
+            {
+              "checks": {
+                "peak": true,
+                "positive_support": true,
+                "rms": true
+              },
+              "free_angle_rad": 0.35,
+              "minimum_support_nm": 0.37995912697341877,
+              "peak_nm": 3.2451461635743666,
+              "preload_nm": 0.385,
+              "rms_nm": 3.177849851303151,
+              "stiffness_nm_per_rad": 1.1
+            }
+          ],
+          "failed_gates": [],
+          "minimum_support_nm": 0.30995912697341876,
+          "passed": true,
+          "worst_peak_nm": 3.3155801379945697,
+          "worst_rms_nm": 3.2478464129869304
+        }
+      },
+      "nominal_free_angle_rad": 0.35,
+      "passed": true,
+      "preload_nm": 0.35,
+      "stiffness_nm_per_rad": 1.0
+    }
+  ],
+  "schema": "daedalus.annular-spring.v1",
+  "scope": "Ideal torsion spring torque P-k*q (N m, rad) reacts against the parent link. Constant build-level preload and stiffness errors vary independently within the box. Motor RMS and absolute peak are convex in these parameters; support is affine. Four corners suffice for this sampled screen. Observed left-edge angles and applied joint loads are fixed; final angle also checked for support. Build tolerance ranges are illustrative. No spring stock, attachment, mass, friction, travel stops, continuous trajectory, assisted closed-loop run or thermal qualification.",
+  "selected": [
+    0.32,
+    0.5
+  ],
+  "selection_order": [
+    "lowest nominal preload",
+    "lowest nominal stiffness"
+  ],
+  "sources": {
+    "embodiment-annular-arc-replay-v1.json": "81afe0cd0d95bb988ab609763ee944aa599dc7c085882dbda29640bfdb3ba333",
+    "embodiment-annular-assist-v1.json": "4c9c82a3fec4bf23e8701275376385fba23033e03aade69bb96e3926551f22d8",
+    "embodiment-annular-return-v1.json": "8e9fd405abd8229e20cb174a6c2a750440824868317a8525186b7f03bea9bbb9",
+    "embodiment-annular-second-index-v1.json": "4677a4b8adc32b626d3c4e280deb376f62ae8118aa299952f0fc9f9d5a2c72fa"
+  },
+  "stiffness_tolerance": 0.1
+}

@@ -22,7 +22,7 @@ def projection(blob, camera):
     return a, np.stack((b-a, c-a), axis=2)
 
 
-def sample(reference, candidate, pixels):
+def mismatches(reference, candidate, pixels):
     origin, basis = reference
     offset, axes = candidate
     uv = (np.indices((6, 6))[::-1].reshape(2, -1) + 2.5) / 10
@@ -32,7 +32,11 @@ def sample(reference, candidate, pixels):
         raise ValueError("Payload probe outside tag")
     x, y = (observed * 160).astype(int).transpose(1, 0, 2)
     col, row = (uv * 160).astype(int)
-    return np.count_nonzero(pixels[y, x] != pixels[row, col], axis=1).tolist()
+    return pixels[y, x] != pixels[row, col]
+
+
+def sample(reference, candidate, pixels):
+    return np.count_nonzero(mismatches(reference, candidate, pixels), axis=1).tolist()
 
 
 def inputs():

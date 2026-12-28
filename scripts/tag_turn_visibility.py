@@ -26,6 +26,18 @@ def blocked(eye, targets, triangles):
     return np.array(result)
 
 
+def probe_targets(blob, camera):
+    origin, basis = payload.projection(blob, camera)
+    uv = (np.indices((6, 6))[::-1].reshape(2, -1)+2.5)/10
+    pixels = np.floor(origin[:, :, None]+basis@uv)+.5
+    actual = np.linalg.solve(basis, pixels-origin[:, :, None])
+    if not np.all((actual>0)&(actual<1)):
+        raise ValueError("Probe outside source plate")
+    a, b, c = [payload.audit.trajectory(blob, u) for u in ((0,1),(1,1),(0,0))]
+    targets = a[:,None,:] + (np.stack((b-a,c-a),axis=2)@actual).transpose(0,2,1)
+    return targets
+
+
 def report():
     blob, camera, _ = payload.inputs()
     motion, _ = build()
@@ -38,14 +50,7 @@ def report():
         objects[name] = scene.geometry[geom].copy().apply_transform(transform).triangles
     if len(objects) != 146 or not set(TRACKS).issubset(objects):
         raise ValueError("Incomplete workcell")
-    origin, basis = payload.projection(blob, camera)
-    uv = (np.indices((6, 6))[::-1].reshape(2, -1)+2.5)/10
-    pixels = np.floor(origin[:, :, None]+basis@uv)+.5
-    actual = np.linalg.solve(basis, pixels-origin[:, :, None])
-    if not np.all((actual>0)&(actual<1)):
-        raise ValueError("Probe outside source plate")
-    a, b, c = [payload.audit.trajectory(blob, u) for u in ((0,1),(1,1),(0,0))]
-    targets = a[:,None,:] + (np.stack((b-a,c-a),axis=2)@actual).transpose(0,2,1)
+    targets = probe_targets(blob, camera)
     eye = np.asarray(camera["eye"])
     times = payload.audit.channel.TIMES
     offsets = [sample(motion, t) for t in times]

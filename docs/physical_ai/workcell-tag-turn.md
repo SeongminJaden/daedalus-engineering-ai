@@ -188,3 +188,19 @@ blocked. This result covers the sampled source rays only. Recheck visibility
 on any returned geometry before comparing cell values.
 
 Reproduce with `.venv/bin/python -m scripts.tag_turn_visibility`.
+
+## Guard occlusion
+
+The [guard control](tag-guard-v1.json) adds an opaque strip 100 mm above
+the tag, centered on the optical axis and spanning 120 mm along Z. The
+same rays sample the source and STEP control. At each moving midpoint
+10 of 36 cells disagree without the guard. A 30 mm wide guard leaves
+14, 12 and 14 visible probes with 6, 4 and 7 mismatches respectively.
+
+At 50 mm only two probes remain visible at each moving midpoint. Both
+agree despite the known interpolation error. At 70 mm all probes are
+blocked and the comparison returns null. Record visible counts alongside
+errors and repeat from a clear view before interpreting apparent agreement.
+
+Reproduce with `.venv/bin/python -m scripts.tag_turn_guard`. This is a
+synthetic visibility study with no service or detector measurements.
