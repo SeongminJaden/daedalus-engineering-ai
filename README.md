@@ -3858,3 +3858,8 @@ accuracy and increase peak sampled joint power on both arms.
 [Joint torque across task mixes](docs/physical_ai/pai-5-codesign.md#joint-torque-across-task-mixes)
 bounds simulated RMS torque by axis. At equal task counts, including approach
 and hold raises indexing to 69.23% of modeled active time.
+
+[Feasible task mixes](docs/physical_ai/pai-5-codesign.md#feasible-task-mixes)
+depend on forearm length and precision. With a 0.35 mm arbor endpoint limit
+and illustrative RMS budgets, only the longer segmented design qualifies
+at 17.9% to 24.4% indexing by task count in simulation.

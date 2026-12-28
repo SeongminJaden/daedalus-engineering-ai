@@ -62,3 +62,15 @@ No optimization or service measurement was performed.
 ```
 
 The destination must be new.
+
+## Local rotation channel audit
+
+The [local STEP control](tag-pivot-channel-v1.json) matches the source pivot
+at all five keys within 1e-12 degrees. At 0.375, 0.625 and 0.875 s the
+orientation differs by approximately 15 degrees. Key-only inspection would
+miss all three deviations.
+
+Run `.venv/bin/python -m scripts.audit_tag_turn_channel` for the control or
+append a candidate GLB path to compare its named pivot against the pinned
+source. This measures local rotation only. Check parent transforms, mesh
+identity and camera visibility separately. No service output was used.

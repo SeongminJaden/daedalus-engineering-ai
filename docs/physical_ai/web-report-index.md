@@ -2694,3 +2694,5 @@ No service output was measured.
 
 The [local STEP control](workcell-tag-turn.md#matched-step-file) isolates
 tag interpolation while preserving all binary samples. It has no service result.
+
+The [local rotation channel audit](workcell-tag-turn.md#local-rotation-channel-audit) provides an offline interpolation control. No service result is attributed to this test.

@@ -2344,3 +2344,26 @@ rates remain unknown.
 .venv/bin/python -m projects.manipulator.embodiment_annular_mix_duty > /tmp/mix.json
 cmp /tmp/mix.json docs/physical_ai/embodiment-annular-mix-duty-v1.json
 ```
+
+## Feasible task mixes
+
+How often can the same arm index a part while also meeting the arbor specification?
+For each joint, subtract the squared RMS budget times active duration from
+the integrated squared torque for each task. The count-weighted average of
+these two residuals must be nonpositive. Intersect the six resulting intervals
+and require both tasks to pass their precision, stress and peak torque checks.
+
+The [simulation report](embodiment-annular-mix-limits-v1.json) uses illustrative
+joint budgets of 0.023, 3.30, 1.40, 0.020, 0.40 and 0.001 N·m in axis order.
+With a 0.50 mm sampled arc limit, only the four-segment references qualify.
+
+| Forearm | Indexing share by count, 1 mm arbor limit | With 0.35 mm arbor limit |
+| --- | --- | --- |
+| 125.462 mm | 5.795% to 77.274% | Fails arbor precision |
+| 145.462 mm | 17.925% to 24.367% | 17.925% to 24.367% |
+
+Bounds are rounded for display. Indexing includes approach and hold. Each task
+starts from a separate reset. Return travel, idle time and thermal response
+remain unmeasured. These intervals cannot establish continuous motor ratings.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_mix_limits`.

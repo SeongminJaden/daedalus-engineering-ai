@@ -1,0 +1,530 @@
+{
+  "include_index_setup": true,
+  "method": "A fraction f of indexing instances is admissible on an axis when (1-f)(I_arbor-L\u00b2T_arbor)+f(I_index-L\u00b2T_index)<=0. Axis intervals are closed and intersected before rounding to JSON. Both task gates are mandatory even at f=0 or 1. Indexing includes its approach and hold. Tasks are separately initialized; return, idle, base commissioning and heat transfer are unobserved. Limits are illustrative joint-side budgets.",
+  "precision_caps": {
+    "arc_and_precise_arbor": {
+      "annular_caps": {
+        "arc_m": 0.0005,
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "arbor_caps": {
+        "endpoint_m": 0.00035,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      }
+    },
+    "arc_path": {
+      "annular_caps": {
+        "arc_m": 0.0005,
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "arbor_caps": {
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      }
+    },
+    "point_endpoints": {
+      "annular_caps": {
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "arbor_caps": {
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      }
+    }
+  },
+  "rms_limits_nm": [
+    0.023,
+    3.3,
+    1.4,
+    0.02,
+    0.4,
+    0.001
+  ],
+  "scenarios": {
+    "arc_and_precise_arbor": {
+      "125.462_mm/endpoint": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.05577873184930942,
+              1.0
+            ],
+            [
+              0.0,
+              0.7606589760658523
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.05577873184930942,
+            0.7606589760658523
+          ]
+        },
+        "eligible_interval": null,
+        "paired_task_gate": "failed",
+        "status": "infeasible"
+      },
+      "125.462_mm/segmented": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.05795139966108264,
+              1.0
+            ],
+            [
+              0.0,
+              0.7727414968249156
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.05795139966108264,
+            0.7727414968249156
+          ]
+        },
+        "eligible_interval": null,
+        "paired_task_gate": "failed",
+        "status": "infeasible"
+      },
+      "145.462_mm/endpoint": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.17102116623543687,
+              1.0
+            ],
+            [
+              0.0,
+              0.24136004731496247
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.17102116623543687,
+            0.24136004731496247
+          ]
+        },
+        "eligible_interval": null,
+        "paired_task_gate": "failed",
+        "status": "infeasible"
+      },
+      "145.462_mm/segmented": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.17924819260754465,
+              1.0
+            ],
+            [
+              0.0,
+              0.2436701841838074
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.17924819260754465,
+            0.2436701841838074
+          ]
+        },
+        "eligible_interval": [
+          0.17924819260754465,
+          0.2436701841838074
+        ],
+        "paired_task_gate": "passed",
+        "status": "feasible"
+      }
+    },
+    "arc_path": {
+      "125.462_mm/endpoint": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.05577873184930942,
+              1.0
+            ],
+            [
+              0.0,
+              0.7606589760658523
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.05577873184930942,
+            0.7606589760658523
+          ]
+        },
+        "eligible_interval": null,
+        "paired_task_gate": "failed",
+        "status": "infeasible"
+      },
+      "125.462_mm/segmented": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.05795139966108264,
+              1.0
+            ],
+            [
+              0.0,
+              0.7727414968249156
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.05795139966108264,
+            0.7727414968249156
+          ]
+        },
+        "eligible_interval": [
+          0.05795139966108264,
+          0.7727414968249156
+        ],
+        "paired_task_gate": "passed",
+        "status": "feasible"
+      },
+      "145.462_mm/endpoint": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.17102116623543687,
+              1.0
+            ],
+            [
+              0.0,
+              0.24136004731496247
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.17102116623543687,
+            0.24136004731496247
+          ]
+        },
+        "eligible_interval": null,
+        "paired_task_gate": "failed",
+        "status": "infeasible"
+      },
+      "145.462_mm/segmented": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.17924819260754465,
+              1.0
+            ],
+            [
+              0.0,
+              0.2436701841838074
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.17924819260754465,
+            0.2436701841838074
+          ]
+        },
+        "eligible_interval": [
+          0.17924819260754465,
+          0.2436701841838074
+        ],
+        "paired_task_gate": "passed",
+        "status": "feasible"
+      }
+    },
+    "point_endpoints": {
+      "125.462_mm/endpoint": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.05577873184930942,
+              1.0
+            ],
+            [
+              0.0,
+              0.7606589760658523
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.05577873184930942,
+            0.7606589760658523
+          ]
+        },
+        "eligible_interval": [
+          0.05577873184930942,
+          0.7606589760658523
+        ],
+        "paired_task_gate": "passed",
+        "status": "feasible"
+      },
+      "125.462_mm/segmented": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.05795139966108264,
+              1.0
+            ],
+            [
+              0.0,
+              0.7727414968249156
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.05795139966108264,
+            0.7727414968249156
+          ]
+        },
+        "eligible_interval": [
+          0.05795139966108264,
+          0.7727414968249156
+        ],
+        "paired_task_gate": "passed",
+        "status": "feasible"
+      },
+      "145.462_mm/endpoint": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.17102116623543687,
+              1.0
+            ],
+            [
+              0.0,
+              0.24136004731496247
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.17102116623543687,
+            0.24136004731496247
+          ]
+        },
+        "eligible_interval": [
+          0.17102116623543687,
+          0.24136004731496247
+        ],
+        "paired_task_gate": "passed",
+        "status": "feasible"
+      },
+      "145.462_mm/segmented": {
+        "duty": {
+          "axis_intervals": [
+            [
+              0.17924819260754465,
+              1.0
+            ],
+            [
+              0.0,
+              0.2436701841838074
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ],
+            [
+              0.0,
+              1.0
+            ]
+          ],
+          "interval": [
+            0.17924819260754465,
+            0.2436701841838074
+          ]
+        },
+        "eligible_interval": [
+          0.17924819260754465,
+          0.2436701841838074
+        ],
+        "paired_task_gate": "passed",
+        "status": "feasible"
+      }
+    }
+  },
+  "schema": "daedalus.annular-mix-limits.v1",
+  "sources": {
+    "embodiment-annular-arbor-dataset-v1.json": "493e9d85b3494f5457cfd30326a22fe4b3c7ae8db0e382f7d3ac037cb3e1e2cc",
+    "embodiment-annular-mix-duty-v1.json": "edc2044cb50ef086b242316bfb3693c8aa1e45cdfe1669c047d854888e3f6aac"
+  }
+}

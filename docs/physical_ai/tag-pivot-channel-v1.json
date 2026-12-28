@@ -1,0 +1,30 @@
+{
+  "schema": "daedalus.tag_pivot_channel.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "candidate_sha256": "5a84124a6e26f37c1eec4d7c239312e8b0a95a862a6855a89b656bb327dddea5",
+  "times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "local_rotation_error_deg": [
+    0.0,
+    0.0,
+    0.0,
+    15.000000120055855,
+    2.7814701997368567e-15,
+    15.00000032523619,
+    5.358999731246448e-15,
+    14.999999554707959,
+    1.162707419929554e-15
+  ],
+  "max_key_deg": 5.358999731246448e-15,
+  "max_midpoint_deg": 15.00000032523619,
+  "scope": "Local rotation only. World transforms, visibility and mesh identity unassessed."
+}

@@ -24828,3 +24828,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Duty estimates](pai-5-codesign.md#joint-torque-across-task-mixes) replay byte-identically. Direct integration of the original controller samples confirms all eight equal-count results. Thermal response remains unknown.
 - The [STEP control](workcell-tag-turn.md#matched-step-file) changes one sampler and preserves the binary chunk. Compare moving midpoints when a return is available. Nine focused tests passed.
 - Both guides were reviewed. WEB lists 27 jobs and 19 reports. Draft #1017 remains unstarted and #3 has no reply. No new organizer mail matched. APP approval remains unverified. No upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Feasible task mixes and pivot interpolation
+
+- [Task mix bounds](pai-5-codesign.md#feasible-task-mixes) matched direct RMS calculations at 1,001 fractions in each of 12 design and precision cases. Only the longer segmented arm met the tighter paired specification, at approximately 17.9% to 24.4% indexing. Next evaluate sensitivity to the illustrative joint budgets.
+- The [offline pivot audit](workcell-tag-turn.md#local-rotation-channel-audit) detected three 15-degree midpoint discrepancies despite matching keys. Both reports replayed byte-identically. Nine focused tests passed.
+- Guide and account review found 27 WEB jobs and 19 reports. Draft #1017 remains unstarted. No new reply on #3 or verified APP approval. Await a relevant fix or organizer response before retesting. No upload, charge or cloud action occurred.
