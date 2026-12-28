@@ -24803,3 +24803,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [The selector](annular-reference-choice.md) uses pinned station and arc traces to compare four design/reference options. The endpoint task selects the short arm with one segment; a 0.50 mm sampled arc cap selects four. Tightening torque to 3.46 N·m or stress to 77.5 kPa leaves no passing option.
 - Seven focused tests pass, including invalid and missing evidence. The decision receipt replays byte-identically. The result covers one reused simulated station.
 - WEB read-only review found 27 jobs, 19 issues, and no new reply on #3–#5. Organizer mail search returned no new match. A changelog navigation failed in the browser, so no new release was verified. APP host approval remains unverified. No upload, charged run or cloud action occurred.
+
+## 2026-12-28 KST — Two-task robot design selection
+
+- [The cross-task selector](annular-arbor-choice.md) pairs indexing and arbor traces by arm and commissioning identity. A 0.35 mm arbor cap changes the choice from the short to the original arm under the sampled arc cap. A further 3.50 N·m cap leaves no qualifying option.
+- Fifteen focused tests pass. The decision receipt replays byte-identically. The tasks remain independently initialized simulations.
+- [WEB draft #1017](web-report-index.md#saved-tag-turn-draft-restoration--28-december-2026) restored the tag-turn GLB preflight. No numeric quote was displayed. No run, upload or debit occurred. The issue list remains at 19 reports with no new reply on #3–#5.
+- Official guides and the APP download page were reviewed. Host approval remains unverified; no cloud action occurred. Organizer mail search returned no new match.

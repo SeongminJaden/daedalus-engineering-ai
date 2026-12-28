@@ -1,0 +1,539 @@
+{
+  "decisions": {
+    "arc_and_precise_arbor": {
+      "annular_caps": {
+        "arc_m": 0.0005,
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "arbor_caps": {
+        "endpoint_m": 0.00035,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "objective": [
+        "minimum observed feasible arm mass",
+        "fewest reference segments",
+        "option ID"
+      ],
+      "outcomes": {
+        "125.462_mm/endpoint": {
+          "annular": {
+            "margins": {
+              "arc_m": -0.0026629793625292213,
+              "endpoint_m": 0.0008666309770935165,
+              "stress_pa": 14455.634580719008,
+              "torque_nm": 0.24660421733324034
+            },
+            "status": "failed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": -1.2562212860224976e-05,
+              "stress_pa": 25034.566829283693,
+              "torque_nm": 0.4524022179245075
+            },
+            "status": "failed"
+          },
+          "joint": "failed"
+        },
+        "125.462_mm/segmented": {
+          "annular": {
+            "margins": {
+              "arc_m": 0.00010516633113116298,
+              "endpoint_m": 0.0006705857592579146,
+              "stress_pa": 14121.005463746886,
+              "torque_nm": 0.22263607428927745
+            },
+            "status": "passed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": -1.2562212860224976e-05,
+              "stress_pa": 25034.566829283693,
+              "torque_nm": 0.4524022179245075
+            },
+            "status": "failed"
+          },
+          "joint": "failed"
+        },
+        "145.462_mm/endpoint": {
+          "annular": {
+            "margins": {
+              "arc_m": -0.0025492340906036683,
+              "endpoint_m": 0.0008360228042542119,
+              "stress_pa": 9703.15654549007,
+              "torque_nm": 0.08827491880658078
+            },
+            "status": "failed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 1.1133119972808248e-05,
+              "stress_pa": 19870.12670975925,
+              "torque_nm": 0.27462359743329134
+            },
+            "status": "passed"
+          },
+          "joint": "failed"
+        },
+        "145.462_mm/segmented": {
+          "annular": {
+            "margins": {
+              "arc_m": 0.0001031912029082433,
+              "endpoint_m": 0.0007010514015229079,
+              "stress_pa": 9499.307432338072,
+              "torque_nm": 0.0674672026273977
+            },
+            "status": "passed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 1.1133119972808248e-05,
+              "stress_pa": 19870.12670975925,
+              "torque_nm": 0.27462359743329134
+            },
+            "status": "passed"
+          },
+          "joint": "passed"
+        }
+      },
+      "selected": "145.462_mm/segmented"
+    },
+    "arc_path": {
+      "annular_caps": {
+        "arc_m": 0.0005,
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "arbor_caps": {
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "objective": [
+        "minimum observed feasible arm mass",
+        "fewest reference segments",
+        "option ID"
+      ],
+      "outcomes": {
+        "125.462_mm/endpoint": {
+          "annular": {
+            "margins": {
+              "arc_m": -0.0026629793625292213,
+              "endpoint_m": 0.0008666309770935165,
+              "stress_pa": 14455.634580719008,
+              "torque_nm": 0.24660421733324034
+            },
+            "status": "failed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 0.000637437787139775,
+              "stress_pa": 25034.566829283693,
+              "torque_nm": 0.4524022179245075
+            },
+            "status": "passed"
+          },
+          "joint": "failed"
+        },
+        "125.462_mm/segmented": {
+          "annular": {
+            "margins": {
+              "arc_m": 0.00010516633113116298,
+              "endpoint_m": 0.0006705857592579146,
+              "stress_pa": 14121.005463746886,
+              "torque_nm": 0.22263607428927745
+            },
+            "status": "passed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 0.000637437787139775,
+              "stress_pa": 25034.566829283693,
+              "torque_nm": 0.4524022179245075
+            },
+            "status": "passed"
+          },
+          "joint": "passed"
+        },
+        "145.462_mm/endpoint": {
+          "annular": {
+            "margins": {
+              "arc_m": -0.0025492340906036683,
+              "endpoint_m": 0.0008360228042542119,
+              "stress_pa": 9703.15654549007,
+              "torque_nm": 0.08827491880658078
+            },
+            "status": "failed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 0.0006611331199728083,
+              "stress_pa": 19870.12670975925,
+              "torque_nm": 0.27462359743329134
+            },
+            "status": "passed"
+          },
+          "joint": "failed"
+        },
+        "145.462_mm/segmented": {
+          "annular": {
+            "margins": {
+              "arc_m": 0.0001031912029082433,
+              "endpoint_m": 0.0007010514015229079,
+              "stress_pa": 9499.307432338072,
+              "torque_nm": 0.0674672026273977
+            },
+            "status": "passed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 0.0006611331199728083,
+              "stress_pa": 19870.12670975925,
+              "torque_nm": 0.27462359743329134
+            },
+            "status": "passed"
+          },
+          "joint": "passed"
+        }
+      },
+      "selected": "125.462_mm/segmented"
+    },
+    "point_endpoints": {
+      "annular_caps": {
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "arbor_caps": {
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.7
+      },
+      "objective": [
+        "minimum observed feasible arm mass",
+        "fewest reference segments",
+        "option ID"
+      ],
+      "outcomes": {
+        "125.462_mm/endpoint": {
+          "annular": {
+            "margins": {
+              "endpoint_m": 0.0008666309770935165,
+              "stress_pa": 14455.634580719008,
+              "torque_nm": 0.24660421733324034
+            },
+            "status": "passed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 0.000637437787139775,
+              "stress_pa": 25034.566829283693,
+              "torque_nm": 0.4524022179245075
+            },
+            "status": "passed"
+          },
+          "joint": "passed"
+        },
+        "125.462_mm/segmented": {
+          "annular": {
+            "margins": {
+              "endpoint_m": 0.0006705857592579146,
+              "stress_pa": 14121.005463746886,
+              "torque_nm": 0.22263607428927745
+            },
+            "status": "passed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 0.000637437787139775,
+              "stress_pa": 25034.566829283693,
+              "torque_nm": 0.4524022179245075
+            },
+            "status": "passed"
+          },
+          "joint": "passed"
+        },
+        "145.462_mm/endpoint": {
+          "annular": {
+            "margins": {
+              "endpoint_m": 0.0008360228042542119,
+              "stress_pa": 9703.15654549007,
+              "torque_nm": 0.08827491880658078
+            },
+            "status": "passed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 0.0006611331199728083,
+              "stress_pa": 19870.12670975925,
+              "torque_nm": 0.27462359743329134
+            },
+            "status": "passed"
+          },
+          "joint": "passed"
+        },
+        "145.462_mm/segmented": {
+          "annular": {
+            "margins": {
+              "endpoint_m": 0.0007010514015229079,
+              "stress_pa": 9499.307432338072,
+              "torque_nm": 0.0674672026273977
+            },
+            "status": "passed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 0.0006611331199728083,
+              "stress_pa": 19870.12670975925,
+              "torque_nm": 0.27462359743329134
+            },
+            "status": "passed"
+          },
+          "joint": "passed"
+        }
+      },
+      "selected": "125.462_mm/endpoint"
+    },
+    "precise_pair_torque_reserve": {
+      "annular_caps": {
+        "arc_m": 0.0005,
+        "endpoint_m": 0.001,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.5
+      },
+      "arbor_caps": {
+        "endpoint_m": 0.00035,
+        "stress_pa": 92000.0,
+        "torque_nm": 3.5
+      },
+      "objective": [
+        "minimum observed feasible arm mass",
+        "fewest reference segments",
+        "option ID"
+      ],
+      "outcomes": {
+        "125.462_mm/endpoint": {
+          "annular": {
+            "margins": {
+              "arc_m": -0.0026629793625292213,
+              "endpoint_m": 0.0008666309770935165,
+              "stress_pa": 14455.634580719008,
+              "torque_nm": 0.04660421733324016
+            },
+            "status": "failed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": -1.2562212860224976e-05,
+              "stress_pa": 25034.566829283693,
+              "torque_nm": 0.25240221792450734
+            },
+            "status": "failed"
+          },
+          "joint": "failed"
+        },
+        "125.462_mm/segmented": {
+          "annular": {
+            "margins": {
+              "arc_m": 0.00010516633113116298,
+              "endpoint_m": 0.0006705857592579146,
+              "stress_pa": 14121.005463746886,
+              "torque_nm": 0.022636074289277275
+            },
+            "status": "passed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": -1.2562212860224976e-05,
+              "stress_pa": 25034.566829283693,
+              "torque_nm": 0.25240221792450734
+            },
+            "status": "failed"
+          },
+          "joint": "failed"
+        },
+        "145.462_mm/endpoint": {
+          "annular": {
+            "margins": {
+              "arc_m": -0.0025492340906036683,
+              "endpoint_m": 0.0008360228042542119,
+              "stress_pa": 9703.15654549007,
+              "torque_nm": -0.1117250811934194
+            },
+            "status": "failed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 1.1133119972808248e-05,
+              "stress_pa": 19870.12670975925,
+              "torque_nm": 0.07462359743329117
+            },
+            "status": "passed"
+          },
+          "joint": "failed"
+        },
+        "145.462_mm/segmented": {
+          "annular": {
+            "margins": {
+              "arc_m": 0.0001031912029082433,
+              "endpoint_m": 0.0007010514015229079,
+              "stress_pa": 9499.307432338072,
+              "torque_nm": -0.13253279737260248
+            },
+            "status": "failed"
+          },
+          "arbor": {
+            "margins": {
+              "endpoint_m": 1.1133119972808248e-05,
+              "stress_pa": 19870.12670975925,
+              "torque_nm": 0.07462359743329117
+            },
+            "status": "passed"
+          },
+          "joint": "failed"
+        }
+      },
+      "selected": null
+    }
+  },
+  "evidence": {
+    "annular": {
+      "125.462_mm/endpoint": {
+        "arc_m": 0.0031629793625292213,
+        "arm_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "endpoint_m": 0.00013336902290648348,
+        "gate_failures": [],
+        "mass_kg": 0.8126604384615386,
+        "observed": "passed",
+        "release_sha256": "36046a38085c5f26e0642528fbbe22df30ffd106b3cc7535b1318bb2a5662b72",
+        "stress_pa": 77544.36541928099,
+        "torque_nm": 3.45339578266676,
+        "trace_sha256": [
+          "cce63c7193df6730af825f9af887bff39f090c108a095cdeb5675467e7d60ff7"
+        ]
+      },
+      "125.462_mm/segmented": {
+        "arc_m": 0.00039483366886883703,
+        "arm_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "endpoint_m": 0.00032941424074208543,
+        "gate_failures": [],
+        "mass_kg": 0.8126604384615386,
+        "observed": "passed",
+        "release_sha256": "36046a38085c5f26e0642528fbbe22df30ffd106b3cc7535b1318bb2a5662b72",
+        "stress_pa": 77878.99453625311,
+        "torque_nm": 3.4773639257107227,
+        "trace_sha256": [
+          "6b439d2a5fc4539a82ee9264e9b0efcb8e9712d0b0f24efc726659d8c88978f8",
+          "06f326afa16b52cb8be833060b38a9962e81375bc2db2dbb0676edb27027676b",
+          "f59f8ae0c604d87a88f8d737ae14a5e9f3f194cbde048d069521d3e5b72f8734",
+          "a75f2205df41eef882a99e7fe4fa95be3b6978abbfd8c3c87f95429587a2d556"
+        ]
+      },
+      "145.462_mm/endpoint": {
+        "arc_m": 0.0030492340906036683,
+        "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+        "endpoint_m": 0.00016397719574578806,
+        "gate_failures": [],
+        "mass_kg": 0.8591544384615386,
+        "observed": "passed",
+        "release_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca",
+        "stress_pa": 82296.84345450993,
+        "torque_nm": 3.6117250811934194,
+        "trace_sha256": [
+          "11b435e0a7a587e61fdca4906ef0447f5fdb873c02baab4ca25f030df7096b60"
+        ]
+      },
+      "145.462_mm/segmented": {
+        "arc_m": 0.0003968087970917567,
+        "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+        "endpoint_m": 0.00029894859847709216,
+        "gate_failures": [],
+        "mass_kg": 0.8591544384615386,
+        "observed": "passed",
+        "release_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca",
+        "stress_pa": 82500.69256766193,
+        "torque_nm": 3.6325327973726025,
+        "trace_sha256": [
+          "c967957f93ffc130051a02723f67898be0ae270f0d341f499f108ad0f1e688a8",
+          "05a26f04b1bd16779c052803d0f7c75c1fde4535c2f9d7f8d8f1e3e2fc2ad6d3",
+          "e6a3c5ff992449a3075ddb668853ea329e1f7a5c96eefe4fd824b0a6bcbc4956",
+          "f7c87e67d009ec3b13cc3b3fbc858030d21f4cd30a3dbbc4de94f3bdd9dc3238"
+        ]
+      }
+    },
+    "arbor": {
+      "125.462_mm": {
+        "arm_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "endpoint_m": 0.00036256221286022497,
+        "observed": "passed",
+        "release_sha256": "2fc6ca8461b969ebefdef584b438aa69464be4f137eade23484f7de4ca0426ad",
+        "source_status": "passed",
+        "stress_pa": 66965.43317071631,
+        "torque_nm": 3.2475977820754927,
+        "trace_sha256": "ff079b00bf8a2a16d6792afe5caa0eaa4a53fb1df90070f0e7ee4125e1aa7967"
+      },
+      "145.462_mm": {
+        "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+        "endpoint_m": 0.00033886688002719175,
+        "observed": "passed",
+        "release_sha256": "f76b941af0cf5c6b99079b639b2dc15759760a8f0b618adf83d29c6c81f21ccb",
+        "source_status": "passed",
+        "stress_pa": 72129.87329024075,
+        "torque_nm": 3.425376402566709,
+        "trace_sha256": "b979174ae8fcdd2fa1cfc7b9c961a724dc24060fa3421b2936ca8a4e69172875"
+      }
+    },
+    "common": {
+      "caps": {
+        "mass_kg": 1.2,
+        "requested_torque_nm": 3.7,
+        "stress_pa": 92000.0
+      },
+      "limits": {
+        "displacement_limit_m": 5e-07,
+        "goal_limit_m": 0.001,
+        "stress_limit_pa": 100000.0,
+        "torque_cap_nm": 4.0
+      },
+      "payload_kg": 0.11,
+      "rates_hz": [
+        32,
+        256
+      ]
+    },
+    "plans": {
+      "annular": {
+        "goal_m": [
+          0.5044708572938487,
+          0.21795554957734414,
+          0.12
+        ],
+        "plan_sha256": "36b51eab57d23a9a37b98db27186e2fde8c33ff64e3b29cdf7a681faf65e4115",
+        "policy_sha256": "09674abc46cf111af2babceb55e95b3218a40010993b80c9ed5154f4dbbf8c10",
+        "reference": "single endpoint or four joint-space segments from station hold"
+      },
+      "arbor": {
+        "goal_m": [
+          0.35,
+          0.275,
+          0.11
+        ],
+        "plan_sha256": "89b7fa884e86aa975748cbe1b578a7aa6c468a4e195411072ab5a830cc77dafe",
+        "policy_sha256": "cadb722b92f58201ab89de403dad0d8ef255b374b1f4fd316e3826a84148c53a",
+        "reference": "frozen radial command, single endpoint from commissioning release"
+      }
+    }
+  },
+  "schema": "daedalus.annular-arbor-choice.v1",
+  "scope": "Retrospective two-task selection at 110 g and 64 ticks per task movement. Shared per-arm commissioning and simulator. Annular approach/hold uses original gates; caller reserves apply to task movements. No transfer motion, fresh holdout or hardware result.",
+  "sources": {
+    "embodiment-ak70-label-arbor-lengths-v1.json": "69c538ae8ef5d3a89684113648706cadd6eb1c15fd6e6a818a9e0f4409539c80",
+    "embodiment-annular-arc-replay-v1.json": "81afe0cd0d95bb988ab609763ee944aa599dc7c085882dbda29640bfdb3ba333",
+    "embodiment-annular-design-screen-v1.json": "81c943cd03e3e85836e2a92a04c72912d500c63fb024ff013f32a8cad678a887",
+    "embodiment-annular-station-index-v1.json": "8231c2199a9d3297ea724a1e71b11936ee1f5ede01d509739318ddb08cec0029"
+  }
+}

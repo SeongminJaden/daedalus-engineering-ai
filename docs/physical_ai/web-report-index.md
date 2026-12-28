@@ -2674,3 +2674,12 @@ credits and required a Meshy-generated task. It did not accept uploaded
 GLBs and displayed no eligible models. No operation was started. The
 existing optimizer draft #1017 remains unstarted, and issue #3 remains
 unanswered. No new output or credit debit was observed.
+
+## Saved tag-turn draft restoration — 28 December 2026
+
+Continuing draft #1017 restored the Mesh / Scene → Optimize Asset → GLB
+preflight for `workcell-tag-turn-001`. This is one successful restoration
+and does not resolve the broader draft issue #1. The page says GLB retains
+animation; output size, reduction and runtime showed no numeric estimates.
+The run control still says credits are charged when the job starts.
+No run was started and the displayed balance was unchanged.

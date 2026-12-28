@@ -3841,3 +3841,8 @@ and hardware performance remain unassessed.
 compares paired designs and references. Adding a 0.50 mm sampled arc limit
 switches the selected short arm from one reference segment to four. Tighter
 torque or stress limits can leave no qualifying option.
+
+[Two-task design selection](docs/physical_ai/annular-arbor-choice.md)
+joins indexing and label-arbor simulations by robot identity. A tighter
+arbor endpoint requirement switches the selected forearm from 125.462 mm
+to 145.462 mm. A further 3.50 N·m torque cap leaves no qualifying option.

@@ -2280,3 +2280,11 @@ trace-linked outcomes and reused budget decisions as one evaluation cohort.
 and two references using archived index traces. The endpoint task selects the
 short arm with one segment. A 0.50 mm sampled arc cap selects four segments.
 Tighter torque or stress caps leave no passing option in this example.
+
+## Two-task design selection
+
+[The cross-task selector](annular-arbor-choice.md) requires the same arm
+to pass indexing and arbor positioning. With a sampled arc cap and a
+0.35 mm arbor endpoint cap it selects the original arm. A further
+3.50 N·m torque cap leaves no passing option. The tasks have separate
+initial states and policy references.
