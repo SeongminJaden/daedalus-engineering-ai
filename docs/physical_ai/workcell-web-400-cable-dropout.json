@@ -1,0 +1,97 @@
+{
+  "schema": "daedalus.cable_dropout.v1",
+  "parent_sha256": "8ba34b7956bea6e353eab812575be25c3c712852735ff0b507514e86f8c35819",
+  "jitter_s": 0.0005,
+  "hits": 5,
+  "rows": [
+    {
+      "tilt_deg": 0.0,
+      "status": "source_clear",
+      "common_duration_s": 0.042240802713124914,
+      "sufficient_integer_hz": {
+        "intact": 122,
+        "any_after_loss": 146,
+        "consecutive_after_loss": 243
+      },
+      "one_loss": [
+        {
+          "hz": 200,
+          "guaranteed_ticks": 8,
+          "retained": 7,
+          "longest_run_lower_bound": 4
+        },
+        {
+          "hz": 250,
+          "guaranteed_ticks": 10,
+          "retained": 9,
+          "longest_run_lower_bound": 5
+        },
+        {
+          "hz": 300,
+          "guaranteed_ticks": 12,
+          "retained": 11,
+          "longest_run_lower_bound": 6
+        },
+        {
+          "hz": 400,
+          "guaranteed_ticks": 16,
+          "retained": 15,
+          "longest_run_lower_bound": 8
+        },
+        {
+          "hz": 500,
+          "guaranteed_ticks": 20,
+          "retained": 19,
+          "longest_run_lower_bound": 10
+        }
+      ]
+    },
+    {
+      "tilt_deg": 1.25,
+      "status": "source_clear",
+      "common_duration_s": 0.024357806443236374,
+      "sufficient_integer_hz": {
+        "intact": 215,
+        "any_after_loss": 257,
+        "consecutive_after_loss": 429
+      },
+      "one_loss": [
+        {
+          "hz": 200,
+          "guaranteed_ticks": 4,
+          "retained": 3,
+          "longest_run_lower_bound": 2
+        },
+        {
+          "hz": 250,
+          "guaranteed_ticks": 5,
+          "retained": 4,
+          "longest_run_lower_bound": 2
+        },
+        {
+          "hz": 300,
+          "guaranteed_ticks": 7,
+          "retained": 6,
+          "longest_run_lower_bound": 3
+        },
+        {
+          "hz": 400,
+          "guaranteed_ticks": 9,
+          "retained": 8,
+          "longest_run_lower_bound": 4
+        },
+        {
+          "hz": 500,
+          "guaranteed_ticks": 11,
+          "retained": 10,
+          "longest_run_lower_bound": 5
+        }
+      ]
+    },
+    {
+      "tilt_deg": 2.5,
+      "status": "source_clearance_unproven"
+    }
+  ],
+  "scope": "Cable 2 in archived WEB 400 geometry. Arbitrary clock phase. A lost scheduled tick interrupts a run. Bounds use only the common contact interval."
+}

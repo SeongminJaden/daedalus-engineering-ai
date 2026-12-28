@@ -16408,3 +16408,25 @@ the inferred endpoint. Actual link motion was never measured.
 
 Run `python -m scripts.encoder_joint_readout` against the
 [free-running clock archive](encoder-web-615-frequency.json).
+
+### Cable contact with one lost sample
+
+The [dropout calculation](workcell-web-400-cable-dropout.json) uses the
+common contact interval on cable 2 from the [tilt bounds](workcell-web-400-cable-tilt.json).
+The source clears the outer probe at both listed angles. At 2.5° the
+source clearance condition fails, so we omit that comparison.
+
+| Tilt bound | Common contact | Five hits, intact clock | Five hits after one loss | Five consecutive hits after one loss |
+| ---: | ---: | ---: | ---: | ---: |
+| 0° | 42.241 ms | 122 Hz | 146 Hz | 243 Hz |
+| 1.25° | 24.358 ms | 215 Hz | 257 Hz | 429 Hz |
+
+Each timestamp can move by 0.5 ms in either direction. Subtracting 1 ms
+from the common duration and multiplying by frequency gives a lower bound
+on scheduled hits after rounding down. One missing tick can split the
+remaining hits into two runs. At 300 Hz and 1.25°, seven guaranteed ticks
+can therefore leave two runs of three. Ten ticks suffice for a run of five
+regardless of loss location. These integer rates apply to the conservative
+interval, without force response or physical measurements.
+
+Run `python -m scripts.workcell_cable_dropout` to reproduce the bounds.

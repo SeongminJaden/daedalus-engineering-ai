@@ -2814,3 +2814,27 @@ handoff effect. Both records remain within the 0.500 mm sampled arc and
 return, thermal behavior or sensor drift.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_repeat`.
+
+## Drift between calibration readings
+
+For the 0.336 N·m spring and 0.005 N·m sensor step, the
+[calibration analysis](embodiment-annular-tare-drift-v1.json) gives
+**−0.001 ≤ drift < 0.004 N·m**. Within this interval, every initial
+bias in ±0.020 N·m produces one of the two controller estimates that
+passed the six-second simulation. Drift means loaded bias minus tare
+bias. The loaded bias has no additional clipping constraint.
+
+The calculation intersects the allowable drift intervals for every
+unloaded count. Signed half-count ties round away from zero.
+
+| Tare bias (N·m) | Drift (N·m) | Estimated preload (N·m) | Motion evidence |
+| ---: | ---: | ---: | --- |
+| +0.0025 | −0.001001 | 0.330 | Second segment failed |
+| +0.0025 | −0.001000 | 0.335 | Six seconds passed |
+| −0.0025 | +0.003999 | 0.340 | Six seconds passed |
+| −0.0025 | +0.004000 | 0.345 | Untested |
+
+The interval bounds coverage by existing simulations. It does not
+predict sensor drift or establish that every outside value causes failure.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_drift`.

@@ -1,0 +1,196 @@
+{
+  "boundary_witnesses": [
+    {
+      "drift_nm": "-0.001001",
+      "estimate_nm": "0.330",
+      "evidence": "observed_two_knot_failure",
+      "loaded_bias_nm": "0.001499",
+      "loaded_counts": 67,
+      "side": "lower",
+      "tare_bias_nm": "0.0025",
+      "tare_counts": 1
+    },
+    {
+      "drift_nm": "-0.0010",
+      "estimate_nm": "0.335",
+      "evidence": "verified_six_seconds",
+      "loaded_bias_nm": "0.0015",
+      "loaded_counts": 68,
+      "side": "lower",
+      "tare_bias_nm": "0.0025",
+      "tare_counts": 1
+    },
+    {
+      "drift_nm": "-0.000999",
+      "estimate_nm": "0.335",
+      "evidence": "verified_six_seconds",
+      "loaded_bias_nm": "0.001501",
+      "loaded_counts": 68,
+      "side": "lower",
+      "tare_bias_nm": "0.0025",
+      "tare_counts": 1
+    },
+    {
+      "drift_nm": "0.003999",
+      "estimate_nm": "0.340",
+      "evidence": "verified_six_seconds",
+      "loaded_bias_nm": "0.001499",
+      "loaded_counts": 67,
+      "side": "upper",
+      "tare_bias_nm": "-0.0025",
+      "tare_counts": -1
+    },
+    {
+      "drift_nm": "0.0040",
+      "estimate_nm": "0.345",
+      "evidence": "unassessed",
+      "loaded_bias_nm": "0.0015",
+      "loaded_counts": 68,
+      "side": "upper",
+      "tare_bias_nm": "-0.0025",
+      "tare_counts": -1
+    },
+    {
+      "drift_nm": "0.004001",
+      "estimate_nm": "0.345",
+      "evidence": "unassessed",
+      "loaded_bias_nm": "0.001501",
+      "loaded_counts": 68,
+      "side": "upper",
+      "tare_bias_nm": "-0.0025",
+      "tare_counts": -1
+    }
+  ],
+  "design": {
+    "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+    "drive": "cubemars_ak70_10_kv100",
+    "inertia_kg_m2": 0.007534787999999999,
+    "mass_kg": 0.8591544384615386
+  },
+  "drift_interval_nm": {
+    "lower": "-0.0010",
+    "lower_inclusive": true,
+    "upper": "0.0040",
+    "upper_inclusive": false
+  },
+  "estimate_evidence": {
+    "0.330": "observed_two_knot_failure",
+    "0.335": "verified_six_seconds",
+    "0.336": "two_knots_only",
+    "0.338": "two_knots_only",
+    "0.340": "verified_six_seconds"
+  },
+  "per_tare_bin": [
+    {
+      "a": "-0.020",
+      "a_owned": true,
+      "b": "-0.0175",
+      "b_owned": true,
+      "high": "0.0040",
+      "high_closed": false,
+      "low": "-0.0035",
+      "low_closed": true,
+      "n": -4
+    },
+    {
+      "a": "-0.0175",
+      "a_owned": false,
+      "b": "-0.0125",
+      "b_owned": true,
+      "high": "0.0040",
+      "high_closed": false,
+      "low": "-0.0010",
+      "low_closed": true,
+      "n": -3
+    },
+    {
+      "a": "-0.0125",
+      "a_owned": false,
+      "b": "-0.0075",
+      "b_owned": true,
+      "high": "0.0040",
+      "high_closed": false,
+      "low": "-0.0010",
+      "low_closed": true,
+      "n": -2
+    },
+    {
+      "a": "-0.0075",
+      "a_owned": false,
+      "b": "-0.0025",
+      "b_owned": true,
+      "high": "0.0040",
+      "high_closed": false,
+      "low": "-0.0010",
+      "low_closed": true,
+      "n": -1
+    },
+    {
+      "a": "-0.0025",
+      "a_owned": false,
+      "b": "0.0025",
+      "b_owned": false,
+      "high": "0.0040",
+      "high_closed": true,
+      "low": "-0.0010",
+      "low_closed": true,
+      "n": 0
+    },
+    {
+      "a": "0.0025",
+      "a_owned": true,
+      "b": "0.0075",
+      "b_owned": false,
+      "high": "0.0040",
+      "high_closed": true,
+      "low": "-0.0010",
+      "low_closed": true,
+      "n": 1
+    },
+    {
+      "a": "0.0075",
+      "a_owned": true,
+      "b": "0.0125",
+      "b_owned": false,
+      "high": "0.0040",
+      "high_closed": true,
+      "low": "-0.0010",
+      "low_closed": true,
+      "n": 2
+    },
+    {
+      "a": "0.0125",
+      "a_owned": true,
+      "b": "0.0175",
+      "b_owned": false,
+      "high": "0.0040",
+      "high_closed": true,
+      "low": "-0.0010",
+      "low_closed": true,
+      "n": 3
+    },
+    {
+      "a": "0.0175",
+      "a_owned": true,
+      "b": "0.020",
+      "b_owned": true,
+      "high": "0.0065",
+      "high_closed": false,
+      "low": "-0.0010",
+      "low_closed": true,
+      "n": 4
+    }
+  ],
+  "preload_nm": "0.3360",
+  "resolution_nm": "0.005",
+  "schema": "daedalus.annular-tare-drift.v1",
+  "scope": "Drift is loaded-reading bias minus tare-reading bias; tare bias can be anywhere in its closed archived range. Loaded bias has no independent clipping constraint. Quantization is nearest with signed half ties away from zero. Verified labels reuse both simulated six-second controller inputs for one spring build and initial state. Outside the interval at least one tare bias can produce an unverified input. No drift measurement or additional simulation.",
+  "sources": {
+    "embodiment-annular-tare-repeat-v1.json": "b21eb55896eacc8b887ddb98a0181d59887d26d91f4eb99b79e841e2998ff26c",
+    "embodiment-annular-tare-resolution-v1.json": "791cc585b2a0d15e8dc6d056e70ded31fe8b9bd12c5f00a60879bfb0cc72537b"
+  },
+  "tare_bias_range_nm": [
+    "-0.020",
+    "0.020"
+  ]
+}

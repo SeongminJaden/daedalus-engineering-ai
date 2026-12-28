@@ -3951,3 +3951,7 @@ end within 0.333 mm of the station. Their achieved states differ from
 the original start. On the [second index](docs/physical_ai/pai-5-codesign.md#second-index-after-return),
 one trajectory reaches its largest deviation at the handoff itself.
 Both six-second simulations meet the sampled arc and shoulder RMS limits.
+
+[Calibration drift](docs/physical_ai/pai-5-codesign.md#drift-between-calibration-readings)
+from −0.001 N·m inclusive to +0.004 N·m exclusive keeps this build
+within the two simulated readings for every modeled tare bias.

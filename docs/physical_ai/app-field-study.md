@@ -3006,3 +3006,5 @@ Use the [synthetic exposure control](workcell-tag-turn.md#exposure-duration) to 
 For a future encoder comparison, record forward, reverse and absent edges separately. The [constructed controls](pai-2-compression.md#encoder-edge-balance) reproduce three distinct event sequences with the same total. No APP output was used.
 
 The [geared-joint readout](pai-2-compression.md#encoder-error-at-a-geared-joint) defines an offline encoder comparison at five clock settings. An APP comparison would require its own returned geometry and clock records.
+
+The [cable dropout control](pai-2-compression.md#cable-contact-with-one-lost-sample) distinguishes retained samples from consecutive detections. Recompute the common contact interval for any future APP export before applying the timing rule.

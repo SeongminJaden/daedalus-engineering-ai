@@ -24948,3 +24948,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Repeated indexing](pai-5-codesign.md#second-index-after-return) met all gates from both achieved return states. At 0.340 N·m the second peak occurs at the handoff. Independent RMS calculation from 192 commands matched each six-second record. Next bound the bias change between tare and loaded readings that preserves this tested estimate set.
 - [Joint readout](pai-2-compression.md#encoder-error-at-a-geared-joint) mapped archived WEB 615 clock records to a hypothetical 200 mm link with a 100:1 reduction. Both reports reproduced byte-identically. 47 focused tests passed and the site matched its sources.
 - WEB showed 19 reports and no reply on pricing or encoder width. APP approval remains unverified. No upload, service test, debit or cloud action occurred.
+
+## 2026-12-28 KST — Bias drift and interrupted contact sensing
+
+- [Calibration drift](pai-5-codesign.md#drift-between-calibration-readings) preserves the tested controller inputs for −0.001 ≤ drift < 0.004 N·m. Next replay the untested 0.345 N·m upper-bound witness on the original references, stopping at the first failure.
+- [Cable sensing](pai-2-compression.md#cable-contact-with-one-lost-sample) distinguishes five retained samples from five consecutive hits at 1.25° tilt. Both reports reproduced byte-identically. 47 focused tests passed and the site matched its sources.
+- WEB showed 19 reports with no reply on pricing. APP approval remains unverified. No upload, service run, debit or cloud action occurred.
