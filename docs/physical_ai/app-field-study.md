@@ -2959,3 +2959,7 @@ illustrative and do not establish eligibility or authorize provisioning.
 [Between-key tag control](workcell-tag-turn.md#between-key-interpolation-control)
 defines four local midpoint checks for a future animated GLB comparison.
 APP animation support and an eligible host remain unverified.
+
+The [local tag timing control](workcell-tag-turn.md#capture-timing)
+identifies a potential false positive at a one-frame offset at 15 Hz.
+No service output was measured.

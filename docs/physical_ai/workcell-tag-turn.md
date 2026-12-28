@@ -36,3 +36,15 @@ detector was evaluated.
 ```sh
 .venv/bin/python -m scripts.screen_tag_turn_interpolation
 ```
+
+## Capture timing
+
+The [clock control](tag-turn-clock-v1.json) allows a one-frame offset in
+candidate capture against exact source midpoints. At 120 degrees per second,
+the overhead landmark can move 5.379 px in one 15 Hz frame. That exceeds
+the illustrative 5 px threshold even with correct interpolation. At 30 and
+60 Hz the bounds fall to 2.691 and 1.346 px. A held key differs by 10.066 px
+at the three moving midpoints. Use a verified timing error of at most 1/30 s
+for this comparison. Visibility and actual service timing remain unmeasured.
+
+Reproduce with `.venv/bin/python -m scripts.screen_tag_turn_clock`.

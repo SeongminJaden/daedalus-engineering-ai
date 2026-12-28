@@ -1,0 +1,31 @@
+{
+  "schema": "daedalus.tag_turn_clock.v1",
+  "candidate_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "moving_midpoints_s": [
+    0.375,
+    0.625,
+    0.875
+  ],
+  "threshold_px": 5.0,
+  "cases": [
+    {
+      "offset_s": 0.06666666666666667,
+      "linear_max_px": 5.379370889927132,
+      "step_px": 10.06571521056441,
+      "separates": false
+    },
+    {
+      "offset_s": 0.03333333333333333,
+      "linear_max_px": 2.6913249273921673,
+      "step_px": 10.06571521056441,
+      "separates": true
+    },
+    {
+      "offset_s": 0.016666666666666666,
+      "linear_max_px": 1.3458674458269384,
+      "step_px": 10.06571521056441,
+      "separates": true
+    }
+  ],
+  "scope": "One candidate frame of offset against exact source midpoints at nominal 120 deg/s. Overhead pinhole only. No visibility, detector or service assessment."
+}

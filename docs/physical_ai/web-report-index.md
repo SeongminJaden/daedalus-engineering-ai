@@ -2687,3 +2687,7 @@ No run was started and the displayed balance was unchanged.
 [Tag interpolation control](workcell-tag-turn.md#between-key-interpolation-control)
 shows that comparing only the five key poses misses a 10.066 px synthetic
 midpoint error. Draft #1017 remains unstarted.
+
+The [local tag timing control](workcell-tag-turn.md#capture-timing)
+identifies a potential false positive at a one-frame offset at 15 Hz.
+No service output was measured.

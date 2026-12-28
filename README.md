@@ -3850,3 +3850,7 @@ to 145.462 mm. A further 3.50 N·m torque cap leaves no qualifying option.
 The [indexing and arbor dataset](docs/physical_ai/dataset.md#indexing-and-arbor-evaluation-group)
 groups six simulated episodes and four design decisions into one
 retrospective evaluation cohort. Shared setup traces are stored once.
+
+[Mechanical cost of indexing accuracy](docs/physical_ai/pai-5-codesign.md#mechanical-cost-of-indexing-accuracy)
+compares two-second simulated movements. Four segments improve sampled arc
+accuracy and increase peak sampled joint power on both arms.

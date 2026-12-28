@@ -2292,3 +2292,28 @@ initial states and policy references.
 The [paired dataset](dataset.md#indexing-and-arbor-evaluation-group)
 links four decisions to six episodes and verifies their task, policy,
 design and trace identities against the source archives.
+
+## Mechanical cost of indexing accuracy
+
+The [work report](embodiment-annular-reference-work-v1.json) reuses the
+[six paired episodes](dataset.md#indexing-and-arbor-evaluation-group).
+Four segments improve sampled [arc tracking](annular-arc-replay.md) while
+increasing positive mechanical work and peak sampled joint power on both arms.
+
+| Forearm | Reference | Positive interval work (J) | Peak absolute single-joint power (W) |
+| --- | --- | ---: | ---: |
+| 125.462 mm | Endpoint | 0.11273 | 0.11822 |
+| 125.462 mm | Four segments | 0.11937 | 0.17370 |
+| 145.462 mm | Endpoint | 0.08694 | 0.08122 |
+| 145.462 mm | Four segments | 0.09546 | 0.11254 |
+
+Each two-second movement excludes setup. For each joint, the applied torque
+held over a controller interval multiplies its angular displacement. Positive
+and absorbed totals split those signed contributions. Power samples use
+the same torque with both endpoint velocities. Reversals and peaks within
+an interval remain unresolved. Electrical consumption and heat are unknown.
+
+```sh
+.venv/bin/python -m projects.manipulator.embodiment_annular_reference_work > /tmp/work.json
+cmp /tmp/work.json docs/physical_ai/embodiment-annular-reference-work-v1.json
+```

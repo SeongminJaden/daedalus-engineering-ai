@@ -24816,3 +24816,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [dataset](dataset.md#indexing-and-arbor-evaluation-group) retains six simulated episodes and four decisions in one evaluation group. Independent export matched byte for byte.
 - The [local control](workcell-tag-turn.md#between-key-interpolation-control) measures 10.066 px error at three moving midpoints despite matching all five tag keys. Compare these midpoints when a service return becomes available.
 - Eight focused tests passed. Both guides were reviewed. WEB still lists 27 jobs and 19 reports. Issue #3 has no reply and draft #1017 remains unstarted. APP host approval remains unverified. No upload, cloud action or debit occurred.
+
+## 2026-12-28 KST — Joint work and camera timing
+
+- [Mechanical work](pai-5-codesign.md#mechanical-cost-of-indexing-accuracy) increases with four indexing segments on both arms. The report replayed byte-identically. Seven focused tests passed.
+- [Camera timing](workcell-tag-turn.md#capture-timing) can exceed the 5 px screen at 15 Hz. Verify timestamps before interpreting future returned motion.
+- Both guides were reviewed. The latest visible notice remains dated December 18. WEB shows 27 jobs, draft #1017 and no reply to #3. No new fix was verified. APP approval remains unverified. No upload, charge or cloud action occurred.
