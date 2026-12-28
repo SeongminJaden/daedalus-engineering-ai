@@ -3115,3 +3115,21 @@ fits the decoded array. A consumer checking indices against the GLB
 declarations would flag 15 of 234 triangles. No viewer crash was observed.
 Check final encoded point counts before writing accessors. The archive
 cannot establish whether current exports still exhibit this discrepancy.
+
+## WEB 388 reverse-side visibility
+
+The [archived pair](surface-web-388.json) uses the Measurement · Digital
+Twin preset. The sole material changes from `doubleSided: false` to
+`true`. All 32,768 input triangles and 2,826 output triangles have
+positive signed XY area. The orientation is consistent across the sheet.
+
+Run `python -m scripts.check_surface_sides artifacts/beta/surface-web-001`.
+With orthographic rays at the 289 fixed XY sites, both sheets cover every
+site from above. From below, an opaque renderer honoring the material flag
+would retain zero input sites and all 289 output sites. Reversing only the
+flag reverses the result on each mesh. This isolates a potential change
+in a simulated camera's foreground mask when looking up through a sheet.
+
+This is a local culling calculation. No actual camera frames were recorded.
+Confirm whether the preset intentionally enables two-sided rendering before
+classifying the difference. Keep this separate from the resolved volume issue.

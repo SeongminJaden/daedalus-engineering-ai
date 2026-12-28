@@ -25137,3 +25137,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [WEB 348 Draco counts](web-report-index.md#web-348-draco-point-counts) disagree with GLB declarations on the camera post and lens. Two decoder interfaces agree on point counts. The source and wrong-file regression passed.
 - The manual SaaS Optimizer report appeared as New with the original synthetic source selected and a pinned script link in the description. No new optimization or automatic job log. Await the organizer's check on the newer build. The earlier checker texture fix remains separate.
+
+## 2026-12-28 KST — Open relief material check
+
+- [WEB 388](web-report-index.md#web-388-reverse-side-visibility) changed reverse-side visibility at 289 simulated camera sites. Direct vertex winding, the flag-only control and an inverted sheet regression confirm the calculation. One focused test passed.
+- Hold for preset clarification. No new report, run or charge. The pricing and Converter issues remain New.
