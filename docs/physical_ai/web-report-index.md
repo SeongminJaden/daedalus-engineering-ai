@@ -3095,3 +3095,23 @@ Stop on missing geometry or uncertain registration. Repeat the distance
 measurement on the decoded triangles. If the bounds straddle 19 mm,
 refine spacing before classifying. An intersection requires a witness
 within 19 mm. Archive its station and triangle before reporting.
+
+## WEB 348 Draco point counts
+
+Run `python -m scripts.check_stage_draco RETURN.glb` with DracoPy 2.2.0.
+The [archive](inspection-stage-web-348.json) pins both hashes. All 242
+source triangles address valid attribute rows. In the returned GLB,
+POSITION, NORMAL and TEXCOORD_0 agree with one another but disagree
+with the decoded mesh on two primitives.
+
+| Mesh | Declared rows | Decoded points | Highest index | Faces beyond declared rows |
+| --- | ---: | ---: | ---: | ---: |
+| camera-post | 132 | 141 | 140 | 9 of 91 |
+| lens | 114 | 121 | 120 | 6 of 93 |
+
+The other six primitives match. The Draco 1.5.7 command-line decoder
+also emitted 141 and 121 vertices in its PLY headers. Each decoded index
+fits the decoded array. A consumer checking indices against the GLB
+declarations would flag 15 of 234 triangles. No viewer crash was observed.
+Check final encoded point counts before writing accessors. The archive
+cannot establish whether current exports still exhibit this discrepancy.
