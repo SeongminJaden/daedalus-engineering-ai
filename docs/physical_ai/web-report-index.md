@@ -2862,3 +2862,16 @@ does not change the findings for WEB 400.
 The [direction panel](app-field-study.md#offset-direction-and-sampling-limits)
 shows that the 2,688-ray solution for a 17 µm X shift cannot be applied
 to diagonal shifts of the same magnitude. This is a source geometry control.
+
+## Converter loses the input after a preview error
+
+December 28, 2026 KST. Chrome 159.0.8154.113 on macOS 27.3, WEB Converter,
+Greneta, OBJ. The [inspection PCB](web-industrial-campaign.md#pcb-reproduction)
+weighed 72,904 bytes, SHA-256
+`898c49cf3726b677a35682e6ac6b626ba8c1a8d70807c317b3cc1bd0b821e706`.
+Two local selections ended at “Something went wrong.” Try again returned
+to an empty input. Selecting the existing inspection-stage GLB briefly
+showed Ready before the same error. The browser logged a WebGL context
+creation error. Its cause is unconfirmed. No Run click or converted
+artifact. One SaaS Converter report was acknowledged as New with the GLB
+attached. Verify input retention and a usable preview fallback after a fix.

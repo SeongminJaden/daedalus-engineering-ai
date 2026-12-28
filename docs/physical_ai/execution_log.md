@@ -25068,3 +25068,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Paired builds](pai-5-codesign.md#positive-sweep-across-spring-builds) matched all nine references. Independently checked beam maxima, requests and RMS across 384 commands. Next test a crossed calibration on the first positive segment while keeping the physical build fixed.
 - [Offset panel](app-field-study.md#offset-direction-and-sampling-limits) found four unresolved diagonal shifts at 17 µm. A direct cast confirmed a missed phase at 45°. 13 focused tests passed.
 - WEB pricing remains unresolved among 19 reports. APP access remains unverified. No uploads, service jobs, GPU sessions or charges.
+
+## 2026-12-28 KST — WEB industrial campaign
+
+- Shift effort to the [industrial campaign](web-industrial-campaign.md). Defer independent calibration experiments. The organizer's rubric rewards the strongest evidence in each category and distinct valid days.
+- Three PCB regressions passed. The [Converter report](web-report-index.md#converter-loses-the-input-after-a-preview-error) entered the SaaS queue as New. No converted result, billable job or cloud session.
+- Next check historical platform attribution and review existing returns for independent numerical evidence while preview recovery and optimizer pricing remain unresolved.
