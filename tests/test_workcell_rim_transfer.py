@@ -25,10 +25,23 @@ def test_shifted_bore_against_direct_ray_witness(um, status):
     result = study.check(mesh, bounds, 128)
     assert result["status"] == status
     axis = bounds.mean(axis=0)[[0, 2]]
-    for n in (128, 512):
+    target = {17: 2688, 18: 256, 20: 128}[um]
+    assert result["refinement"] == dict(total=target, additional=target-128)
+    for n in sorted({128, 512, target}):
         theta = np.arange(n*64)*study.phase.TAU/(n*64)
         xz = axis + .00998*np.column_stack((np.cos(theta), np.sin(theta)))
         y, _ = study.phase.first_hits([(name, mesh)], 1, 1, *xz.T)
         depths = (bounds[1, 1] - y.reshape(n, 64).max(axis=0))*1000
         assert bool(np.any(depths > result["depth_mm"][1] + .05)) == (
-            status == "unresolved" or (n == 128 and status == "needs_refinement"))
+            n < target)
+
+
+def test_refinement_rechecks_multiples_and_respects_ceiling():
+    # A third-turn contact needs three equally spaced rays at arbitrary phase.
+    arcs = [(0, study.phase.TAU/3)]
+    assert study.refinement(arcs, 2, 3) is None
+    assert study.refinement(arcs, 2, 4) == dict(total=4, additional=2)
+    assert study.refinement([], 128) is None
+    for count, limit in [(0, 128), (128, 127), (128, 4097), (True, 128)]:
+        with pytest.raises(ValueError):
+            study.refinement(arcs, count, limit)

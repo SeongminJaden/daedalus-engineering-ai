@@ -11,6 +11,16 @@ ROOT = budget.ROOT
 PRIOR = phase.prior
 
 
+def refinement(arcs, count, limit=4096):
+    """Find the lowest passing integer multiple retaining all original rays."""
+    if type(count) is not int or type(limit) is not int or not 1 <= count <= limit <= 4096:
+        raise ValueError("Invalid rim budget")
+    for n in range(count, limit + 1, count):
+        if not phase.gaps(arcs, n):
+            return dict(total=n, additional=n-count)
+    return None
+
+
 def check(mesh, bounds, count):
     axis = bounds.mean(axis=0)[[0, 2]]
     top, bottom = bounds[1, 1] + .003, bounds[0, 1] - .003
@@ -25,7 +35,7 @@ def check(mesh, bounds, count):
     return dict(status="covered" if not gaps else "unresolved" if dense else "needs_refinement",
                 rays=count, depth_mm=[d - 3 for d in bracket],
                 uncovered_fraction=sum(b-a for a,b in gaps)*count/phase.TAU,
-                uniform_512_covered=not dense)
+                uniform_512_covered=not dense, refinement=refinement(arcs, count))
 
 
 def report(blob, expected):
@@ -48,11 +58,12 @@ def report(blob, expected):
         cases[name] = check(mesh, PRIOR.bounds(source, name), counts[name])
     if set(cases) != set(counts):
         raise ValueError("Incomplete bank")
-    return dict(schema="daedalus.workcell_rim_transfer.v1", candidate_sha256=expected,
+    return dict(schema="daedalus.workcell_rim_transfer.v2", candidate_sha256=expected,
                 source_sha256=pin["source_sha256"], allocation_parent_sha256=budget.PHASE,
                 cases=cases, scope="Isolated surfaces at registered axes. A 50 micrometer depth "
                 "bound on rim sampling applies only where a geometric contact exists. "
-                "Uncovered phases lack a guarantee. No service execution or camera occlusion.")
+                "Refinement retains the phase origin and original rays up to 4096. "
+                "No service execution or camera occlusion.")
 
 
 if __name__ == "__main__":

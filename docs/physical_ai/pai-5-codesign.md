@@ -3097,6 +3097,19 @@ at the achieved fourth knot with the 0.336 N·m preload reading. Replaying
 the low-preload control's 64 timed commands yielded 0.185 mm endpoint
 error without clipping. Simulated shoulder RMS torque was 3.1614 N·m
 during return and 3.1595 N·m across all 128 commands in four seconds,
-below the 3.2835 N·m limit. The second index remains untested.
+below the 3.2835 N·m limit.
 
 Reproduce with `python -m projects.manipulator.embodiment_annular_opposite_high_return`.
+
+## High-preload repeated index
+
+The [second index](embodiment-annular-opposite-high-repeat-v1.json)
+started at the achieved return state with the same 0.336 N·m reading.
+All four timed references matched the first index. The simulated tool
+deviated at most 0.304 mm from the sampled arc (limit 0.500 mm) and
+finished 0.214 mm from the endpoint. No command clipped. Shoulder RMS
+torque was 3.15765 N·m on the repeat and 3.15889 N·m across the full
+192 commands (limit 3.2835 N·m). This six-second window excludes setup
+and cannot establish continuous thermal performance.
+
+Reproduce with `python -m projects.manipulator.embodiment_annular_opposite_high_repeat`.

@@ -25056,3 +25056,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Station return](pai-5-codesign.md#high-preload-station-return) passed with 3.1595 N·m four-second shoulder RMS. Next run the second 64-command index from the achieved return at 0.336 N·m and check six-second duty without resetting state.
 - Direct casts confirmed two losses of rim coverage on denser non-nested grids in the synthetic source mesh. 31 focused tests passed across both studies.
 - WEB showed 19 reports without a pricing reply. APP access and cloud license eligibility remain unverified. No uploads, GPU sessions or charges.
+
+## 2026-12-28 KST — High-preload repeat and fixed-phase refinement
+
+- The [second index](pai-5-codesign.md#high-preload-repeated-index) passed from the achieved return. Verified nine linked traces, matched references and six-second RMS from applied commands. Next compare low and high builds on the same positive sweep, including worst-case structural and actuator margins.
+- [Fixed-phase refinement](app-field-study.md#retaining-existing-rim-rays) recovered coverage in the near-tangent synthetic control at 2,688 rays. 40 focused tests passed across both studies.
+- WEB showed 19 reports with pricing still unresolved. APP authorization remains unverified. No service jobs, uploads, GPU sessions or charges.

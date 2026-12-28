@@ -3238,3 +3238,17 @@ origin, integer multiples of a passing count retain its rays. A larger
 count without that relationship can miss a narrow contact. For future
 returns, verify the exact proposed layout or use nested refinement.
 The first passing count in the archive is specific to each tested shift.
+
+## Retaining existing rim rays
+
+The v2 transfer check keeps the original 128, 256 or 512 rays and searches
+their integer multiples up to 4,096 at fixed phase. The original status
+still describes the frozen allocation and 512-ray control. For contact
+sites, `refinement` gives the first passing total and additional rays.
+A null refinement leaves coverage unresolved. Clear sites skip this search.
+
+On the isolated source bushing with 128 initial rays, shifts of 17, 18 and
+20 µm require totals of 2,688, 256 and 128 respectively. Direct casts
+checked 64 phases per proposed layout. These synthetic controls estimate
+sampling cost before any desktop run. The geometry-specific checks must
+be repeated on returned meshes.

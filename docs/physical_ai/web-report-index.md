@@ -2853,3 +2853,8 @@ every phase within the 50 µm depth tolerance. A 128-ray layout leaves
 phase while 2,048 leave 21.63% uncovered. Direct ray casts at a shared
 starting angle confirm both reversals. These synthetic controls concern
 grid alignment on the source mesh. They do not establish an optimizer defect.
+
+[Fixed-phase refinement](app-field-study.md#retaining-existing-rim-rays)
+preserves the existing samples. At a 17 µm synthetic shift, 2,560 extra
+rays close the angular gaps in the 128-ray layout. This offline result
+does not change the findings for WEB 400.

@@ -3964,3 +3964,7 @@ The low- and high-preload cases use identical timed joint references.
 
 The simulated [high-preload return](docs/physical_ai/pai-5-codesign.md#high-preload-station-return)
 ends 0.185 mm from the station with no command clipping.
+
+The [second index](docs/physical_ai/pai-5-codesign.md#high-preload-repeated-index)
+reuses the achieved return state. Simulated shoulder RMS torque over all
+192 commands was 3.159 N·m against a 3.2835 N·m limit.
