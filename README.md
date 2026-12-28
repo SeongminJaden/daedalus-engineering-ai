@@ -3945,3 +3945,7 @@ modeled stationary bias range for this build and two-segment motion.
 [Extending both readings to four segments](docs/physical_ai/pai-5-codesign.md#four-segment-index-after-tare)
 leaves 0.042 mm of sampled path margin in the worse case. Both simulated
 runs meet the shoulder RMS limit over the two-second index.
+
+Both [direct returns](docs/physical_ai/pai-5-codesign.md#direct-return-after-tare)
+end within 0.333 mm of the station. Their achieved states differ from
+the original start, so repeated motion requires a separate replay.

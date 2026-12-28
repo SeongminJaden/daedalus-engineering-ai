@@ -3002,3 +3002,5 @@ The [single-camera field of view](workcell-tag-turn.md#single-camera-field-of-vi
 For a future APP export, retain both the center and [off-axis target](workcell-tag-turn.md#material-point-registration) in the paired comparison. The synthetic animation control quantifies their different sensitivity to rotation.
 
 Use the [synthetic exposure control](workcell-tag-turn.md#exposure-duration) to separate shutter effects from APP export differences. The stationary and 1/120 s references are available offline.
+
+For a future encoder comparison, record forward, reverse and absent edges separately. The [constructed controls](pai-2-compression.md#encoder-edge-balance) reproduce three distinct event sequences with the same total. No APP output was used.

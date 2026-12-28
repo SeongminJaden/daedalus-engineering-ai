@@ -2773,3 +2773,23 @@ bias shared by both readings. Return motion, repeated duty, between-tick
 deviation and hardware remain unverified.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_route`.
+
+## Direct return after tare
+
+The [return simulation](embodiment-annular-tare-return-v1.json) takes the
+achieved fourth endpoint of each trajectory and follows the registered
+two-second direct return to the station. The return has no reverse-arc
+constraint. Both estimates pass all nine movement checks without clipping.
+
+| Estimated preload (N·m) | Return endpoint error (mm) | Return shoulder RMS (N·m) | Index and return shoulder RMS (N·m) |
+| ---: | ---: | ---: | ---: |
+| 0.335 | 0.161 | 3.229 | 3.227 |
+| 0.340 | 0.333 | 3.225 | 3.223 |
+
+Both four-second records remain below the 3.2835 N·m limit over 128
+commands. They exclude setup. Neither terminal state exactly reproduces
+the original station state. A second index must start from the achieved
+positions, velocities and references. Repeated duty and temperature
+remain unmeasured.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_return`.

@@ -16357,3 +16357,31 @@ At 1 mm inward, we withheld both sides of one axial station and fitted a constan
 The correction resolved 39 deviations and introduced four on the positive lateral side of roller 17. Two original deviations remained at the −190 mm axial station on rollers 14 and 17. A lower aggregate count can conceal newly affected sites. The displacement was fixed using the earlier midpoint study, so this holdout evaluates the height fit conditional on that choice.
 
 Run `python -m scripts.workcell_roller_holdout` for [paired predictions at all withheld stations](workcell-roller-holdout-v1.json).
+
+### Encoder edge balance
+
+A deficit of 24 counts per turn has three explanations in the
+[continuous event records](encoder-web-615-edge-balance.json) derived
+from the [WEB 615 exposure study](encoder-web-615-exposure.json).
+Each surviving aperture generates four distinct edges across both channels.
+The total number of edges gives the sum of forward and reverse transitions.
+The signed decoder gives their difference. A reverse step here describes
+the ordering of channel edges while the simulated disk rotates forward.
+
+| Speed at 120 µm beam | Forward | Reverse | Absent edges | Signed count |
+| ---: | ---: | ---: | ---: | ---: |
+| 3000 rpm | 2048 | 0 | 0 | 2048 |
+| 4800 rpm | 2036 | 12 | 0 | 2024 |
+| 6000 rpm | 2028 | 4 | 16 | 2024 |
+| 6600 rpm | 2024 | 0 | 24 | 2024 |
+
+All source cases yield 2048 forward steps. At 4800 rpm, monitoring
+only missing pulses would overlook the entire deficit. At 6600 rpm,
+monitoring only reverse steps would do the same. Synthetic event-order
+tests reproduce all three deficient signatures without a single two-bit
+jump. These are per-revolution calculations at 10 µs integration, without
+clock quantization or hardware measurements.
+
+Run `python -m scripts.encoder_edge_balance` against the archived exposure
+records and `python -m pytest tests/test_encoder_edge_balance.py` for the
+constructed examples.

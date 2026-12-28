@@ -1,0 +1,247 @@
+{
+  "schema": "daedalus.encoder_edge_balance.v1",
+  "parent_sha256": "d73d8d93d4da8d5d70100339eca078a926a955b58ce212c98af7ed68299f2ab0",
+  "rows": [
+    {
+      "scene": "source",
+      "rpm": 0,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 0,
+      "beam_um": 120,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 3000,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 3000,
+      "beam_um": 120,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 4800,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 4800,
+      "beam_um": 120,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 5400,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 5400,
+      "beam_um": 120,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 6000,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 6000,
+      "beam_um": 120,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 6600,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "source",
+      "rpm": 6600,
+      "beam_um": 120,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "job_615",
+      "rpm": 0,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "job_615",
+      "rpm": 0,
+      "beam_um": 120,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "job_615",
+      "rpm": 3000,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "job_615",
+      "rpm": 3000,
+      "beam_um": 120,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "job_615",
+      "rpm": 4800,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "job_615",
+      "rpm": 4800,
+      "beam_um": 120,
+      "forward": 2036,
+      "reverse": 12,
+      "absent": 0,
+      "signed": 2024,
+      "deficit": 24
+    },
+    {
+      "scene": "job_615",
+      "rpm": 5400,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "job_615",
+      "rpm": 5400,
+      "beam_um": 120,
+      "forward": 2036,
+      "reverse": 12,
+      "absent": 0,
+      "signed": 2024,
+      "deficit": 24
+    },
+    {
+      "scene": "job_615",
+      "rpm": 6000,
+      "beam_um": 0,
+      "forward": 2048,
+      "reverse": 0,
+      "absent": 0,
+      "signed": 2048,
+      "deficit": 0
+    },
+    {
+      "scene": "job_615",
+      "rpm": 6000,
+      "beam_um": 120,
+      "forward": 2028,
+      "reverse": 4,
+      "absent": 16,
+      "signed": 2024,
+      "deficit": 24
+    },
+    {
+      "scene": "job_615",
+      "rpm": 6600,
+      "beam_um": 0,
+      "forward": 2024,
+      "reverse": 0,
+      "absent": 24,
+      "signed": 2024,
+      "deficit": 24
+    },
+    {
+      "scene": "job_615",
+      "rpm": 6600,
+      "beam_um": 120,
+      "forward": 2024,
+      "reverse": 0,
+      "absent": 24,
+      "signed": 2024,
+      "deficit": 24
+    }
+  ],
+  "scope": "Per revolution, continuous distinct quadrature events with 10 us integration. Direction inferred from total and signed events. No clock sampling or physical reversal."
+}

@@ -2730,3 +2730,5 @@ The [single-camera field of view](workcell-tag-turn.md#single-camera-field-of-vi
 [Material point registration](workcell-tag-turn.md#material-point-registration) adds a local comparison for future WEB returns. Center error stays below 0.11 mm while the held animation misses the off-axis target by over 7 mm at three midpoints.
 
 The [source exposure control](workcell-tag-turn.md#exposure-duration) identifies a potential confound in moving-frame comparisons. Record shutter duration before attributing marker angle error to WEB processing.
+
+[Encoder edge balance](pai-2-compression.md#encoder-edge-balance) distinguishes reverse steps and missing edges at the same signed count. This extends the existing WEB 615 evidence through offline analysis.

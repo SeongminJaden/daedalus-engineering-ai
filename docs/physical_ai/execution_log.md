@@ -24936,3 +24936,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Four-segment continuation](pai-5-codesign.md#four-segment-index-after-tare) passed for both finite estimates. The smaller preload estimate leaves 0.042 mm sampled path margin. Next evaluate the return from each achieved terminal state before assessing repeated duty.
 - [Exposure control](workcell-tag-turn.md#exposure-duration) retained ID 17 throughout, with angular estimates sensitive to temporal sampling at longer exposures. Both reports reproduced byte-identically, 36 focused tests passed and the site matched its sources.
 - WEB showed 19 reports and no response on preflight pricing. APP host approval remains unverified. No service experiment, upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Return motion and encoder event accounting
+
+- [Direct return](pai-5-codesign.md#direct-return-after-tare) reached the station within 0.333 mm for both estimates. Recomputing shoulder RMS from all 128 commands confirmed both aggregate values. Next replay a second index from each distinct terminal state.
+- [Encoder edge accounting](pai-2-compression.md#encoder-edge-balance) separated three event signatures for the same 24-count deficit using archived WEB 615 simulations. Both reports reproduced byte-identically. 42 focused tests passed and the site matched its sources.
+- WEB showed 19 reports and no reply on pricing or encoder width. APP approval remains unverified. No duplicate report, upload, service experiment, debit or cloud action occurred.
