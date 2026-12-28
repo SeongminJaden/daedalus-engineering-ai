@@ -3054,3 +3054,23 @@ and optimizer behavior.
 
 Run `python -m scripts.gripper_pad_alignment --bundle controls.zip`
 with a new output path. The generated files are offline controls.
+
+### Uniform pitch adjustment
+
+The [pitch study](gripper-pad-pitch-v1.json) maximizes the length of six
+equal pads under the previous ±0.25 mm placement error. One linear program
+selects the axial displacement, pitch and pad half-length. Each pad must
+remain inside both opposing tooth sections at both error extremes.
+
+| Local control | Maximum length at 20 mm pitch | Maximum length at 19–21 mm pitch |
+| --- | ---: | ---: |
+| Source | 7.50 mm | 7.50 mm |
+| One shifted tooth | 4.50 mm | 4.50 mm |
+| Opposed shifts | 1.50 mm | 2.50 mm |
+
+With opposite shifts, shortening the pitch to 19 mm brings the middle
+two pads 1 mm closer. The best common length remains 1.5 mm short of
+the proposed 4 mm pad. Values are rounded to 0.01 mm and describe
+static synthetic sections only. No APP run was involved.
+
+Run `python -m scripts.gripper_pad_pitch` for the control hashes and placements.

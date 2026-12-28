@@ -2902,3 +2902,22 @@ The opposite build requires separate replays at 0.304 and 0.306 N·m.
 A complete comparison requires all four records. Run
 `python -m projects.manipulator.embodiment_annular_tare_fine --checkpoint-dir DIR`
 with an existing empty directory for per-case records.
+
+## Fine sensor transfer
+
+The [0.304 N·m estimate](annular-fine-low_preload-0.304.json) completed
+192 commands on the low-preload build. The first and second peak sampled
+arc errors were 0.396 and 0.396 mm. Shoulder RMS over the six-second
+sequence was 3.258 N·m, below the 3.2835 N·m limit. At the coarser
+0.005 N·m step, the same spring could yield 0.300 N·m and fail during
+the third segment.
+
+Individual checkpoint reproduction uses an existing empty directory.
+Replace the estimate with 0.306 for the negative half-count ties.
+
+```sh
+python -m projects.manipulator.embodiment_annular_tare_fine --build low_preload --estimate 0.304 --checkpoint-dir DIR
+```
+
+The 0.306 N·m replay reached its runtime limit before a complete record
+was available. Its outcome and the combined two-build result remain open.

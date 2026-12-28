@@ -1,0 +1,62 @@
+{
+  "schema": "daedalus.gripper_pad_pitch.v1",
+  "placement_error_mm": 0.25,
+  "pitch_bounds_mm": [
+    19,
+    21
+  ],
+  "cases": {
+    "source": {
+      "sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "fixed": {
+        "status": "solved",
+        "max_length_mm": 7.499989688396454,
+        "pitch_mm": 20.0,
+        "midpoint_shift_mm": -1.6391277313232422e-06,
+        "fits_4mm": true
+      },
+      "adjustable": {
+        "status": "solved",
+        "max_length_mm": 7.49999088048935,
+        "pitch_mm": 19.999998807907104,
+        "midpoint_shift_mm": 7.450580596923828e-07,
+        "fits_4mm": true
+      }
+    },
+    "single": {
+      "sha256": "9aedbb002684014b5617a9d114eeb2e1e94f422e692b4029a9f8b91eb7e81f7c",
+      "fixed": {
+        "status": "solved",
+        "max_length_mm": 4.499990165233612,
+        "pitch_mm": 20.0,
+        "midpoint_shift_mm": 1.4999981224536896,
+        "fits_4mm": true
+      },
+      "adjustable": {
+        "status": "solved",
+        "max_length_mm": 4.499993741512299,
+        "pitch_mm": 19.999998807907104,
+        "midpoint_shift_mm": 1.499999314546585,
+        "fits_4mm": true
+      }
+    },
+    "opposed": {
+      "sha256": "43e366e92cfdba0d62fb8f83f70df239b21ae3563fc9783782fe11316db1f1df",
+      "fixed": {
+        "status": "solved",
+        "max_length_mm": 1.4999998807907104,
+        "pitch_mm": 20.0,
+        "midpoint_shift_mm": 2.9802322387695312e-06,
+        "fits_4mm": false
+      },
+      "adjustable": {
+        "status": "solved",
+        "max_length_mm": 2.49999862909317,
+        "pitch_mm": 19.00000125169754,
+        "midpoint_shift_mm": 2.9802322387695312e-06,
+        "fits_4mm": false
+      }
+    }
+  },
+  "scope": "Synthetic tooth sections, equal pad lengths and uniform pitch. Static axial support only. No force or service measurement."
+}

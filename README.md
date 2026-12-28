@@ -3921,3 +3921,6 @@ All four tested tolerance corners exceed 1 mm endpoint error with nominal compen
 At [0.002 N·m resolution](docs/physical_ai/pai-5-codesign.md#finer-calibration-on-two-spring-builds),
 both high-preload readings pass six seconds of simulated motion.
 The larger reading occurs only at signed rounding ties.
+
+The [low-preload replay](docs/physical_ai/pai-5-codesign.md#fine-sensor-transfer)
+also passes at 0.304 N·m. The 0.306 N·m tie case remains unresolved.

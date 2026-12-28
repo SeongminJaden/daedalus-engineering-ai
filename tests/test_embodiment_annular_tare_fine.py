@@ -37,3 +37,24 @@ def test_atomic_case_evidence_preserves_failure_and_determinism(tmp_path, monkey
             data = (tmp_path / f"annular-fine-{name}-{estimate}.json").read_bytes()
             assert hashlib.sha256(data).hexdigest() == case["checkpoint_sha256"]
     assert fine.report() == report
+
+
+def test_filtered_replay_keeps_checkpoint_identity_and_censored_aggregate(tmp_path, monkeypatch):
+    calls = []
+    def replay(old, res, ring, ret, factors, estimate):
+        calls.append((factors, estimate))
+        return {"passed": True}, []
+    monkeypatch.setattr(fine.witness, "replay", replay)
+    filtered = fine.report(folder=tmp_path, build_name="low_preload", estimate_nm="0.304")
+    assert calls == [([.95, 1.05], .304)]
+    assert filtered["all_pass"] is None
+    build = filtered["builds"]["low_preload"]
+    assert build["all_pass"] is None and build["estimates_nm"] == ["0.304", "0.306"]
+    assert build["cases"]["0.304"] == fine.report()["builds"]["low_preload"]["cases"]["0.304"]
+
+
+@pytest.mark.parametrize("name,reading", [("other", None), (None, "0.304"), ("low_preload", "0.338")])
+def test_invalid_filters_block_before_simulation(name, reading, monkeypatch):
+    monkeypatch.setattr(fine.witness, "replay", lambda *args: pytest.fail("Unexpected run"))
+    with pytest.raises(ValueError):
+        fine.report(build_name=name, estimate_nm=reading)

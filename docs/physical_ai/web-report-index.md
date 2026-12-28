@@ -2742,3 +2742,5 @@ The [source exposure control](workcell-tag-turn.md#exposure-duration) identifies
 [Opposing tooth length](app-field-study.md#opposing-tooth-length) is an offline control for future paired gripper tests. The box-tooth fixture differs from the smooth fingers in WEB 356, so its measurements do not revise that report.
 
 [Six-pad placement](app-field-study.md#placement-of-six-rigid-pads) supplies three offline GLBs for testing whether separate tooth checks can miss a conflict on a rigid part. No WEB return was evaluated.
+
+[Uniform pitch adjustment](app-field-study.md#uniform-pitch-adjustment) tests whether workpiece redesign recovers the six-pad placement. Opposed tooth shifts still exclude 4 mm pads. This is a local control for future comparisons.

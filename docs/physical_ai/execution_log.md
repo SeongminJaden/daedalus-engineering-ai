@@ -24972,3 +24972,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Fine sensor](pai-5-codesign.md#finer-calibration-on-two-spring-builds) high-preload records passed. Verified both hashes, handoffs and RMS from 192 commands each. The 415-second bound interrupted 0.304 before a checkpoint. The 0.306 replay did not start. Next run ONLY low-preload cases from the original release, one at a time with separate bounds, preserving the two high-preload records.
 - [Rigid pad alignment](app-field-study.md#placement-of-six-rigid-pads) found incompatible commands despite six independent fits. Verified all three GLB hashes in the local bundle. 76 focused tests passed and site generation matched.
 - WEB showed 19 reports with no pricing reply. APP approval remains unverified. No service test, upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Independent low-preload replay and pad pitch
+
+- [Low-preload transfer](pai-5-codesign.md#fine-sensor-transfer) passed at 0.304 N·m. All 192 commands and state transitions were checked. The 0.306 case timed out after 222 seconds. Next run only --build low_preload --estimate 0.306 with a 450-second bound. Preserve the other three completed records.
+- [Gripper pitch](app-field-study.md#uniform-pitch-adjustment) improves maximum pad length from 1.50 to 2.50 mm under opposed shifts. The report reproduced byte-identically. 49 focused tests passed and the generated site matched.
+- WEB showed 19 reports and no pricing reply. APP approval remains unverified. No service test, upload, debit or cloud action occurred.
