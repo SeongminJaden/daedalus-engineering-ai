@@ -3006,3 +3006,18 @@ motor duty unresolved.
 ```sh
 python -m projects.manipulator.embodiment_annular_opposite_ik
 ```
+
+## First motion on the opposite sector
+
+The [first segment](embodiment-annular-opposite-first-v1.json) starts from
+the same achieved release with the low-preload build and 0.304 N·m
+estimate. The new arc sweeps +30°. The first 16 commands target +7.5°.
+All eleven checks passed. Maximum sampled distance from the registered
+arc was 0.162 mm against 0.500 mm. Shoulder RMS was 3.206 N·m for this
+segment. Peak requested torque was 3.215 N·m against 3.700 N·m and
+modeled stress reached 78.345 kPa against 92 kPa. The next segment must
+inherit the achieved state. Six-second duty and sensor transfer remain open.
+
+```sh
+python -m projects.manipulator.embodiment_annular_opposite_first
+```

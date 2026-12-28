@@ -1,0 +1,64 @@
+{
+  "schema": "daedalus.encoder_slot_loss.v2",
+  "candidate_sha256": "74e3609695aefee68f008bfa6ba8fad3a5b7d87d608be92b35db8c49ad98872a",
+  "web_archive_sha256": "98e7bb9fb8e5becc860efd635c96b66bdf70206b40d7a63f1405647b4885637d",
+  "absent_slots": [
+    0
+  ],
+  "rows": [
+    {
+      "exposure_us": 4.39,
+      "suppressed_slots": [],
+      "count_range": [
+        2044,
+        2044
+      ],
+      "fractions": {
+        "neither": 0.0,
+        "first_only": 0.0,
+        "second_only": 0.993315328956669,
+        "both": 0.006684671043331036
+      },
+      "suppressed_from_home": []
+    },
+    {
+      "exposure_us": 5.0,
+      "suppressed_slots": [],
+      "count_range": [
+        2044,
+        2044
+      ],
+      "fractions": {
+        "neither": 0.0,
+        "first_only": 0.0,
+        "second_only": 0.34096916110866005,
+        "both": 0.65903083889134
+      },
+      "suppressed_from_home": []
+    },
+    {
+      "exposure_us": 5.26,
+      "suppressed_slots": [],
+      "count_range": [
+        2044,
+        2044
+      ],
+      "fractions": {
+        "neither": 0.0,
+        "first_only": 0.0,
+        "second_only": 0.0005156861661816947,
+        "both": 0.9994843138338183
+      },
+      "suppressed_from_home": []
+    }
+  ],
+  "scope": "22 mm sampled home and 27.5 mm slot tracks. Only indices are registered. Phase fractions retain the original frame, WEB 615 first.",
+  "home": {
+    "offset_slots": 0,
+    "width_samples": 16,
+    "residual_pitch": 0.0
+  },
+  "absent_from_home": [
+    0
+  ]
+}

@@ -3154,3 +3154,15 @@ registered return use `--candidate FILE.glb SHA256` with an independently
 recorded digest. Preserve the angular datum before comparing indices.
 A rigid 17-pitch rotation of the control moves the detected loss from
 index 0 to 17 without changing any count ranges or phase fractions.
+
+## Registering encoder slots to the home track
+
+The [home control](encoder-slot-home-control-v2.json) samples the 22 mm
+track at 32 points per pitch. One contiguous pulse of 8–24 samples whose
+center deviates by less than one eighth pitch from an integer shift of
+the nominal center supplies the angular datum. Other readings are rejected.
+These are synthetic registration guards. Only the slot labels are aligned.
+Optical phase comparisons retain the original frame.
+
+Run `python -m scripts.encoder_slot_loss --home` for the blocked control.
+Append `--candidate FILE.glb SHA256` to inspect a separately pinned return.

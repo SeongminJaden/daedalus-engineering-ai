@@ -2787,3 +2787,8 @@ compares a synthetic blocked slot with archived WEB 615. At 4.39 µs the
 control yields 2044 counts for every initial phase while WEB 615 has
 a deficit over 0.668% of phases. The comparison distinguishes complete
 slot loss from phase-dependent readout error without a new optimizer run.
+
+[Home-track registration](app-field-study.md#registering-encoder-slots-to-the-home-track)
+converts raw missing slot indices 17 and 511 to index 0 after rotating
+the blocked control by +17 and −1 pitches. This local check leaves the
+archived WEB 615 phase measurements unchanged.

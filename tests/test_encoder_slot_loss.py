@@ -47,3 +47,29 @@ def test_exposure_loss_preserves_original_slot_id(monkeypatch):
     result = loss.inspect(data, loss.pair.SOURCE)
     assert result["absent_slots"] == [0]
     assert all(row["suppressed_slots"] == [17] for row in result["rows"])
+
+
+@pytest.mark.parametrize("offset", [17, -1])
+def test_registered_loss_in_rotated_glb(offset):
+    mesh = loss.disk(block_first=True)
+    mesh.apply_transform(loss.trimesh.transformations.rotation_matrix(
+        -offset * np.pi * 2 / loss.phase.SLOTS, [0, 1, 0]))
+    data = mesh.export(file_type="glb")
+    result = loss.inspect(data, hashlib.sha256(data).hexdigest(), home=True)
+    assert result["absent_slots"] == [offset % 512]
+    assert result["home"]["offset_slots"] == offset % 512
+    assert result["absent_from_home"] == [0]
+
+
+def test_home_guard_and_archive():
+    assert loss.control(home=True) == json.loads(
+        (loss.phase.ROOT / "encoder-slot-home-control-v2.json").read_text())
+    track = np.zeros(512 * 32, dtype=bool)
+    for indices in ([], [0, 1], list(range(16)) + [36], list(range(4, 20)), list(range(25))):
+        track[:] = False
+        track[indices] = True
+        with pytest.raises(ValueError):
+            loss.home_index(track)
+    track[:] = False
+    track[-1:] = track[:15] = True
+    assert loss.home_index(track)["offset_slots"] == 0

@@ -25014,3 +25014,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Sequential IK](pai-5-codesign.md#opposite-sector-static-checks) passed four targets. The report reproduced byte-for-byte. Next replay the first 16 commands under the low-preload 0.304 N·m reading with the opposite signed arc. Check the achieved state and actuator gates before continuing.
 - [Missing slot control](app-field-study.md#missing-encoder-apertures) located a blocked aperture after rotation despite unchanged counts. 36 focused tests passed.
 - WEB still showed 19 reports without a pricing reply. APP approval remains unverified. No uploads, charges or GPU sessions.
+
+## 2026-12-28 KST — First opposite segment and encoder datum
+
+- [First motion](pai-5-codesign.md#first-motion-on-the-opposite-sector) passed 16 commands. Verified source hashes, finite-arc distance, shoulder RMS and achieved handoff. Next continue knots 2–4 sequentially from that state with the same 0.304 N·m reading. Preserve the first failure and block later motions if needed.
+- [Home registration](app-field-study.md#registering-encoder-slots-to-the-home-track) recovered the missing index across two synthetic rotations. 32 focused tests passed.
+- WEB still showed 19 reports without a pricing reply. APP access remains unconfirmed. No service run, upload, credit debit or GPU launch.
