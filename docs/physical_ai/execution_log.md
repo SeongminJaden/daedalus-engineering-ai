@@ -25172,3 +25172,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [WEB 348 and 615](web-report-index.md#reproduce-web-348-and-615) replayed against the archived returns. The geometry and count commands also ran from a temporary copy of the tracked inputs and code using the existing Python environment. Two regression tests passed.
 - Documented the extra SciPy dependency for optical measurements. No clean installation or service rerun was performed.
+
+## 2026-12-28 KST — Delivery size interpretation
+
+- [WEB 409](web-report-index.md#web-409-report-size-provenance) reproduced in a temporary directory with the regenerated original and archived return. Both GLB chunk totals match. The recorded QA byte count fails the four-byte alignment condition for a standalone GLB v2 file.
+- The QA representation remains unknown. Retain this detail for the existing report. No duplicate submission or service run.

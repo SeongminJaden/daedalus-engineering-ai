@@ -2966,9 +2966,26 @@ QA exceeds the archived GLB by 2,229 bytes. The QA processing stage remains unkn
 both sizes and growth. This concerns provenance and missing display fields,
 independently of whether optimization reduced file size.
 
-Run `python scripts/check_web_409_bytes.py DIRECTORY` with the original
-`mirrored.glb` and `mirrored.low.glb`. The [check](../../scripts/check_web_409_bytes.py)
-pins both hashes and compares a manually recorded QA value.
+The [checker](../../scripts/check_web_409_bytes.py) requires the original
+download and source under the names `mirrored.low.glb` and `mirrored.glb`.
+It verifies hashes and lengths against the archived pair. To reproduce
+from a checkout with the beta dependencies and the original return,
+replace `RETURN.glb` with its path and run from the repository root.
+
+```sh
+pair=$(mktemp -d)
+python -m scripts.prepare_mirrored_jaws --output "$pair"
+cp RETURN.glb "$pair/mirrored.low.glb"
+python scripts/check_web_409_bytes.py "$pair"
+```
+
+The source has 880 JSON bytes and 384 binary bytes. The delivery has
+2,184 JSON bytes and 4,320 binary bytes. Each file adds 28 header bytes.
+Under the [GLB v2 chunk rules](https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/Specification.adoc#chunks-v2),
+each payload length is divisible by four. The manually recorded QA value
+of 8,761 leaves a remainder of one. It cannot be the exact length of a
+standalone conforming GLB v2 file. The QA metric could refer to another
+representation. No QA artifact was available for inspection.
 
 Separately, the [mount replay](web-409-mount-replay.json) rotates each
 static jaw 5° in opposite directions around world Y through its node.
