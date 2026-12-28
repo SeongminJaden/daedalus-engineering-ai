@@ -7,7 +7,7 @@ from pathlib import Path
 
 from scripts.check_app_cloud_schedule import audit as schedule_audit
 from scripts.check_app_cloud_session_plan import amount, quote_bounds, timestamp
-from scripts.check_app_host_evidence import REQUIRED, screen as host_screen
+from scripts.check_app_host_evidence import required_evidence, screen as host_screen
 
 
 def review(bundle, as_of):
@@ -46,7 +46,7 @@ def review(bundle, as_of):
             end = start + timedelta(minutes=float(amount(plan["session_minutes"])))
             for point, when in (("now", now), ("start", start)):
                 blockers.extend(f"{sid}:{point}:{b}" for b in host_screen(host, when.isoformat())["blockers"])
-            for key in REQUIRED:
+            for key in required_evidence(host):
                 evidence = host.get("evidence", {}).get(key, {})
                 if not isinstance(evidence, dict) or timestamp(evidence["valid_until"]) < end:
                     blockers.append(f"{sid}:evidence_does_not_cover_session:{key}")

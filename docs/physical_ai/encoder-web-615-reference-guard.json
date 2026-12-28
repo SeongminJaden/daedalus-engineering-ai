@@ -1,0 +1,268 @@
+{
+  "schema": "daedalus.encoder_reference_guard.v1",
+  "source_sha256": "dfa3f4847fd3a45153afd01672b4def0cee401b6ed4af9e217bc83b4aa6149b2",
+  "limit_counts": 81,
+  "rows": [
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": 0,
+      "residual": 0,
+      "max_unambiguous_error_counts": 81,
+      "decisions": {
+        "79": "within",
+        "80": "within",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": -1,
+      "residual": 0,
+      "max_unambiguous_error_counts": 81,
+      "decisions": {
+        "79": "within",
+        "80": "within",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": 1,
+      "residual": 0,
+      "max_unambiguous_error_counts": 81,
+      "decisions": {
+        "79": "within",
+        "80": "within",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": -65.536,
+      "residual": 0,
+      "max_unambiguous_error_counts": 81,
+      "decisions": {
+        "79": "within",
+        "80": "within",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "source",
+      "exposure_us": 4.39,
+      "offset_hz": 65.536,
+      "residual": 0,
+      "max_unambiguous_error_counts": 81,
+      "decisions": {
+        "79": "within",
+        "80": "within",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": 0,
+      "residual": 0,
+      "max_unambiguous_error_counts": 81,
+      "decisions": {
+        "79": "within",
+        "80": "within",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": -1,
+      "residual": 0,
+      "max_unambiguous_error_counts": 81,
+      "decisions": {
+        "79": "within",
+        "80": "within",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": 1,
+      "residual": 0,
+      "max_unambiguous_error_counts": 81,
+      "decisions": {
+        "79": "within",
+        "80": "within",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": -65.536,
+      "residual": 0,
+      "max_unambiguous_error_counts": 81,
+      "decisions": {
+        "79": "within",
+        "80": "within",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "source",
+      "exposure_us": 5.0,
+      "offset_hz": 65.536,
+      "residual": 0,
+      "max_unambiguous_error_counts": 81,
+      "decisions": {
+        "79": "within",
+        "80": "within",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": 0,
+      "residual": 400,
+      "max_unambiguous_error_counts": 318,
+      "decisions": {
+        "79": "outside",
+        "80": "outside",
+        "278": "outside",
+        "279": "outside"
+      }
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": -1,
+      "residual": 2,
+      "max_unambiguous_error_counts": 79,
+      "decisions": {
+        "79": "within",
+        "80": "ambiguous",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": 1,
+      "residual": 2,
+      "max_unambiguous_error_counts": 79,
+      "decisions": {
+        "79": "within",
+        "80": "ambiguous",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": -65.536,
+      "residual": 2,
+      "max_unambiguous_error_counts": 79,
+      "decisions": {
+        "79": "within",
+        "80": "ambiguous",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 4.39,
+      "offset_hz": 65.536,
+      "residual": 2,
+      "max_unambiguous_error_counts": 79,
+      "decisions": {
+        "79": "within",
+        "80": "ambiguous",
+        "278": "ambiguous",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": 0,
+      "residual": 800,
+      "max_unambiguous_error_counts": 718,
+      "decisions": {
+        "79": "outside",
+        "80": "outside",
+        "278": "outside",
+        "279": "outside"
+      }
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": -1,
+      "residual": 368,
+      "max_unambiguous_error_counts": 286,
+      "decisions": {
+        "79": "outside",
+        "80": "outside",
+        "278": "outside",
+        "279": "outside"
+      }
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": 1,
+      "residual": 366,
+      "max_unambiguous_error_counts": 284,
+      "decisions": {
+        "79": "outside",
+        "80": "outside",
+        "278": "outside",
+        "279": "outside"
+      }
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": -65.536,
+      "residual": 360,
+      "max_unambiguous_error_counts": 278,
+      "decisions": {
+        "79": "outside",
+        "80": "outside",
+        "278": "outside",
+        "279": "ambiguous"
+      }
+    },
+    {
+      "scene": "job_615",
+      "exposure_us": 5.0,
+      "offset_hz": 65.536,
+      "residual": 372,
+      "max_unambiguous_error_counts": 290,
+      "decisions": {
+        "79": "outside",
+        "80": "outside",
+        "278": "outside",
+        "279": "outside"
+      }
+    }
+  ],
+  "scope": "Archived residuals as hypothetical observations. Symmetric integer error on an independent reference. Endpoint only, no physical sensor data."
+}

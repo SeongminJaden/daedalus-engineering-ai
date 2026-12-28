@@ -52,3 +52,18 @@ def test_quoted_ceilings_fit_global_budget_even_when_estimates_fit():
     result = review(b, NOW)
     assert result["quoted_max_total_usd"] is None
     assert "a:quote_limit_unverified" in result["blockers"]
+
+
+def test_lambda_remote_evidence_covers_entire_session():
+    b = bundle()
+    host = b["hosts"][0]
+    host.update(provider="lambda", workflow="3dgs")
+    host["hardware"]["vulkan_available"] = True
+    for session in b["schedule"]["sessions"]:
+        session["plan"]["quote_provider"] = "lambda"
+    for key in ("remote_desktop", "license_return_plan", "remote_nvidia_vulkan"):
+        host["evidence"][key] = dict(host["evidence"]["billing"], reference="synthetic:" + key)
+    assert review(b, NOW)["status"] == "ready_for_manual_review"
+    for key in ("remote_desktop", "license_return_plan", "remote_nvidia_vulkan"):
+        host["evidence"][key]["valid_until"] = "2026-12-25T17:00:00+09:00"
+        assert "a:evidence_does_not_cover_session:" + key in review(b, NOW)["blockers"]

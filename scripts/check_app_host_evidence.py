@@ -19,6 +19,15 @@ def version(value):
     return parts + (0,) * (4-len(parts))
 
 
+def required_evidence(record):
+    required = REQUIRED
+    if record.get("provider") == "lambda":
+        required += ("remote_desktop", "license_return_plan")
+        if record.get("workflow") == "3dgs":
+            required += ("remote_nvidia_vulkan",)
+    return required
+
+
 def screen(record, as_of):
     now = timestamp(as_of)
     if record.get("schema") != "daedalus.app_host_evidence.v1":
@@ -32,12 +41,7 @@ def screen(record, as_of):
     if not isinstance(host,str) or not host.strip():
         blockers.append("missing_host_id")
     evidence = record.get("evidence", {})
-    required = REQUIRED
-    if record.get("provider") == "lambda":
-        required += ("remote_desktop", "license_return_plan")
-        if record.get("workflow") == "3dgs":
-            required += ("remote_nvidia_vulkan",)
-    for key in required:
+    for key in required_evidence(record):
         item = evidence.get(key, {})
         if (not isinstance(item,dict) or item.get("verified") is not True
                 or not host or item.get("host_id") != host

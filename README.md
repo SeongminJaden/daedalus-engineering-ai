@@ -3935,3 +3935,7 @@ Eight archived simulations supply the 150 comparisons, including the failed
 uses the paired archive to choose the coarsest passing step. At ±0.020 N·m
 stationary bias the high-preload build allows 0.005 N·m. Covering both
 simulated builds requires 0.002 N·m.
+
+An [independent preload reading](docs/physical_ai/pai-5-codesign.md#identifying-the-spring-before-sensor-selection)
+can narrow the sensor choice. The evaluator retains both simulated builds
+when their measurement intervals meet and abstains outside both ranges.

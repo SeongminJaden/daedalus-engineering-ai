@@ -24996,3 +24996,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Bounded bias](pai-5-codesign.md#selecting-sensor-resolution-under-bounded-bias) shows a single endpoint changes the coarsest passing sensor choice. Next compare a fixed sensor choice against a build-conditioned choice with uncertain build identification, keeping evaluation groups intact.
 - [Polling](web-report-index.md#controller-polling-after-packet-loss) separates packet availability from alarm consumption on archived WEB 400. [Lambda screening](app-field-study.md#lambda-a10-desktop-screening) now requires remote session and license return evidence. 47 focused tests passed.
 - WEB showed 19 reports and no pricing reply. APP approval remains unverified. No uploads, charges or cloud sessions.
+
+## 2026-12-28 KST — Conditional sensor choice and independent reference error
+
+- [Build identification](pai-5-codesign.md#identifying-the-spring-before-sensor-selection) preserves ambiguity at the inclusive boundary. Next connect the design decision to independent task selection and quantify how much evidence is shared across candidate routes before making transfer claims.
+- [Encoder reference error](web-report-index.md#independent-encoder-reference-error) uses archived WEB 615 results. The APP bundle review now rejects remote session evidence expiring mid-run. 47 focused tests passed.
+- WEB had 19 reports with no response on pricing or encoder slots. APP approval remains unverified. No uploads, charges or cloud resources.

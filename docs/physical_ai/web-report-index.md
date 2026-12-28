@@ -2760,3 +2760,14 @@ loses the guarantee at 3 ms. At zero tilt even zero delay cannot guarantee
 an eight-sample packet reaches the next 500 Hz poll in time. The model
 assumes a latched alarm and excludes braking time. This is an offline
 timing calculation. Reproduce with `python -m scripts.workcell_cable_polling`.
+
+## Independent encoder reference error
+
+The [reference error screen](encoder-web-615-reference-guard.json) treats the
+[WEB 615 residuals](encoder-web-615-joint-readout.json) as hypothetical
+observations against an independent counter. The 0.5 mm endpoint limit
+admits 81 counts. At a two-count residual, ±79 counts still certifies
+compliance and ±80 leaves the decision ambiguous. A 360-count residual
+remains outside the limit through ±278 counts. At ±279 it could reach
+81 counts exactly. Run `python -m scripts.encoder_reference_guard` to
+reproduce this offline comparison. No physical accuracy was measured.

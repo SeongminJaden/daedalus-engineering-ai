@@ -3122,3 +3122,7 @@ For 3DGS, `remote_nvidia_vulkan` must identify the NVIDIA device in the
 remote session. Plan to release the desktop license before instance
 termination. The shutdown deadline applies even if license return fails.
 This is a candidate configuration. No cloud session has been verified.
+
+The bundle review checks each provider-specific record through the planned
+session end. A synthetic Lambda session with remote graphics evidence
+expiring halfway through now fails even if that evidence is valid at launch.

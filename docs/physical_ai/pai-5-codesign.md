@@ -2957,3 +2957,18 @@ transfer across intermediate spring parameters, changing bias or other tasks.
 python -m projects.manipulator.embodiment_annular_tare_selection --interval 0 .0025 --open-upper
 python -m projects.manipulator.embodiment_annular_tare_selection --interval 0 .0025
 ```
+
+## Identifying the spring before sensor selection
+
+An [independent preload observation](embodiment-annular-tare-identification-v1.json)
+restricts the candidate builds while leaving the stationary bias range at
+±0.020 N·m. With no observation, the coarsest step passing both builds is
+0.002 N·m. A reading of 0.330 ± 0.012 N·m admits only the high build and
+permits 0.005 N·m. At 0.320 ± 0.016 N·m the interval includes both 0.304
+and 0.336 N·m exactly. The selection returns to 0.002 N·m. A reading
+outside both ranges yields no conditional recommendation. These bounds
+are hypothetical and the build roster contains only two simulations.
+
+```sh
+python -m projects.manipulator.embodiment_annular_tare_identification --observation .320 .016
+```
