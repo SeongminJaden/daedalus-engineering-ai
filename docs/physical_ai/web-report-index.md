@@ -2941,3 +2941,31 @@ The [archived carriage comparison](animated-slide-001.md#full-face-support-after
 separates full-face support from animation retention. The December 18
 announcement warrants a controlled retest once pricing is known. Do not
 report the December 11 file as a post-update regression.
+
+## WEB 386 cavity occupancy and QA stage
+
+The December 28 Reports view for hollow-block listed Measurement · Digital
+Twin, 24 faces on each side and two welded pieces. Its detailed QA table
+showed +0.002% volume change and 0.0003% maximum surface deviation relative
+to the diagonal. The [independent comparison](web-386-report-check.json)
+used the original 1,272-byte source and archived 2,280-byte delivered GLB.
+Subtracting the enclosed box volumes agrees with signed integration and
+gives +0.006116%, outside the rounding interval of the detailed figure.
+
+The returned positive X face extends 21.979 µm beyond the source maximum.
+In the original coordinates every point on that face lies at least that far
+from the source. This lower bound is 0.020407% of the 107.703 mm source
+diagonal. It applies to a full returned-to-source maximum in a fixed frame.
+The service's comparison stage, alignment and sampling remain unknown.
+Keep this as supporting evidence for the pending QA stage clarification
+before attributing the discrepancy to a specific cause.
+
+[Interior occupancy](web-386-void-overlap.json) changed by 97.049 mm³.
+The returned material occupies 72.221 mm³ of the former void and the new
+void occupies 24.828 mm³ of former material. Both cavities remain enclosed.
+A translated equal-volume control checks both directions independently.
+
+With the archived pair under `artifacts/beta/hollow-block-001`, run
+`python -m scripts.check_386_report` and
+`python -m scripts.web_hollow_void_overlap`. The reported QA values are
+manual observations. Neither command contacts the service.

@@ -27,8 +27,10 @@ third-party or customer data on the strength of a local file path.
    The WEB 409 report-size question is pending. Avoid separate issues
    for similar fields on other jobs. Job 407 predates the animation update.
    Prioritize the existing animated workcell draft once a quote is visible.
-   If blocked, check whether the archived hollow housing (386) preserves
-   the enclosed cavity independently of its exterior. Review prior work first.
+   WEB 386 preserved the cavity. Hold its QA discrepancy for stage
+   clarification. Next compare the historical open-surface report (388)
+   with the organizer's reply about older reports. Avoid a rerun until
+   a quote is available and avoid repeating the original issue.
 4. When a run is possible, use one asset and a single stated target.
    Confirm the quote, balance and job history. Compare a returned file to
    its source in a second tool. Treat conversion format limitations separately

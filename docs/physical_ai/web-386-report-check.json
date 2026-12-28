@@ -1,0 +1,21 @@
+{
+  "display": {
+    "job": 386,
+    "source_sha256": "e4647bc773ee6b212c438d28bff9bb13b283615eff7c176f31fa8256dcc0d701",
+    "returned_sha256": "d41fcb8605dbf5da7a6d00ec3af4791001e7a12eb6eceb194038f7c46d1e090d",
+    "volume_change_percent": 0.002,
+    "volume_change_decimals": 3,
+    "area_change_percent": 0.001,
+    "surface_p95_percent": 0.0003
+  },
+  "display_max_pct": 0.0003,
+  "display_date": "2026-12-28",
+  "volume_status": "review_required",
+  "decoded_volume_change_pct": 0.006115887824265087,
+  "outer_face": {
+    "source_diagonal_mm": 107.70329373533382,
+    "lower_bound_mm": 0.021979212760925293,
+    "lower_bound_pct": 0.020407187188663158
+  },
+  "scope": "Fixed coordinates and decoded delivery only. WEB QA sampling, stage, normalization and registration are unknown. No current build inference."
+}

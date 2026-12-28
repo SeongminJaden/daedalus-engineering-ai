@@ -1,0 +1,50 @@
+{
+  "changed_occupancy_mm3": 97.04864464861748,
+  "common_void_mm3": 23927.779118458144,
+  "corresponding_face_shifts_um": [
+    [
+      -15.624798834323883,
+      15.565194189548492,
+      10.376796126365662
+    ],
+    [
+      25.879591703414917,
+      -14.343298971652985,
+      -29.908493161201477
+    ]
+  ],
+  "export_bounds_mm": [
+    [
+      -8.015625178813934,
+      -14.984434470534325,
+      -9.989622980356216
+    ],
+    [
+      32.02588111162186,
+      14.98565636575222,
+      9.97009128332138
+    ]
+  ],
+  "export_sha256": "d41fcb8605dbf5da7a6d00ec3af4791001e7a12eb6eceb194038f7c46d1e090d",
+  "export_void_mm3": 23952.60681450972,
+  "job": 386,
+  "material_to_void_mm3": 24.827696051575913,
+  "scope": "Exact box overlap in the GLBs' shared world coordinates, without realignment. Only interior cavity occupancy is counted. No manufactured tolerance is specified.",
+  "signed_void_change_mm3": -47.39325254546566,
+  "source_bounds_mm": [
+    [
+      -8.00000037997961,
+      -14.999999664723873,
+      -9.999999776482582
+    ],
+    [
+      32.00000151991844,
+      14.999999664723873,
+      9.999999776482582
+    ]
+  ],
+  "source_sha256": "e4647bc773ee6b212c438d28bff9bb13b283615eff7c176f31fa8256dcc0d701",
+  "source_void_mm3": 24000.000067055185,
+  "void_iou": 0.9959604853110477,
+  "void_to_material_mm3": 72.22094859704157
+}

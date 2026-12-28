@@ -25097,3 +25097,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Compared the live WEB 407 report and guide with the December 18 update. The December 11 output lacks the input clip. Its date precludes treating it as evidence against the newer announcement.
 - [Full-face support](animated-slide-001.md#full-face-support-after-restoring-axial-travel) decreased by 55.85 µm in lateral allowance under local travel replay. Three synthetic regressions passed.
 - Pricing, platform attribution and preview reports remain New. No duplicate issue, run, upload or charge. APP eligibility remains unverified.
+
+## 2026-12-28 KST — Hollow housing and detailed QA
+
+- [WEB 386](web-report-index.md#web-386-cavity-occupancy-and-qa-stage) retained two enclosed shells. Fixed-frame cavity occupancy changed by 97.049 mm³. Independent volume calculations agreed with one another but differed from the detailed historical QA display. Six focused tests passed.
+- Hold the comparison for QA stage clarification. No new service job, upload, report or charge. Pricing and preview issues remain New. APP access remains unverified.
