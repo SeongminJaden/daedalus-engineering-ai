@@ -16,15 +16,15 @@ third-party or customer data on the strength of a local file path.
 
 ## Next actions
 
-1. Check the organizer's platform mapping. Earlier WEB Optimizer jobs
-   including 339, 348, 390, 396, 400 and 413 appeared as App in the list.
-   Verify whether historical labels affect attribution. Do not resubmit.
+1. Await the organizer's reply on the historical WEB platform labels.
+   The SaaS / Other report names jobs 346 and 348 and compares records
+   for job 400. No attribution or score change has been established.
 2. Follow the Converter recovery report. Previews failed on local and
    library files. Do not keep trying more models on the same broken path.
    Resume after a relevant change or a verified working graphics context.
-3. Prefer independent verification of a completed job while blocked.
-   Inspect archived candidates for a new mechanism, starting with #613
-   chain articulation under load-free motion. Check previous work first.
+3. Close the archived chain review. The independent volume check found
+   no new defect. Next examine packaging label readability on archived
+   returns, first checking previous findings and supported texture channels.
 4. When a run is possible, use one asset and a single stated target.
    Confirm the quote, balance and job history. Compare a returned file to
    its source in a second tool. Treat conversion format limitations separately

@@ -25074,3 +25074,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Shift effort to the [industrial campaign](web-industrial-campaign.md). Defer independent calibration experiments. The organizer's rubric rewards the strongest evidence in each category and distinct valid days.
 - Three PCB regressions passed. The [Converter report](web-report-index.md#converter-loses-the-input-after-a-preview-error) entered the SaaS queue as New. No converted result, billable job or cloud session.
 - Next check historical platform attribution and review existing returns for independent numerical evidence while preview recovery and optimizer pricing remain unresolved.
+
+## 2026-12-28 KST — Historical platform check and chain review
+
+- Cross-checked the [platform labels](web-report-index.md#historical-platform-labels) against submission records and completed WEB jobs. One SaaS / Other report was received as New. Await organizer review.
+- Independently checked WEB 613 volume moments. Four regression tests passed. No separate defect claim or repeat job. Next review archived packaging evidence.
+- Converter and pricing reports remain New. No optimizer, conversion or APP run. No charges.

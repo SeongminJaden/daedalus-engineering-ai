@@ -2875,3 +2875,26 @@ showed Ready before the same error. The browser logged a WebGL context
 creation error. Its cause is unconfirmed. No Run click or converted
 artifact. One SaaS Converter report was acknowledged as New with the GLB
 attached. Verify input retention and a usable preview fallback after a fix.
+
+## Historical platform labels
+
+December 28, 2026 KST. The WEB job history lists completed jobs 346
+and 348. Their [submission records](execution_log.md#web-issue-receipt-for-job-346--2026-12-09)
+describe SaaS submissions. The issue table now labels both App. In the
+same table, the December 11 bushing and tray reports and December 18
+grasp-center report refer to one WEB export, job 400, but display different
+platforms. One SaaS / Other report entered review as New. Await confirmation
+of the underlying attribution. No geometry reports were resubmitted.
+
+## Chain volume and constrained motion
+
+The [12-ring audit](chain-web-613-moments.json) compares the original
+and returned WEB 613 meshes using signed tetrahedra and an independent
+boundary calculation. Total volume rose by 0.009054 mm³ (0.0000645%).
+The largest centroid shift was 0.0408 µm. Yet the earlier
+[constrained extension](chain-web-613-takeup.json) decreased by 80.33 µm.
+Aggregate volume alone cannot predict contact travel. No service tolerance
+was specified. These observations do not establish a separate defect.
+
+Reproduce with `python -m scripts.web_chain_volume_moments --export returned.glb`
+using the original job 613 output. Both input hashes are checked.

@@ -1,0 +1,348 @@
+{
+  "export_sha256": "0f502efba71372de3ddeb0b7d55ee90c60ffa78ec738bfa787a3c0aa89ee1f8b",
+  "export_volume_mm3": 14044.804567345314,
+  "job": 613,
+  "rings": [
+    {
+      "centroid_shift_um": 0.002156646149963345,
+      "export": {
+        "centroid_mm": [
+          1.0620534910954542e-06,
+          1.7696421833089946e-06,
+          6.257248036281428e-07
+        ],
+        "polar_volume_moment_mm5": 266702.30250957096,
+        "squared_radius_of_gyration_mm2": 227.87283681283634,
+        "volume_mm3": 1170.399711698096
+      },
+      "normal_axis": "Z",
+      "polar_moment_change_pct": -0.0006786041048756353,
+      "ring": 0,
+      "source": {
+        "centroid_mm": [
+          -2.3524896880202835e-16,
+          -3.100828040794155e-15,
+          7.417931193676862e-17
+        ],
+        "polar_volume_moment_mm5": 266704.1123746254,
+        "squared_radius_of_gyration_mm2": 227.8743957213461,
+        "volume_mm3": 1170.3996472721833
+      },
+      "squared_gyration_change_pct": -0.0006841086752307213,
+      "volume_change_pct": 5.504608013850998e-06
+    },
+    {
+      "centroid_shift_um": 0.003364932808261619,
+      "export": {
+        "centroid_mm": [
+          25.600003189503898,
+          1.238134219769381e-06,
+          4.0676880300920606e-07
+        ],
+        "polar_volume_moment_mm5": 266702.3476697348,
+        "squared_radius_of_gyration_mm2": 227.87280572696318,
+        "volume_mm3": 1170.4000695427303
+      },
+      "normal_axis": "Y",
+      "polar_moment_change_pct": -0.0006617621626459069,
+      "ring": 1,
+      "source": {
+        "centroid_mm": [
+          25.600000087192566,
+          -2.19240493254504e-16,
+          4.948710774421503e-15
+        ],
+        "polar_volume_moment_mm5": 266704.1126166383,
+        "squared_radius_of_gyration_mm2": 227.8743963268336,
+        "volume_mm3": 1170.399645224347
+      },
+      "squared_gyration_change_pct": -0.0006980160544789449,
+      "volume_change_pct": 3.625414488617196e-05
+    },
+    {
+      "centroid_shift_um": 0.00875541177223701,
+      "export": {
+        "centroid_mm": [
+          51.1999954824721,
+          7.3699903571636275e-06,
+          1.050566999657239e-06
+        ],
+        "polar_volume_moment_mm5": 266702.1211824635,
+        "squared_radius_of_gyration_mm2": 227.87270141061367,
+        "volume_mm3": 1170.3996114123447
+      },
+      "normal_axis": "Z",
+      "polar_moment_change_pct": -0.0007454268064144287,
+      "ring": 2,
+      "source": {
+        "centroid_mm": [
+          51.20000009081089,
+          5.919167694368964e-17,
+          -1.6600229912092447e-18
+        ],
+        "polar_volume_moment_mm5": 266704.10926638776,
+        "squared_radius_of_gyration_mm2": 227.8743966171849,
+        "volume_mm3": 1170.3996290308753
+      },
+      "squared_gyration_change_pct": -0.0007439214744664469,
+      "volume_change_pct": -1.5053431501321768e-06
+    },
+    {
+      "centroid_shift_um": 0.006345441958660012,
+      "export": {
+        "centroid_mm": [
+          76.79999528255674,
+          4.550273770585414e-07,
+          3.78021342742319e-06
+        ],
+        "polar_volume_moment_mm5": 266702.3628706057,
+        "squared_radius_of_gyration_mm2": 227.87263654893798,
+        "volume_mm3": 1170.4010051831242
+      },
+      "normal_axis": "Y",
+      "polar_moment_change_pct": -0.0006534723782536389,
+      "ring": 3,
+      "source": {
+        "centroid_mm": [
+          76.80000035873347,
+          -7.095412635114991e-17,
+          7.346597831074677e-15
+        ],
+        "polar_volume_moment_mm5": 266704.1057082682,
+        "squared_radius_of_gyration_mm2": 227.87439609508075,
+        "volume_mm3": 1170.3996160980969
+      },
+      "squared_gyration_change_pct": -0.0007721561408047251,
+      "volume_change_pct": 0.00011868467899578405
+    },
+    {
+      "centroid_shift_um": 0.004658259302504636,
+      "export": {
+        "centroid_mm": [
+          102.40000142499136,
+          -2.915224173608965e-06,
+          3.203020372255969e-06
+        ],
+        "polar_volume_moment_mm5": 266702.1734468674,
+        "squared_radius_of_gyration_mm2": 227.87266464003,
+        "volume_mm3": 1170.400029631357
+      },
+      "normal_axis": "Z",
+      "polar_moment_change_pct": -0.0007273938327556628,
+      "ring": 4,
+      "source": {
+        "centroid_mm": [
+          102.3999997099088,
+          8.41052993348285e-15,
+          -1.1904735931743412e-16
+        ],
+        "polar_volume_moment_mm5": 266704.11343614024,
+        "squared_radius_of_gyration_mm2": 227.87439297035272,
+        "volume_mm3": 1170.3996660600624
+      },
+      "squared_gyration_change_pct": -0.0007584574555297152,
+      "volume_change_pct": 3.1063858374480446e-05
+    },
+    {
+      "centroid_shift_um": 0.010772209788154331,
+      "export": {
+        "centroid_mm": [
+          128.00000641183908,
+          -8.602926820154935e-10,
+          -8.110754472485167e-06
+        ],
+        "polar_volume_moment_mm5": 266702.01992102514,
+        "squared_radius_of_gyration_mm2": 227.87271566440782,
+        "volume_mm3": 1170.399093824826
+      },
+      "normal_axis": "Y",
+      "polar_moment_change_pct": -0.0007814252449001025,
+      "ring": 5,
+      "source": {
+        "centroid_mm": [
+          127.99999932268082,
+          3.462333677017471e-17,
+          2.359319540130919e-15
+        ],
+        "polar_volume_moment_mm5": 266704.1040142231,
+        "squared_radius_of_gyration_mm2": 227.87439276402796,
+        "volume_mm3": 1170.3996257728031
+      },
+      "squared_gyration_change_pct": -0.0007359754642832783,
+      "volume_change_pct": -4.5450115104817e-05
+    },
+    {
+      "centroid_shift_um": 0.0030449522444890758,
+      "export": {
+        "centroid_mm": [
+          153.5999973592946,
+          9.748326775667034e-07,
+          4.3426863564139035e-07
+        ],
+        "polar_volume_moment_mm5": 266702.57629978174,
+        "squared_radius_of_gyration_mm2": 227.87285547472104,
+        "volume_mm3": 1170.4008173512718
+      },
+      "normal_axis": "Z",
+      "polar_moment_change_pct": -0.0005711287240806051,
+      "ring": 6,
+      "source": {
+        "centroid_mm": [
+          153.60000021110915,
+          6.221956082657963e-15,
+          -3.452847929758963e-17
+        ],
+        "polar_volume_moment_mm5": 266704.0995235024,
+        "squared_radius_of_gyration_mm2": 227.87439542323764,
+        "volume_mm3": 1170.3995924076737
+      },
+      "squared_gyration_change_pct": -0.0006757883059815839,
+      "volume_change_pct": 0.00010466028919076109
+    },
+    {
+      "centroid_shift_um": 0.02384840401367075,
+      "export": {
+        "centroid_mm": [
+          179.20002050268283,
+          -1.129186618389899e-06,
+          -1.3083980396856793e-05
+        ],
+        "polar_volume_moment_mm5": 266702.66404948116,
+        "squared_radius_of_gyration_mm2": 227.87272935418991,
+        "volume_mm3": 1170.4018502141018
+      },
+      "normal_axis": "Y",
+      "polar_moment_change_pct": -0.000545336804713692,
+      "ring": 7,
+      "source": {
+        "centroid_mm": [
+          179.20000059588077,
+          -3.101871368465086e-17,
+          1.809899257196142e-15
+        ],
+        "polar_volume_moment_mm5": 266704.11848519894,
+        "squared_radius_of_gyration_mm2": 227.87439246929736,
+        "volume_mm3": 1170.3996907907645
+      },
+      "squared_gyration_change_pct": -0.000729838526136728,
+      "volume_change_pct": 0.00018450306800144034
+    },
+    {
+      "centroid_shift_um": 0.017753926263946684,
+      "export": {
+        "centroid_mm": [
+          204.80001330104668,
+          1.2506748079018265e-05,
+          -2.8122323538234235e-06
+        ],
+        "polar_volume_moment_mm5": 266702.0714873462,
+        "squared_radius_of_gyration_mm2": 227.8728117729076,
+        "volume_mm3": 1170.3988264871848
+      },
+      "normal_axis": "Z",
+      "polar_moment_change_pct": -0.000760903941821045,
+      "ring": 8,
+      "source": {
+        "centroid_mm": [
+          204.80000101794855,
+          8.121401770638925e-15,
+          6.137342255657101e-17
+        ],
+        "polar_volume_moment_mm5": 266704.10084936256,
+        "squared_radius_of_gyration_mm2": 227.87439354749404,
+        "volume_mm3": 1170.3996078601765
+      },
+      "squared_gyration_change_pct": -0.0006941431908269458,
+      "volume_change_pct": -6.676121441229199e-05
+    },
+    {
+      "centroid_shift_um": 0.021397528845938287,
+      "export": {
+        "centroid_mm": [
+          230.4000009235344,
+          2.1635746798987334e-08,
+          2.139552032378498e-05
+        ],
+        "polar_volume_moment_mm5": 266702.7277959422,
+        "squared_radius_of_gyration_mm2": 227.87285131796685,
+        "volume_mm3": 1170.4015035287962
+      },
+      "normal_axis": "Y",
+      "polar_moment_change_pct": -0.0005155496189845898,
+      "ring": 9,
+      "source": {
+        "centroid_mm": [
+          230.4000012159088,
+          -1.9825417660581622e-17,
+          2.261425631714191e-15
+        ],
+        "polar_volume_moment_mm5": 266704.10278792796,
+        "squared_radius_of_gyration_mm2": 227.87439364178482,
+        "volume_mm3": 1170.3996158830503
+      },
+      "squared_gyration_change_pct": -0.0006768306843651928,
+      "volume_change_pct": 0.00016128215698518744
+    },
+    {
+      "centroid_shift_um": 0.04078077202302336,
+      "export": {
+        "centroid_mm": [
+          255.99998755772182,
+          3.858790559426113e-05,
+          -1.0966491410947653e-06
+        ],
+        "polar_volume_moment_mm5": 266702.4561644834,
+        "squared_radius_of_gyration_mm2": 227.87278366870495,
+        "volume_mm3": 1170.4006589581638
+      },
+      "normal_axis": "Z",
+      "polar_moment_change_pct": -0.000614674711996166,
+      "ring": 10,
+      "source": {
+        "centroid_mm": [
+          256.00000070467087,
+          -1.7620907271413876e-15,
+          -1.0301628605057855e-16
+        ],
+        "polar_volume_moment_mm5": 266704.09552711446,
+        "squared_radius_of_gyration_mm2": 227.87438960966523,
+        "volume_mm3": 1170.3996047294395
+      },
+      "squared_gyration_change_pct": -0.0007047483321920289,
+      "volume_change_pct": 9.007425498808175e-05
+    },
+    {
+      "centroid_shift_um": 0.035859127632798,
+      "export": {
+        "centroid_mm": [
+          281.5999959329791,
+          -1.1375442466140704e-06,
+          -3.5756809518652484e-05
+        ],
+        "polar_volume_moment_mm5": 266702.75948671723,
+        "squared_radius_of_gyration_mm2": 227.87290059320515,
+        "volume_mm3": 1170.4013895133169
+      },
+      "normal_axis": "Y",
+      "polar_moment_change_pct": -0.0004984081543146779,
+      "ring": 11,
+      "source": {
+        "centroid_mm": [
+          281.5999983893179,
+          2.3771530395206386e-16,
+          6.46327611734949e-15
+        ],
+        "polar_volume_moment_mm5": 266704.0887616435,
+        "squared_radius_of_gyration_mm2": 227.87439022797963,
+        "volume_mm3": 1170.3995718642022
+      },
+      "squared_gyration_change_pct": -0.0006537087265501285,
+      "volume_change_pct": 0.00015530158745669098
+    }
+  ],
+  "schema": "web.chain-volume-moments.v1",
+  "scope": "Enclosed properties of the two triangulated surfaces. Rotational mass inertia would scale with an assumed uniform density. No material measurement, dynamics or service tolerance supplied.",
+  "source_sha256": "c2ac25ac5caf907f586ac55e5b1e5555a5f62c22ed01333b5968e2d2e95f878f",
+  "source_volume_mm3": 14044.795512993674,
+  "total_volume_change_pct": 6.44676644290243e-05
+}
