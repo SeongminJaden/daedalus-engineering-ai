@@ -2824,3 +2824,17 @@ interference at a 9.880 mm pin radius. They also miss the last blocked
 site at 9.730 mm. The layout was selected retrospectively on WEB 400.
 The figure illustrates a failure case and provides no estimate of its
 frequency in other workcells.
+
+## Rim ray allocation across 36 sites
+
+The [ray budget](workcell-web-400-rim-budget.json) uses archived continuous
+phase coverage at a 50 µm depth tolerance. Among the three tested counts,
+34 bushings require 128 rays, site 1-3 requires 256 and site 3-5 requires
+512. Assigning those counts uses 5,120 rays per bank instead of 18,432
+with uniform 512-ray sampling. The maximum four-site frame uses 896 rays.
+
+If a count can be assigned one column off within the same row, taking
+the largest count among possible labels uses 6,144 rays and peaks at
+1,024 per frame. The calculation assumes correctly positioned axes.
+It measures sample demand on archived isolated surfaces, without timing
+a renderer or accounting for occlusion.

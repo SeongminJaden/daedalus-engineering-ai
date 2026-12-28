@@ -25038,3 +25038,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Repeat](pai-5-codesign.md#opposite-sector-repeat) passed for 0.304 N·m. Independently checked nine trace identities, state continuity, all 192 commands and six-second RMS. Next compare directional results with matched provenance in the evaluation dataset and verify which controller references change.
 - [Inspection map](web-report-index.md#a-four-probe-counterexample) renders a fixed retrospective four-site mask. The uncompressed source clears every site. 37 focused tests passed.
 - WEB showed 19 reports without pricing clarification. APP eligibility remains unverified. No service upload, debit or GPU session.
+
+## 2026-12-28 KST — Direction pair and workcell rim budget
+
+- [Matched directions](dataset.md#matched-annular-directions) verified 384 commands. All nine timed references differ across sectors. Reused traces retain the original calibration split. Next evaluate a second build on the registered positive sweep at the high-preload 0.336 N·m reading with the same reference schedule.
+- [Rim budget](web-report-index.md#rim-ray-allocation-across-36-sites) reduces the retrospective count from 18,432 to 5,120 with correct labels. APP transfer needs a fresh phase check. 27 focused tests passed.
+- WEB still showed 19 reports without a pricing reply. APP eligibility remains unverified. No service uploads, GPU sessions or charges.

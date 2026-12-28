@@ -1,0 +1,663 @@
+{
+  "aligned_movements": [
+    {
+      "knot": 1,
+      "phase": "first_index",
+      "same_achieved_trace": false,
+      "same_end_reference": false,
+      "same_reference": false,
+      "same_start_reference": true
+    },
+    {
+      "knot": 2,
+      "phase": "first_index",
+      "same_achieved_trace": false,
+      "same_end_reference": false,
+      "same_reference": false,
+      "same_start_reference": false
+    },
+    {
+      "knot": 3,
+      "phase": "first_index",
+      "same_achieved_trace": false,
+      "same_end_reference": false,
+      "same_reference": false,
+      "same_start_reference": false
+    },
+    {
+      "knot": 4,
+      "phase": "first_index",
+      "same_achieved_trace": false,
+      "same_end_reference": false,
+      "same_reference": false,
+      "same_start_reference": false
+    },
+    {
+      "knot": null,
+      "phase": "return",
+      "same_achieved_trace": false,
+      "same_end_reference": true,
+      "same_reference": false,
+      "same_start_reference": false
+    },
+    {
+      "knot": 1,
+      "phase": "second_index",
+      "same_achieved_trace": false,
+      "same_end_reference": false,
+      "same_reference": false,
+      "same_start_reference": true
+    },
+    {
+      "knot": 2,
+      "phase": "second_index",
+      "same_achieved_trace": false,
+      "same_end_reference": false,
+      "same_reference": false,
+      "same_start_reference": false
+    },
+    {
+      "knot": 3,
+      "phase": "second_index",
+      "same_achieved_trace": false,
+      "same_end_reference": false,
+      "same_reference": false,
+      "same_start_reference": false
+    },
+    {
+      "knot": 4,
+      "phase": "second_index",
+      "same_achieved_trace": false,
+      "same_end_reference": false,
+      "same_reference": false,
+      "same_start_reference": false
+    }
+  ],
+  "arc_cap_m": 0.0005,
+  "build_factors": [
+    0.95,
+    1.05
+  ],
+  "caps": {
+    "mass_kg": 1.2,
+    "requested_torque_nm": 3.7,
+    "stress_pa": 92000.0
+  },
+  "design": {
+    "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+    "drive": "cubemars_ak70_10_kv100",
+    "inertia_kg_m2": 0.007534787999999999,
+    "mass_kg": 0.8591544384615386
+  },
+  "directions": {
+    "negative": {
+      "achieved_terminal_sha256": "0de48a8dc1ebf8505981ed0d9443fdf6b3b648480b5de8caee61c83357180007",
+      "commands": 192,
+      "max_sampled_arc_m": 0.000395980718266493,
+      "movements": [
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22130239002527133,
+            0.004118572577241199,
+            0.70243159568924,
+            -0.07062562216750183,
+            -1.3011266664007164,
+            1.1230019425479394e-06
+          ],
+          "knot": 1,
+          "min_gap_mm": 56.06309012,
+          "peak_requested_nm": 3.2287925673416815,
+          "phase": "first_index",
+          "reference_sha256": "10b059aa544b346190c2a9eedf7043b5799fb6fe8ef1f7e21e2d4046f5a87c07",
+          "start_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "stress_pa": 78797.78495807885,
+          "terminal_error_m": 0.00013926790198778524,
+          "trace_sha256": "94521a475c9b23dfa348fbb78052eb7d538e30ca59895151630b3e0c51e036f4"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.21955175289092563,
+            0.0037855859565192737,
+            0.6891859767987113,
+            -0.06842098984977783,
+            -1.2374484257934062,
+            1.123001942549031e-06
+          ],
+          "knot": 2,
+          "min_gap_mm": 56.39828079,
+          "peak_requested_nm": 3.2553089688236136,
+          "phase": "first_index",
+          "reference_sha256": "e7e6120b43885a13f407eb3f54a43c26e96cb04d55c3204361057313e74c89d9",
+          "start_reference_rad": [
+            -0.22130239002527133,
+            0.004118572577241199,
+            0.70243159568924,
+            -0.07062562216750183,
+            -1.3011266664007164,
+            1.1230019425479394e-06
+          ],
+          "stress_pa": 79853.83761075561,
+          "terminal_error_m": 0.000214986125963043,
+          "trace_sha256": "4922be098716e5d087a2a74e513e58b8cd173d6d4e1ffbffd67a937104aa7a21"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.21777863693842223,
+            0.002047986678949623,
+            0.6718034216997427,
+            -0.06607080308547111,
+            -1.1669816385315719,
+            1.123001942543608e-06
+          ],
+          "knot": 3,
+          "min_gap_mm": 56.86996555,
+          "peak_requested_nm": 3.2893742483903132,
+          "phase": "first_index",
+          "reference_sha256": "a2f3d8b4881ccd1e287a0ad1734edb34f3817327c274caa7722d51871d08b55a",
+          "start_reference_rad": [
+            -0.21955175289092563,
+            0.0037855859565192737,
+            0.6891859767987113,
+            -0.06842098984977783,
+            -1.2374484257934062,
+            1.123001942549031e-06
+          ],
+          "stress_pa": 81093.54580410925,
+          "terminal_error_m": 0.00025791682677337797,
+          "trace_sha256": "e22bba930f34b8b0638c02a53110cbe26a8032a16b96e2efc5412cbb457d6266"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.216108826801487,
+            -0.0030090405885912362,
+            0.6530523327201369,
+            -0.06336188115245293,
+            -1.0891642428102881,
+            1.1230019425444592e-06
+          ],
+          "knot": 4,
+          "min_gap_mm": 57.50676091,
+          "peak_requested_nm": 3.3273279152693456,
+          "phase": "first_index",
+          "reference_sha256": "2565de93acd174558ca6b227cc01c914357c2ad9080f73d9d2738481c0f71274",
+          "start_reference_rad": [
+            -0.21777863693842223,
+            0.002047986678949623,
+            0.6718034216997427,
+            -0.06607080308547111,
+            -1.1669816385315719,
+            1.123001942543608e-06
+          ],
+          "stress_pa": 82501.5023424022,
+          "terminal_error_m": 0.0003024710543803271,
+          "trace_sha256": "66378a645aa2b8ef4303880aecd41890349a477256a89d2195b8d0363ead9123"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 64,
+          "end_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "knot": null,
+          "min_gap_mm": 56.07093983,
+          "peak_requested_nm": 3.3059988157117663,
+          "phase": "return",
+          "reference_sha256": "7c95e2c5a0244218bc68c441e49371acbc75e0e4f33ade589309d84f350fe754",
+          "start_reference_rad": [
+            -0.216108826801487,
+            -0.0030090405885912362,
+            0.6530523327201369,
+            -0.06336188115245293,
+            -1.0891642428102881,
+            1.1230019425444592e-06
+          ],
+          "stress_pa": 82365.19043668758,
+          "terminal_error_m": 0.00019216147440922205,
+          "trace_sha256": "5b0fbe6d2280522f657a3b61c271591a16804a44a5ecd9ede67e8be7ff5ad711"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22130239002527133,
+            0.004118572577241199,
+            0.70243159568924,
+            -0.07062562216750183,
+            -1.3011266664007164,
+            1.1230019425479394e-06
+          ],
+          "knot": 1,
+          "min_gap_mm": 56.0707174,
+          "peak_requested_nm": 3.2288293006890547,
+          "phase": "second_index",
+          "reference_sha256": "10b059aa544b346190c2a9eedf7043b5799fb6fe8ef1f7e21e2d4046f5a87c07",
+          "start_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "stress_pa": 78807.40086298778,
+          "terminal_error_m": 0.0001059203596445784,
+          "trace_sha256": "aa74fb5898535a6702b0b4c666802c1e3b13c566f7cf067b9138562380ccc387"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.21955175289092563,
+            0.0037855859565192737,
+            0.6891859767987113,
+            -0.06842098984977783,
+            -1.2374484257934062,
+            1.123001942549031e-06
+          ],
+          "knot": 2,
+          "min_gap_mm": 56.39994039,
+          "peak_requested_nm": 3.255315375949992,
+          "phase": "second_index",
+          "reference_sha256": "e7e6120b43885a13f407eb3f54a43c26e96cb04d55c3204361057313e74c89d9",
+          "start_reference_rad": [
+            -0.22130239002527133,
+            0.004118572577241199,
+            0.70243159568924,
+            -0.07062562216750183,
+            -1.3011266664007164,
+            1.1230019425479394e-06
+          ],
+          "stress_pa": 79854.32347977307,
+          "terminal_error_m": 0.00021071938903812577,
+          "trace_sha256": "e90c5cda2c7b70119b57d38de59344b1a9c9326b64db11215f1810cea2e3b3be"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.21777863693842223,
+            0.002047986678949623,
+            0.6718034216997427,
+            -0.06607080308547111,
+            -1.1669816385315719,
+            1.123001942543608e-06
+          ],
+          "knot": 3,
+          "min_gap_mm": 56.8702502,
+          "peak_requested_nm": 3.289375267114771,
+          "phase": "second_index",
+          "reference_sha256": "a2f3d8b4881ccd1e287a0ad1734edb34f3817327c274caa7722d51871d08b55a",
+          "start_reference_rad": [
+            -0.21955175289092563,
+            0.0037855859565192737,
+            0.6891859767987113,
+            -0.06842098984977783,
+            -1.2374484257934062,
+            1.123001942549031e-06
+          ],
+          "stress_pa": 81093.60629421048,
+          "terminal_error_m": 0.00025744772411803225,
+          "trace_sha256": "c09374628c455aa255af0af173d2ccba60d7afbd79710d202d32b065bca05082"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.216108826801487,
+            -0.0030090405885912362,
+            0.6530523327201369,
+            -0.06336188115245293,
+            -1.0891642428102881,
+            1.1230019425444592e-06
+          ],
+          "knot": 4,
+          "min_gap_mm": 57.50680678,
+          "peak_requested_nm": 3.3273280553331217,
+          "phase": "second_index",
+          "reference_sha256": "2565de93acd174558ca6b227cc01c914357c2ad9080f73d9d2738481c0f71274",
+          "start_reference_rad": [
+            -0.21777863693842223,
+            0.002047986678949623,
+            0.6718034216997427,
+            -0.06607080308547111,
+            -1.1669816385315719,
+            1.123001942543608e-06
+          ],
+          "stress_pa": 82501.50919234124,
+          "terminal_error_m": 0.00030241873879641206,
+          "trace_sha256": "987edcff507a82f4ccc772b270b7827e27bbe0c8ccfedc898ab39420f0865739"
+        }
+      ],
+      "passed": true,
+      "six_second_rms_nm": [
+        0.004829540023449964,
+        3.2577915565417586,
+        1.3820096924055627,
+        0.01875392336513297,
+        0.3231376752398211,
+        9.777206006872766e-07
+      ],
+      "sweep_rad": -0.5235987755982988
+    },
+    "positive": {
+      "achieved_terminal_sha256": "ad2ec12cea8065213175ecea9e4d11fb86850d73824f294bd241cdc4a1cf61fc",
+      "commands": 192,
+      "max_sampled_arc_m": 0.0003109654882208586,
+      "movements": [
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "knot": 1,
+          "min_gap_mm": 55.83880686,
+          "peak_requested_nm": 3.2153994229464375,
+          "phase": "first_index",
+          "reference_sha256": "4295443dab9e2db842c3b4c1b684fa51a7312193fdac6aa59da94a7f7797d9a3",
+          "start_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "stress_pa": 78344.80186823828,
+          "terminal_error_m": 0.00010282993345704091,
+          "trace_sha256": "65ca466976e348139eeb21fb11f2c4e4feffead693b00ab311b088664a385b33"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "knot": 2,
+          "min_gap_mm": 55.69382473,
+          "peak_requested_nm": 3.21202528970844,
+          "phase": "first_index",
+          "reference_sha256": "2f2682bc9367a95ff1767237cc099cf1803c30e74918c551a61b93affacf23fb",
+          "start_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "stress_pa": 78082.77619681257,
+          "terminal_error_m": 0.00016911388320734207,
+          "trace_sha256": "4fc74d6c95484da86b4aa93bfc37e85166821691dfa04057de027238436c104e"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "knot": 3,
+          "min_gap_mm": 55.60605162,
+          "peak_requested_nm": 3.211640929604761,
+          "phase": "first_index",
+          "reference_sha256": "14bada90ada3282deadee031979f25cacee852ab7cdf9b29bb3985590abda9f2",
+          "start_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "stress_pa": 77978.48580715877,
+          "terminal_error_m": 0.00019239401590245823,
+          "trace_sha256": "16dda6f4d9da6d6eb4267ca43d6c766b036575c2dccffdcfdd66d9c2accee9ff"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22801051430974675,
+            -0.021210783933435375,
+            0.7200342396284063,
+            -0.077600794155754,
+            -1.5043437920842833,
+            1.1230019425505104e-06
+          ],
+          "knot": 4,
+          "min_gap_mm": 55.55787622,
+          "peak_requested_nm": 3.2139040212460612,
+          "phase": "first_index",
+          "reference_sha256": "713d7e14d4dbdfde03b885d3942e2e71767f7eccd37afbdf88cd5b38e3eb2fdf",
+          "start_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "stress_pa": 78026.4709295368,
+          "terminal_error_m": 0.00021463685838139725,
+          "trace_sha256": "c503f2554c9c1f361e4a301e39e3a1d411def3cfa66fbb0d249f312785863206"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 64,
+          "end_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "knot": null,
+          "min_gap_mm": 55.55787622,
+          "peak_requested_nm": 3.2121207356235018,
+          "phase": "return",
+          "reference_sha256": "96831166c56505899a450455b62a079fc41197666086659b6142fec2301233a8",
+          "start_reference_rad": [
+            -0.22801051430974675,
+            -0.021210783933435375,
+            0.7200342396284063,
+            -0.077600794155754,
+            -1.5043437920842833,
+            1.1230019425505104e-06
+          ],
+          "stress_pa": 78150.81102303788,
+          "terminal_error_m": 0.00018622149845139702,
+          "trace_sha256": "dfd60315fff580ed5ade3c6496597dc9b00f7d7aa579f60254d0e8ad8f93c78d"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "knot": 1,
+          "min_gap_mm": 55.8381583,
+          "peak_requested_nm": 3.2152843679667895,
+          "phase": "second_index",
+          "reference_sha256": "4295443dab9e2db842c3b4c1b684fa51a7312193fdac6aa59da94a7f7797d9a3",
+          "start_reference_rad": [
+            -0.22297005862616603,
+            0.0028437680992936505,
+            0.7119074395966106,
+            -0.07262854351907266,
+            -1.35777917090862,
+            1.123001942549821e-06
+          ],
+          "stress_pa": 78340.64004357412,
+          "terminal_error_m": 8.112482480817268e-05,
+          "trace_sha256": "670caadeaceca037fdde02ce5b7e81af10d57e2e88bcfe5d2bf04967e19dcfca"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "knot": 2,
+          "min_gap_mm": 55.69376088,
+          "peak_requested_nm": 3.2120105376533274,
+          "phase": "second_index",
+          "reference_sha256": "2f2682bc9367a95ff1767237cc099cf1803c30e74918c551a61b93affacf23fb",
+          "start_reference_rad": [
+            -0.2245553684075858,
+            -0.0006353100788040326,
+            0.7184885889415735,
+            -0.07434064010420345,
+            -1.4064864779522495,
+            1.1230019425515605e-06
+          ],
+          "stress_pa": 78082.2875538966,
+          "terminal_error_m": 0.00016628767722926807,
+          "trace_sha256": "b7bd39b25e36d06363c704a09d55c7d3598b6885dca9de93dea24eee66030233"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "knot": 3,
+          "min_gap_mm": 55.60604531,
+          "peak_requested_nm": 3.211639272855117,
+          "phase": "second_index",
+          "reference_sha256": "14bada90ada3282deadee031979f25cacee852ab7cdf9b29bb3985590abda9f2",
+          "start_reference_rad": [
+            -0.22594962258478474,
+            -0.005814884906023944,
+            0.721819188388164,
+            -0.07576712420393682,
+            -1.447446743628453,
+            1.1230019425501538e-06
+          ],
+          "stress_pa": 77978.43676966861,
+          "terminal_error_m": 0.00019206532486927335,
+          "trace_sha256": "af961853bb4cfc8040632a958f679931d2547d288611c515c0bf6ae2608a0be9"
+        },
+        {
+          "clipped_commands": 0,
+          "commands": 16,
+          "end_reference_rad": [
+            -0.22801051430974675,
+            -0.021210783933435375,
+            0.7200342396284063,
+            -0.077600794155754,
+            -1.5043437920842833,
+            1.1230019425505104e-06
+          ],
+          "knot": 4,
+          "min_gap_mm": 55.55787566,
+          "peak_requested_nm": 3.213903828258596,
+          "phase": "second_index",
+          "reference_sha256": "713d7e14d4dbdfde03b885d3942e2e71767f7eccd37afbdf88cd5b38e3eb2fdf",
+          "start_reference_rad": [
+            -0.22711628205171827,
+            -0.012699937367478422,
+            0.7222148282985094,
+            -0.07686490114523048,
+            -1.4801649580470417,
+            1.1230019425506124e-06
+          ],
+          "stress_pa": 78026.466292765,
+          "terminal_error_m": 0.0002146004668289876,
+          "trace_sha256": "c359eb0cf751c9c9bb96034c6c55d0129993f2f5ac0dfd3fc860fa107faec9b5"
+        }
+      ],
+      "passed": true,
+      "six_second_rms_nm": [
+        0.0031388901434949105,
+        3.1908164845218283,
+        1.3198171093777746,
+        0.02137648557724913,
+        0.2823713337428959,
+        4.571004496155439e-07
+      ],
+      "sweep_rad": 0.5235987755982988
+    }
+  },
+  "evaluation_group": "station-index-return-repeat/shared-release",
+  "limits": {
+    "displacement_limit_m": 5e-07,
+    "goal_limit_m": 0.001,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4.0
+  },
+  "nominal_spring": [
+    0.32,
+    0.5
+  ],
+  "payload_kg": 0.11,
+  "reused_negative_episode": "low_preload/0.002/0.304",
+  "schema": "daedalus.embodiment.annular-direction-pair.v1",
+  "scope": "One matched build, reading, and release with two different Cartesian sectors. Movements and repeated reference knots belong to the same evaluation group. Other builds, readings and installed hardware remain unassessed.",
+  "sensor_estimate_nm": "0.304",
+  "sensor_step_nm": ".002",
+  "shoulder_rms_cap_nm": 3.2834999999999996,
+  "sources": {
+    "annular-fine-low_preload-0.304.json": "85c7d5b9f33162b433fd6a3868ab4a59becf25056cdc4f180f4e8157b6d06a04",
+    "embodiment-annular-arc-replay-v1.json": "81afe0cd0d95bb988ab609763ee944aa599dc7c085882dbda29640bfdb3ba333",
+    "embodiment-annular-opposite-first-v1.json": "a426324649d1fde5cbb0253a4aedaf07eb94f373b2be3f4c0749f2af2a9eb707",
+    "embodiment-annular-opposite-index-v1.json": "462fcb133f9b08eeadc8e421548fccbff2c504664130a6a37669fdfe6fed0653",
+    "embodiment-annular-opposite-repeat-v1.json": "c29aa9b702466ec102763d82503d9c21c8b789afbd4babf0c859fb3f9ae3e8c9",
+    "embodiment-annular-opposite-return-v1.json": "62e52e6a425fc0710125a834e88e2412984d301f7a0642e26ea31d581d636df1",
+    "embodiment-annular-tare-dataset-v1.json": "6cabe4185e85ea41c9cb5bfc5400ab67742410702fda781d09de9d5d3d4d48fa",
+    "embodiment-annular-tare-transfer-v1.json": "13d8e5707a7089938416f43de89cd788f0ef5662287259711b081e87938e3793",
+    "embodiment-annular-task-transfer-v1.json": "977c7120711b7f14976567fa41a6e5c468492c4b80109c64a690533b5c109f11"
+  },
+  "split": "reused_simulation_evaluation_only",
+  "start_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca"
+}

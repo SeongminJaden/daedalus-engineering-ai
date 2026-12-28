@@ -3953,3 +3953,7 @@ passes with 0.186 mm endpoint error. The
 [repeat](docs/physical_ai/pai-5-codesign.md#opposite-sector-repeat)
 completes 192 simulated commands without a reset. Six-second shoulder RMS
 is 3.1908 N·m for the low-preload build at the 0.304 N·m reading.
+
+The [paired direction dataset](docs/physical_ai/dataset.md#matched-annular-directions)
+checks all 384 simulated commands. The negative sweep retains its original
+evaluation group so the same episode cannot count as an independent test.

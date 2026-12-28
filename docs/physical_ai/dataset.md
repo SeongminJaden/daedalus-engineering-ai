@@ -3944,3 +3944,21 @@ group together for retrospective evaluation because the pairs reuse trajectories
 python -m projects.manipulator.embodiment_annular_tare_dataset > /tmp/tare-pairs.json
 cmp /tmp/tare-pairs.json docs/physical_ai/embodiment-annular-tare-dataset-v1.json
 ```
+
+## Matched annular directions
+
+The [direction pair](embodiment-annular-direction-pair-v1.json) groups
+two 192-command simulations by design, payload, release state, spring
+factors and the 0.304 N·m calibration. Each movement records the reference
+and achieved trace hashes. Across directions, the outbound and repeat
+start at the same station reference and the returns share an endpoint.
+None of the nine aligned reference sequences match in full. Within each
+direction the repeat reuses all four outbound reference sequences.
+
+Keep the two episodes and the original negative-sweep calibration record
+in one evaluation split. The negative episode already appears in the
+sensor dataset. Reuse does not increase the number of independent trials.
+
+```sh
+python -m projects.manipulator.embodiment_annular_direction_pair
+```

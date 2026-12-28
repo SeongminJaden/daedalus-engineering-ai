@@ -3193,3 +3193,12 @@ the columns from the [archived counterexample](web-report-index.md#a-four-probe-
 before reading the supplied file. The uncompressed workcell clears all
 108 site-radius combinations. The schematic follows the row and column
 identifiers and omits distances between sites.
+
+## Transfer control for rim sampling
+
+Run `python -m scripts.workcell_rim_budget` to freeze a WEB-derived
+allocation before inspecting a new workcell return. Keep a uniform
+512-ray comparison and check continuous phase coverage anew on each
+returned surface before accepting reduced counts. A missing site or a
+changed axis invalidates the label-only uncertainty model. No desktop
+measurement enters the [reference allocation](workcell-web-400-rim-budget.json).
