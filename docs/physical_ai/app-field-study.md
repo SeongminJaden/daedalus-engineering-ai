@@ -3000,3 +3000,5 @@ The [single-camera field of view](workcell-tag-turn.md#single-camera-field-of-vi
 [Offline orientation control](workcell-tag-turn.md#directed-marker-orientation) retains all IDs under a synthetic STEP substitution while three intermediate orientations differ by approximately 15°. No APP run was involved.
 
 For a future APP export, retain both the center and [off-axis target](workcell-tag-turn.md#material-point-registration) in the paired comparison. The synthetic animation control quantifies their different sensitivity to rotation.
+
+Use the [synthetic exposure control](workcell-tag-turn.md#exposure-duration) to separate shutter effects from APP export differences. The stationary and 1/120 s references are available offline.

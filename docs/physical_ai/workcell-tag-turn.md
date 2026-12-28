@@ -334,3 +334,25 @@ synthetic hold and a calibrated plane. Depth, robot execution and service
 processing remain unmeasured.
 
 Reproduce with `python -m scripts.tag_turn_registration` using OpenCV 4.11.0.
+
+## Exposure duration
+
+The [source exposure control](tag-exposure-v1.json) integrates grayscale
+samples over a centered shutter window. The camera and guard remain fixed.
+At each of three moving midpoints, the plate turns at 120°/s. The stationary
+midpoint provides a zero-motion control. Every image returns ID 17.
+
+| Exposure | Angular travel | Largest absolute angle error at 81 samples |
+| --- | ---: | ---: |
+| 1/120 s | 1° | 0.292° |
+| 1/30 s | 4° | 0.988° |
+| 1/15 s | 8° | 3.013° |
+| 1/8 s | 15° | 4.760° |
+
+The 27- and 81-sample estimates agree for the two shortest exposures.
+At 1/15 s they differ by up to 4.47°, including a change of sign.
+Long-exposure results remain sensitive to temporal sampling. Retain
+the instantaneous reference and 1/120 s control for future comparisons.
+This synthetic model excludes rolling shutter, noise and camera response.
+
+Reproduce with `python -m scripts.tag_turn_exposure` using OpenCV 4.11.0.

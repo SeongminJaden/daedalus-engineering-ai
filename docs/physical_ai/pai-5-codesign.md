@@ -2752,3 +2752,24 @@ the coarsest that passes both segments for every modeled bias. This
 result excludes drift, other builds, later segments and sensor hardware.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_resolution`.
+
+## Four-segment index after tare
+
+The [route replay](embodiment-annular-tare-route-v1.json) continues both
+reachable readings at 0.005 N·m resolution. Each trajectory resumes from
+its own achieved position, velocity and reference after segment two.
+Both complete 64 ticks and pass the structural, actuator and sampled
+path checks.
+
+| Estimated preload (N·m) | Maximum sampled arc error (mm) | Final tool error (mm) | Shoulder RMS (N·m) |
+| ---: | ---: | ---: | ---: |
+| 0.335 | 0.458 | 0.361 | 3.225 |
+| 0.340 | 0.184 | 0.087 | 3.222 |
+
+The smaller estimate leaves 0.042 mm of sampled path margin against
+the 0.500 mm limit. Shoulder RMS stays below 3.2835 N·m over the
+two-second index. The result covers one simulated build with constant
+bias shared by both readings. Return motion, repeated duty, between-tick
+deviation and hardware remain unverified.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_route`.

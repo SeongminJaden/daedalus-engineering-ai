@@ -1,0 +1,450 @@
+{
+  "schema": "daedalus.tag_exposure.v1",
+  "opencv": "4.11.0",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "vfov_deg": 60,
+  "offset_m": 0.5411616449757595,
+  "frames": [
+    {
+      "time_s": 0.125,
+      "exposure_s": 0,
+      "samples": 1,
+      "ids": [
+        17
+      ],
+      "sweep_deg": 0.0,
+      "error_deg": 0.0
+    },
+    {
+      "time_s": 0.125,
+      "exposure_s": 0.008333333333333333,
+      "samples": 1,
+      "ids": [
+        17
+      ],
+      "sweep_deg": 0.0,
+      "error_deg": 0.0
+    },
+    {
+      "time_s": 0.125,
+      "exposure_s": 0.03333333333333333,
+      "samples": 1,
+      "ids": [
+        17
+      ],
+      "sweep_deg": 0.0,
+      "error_deg": 0.0
+    },
+    {
+      "time_s": 0.125,
+      "exposure_s": 0.06666666666666667,
+      "samples": 1,
+      "ids": [
+        17
+      ],
+      "sweep_deg": 0.0,
+      "error_deg": 0.0
+    },
+    {
+      "time_s": 0.125,
+      "exposure_s": 0.125,
+      "samples": 1,
+      "ids": [
+        17
+      ],
+      "sweep_deg": 0.0,
+      "error_deg": 0.0
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0,
+      "samples": 1,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -0.0,
+      "error_deg": 0.11373341168183515
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.008333333333333333,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -1.000000008003721,
+      "error_deg": 0.11373341168183515
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.008333333333333333,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -1.000000008003721,
+      "error_deg": 0.11373341168183515
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.008333333333333333,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -1.000000008003721,
+      "error_deg": 0.11373341168183515
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.03333333333333333,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -4.000000032014884,
+      "error_deg": 0.5406066187741203
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.03333333333333333,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -4.000000032014884,
+      "error_deg": 0.9637576350094719
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.03333333333333333,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -4.000000032014884,
+      "error_deg": 0.9637576350094719
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.06666666666666667,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -8.000000064029768,
+      "error_deg": 0.43972504223603437
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.06666666666666667,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -8.000000064029768,
+      "error_deg": -2.543256639587696
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.06666666666666667,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -8.000000064029768,
+      "error_deg": 1.4641448267819328
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.125,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -15.000000120055816,
+      "error_deg": 1.2184039362790031
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.125,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -15.000000120055816,
+      "error_deg": 4.045937658202831
+    },
+    {
+      "time_s": 0.375,
+      "exposure_s": 0.125,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -15.000000120055816,
+      "error_deg": 4.760226369750683
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0,
+      "samples": 1,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -0.0,
+      "error_deg": 5.653478751810326e-07
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.008333333333333333,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -1.0000000216824163,
+      "error_deg": 5.653478751810326e-07
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.008333333333333333,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -1.0000000216824163,
+      "error_deg": 5.653478751810326e-07
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.008333333333333333,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -1.0000000216824163,
+      "error_deg": 5.653478751810326e-07
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.03333333333333333,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -4.000000086729665,
+      "error_deg": -0.9877580711267342
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.03333333333333333,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -4.000000086729665,
+      "error_deg": -0.9877580711267342
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.03333333333333333,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -4.000000086729665,
+      "error_deg": -0.9877580711267342
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.06666666666666667,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -8.00000017345933,
+      "error_deg": 1.023033707437719
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.06666666666666667,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -8.00000017345933,
+      "error_deg": -2.7263101646325936
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.06666666666666667,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -8.00000017345933,
+      "error_deg": -3.012782485189234
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.125,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -15.000000325236243,
+      "error_deg": -5.559943587484156
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.125,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -15.000000325236243,
+      "error_deg": -3.641181380452906
+    },
+    {
+      "time_s": 0.625,
+      "exposure_s": 0.125,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -15.000000325236243,
+      "error_deg": -4.635459334554469
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0,
+      "samples": 1,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -0.0,
+      "error_deg": -0.29169419582115097
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.008333333333333333,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -0.9999999703138618,
+      "error_deg": -0.29169419582115097
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.008333333333333333,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -0.9999999703138618,
+      "error_deg": -0.29169419582115097
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.008333333333333333,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -0.9999999703138618,
+      "error_deg": -0.29169419582115097
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.03333333333333333,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -3.999999881255447,
+      "error_deg": -0.5406031924031822
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.03333333333333333,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -3.999999881255447,
+      "error_deg": -0.7932353335164635
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.03333333333333333,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -3.999999881255447,
+      "error_deg": -0.7932353335164635
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.06666666666666667,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -7.999999762510894,
+      "error_deg": -0.46553757961021347
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.06666666666666667,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -7.999999762510894,
+      "error_deg": 2.543259112284318
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.06666666666666667,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -7.999999762510894,
+      "error_deg": -1.924415143086776
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.125,
+      "samples": 9,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -14.999999554707927,
+      "error_deg": -1.405158551289901
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.125,
+      "samples": 27,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -14.999999554707927,
+      "error_deg": -3.899421246602401
+    },
+    {
+      "time_s": 0.875,
+      "exposure_s": 0.125,
+      "samples": 81,
+      "ids": [
+        17
+      ],
+      "sweep_deg": -14.999999554707927,
+      "error_deg": -4.599441083028182
+    }
+  ],
+  "scope": "Source only. Uniform temporal samples of a guarded planar tag in grayscale. Angles measured against the exposure midpoint. No noise or rolling shutter."
+}

@@ -24930,3 +24930,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Finite sensor resolution](pai-5-codesign.md#finite-tare-resolution) reduced the worst two-segment arc error to 0.363 mm at 0.005 N·m per count. Next carry both reachable estimates through the remaining two segments and check full-index duty.
 - [Target registration](workcell-tag-turn.md#material-point-registration) measured 7.699–7.894 mm off-axis error in the three synthetic held midpoints. All 62 focused tests passed. Both archives and the earlier angle report reproduced byte-identically. Site generation verified.
 - WEB still showed 19 reports and no reply to the pricing question. APP approval remains unverified. No job, upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Full index and shutter sensitivity
+
+- [Four-segment continuation](pai-5-codesign.md#four-segment-index-after-tare) passed for both finite estimates. The smaller preload estimate leaves 0.042 mm sampled path margin. Next evaluate the return from each achieved terminal state before assessing repeated duty.
+- [Exposure control](workcell-tag-turn.md#exposure-duration) retained ID 17 throughout, with angular estimates sensitive to temporal sampling at longer exposures. Both reports reproduced byte-identically, 36 focused tests passed and the site matched its sources.
+- WEB showed 19 reports and no response on preflight pricing. APP host approval remains unverified. No service experiment, upload, debit or cloud action occurred.

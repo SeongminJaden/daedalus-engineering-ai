@@ -2728,3 +2728,5 @@ The [single-camera field of view](workcell-tag-turn.md#single-camera-field-of-vi
 [Guarded orientation control](workcell-tag-turn.md#directed-marker-orientation) shows why future WEB outputs should be compared between keyframes even when every marker ID matches.
 
 [Material point registration](workcell-tag-turn.md#material-point-registration) adds a local comparison for future WEB returns. Center error stays below 0.11 mm while the held animation misses the off-axis target by over 7 mm at three midpoints.
+
+The [source exposure control](workcell-tag-turn.md#exposure-duration) identifies a potential confound in moving-frame comparisons. Record shutter duration before attributing marker angle error to WEB processing.

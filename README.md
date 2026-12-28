@@ -3941,3 +3941,7 @@ isolates sensitivity to calibration on the first two segments.
 With [independently rounded sensor readings](docs/physical_ai/pai-5-codesign.md#finite-tare-resolution),
 a 0.005 N·m step kept peak sampled error below 0.364 mm across the
 modeled stationary bias range for this build and two-segment motion.
+
+[Extending both readings to four segments](docs/physical_ai/pai-5-codesign.md#four-segment-index-after-tare)
+leaves 0.042 mm of sampled path margin in the worse case. Both simulated
+runs meet the shoulder RMS limit over the two-second index.
