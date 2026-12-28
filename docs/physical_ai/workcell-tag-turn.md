@@ -271,3 +271,24 @@ comparison. The calculation does not assess lens distortion, rendered
 contrast, actual tag decoding or a service output.
 
 Reproduce with `.venv/bin/python -m scripts.tag_turn_lens`.
+
+## Projected AprilTag recognition
+
+The [OpenCV 4.11.0 comparison](tag-decode-v1.json) projects the source
+texture and an opaque 70 mm guard against a uniform gray background.
+An AprilTag 36h11 detector returns ID 17 exactly once in all 27 unguarded
+frames. With the guard present, recognition depends on the camera.
+
+| Vertical field | X offset | Guarded frames returning ID 17 |
+| --- | ---: | ---: |
+| 50° | 0 mm | 0 of 9 |
+| 50° | 400 mm | 4 of 9 |
+| 60° | 541.16 mm | 9 of 9 |
+
+All 36 payload centers were visible in the 400 mm view, yet five detections
+failed. The wider view was selected from source geometry before scoring.
+These are synthetic nearest-sample frames without scene shading, sensor
+noise or lens distortion. No optimizer output or physical camera was used.
+
+Run `python -m scripts.tag_turn_decode` in the project environment with
+`opencv-python-headless==4.11.0.86` available.

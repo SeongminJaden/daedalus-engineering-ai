@@ -24912,3 +24912,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Tare calibration](pai-5-codesign.md#zero-load-tare) recovered the prior tracking failure under stationary bias. An independent integer sweep over 40,001 bias values per build confirmed the reachable counts. Next propagate the worst endpoint case through the remaining indexing segments without resetting.
 - A [single camera](workcell-tag-turn.md#single-camera-field-of-view) at 60° vertical field and 541.16 mm offset covers all 900 synthetic marker samples. 29 focused tests passed.
 - WEB listed 19 reports and no reply on #3. APP host approval remains unverified. No service test, upload, charge or cloud action occurred.
+
+## 2026-12-28 KST — Calibrated path failure and guarded recognition
+
+- [Calibrated indexing](pai-5-codesign.md#continuation-after-tare) stopped after segment two. An independent 100,001-point arc comparison confirmed the 0.597 mm maximum at tick 25. Next isolate preload quantization from stiffness mismatch using matched controls.
+- [OpenCV recognition](workcell-tag-turn.md#projected-apriltag-recognition) recovered all nine guarded views at 60° despite five failures at the earlier 400 mm placement. Both reports reproduced byte-identically. 29 focused tests passed.
+- WEB listed 19 reports with no reply on #3. APP approval remains unverified. No upload, service run, debit or cloud action occurred.

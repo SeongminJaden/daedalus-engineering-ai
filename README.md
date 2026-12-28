@@ -3927,3 +3927,8 @@ above the 1 mm requirement.
 keeps the largest first-segment error below 0.365 mm on the two simulated
 builds when the same sensor offset affects both readings. Drift between
 readings remains untested.
+
+[Continuing the calibrated motion](docs/physical_ai/pai-5-codesign.md#continuation-after-tare)
+reveals a path error on the second segment. The endpoint meets its 1 mm
+limit, but sampled deviation from the arc reaches 0.597 mm against a
+0.500 mm requirement. The two remaining segments were withheld.

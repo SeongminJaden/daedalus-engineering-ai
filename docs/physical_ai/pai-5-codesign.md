@@ -2676,3 +2676,25 @@ stationary bias and no additional sensor noise. It does not establish
 full-sequence accuracy or hardware performance.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_spring_tare`.
+
+## Continuation after tare
+
+The [continuation experiment](embodiment-annular-tare-index-v1.json) selects
+the largest first-segment endpoint error from the four tare cases. The
+145.462 mm arm uses 105% nominal preload and 95% nominal stiffness.
+The controller receives 33 counts (0.33 N·m) and retains nominal stiffness.
+The second segment starts from the achieved joint positions, velocities
+and references of the archived first segment.
+
+| Segment | Endpoint error | Largest sampled arc error | Decision |
+| --- | ---: | ---: | --- |
+| 1 | 0.364 mm | 0.369 mm | Continue |
+| 2 | 0.515 mm | 0.597 mm | Stop |
+
+Segment two passed all nine movement checks, including its 1 mm endpoint
+limit. The separate 0.500 mm arc limit was exceeded at ticks 23 through 32.
+The largest deviation occurred at tick 25 (0.78125 s). Shoulder RMS was
+3.204 N·m over the observed second of motion. Segments three and four
+were withheld, so the complete index endpoint and duty remain unknown.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_index`.
