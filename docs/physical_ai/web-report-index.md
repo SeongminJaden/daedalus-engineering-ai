@@ -8,10 +8,21 @@ The [hex-head pose audit](web-fastener-pose-v1.json) is a local camera geometry
 control. A 60° rotation preserves the sampled head silhouette. It does not
 establish a WEB defect or detector performance.
 
-The [execution log](execution_log.md) records the manual submissions and subsequent observations. On 24 December the authenticated issue list contained 19 reports. The draft restoration, 3DGS Editor, preflight and encoder-slot reports remain New. Earlier reports retain their listed resolutions and follow-up criteria. On 22 December GRENETA confirmed fixes and reruns for #346, #356, #388, #390 and #396. This table groups observations by reported mechanism. Automatic attachments, local controls and additional measurements do not count as submissions.
+The [execution log](execution_log.md) distinguishes manual reports from
+automatic attachments and local controls. On 28 December 2026 the issue
+list showed 24 reports, 17 Resolved and seven New. The five entries at
+the top of the table, the preflight question and the encoder-slot report
+were New. [Draft restoration and the 3DGS Editor](#december-28-resolution-checks)
+were marked Resolved. Only draft restoration worked in the follow-up check.
+Report status alone does not establish an independent reproduction of a fix.
 
 | Job | Reported observation | Follow-up criterion |
 |---|---|---|
+| [348 geometry](#web-348-draco-point-counts) | Camera and lens indices exceed declared attribute counts | Check decoded lengths against the current export and [position bounds](#web-400-position-bounds-after-draco-decoding) |
+| [615 summary](#encoder-vertex-count-in-the-summary-and-qa-table) | WEB and PDF show −1 vertex while QA shows 20,254 | Reconcile both summaries with decoded geometry |
+| [409](#web-409-report-size-provenance) | Delivered size is blank and QA differs from the downloaded byte count | Identify the file measured at each stage |
+| [Platform labels](#historical-platform-labels) | Historical WEB reports appear under App | Confirm attribution with the organizer |
+| [Converter](#converter-loses-the-input-after-a-preview-error) | A preview failure clears the selected model before Run | Recover the selected GLB without a second import |
 | [Draft restoration](execution_log.md#2026-12-24--cad-stock-audit-of-achieved-servo-knots) | Continue in Optimizer opened an empty import step for draft #771 | Restore the source and operation settings before offering review |
 | [3DGS Editor](web-3dgs-editor.md) | Authenticated WEB editor route shows “Something went wrong.” before a file is selected; one retry reproduces it | Open the editor to its import screen before selecting an input |
 | [Preflight](pai-2-compression.md#shared-workcell-preflight) | Live preflight still omits the credit amount while stating that charges begin when the job starts | Verify a visible quote or an explicit quote-only action before starting |
@@ -33,6 +44,15 @@ The [execution log](execution_log.md) records the manual submissions and subsequ
 | [400](workcell-web-400-jaw-center.json) | Cylindrical parts lose a common grasp center | Compare the center across jaw orientations |
 
 ## Triage
+
+For [346](helical-sleeve-web-346.json), GRENETA reported that the rerun
+eliminated overlap after a rounding fix. The returned file in this archive
+predates the fix. If the rerun becomes available, record the build and
+file hash and run `python -m scripts.evaluate_beta_helical_sleeve FILE.glb`
+at all 64 stations first. The old output misses 768 rays at the last
+station. Only the shared 63 stations support a comparison of +5.707 µm
+in the source and −28.430 µm in the old output. Use `--first-stations 63`
+for that comparison only. A positive subset cannot establish full coverage.
 
 Prioritize a response or relevant build change before rerunning a reported mechanism. The [guide measurements](separator-report.md) extend the cable evidence. The [normal comparison](pai-2-compression.md#geometric-and-interpolated-normals) extends the existing bushing report. Both use archived data. Neither constitutes a new submission.
 

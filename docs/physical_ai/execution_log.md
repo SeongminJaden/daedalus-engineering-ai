@@ -25147,3 +25147,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Archived WEB 400 bounds](web-report-index.md#web-400-position-bounds-after-draco-decoding) exclude a section intersecting 12 roller faces. A separate decode confirmed the 40.174 µm minimum-X discrepancy. All 147 source primitives passed.
 - Hold for the related WEB 348 accessor response. No duplicate submission or new service run.
+
+## 2026-12-28 KST — Report reconciliation
+
+- The [evidence index](web-report-index.md) now covers all 24 manual reports. Seven remained New. No new organizer response or charged run.
+- The archived WEB 346 file reproduced the original 64-station coverage failure and 63-station minimum exactly. The organizer reported a successful rerun. No corrected file was visible in the reply for independent measurement.
