@@ -25102,3 +25102,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [WEB 386](web-report-index.md#web-386-cavity-occupancy-and-qa-stage) retained two enclosed shells. Fixed-frame cavity occupancy changed by 97.049 mm³. Independent volume calculations agreed with one another but differed from the detailed historical QA display. Six focused tests passed.
 - Hold the comparison for QA stage clarification. No new service job, upload, report or charge. Pricing and preview issues remain New. APP access remains unverified.
+
+## 2026-12-28 KST — Historical open-surface follow-up
+
+- The [original WEB 388 report](web-report-index.md#historical-open-surface-report-and-perimeter) still carries the historical volume reading described by GRENETA. Both meshes have one open perimeter. All 512 edges matched and the continuous perimeter displacement was bounded above by 38.17 µm. Four tests passed.
+- No duplicate issue or rerun. Pricing, preview and platform inquiries remain pending. No APP session or spending. Check for a usable non-rendering workflow next.

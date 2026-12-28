@@ -1,0 +1,19 @@
+{
+  "display": {
+    "job": 388,
+    "source_sha256": "7cb0ba7098002dc6d8d0d5052795f3ecffa2657644a2e3625927768e78b31c3f",
+    "returned_sha256": "8c8bf997beadc80e613a09b21e4388d77edfc836c500340f3a2db4b6934d5cd6",
+    "volume_change_percent": -145454.31,
+    "volume_unavailable_reason": "no closed source piece",
+    "surface_p95_percent": 0.0088,
+    "area_change_percent": 0.012
+  },
+  "reviewed": "2026-12-28",
+  "historical_status": "review_required",
+  "perimeter": {
+    "matched_edges": 512,
+    "lower_mm": 0.027481719192958443,
+    "upper_mm": 0.038161024228423636
+  },
+  "scope": "Fixed-frame symmetric boundary Hausdorff bounds. Historical QA transcription. No current service rerun or material-volume inference."
+}

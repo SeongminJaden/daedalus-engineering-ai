@@ -2969,3 +2969,24 @@ With the archived pair under `artifacts/beta/hollow-block-001`, run
 `python -m scripts.check_386_report` and
 `python -m scripts.web_hollow_void_overlap`. The reported QA values are
 manual observations. Neither command contacts the service.
+
+## Historical open-surface report and perimeter
+
+On December 28 the December 11 report for WEB 388 still displayed
+−145454.31% volume change. The detailed QA row also indicated that the
+source had no closed piece. GRENETA's reply explicitly allows older
+reports to retain this reading. No current-build test or new issue follows.
+
+The [perimeter check](web-388-boundary.json) verifies one-to-one
+correspondence of all 512 boundary edges after welding. An independent
+exact-position check found one boundary loop and Euler characteristic
+one in each file. Neither surface encloses a volume. The symmetric
+boundary Hausdorff distance is between 27.48 and 38.17 µm in the original
+frame. Distances from sampled points to the opposite segments give
+the lower bound. Pairing entire edges by linear interpolation limits
+separation to the largest matched endpoint displacement. This upper
+bound covers the complete perimeter and excludes the sheet interior.
+
+Run `python -m scripts.web_388_boundary` with the archived WEB pair.
+The [public controls](../../tests/test_web_388_boundary.py) check a
+known translation, reversed edges, a connectivity change and a tie.
