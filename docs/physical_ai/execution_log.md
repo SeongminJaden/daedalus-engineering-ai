@@ -24810,3 +24810,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Fifteen focused tests pass. The decision receipt replays byte-identically. The tasks remain independently initialized simulations.
 - [WEB draft #1017](web-report-index.md#saved-tag-turn-draft-restoration--28-december-2026) restored the tag-turn GLB preflight. No numeric quote was displayed. No run, upload or debit occurred. The issue list remains at 19 reports with no new reply on #3–#5.
 - Official guides and the APP download page were reviewed. Host approval remains unverified; no cloud action occurred. Organizer mail search returned no new match.
+
+## 2026-12-28 KST — Paired episode export and tag interpolation
+
+- The [dataset](dataset.md#indexing-and-arbor-evaluation-group) retains six simulated episodes and four decisions in one evaluation group. Independent export matched byte for byte.
+- The [local control](workcell-tag-turn.md#between-key-interpolation-control) measures 10.066 px error at three moving midpoints despite matching all five tag keys. Compare these midpoints when a service return becomes available.
+- Eight focused tests passed. Both guides were reviewed. WEB still lists 27 jobs and 19 reports. Issue #3 has no reply and draft #1017 remains unstarted. APP host approval remains unverified. No upload, cloud action or debit occurred.

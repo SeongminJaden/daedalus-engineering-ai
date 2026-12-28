@@ -3903,3 +3903,23 @@ held-out episodes.
 The [arc replay](annular-arc-replay.md) extends the same station group with
 four state-carried segments per design. Keep baseline and segmented traces
 in that group. These are simulation samples, not independent demonstrations.
+
+## Indexing and arbor evaluation group
+
+The [paired export](embodiment-annular-arbor-dataset-v1.json) contains six
+simulated episodes across two arms. Each arm contributes an arbor movement
+and two indexing references. Both indexing references share approach and
+hold traces. Twelve task traces and four setup traces are stored once by
+content hash. Four decision scenarios reuse those episodes, including a
+scenario with no feasible option.
+
+The [reader](../../projects/manipulator/embodiment_annular_arbor_dataset.py)
+reconstructs the evaluation group against pinned sources. It rejects
+modified traces, identities, decisions and training use. The cohort supplies
+one retrospective comparison. It provides no independent generalization
+estimate or hardware measurements.
+
+```sh
+.venv/bin/python -m projects.manipulator.embodiment_annular_arbor_dataset > /tmp/paired.json
+cmp /tmp/paired.json docs/physical_ai/embodiment-annular-arbor-dataset-v1.json
+```

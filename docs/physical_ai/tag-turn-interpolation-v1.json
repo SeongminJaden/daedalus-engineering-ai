@@ -1,0 +1,25 @@
+{
+  "schema": "daedalus.tag_turn_interpolation.v1",
+  "candidate_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "midpoint_s": [
+    0.125,
+    0.375,
+    0.625,
+    0.875
+  ],
+  "projected_radius_px": 38.558219769388565,
+  "step_error_px": [
+    0.0,
+    10.065715290666944,
+    10.06571542756543,
+    10.065714913460862
+  ],
+  "key_error_px": [
+    0.0,
+    0.0,
+    1.871840127752705e-15,
+    3.808166961504661e-15,
+    7.824647575465143e-16
+  ],
+  "scope": "Synthetic STEP versus source LINEAR. No occlusion, detector or service measurement."
+}

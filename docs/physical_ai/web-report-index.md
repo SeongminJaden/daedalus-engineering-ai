@@ -2683,3 +2683,7 @@ and does not resolve the broader draft issue #1. The page says GLB retains
 animation; output size, reduction and runtime showed no numeric estimates.
 The run control still says credits are charged when the job starts.
 No run was started and the displayed balance was unchanged.
+
+[Tag interpolation control](workcell-tag-turn.md#between-key-interpolation-control)
+shows that comparing only the five key poses misses a 10.066 px synthetic
+midpoint error. Draft #1017 remains unstarted.

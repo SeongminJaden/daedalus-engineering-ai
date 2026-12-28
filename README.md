@@ -3846,3 +3846,7 @@ torque or stress limits can leave no qualifying option.
 joins indexing and label-arbor simulations by robot identity. A tighter
 arbor endpoint requirement switches the selected forearm from 125.462 mm
 to 145.462 mm. A further 3.50 N·m torque cap leaves no qualifying option.
+
+The [indexing and arbor dataset](docs/physical_ai/dataset.md#indexing-and-arbor-evaluation-group)
+groups six simulated episodes and four design decisions into one
+retrospective evaluation cohort. Shared setup traces are stored once.

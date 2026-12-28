@@ -2288,3 +2288,7 @@ to pass indexing and arbor positioning. With a sampled arc cap and a
 0.35 mm arbor endpoint cap it selects the original arm. A further
 3.50 N·m torque cap leaves no passing option. The tasks have separate
 initial states and policy references.
+
+The [paired dataset](dataset.md#indexing-and-arbor-evaluation-group)
+links four decisions to six episodes and verifies their task, policy,
+design and trace identities against the source archives.

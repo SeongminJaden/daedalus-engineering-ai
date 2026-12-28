@@ -21,3 +21,18 @@ cmp /tmp/tag-turn.json docs/physical_ai/workcell-tag-turn-v1.json
 The output command refuses to overwrite an existing file. Check the live
 job list, quote and balance before any optimization. Exact historical hashes
 are checked locally; live novelty and a service result remain unverified.
+
+## Between-key interpolation control
+
+The [local control](tag-turn-interpolation-v1.json) replaces the source
+quaternion interpolation with a hold until each next key. All five key
+poses agree within numerical precision. At 0.375, 0.625 and 0.875 seconds
+the projected landmark differs by 10.066 pixels. The stationary midpoint
+at 0.125 seconds remains unchanged. Use these times in a future comparison
+of an authorized return against the same overhead camera. The calculation
+assumes a front-facing plane and ignores occlusion. No service output or
+detector was evaluated.
+
+```sh
+.venv/bin/python -m scripts.screen_tag_turn_interpolation
+```

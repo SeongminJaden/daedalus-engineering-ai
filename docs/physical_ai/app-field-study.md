@@ -2955,3 +2955,7 @@ The card and ideal table differ. Use the explicit minimum for eligibility
 screening and confirm the intended ideal and cloud-host policy with the
 organizer before sizing an ideal deployment. Existing cloud estimates remain
 illustrative and do not establish eligibility or authorize provisioning.
+
+[Between-key tag control](workcell-tag-turn.md#between-key-interpolation-control)
+defines four local midpoint checks for a future animated GLB comparison.
+APP animation support and an eligible host remain unverified.
