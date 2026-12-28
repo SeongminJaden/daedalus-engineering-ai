@@ -25080,3 +25080,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Cross-checked the [platform labels](web-report-index.md#historical-platform-labels) against submission records and completed WEB jobs. One SaaS / Other report was received as New. Await organizer review.
 - Independently checked WEB 613 volume moments. Four regression tests passed. No separate defect claim or repeat job. Next review archived packaging evidence.
 - Converter and pricing reports remain New. No optimizer, conversion or APP run. No charges.
+
+## 2026-12-28 KST — Label classification and pallet access
+
+- [WEB 392](web-report-index.md#classification-after-baking-vertex-colours) preserves four class identities under nearest-palette decoding. No further report warranted.
+- [Pallet control](web-industrial-campaign.md#pallet-access-and-film-contrast) passed local fork and transparency controls. Four tests passed across both studies. No upload or service execution.
+- Platform, preview and pricing reports remain New. APP access remains unverified. Next review archived mirror evidence before preparing additional inputs.

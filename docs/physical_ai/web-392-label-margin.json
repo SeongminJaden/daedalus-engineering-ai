@@ -1,0 +1,129 @@
+{
+  "job": 392,
+  "materials": [
+    {
+      "image": 0,
+      "material_index": 0,
+      "minimum_linear_rgb_linf_margin": 0.4995447095246767,
+      "nearest_rival": 2,
+      "pad": 0,
+      "texels": 65536,
+      "unique_rgb": [
+        [
+          255,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "image": 1,
+      "material_index": 1,
+      "minimum_linear_rgb_linf_margin": 0.4995447095246767,
+      "nearest_rival": 2,
+      "pad": 0,
+      "texels": 10780,
+      "unique_rgb": [
+        [
+          255,
+          1,
+          3
+        ]
+      ]
+    },
+    {
+      "image": 2,
+      "material_index": 2,
+      "minimum_linear_rgb_linf_margin": 0.49555104855691495,
+      "nearest_rival": 0,
+      "pad": 1,
+      "texels": 59648,
+      "unique_rgb": [
+        [
+          0,
+          254,
+          0
+        ]
+      ]
+    },
+    {
+      "image": 3,
+      "material_index": 3,
+      "minimum_linear_rgb_linf_margin": 0.49555104855691495,
+      "nearest_rival": 0,
+      "pad": 1,
+      "texels": 3808,
+      "unique_rgb": [
+        [
+          0,
+          254,
+          0
+        ]
+      ]
+    },
+    {
+      "image": 4,
+      "material_index": 4,
+      "minimum_linear_rgb_linf_margin": 0.49555104855691495,
+      "nearest_rival": 0,
+      "pad": 2,
+      "texels": 64000,
+      "unique_rgb": [
+        [
+          0,
+          0,
+          254
+        ]
+      ]
+    },
+    {
+      "image": 5,
+      "material_index": 5,
+      "minimum_linear_rgb_linf_margin": 0.49555104855691495,
+      "nearest_rival": 0,
+      "pad": 2,
+      "texels": 3808,
+      "unique_rgb": [
+        [
+          0,
+          0,
+          254
+        ]
+      ]
+    },
+    {
+      "image": 6,
+      "material_index": 6,
+      "minimum_linear_rgb_linf_margin": 0.4998988243388171,
+      "nearest_rival": 2,
+      "pad": 3,
+      "texels": 63488,
+      "unique_rgb": [
+        [
+          255,
+          255,
+          1
+        ]
+      ]
+    }
+  ],
+  "returned_sha256": "785256a6f824b5becac3a7528620332de9dc9b34b0e82721f2391e548d069a18",
+  "scope": "Source vertex palette in linear RGB; embedded JPEG base colours decoded from sRGB. Every image texel is checked. Spatially constant images retain their colours under normalized within-image filtering. Margin is for unrestricted linear RGB perturbations in a nearest-palette decoder; lighting, pixel mixing between pads, human reading and text are untested.",
+  "source_sha256": "751ae81741918fbb0b6d9f40206c800a8dd2f41f80415bea01cb3f0a48549a54",
+  "texels": 271068,
+  "worst": {
+    "image": 2,
+    "material_index": 2,
+    "minimum_linear_rgb_linf_margin": 0.49555104855691495,
+    "nearest_rival": 0,
+    "pad": 1,
+    "texels": 59648,
+    "unique_rgb": [
+      [
+        0,
+        254,
+        0
+      ]
+    ]
+  }
+}

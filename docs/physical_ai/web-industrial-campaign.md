@@ -22,9 +22,10 @@ third-party or customer data on the strength of a local file path.
 2. Follow the Converter recovery report. Previews failed on local and
    library files. Do not keep trying more models on the same broken path.
    Resume after a relevant change or a verified working graphics context.
-3. Close the archived chain review. The independent volume check found
-   no new defect. Next examine packaging label readability on archived
-   returns, first checking previous findings and supported texture channels.
+3. The WEB 392 archive supports colour classification only. The wrapped
+   pallet is ready locally. Hold that input until a suitable route works.
+   Before building further fixtures, review archived #409 mirrored parts
+   for any unreported assembly consequence and check previous findings.
 4. When a run is possible, use one asset and a single stated target.
    Confirm the quote, balance and job history. Compare a returned file to
    its source in a second tool. Treat conversion format limitations separately
@@ -36,7 +37,7 @@ third-party or customer data on the strength of a local file path.
 |---|---|---|---|
 | Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | Converter blocked before Run, reported |
 | Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | Existing label-roll controls, check eligibility |
-| Warehouse picking | Corrugated stock, shrink wrap, occluded pallet stacks | Count visible labels and collision-free fork entries against an unwrapped pallet | Planned |
+| Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | Local control only, held for a working route |
 | Process plant | Brushed pipe elbows, flanges, braided hose and valve wheels | Check connected flow paths, bore diameters and valve travel against isolated elbow | Planned |
 | Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Compare open-hole count and fixture datum error against flat sheet | Planned |
 | Battery module | Copper busbars, insulators, mirrored terminals and thermal pads | Check terminal separation and polarity alignment against single cell | Planned |
@@ -59,3 +60,24 @@ The [generator](../../scripts/web_pcb_cell.py) creates an original
 eight materials and a 1920 × 1200 image. The checks independently reload
 the GLB and inspect header locations, polarity geometry and pixel counts.
 This is an inspection fixture without an electrical netlist.
+
+## Pallet access and film contrast
+
+Run `python -m scripts.web_pallet_access` and
+`python -m pytest -q tests/test_web_pallet_access.py`.
+The synthetic GLB contains 18 boxes and nine printed labels
+on a 1,200 × 800 mm pallet. Its original source digest is
+`50ab339312f5dcc0f0bfc290cd13590406d0eb20dae9752d78b9882cb5874a7b`.
+The printed pattern is a line target, without barcode semantics.
+
+The two 120 × 50 mm fork sections sweep along Z at X = ±275 mm.
+With the lower edge at 46 mm above the base, both paths have 24 mm
+vertical clearance. A 24 mm lift gives contact and 25 mm gives 1 mm
+overlap. The box test is exact for this axis-aligned source. Use triangle
+intersection on any simplified output before drawing a collision conclusion.
+
+A frontal idealized scanline at image row 80 retains 26 transitions with
+one film surface at alpha 36/255. An opaque override removes all 26.
+No lighting, camera blur or service export was tested. Only compare
+appearance on a route preserving alpha and base colour. Stop if the
+format drops those channels by design or registration cannot be verified.

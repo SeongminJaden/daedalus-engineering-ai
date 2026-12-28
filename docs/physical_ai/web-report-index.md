@@ -2898,3 +2898,16 @@ was specified. These observations do not establish a separate defect.
 
 Reproduce with `python -m scripts.web_chain_volume_moments --export returned.glb`
 using the original job 613 output. Both input hashes are checked.
+
+## Classification after baking vertex colours
+
+For WEB 392, [all seven images](web-392-label-margin.json) contain a
+single RGB value each. The [audit](../../scripts/web_packaging_label_margin.py)
+assigned the Draco primitives to four pads by position and checked 271,068
+texels. The smallest distance to a nearest-palette tie is 0.495551 in
+linear RGB under the maximum channel norm. The green pad's decoded
+linear intensity is 0.991102. Decreasing green and increasing red by
+half that value produces a tie. This explains why exact RGB matching
+failed while classification survived. The job contains no printed text.
+The [pallet control](web-industrial-campaign.md#pallet-access-and-film-contrast)
+is separate, synthetic and unsubmitted.
