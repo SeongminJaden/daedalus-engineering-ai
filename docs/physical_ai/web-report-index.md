@@ -2911,3 +2911,26 @@ half that value produces a tie. This explains why exact RGB matching
 failed while classification survived. The job contains no printed text.
 The [pallet control](web-industrial-campaign.md#pallet-access-and-film-contrast)
 is separate, synthetic and unsubmitted.
+
+## WEB 409 report size provenance
+
+December 28, 2026. Reports → mirrored (3D Scan, Measurement · Digital Twin)
+showed a blank Delivered Size and Reduction twice, including after switching
+back from a different job. The QA row displayed raw file data with 1,292
+input bytes and 8,761 output bytes (+578.096%). The growth panel showed
+“— → 8,761”. The December 11 [archived download](mirrored-jaws-web-409.json)
+contains 6,532 bytes (+405.573%). Both GLB headers match their file lengths.
+QA exceeds the archived GLB by 2,229 bytes. The QA processing stage and
+current download identity are unknown. The labels report (392) displayed
+both sizes and growth. This concerns provenance and missing display fields,
+independently of whether optimization reduced file size.
+
+Run `python scripts/check_web_409_bytes.py DIRECTORY` with the original
+`mirrored.glb` and `mirrored.low.glb`. The [check](../../scripts/check_web_409_bytes.py)
+pins both hashes and compares a manually recorded QA value.
+
+Separately, the [mount replay](web-409-mount-replay.json) rotates each
+static jaw 5° in opposite directions around world Y through its node.
+The 25 mm origin shift predicts 2 × 25 × sin(2.5°) = 2.181 mm of tip
+displacement. Using the source mounts restores both centers within
+0.000001 mm. This extends the earlier pivot study without a new joint claim.

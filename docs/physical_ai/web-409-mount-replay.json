@@ -1,0 +1,127 @@
+{
+  "export_sha256": "c18dc7b544ae4338cae1352a40fcdfa459a4c6e1c77c71e7da217334266b73f3",
+  "job": 409,
+  "node_pivot_error_mm": {
+    "left": 2.1809693845163154,
+    "right": 2.1809693845163154
+  },
+  "origins_displaced_mm": {
+    "left": 25.0,
+    "right": 25.0
+  },
+  "rest_center_difference_mm": {
+    "left": 3.7252902806983457e-07,
+    "right": 3.7252902806983457e-07
+  },
+  "returned_jaws": {
+    "left": {
+      "basis_determinant": 1.0,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pad_center_mm": [
+        -15.000000596046448,
+        0.0,
+        34.99999921768904
+      ]
+    },
+    "right": {
+      "basis_determinant": 1.0,
+      "origin_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pad_center_mm": [
+        15.000000596046448,
+        0.0,
+        34.99999921768904
+      ]
+    }
+  },
+  "returned_node_pivot_pose": {
+    "center_x_separation_mm": 23.7849402743387,
+    "pad_centers_mm": {
+      "left": [
+        -11.89247013716935,
+        0.0,
+        36.1741498470408
+      ],
+      "right": [
+        11.89247013716935,
+        0.0,
+        36.1741498470408
+      ]
+    }
+  },
+  "returned_source_pivot_pose": {
+    "center_x_separation_mm": 23.975205369751425,
+    "pad_centers_mm": {
+      "left": [
+        -11.987602684875712,
+        0.0,
+        33.99525627834935
+      ],
+      "right": [
+        11.987602684875712,
+        0.0,
+        33.99525627834935
+      ]
+    }
+  },
+  "scope": "Counterfactual downstream pivot use on two static assets. Rotate about the same world Y directions through each named node origin; this isolates pivot translation from basis handedness. No authored joint, animation, physical mounting specification or service tolerance is assumed.",
+  "signed_degrees_world_y": {
+    "left": 5,
+    "right": -5
+  },
+  "source_jaws": {
+    "left": {
+      "basis_determinant": 1.0,
+      "origin_mm": [
+        -25.0,
+        0.0,
+        0.0
+      ],
+      "pad_center_mm": [
+        -15.00000022351742,
+        0.0,
+        34.99999921768904
+      ]
+    },
+    "right": {
+      "basis_determinant": -1.0,
+      "origin_mm": [
+        25.0,
+        0.0,
+        0.0
+      ],
+      "pad_center_mm": [
+        15.00000022351742,
+        0.0,
+        34.99999921768904
+      ]
+    }
+  },
+  "source_pivot_error_mm": {
+    "left": 3.725290274552377e-07,
+    "right": 3.725290274552377e-07
+  },
+  "source_pose": {
+    "center_x_separation_mm": 23.97520462752854,
+    "pad_centers_mm": {
+      "left": [
+        -11.98760231376427,
+        0.0,
+        33.99525624588131
+      ],
+      "right": [
+        11.98760231376427,
+        0.0,
+        33.99525624588131
+      ]
+    }
+  },
+  "source_sha256": "6df45411cd9848b758c650ded6eb45c8f77214b33a0d99ae67509a3b070e74ac"
+}
