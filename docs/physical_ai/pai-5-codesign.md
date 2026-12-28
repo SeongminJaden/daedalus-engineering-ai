@@ -2458,3 +2458,23 @@ RMS reaches 3.439 N·m, above its illustrative 3.30 N·m budget.
 Transfer between tasks, resets, idle time and heating remain unmodeled.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_return_duty`.
+
+## Second indexing pass
+
+The [second pass](embodiment-annular-second-index-v1.json) carries joint
+position, velocity and reference directly from the first return. The same
+four joint references command a second 30° index with a 110 g payload.
+Each pass lasts two seconds and includes 65 samples at 32 Hz.
+
+| Forearm | First max arc error | Second max arc error | Second endpoint error | Second peak requested torque | Second peak stress |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 125.462 mm | 0.39483 mm | 0.39471 mm | 0.32939 mm | 3.477 N·m | 77.879 kPa |
+| 145.462 mm | 0.39681 mm | 0.39667 mm | 0.29890 mm | 3.633 N·m | 82.501 kPa |
+
+Both arms meet the 0.50 mm sampled arc criterion and all segment checks.
+The separate archived 0.35 mm arbor endpoint requirement still excludes
+the shorter arm. This replay covers a single return and a second index.
+Continuous path error, transfer to the arbor, repeated returns, thermal
+stability and hardware performance remain unmeasured.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_second_index`.

@@ -131,3 +131,18 @@ a candidate GLB path with the same hierarchy and UV convention. A negative
 ratio indicates reversed projected orientation. Check camera pose, surface
 orientation and texture transforms before attributing a cause. Actual tag
 decoding and service output remain unmeasured.
+
+## Texture addressing and apparent reflection
+
+A negative signed area alone cannot establish an appearance defect. The
+[texel control](tag-reflection-control-v1.json) samples all 25,600 RGB
+texel centers on the original tag. Reversing horizontal UV addressing
+changes 4,096 samples (16%). Reversing only the stored column order gives
+the same count. Applying both reversals restores every sample despite the
+UV orientation change.
+
+For a returned tag, compare texture storage and UV addressing together
+before reporting a mirrored appearance. The reversed storage case is a
+local indexing calculation. It does not model filtering, rendering or
+detector accuracy. Reproduce with
+`.venv/bin/python -m scripts.tag_turn_reflection_control`.

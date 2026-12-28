@@ -2976,3 +2976,5 @@ The [offline pivot control](workcell-tag-turn.md#pivot-relocation) isolates a 5.
 The [world landmark audit](workcell-tag-turn.md#world-landmark-audit) distinguishes two synthetic failures using one UV coordinate. No service output has been evaluated with it.
 
 The [three-landmark orientation control](workcell-tag-turn.md#projected-landmark-orientation) detects a synthetic UV reflection that preserves the rotation channel.
+
+The [texel addressing control](workcell-tag-turn.md#texture-addressing-and-apparent-reflection) shows why a UV reversal alone cannot establish a visible defect. No service run was involved.

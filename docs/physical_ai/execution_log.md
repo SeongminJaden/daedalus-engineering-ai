@@ -24858,3 +24858,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Duty with the return stroke](pai-5-codesign.md#duty-with-the-return-stroke) changes the optimal count pair to three indexing and 23 arbor movements under strict precision. Direct sample concatenation verified all 62 arm and batch optima. Next propagate the achieved return state into a second index without resetting.
 - The [offline UV reflection](workcell-tag-turn.md#projected-landmark-orientation) reversed signed landmark area at all nine samples. The pivot and STEP controls preserved orientation. Both reports reproduced byte-identically. 21 focused tests passed.
 - WEB listed 19 reports and no reply to #3. The APP page still requires host approval. No service test, upload, charge or cloud action occurred.
+
+## 2026-12-28 KST — Second index and texture compensation
+
+- Both [second indexing passes](pai-5-codesign.md#second-indexing-pass) retained the 0.50 mm sampled arc criterion without resetting. Independent comparison confirmed all eight state handoffs and each reference sample. Next compare the cumulative joint duty of index, return and second index with the reset-based estimate.
+- [Synthetic texel addressing](workcell-tag-turn.md#texture-addressing-and-apparent-reflection) changed 16% of samples for a single reversal and none for two compensating reversals. 22 focused tests passed.
+- WEB showed 19 reports with no new reply on #3. APP host approval remains unverified. No service test, upload, debit or cloud action occurred.

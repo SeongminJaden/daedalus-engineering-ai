@@ -3884,3 +3884,8 @@ takes two simulated seconds with a 110 g payload. Both arms finish within
 shifts the longer arm's optimal indexing share from 19.42% to 11.42%
 by task count. Three indexing and 23 arbor tasks give the lowest
 utilization among batches of 2 through 32 independently initialized tasks.
+
+[Second indexing pass](docs/physical_ai/pai-5-codesign.md#second-indexing-pass)
+uses the achieved return state without resetting the arm. Both simulated
+forearms remain below 0.40 mm sampled arc error with the same commands.
+Only the longer arm also meets the separate arbor precision requirement.

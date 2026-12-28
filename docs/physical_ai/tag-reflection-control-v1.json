@@ -1,0 +1,33 @@
+{
+  "schema": "daedalus.tag_reflection_control.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "reflection_sha256": "e9cbdda44e51b2967f147038357c6d02aa483d9af3efb597b074694ec5a8c224",
+  "texels": 25600,
+  "cases": [
+    {
+      "reverse_u": false,
+      "reverse_storage": false,
+      "changed": 0,
+      "fraction": 0.0
+    },
+    {
+      "reverse_u": false,
+      "reverse_storage": true,
+      "changed": 4096,
+      "fraction": 0.16
+    },
+    {
+      "reverse_u": true,
+      "reverse_storage": false,
+      "changed": 4096,
+      "fraction": 0.16
+    },
+    {
+      "reverse_u": true,
+      "reverse_storage": true,
+      "changed": 0,
+      "fraction": 0.0
+    }
+  ],
+  "scope": "Offline RGB addressing at source texel centers. Reversed storage is hypothetical. No rendering, decoding of tag identity, or service measurement."
+}
