@@ -25032,3 +25032,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Station return](pai-5-codesign.md#opposite-sector-station-return) passed. Verified source hashes, all 128 commands, handoffs and RMS. Next carry the achieved station state into the second 64-command index with fixed 0.304 N·m calibration, then check six-second duty.
 - [Inspection cycles](web-report-index.md#cyclic-inspection-of-the-bushing-bank) bound detection under one erased frame. The uncompressed control remained clear. 28 focused tests passed.
 - WEB still showed 19 reports with no pricing reply. APP eligibility remains unverified. No uploads, service jobs, GPU sessions or charges.
+
+## 2026-12-28 KST — Opposite six-second replay and inspection map
+
+- [Repeat](pai-5-codesign.md#opposite-sector-repeat) passed for 0.304 N·m. Independently checked nine trace identities, state continuity, all 192 commands and six-second RMS. Next compare directional results with matched provenance in the evaluation dataset and verify which controller references change.
+- [Inspection map](web-report-index.md#a-four-probe-counterexample) renders a fixed retrospective four-site mask. The uncompressed source clears every site. 37 focused tests passed.
+- WEB showed 19 reports without pricing clarification. APP eligibility remains unverified. No service upload, debit or GPU session.

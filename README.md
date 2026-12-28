@@ -3949,4 +3949,7 @@ pass with a peak sampled arc error of 0.162 mm. The
 [complete outward index](docs/physical_ai/pai-5-codesign.md#opposite-sector-outward-index)
 reaches 0.311 mm across 64 commands. The
 [station return](docs/physical_ai/pai-5-codesign.md#opposite-sector-station-return)
-passes with 0.186 mm endpoint error. The repeat must start from the achieved state.
+passes with 0.186 mm endpoint error. The
+[repeat](docs/physical_ai/pai-5-codesign.md#opposite-sector-repeat)
+completes 192 simulated commands without a reset. Six-second shoulder RMS
+is 3.1908 N·m for the low-preload build at the 0.304 N·m reading.

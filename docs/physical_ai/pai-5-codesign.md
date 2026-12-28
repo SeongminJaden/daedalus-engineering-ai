@@ -3049,3 +3049,24 @@ release. Six-second duty remains unresolved until the second index runs.
 ```sh
 python -m projects.manipulator.embodiment_annular_opposite_return
 ```
+
+## Opposite sector repeat
+
+The [second index](embodiment-annular-opposite-repeat-v1.json) starts from
+the actual return state and reuses the four outward reference hashes.
+All four knots passed. The complete sequence includes 64 outward, 64
+return and 64 repeat commands. Recomputing shoulder RMS from the applied
+torques gives 3.1908 N·m over six seconds, below 3.2835 N·m.
+
+| Simulated sweep | First peak (mm) | Repeat peak (mm) | Shoulder RMS (N·m) |
+|---|---:|---:|---:|
+| [−30°](annular-fine-low_preload-0.304.json) | 0.396 | 0.396 | 3.2578 |
+| +30° | 0.311 | 0.311 | 3.1908 |
+
+Both sweeps use the low-preload build and a 0.304 N·m reading from the
+same release. They share the fixture and controller. Other readings and
+builds on the positive sweep remain untested.
+
+```sh
+python -m projects.manipulator.embodiment_annular_opposite_repeat
+```

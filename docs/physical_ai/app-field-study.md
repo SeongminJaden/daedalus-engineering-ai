@@ -3184,3 +3184,12 @@ every site. A null delay denotes an entirely clear bank. The uncompressed
 source produced no alarms. The [WEB baseline](web-report-index.md#cyclic-inspection-of-the-bushing-bank)
 uses archived axes and analytical radius changes. The plans assume
 stationary obstruction labels and do not model physical probe travel.
+
+## Frozen inspection layout
+
+Use `python -m scripts.workcell_inspection_figure --candidate FILE.glb SHA256 > inspection.svg`
+to compare the same four sites across three pin radii. The script fixes
+the columns from the [archived counterexample](web-report-index.md#a-four-probe-counterexample)
+before reading the supplied file. The uncompressed workcell clears all
+108 site-radius combinations. The schematic follows the row and column
+identifiers and omits distances between sites.

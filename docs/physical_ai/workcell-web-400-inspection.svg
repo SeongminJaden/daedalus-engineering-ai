@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 492" width="1000" height="492">
+<title>Four fixed probes compared with all 36 workcell bushings</title>
+<desc>WEB 400. Visual SHA-256 89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1. Columns [0, 1, 2, 6] in row order.</desc>
+<rect width="1000" height="492" fill="#f9faf7"/>
+<g font-family="Arial, sans-serif" fill="#172d42">
+<text x="32" y="34" font-size="14" font-weight="700">WEB 400    /    MID-BORE CLEARANCE    /    STATIC MODEL</text>
+<text x="32" y="78" font-size="32" font-weight="700">Four fixed probes across a 36-site bushing bank</text>
+<text x="32" y="110" font-size="17" font-weight="400">Red crosses mark interference. Blue squares mark the four probes. Open circles indicate clearance.</text>
+<text x="32" y="159" font-size="19" font-weight="700">Pin radius   9.980 mm</text>
+<rect x="33" y="182" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<path d="M41 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M72 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M103 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M134 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M165 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M196 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M227 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M258 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M289 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M41 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<rect x="64" y="216" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<path d="M72 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M103 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M134 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M165 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M196 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M227 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M258 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M289 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M41 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M72 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<rect x="95" y="250" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<path d="M103 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M134 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M165 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M196 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M227 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M258 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M289 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M41 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M72 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M103 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M134 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M165 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M196 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<rect x="219" y="284" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<path d="M227 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M258 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M289 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<text x="32" y="350" font-size="18" font-weight="700">4 of 4 probes blocked</text>
+<text x="32" y="380" font-size="17" font-weight="400">36 of 36 sites blocked</text>
+<text x="352" y="159" font-size="19" font-weight="700">Pin radius   9.880 mm</text>
+<rect x="353" y="182" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<circle cx="367" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<path d="M392 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M423 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<circle cx="460" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<path d="M485 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M516 190l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<circle cx="553" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="584" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="615" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="367" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<rect x="384" y="216" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<circle cx="398" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<path d="M423 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<circle cx="460" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<path d="M485 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<circle cx="522" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="553" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<path d="M578 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M609 224l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<circle cx="367" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<path d="M392 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<rect x="415" y="250" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<circle cx="429" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="460" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="491" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="522" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<path d="M547 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<circle cx="584" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<path d="M609 258l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M361 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M392 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M423 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M454 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M485 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M516 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<rect x="539" y="284" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<circle cx="553" cy="298" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<path d="M578 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<path d="M609 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<text x="352" y="350" font-size="18" font-weight="700">0 of 4 probes blocked</text>
+<text x="352" y="380" font-size="17" font-weight="400">19 of 36 sites blocked</text>
+<text x="672" y="159" font-size="19" font-weight="700">Pin radius   9.730 mm</text>
+<rect x="673" y="182" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<circle cx="687" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="718" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="749" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="780" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="811" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="842" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="873" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="904" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="935" cy="196" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="687" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<rect x="704" y="216" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<circle cx="718" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="749" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="780" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="811" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="842" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="873" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="904" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="935" cy="230" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="687" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="718" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<rect x="735" y="250" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<circle cx="749" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="780" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="811" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="842" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="873" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="904" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="935" cy="264" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="687" cy="298" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="718" cy="298" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="749" cy="298" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="780" cy="298" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="811" cy="298" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<circle cx="842" cy="298" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<rect x="859" y="284" width="28" height="28" fill="none" stroke="#1562a5" stroke-width="2.5"/>
+<circle cx="873" cy="298" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<path d="M898 292l12 12m0 -12l-12 12" stroke="#bb4127" stroke-width="3"/>
+<circle cx="935" cy="298" r="7" fill="none" stroke="#617b82" stroke-width="2"/>
+<text x="672" y="350" font-size="18" font-weight="700">0 of 4 probes blocked</text>
+<text x="672" y="380" font-size="17" font-weight="400">1 of 36 sites blocked</text>
+<path d="M32 406H960" stroke="#b8c5ca"/>
+<text x="32" y="438" font-size="16" font-weight="400">Probe columns 0, 1, 2 and 6 were chosen on WEB 400 at 9.880 mm and held fixed across panels.</text>
+<text x="32" y="465" font-size="16" font-weight="400">Rows and columns follow site IDs. Contact uses the source bore geometry and visual box centers.</text>
+</g></svg>

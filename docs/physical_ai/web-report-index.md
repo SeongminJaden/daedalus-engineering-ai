@@ -2814,3 +2814,13 @@ two columns per frame restores the five-frame bound. Losing one entire
 frame increases all three bounds to nine. With only one blocked site at
 250 µm reduction, the worst case reaches 18 frames after a loss.
 These are model bounds for static geometry, independent of motion speed.
+
+## A four-probe counterexample
+
+![Workcell bushing map with fixed inspection locations](workcell-web-400-inspection.svg)
+
+The probes occupy the first distinct-column layout that misses all
+interference at a 9.880 mm pin radius. They also miss the last blocked
+site at 9.730 mm. The layout was selected retrospectively on WEB 400.
+The figure illustrates a failure case and provides no estimate of its
+frequency in other workcells.
