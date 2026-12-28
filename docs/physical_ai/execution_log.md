@@ -24846,3 +24846,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Integer task counts](pai-5-codesign.md#integer-task-counts) matched inverse intervals for all 248 option, size and budget combinations. Next evaluate the missing return motions before treating task counts as schedules.
 - The [local pivot control](workcell-tag-turn.md#pivot-relocation) preserved the binary payload and rest pose while shifting the projected center 5.459 px at the final key. Both reports reproduced byte-identically. 26 focused tests passed.
 - WEB reports #1 through #5 showed no new reply. The APP page still requires host approval and lists reference limits below 100 million polygons and 4,000 MP combined. Account eligibility remains unverified. No service run, upload, charge or cloud action occurred.
+
+## 2026-12-28 KST — Simulated return and world landmark audit
+
+- Both [station returns](pai-5-codesign.md#return-to-the-indexing-station) passed nine movement checks. Shoulder RMS during return exceeded the illustrative combined-duty limit on both arms. Recompute the duty with the return included and propagate the achieved state into the next index.
+- [World landmark tracking](workcell-tag-turn.md#world-landmark-audit) separates the matched STEP and pivot controls. Both reports reproduced byte-identically. Independent integration confirmed all 12 joint RMS values. 15 focused tests passed.
+- WEB still lists 19 reports with no reply on #3. APP still requires host approval. No service test, upload, credit use or cloud action occurred.

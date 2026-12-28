@@ -2408,3 +2408,28 @@ Each movement starts from its own initial condition. Sequence, return
 travel, idle time and thermal response remain outside this calculation.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_batches`.
+
+## Return to the indexing station
+
+The [return traces](embodiment-annular-return-v1.json) start from the
+achieved position, velocity and reference after the fourth indexing segment.
+Each arm follows a point-to-point quintic joint reference back to its own
+station configuration for the same world target. The 110 g payload remains
+attached for 64 controller intervals at 32 Hz. No reverse arc is required.
+
+| Forearm | Final tool error | Peak requested torque | Shoulder RMS | Peak stress | Sampled stock gap |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 125.462 mm | 0.174 mm | 3.453 N·m | 3.401 N·m | 77.608 kPa | 57.223 mm |
+| 145.462 mm | 0.190 mm | 3.611 N·m | 3.564 N·m | 82.364 kPa | 56.071 mm |
+
+Both simulations pass the nine movement checks with zero clipped commands.
+The return alone exceeds the illustrative 3.30 N·m shoulder RMS budget on
+both arms. This budget applies to the combined duty calculation. The earlier
+batch analysis excludes the return and cannot establish repeated operation.
+
+The joint reference matches exactly. Achieved joint positions differ from
+the original station release by up to 0.00147 rad and velocities by up to
+0.00440 rad/s. Any successor must propagate the new state. The transfer to
+the arbor and motor temperatures remain unmeasured.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_return`.

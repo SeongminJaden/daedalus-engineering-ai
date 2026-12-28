@@ -2972,3 +2972,5 @@ The [local rotation channel audit](workcell-tag-turn.md#local-rotation-channel-a
 [Transition probes](workcell-tag-turn.md#key-transitions) measure a 30-degree pre-key difference in the synthetic STEP control only.
 
 The [offline pivot control](workcell-tag-turn.md#pivot-relocation) isolates a 5.459 px projection error despite identical local rotation.
+
+The [world landmark audit](workcell-tag-turn.md#world-landmark-audit) distinguishes two synthetic failures using one UV coordinate. No service output has been evaluated with it.

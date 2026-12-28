@@ -100,3 +100,19 @@ Compare world positions alongside rotation channels on any return.
 Visibility and service behavior remain unmeasured.
 
 Reproduce with `.venv/bin/python -m scripts.tag_turn_pivot_offset`.
+
+## World landmark audit
+
+The [paired audit](tag-landmark-v1.json) locates the archived texture
+coordinate on each mesh by triangle interpolation. It evaluates the tag
+child and animated root at nine timestamps and projects both trajectories
+through the same overhead camera. The 3 mm pivot shift produces 4.243 mm
+of world displacement and 5.459 px of image displacement at the last key.
+The STEP control instead matches the last key but differs by 10.066 px at
+each moving midpoint. Comparing only tag centers misses the STEP error.
+
+Run `.venv/bin/python -m scripts.audit_tag_turn_landmark` for the local
+pivot control or append a GLB path. The reader expects the named two-node
+hierarchy, a rigid indexed triangle primitive and matching UV0 semantics.
+An unsupported layout requires separate review. Texture content, visibility,
+detection and actual service behavior remain unverified.

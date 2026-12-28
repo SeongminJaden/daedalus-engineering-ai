@@ -3871,3 +3871,7 @@ limits by 1% rules out every mix under the tighter precision requirement.
 [Integer batch analysis](docs/physical_ai/pai-5-codesign.md#integer-task-counts)
 finds 24 feasible batch sizes among 2 through 32 under the tighter precision
 requirement. A 0.5% reduction in all RMS budgets cuts that count to 12.
+
+[Returning to the indexing station](docs/physical_ai/pai-5-codesign.md#return-to-the-indexing-station)
+takes two simulated seconds with a 110 g payload. Both arms finish within
+0.20 mm of the target, but neither recovers the exact starting joint state.
