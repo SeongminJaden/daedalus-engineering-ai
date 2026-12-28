@@ -3854,3 +3854,7 @@ retrospective evaluation cohort. Shared setup traces are stored once.
 [Mechanical cost of indexing accuracy](docs/physical_ai/pai-5-codesign.md#mechanical-cost-of-indexing-accuracy)
 compares two-second simulated movements. Four segments improve sampled arc
 accuracy and increase peak sampled joint power on both arms.
+
+[Joint torque across task mixes](docs/physical_ai/pai-5-codesign.md#joint-torque-across-task-mixes)
+bounds simulated RMS torque by axis. At equal task counts, including approach
+and hold raises indexing to 69.23% of modeled active time.

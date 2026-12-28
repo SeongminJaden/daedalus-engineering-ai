@@ -24822,3 +24822,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Mechanical work](pai-5-codesign.md#mechanical-cost-of-indexing-accuracy) increases with four indexing segments on both arms. The report replayed byte-identically. Seven focused tests passed.
 - [Camera timing](workcell-tag-turn.md#capture-timing) can exceed the 5 px screen at 15 Hz. Verify timestamps before interpreting future returned motion.
 - Both guides were reviewed. The latest visible notice remains dated December 18. WEB shows 27 jobs, draft #1017 and no reply to #3. No new fix was verified. APP approval remains unverified. No upload, charge or cloud action occurred.
+
+## 2026-12-28 KST — Task mix and matched tag control
+
+- [Duty estimates](pai-5-codesign.md#joint-torque-across-task-mixes) replay byte-identically. Direct integration of the original controller samples confirms all eight equal-count results. Thermal response remains unknown.
+- The [STEP control](workcell-tag-turn.md#matched-step-file) changes one sampler and preserves the binary chunk. Compare moving midpoints when a return is available. Nine focused tests passed.
+- Both guides were reviewed. WEB lists 27 jobs and 19 reports. Draft #1017 remains unstarted and #3 has no reply. No new organizer mail matched. APP approval remains unverified. No upload, debit or cloud action occurred.

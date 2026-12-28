@@ -48,3 +48,17 @@ at the three moving midpoints. Use a verified timing error of at most 1/30 s
 for this comparison. Visibility and actual service timing remain unmeasured.
 
 Reproduce with `.venv/bin/python -m scripts.screen_tag_turn_clock`.
+
+## Matched STEP file
+
+The [control receipt](tag-turn-step-control-v1.json) identifies a local GLB
+with the tag pivot sampler set to STEP. The binary chunk is identical to
+the source. Restoring LINEAR reproduces the full original JSON structure.
+Compare the three moving midpoints described above using the same camera.
+No optimization or service measurement was performed.
+
+```sh
+.venv/bin/python -m scripts.tag_turn_step_control --output /tmp/tag-step.glb
+```
+
+The destination must be new.

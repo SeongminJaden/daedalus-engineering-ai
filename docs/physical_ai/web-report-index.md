@@ -2691,3 +2691,6 @@ midpoint error. Draft #1017 remains unstarted.
 The [local tag timing control](workcell-tag-turn.md#capture-timing)
 identifies a potential false positive at a one-frame offset at 15 Hz.
 No service output was measured.
+
+The [local STEP control](workcell-tag-turn.md#matched-step-file) isolates
+tag interpolation while preserving all binary samples. It has no service result.

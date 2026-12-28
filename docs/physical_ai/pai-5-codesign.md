@@ -2317,3 +2317,30 @@ an interval remain unresolved. Electrical consumption and heat are unknown.
 .venv/bin/python -m projects.manipulator.embodiment_annular_reference_work > /tmp/work.json
 cmp /tmp/work.json docs/physical_ai/embodiment-annular-reference-work-v1.json
 ```
+
+## Joint torque across task mixes
+
+The [six-axis duty report](embodiment-annular-mix-duty-v1.json) combines
+applied torque from the paired simulations. For each joint, divide the
+count-weighted integral of squared torque by the count-weighted duration
+and take the square root. The squared ratio is monotonic or constant over
+the indexing count fraction, so the two endpoints bound each joint.
+
+At equal counts, adding approach and hold changes indexing from 50% to
+69.23% of active time. Axis 2 has the highest RMS torque in all eight cases.
+
+| Forearm | Reference | Task only (N·m) | With indexing setup (N·m) |
+| --- | --- | ---: | ---: |
+| 125.462 mm | Endpoint | 3.195 | 3.234 |
+| 125.462 mm | Four segments | 3.191 | 3.232 |
+| 145.462 mm | Endpoint | 3.360 | 3.401 |
+| 145.462 mm | Four segments | 3.357 | 3.399 |
+
+Tasks start independently. The estimate excludes travel between tasks,
+reset, idle and commissioning. Thermal limits and sustainable repetition
+rates remain unknown.
+
+```sh
+.venv/bin/python -m projects.manipulator.embodiment_annular_mix_duty > /tmp/mix.json
+cmp /tmp/mix.json docs/physical_ai/embodiment-annular-mix-duty-v1.json
+```

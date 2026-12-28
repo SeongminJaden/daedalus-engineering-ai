@@ -1,0 +1,9 @@
+{
+  "schema": "daedalus.tag_turn_step_control.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "control_sha256": "5a84124a6e26f37c1eec4d7c239312e8b0a95a862a6855a89b656bb327dddea5",
+  "binary_sha256": "8efd9ae8ffdae4d79225ef067afd01393c6ecd8a277f2ff32ba935dec1aae38e",
+  "sampler": 2,
+  "bytes": 3346076,
+  "scope": "Synthetic local interpolation ablation. No service output."
+}
