@@ -25152,3 +25152,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - The [evidence index](web-report-index.md) now covers all 24 manual reports. Seven remained New. No new organizer response or charged run.
 - The archived WEB 346 file reproduced the original 64-station coverage failure and 63-station minimum exactly. The organizer reported a successful rerun. No corrected file was visible in the reply for independent measurement.
+
+## 2026-12-28 KST — Seated key evidence
+
+- An [independent clipping check](web-report-index.md#web-339-seated-key-check) reproduced all eight archived WEB 339 surface areas within 0.0000001 mm². The flat-wall and incorrect-file tests passed.
+- The original measurement covers seated offsets only. No corrected delivery was available for verification. No additional job or report.

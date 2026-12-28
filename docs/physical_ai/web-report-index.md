@@ -26,7 +26,7 @@ Report status alone does not establish an independent reproduction of a fix.
 | [Draft restoration](execution_log.md#2026-12-24--cad-stock-audit-of-achieved-servo-knots) | Continue in Optimizer opened an empty import step for draft #771 | Restore the source and operation settings before offering review |
 | [3DGS Editor](web-3dgs-editor.md) | Authenticated WEB editor route shows “Something went wrong.” before a file is selected; one retry reproduces it | Open the editor to its import screen before selecting an input |
 | [Preflight](pai-2-compression.md#shared-workcell-preflight) | Live preflight still omits the credit amount while stating that charges begin when the job starts | Verify a visible quote or an explicit quote-only action before starting |
-| [339](execution_log.md#job-339-manual-beta-feedback--2026-12-09) | Hub keyway loses positive-Z clearance | Replay the original aligned insertion |
+| [339](execution_log.md#job-339-manual-beta-feedback--2026-12-09) | Hub keyway loses positive-Z clearance | [Check seated offsets](#web-339-seated-key-check) before evaluating insertion travel |
 | [346](helical-sleeve-web-346.json) | Sleeve clearance reverses on the shared stations | Check axial coverage before comparing shared radial gaps |
 | [348](inspection-stage-web-348.json) | Inspection checker loses 31 transitions | Recover contrast at the same probes |
 | [350](louver-web-350.json) | Eight-blade export grows despite unchanged section | Check output size and warning behavior |
@@ -3174,3 +3174,20 @@ requires accessor properties to agree with decompressed data. Recompute
 extrema from the final decoded positions before packaging. Keep this
 evidence with the pending WEB 348 accessor follow-up until the current
 exporter's behavior is known.
+
+## WEB 339 seated key check
+
+The [paired records](keyed-hub-web-339-pairs.jsonl) measure hub surface
+inside the seated key. The independent check clips the hub against six
+planes without adding caps. A 0.1 µm inset excludes nominal contact.
+With the original local archive and a Draco-capable trimesh installation run
+
+```sh
+python -m scripts.check_hub_key artifacts/beta/keyed_shaft_assembly_20261208_003/parts artifacts/beta/web_job_339/visual_glb.low.glb
+```
+
+At +100 µm along Z the original hub contributes no surface inside the
+inset box and the archived export contributes 85.401224 mm². Both yield
+zero at −100, 0 and +75 µm. These four static poses do not measure swept
+insertion or forces. The report is marked Resolved without a written
+reply. The checker pins the old delivery and rejects other files.
