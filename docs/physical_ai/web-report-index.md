@@ -2740,3 +2740,5 @@ The [source exposure control](workcell-tag-turn.md#exposure-duration) identifies
 [Packet delivery timing](pai-2-compression.md#delivery-of-cable-contact-samples) extends the archived WEB 400 cable analysis to a lost packet and unknown acquisition alignment.
 
 [Opposing tooth length](app-field-study.md#opposing-tooth-length) is an offline control for future paired gripper tests. The box-tooth fixture differs from the smooth fingers in WEB 356, so its measurements do not revise that report.
+
+[Six-pad placement](app-field-study.md#placement-of-six-rigid-pads) supplies three offline GLBs for testing whether separate tooth checks can miss a conflict on a rigid part. No WEB return was evaluated.

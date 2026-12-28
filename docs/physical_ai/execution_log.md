@@ -24966,3 +24966,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Spring transfer](pai-5-codesign.md#transfer-to-the-opposite-spring-tolerance-corner) failed at 0.300 N·m and passed at 0.305 N·m. Verified source hashes, handoffs and the 192-command RMS. Next evaluate a finer sensor step across both simulated builds using the same controller and gates.
 - [Opposing tooth length](app-field-study.md#opposing-tooth-length) fell from 8 to 5 mm while sampled gap, height and face checks passed. The synthetic report reproduced byte-identically. 69 focused tests passed and the site matched its sources.
 - Reviewed both official guides. WEB instructs users to check the credit amount before running. The list showed 19 reports and no pricing reply. Desktop host approval remains unverified. No service run, upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Fine sensor checkpoints and six-pad alignment
+
+- [Fine sensor](pai-5-codesign.md#finer-calibration-on-two-spring-builds) high-preload records passed. Verified both hashes, handoffs and RMS from 192 commands each. The 415-second bound interrupted 0.304 before a checkpoint. The 0.306 replay did not start. Next run ONLY low-preload cases from the original release, one at a time with separate bounds, preserving the two high-preload records.
+- [Rigid pad alignment](app-field-study.md#placement-of-six-rigid-pads) found incompatible commands despite six independent fits. Verified all three GLB hashes in the local bundle. 76 focused tests passed and site generation matched.
+- WEB showed 19 reports with no pricing reply. APP approval remains unverified. No service test, upload, debit or cloud action occurred.

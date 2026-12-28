@@ -2884,3 +2884,21 @@ distribution over bias is assumed. The other reading passes the full
 sequence. A 0.005 N·m step therefore fails to cover both simulated builds.
 
 Reproduce with `python -m projects.manipulator.embodiment_annular_tare_transfer`.
+
+## Finer calibration on two spring builds
+
+At 0.002 N·m resolution the high-preload spring yields
+[0.336 N·m](annular-fine-high_preload-0.336.json) throughout the open
+bias intervals. Ten negative half-count ties yield
+[0.338 N·m](annular-fine-high_preload-0.338.json). Both complete the
+index, return and repeat with the same controller and initial state.
+
+| Reading (N·m) | First peak arc error (mm) | Second peak arc error (mm) | Six-second shoulder RMS (N·m) |
+| ---: | ---: | ---: | ---: |
+| 0.336 | 0.403 | 0.403 | 3.226 |
+| 0.338 | 0.293 | 0.293 | 3.224 |
+
+The opposite build requires separate replays at 0.304 and 0.306 N·m.
+A complete comparison requires all four records. Run
+`python -m projects.manipulator.embodiment_annular_tare_fine --checkpoint-dir DIR`
+with an existing empty directory for per-case records.

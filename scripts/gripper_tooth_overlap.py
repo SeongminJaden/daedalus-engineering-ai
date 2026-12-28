@@ -8,11 +8,11 @@ import trimesh
 from scripts import audit_app_gripper_function as baseline
 
 
-def shifted(source, dy_mm):
+def shifted(source, dy_mm, tooth=2):
     scene = trimesh.load_scene(io.BytesIO(source), file_type="glb", process=False)
     _, key = scene.graph["jaw-left"]
     mesh = scene.geometry[key]
-    mask = np.abs(mesh.vertices[:, 1] - .065) < .0041
+    mask = np.abs(mesh.vertices[:, 1] - baseline.aperture.TEETH[tooth]) < .0041
     if mask.sum() != 8:
         raise ValueError("Expected one box tooth")
     mesh.vertices[mask, 1] += dy_mm / 1000
@@ -30,13 +30,17 @@ def intervals(mesh, x):
     return np.asarray(sorted(crossings)).reshape(-1, 2)
 
 
-def overlap(blob):
+def jaw_sections(blob):
     scene = trimesh.load_scene(io.BytesIO(blob), file_type="glb", process=False)
     sides = []
     for jaw, x in (("jaw-left", -.020), ("jaw-right", .020)):
         transform, key = scene.graph[jaw]
         sides.append(intervals(scene.geometry[key].copy().apply_transform(transform), x))
-    left, right = sides
+    return sides
+
+
+def overlap(blob):
+    left, right = jaw_sections(blob)
     return [round(sum(max(0., min(b, d) - max(a, c)) for a, b in left), 5) for c, d in right]
 
 

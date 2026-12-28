@@ -1,0 +1,106 @@
+{
+  "schema": "daedalus.gripper_pad_alignment.v1",
+  "centers_mm": [
+    25.0,
+    45.0,
+    65.0,
+    85.0,
+    105.0,
+    125.0
+  ],
+  "pad_mm": 4.0,
+  "error_mm": 0.25,
+  "cases": {
+    "source": {
+      "sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "screens": {
+        "aperture": "within_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "overlap_mm": [
+        8.0,
+        8.0,
+        8.0,
+        8.0,
+        7.99999,
+        7.99999
+      ],
+      "status": "feasible",
+      "local_pass": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "lower_mm": -1.7499964833259583,
+      "upper_mm": 1.7499932050704956,
+      "nominal_pass": true,
+      "best_shift_mm": -1.6391277313232422e-06,
+      "signed_margin_mm": 1.749994844198227
+    },
+    "single": {
+      "sha256": "9aedbb002684014b5617a9d114eeb2e1e94f422e692b4029a9f8b91eb7e81f7c",
+      "screens": {
+        "aperture": "within_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "overlap_mm": [
+        8.0,
+        8.0,
+        5.0,
+        8.0,
+        7.99999,
+        7.99999
+      ],
+      "status": "feasible",
+      "local_pass": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "lower_mm": 1.2500030398368835,
+      "upper_mm": 1.7499932050704956,
+      "nominal_pass": false,
+      "best_shift_mm": 1.4999981224536896,
+      "signed_margin_mm": 0.24999508261680603
+    },
+    "opposed": {
+      "sha256": "43e366e92cfdba0d62fb8f83f70df239b21ae3563fc9783782fe11316db1f1df",
+      "screens": {
+        "aperture": "within_screen",
+        "height": "within_screen",
+        "faces": "within_screen"
+      },
+      "overlap_mm": [
+        8.0,
+        8.0,
+        5.0,
+        5.0,
+        7.99999,
+        7.99999
+      ],
+      "status": "infeasible",
+      "local_pass": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "lower_mm": 1.2500030398368835,
+      "upper_mm": -1.249997079372406,
+      "nominal_pass": false,
+      "best_shift_mm": null,
+      "signed_margin_mm": -1.2500000596046448
+    }
+  },
+  "scope": "Synthetic centered cross-section. One translation along y, fixed tooth pairing. No pressure, stability, insertion or optimizer result."
+}

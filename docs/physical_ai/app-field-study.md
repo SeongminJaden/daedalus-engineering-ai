@@ -3031,3 +3031,26 @@ the synthetic box fixture only. They do not establish contact pressure,
 grasp stability or APP behavior.
 
 Run `python -m scripts.gripper_tooth_overlap` to regenerate the controls.
+
+### Placement of six rigid pads
+
+The [three synthetic grippers and manifest](gripper-pad-controls-v1.zip)
+test one axial placement for six 4 mm pads at 20 mm pitch. Each pad must
+lie inside both opposing teeth even with ±0.25 mm positioning error.
+Intersecting the six admissible intervals gives the following
+[placement results](gripper-pad-alignment-v1.json), rounded to 0.01 mm.
+
+| Fixture | Pairs that fit independently | Common axial displacement |
+| --- | ---: | --- |
+| Original | 6/6 | −1.75 to +1.75 mm |
+| Third left tooth shifted +3 mm | 6/6 | +1.25 to +1.75 mm |
+| Third shifted +3 mm and fourth −3 mm | 6/6 | None |
+
+In the last case the third pad requires at least +1.25 mm and the
+fourth permits at most −1.25 mm. All three grippers pass the earlier
+aperture, height and normal checks. This cross-section test assumes
+rigid pads and fixed tooth correspondence. It excludes contact force
+and optimizer behavior.
+
+Run `python -m scripts.gripper_pad_alignment --bundle controls.zip`
+with a new output path. The generated files are offline controls.

@@ -3899,65 +3899,25 @@ accounts for nearly all simulated shoulder torque. With the 110 g payload,
 holding torque alone reaches 3.398 and 3.561 N·m RMS. Both designs exceed
 the illustrative shoulder budget even before adding the residual.
 
-[Shoulder assistance sizing](docs/physical_ai/pai-5-codesign.md#constant-shoulder-assistance)
-finds that +0.29 N·m nominal assistance meets both arms' illustrative
-limits on the recorded motion under ±10% delivery error. The longer arm
-has only 0.000090 N·m RMS margin. Assisted motion remains untested.
+### Shoulder spring calibration under manufacturing variation
 
-[Passive shoulder spring](docs/physical_ai/pai-5-codesign.md#passive-shoulder-spring)
-compares six ideal designs on recorded motion. Four meet the tighter torque
-limits. The lowest qualifying preload is 0.32 N·m at 0.5 N·m/rad stiffness.
+The [constant assistance calculation](docs/physical_ai/pai-5-codesign.md#constant-shoulder-assistance)
+leaves only 0.000090 N·m RMS margin on the longer arm. A
+[passive spring](docs/physical_ai/pai-5-codesign.md#passive-shoulder-spring)
+with 0.32 N·m nominal preload and 0.5 N·m/rad stiffness reduces shoulder
+RMS from 3.524 to 3.206 N·m in [closed-loop replay](docs/physical_ai/pai-5-codesign.md#closed-loop-spring-replay).
+All four tested tolerance corners exceed 1 mm endpoint error with nominal compensation.
 
-[Closed-loop spring replay](docs/physical_ai/pai-5-codesign.md#closed-loop-spring-replay)
-reveals a tracking failure hidden by the fixed-motion calculation. Nominal
-compensation reduces shoulder RMS from 3.524 to 3.206 N·m, but all four
-tested tolerance corners exceed 1 mm endpoint error on the first segment.
+| Experiment | Simulated result |
+| --- | --- |
+| [One-point calibration](docs/physical_ai/pai-5-codesign.md#one-point-preload-calibration) | Worst first-segment endpoint error falls from 1.391 to 0.220 mm across four builds. |
+| [Sensor bias](docs/physical_ai/pai-5-codesign.md#preload-sensor-bias) and [zero-load tare](docs/physical_ai/pai-5-codesign.md#zero-load-tare) | A −0.02 N·m offset raises one endpoint error to 1.030 mm. Tare keeps both tested builds below 0.365 mm on the first segment. |
+| [Second segment](docs/physical_ai/pai-5-codesign.md#continuation-after-tare) and [parameter isolation](docs/physical_ai/pai-5-codesign.md#preload-and-stiffness-ablation) | Peak sampled arc error reaches 0.597 mm against a 0.500 mm limit. Exact preload alone reduces it to 0.316 mm. Exact stiffness alone leaves 0.587 mm. |
+| [Finite resolution](docs/physical_ai/pai-5-codesign.md#finite-tare-resolution) and [four-segment index](docs/physical_ai/pai-5-codesign.md#four-segment-index-after-tare) | A 0.005 N·m sensor step leaves 0.042 mm of path margin on the high-preload build. |
+| [Direct return](docs/physical_ai/pai-5-codesign.md#direct-return-after-tare) and [second index](docs/physical_ai/pai-5-codesign.md#second-index-after-return) | Both readings pass six seconds without resetting joint states. One trajectory reaches its largest second-index deviation at the handoff. |
+| [Calibration drift](docs/physical_ai/pai-5-codesign.md#drift-between-calibration-readings) and [boundary replay](docs/physical_ai/pai-5-codesign.md#upper-drift-boundary-replay) | Drift in [−0.001, +0.009) N·m yields only verified controller inputs for the high-preload build. |
+| [Opposite tolerance corner](docs/physical_ai/pai-5-codesign.md#transfer-to-the-opposite-spring-tolerance-corner) | At 0.005 N·m resolution one reading produces 0.563 mm sampled arc error. The other completes the six-second sequence. |
 
-[One-point calibration](docs/physical_ai/pai-5-codesign.md#one-point-preload-calibration)
-reduces the largest endpoint error from 1.391 to 0.220 mm on the same four
-simulated builds. The controller uses one synthetic preload reading and
-retains nominal stiffness. Only the first half-second segment was tested.
-
-[Sensor bias](docs/physical_ai/pai-5-codesign.md#preload-sensor-bias) exposes
-a limit of one-point calibration. Both new simulated spring builds pass
-without bias. A −0.02 N·m offset raises one endpoint error to 1.030 mm,
-above the 1 mm requirement.
-
-[Zero-load tare](docs/physical_ai/pai-5-codesign.md#zero-load-tare)
-keeps the largest first-segment error below 0.365 mm on the two simulated
-builds when the same sensor offset affects both readings. Drift between
-readings remains untested.
-
-[Continuing the calibrated motion](docs/physical_ai/pai-5-codesign.md#continuation-after-tare)
-reveals a path error on the second segment. The endpoint meets its 1 mm
-limit, but sampled deviation from the arc reaches 0.597 mm against a
-0.500 mm requirement. The two remaining segments were withheld.
-
-In a [matched simulation](docs/physical_ai/pai-5-codesign.md#preload-and-stiffness-ablation),
-giving the controller the exact spring preload reduced peak sampled
-error to 0.316 mm. Exact stiffness alone left 0.587 mm. The experiment
-isolates sensitivity to calibration on the first two segments.
-
-With [independently rounded sensor readings](docs/physical_ai/pai-5-codesign.md#finite-tare-resolution),
-a 0.005 N·m step kept peak sampled error below 0.364 mm across the
-modeled stationary bias range for this build and two-segment motion.
-
-[Extending both readings to four segments](docs/physical_ai/pai-5-codesign.md#four-segment-index-after-tare)
-leaves 0.042 mm of sampled path margin in the worse case. Both simulated
-runs meet the shoulder RMS limit over the two-second index.
-
-Both [direct returns](docs/physical_ai/pai-5-codesign.md#direct-return-after-tare)
-end within 0.333 mm of the station. Their achieved states differ from
-the original start. On the [second index](docs/physical_ai/pai-5-codesign.md#second-index-after-return),
-one trajectory reaches its largest deviation at the handoff itself.
-Both six-second simulations meet the sampled arc and shoulder RMS limits.
-
-The [third calibration replay](docs/physical_ai/pai-5-codesign.md#upper-drift-boundary-replay)
-extends the [drift analysis](docs/physical_ai/pai-5-codesign.md#drift-between-calibration-readings).
-Across the modeled tare biases, drift from −0.001 N·m inclusive to
-+0.009 N·m exclusive yields one of three verified controller readings
-for this simulated build.
-
-At the [opposite spring tolerance corner](docs/physical_ai/pai-5-codesign.md#transfer-to-the-opposite-spring-tolerance-corner),
-one of two possible sensor readings produces 0.563 mm sampled arc error
-against a 0.500 mm limit. The other completes the six-second sequence.
+At [0.002 N·m resolution](docs/physical_ai/pai-5-codesign.md#finer-calibration-on-two-spring-builds),
+both high-preload readings pass six seconds of simulated motion.
+The larger reading occurs only at signed rounding ties.
