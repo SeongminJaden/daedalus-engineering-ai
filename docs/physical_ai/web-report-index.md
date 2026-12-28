@@ -2736,3 +2736,5 @@ The [source exposure control](workcell-tag-turn.md#exposure-duration) identifies
 [Encoder readout at a geared joint](pai-2-compression.md#encoder-error-at-a-geared-joint) translates WEB 615 clock records into hypothetical endpoint discrepancies. The underlying WEB report is unchanged.
 
 [One lost cable sample](pai-2-compression.md#cable-contact-with-one-lost-sample) changes the sufficient clock rate for five consecutive detections under 1.25° tilt. This reuses WEB 400 geometry and adds no new issue.
+
+[Packet delivery timing](pai-2-compression.md#delivery-of-cable-contact-samples) extends the archived WEB 400 cable analysis to a lost packet and unknown acquisition alignment.

@@ -44,3 +44,20 @@ def test_counterexamples_preserve_distinct_evidence_status():
     assert witnesses[0]["evidence"]=="observed_two_knot_failure"
     assert witnesses[4]["estimate_nm"]==D(".345")
     assert witnesses[4]["evidence"]=="unassessed"
+
+
+def test_expanded_coverage_after_upper_witness():
+    witness = study.io.read(study.io.ROOT, "embodiment-annular-tare-witness-v1.json",
+                            "91ace3391f0289e2bd9fcc8e76b9448a9ecd3806eab2e24a2a9918e5a1ae0509")
+    old = study.report()
+    assert witness["design"] == old["design"]
+    assert witness["witness"] == study.io.read(study.io.ROOT, "embodiment-annular-tare-drift-v1.json",
+        "160841307dbbe273de231d92f13d5622e3e2a5182f7a6d224ede692882b5dd49")["boundary_witnesses"][4]
+    assert witness["result"]["passed"] and witness["result"]["observed_ticks"] == 192
+    verified = [int(D(k)/study.STEP) for k, v in old["estimate_evidence"].items()
+                if v == "verified_six_seconds"]
+    verified.append(int(D(witness["witness"]["estimate_nm"])/study.STEP))
+    interval, _ = study.drift_interval(old["preload_nm"], list(map(D, old["tare_bias_range_nm"])), verified)
+    assert interval == dict(lower=D("-.001"), lower_inclusive=True, upper=D(".009"), upper_inclusive=False)
+    assert enumerate_counts(D(".00899999")) <= set(verified)
+    assert 70 in enumerate_counts(D(".009"))

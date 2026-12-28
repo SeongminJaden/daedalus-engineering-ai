@@ -3008,3 +3008,5 @@ For a future encoder comparison, record forward, reverse and absent edges separa
 The [geared-joint readout](pai-2-compression.md#encoder-error-at-a-geared-joint) defines an offline encoder comparison at five clock settings. An APP comparison would require its own returned geometry and clock records.
 
 The [cable dropout control](pai-2-compression.md#cable-contact-with-one-lost-sample) distinguishes retained samples from consecutive detections. Recompute the common contact interval for any future APP export before applying the timing rule.
+
+The [packet timing comparison](pai-2-compression.md#delivery-of-cable-contact-samples) supplies a local acquisition control for future cable tests. An APP measurement would require independent geometry and timing records.

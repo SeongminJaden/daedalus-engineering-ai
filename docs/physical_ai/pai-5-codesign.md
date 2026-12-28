@@ -2838,3 +2838,27 @@ The interval bounds coverage by existing simulations. It does not
 predict sensor drift or establish that every outside value causes failure.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_tare_drift`.
+
+## Upper drift boundary replay
+
+At +0.004 N·m drift with an initial bias of −0.0025 N·m, the unloaded
+reading rounds to −1 and the loaded reading to 68. The resulting
+0.345 N·m estimate was untested in the preceding analysis. Its
+[boundary replay](embodiment-annular-tare-witness-v1.json) now covers
+192 commands on the same simulated spring build and reference sequence.
+
+| Motion | Peak sampled arc error (mm) | Endpoint error (mm) |
+| --- | ---: | ---: |
+| First index | 0.251 | 0.221 |
+| Direct return | Not constrained | 0.528 |
+| Second index | 0.378 | 0.221 |
+
+Six-second shoulder RMS was 3.218 N·m against 3.2835 N·m. The three
+verified controller counts now span 67 through 69. Intersecting the
+same rounding bins extends coverage to **−0.001 ≤ drift < +0.009 N·m**.
+Exactly +0.009 N·m can yield 70 counts, which remain untested. This
+inference assumes drift affects only the two calibration readings and
+the subsequent controller input remains fixed. No physical drift was measured.
+
+Run `python -m projects.manipulator.embodiment_annular_tare_witness`
+and `python -m pytest tests/test_embodiment_annular_tare_drift.py`.

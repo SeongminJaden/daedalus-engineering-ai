@@ -16430,3 +16430,27 @@ regardless of loss location. These integer rates apply to the conservative
 interval, without force response or physical measurements.
 
 Run `python -m scripts.workcell_cable_dropout` to reproduce the bounds.
+
+### Delivery of cable contact samples
+
+The [packet comparison](workcell-web-400-cable-packets.json) adds a
+delivery constraint to the previous cable 2 calculation. Each packet
+arrives when its final sample is acquired. A missing packet interrupts
+the run of five consecutive hits. We enumerate every packet alignment
+and each loss that can delay the first decision.
+
+| Samples per packet | Worst ticks to delivery | Sufficient rate, 0° | Sufficient rate, 1.25° |
+| ---: | ---: | ---: | ---: |
+| 1 | 10 | 243 Hz | 429 Hz |
+| 2 | 12 | 291 Hz | 514 Hz |
+| 4 | 16 | 388 Hz | 685 Hz |
+| 8 | 20 | 485 Hz | 857 Hz |
+
+At 500 Hz and 1.25° tilt, individual delivery leaves 3.358 ms in the
+common contact interval after allowing for timing error. With two samples
+per packet, four hits followed by a lost pair require another six ticks
+to deliver the fifth uninterrupted hit. The conservative interval falls
+short by 0.642 ms. Contact outside that interval may still be detected.
+The calculation excludes transport delay and actual sensor behavior.
+
+Run `python -m scripts.workcell_cable_packets` to reproduce the rate bounds.

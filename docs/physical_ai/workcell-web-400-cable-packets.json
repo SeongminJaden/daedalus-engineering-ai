@@ -1,0 +1,97 @@
+{
+  "schema": "daedalus.cable_packets.v1",
+  "parent_sha256": "d9e65704751c0b557f0af484b2a3d3c683e9c3dc761a0155908967f04c728081",
+  "hits": 5,
+  "jitter_s": 0.0005,
+  "rows": [
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 1,
+      "worst": {
+        "ticks": 10,
+        "offset": 0,
+        "lost_packet": 4
+      },
+      "sufficient_hz": 243,
+      "margin_at_500hz_ms": 21.240802713124914
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 2,
+      "worst": {
+        "ticks": 12,
+        "offset": 0,
+        "lost_packet": 2
+      },
+      "sufficient_hz": 291,
+      "margin_at_500hz_ms": 17.240802713124914
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 4,
+      "worst": {
+        "ticks": 16,
+        "offset": 0,
+        "lost_packet": 1
+      },
+      "sufficient_hz": 388,
+      "margin_at_500hz_ms": 9.240802713124912
+    },
+    {
+      "tilt_deg": 0.0,
+      "packet_size": 8,
+      "worst": {
+        "ticks": 20,
+        "offset": 4,
+        "lost_packet": 1
+      },
+      "sufficient_hz": 485,
+      "margin_at_500hz_ms": 1.2408027131249124
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 1,
+      "worst": {
+        "ticks": 10,
+        "offset": 0,
+        "lost_packet": 4
+      },
+      "sufficient_hz": 429,
+      "margin_at_500hz_ms": 3.3578064432363726
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 2,
+      "worst": {
+        "ticks": 12,
+        "offset": 0,
+        "lost_packet": 2
+      },
+      "sufficient_hz": 514,
+      "margin_at_500hz_ms": -0.6421935567636274
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 4,
+      "worst": {
+        "ticks": 16,
+        "offset": 0,
+        "lost_packet": 1
+      },
+      "sufficient_hz": 685,
+      "margin_at_500hz_ms": -8.642193556763628
+    },
+    {
+      "tilt_deg": 1.25,
+      "packet_size": 8,
+      "worst": {
+        "ticks": 20,
+        "offset": 4,
+        "lost_packet": 1
+      },
+      "sufficient_hz": 857,
+      "margin_at_500hz_ms": -16.642193556763626
+    }
+  ],
+  "scope": "WEB 400 cable 2 common contact interval. One lost packet breaks consecutiveness. Intact packets arrive at their last sample, without transport delay. Null means no rate under the strict jitter ordering bound."
+}

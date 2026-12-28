@@ -3952,6 +3952,8 @@ the original start. On the [second index](docs/physical_ai/pai-5-codesign.md#sec
 one trajectory reaches its largest deviation at the handoff itself.
 Both six-second simulations meet the sampled arc and shoulder RMS limits.
 
-[Calibration drift](docs/physical_ai/pai-5-codesign.md#drift-between-calibration-readings)
-from −0.001 N·m inclusive to +0.004 N·m exclusive keeps this build
-within the two simulated readings for every modeled tare bias.
+The [third calibration replay](docs/physical_ai/pai-5-codesign.md#upper-drift-boundary-replay)
+extends the [drift analysis](docs/physical_ai/pai-5-codesign.md#drift-between-calibration-readings).
+Across the modeled tare biases, drift from −0.001 N·m inclusive to
++0.009 N·m exclusive yields one of three verified controller readings
+for this simulated build.

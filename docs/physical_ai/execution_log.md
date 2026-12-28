@@ -24954,3 +24954,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Calibration drift](pai-5-codesign.md#drift-between-calibration-readings) preserves the tested controller inputs for −0.001 ≤ drift < 0.004 N·m. Next replay the untested 0.345 N·m upper-bound witness on the original references, stopping at the first failure.
 - [Cable sensing](pai-2-compression.md#cable-contact-with-one-lost-sample) distinguishes five retained samples from five consecutive hits at 1.25° tilt. Both reports reproduced byte-identically. 47 focused tests passed and the site matched its sources.
 - WEB showed 19 reports with no reply on pricing. APP approval remains unverified. No upload, service run, debit or cloud action occurred.
+
+## 2026-12-28 KST — Third calibration input and packet delivery
+
+- [Upper drift replay](pai-5-codesign.md#upper-drift-boundary-replay) passed at 0.345 N·m. Verified the archive hashes, all motion handoffs and shoulder RMS from 192 commands. Independent rounding tests extend the interval to [−0.001, +0.009) N·m. Next test whether the same calibration protocol transfers to the opposite spring tolerance corner.
+- [Cable packet timing](pai-2-compression.md#delivery-of-cable-contact-samples) reproduced byte-identically. One lost pair raises the sufficient rate from 429 to 514 Hz at 1.25°. 62 focused tests passed and site generation matched.
+- WEB showed 19 reports with no preflight pricing reply. APP host approval remains unverified. No service run, upload, debit or cloud action occurred.
