@@ -2843,3 +2843,13 @@ a renderer or accounting for occlusion.
 show why a layout covering WEB 400 needs a fresh check on another mesh.
 A 17 µm translation of a source bushing leaves a missed phase even with
 512 rays. No service output was generated for these controls.
+
+## Non-nested rim sampling
+
+The [angular sweep](workcell-rim-alias-v1.json) tests integer ray counts
+on translated source bushing 0-0. At 18 µm translation, 35 rays cover
+every phase within the 50 µm depth tolerance. A 128-ray layout leaves
+42.12% of phase uncovered. At 17 µm translation, 1,343 rays cover every
+phase while 2,048 leave 21.63% uncovered. Direct ray casts at a shared
+starting angle confirm both reversals. These synthetic controls concern
+grid alignment on the source mesh. They do not establish an optimizer defect.

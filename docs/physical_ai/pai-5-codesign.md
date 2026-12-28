@@ -3089,3 +3089,14 @@ isolate either parameter. The high-preload return and repeat remain open.
 ```sh
 python -m projects.manipulator.embodiment_annular_opposite_high
 ```
+
+## High-preload station return
+
+The [return trace](embodiment-annular-opposite-high-return-v1.json) starts
+at the achieved fourth knot with the 0.336 N·m preload reading. Replaying
+the low-preload control's 64 timed commands yielded 0.185 mm endpoint
+error without clipping. Simulated shoulder RMS torque was 3.1614 N·m
+during return and 3.1595 N·m across all 128 commands in four seconds,
+below the 3.2835 N·m limit. The second index remains untested.
+
+Reproduce with `python -m projects.manipulator.embodiment_annular_opposite_high_return`.

@@ -3961,3 +3961,6 @@ evaluation group so the same episode cannot count as an independent test.
 The [high-preload positive sweep](docs/physical_ai/pai-5-codesign.md#positive-sweep-at-high-preload)
 passes 64 outward commands with 0.304 mm peak sampled arc error.
 The low- and high-preload cases use identical timed joint references.
+
+The simulated [high-preload return](docs/physical_ai/pai-5-codesign.md#high-preload-station-return)
+ends 0.185 mm from the station with no command clipping.

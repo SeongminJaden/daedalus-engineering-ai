@@ -1,0 +1,183 @@
+{
+  "schema": "daedalus.workcell_rim_alias.v1",
+  "source_sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+  "site": "bushing-0-0",
+  "limit": 4096,
+  "rows": [
+    {
+      "translation_x_um": 17,
+      "depth_mm": [
+        0.9999792429955794,
+        0.999979943350283
+      ],
+      "first_covered": 1343,
+      "checks": [
+        {
+          "rays": 128,
+          "covered": false,
+          "missed_phase_rad": 0.011670720834502019,
+          "uncovered_fraction": 0.9510158900513619
+        },
+        {
+          "rays": 256,
+          "covered": false,
+          "missed_phase_rad": 0.01227184630308513,
+          "uncovered_fraction": 0.9020317801027237
+        },
+        {
+          "rays": 512,
+          "covered": false,
+          "missed_phase_rad": 0.006135923151542565,
+          "uncovered_fraction": 0.8040635602054473
+        },
+        {
+          "rays": 1024,
+          "covered": false,
+          "missed_phase_rad": 0.0030679615757712823,
+          "uncovered_fraction": 0.6081271204108947
+        },
+        {
+          "rays": 1343,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 1344,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 2048,
+          "covered": false,
+          "missed_phase_rad": 0.0015339807878856412,
+          "uncovered_fraction": 0.21625424082178935
+        },
+        {
+          "rays": 4096,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "translation_x_um": 18,
+      "depth_mm": [
+        0.9989798368329592,
+        0.9989805371876632
+      ],
+      "first_covered": 35,
+      "checks": [
+        {
+          "rays": 35,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 36,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 128,
+          "covered": false,
+          "missed_phase_rad": 0.005168691851720725,
+          "uncovered_fraction": 0.4211829030503194
+        },
+        {
+          "rays": 256,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 512,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 1024,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 2048,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 4096,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        }
+      ]
+    },
+    {
+      "translation_x_um": 20,
+      "depth_mm": [
+        0.9969796237983113,
+        0.9969803241530149
+      ],
+      "first_covered": 11,
+      "checks": [
+        {
+          "rays": 11,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 12,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 128,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 256,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 512,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 1024,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 2048,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        },
+        {
+          "rays": 4096,
+          "covered": true,
+          "missed_phase_rad": null,
+          "uncovered_fraction": 0.0
+        }
+      ]
+    }
+  ],
+  "scope": "Synthetic translations of one isolated bushing. Coverage requires a rim hit within 50 micrometers of the lower depth bound for every grid phase. The first passing count applies only to this geometry."
+}

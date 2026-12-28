@@ -3229,3 +3229,12 @@ rays at 64 offsets per layout to locate missed contacts.
 
 Near tangency a smaller interference can be harder to detect. These results
 concern isolated projected surfaces and exclude occlusion from other parts.
+
+## Checking non-nested ray counts
+
+Run `python -m scripts.workcell_rim_alias` to regenerate the
+[shifted control results](workcell-rim-alias-v1.json). For the same phase
+origin, integer multiples of a passing count retain its rays. A larger
+count without that relationship can miss a narrow contact. For future
+returns, verify the exact proposed layout or use nested refinement.
+The first passing count in the archive is specific to each tested shift.

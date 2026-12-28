@@ -25050,3 +25050,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [High preload](pai-5-codesign.md#positive-sweep-at-high-preload) passed the outward index. Verified all four references, achieved handoffs and applied shoulder RMS. Next carry the achieved fourth-knot state into the 64-command station return with the same 0.336 N·m reading.
 - [Transfer controls](app-field-study.md#validating-the-frozen-rim-allocation) revealed an uncovered phase at 512 rays near tangency. All 36 uncompressed source sites had clear travel. 26 focused tests passed.
 - WEB still showed 19 reports without a pricing reply. APP access remains unverified. No service run, upload, debit or GPU session.
+
+## 2026-12-28 KST — High-preload station return and non-nested sampling
+
+- [Station return](pai-5-codesign.md#high-preload-station-return) passed with 3.1595 N·m four-second shoulder RMS. Next run the second 64-command index from the achieved return at 0.336 N·m and check six-second duty without resetting state.
+- Direct casts confirmed two losses of rim coverage on denser non-nested grids in the synthetic source mesh. 31 focused tests passed across both studies.
+- WEB showed 19 reports without a pricing reply. APP access and cloud license eligibility remain unverified. No uploads, GPU sessions or charges.
