@@ -3016,3 +3016,30 @@ It does not establish optical distortion or a separate defect.
 
 Run `python -m scripts.web_348_lens` with the archived GLBs. The test
 rejects a mixed radial triangle and a non-diagonal shared edge.
+
+## WEB 400 report export and vertex accounting
+
+On December 28, Download PDF returned three pages for the completed
+workcell job. The report and browser summary agree on file reduction
+(62.2%), triangle reduction (69.7%) and the displayed vertex counts.
+The [payload comparison](web-400-delivery.json) checks the archived
+GLBs independently. The private PDF is excluded from the repository.
+
+| Quantity | Source | Delivered | Reduction |
+|---|---:|---:|---:|
+| File bytes | 1,220,000 | 460,556 | 62.25% |
+| Triangles | 167,370 | 50,656 | 69.73% |
+| Reported vertices | 83,908 | 25,417 | 69.71% |
+| Decoded position entries | 83,908 | 51,060 | 39.15% |
+| Distinct scene positions | 83,812 | 25,414 | 69.68% |
+
+The report's vertex count is close to the exact scene positions in the
+return. It cannot directly predict the number of position entries an
+importer reads. The delivered GLB has 114 primitives across 103 meshes.
+Position merging ignores attribute seams. The service's precise counting
+stage remains unknown. The PDF also records texture growth from 536
+to 1,845 bytes. Decoding confirms one 160 × 160 PNG became three 1 × 1
+JPEGs. This corroborates the existing marker evidence.
+
+Reproduce with `python -m scripts.web_400_delivery` using the archived
+pair. Public controls cover instancing and an embedded texture.

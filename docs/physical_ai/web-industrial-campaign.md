@@ -31,8 +31,9 @@ third-party or customer data on the strength of a local file path.
    clarification. The old 388 display matches the historical caveat.
    Do not file it again. Draft 771 now restores after loading. The
    3DGS Editor remains inaccessible here despite its Resolved label.
-   Next check the non-rendering report export for the complex workcell
-   and compare with the archived job. Keep all account exports private.
+   The workcell PDF exported successfully. Keep it private. Next check
+   the WEB Jobs export options for a supported way to obtain a selected
+   artifact without opening a graphics viewer. Avoid duplicate downloads.
 4. When a run is possible, use one asset and a single stated target.
    Confirm the quote, balance and job history. Compare a returned file to
    its source in a second tool. Treat conversion format limitations separately

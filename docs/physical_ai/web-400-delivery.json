@@ -1,0 +1,62 @@
+{
+  "job": 400,
+  "reviewed": "2026-12-28",
+  "pdf": {
+    "triangles": [
+      167370,
+      50656
+    ],
+    "vertices": [
+      83908,
+      25417
+    ],
+    "image_bytes": [
+      536,
+      1845
+    ]
+  },
+  "source": {
+    "sha256": "7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b",
+    "file_bytes": 1220000,
+    "triangles": 167370,
+    "position_entries": 83908,
+    "exact_xyz": 83812,
+    "images": [
+      {
+        "bytes": 536,
+        "pixels": 25600
+      }
+    ],
+    "image_bytes": 536
+  },
+  "delivered": {
+    "sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+    "file_bytes": 460556,
+    "triangles": 50656,
+    "position_entries": 51060,
+    "exact_xyz": 25414,
+    "images": [
+      {
+        "bytes": 615,
+        "pixels": 1
+      },
+      {
+        "bytes": 615,
+        "pixels": 1
+      },
+      {
+        "bytes": 615,
+        "pixels": 1
+      }
+    ],
+    "image_bytes": 1845
+  },
+  "reduction_pct": {
+    "file_bytes": 62.2495081967213,
+    "triangles": 69.73412200513832,
+    "position_entries": 39.14763788911665,
+    "exact_xyz": 69.67737316852003,
+    "image_bytes": -244.21641791044775
+  },
+  "scope": "Manual report readings. Decoded scene entries count seams and instances. Exact XYZ merges positions globally regardless of material. Neither count measures resident GPU memory."
+}

@@ -25112,3 +25112,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Controlled retests](web-report-index.md#december-28-resolution-checks) verified restoration of draft 771 after loading. The 3DGS Editor still failed before file selection. No numeric quote, run, new upload or charge. Latest listed update remains December 18.
 - Two housing triangles explain the [WEB 348 lens envelope](web-report-index.md#camera-selection-in-web-348). One synthetic regression passed. No duplicate issue. APP installation access remains unverified.
+
+## 2026-12-28 KST — Workcell report export
+
+- [WEB 400](web-report-index.md#web-400-report-export-and-vertex-accounting) exported a readable three-page report. Independent decoding matched triangle and texture-byte figures. Position entries declined 39.15% compared with 69.7% for reported vertices. The accounting stage is unverified. Two public tests passed.
+- Pricing, platform attribution and preview inquiries remain New. No duplicate issue, upload, new optimization or charge. APP access remains unverified.
