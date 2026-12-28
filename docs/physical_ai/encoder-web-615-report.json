@@ -1,0 +1,21 @@
+{
+  "job": 615,
+  "source": {
+    "sha256": "c49f3a9f4b1aa7d60e963edde97d3b2c3739543d3d7b0c75bce943d8ebdeb447",
+    "vertices": 49152,
+    "triangles": 100356
+  },
+  "returned": {
+    "sha256": "3135aeaf1704795f765fc33d8fa0925e6c8c58d640d641abfc7ba12248ad5aea",
+    "vertices": 20254,
+    "triangles": 42560
+  },
+  "reduction_pct": 58.79313151041667,
+  "observed_2026_12_28": {
+    "web_summary": -1,
+    "pdf_summary": -1,
+    "web_qa": 20254,
+    "pdf_qa": 20254
+  },
+  "scope": "Manually transcribed WEB and PDF numbers. Counts verified on the archived GLB pair."
+}

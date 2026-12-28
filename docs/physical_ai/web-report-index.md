@@ -3054,3 +3054,22 @@ also matched. The direct download thus rules out a changed file or a ZIP
 envelope on this route as explanations for the 2,229-byte difference.
 It does not identify the processing stage behind the QA figure. Retain
 this evidence for the existing inquiry. No new optimization was run.
+
+## Encoder vertex count in the summary and QA table
+
+WEB Reports → encoder-disk-001, December 28. The chart and summary
+displayed 49,152 → −1 vertices with 100.0% reduction. The same discrepancy
+appeared in the exported PDF chart and summary. Both detailed QA tables
+showed 20,254 vertices. Switching reports and returning reproduced the
+summary. No new optimization was performed.
+
+The [GLB check](../../scripts/check_encoder_report.py) reads the single
+primitive's POSITION count and compares it with decoded vertices using
+trimesh with processing disabled. [Both paths](encoder-web-615-report.json)
+give 20,254 and 42,560 output triangles. The actual vertex reduction
+rounds to 58.8%. A report writer can reject negative counts before
+computing percentages and use the validated QA count where compatible.
+
+Run `python -m scripts.check_encoder_report RETURN.glb` with the original
+WEB 615 delivery and DracoPy installed. This display issue is independent
+of the encoder aperture measurements.
