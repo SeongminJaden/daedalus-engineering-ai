@@ -1,0 +1,89 @@
+{
+  "schema": "daedalus.tag_lens.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "radius_m": 0.06363962547965485,
+  "options": [
+    {
+      "vfov_deg": 50,
+      "open_offset_m": null
+    },
+    {
+      "vfov_deg": 55,
+      "open_offset_m": null
+    },
+    {
+      "vfov_deg": 60,
+      "open_offset_m": [
+        0.5306037535198977,
+        0.5517195364316212
+      ]
+    },
+    {
+      "vfov_deg": 65,
+      "open_offset_m": [
+        0.5308525868183056,
+        0.6153710941643317
+      ]
+    }
+  ],
+  "selected_vfov_deg": 60,
+  "offset_m": 0.5411616449757595,
+  "times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "visible": [
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100,
+    100
+  ],
+  "matched": {
+    "payload": [
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36
+    ],
+    "border": [
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28,
+      28
+    ],
+    "margin": [
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36,
+      36
+    ]
+  },
+  "scope": "Narrowest listed field with a sufficient guard and frame interval. Other scene geometry and nearest texels checked at nine poses. No distortion or detection model."
+}

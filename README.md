@@ -3922,3 +3922,8 @@ retains nominal stiffness. Only the first half-second segment was tested.
 a limit of one-point calibration. Both new simulated spring builds pass
 without bias. A −0.02 N·m offset raises one endpoint error to 1.030 mm,
 above the 1 mm requirement.
+
+[Zero-load tare](docs/physical_ai/pai-5-codesign.md#zero-load-tare)
+keeps the largest first-segment error below 0.365 mm on the two simulated
+builds when the same sensor offset affects both readings. Drift between
+readings remains untested.

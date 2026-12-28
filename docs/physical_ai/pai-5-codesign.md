@@ -2650,3 +2650,29 @@ segment. A zero-angle reading by itself cannot distinguish preload from
 an additive sensor offset.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_spring_bias`.
+
+## Zero-load tare
+
+The [tare experiment](embodiment-annular-spring-tare-v1.json) rounds
+an unloaded reading and a zero-angle spring reading separately to
+0.01 N·m, then subtracts integer counts. The same additive sensor bias
+affects both readings. Evaluating all rounding thresholds, signed ties
+and interval interiors from −0.02 to +0.02 N·m gives two possible
+controller inputs for each build.
+
+| True preload | Corrected counts | Preload error range | Largest endpoint error |
+| --- | --- | --- | ---: |
+| 0.304 N·m | 30, 31 | −0.004 to +0.006 N·m | 0.279 mm |
+| 0.336 N·m | 33, 34 | −0.006 to +0.004 N·m | 0.364 mm |
+
+For the previously failed −0.02 N·m case the corrected count is 30.
+Its endpoint error falls from 1.030 to 0.279 mm. Counts 30 and 34 reuse
+the corresponding zero-bias simulations with identical plant and controller
+inputs. Counts 31 and 33 required new simulations. All four cases pass the
+nine movement checks and the largest shoulder RMS is 3.2241 N·m.
+
+The result covers the first 0.5 s only. It assumes a truly unloaded tare,
+stationary bias and no additional sensor noise. It does not establish
+full-sequence accuracy or hardware performance.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_spring_tare`.

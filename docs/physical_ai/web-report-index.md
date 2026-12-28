@@ -2720,3 +2720,5 @@ The [alternate camera study](workcell-tag-turn.md#alternate-camera-position) rec
 [Camera mounting bounds](workcell-tag-turn.md#camera-mounting-tolerance) separate guard occlusion from image clipping in the synthetic workcell.
 
 The [full tag visibility audit](workcell-tag-turn.md#border-visibility) identifies missing border and margin cells despite full synthetic payload coverage.
+
+The [single-camera field of view](workcell-tag-turn.md#single-camera-field-of-view) covers all 900 synthetic cell observations at 60° vertical field and 541.16 mm lateral offset.

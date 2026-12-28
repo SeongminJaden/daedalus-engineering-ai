@@ -254,3 +254,20 @@ sample. This assumes exact correspondence between cameras. It does not
 demonstrate image fusion, tag detection or service performance.
 
 Reproduce with `.venv/bin/python -m scripts.tag_turn_border`.
+
+## Single-camera field of view
+
+The [lens comparison](tag-lens-v1.json) uses the radius enclosing all
+100 cell centers as the tag rotates. It allows half a pixel of sampling
+error when checking the 70 mm guard and image boundary at 1280 × 720.
+The 50° and 55° vertical fields yield no common offset under this bound.
+At 60°, the narrowest qualifying field tested, the open interval extends
+from approximately 530.60 to 551.72 mm along X.
+
+At the midpoint (541.16 mm), the full workcell check finds all 900 cell
+centers visible and consistent with the source texture across nine poses.
+This removes the need for cross-camera correspondence in the synthetic
+comparison. The calculation does not assess lens distortion, rendered
+contrast, actual tag decoding or a service output.
+
+Reproduce with `.venv/bin/python -m scripts.tag_turn_lens`.

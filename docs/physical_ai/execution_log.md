@@ -24906,3 +24906,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Two interior spring builds](pai-5-codesign.md#preload-sensor-bias) passed without bias. One of four biased runs failed tracking. Next compare against an independent zero-load tare before estimating preload.
 - [Full tag visibility](workcell-tag-turn.md#border-visibility) shows neither side alone covers every border and margin center. The union covers all 900 cell-time pairs given exact correspondence. 32 focused tests passed.
 - WEB showed 19 reports with no reply on #3. APP host approval remains unverified. No service test, upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Zero-load tare and single-camera marker coverage
+
+- [Tare calibration](pai-5-codesign.md#zero-load-tare) recovered the prior tracking failure under stationary bias. An independent integer sweep over 40,001 bias values per build confirmed the reachable counts. Next propagate the worst endpoint case through the remaining indexing segments without resetting.
+- A [single camera](workcell-tag-turn.md#single-camera-field-of-view) at 60° vertical field and 541.16 mm offset covers all 900 synthetic marker samples. 29 focused tests passed.
+- WEB listed 19 reports and no reply on #3. APP host approval remains unverified. No service test, upload, charge or cloud action occurred.
