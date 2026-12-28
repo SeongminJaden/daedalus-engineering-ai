@@ -1,0 +1,28 @@
+{
+  "source": {
+    "sha256": "6f12028871d6097b5bb3f5110b9d8f57611936d5747d98e7fb48ec3373ec880c",
+    "triangles": 96,
+    "housing_triangles": 0,
+    "named_xy_mm": [
+      16.00000075995922,
+      16.00000075995922
+    ],
+    "remaining_xy_mm": [
+      16.00000075995922,
+      16.00000075995922
+    ]
+  },
+  "returned": {
+    "sha256": "c85084809052a7a93a90e9ddb2ee2a34f3553fda308fd653a8097d6eb952cb3d",
+    "triangles": 93,
+    "housing_triangles": 2,
+    "named_xy_mm": [
+      29.970094561576843,
+      25.02594143152237
+    ],
+    "remaining_xy_mm": [
+      15.992186963558197,
+      15.992186963558197
+    ]
+  }
+}

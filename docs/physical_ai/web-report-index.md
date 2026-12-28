@@ -2990,3 +2990,29 @@ bound covers the complete perimeter and excludes the sheet interior.
 Run `python -m scripts.web_388_boundary` with the archived WEB pair.
 The [public controls](../../tests/test_web_388_boundary.py) check a
 known translation, reversed edges, a connectivity change and a tie.
+
+## December 28 resolution checks
+
+Two reports changed to Resolved without written replies. For draft 771,
+Continue in Optimizer initially showed the empty import step, then restored
+complex-workcell-001 (1.16 MB) and the saved project. The final review
+showed GLB and USD and warned that execution incurs a charge. No numeric
+quote appeared. No job was started.
+
+The 3DGS Editor still showed a generic error before file selection in
+this Chrome session. A WebGL context error appeared in the workspace log,
+but the cause of the editor failure remains unconfirmed. No file was
+selected. Do not open another report for this symptom.
+
+## Camera selection in WEB 348
+
+The [archived lens comparison](web-348-lens.json) resolves the apparent
+change from 16 × 16 mm to 29.970 × 25.026 mm. Two of the 93 triangles
+assigned to the returned lens tile the entire camera housing base.
+Excluding only those two leaves a 15.992 × 15.992 mm projected envelope.
+A diameter inferred from the named object's bounds would include the
+housing. This extends the named-selection observation from job 400.
+It does not establish optical distortion or a separate defect.
+
+Run `python -m scripts.web_348_lens` with the archived GLBs. The test
+rejects a mixed radial triangle and a non-diagonal shared edge.

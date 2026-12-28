@@ -25107,3 +25107,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - The [original WEB 388 report](web-report-index.md#historical-open-surface-report-and-perimeter) still carries the historical volume reading described by GRENETA. Both meshes have one open perimeter. All 512 edges matched and the continuous perimeter displacement was bounded above by 38.17 µm. Four tests passed.
 - No duplicate issue or rerun. Pricing, preview and platform inquiries remain pending. No APP session or spending. Check for a usable non-rendering workflow next.
+
+## 2026-12-28 KST — Resolved reports and camera selection
+
+- [Controlled retests](web-report-index.md#december-28-resolution-checks) verified restoration of draft 771 after loading. The 3DGS Editor still failed before file selection. No numeric quote, run, new upload or charge. Latest listed update remains December 18.
+- Two housing triangles explain the [WEB 348 lens envelope](web-report-index.md#camera-selection-in-web-348). One synthetic regression passed. No duplicate issue. APP installation access remains unverified.

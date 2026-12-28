@@ -29,8 +29,10 @@ third-party or customer data on the strength of a local file path.
    Prioritize the existing animated workcell draft once a quote is visible.
    WEB 386 preserved the cavity. Hold its QA discrepancy for stage
    clarification. The old 388 display matches the historical caveat.
-   Do not file it again. Next assess the latest organizer notices and
-   any available non-rendering WEB workflows before more offline controls.
+   Do not file it again. Draft 771 now restores after loading. The
+   3DGS Editor remains inaccessible here despite its Resolved label.
+   Next check the non-rendering report export for the complex workcell
+   and compare with the archived job. Keep all account exports private.
 4. When a run is possible, use one asset and a single stated target.
    Confirm the quote, balance and job history. Compare a returned file to
    its source in a second tool. Treat conversion format limitations separately
