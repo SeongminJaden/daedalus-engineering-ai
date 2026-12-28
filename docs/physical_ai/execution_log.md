@@ -25127,3 +25127,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [WEB 615 vertex counts](web-report-index.md#encoder-vertex-count-in-the-summary-and-qa-table) disagreed between the summary and QA in both browser and PDF. The decoded GLB and its accessor agreed with QA. A job-linked SaaS issue with the source GLB, automatic log and verification script link appeared as New. The original optical report remains separate and pending.
 - The source and wrong-return regression passed. No optimization rerun or charge. APP access remains unverified.
+
+## 2026-12-28 KST — Process inspection control
+
+- [Process elbow](web-report-index.md#process-elbow-001) passed the local 19 mm radius sweep. The oversized sphere and a simulated obstruction triggered the collision checks. Four new tests passed.
+- The latest four WEB reports and the quote request remain New. No upload, billed run or APP session. Review replies and existing deliveries before expanding the queue.

@@ -3073,3 +3073,25 @@ computing percentages and use the validated QA count where compatible.
 Run `python -m scripts.check_encoder_report RETURN.glb` with the original
 WEB 615 delivery and DracoPy installed. This display issue is independent
 of the encoder aperture measurements.
+
+### process-elbow-001
+
+Local synthetic control, unsubmitted. Generate with
+`python -m scripts.web_process_elbow source.glb` and reproduce the source
+measurement with `python -m scripts.check_process_elbow`. The 540,360-byte
+GLB contains 31,872 triangles. SHA-256
+`12fcbaa29945ff153d59e1b31569337e23f18f4a31a1c408d03b7b07e53a8865`.
+
+An inspection sphere follows two 12 mm tangents and a 75 mm radius
+quarter circle through a nominal 40 mm bore. At 129 equally spaced
+stations the smallest point-to-triangle distance was 19.982145 mm.
+Subtracting half a station spacing bounds the continuous minimum from
+below at 19.4282 mm. A 19 mm radius clears the surfaces. A 21 mm radius
+intersects them. This test covers the prescribed path only. It makes no
+claim about flow, physical tolerances or free motion off that path.
+
+For a future delivery, verify units, pose and wall continuity first.
+Stop on missing geometry or uncertain registration. Repeat the distance
+measurement on the decoded triangles. If the bounds straddle 19 mm,
+refine spacing before classifying. An intersection requires a witness
+within 19 mm. Archive its station and triangle before reporting.
