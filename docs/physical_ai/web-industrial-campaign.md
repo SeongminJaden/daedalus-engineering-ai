@@ -50,6 +50,7 @@ third-party or customer data on the strength of a local file path.
 | Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | Existing label-roll controls, check eligibility |
 | Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | Local control only, held for a working route |
 | Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [Local control only](web-report-index.md#process-elbow-001) |
+| Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [Local control only](workcell-packed-material.md), behind the animated draft |
 | Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Compare open-hole count and fixture datum error against flat sheet | Planned |
 | Battery module | Copper busbars, insulators, mirrored terminals and thermal pads | Check terminal separation and polarity alignment against single cell | Planned |
 | Outdoor mobile robot yard | Rough concrete, wet patches, mesh fencing and ramp edges | Compare traversable width and visibility at two fixed sun angles with dry baseline | Planned |
@@ -92,3 +93,18 @@ one film surface at alpha 36/255. An opaque override removes all 26.
 No lighting, camera blur or service export was tested. Only compare
 appearance on a route preserving alpha and base colour. Stop if the
 format drops those channels by design or registration cannot be verified.
+
+## Material follow-up after WEB 396
+
+GRENETA confirmed that its rerun kept all four spheres’ metallic and
+roughness factors. The archived source uses constant values on each
+sphere. Neither that source nor its old delivery binds a metallic-roughness
+texture. The reply therefore leaves spatial variation untested.
+
+Reuse the [existing packed map](workcell-packed-material.md) if the WEB
+route supports these channels and the input passes the live history and
+price checks. Compare the three channels on the same surface locations.
+If simplification changes triangle correspondence, stop the exact comparison
+and check [surface registration](workcell-material-surface.md) before
+interpreting pixel differences. Missing normal and emissive maps in the
+source leave those channels untested. Do not repeat the sphere submission.

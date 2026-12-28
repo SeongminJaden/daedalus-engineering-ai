@@ -25157,3 +25157,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - An [independent clipping check](web-report-index.md#web-339-seated-key-check) reproduced all eight archived WEB 339 surface areas within 0.0000001 mm². The flat-wall and incorrect-file tests passed.
 - The original measurement covers seated offsets only. No corrected delivery was available for verification. No additional job or report.
+
+## 2026-12-28 KST — Material coverage after WEB 396
+
+- The organizer's reply covers the four constant finishes. Inspection of both archived GLBs confirmed the absence of metallic-roughness maps. The [campaign](web-industrial-campaign.md#material-follow-up-after-web-396) now distinguishes this fix from spatial texture retention.
+- The existing packed-material source matched its recorded hash. Five local tests passed, including channel swaps and missing occlusion. No new asset, submission or charge.
