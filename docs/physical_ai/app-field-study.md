@@ -2970,3 +2970,5 @@ tag interpolation while preserving all binary samples. It has no service result.
 The [local rotation channel audit](workcell-tag-turn.md#local-rotation-channel-audit) provides an offline interpolation control. No service result is attributed to this test.
 
 [Transition probes](workcell-tag-turn.md#key-transitions) measure a 30-degree pre-key difference in the synthetic STEP control only.
+
+The [offline pivot control](workcell-tag-turn.md#pivot-relocation) isolates a 5.459 px projection error despite identical local rotation.

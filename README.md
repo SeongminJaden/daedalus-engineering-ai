@@ -3867,3 +3867,7 @@ at 17.9% to 24.4% indexing by task count in simulation.
 At [19.42% indexing](docs/physical_ai/pai-5-codesign.md#sensitivity-to-rms-limits),
 joints 1 and 2 limit the longer arm. Tightening all six illustrative RMS
 limits by 1% rules out every mix under the tighter precision requirement.
+
+[Integer batch analysis](docs/physical_ai/pai-5-codesign.md#integer-task-counts)
+finds 24 feasible batch sizes among 2 through 32 under the tighter precision
+requirement. A 0.5% reduction in all RMS budgets cuts that count to 12.

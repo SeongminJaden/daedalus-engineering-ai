@@ -24840,3 +24840,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [RMS sensitivity study](pai-5-codesign.md#sensitivity-to-rms-limits) leaves 0.77% common margin for the precise arbor and arc pair. The inverse solver confirmed each of four minima at ±1e-9 in multiplier. Next check integer batch sizes against the continuous optimum.
 - [Synthetic STEP transitions](workcell-tag-turn.md#key-transitions) reach twice the midpoint discrepancy immediately before three keys. The original channel report still replays byte-identically. 21 focused tests passed.
 - WEB shows 23 completed jobs and 19 reports. No reply appeared on #3. No new fix or APP approval was established. No service test, upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Integer task counts and pivot relocation
+
+- [Integer task counts](pai-5-codesign.md#integer-task-counts) matched inverse intervals for all 248 option, size and budget combinations. Next evaluate the missing return motions before treating task counts as schedules.
+- The [local pivot control](workcell-tag-turn.md#pivot-relocation) preserved the binary payload and rest pose while shifting the projected center 5.459 px at the final key. Both reports reproduced byte-identically. 26 focused tests passed.
+- WEB reports #1 through #5 showed no new reply. The APP page still requires host approval and lists reference limits below 100 million polygons and 4,000 MP combined. Account eligibility remains unverified. No service run, upload, charge or cloud action occurred.

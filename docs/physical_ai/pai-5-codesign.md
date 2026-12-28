@@ -2389,3 +2389,22 @@ illustrative budgets and continuous count fractions. It excludes reset,
 return and idle time and gives no motor temperature estimate.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_mix_margin`.
+
+## Integer task counts
+
+The [batch study](embodiment-annular-batches-v1.json) enumerates every
+positive pair of indexing and arbor counts totaling 2 through 32 tasks.
+For each total and design, it minimizes the largest joint RMS ratio using
+active durations including indexing setup. Ties favor fewer indexing tasks.
+
+With a 0.50 mm sampled arc limit and 0.35 mm arbor endpoint limit, only
+the 145.462 mm arm with four segments qualifies. The number of feasible
+totals falls from 24 of 31 to 12 of 31 when all six budgets decrease by
+0.5%. Both budgets admit one indexing and four arbor tasks as the smallest
+batch. Six indexing and 25 arbor tasks give the lowest multiplier, 0.992623,
+compared with the continuous lower bound of 0.992292.
+
+Each movement starts from its own initial condition. Sequence, return
+travel, idle time and thermal response remain outside this calculation.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_batches`.

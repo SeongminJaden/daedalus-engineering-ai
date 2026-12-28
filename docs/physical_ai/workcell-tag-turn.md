@@ -87,3 +87,16 @@ between keys.
 
 Run `.venv/bin/python -m scripts.audit_tag_turn_channel --edges` with the
 optional candidate path to check a returned GLB.
+
+## Pivot relocation
+
+The [synthetic control](tag-pivot-offset-v1.json) shifts the root pivot
+3 mm along X and translates the tag child equally in the opposite direction.
+The rest pose, rotation samples and binary payload stay fixed. At 90 degrees
+the tag center moves 4.243 mm relative to the reference, equivalent to
+5.459 pixels in the fixed overhead view. This exceeds the illustrative
+5 px threshold even though the rotation audit agrees to within 1e-12 degrees.
+Compare world positions alongside rotation channels on any return.
+Visibility and service behavior remain unmeasured.
+
+Reproduce with `.venv/bin/python -m scripts.tag_turn_pivot_offset`.

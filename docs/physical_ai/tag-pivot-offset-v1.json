@@ -1,0 +1,41 @@
+{
+  "schema": "daedalus.tag_pivot_offset.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "candidate_sha256": "e90f377d667cb26726ea1715a51c8d60171deeeb24e63ed0b17709ed1473ae73",
+  "pivot_shift_x_mm": 3,
+  "times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "max_rotation_error_deg": 4.88895901299373e-15,
+  "center_error_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.7831571595525876,
+    1.5529142827589082,
+    2.296100621538713,
+    3.0000000403834615,
+    3.652568592549553,
+    4.242640687119132
+  ],
+  "projected_error_px": [
+    0.0,
+    0.0,
+    0.0,
+    1.0076915691042712,
+    1.9981412558007585,
+    2.954402203845607,
+    3.860112508878739,
+    4.699775174615027,
+    5.459023388857423
+  ],
+  "scope": "Synthetic root pivot and translated child only. No visibility or service measurement."
+}
