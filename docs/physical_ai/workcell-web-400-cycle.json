@@ -1,0 +1,453 @@
+{
+  "schema": "daedalus.bore_cycle.v1",
+  "visual_sha256": "89ed5d99dfe970c26dd88b38ea7765fd3dc024348ec39515360fcddfe9d5b7b1",
+  "collision_sha256": "875b7222641494d7b119adbd7e73ff3007b3c582e7563ffab9067c4d0018b617",
+  "archive_sha256": "f09885a928638e3c42ccf568295fc58c2291988d4efe987b0bd586fd4f2a7bc4",
+  "schedules": {
+    "aligned": [
+      [
+        "bushing-0-0",
+        "bushing-1-0",
+        "bushing-2-0",
+        "bushing-3-0"
+      ],
+      [
+        "bushing-0-1",
+        "bushing-1-1",
+        "bushing-2-1",
+        "bushing-3-1"
+      ],
+      [
+        "bushing-0-2",
+        "bushing-1-2",
+        "bushing-2-2",
+        "bushing-3-2"
+      ],
+      [
+        "bushing-0-3",
+        "bushing-1-3",
+        "bushing-2-3",
+        "bushing-3-3"
+      ],
+      [
+        "bushing-0-4",
+        "bushing-1-4",
+        "bushing-2-4",
+        "bushing-3-4"
+      ],
+      [
+        "bushing-0-5",
+        "bushing-1-5",
+        "bushing-2-5",
+        "bushing-3-5"
+      ],
+      [
+        "bushing-0-6",
+        "bushing-1-6",
+        "bushing-2-6",
+        "bushing-3-6"
+      ],
+      [
+        "bushing-0-7",
+        "bushing-1-7",
+        "bushing-2-7",
+        "bushing-3-7"
+      ],
+      [
+        "bushing-0-8",
+        "bushing-1-8",
+        "bushing-2-8",
+        "bushing-3-8"
+      ]
+    ],
+    "staggered": [
+      [
+        "bushing-0-0",
+        "bushing-1-2",
+        "bushing-2-4",
+        "bushing-3-6"
+      ],
+      [
+        "bushing-0-1",
+        "bushing-1-3",
+        "bushing-2-5",
+        "bushing-3-7"
+      ],
+      [
+        "bushing-0-2",
+        "bushing-1-4",
+        "bushing-2-6",
+        "bushing-3-8"
+      ],
+      [
+        "bushing-0-3",
+        "bushing-1-5",
+        "bushing-2-7",
+        "bushing-3-0"
+      ],
+      [
+        "bushing-0-4",
+        "bushing-1-6",
+        "bushing-2-8",
+        "bushing-3-1"
+      ],
+      [
+        "bushing-0-5",
+        "bushing-1-7",
+        "bushing-2-0",
+        "bushing-3-2"
+      ],
+      [
+        "bushing-0-6",
+        "bushing-1-8",
+        "bushing-2-1",
+        "bushing-3-3"
+      ],
+      [
+        "bushing-0-7",
+        "bushing-1-0",
+        "bushing-2-2",
+        "bushing-3-4"
+      ],
+      [
+        "bushing-0-8",
+        "bushing-1-1",
+        "bushing-2-3",
+        "bushing-3-5"
+      ]
+    ],
+    "stride_two": [
+      [
+        "bushing-0-0",
+        "bushing-1-2",
+        "bushing-2-4",
+        "bushing-3-6"
+      ],
+      [
+        "bushing-0-2",
+        "bushing-1-4",
+        "bushing-2-6",
+        "bushing-3-8"
+      ],
+      [
+        "bushing-0-4",
+        "bushing-1-6",
+        "bushing-2-8",
+        "bushing-3-1"
+      ],
+      [
+        "bushing-0-6",
+        "bushing-1-8",
+        "bushing-2-1",
+        "bushing-3-3"
+      ],
+      [
+        "bushing-0-8",
+        "bushing-1-1",
+        "bushing-2-3",
+        "bushing-3-5"
+      ],
+      [
+        "bushing-0-1",
+        "bushing-1-3",
+        "bushing-2-5",
+        "bushing-3-7"
+      ],
+      [
+        "bushing-0-3",
+        "bushing-1-5",
+        "bushing-2-7",
+        "bushing-3-0"
+      ],
+      [
+        "bushing-0-5",
+        "bushing-1-7",
+        "bushing-2-0",
+        "bushing-3-2"
+      ],
+      [
+        "bushing-0-7",
+        "bushing-1-0",
+        "bushing-2-2",
+        "bushing-3-4"
+      ]
+    ]
+  },
+  "rows": [
+    {
+      "radius_reduction_um": 0,
+      "blocked": 36,
+      "delays": {
+        "aligned": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "intact": 1,
+          "one_loss": 2
+        },
+        "staggered": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "intact": 1,
+          "one_loss": 2
+        },
+        "stride_two": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "intact": 1,
+          "one_loss": 2
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 50,
+      "blocked": 29,
+      "delays": {
+        "aligned": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "intact": 1,
+          "one_loss": 2
+        },
+        "staggered": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "intact": 1,
+          "one_loss": 2
+        },
+        "stride_two": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "intact": 1,
+          "one_loss": 2
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 100,
+      "blocked": 19,
+      "delays": {
+        "aligned": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "intact": 1,
+          "one_loss": 2
+        },
+        "staggered": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "intact": 1,
+          "one_loss": 2
+        },
+        "stride_two": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "intact": 1,
+          "one_loss": 2
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 150,
+      "blocked": 7,
+      "delays": {
+        "aligned": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            7,
+            8
+          ],
+          "intact": 3,
+          "one_loss": 4
+        },
+        "staggered": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "intact": 3,
+          "one_loss": 5
+        },
+        "stride_two": {
+          "flagged_frames": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "intact": 3,
+          "one_loss": 4
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 200,
+      "blocked": 2,
+      "delays": {
+        "aligned": {
+          "flagged_frames": [
+            2,
+            7
+          ],
+          "intact": 5,
+          "one_loss": 9
+        },
+        "staggered": {
+          "flagged_frames": [
+            0,
+            1
+          ],
+          "intact": 8,
+          "one_loss": 9
+        },
+        "stride_two": {
+          "flagged_frames": [
+            0,
+            5
+          ],
+          "intact": 5,
+          "one_loss": 9
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 250,
+      "blocked": 1,
+      "delays": {
+        "aligned": {
+          "flagged_frames": [
+            7
+          ],
+          "intact": 9,
+          "one_loss": 18
+        },
+        "staggered": {
+          "flagged_frames": [
+            1
+          ],
+          "intact": 9,
+          "one_loss": 18
+        },
+        "stride_two": {
+          "flagged_frames": [
+            5
+          ],
+          "intact": 9,
+          "one_loss": 18
+        }
+      }
+    },
+    {
+      "radius_reduction_um": 350,
+      "blocked": 0,
+      "delays": {
+        "aligned": {
+          "flagged_frames": [],
+          "intact": null,
+          "one_loss": null
+        },
+        "staggered": {
+          "flagged_frames": [],
+          "intact": null,
+          "one_loss": null
+        },
+        "stride_two": {
+          "flagged_frames": [],
+          "intact": null,
+          "one_loss": null
+        }
+      }
+    }
+  ],
+  "scope": "Stationary mid-bore labels, any cyclic start, one-based frames to first flag. At most one entire frame erased over two cycles. Null denotes no blocked site. No motion timing or stopping model."
+}

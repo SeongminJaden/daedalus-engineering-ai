@@ -25026,3 +25026,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Outward index](pai-5-codesign.md#opposite-sector-outward-index) passed all 64 commands. Independently verified handoffs and applied torque RMS. Next simulate the 64-command return to the station from the achieved fourth knot, retaining the same spring and calibration.
 - [Inspection coverage](web-report-index.md#four-site-inspection-of-the-bushing-bank) measures missed interference across candidate layouts. The source GLB passed the offline reader. 26 focused tests passed. Updated the separate workcell_400_audit digest after verifying that the earlier archive redaction left geometry unchanged. The inspection reader pins the source GLB and contact archive directly.
 - WEB showed 19 reports without pricing clarification. APP eligibility remains unverified. No upload, service job, credit debit or GPU launch.
+
+## 2026-12-28 KST — Opposite return and cyclic bushing coverage
+
+- [Station return](pai-5-codesign.md#opposite-sector-station-return) passed. Verified source hashes, all 128 commands, handoffs and RMS. Next carry the achieved station state into the second 64-command index with fixed 0.304 N·m calibration, then check six-second duty.
+- [Inspection cycles](web-report-index.md#cyclic-inspection-of-the-bushing-bank) bound detection under one erased frame. The uncompressed control remained clear. 28 focused tests passed.
+- WEB still showed 19 reports with no pricing reply. APP eligibility remains unverified. No uploads, service jobs, GPU sessions or charges.

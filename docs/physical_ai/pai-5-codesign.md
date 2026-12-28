@@ -3035,3 +3035,17 @@ Return, repeat and six-second duty remain open.
 ```sh
 python -m projects.manipulator.embodiment_annular_opposite_index
 ```
+
+## Opposite sector station return
+
+The [64-command direct return](embodiment-annular-opposite-return-v1.json)
+inherits the achieved fourth-knot state. The low-preload controller retains
+its 0.304 N·m estimate. Endpoint error was 0.186 mm. Return shoulder RMS
+was 3.1934 N·m and RMS over all 128 commands was 3.1915 N·m, below the
+3.2835 N·m limit. Peak requested torque was 3.212 N·m and modeled stress
+reached 78.151 kPa. The achieved station state differs from the initial
+release. Six-second duty remains unresolved until the second index runs.
+
+```sh
+python -m projects.manipulator.embodiment_annular_opposite_return
+```

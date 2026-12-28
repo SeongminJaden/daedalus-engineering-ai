@@ -2802,3 +2802,15 @@ sites blocked at mid-bore. Of 3,024 layouts inspecting one site per row
 in distinct columns, 64 miss every blocked site. At 250 µm reduction only
 one site remains blocked and 2,688 layouts miss it. These are exhaustive
 counts on one scene. They do not estimate production failure probabilities.
+
+## Cyclic inspection of the bushing bank
+
+The [nine-frame schedules](workcell-web-400-cycle.json) visit each of the
+36 sites once. Each frame probes four rows. At 200 µm radius reduction,
+two sites remain blocked. With unknown starting phase, aligned columns
+find a blocked site within five frames. Offsetting the rows by 0, 2, 4
+and 6 columns increases the bound to eight. Advancing those offsets by
+two columns per frame restores the five-frame bound. Losing one entire
+frame increases all three bounds to nine. With only one blocked site at
+250 µm reduction, the worst case reaches 18 frames after a loss.
+These are model bounds for static geometry, independent of motion speed.

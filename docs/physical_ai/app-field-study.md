@@ -3175,3 +3175,12 @@ return in the same frame. The local source control clears all 36 sites.
 Candidate box centers are evaluated against 128 fixed source bore planes.
 This tests visual-axis registration at mid-bore. It does not establish
 full insertion, returned mesh contact behavior or desktop performance.
+
+## Cyclic four-probe control
+
+Run `python -m scripts.workcell_bore_cycle --candidate FILE.glb SHA256`
+on a pinned return in the reference frame. The three plans all visit
+every site. A null delay denotes an entirely clear bank. The uncompressed
+source produced no alarms. The [WEB baseline](web-report-index.md#cyclic-inspection-of-the-bushing-bank)
+uses archived axes and analytical radius changes. The plans assume
+stationary obstruction labels and do not model physical probe travel.
