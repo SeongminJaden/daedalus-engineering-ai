@@ -24852,3 +24852,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Both [station returns](pai-5-codesign.md#return-to-the-indexing-station) passed nine movement checks. Shoulder RMS during return exceeded the illustrative combined-duty limit on both arms. Recompute the duty with the return included and propagate the achieved state into the next index.
 - [World landmark tracking](workcell-tag-turn.md#world-landmark-audit) separates the matched STEP and pivot controls. Both reports reproduced byte-identically. Independent integration confirmed all 12 joint RMS values. 15 focused tests passed.
 - WEB still lists 19 reports with no reply on #3. APP still requires host approval. No service test, upload, credit use or cloud action occurred.
+
+## 2026-12-28 KST — Return-inclusive duty and UV orientation
+
+- [Duty with the return stroke](pai-5-codesign.md#duty-with-the-return-stroke) changes the optimal count pair to three indexing and 23 arbor movements under strict precision. Direct sample concatenation verified all 62 arm and batch optima. Next propagate the achieved return state into a second index without resetting.
+- The [offline UV reflection](workcell-tag-turn.md#projected-landmark-orientation) reversed signed landmark area at all nine samples. The pivot and STEP controls preserved orientation. Both reports reproduced byte-identically. 21 focused tests passed.
+- WEB listed 19 reports and no reply to #3. The APP page still requires host approval. No service test, upload, charge or cloud action occurred.

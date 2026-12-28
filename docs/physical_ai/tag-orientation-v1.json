@@ -1,0 +1,42 @@
+{
+  "schema": "daedalus.tag_orientation.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "candidate_sha256": "e9cbdda44e51b2967f147038357c6d02aa483d9af3efb597b074694ec5a8c224",
+  "times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "uv_bottom_left": [
+    [
+      0.23,
+      0.37
+    ],
+    [
+      0.81,
+      0.28
+    ],
+    [
+      0.42,
+      0.84
+    ]
+  ],
+  "signed_area_ratio": [
+    -1.0000000000000033,
+    -1.0000000000000033,
+    -1.0000000000000033,
+    -1.0000000000000038,
+    -1.0000000000000067,
+    -1.000000000000003,
+    -0.999999999999999,
+    -1.0000000000000018,
+    -1.0000000000000047
+  ],
+  "scope": "Projected UV0 triangle only. A reversal cannot identify its cause or establish visibility."
+}

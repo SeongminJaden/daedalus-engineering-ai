@@ -2433,3 +2433,28 @@ the original station release by up to 0.00147 rad and velocities by up to
 the arbor and motor temperatures remain unmeasured.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_return`.
+
+## Duty with the return stroke
+
+The [paired duty calculation](embodiment-annular-return-duty-v1.json)
+adds one two-second return to the approach, hold and four indexing segments.
+It checks position, velocity and reference continuity before combining
+squared joint torques. Each arbor task still starts independently and lasts
+two seconds. Only the 145.462 mm arm passes both precision requirements.
+
+| Quantity for the longer arm | Without return | With return |
+| --- | ---: | ---: |
+| Indexing duration including setup | 4.5 s | 6.5 s |
+| Indexing count share minimizing maximum RMS utilization | 19.42% | 11.42% |
+| Best count pair (index, arbor), total at most 32 | (6, 25) | (3, 23) |
+| Eligible sizes at original budgets | 24 of 31 | 25 of 31 |
+| Eligible sizes at 99.5% budgets | 12 of 31 | 20 of 31 |
+
+The set of eligible sizes changes in both directions. A five-task batch
+loses eligibility at the original budgets while six tasks become feasible.
+Each batch size permits a new choice of counts. More qualifying sizes do
+not imply higher throughput. At equal counts the longer arm's shoulder
+RMS reaches 3.439 N·m, above its illustrative 3.30 N·m budget.
+Transfer between tasks, resets, idle time and heating remain unmodeled.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_return_duty`.

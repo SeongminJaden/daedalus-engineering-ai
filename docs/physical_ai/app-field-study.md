@@ -2974,3 +2974,5 @@ The [local rotation channel audit](workcell-tag-turn.md#local-rotation-channel-a
 The [offline pivot control](workcell-tag-turn.md#pivot-relocation) isolates a 5.459 px projection error despite identical local rotation.
 
 The [world landmark audit](workcell-tag-turn.md#world-landmark-audit) distinguishes two synthetic failures using one UV coordinate. No service output has been evaluated with it.
+
+The [three-landmark orientation control](workcell-tag-turn.md#projected-landmark-orientation) detects a synthetic UV reflection that preserves the rotation channel.

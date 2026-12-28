@@ -3855,6 +3855,8 @@ retrospective evaluation cohort. Shared setup traces are stored once.
 compares two-second simulated movements. Four segments improve sampled arc
 accuracy and increase peak sampled joint power on both arms.
 
+### Simulated task mixes before the return stroke
+
 [Joint torque across task mixes](docs/physical_ai/pai-5-codesign.md#joint-torque-across-task-mixes)
 bounds simulated RMS torque by axis. At equal task counts, including approach
 and hold raises indexing to 69.23% of modeled active time.
@@ -3872,6 +3874,13 @@ limits by 1% rules out every mix under the tighter precision requirement.
 finds 24 feasible batch sizes among 2 through 32 under the tighter precision
 requirement. A 0.5% reduction in all RMS budgets cuts that count to 12.
 
+### Including the return stroke
+
 [Returning to the indexing station](docs/physical_ai/pai-5-codesign.md#return-to-the-indexing-station)
 takes two simulated seconds with a 110 g payload. Both arms finish within
 0.20 mm of the target, but neither recovers the exact starting joint state.
+
+[Including that return](docs/physical_ai/pai-5-codesign.md#duty-with-the-return-stroke)
+shifts the longer arm's optimal indexing share from 19.42% to 11.42%
+by task count. Three indexing and 23 arbor tasks give the lowest
+utilization among batches of 2 through 32 independently initialized tasks.

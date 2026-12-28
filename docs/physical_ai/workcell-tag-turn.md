@@ -116,3 +116,18 @@ pivot control or append a GLB path. The reader expects the named two-node
 hierarchy, a rigid indexed triangle primitive and matching UV0 semantics.
 An unsupported layout requires separate review. Texture content, visibility,
 detection and actual service behavior remain unverified.
+
+## Projected landmark orientation
+
+The [reflection control](tag-orientation-v1.json) replaces the horizontal
+texture coordinate u with 1 − u on the tag. Three ordered UV landmarks
+define a triangle in the overhead image. Its signed area divided by the
+reference area is −1 at all nine times. The STEP and relocated pivot
+controls retain +1 despite their position errors. Local rotation alone
+cannot distinguish the reflected mapping from the original.
+
+Run `.venv/bin/python -m scripts.audit_tag_turn_orientation` or append
+a candidate GLB path with the same hierarchy and UV convention. A negative
+ratio indicates reversed projected orientation. Check camera pose, surface
+orientation and texture transforms before attributing a cause. Actual tag
+decoding and service output remain unmeasured.
