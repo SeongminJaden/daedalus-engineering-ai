@@ -1,0 +1,140 @@
+{
+  "schema": "daedalus.tag_guard_view.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "candidate_sha256": "5a84124a6e26f37c1eec4d7c239312e8b0a95a862a6855a89b656bb327dddea5",
+  "guard_width_mm": 70,
+  "times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "views": [
+    {
+      "offset_x_m": 0.0,
+      "visible": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "other_triangles": 499144,
+      "blocked_by_workcell": {},
+      "outside_frame": 0,
+      "eligible": false
+    },
+    {
+      "offset_x_m": 0.2,
+      "visible": [
+        18,
+        18,
+        18,
+        16,
+        17,
+        15,
+        17,
+        16,
+        18
+      ],
+      "other_triangles": 499144,
+      "blocked_by_workcell": {},
+      "outside_frame": 0,
+      "eligible": false
+    },
+    {
+      "offset_x_m": 0.3,
+      "visible": [
+        30,
+        30,
+        30,
+        29,
+        30,
+        30,
+        30,
+        29,
+        30
+      ],
+      "other_triangles": 499144,
+      "blocked_by_workcell": {},
+      "outside_frame": 0,
+      "eligible": false
+    },
+    {
+      "offset_x_m": 0.35,
+      "visible": [
+        36,
+        36,
+        36,
+        34,
+        34,
+        33,
+        34,
+        34,
+        36
+      ],
+      "other_triangles": 499144,
+      "blocked_by_workcell": {},
+      "outside_frame": 0,
+      "eligible": false
+    },
+    {
+      "offset_x_m": 0.4,
+      "visible": [
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36,
+        36
+      ],
+      "other_triangles": 499144,
+      "blocked_by_workcell": {},
+      "outside_frame": 0,
+      "eligible": true
+    },
+    {
+      "offset_x_m": 0.5,
+      "visible": [
+        18,
+        18,
+        18,
+        16,
+        16,
+        15,
+        16,
+        16,
+        18
+      ],
+      "other_triangles": 499144,
+      "blocked_by_workcell": {},
+      "outside_frame": 173,
+      "eligible": false
+    }
+  ],
+  "first_clear_offset_m": 0.4,
+  "step_cell_errors": [
+    0,
+    0,
+    0,
+    10,
+    0,
+    10,
+    0,
+    10,
+    0
+  ],
+  "scope": "First listed source view with 324 clear correct probes. Matched STEP shares the source plane and occluders. No physical calibration or service measurement."
+}

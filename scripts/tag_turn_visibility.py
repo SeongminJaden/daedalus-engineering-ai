@@ -38,8 +38,7 @@ def probe_targets(blob, camera):
     return targets
 
 
-def report():
-    blob, camera, _ = payload.inputs()
+def workcell_mask(blob, camera, targets):
     motion, _ = build()
     scene = trimesh.load_scene(io.BytesIO(blob), file_type="glb", process=False)
     objects = {}
@@ -50,7 +49,6 @@ def report():
         objects[name] = scene.geometry[geom].copy().apply_transform(transform).triangles
     if len(objects) != 146 or not set(TRACKS).issubset(objects):
         raise ValueError("Incomplete workcell")
-    targets = probe_targets(blob, camera)
     eye = np.asarray(camera["eye"])
     times = payload.audit.channel.TIMES
     offsets = [sample(motion, t) for t in times]
@@ -64,8 +62,15 @@ def report():
         if mask.any():
             blockers[name] = int(mask.sum())
             flags |= mask
+    return flags, blockers, sum(len(t) for t in objects.values())
+
+
+def report():
+    blob, camera, _ = payload.inputs()
+    flags, blockers, count = workcell_mask(blob, camera, probe_targets(blob, camera))
+    times = payload.audit.channel.TIMES
     return dict(schema="daedalus.tag_visibility.v1", source_sha256=payload.tag.sha(blob),
-                times_s=times.tolist(), other_triangles=sum(len(t) for t in objects.values()),
+                times_s=times.tolist(), other_triangles=count,
                 clear_of_36=(~flags).sum(axis=1).tolist(), blocked_by=blockers,
                 scope="Synthetic 1280 x 720 source only. Double-sided opaque intersections at or before "
                       "the plate count as blocked. No rendering or service measurement.")

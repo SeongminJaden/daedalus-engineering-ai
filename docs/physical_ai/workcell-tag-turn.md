@@ -204,3 +204,19 @@ errors and repeat from a clear view before interpreting apparent agreement.
 
 Reproduce with `.venv/bin/python -m scripts.tag_turn_guard`. This is a
 synthetic visibility study with no service or detector measurements.
+
+## Alternate camera position
+
+The [camera placement study](tag-guard-view-v1.json) holds the 70 mm
+guard fixed and translates the overhead camera and its aim point together
+along X. Six positions are evaluated against the source alone. A view
+qualifies when all 324 payload probes are in frame, unobstructed by the
+guard or workcell and consistent with the source texture.
+
+Only the 400 mm offset qualifies. At 350 mm the guard still hides up to
+three probes per frame. At 500 mm, 173 probes fall outside the image.
+At the selected position the STEP control differs at 10 of 36 cells at
+each moving midpoint and none at the five keys. The offset is specific
+to this camera and scene. No physical camera or service output was tested.
+
+Reproduce with `.venv/bin/python -m scripts.tag_turn_guard_view`.

@@ -3907,3 +3907,8 @@ has only 0.000090 N·m RMS margin. Assisted motion remains untested.
 [Passive shoulder spring](docs/physical_ai/pai-5-codesign.md#passive-shoulder-spring)
 compares six ideal designs on recorded motion. Four meet the tighter torque
 limits. The lowest qualifying preload is 0.32 N·m at 0.5 N·m/rad stiffness.
+
+[Closed-loop spring replay](docs/physical_ai/pai-5-codesign.md#closed-loop-spring-replay)
+reveals a tracking failure hidden by the fixed-motion calculation. Nominal
+compensation reduces shoulder RMS from 3.524 to 3.206 N·m, but all four
+tested tolerance corners exceed 1 mm endpoint error on the first segment.

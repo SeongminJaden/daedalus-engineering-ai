@@ -40,11 +40,19 @@ def correction(plant, controller, q, mass):
     return np.clip(difference, -corrected.BIAS_LIMIT_NM, corrected.BIAS_LIMIT_NM)
 
 
-def movement(arm, controller_arm, measure, state, target, goal, ticks, inertia, protocol, *, mass):
+def movement(arm, controller_arm, measure, state, target, goal, ticks, inertia, protocol, *, mass, shoulder_spring=None):
     limits = protocol["limits"]
     shoulder, = [i for i,j in enumerate(arm.actuated_joints()) if j.name == "j2_shoulder"]
     elbow, = [i for i,j in enumerate(arm.actuated_joints()) if j.child == "forearm"]
-    solve = payload.plant(shoulder,inertia,mass)
+    rigid_solve = payload.plant(shoulder,inertia,mass)
+    solve = rigid_solve
+    if shoulder_spring is not None:
+        def net_torque(q, motor):
+            net = motor.copy()
+            net[shoulder] += shoulder_spring.actual(q[shoulder])
+            return net
+        def solve(model, q, v, motor, density):
+            return rigid_solve(model, q, v, net_torque(q, motor), density)
     beam = loaded.replay.SCHEDULE.parent.beam.beam
     section = beam.section(arm)
     knots = [state["reference_q_rad"],target]
@@ -64,13 +72,16 @@ def movement(arm, controller_arm, measure, state, target, goal, ticks, inertia, 
             bias = correction(arm, controller_arm, q, mass) if arm is not controller_arm else np.zeros_like(q)
             rigid = rigid + bias
             request = payload.controller.compensate(rigid,accel,shoulder,inertia)
+            if shoulder_spring is not None:
+                request[shoulder] -= shoulder_spring.nominal(q[shoulder])
             cap = limits["torque_cap_nm"]
             applied = np.clip(request,-cap,cap)
             row["command"] = dict(requested_nm=request.tolist(),applied_nm=applied.tolist(),
                                   gravity_correction_nm=bias.tolist(), clipped_joints=np.flatnonzero(request!=applied).tolist())
         for side,tau in (("incoming",previous),("outgoing",applied)):
             if tau is not None:
-                b = beam.response(arm,section,(q,v,solve(arm,q,v,tau,2700.)),mass,tau,elbow)
+                net = tau if shoulder_spring is None else net_torque(q, tau)
+                b = beam.response(arm,section,(q,v,rigid_solve(arm,q,v,net,2700.)),mass,net,elbow)
                 samples.append(dict(tick=tick,side=side,stress_pa=b["peak_stress_pa"],displacement_m=b["tip_displacement_m"]))
         if applied is None:
             break

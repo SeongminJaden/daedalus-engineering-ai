@@ -2714,3 +2714,5 @@ The [local pixel phase sweep](workcell-tag-turn.md#sensitivity-to-camera-samplin
 All 324 [source payload rays](workcell-tag-turn.md#source-line-of-sight) clear the surrounding synthetic workcell. Returned geometry remains untested.
 
 A [synthetic guard](workcell-tag-turn.md#guard-occlusion) hides every STEP disagreement while leaving two visible probes at each moving midpoint.
+
+The [alternate camera study](workcell-tag-turn.md#alternate-camera-position) recovers all 324 synthetic payload probes behind a 70 mm guard by shifting the camera 400 mm.

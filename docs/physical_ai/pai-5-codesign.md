@@ -2572,3 +2572,33 @@ holds motion fixed. Spring mounting, inertia, friction, assisted tracking
 and motor temperatures remain untested.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_spring`.
+
+## Closed-loop spring replay
+
+The [six-case simulation](embodiment-annular-spring-replay-v1.json) starts
+the 145.462 mm arm at its achieved unassisted station release. The controller
+subtracts the nominal spring torque before clipping motor commands at 32 Hz.
+The plant adds the actual angle-dependent spring torque during the 256 Hz
+integration. Beam loads include both contributions. Every case follows the
+same first 0.5 s segment with a 110 g payload. The unassisted run reproduces
+the archived baseline exactly.
+
+| Preload and stiffness relative to nominal | Shoulder motor RMS (N·m) | Endpoint error (mm) | Movement checks |
+| --- | ---: | ---: | --- |
+| Unassisted control | 3.5244 | 0.1432 | Pass |
+| 100%, 100% | 3.2062 | 0.1423 | Pass |
+| 90%, 90% | 3.2242 | 1.1101 | Tracking fails |
+| 90%, 110% | 3.2236 | 1.0680 | Tracking fails |
+| 110%, 90% | 3.1878 | 1.3907 | Tracking fails |
+| 110%, 110% | 3.1888 | 1.3183 | Tracking fails |
+
+All assisted cases stay below 3.2835 N·m over this segment. None clips a
+motor command. At each tested tolerance corner the endpoint exceeds the
+1 mm limit while the other eight checks pass. The controller assumes the
+same 0.32 N·m preload and 0.5 N·m/rad stiffness throughout. The fixed-motion
+screen cannot predict this tracking error.
+
+These four samples do not bound all intermediate builds. Spring-equipped
+commissioning, full-sequence duty, attachment loads and hardware performance
+remain untested. Reproduce with
+`.venv/bin/python -m projects.manipulator.embodiment_annular_spring_replay`.

@@ -24888,3 +24888,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - Four of six [spring designs](pai-5-codesign.md#passive-shoulder-spring) meet the tighter duty target on recorded motion. A 21 by 21 parameter grid confirmed the worst RMS and peak bounds on both arms. Next test the selected spring in closed-loop simulation, including nominal controller compensation and parameter mismatch.
 - [Guard occlusion](workcell-tag-turn.md#guard-occlusion) concealed a known STEP error. Analytic ray-plane intersections agreed with triangle tests at all four guard widths. The new reports and three predecessor reports replayed byte-identically. 29 focused tests passed.
 - WEB listed 19 reports and no reply to #3. APP host approval remains unverified. No service test, upload, charge or cloud action occurred.
+
+## 2026-12-28 KST — Spring mismatch and alternate camera
+
+- The [closed-loop replay](pai-5-codesign.md#closed-loop-spring-replay) reproduced the unassisted control. All four spring tolerance corners failed the 1 mm endpoint gate under nominal compensation, despite lower motor torque. Next isolate preload and stiffness mismatch and compare calibration using a separate commissioning observation.
+- The [offset camera](workcell-tag-turn.md#alternate-camera-position) recovered all 324 probes at 400 mm. All 25 focused and neighboring tests passed. Both reports and the two earlier visibility controls replayed byte-identically.
+- WEB listed 19 reports with no reply to #3. APP host approval remains unverified. No upload, service test, charge or cloud action occurred.
