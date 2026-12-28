@@ -25,8 +25,10 @@ third-party or customer data on the strength of a local file path.
 3. The WEB 392 archive supports colour classification only. The wrapped
    pallet is ready locally. Hold that input until a suitable route works.
    The WEB 409 report-size question is pending. Avoid separate issues
-   for similar fields on other jobs. Next check archived #407 animation
-   against the existing evidence and the stated output capabilities.
+   for similar fields on other jobs. Job 407 predates the animation update.
+   Prioritize the existing animated workcell draft once a quote is visible.
+   If blocked, check whether the archived hollow housing (386) preserves
+   the enclosed cavity independently of its exterior. Review prior work first.
 4. When a run is possible, use one asset and a single stated target.
    Confirm the quote, balance and job history. Compare a returned file to
    its source in a second tool. Treat conversion format limitations separately

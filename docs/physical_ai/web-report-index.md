@@ -2934,3 +2934,10 @@ static jaw 5° in opposite directions around world Y through its node.
 The 25 mm origin shift predicts 2 × 25 × sin(2.5°) = 2.181 mm of tip
 displacement. Using the source mounts restores both centers within
 0.000001 mm. This extends the earlier pivot study without a new joint claim.
+
+## WEB 407 and the animation update
+
+The [archived carriage comparison](animated-slide-001.md#full-face-support-after-restoring-axial-travel)
+separates full-face support from animation retention. The December 18
+announcement warrants a controlled retest once pricing is known. Do not
+report the December 11 file as a post-update regression.

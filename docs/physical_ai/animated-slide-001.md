@@ -91,3 +91,24 @@ computes first geometric contact and does not simulate impact forces.
 
 Run `python -m scripts.measure_slide_contact artifacts/beta/animated-slide-001`.
 [First contact times, face indices and witness points](slide-contact-web-407.json).
+### Full-face support after restoring axial travel
+
+The [paired measurements](web-407-face-support.json) isolate transverse
+placement from axial contact time. Each pad and stop must have two
+oriented triangles sharing a rectangle diagonal. The smallest of four
+edge distances bounds lateral shifts in every direction at first touch.
+Both assemblies cover the entire pad at the nominal pose. The allowable
+radius fell from 5.000 mm to 4.944 mm in the export, limited by +Z.
+The 55.85 µm difference measures geometry under externally imposed motion.
+No production tolerance or contact pressure is inferred.
+
+Run `python -m scripts.web_slide_face_support --folder DIRECTORY` with
+the archived input and output. The three synthetic tests in
+`tests/test_web_slide_face_support.py` also run without the private return.
+
+The [December 18 update](https://greneta.ai/notice/8000000001) describes
+GLB animation preservation among changes since launch. The December 11
+job predates that announcement. Its report still shows 24 faces and 16
+vertices on each side, without a clip count. It cannot establish behavior
+on the current build. A future controlled comparison should check channel
+targets and timing before scoring contact, even if mesh counts match.

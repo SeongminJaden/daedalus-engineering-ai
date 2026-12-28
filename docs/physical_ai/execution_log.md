@@ -25091,3 +25091,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - The [WEB 409 report](web-report-index.md#web-409-report-size-provenance) showed missing delivery metrics and a QA file count 2,229 bytes above the original archived download. The stage represented by QA is unknown. A job-linked SaaS report appeared as New with the original synthetic input, automatic service log and independent script link.
 - The separate pivot control extends the existing hinge finding. Three focused tests passed. No new service job or cost. Await review and compare the existing animation case with documented capabilities.
+
+## 2026-12-28 KST — Motion support and release chronology
+
+- Compared the live WEB 407 report and guide with the December 18 update. The December 11 output lacks the input clip. Its date precludes treating it as evidence against the newer announcement.
+- [Full-face support](animated-slide-001.md#full-face-support-after-restoring-axial-travel) decreased by 55.85 µm in lateral allowance under local travel replay. Three synthetic regressions passed.
+- Pricing, platform attribution and preview reports remain New. No duplicate issue, run, upload or charge. APP eligibility remains unverified.

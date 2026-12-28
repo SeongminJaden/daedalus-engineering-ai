@@ -1,0 +1,31 @@
+{
+  "allowance_change_um": -55.85048347711563,
+  "cases": {
+    "export": {
+      "allowance_mm": 4.944149404764175,
+      "animation_clips": 0,
+      "axial_travel_to_planes_mm": 40.04151001572609,
+      "complete": true,
+      "limiting_offset_direction": "+Z",
+      "overlap_mm2": 600.0237903730499,
+      "pad_area_mm2": 600.0237903730499,
+      "stop_area_mm2": 1198.2182399217916
+    },
+    "source": {
+      "allowance_mm": 4.999999888241291,
+      "animation_clips": 1,
+      "axial_travel_to_planes_mm": 39.99999910593033,
+      "complete": true,
+      "limiting_offset_direction": "-Y",
+      "overlap_mm2": 599.9999731779102,
+      "pad_area_mm2": 599.9999731779102,
+      "stop_area_mm2": 1199.9999463558204
+    }
+  },
+  "job": 407,
+  "pins": {
+    "export": "71e155fd3f31d5ae93c8a056d36793f5c85059cc10e548945d0a03c90a353d3f",
+    "source": "971d29cff6eedb0780474d30a48cb25d0771e3b71085d3ec74845acd3b1274b4"
+  },
+  "scope": "Static coplanar faces after externally supplying axial translation. Allowance is the largest disk of lateral YZ translations maintaining full carriage-face coverage. No contact pressure, clamping tolerance or retained animation is inferred."
+}
