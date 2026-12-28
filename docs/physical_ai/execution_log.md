@@ -24876,3 +24876,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Gravity decomposition](pai-5-codesign.md#gravity-and-residual-torque) places the loaded holding term above both shoulder budgets. A static tip force check matched the payload contribution at all 384 configurations. Next bound the shoulder assistance required on the recorded traces before testing a counterbalance design.
 - [Pixel phase controls](workcell-tag-turn.md#sensitivity-to-camera-sampling) exclude the smallest resolution. The two new reports and previous payload result reproduced byte-identically. 23 focused tests passed.
 - WEB showed 19 reports and no reply to #3. APP host approval remains unverified. No service test, upload, charge or cloud action occurred.
+
+## 2026-12-28 KST — Shoulder assistance and payload visibility
+
+- [Fixed-motion assistance](pai-5-codesign.md#constant-shoulder-assistance) meets both illustrative budgets at +0.29 N·m with ±10% delivery uncertainty. A 101-point gain sweep confirmed both bounds. Next evaluate angle-dependent spring assistance with preload tolerance and a tighter duty target.
+- [Source visibility](workcell-tag-turn.md#source-line-of-sight) cleared all 324 sampled rays. Both reports replayed byte-identically. 26 focused tests passed.
+- WEB listed 19 reports with no reply to #3. APP host approval remains unverified. No service test, upload, charge or cloud action occurred.

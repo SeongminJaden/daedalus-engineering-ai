@@ -176,3 +176,15 @@ so a comparison at that resolution is inconclusive. All qualifying key frames
 agree. These are nearest-sample projections without filtering or detection.
 
 Reproduce with `.venv/bin/python -m scripts.tag_turn_pixel_phase`.
+
+## Source line of sight
+
+The [visibility audit](tag-visibility-v1.json) projects the 36 payload
+centers to the 1280 × 720 pixel grid and traces each sampled pixel back to
+the plate at nine timestamps. The other 499,144 triangles include the two
+pins at their interpolated heights. All 324 source rays are clear. The
+test treats both triangle sides as opaque and counts coincident hits as
+blocked. This result covers the sampled source rays only. Recheck visibility
+on any returned geometry before comparing cell values.
+
+Reproduce with `.venv/bin/python -m scripts.tag_turn_visibility`.

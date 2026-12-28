@@ -1,0 +1,29 @@
+{
+  "schema": "daedalus.tag_visibility.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "times_s": [
+    0.0,
+    0.125,
+    0.25,
+    0.375,
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0
+  ],
+  "other_triangles": 499144,
+  "clear_of_36": [
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36
+  ],
+  "blocked_by": {},
+  "scope": "Synthetic 1280 x 720 source only. Double-sided opaque intersections at or before the plate count as blocked. No rendering or service measurement."
+}

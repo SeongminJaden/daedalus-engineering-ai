@@ -2982,3 +2982,5 @@ The [texel addressing control](workcell-tag-turn.md#texture-addressing-and-appar
 [Offline payload probes](workcell-tag-turn.md#payload-cell-sampling) separate pose drift from changes to the 36 sampled tag cells.
 
 The [local pixel phase sweep](workcell-tag-turn.md#sensitivity-to-camera-sampling) excludes 80 × 45 comparisons because every source frame fails the payload check.
+
+All 324 [source payload rays](workcell-tag-turn.md#source-line-of-sight) clear the surrounding synthetic workcell. Returned geometry remains untested.

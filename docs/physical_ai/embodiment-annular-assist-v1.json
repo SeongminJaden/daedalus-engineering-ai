@@ -1,0 +1,144 @@
+{
+  "arms": {
+    "125.462_mm": {
+      "baseline": {
+        "delivery_endpoints_nm": [
+          0,
+          0
+        ],
+        "passes": false,
+        "peak_margin_nm": 0.22263592573181112,
+        "rms_margin_nm": -0.09797867817521544,
+        "worst_peak_nm": 3.477364074268189,
+        "worst_rms_nm": 3.3979786781752153
+      },
+      "design": {
+        "arm_sha256": "54f556ed28c132b5632fb1cebf24d0cb8b705979442a41d5b54f6bcfdbfdf5aa",
+        "drive": "cubemars_ak70_10_kv100",
+        "inertia_kg_m2": 0.007534787999999999,
+        "mass_kg": 0.8126604384615386
+      },
+      "intervals": {
+        "delivered_interval_nm": [
+          0.097984749938413,
+          6.6975636284816
+        ],
+        "mean_nm": 3.3977741892100064,
+        "nominal_interval_nm": [
+          0.10887194437601444,
+          6.088694207710545
+        ],
+        "peak_interval_nm": [
+          -0.22263592573181112,
+          7.046977021732219
+        ],
+        "rms_interval_nm": [
+          0.097984749938413,
+          6.6975636284816
+        ],
+        "variance_nm2": 0.0013896564716631206
+      },
+      "selected_setting_witness": {
+        "delivery_endpoints_nm": [
+          0.261,
+          0.319
+        ],
+        "passes": true,
+        "peak_margin_nm": 0.48363592573181124,
+        "rms_margin_nm": 0.16300430816907907,
+        "worst_peak_nm": 3.216364074268189,
+        "worst_rms_nm": 3.1369956918309208
+      },
+      "trace_ids": [
+        "6b439d2a5fc4539a82ee9264e9b0efcb8e9712d0b0f24efc726659d8c88978f8",
+        "06f326afa16b52cb8be833060b38a9962e81375bc2db2dbb0676edb27027676b",
+        "f59f8ae0c604d87a88f8d737ae14a5e9f3f194cbde048d069521d3e5b72f8734",
+        "a75f2205df41eef882a99e7fe4fa95be3b6978abbfd8c3c87f95429587a2d556",
+        "550b6202a6a5638fd695a24b92cd0f28ac53061ca2c445d75abc7f9c2f7fadba",
+        "29befa6f0751227d545a3fce1f0ff492660d191eb589e11107cced08d16af7e2",
+        "477fb26c19592b4c25f8329d38b62a107233ba445fe73c436ebe17d8d92d3cbd",
+        "74def4694264bf74691095a9013746d7b6531aecc963b3f66dbbb508d8203a94",
+        "1dc5c63bed428ff85b2d615ebb54394a5fe1bb99bde6b83e0a855e96d0dafb9d"
+      ]
+    },
+    "145.462_mm": {
+      "baseline": {
+        "delivery_endpoints_nm": [
+          0,
+          0
+        ],
+        "passes": false,
+        "peak_margin_nm": 0.06746697711451732,
+        "rms_margin_nm": -0.2608972214510481,
+        "worst_peak_nm": 3.632533022885483,
+        "worst_rms_nm": 3.560897221451048
+      },
+      "design": {
+        "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+        "drive": "cubemars_ak70_10_kv100",
+        "inertia_kg_m2": 0.007534787999999999,
+        "mass_kg": 0.8591544384615386
+      },
+      "intervals": {
+        "delivered_interval_nm": [
+          0.26090983919880184,
+          6.860565424571446
+        ],
+        "mean_nm": 3.560737631885124,
+        "nominal_interval_nm": [
+          0.28989982133200204,
+          6.236877658701314
+        ],
+        "peak_interval_nm": [
+          -0.06746697711451732,
+          7.2148658987285765
+        ],
+        "rms_interval_nm": [
+          0.26090983919880184,
+          6.860565424571446
+        ],
+        "variance_nm2": 0.0011365386149155103
+      },
+      "selected_setting_witness": {
+        "delivery_endpoints_nm": [
+          0.261,
+          0.319
+        ],
+        "passes": true,
+        "peak_margin_nm": 0.32846697711451744,
+        "rms_margin_nm": 9.01560961152903e-05,
+        "worst_peak_nm": 3.3715330228854827,
+        "worst_rms_nm": 3.2999098439038845
+      },
+      "trace_ids": [
+        "c967957f93ffc130051a02723f67898be0ae270f0d341f499f108ad0f1e688a8",
+        "05a26f04b1bd16779c052803d0f7c75c1fde4535c2f9d7f8d8f1e3e2fc2ad6d3",
+        "e6a3c5ff992449a3075ddb668853ea329e1f7a5c96eefe4fd824b0a6bcbc4956",
+        "f7c87e67d009ec3b13cc3b3fbc858030d21f4cd30a3dbbc4de94f3bdd9dc3238",
+        "c40162769cf9f5b4f5b3f606f78f5331b5473dd54e54f822285c63a9be5b5a2a",
+        "b667c1a81c74ba4a5f5efdc62778275ed9762f21fbd268f42c37884fab462008",
+        "33d2fff46266e50141f4450af92de7697ef5afe4faaebadf9213d283fbccd9ff",
+        "0ce597597c648690eec93f5263cfac02d0ccbefa86e5f563f06508fec679e341",
+        "15be0ee3e12ac1fa4cc06f20643b82ee07b2c327ab60dae276145d1de0754e60"
+      ]
+    }
+  },
+  "delivery_fraction_tolerance": 0.1,
+  "minimum_magnitude_centinewton_meter_setting_nm": 0.29,
+  "peak_cap_nm": 3.7,
+  "rms_cap_nm": 3.3,
+  "schema": "daedalus.annular-assist.v1",
+  "scope": "Motor torque equals archived signed demand minus delivered assistance. RMS uses all 192 equal controller intervals. The nominal interval tolerates any fixed multiplicative delivery factor from 0.90 to 1.10; the selected 0.01 N m increment is additionally checked against interval-wise uncertainty. No added mass, altered dynamics, hardware fit, energy source, thermal rating or assisted rollout is assessed.",
+  "shared_nominal_interval_nm": [
+    0.28989982133200204,
+    6.088694207710545
+  ],
+  "shoulder_axis": 2,
+  "sources": {
+    "embodiment-annular-arc-replay-v1.json": "81afe0cd0d95bb988ab609763ee944aa599dc7c085882dbda29640bfdb3ba333",
+    "embodiment-annular-gravity-v1.json": "310ca1cb085c00f6319677ca2972b2701eef5bda92ce342514bc33b7e7323ea9",
+    "embodiment-annular-return-v1.json": "8e9fd405abd8229e20cb174a6c2a750440824868317a8525186b7f03bea9bbb9",
+    "embodiment-annular-second-index-v1.json": "4677a4b8adc32b626d3c4e280deb376f62ae8118aa299952f0fc9f9d5a2c72fa",
+    "embodiment-annular-sequence-duty-v1.json": "cffb6bad19090fab27d3094c64be3d7114d3a00cfd7d71dc014f35b2bb079d07"
+  }
+}

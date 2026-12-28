@@ -2524,3 +2524,26 @@ The residual includes control and sampling effects. No unloaded trajectory,
 counterbalance mechanism or motor temperature was simulated.
 
 Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_gravity`.
+
+## Constant shoulder assistance
+
+For a constant delivered assist, motor demand equals recorded shoulder
+torque minus assistance. Its mean square equals the variance of recorded
+torque plus the squared difference between mean torque and assistance.
+The [sizing calculation](embodiment-annular-assist-v1.json) intersects
+this RMS constraint with each peak constraint for both arms, then tests
+delivery factors of 0.90 and 1.10. The smallest common setting on a
+0.01 N·m grid is +0.29 N·m. At that setting, choosing the worse delivery
+endpoint independently at each of 192 intervals gives the following bounds.
+
+| Forearm | Worst RMS (N·m) | Worst peak (N·m) | Margin to 3.30 N·m RMS |
+| --- | ---: | ---: | ---: |
+| 125.462 mm | 3.136996 | 3.216364 | 0.163004 |
+| 145.462 mm | 3.299910 | 3.371533 | 0.000090 |
+
+The 3.70 N·m peak limit leaves greater margin. The next lower setting,
++0.28 N·m, gives 3.308909 N·m worst RMS on the longer arm. These bounds
+assume unchanged motion. A physical counterbalance would require new
+checks for added inertia, mounting loads, joint travel and tracking.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_assist`.

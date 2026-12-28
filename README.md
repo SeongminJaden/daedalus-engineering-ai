@@ -3898,3 +3898,8 @@ passing the movement checks. This sequence excludes the lighter arbor task.
 accounts for nearly all simulated shoulder torque. With the 110 g payload,
 holding torque alone reaches 3.398 and 3.561 N·m RMS. Both designs exceed
 the illustrative shoulder budget even before adding the residual.
+
+[Shoulder assistance sizing](docs/physical_ai/pai-5-codesign.md#constant-shoulder-assistance)
+finds that +0.29 N·m nominal assistance meets both arms' illustrative
+limits on the recorded motion under ±10% delivery error. The longer arm
+has only 0.000090 N·m RMS margin. Assisted motion remains untested.
