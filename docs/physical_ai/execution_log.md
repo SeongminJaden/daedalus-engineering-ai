@@ -25086,3 +25086,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [WEB 392](web-report-index.md#classification-after-baking-vertex-colours) preserves four class identities under nearest-palette decoding. No further report warranted.
 - [Pallet control](web-industrial-campaign.md#pallet-access-and-film-contrast) passed local fork and transparency controls. Four tests passed across both studies. No upload or service execution.
 - Platform, preview and pricing reports remain New. APP access remains unverified. Next review archived mirror evidence before preparing additional inputs.
+
+## 2026-12-28 KST — Mirrored jaw report provenance
+
+- The [WEB 409 report](web-report-index.md#web-409-report-size-provenance) showed missing delivery metrics and a QA file count 2,229 bytes above the original archived download. The stage represented by QA is unknown. A job-linked SaaS report appeared as New with the original synthetic input, automatic service log and independent script link.
+- The separate pivot control extends the existing hinge finding. Three focused tests passed. No new service job or cost. Await review and compare the existing animation case with documented capabilities.

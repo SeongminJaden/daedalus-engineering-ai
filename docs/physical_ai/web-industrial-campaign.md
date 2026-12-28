@@ -24,8 +24,9 @@ third-party or customer data on the strength of a local file path.
    Resume after a relevant change or a verified working graphics context.
 3. The WEB 392 archive supports colour classification only. The wrapped
    pallet is ready locally. Hold that input until a suitable route works.
-   Before building further fixtures, review archived #409 mirrored parts
-   for any unreported assembly consequence and check previous findings.
+   The WEB 409 report-size question is pending. Avoid separate issues
+   for similar fields on other jobs. Next check archived #407 animation
+   against the existing evidence and the stated output capabilities.
 4. When a run is possible, use one asset and a single stated target.
    Confirm the quote, balance and job history. Compare a returned file to
    its source in a second tool. Treat conversion format limitations separately
