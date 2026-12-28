@@ -1,0 +1,959 @@
+{
+  "all_pass": true,
+  "arc_cap_m": 0.0005,
+  "bias_range_nm": [
+    "-.020",
+    ".020"
+  ],
+  "caps": {
+    "mass_kg": 1.2,
+    "requested_torque_nm": 3.7,
+    "stress_pa": 92000.0
+  },
+  "cases": [
+    {
+      "build": "high_preload",
+      "checkpoint_sha256": "46b66db5dc11db26d5300d4c5d985bca2c89709987bfee363e4e5fc460ffd96b",
+      "estimate_nm": "0.336",
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "max_sampled_arc_m": 0.00040278111164281034,
+      "observed_ticks": 192,
+      "passed": true,
+      "phases": {
+        "first_index": {
+          "cumulative_rms_nm": [
+            0.0058489809617288495,
+            3.2246117683968123,
+            1.3802516024628988,
+            0.01885065329024983,
+            0.32282946667261003,
+            1.182070293551684e-06
+          ],
+          "phase_rms_nm": [
+            0.0058489809617288495,
+            3.2246117683968123,
+            1.3802516024628988,
+            0.01885065329024983,
+            0.32282946667261003,
+            1.182070293551684e-06
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "10b059aa544b346190c2a9eedf7043b5799fb6fe8ef1f7e21e2d4046f5a87c07",
+              "trace_sha256": "52c0b8a74b600d5aabce235385eae1a733048727b62ad6fadddaa5314590ea45"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "e7e6120b43885a13f407eb3f54a43c26e96cb04d55c3204361057313e74c89d9",
+              "trace_sha256": "cb211f20ddda8c7701db5d2719eb3f29f6c61ce33f91599823ea4082116bec70"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "a2f3d8b4881ccd1e287a0ad1734edb34f3817327c274caa7722d51871d08b55a",
+              "trace_sha256": "92ad9201b15a3b02caab6f1f7f691ba7add52f92915739a885205172a07184e3"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "2565de93acd174558ca6b227cc01c914357c2ad9080f73d9d2738481c0f71274",
+              "trace_sha256": "0876794c303e1bc6e18dd8ee0250f698c0cdc427a0fa4bf32ee76da2343a00d0"
+            }
+          ],
+          "status": "passed"
+        },
+        "return": {
+          "cumulative_rms_nm": [
+            0.004234909882769265,
+            3.226348162935339,
+            1.3829126552890005,
+            0.01870986606535862,
+            0.3232374916955429,
+            8.600071014043969e-07
+          ],
+          "phase_rms_nm": [
+            0.0012877675021862635,
+            3.228083623462883,
+            1.3855685974413348,
+            0.018568011387817204,
+            0.32364500231446564,
+            2.862415938235055e-07
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "7c95e2c5a0244218bc68c441e49371acbc75e0e4f33ade589309d84f350fe754",
+              "trace_sha256": "f1f456a4adfaab19633e03b53dfb91acaedd89eb7a53347df9e7978dfc22c104"
+            }
+          ],
+          "status": "passed"
+        },
+        "second_index": {
+          "cumulative_rms_nm": [
+            0.004829712859688704,
+            3.225782269383647,
+            1.3820454132913411,
+            0.01875569517222281,
+            0.32312213326325406,
+            9.7801501242474e-07
+          ],
+          "phase_rms_nm": [
+            0.005840330084059782,
+            3.2246501843544615,
+            1.380309294644484,
+            0.018847019069675456,
+            0.3228912927573861,
+            1.17911647628744e-06
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "10b059aa544b346190c2a9eedf7043b5799fb6fe8ef1f7e21e2d4046f5a87c07",
+              "trace_sha256": "978a11bd44db054fc0363051af150f7a275143d4d1c5dd13ca264c70b2c7e7a5"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "e7e6120b43885a13f407eb3f54a43c26e96cb04d55c3204361057313e74c89d9",
+              "trace_sha256": "9dc3216157a8cf53eb6cdff4e1d1c43a80c62e4b627282c4da11bf047cc15704"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "a2f3d8b4881ccd1e287a0ad1734edb34f3817327c274caa7722d51871d08b55a",
+              "trace_sha256": "0bcb47c81e7cfb29a40ba0732fbcf27268a266b91e17acc725f5903ff51d3bcc"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "2565de93acd174558ca6b227cc01c914357c2ad9080f73d9d2738481c0f71274",
+              "trace_sha256": "c1dbd7b758b263578736972e7a07f7e6545dcd0a88b27367da94a3a7437b5d4a"
+            }
+          ],
+          "status": "passed"
+        }
+      },
+      "six_second_rms_nm": [
+        0.004829712859688704,
+        3.225782269383647,
+        1.3820454132913411,
+        0.01875569517222281,
+        0.32312213326325406,
+        9.7801501242474e-07
+      ]
+    },
+    {
+      "build": "high_preload",
+      "checkpoint_sha256": "964ffeab70e3756459bdbdd1f9e71df80eba7aa0e40f8b499f0e062179bad016",
+      "estimate_nm": "0.338",
+      "factors": [
+        1.05,
+        0.95
+      ],
+      "max_sampled_arc_m": 0.00029314053703879695,
+      "observed_ticks": 192,
+      "passed": true,
+      "phases": {
+        "first_index": {
+          "cumulative_rms_nm": [
+            0.005846537609995547,
+            3.223112406444471,
+            1.3795484242785532,
+            0.018817911516515518,
+            0.3231112612099229,
+            1.1782056313303174e-06
+          ],
+          "phase_rms_nm": [
+            0.005846537609995547,
+            3.223112406444471,
+            1.3795484242785532,
+            0.018817911516515518,
+            0.3231112612099229,
+            1.1782056313303174e-06
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "10b059aa544b346190c2a9eedf7043b5799fb6fe8ef1f7e21e2d4046f5a87c07",
+              "trace_sha256": "7455727009b53dbb96f1ac6a632f095e9c5c0fca545673824b648de4b5ed6e35"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "e7e6120b43885a13f407eb3f54a43c26e96cb04d55c3204361057313e74c89d9",
+              "trace_sha256": "cc229844621c2c8dd4d4ffc67cec4953cb59134390150cbcda7377b5913edb7c"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "a2f3d8b4881ccd1e287a0ad1734edb34f3817327c274caa7722d51871d08b55a",
+              "trace_sha256": "cff3f9bdead13bce69539c789ccece770b1175bca5f7d8afe93f9aeb12c5034c"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "2565de93acd174558ca6b227cc01c914357c2ad9080f73d9d2738481c0f71274",
+              "trace_sha256": "f9520d219a8dd25ac0701f3877f278e87914b8f3bbc6c07ee12a015fd7df9fb6"
+            }
+          ],
+          "status": "passed"
+        },
+        "return": {
+          "cumulative_rms_nm": [
+            0.004233138207546183,
+            3.224706476594742,
+            1.3821517178561264,
+            0.018673336890141196,
+            0.3235444411530047,
+            8.57177201987308e-07
+          ],
+          "phase_rms_nm": [
+            0.0012872125478265745,
+            3.2262997591370657,
+            1.3847501173193106,
+            0.01852763415501312,
+            0.3239770419047517,
+            2.8519642619624196e-07
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "7c95e2c5a0244218bc68c441e49371acbc75e0e4f33ade589309d84f350fe754",
+              "trace_sha256": "5d37cc23b872afb44e4458b8e4baa7f7afd027a8eb17a59ce08d2cace3941e22"
+            }
+          ],
+          "status": "passed"
+        },
+        "second_index": {
+          "cumulative_rms_nm": [
+            0.004827596492015922,
+            3.2240973344175043,
+            1.381265055298879,
+            0.01871794443532559,
+            0.3234433071232414,
+            9.744728688445422e-07
+          ],
+          "phase_rms_nm": [
+            0.005837648970330324,
+            3.222878704669168,
+            1.3794900204873404,
+            0.018806842117335708,
+            0.3232409441367818,
+            1.1744303321733295e-06
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "10b059aa544b346190c2a9eedf7043b5799fb6fe8ef1f7e21e2d4046f5a87c07",
+              "trace_sha256": "752da6d3fc9ba716d314e293fb2611471666d62a6fe8f548d4007ce54cf31376"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "e7e6120b43885a13f407eb3f54a43c26e96cb04d55c3204361057313e74c89d9",
+              "trace_sha256": "7f2eff9d76fe2af9464e921f10cbb8fc1188c0a776c5db7539de054964fd11a1"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "a2f3d8b4881ccd1e287a0ad1734edb34f3817327c274caa7722d51871d08b55a",
+              "trace_sha256": "49c6c1e9da7631cd42f45b599c41ab9d202832761abc52525e34dd0f5b28c53f"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "2565de93acd174558ca6b227cc01c914357c2ad9080f73d9d2738481c0f71274",
+              "trace_sha256": "d31f98f71b67cbaac112be40502ce35468a1f314798e577fd41d39a7152ae25a"
+            }
+          ],
+          "status": "passed"
+        }
+      },
+      "six_second_rms_nm": [
+        0.004827596492015922,
+        3.2240973344175043,
+        1.381265055298879,
+        0.01871794443532559,
+        0.3234433071232414,
+        9.744728688445422e-07
+      ]
+    },
+    {
+      "build": "low_preload",
+      "checkpoint_sha256": "85c7d5b9f33162b433fd6a3868ab4a59becf25056cdc4f180f4e8157b6d06a04",
+      "estimate_nm": "0.304",
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "max_sampled_arc_m": 0.000395980718266493,
+      "observed_ticks": 192,
+      "passed": true,
+      "phases": {
+        "first_index": {
+          "cumulative_rms_nm": [
+            0.005848768871961351,
+            3.2566298122837583,
+            1.3801911945249616,
+            0.01884779375079946,
+            0.32285420915151036,
+            1.181714791879472e-06
+          ],
+          "phase_rms_nm": [
+            0.005848768871961351,
+            3.2566298122837583,
+            1.3801911945249616,
+            0.01884779375079946,
+            0.32285420915151036,
+            1.181714791879472e-06
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "10b059aa544b346190c2a9eedf7043b5799fb6fe8ef1f7e21e2d4046f5a87c07",
+              "trace_sha256": "94521a475c9b23dfa348fbb78052eb7d538e30ca59895151630b3e0c51e036f4"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "e7e6120b43885a13f407eb3f54a43c26e96cb04d55c3204361057313e74c89d9",
+              "trace_sha256": "4922be098716e5d087a2a74e513e58b8cd173d6d4e1ffbffd67a937104aa7a21"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "a2f3d8b4881ccd1e287a0ad1734edb34f3817327c274caa7722d51871d08b55a",
+              "trace_sha256": "e22bba930f34b8b0638c02a53110cbe26a8032a16b96e2efc5412cbb457d6266"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "2565de93acd174558ca6b227cc01c914357c2ad9080f73d9d2738481c0f71274",
+              "trace_sha256": "66378a645aa2b8ef4303880aecd41890349a477256a89d2195b8d0363ead9123"
+            }
+          ],
+          "status": "passed"
+        },
+        "return": {
+          "cumulative_rms_nm": [
+            0.004234767439288387,
+            3.258359094265703,
+            1.382891689335667,
+            0.01870878440957574,
+            0.3232471385718498,
+            8.59768867333134e-07
+          ],
+          "phase_rms_nm": [
+            0.0012877939323083475,
+            3.2600874589668107,
+            1.3855869209194602,
+            0.018568734445171365,
+            0.3236395909386398,
+            2.862781184859515e-07
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "7c95e2c5a0244218bc68c441e49371acbc75e0e4f33ade589309d84f350fe754",
+              "trace_sha256": "5b0fbe6d2280522f657a3b61c271591a16804a44a5ecd9ede67e8be7ff5ad711"
+            }
+          ],
+          "status": "passed"
+        },
+        "second_index": {
+          "cumulative_rms_nm": [
+            0.004829540023449964,
+            3.2577915565417586,
+            1.3820096924055627,
+            0.01875392336513297,
+            0.3231376752398211,
+            9.777206006872766e-07
+          ],
+          "phase_rms_nm": [
+            0.005840107874397611,
+            3.256656184379355,
+            1.3802440077179987,
+            0.018843876899085087,
+            0.32291863725776354,
+            1.1787313979674358e-06
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "10b059aa544b346190c2a9eedf7043b5799fb6fe8ef1f7e21e2d4046f5a87c07",
+              "trace_sha256": "aa74fb5898535a6702b0b4c666802c1e3b13c566f7cf067b9138562380ccc387"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "e7e6120b43885a13f407eb3f54a43c26e96cb04d55c3204361057313e74c89d9",
+              "trace_sha256": "e90c5cda2c7b70119b57d38de59344b1a9c9326b64db11215f1810cea2e3b3be"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "a2f3d8b4881ccd1e287a0ad1734edb34f3817327c274caa7722d51871d08b55a",
+              "trace_sha256": "c09374628c455aa255af0af173d2ccba60d7afbd79710d202d32b065bca05082"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "2565de93acd174558ca6b227cc01c914357c2ad9080f73d9d2738481c0f71274",
+              "trace_sha256": "987edcff507a82f4ccc772b270b7827e27bbe0c8ccfedc898ab39420f0865739"
+            }
+          ],
+          "status": "passed"
+        }
+      },
+      "six_second_rms_nm": [
+        0.004829540023449964,
+        3.2577915565417586,
+        1.3820096924055627,
+        0.01875392336513297,
+        0.3231376752398211,
+        9.777206006872766e-07
+      ]
+    },
+    {
+      "build": "low_preload",
+      "checkpoint_sha256": "1935dbfc18e606db3c666c9a6b802699879e7f2b87121301d017070cf825857a",
+      "estimate_nm": "0.306",
+      "factors": [
+        0.95,
+        1.05
+      ],
+      "max_sampled_arc_m": 0.00029160021756473726,
+      "observed_ticks": 192,
+      "passed": true,
+      "phases": {
+        "first_index": {
+          "cumulative_rms_nm": [
+            0.00584642708541429,
+            3.25510843030742,
+            1.3795162924049489,
+            0.01881632103344518,
+            0.3231253123410967,
+            1.1779970994617024e-06
+          ],
+          "phase_rms_nm": [
+            0.00584642708541429,
+            3.25510843030742,
+            1.3795162924049489,
+            0.01881632103344518,
+            0.3231253123410967,
+            1.1779970994617024e-06
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "10b059aa544b346190c2a9eedf7043b5799fb6fe8ef1f7e21e2d4046f5a87c07",
+              "trace_sha256": "572b048bcb2f2f6c1b11a339e27e83ed9d0cb9125c1dad865a66904a3e82e89f"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "e7e6120b43885a13f407eb3f54a43c26e96cb04d55c3204361057313e74c89d9",
+              "trace_sha256": "770cb4c7fe3adea62cff9de6de590abbbf6c852e0972d21d6371fe8cb4a66806"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "a2f3d8b4881ccd1e287a0ad1734edb34f3817327c274caa7722d51871d08b55a",
+              "trace_sha256": "c9cfe319be7c36a7cb56b7648d8735bdeba728fbb0ca136c09a1903656c4c411"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "2565de93acd174558ca6b227cc01c914357c2ad9080f73d9d2738481c0f71274",
+              "trace_sha256": "bd423c0961830699e86f6408f272549133e637fcadbd73cd69add86435610f6e"
+            }
+          ],
+          "status": "passed"
+        },
+        "return": {
+          "cumulative_rms_nm": [
+            0.004233069872084691,
+            3.2567010723052934,
+            1.3821643471515617,
+            0.018673851595853,
+            0.3235407360223691,
+            8.570485617683895e-07
+          ],
+          "phase_rms_nm": [
+            0.0012872650926815266,
+            3.2582929358255166,
+            1.3848073382471329,
+            0.018530286819534437,
+            0.32395562698656943,
+            2.852846089755739e-07
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "7c95e2c5a0244218bc68c441e49371acbc75e0e4f33ade589309d84f350fe754",
+              "trace_sha256": "94c369a943b6e6444e3669384f2423097acbb5fa867eb7e049d8ac896f155142"
+            }
+          ],
+          "status": "passed"
+        },
+        "second_index": {
+          "cumulative_rms_nm": [
+            0.004827520024411834,
+            3.2560921678528287,
+            1.3812650423703825,
+            0.018717885032134386,
+            0.3234443640150548,
+            9.743315934312593e-07
+          ],
+          "phase_rms_nm": [
+            0.005837558365822947,
+            3.2548740172161352,
+            1.3794646739766694,
+            0.018805642594198105,
+            0.323251533805359,
+            1.1742664465172976e-06
+          ],
+          "runs": [
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "10b059aa544b346190c2a9eedf7043b5799fb6fe8ef1f7e21e2d4046f5a87c07",
+              "trace_sha256": "bbb9ad60460bd83d625e23c94e0eae5429d4339924e19a79cfcdda680f95fd45"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "e7e6120b43885a13f407eb3f54a43c26e96cb04d55c3204361057313e74c89d9",
+              "trace_sha256": "d613e6146e578bf6cb08abdcb5f6cc4aa56a4c753bd04dba779e5c836926c7e0"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "a2f3d8b4881ccd1e287a0ad1734edb34f3817327c274caa7722d51871d08b55a",
+              "trace_sha256": "1745c85ab08999d5d31f91586a13642bdf3add965c0e51c6467f817ba560e247"
+            },
+            {
+              "checks": {
+                "completed": true,
+                "displacement_m": true,
+                "mass": true,
+                "sampled_arc": true,
+                "stock": true,
+                "stress_budget": true,
+                "stress_pa": true,
+                "torque_budget": true,
+                "tracking": true,
+                "unclipped": true
+              },
+              "reference_sha256": "2565de93acd174558ca6b227cc01c914357c2ad9080f73d9d2738481c0f71274",
+              "trace_sha256": "acad8b9b341486d2a954503e155b3978717f7d38feb1bb302806e89f82c57742"
+            }
+          ],
+          "status": "passed"
+        }
+      },
+      "six_second_rms_nm": [
+        0.004827520024411834,
+        3.2560921678528287,
+        1.3812650423703825,
+        0.018717885032134386,
+        0.3234443640150548,
+        9.743315934312593e-07
+      ]
+    }
+  ],
+  "design": {
+    "arm_sha256": "e4e2f3830f1f30a829a43088b14c54508c3ad55395346fb45a5a8d6777351835",
+    "drive": "cubemars_ak70_10_kv100",
+    "inertia_kg_m2": 0.007534787999999999,
+    "mass_kg": 0.8591544384615386
+  },
+  "limits": {
+    "displacement_limit_m": 5e-07,
+    "goal_limit_m": 0.001,
+    "stress_limit_pa": 100000.0,
+    "torque_cap_nm": 4.0
+  },
+  "nominal_spring": [
+    0.32,
+    0.5
+  ],
+  "payload_kg": 0.11,
+  "schema": "daedalus.annular-tare-summary.v1",
+  "scope": "Four reachable readings on two simulated builds with stationary calibration bias, one shared initial state, and sampled trajectory gates.",
+  "shoulder_rms_cap_nm": 3.2834999999999996,
+  "sources": {
+    "embodiment-annular-arc-replay-v1.json": "81afe0cd0d95bb988ab609763ee944aa599dc7c085882dbda29640bfdb3ba333",
+    "embodiment-annular-return-v1.json": "8e9fd405abd8229e20cb174a6c2a750440824868317a8525186b7f03bea9bbb9",
+    "embodiment-annular-tare-repeat-v1.json": "b21eb55896eacc8b887ddb98a0181d59887d26d91f4eb99b79e841e2998ff26c",
+    "embodiment-annular-tare-resolution-v1.json": "791cc585b2a0d15e8dc6d056e70ded31fe8b9bd12c5f00a60879bfb0cc72537b",
+    "embodiment-annular-tare-transfer-v1.json": "13d8e5707a7089938416f43de89cd788f0ef5662287259711b081e87938e3793",
+    "embodiment-annular-tare-witness-v1.json": "91ace3391f0289e2bd9fcc8e76b9448a9ecd3806eab2e24a2a9918e5a1ae0509",
+    "embodiment-arch-commissioning-dynamics-v1.json": "1ecf80d5b7a9a1b46adbb4624447699d0af74cb783db78922d918086fb0bad5c",
+    "embodiment-encoder-ak70-v1.json": "18e92fffb562c7886b03183a5bdb3c673a3d3740b25db5454fb4dc008fcc598d"
+  },
+  "start_sha256": "947bda8d8130bdc7990f30053dfc2efb6158a71bcb4c50d4581b79fb68136bca",
+  "step_nm": "0.002"
+}

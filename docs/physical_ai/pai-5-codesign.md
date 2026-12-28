@@ -2919,5 +2919,22 @@ Replace the estimate with 0.306 for the negative half-count ties.
 python -m projects.manipulator.embodiment_annular_tare_fine --build low_preload --estimate 0.304 --checkpoint-dir DIR
 ```
 
-The 0.306 N·m replay reached its runtime limit before a complete record
-was available. Its outcome and the combined two-build result remain open.
+The first attempt timed out. The [0.306 N·m replay](annular-fine-low_preload-0.306.json)
+then completed under a longer runtime limit. The [four-case audit](embodiment-annular-tare-summary-v1.json)
+checks command histories and continuity through both indexing motions and the return.
+
+| Preload | Estimate (N·m) | First peak (mm) | Second peak (mm) | Shoulder RMS over 6 s (N·m) |
+|---|---:|---:|---:|---:|
+| High | 0.336 | 0.403 | 0.403 | 3.2258 |
+| High | 0.338 | 0.293 | 0.293 | 3.2241 |
+| Low | 0.304 | 0.396 | 0.396 | 3.2578 |
+| Low | 0.306 | 0.292 | 0.291 | 3.2561 |
+
+All four simulations meet the 0.500 mm sampled arc and 3.2835 N·m
+shoulder RMS limits. The readings cover stationary bias within ±0.020 N·m
+at 0.002 N·m resolution for these two builds on one route from one start.
+Intermediate spring parameters and hardware performance remain untested.
+
+```sh
+python -m projects.manipulator.embodiment_annular_tare_summary docs/physical_ai/annular-fine-low_preload-0.306.json 1935dbfc18e606db3c666c9a6b802699879e7f2b87121301d017070cf825857a
+```

@@ -24978,3 +24978,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Low-preload transfer](pai-5-codesign.md#fine-sensor-transfer) passed at 0.304 N·m. All 192 commands and state transitions were checked. The 0.306 case timed out after 222 seconds. Next run only --build low_preload --estimate 0.306 with a 450-second bound. Preserve the other three completed records.
 - [Gripper pitch](app-field-study.md#uniform-pitch-adjustment) improves maximum pad length from 1.50 to 2.50 mm under opposed shifts. The report reproduced byte-identically. 49 focused tests passed and the generated site matched.
 - WEB showed 19 reports and no pricing reply. APP approval remains unverified. No service test, upload, debit or cloud action occurred.
+
+## 2026-12-28 KST — Four fine readings and gripper redesign
+
+- [Fine sensor transfer](pai-5-codesign.md#fine-sensor-transfer) passed all four simulations. Independently checked source hashes, handoffs and applied shoulder torque for 768 commands. The aggregate reproduced byte-for-byte. Next pair coarse failures and fine successes by build and task in the design dataset, preserving the controller and calibration provenance.
+- [Axial corrections](app-field-study.md#axial-correction-of-gripper-teeth) reduce peak travel from 2.50 to 1.25 mm when two left teeth can move. The offline report reproduced exactly. 58 focused tests passed.
+- WEB showed 19 reports with no quote clarification. APP access remains unverified. No uploads, service tests, debits or cloud resources.

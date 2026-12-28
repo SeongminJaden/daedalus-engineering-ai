@@ -2744,3 +2744,5 @@ The [source exposure control](workcell-tag-turn.md#exposure-duration) identifies
 [Six-pad placement](app-field-study.md#placement-of-six-rigid-pads) supplies three offline GLBs for testing whether separate tooth checks can miss a conflict on a rigid part. No WEB return was evaluated.
 
 [Uniform pitch adjustment](app-field-study.md#uniform-pitch-adjustment) tests whether workpiece redesign recovers the six-pad placement. Opposed tooth shifts still exclude 4 mm pads. This is a local control for future comparisons.
+
+[Axial tooth correction](app-field-study.md#axial-correction-of-gripper-teeth) estimates the redesign needed to recover pad coverage on synthetic controls. No service output entered this calculation.

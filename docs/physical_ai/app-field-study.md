@@ -3074,3 +3074,20 @@ the proposed 4 mm pad. Values are rounded to 0.01 mm and describe
 static synthetic sections only. No APP run was involved.
 
 Run `python -m scripts.gripper_pad_pitch` for the control hashes and placements.
+
+## Axial correction of gripper teeth
+
+For the [same three fixtures](gripper-pad-relief-v1.json), keep the right jaw
+and 20 mm pad pitch fixed. Each tooth must cover the 4 mm pad at both
+ends of a ±0.25 mm positioning error. Intersect the translation windows
+of the fixed teeth. For each candidate subset of moving teeth, minimize
+the maximum distance to their windows over this intersection.
+
+The source and single-shift control require no tooth correction. Under
+opposed shifts, moving tooth 3 by −2.50 mm and translating the part by
+−1.25 mm restores coverage. Splitting the correction between teeth 3
+and 4 (−1.25 and +1.25 mm) halves peak travel at nominal placement.
+Values are rounded. The limiting solutions use the entire error allowance.
+These cross-sections do not establish grip stability or jaw strength.
+
+Run `python -m scripts.gripper_pad_relief` to reproduce the offline comparison.

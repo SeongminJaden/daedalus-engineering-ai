@@ -1,0 +1,155 @@
+{
+  "schema": "daedalus.gripper_pad_relief.v1",
+  "pad_mm": 4.0,
+  "error_mm": 0.25,
+  "centers_mm": [
+    25.0,
+    45.0,
+    65.0,
+    85.0,
+    105.0,
+    125.0
+  ],
+  "scope": "Synthetic axial sections only. Right jaw fixed.",
+  "cases": {
+    "source": {
+      "sha256": "9e4c46ce71e272a919226fbbbc9970d271944c2c329bb3dfd3714f622f489ce8",
+      "budgets": [
+        {
+          "max_moving": 0,
+          "solution": {
+            "peak_mm": 0.0,
+            "shift_mm": 0.0,
+            "left_delta_mm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "max_moving": 1,
+          "solution": {
+            "peak_mm": 0.0,
+            "shift_mm": 0.0,
+            "left_delta_mm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "max_moving": 2,
+          "solution": {
+            "peak_mm": 0.0,
+            "shift_mm": 0.0,
+            "left_delta_mm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "single": {
+      "sha256": "9aedbb002684014b5617a9d114eeb2e1e94f422e692b4029a9f8b91eb7e81f7c",
+      "budgets": [
+        {
+          "max_moving": 0,
+          "solution": {
+            "peak_mm": 0.0,
+            "shift_mm": 1.2500030398368835,
+            "left_delta_mm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "max_moving": 1,
+          "solution": {
+            "peak_mm": 0.0,
+            "shift_mm": 1.2500030398368835,
+            "left_delta_mm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "max_moving": 2,
+          "solution": {
+            "peak_mm": 0.0,
+            "shift_mm": 1.2500030398368835,
+            "left_delta_mm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    },
+    "opposed": {
+      "sha256": "43e366e92cfdba0d62fb8f83f70df239b21ae3563fc9783782fe11316db1f1df",
+      "budgets": [
+        {
+          "max_moving": 0,
+          "solution": null
+        },
+        {
+          "max_moving": 1,
+          "solution": {
+            "peak_mm": 2.5000001192092896,
+            "shift_mm": -1.249997079372406,
+            "left_delta_mm": [
+              0.0,
+              0.0,
+              -2.5000001192092896,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "max_moving": 2,
+          "solution": {
+            "peak_mm": 1.2500000596046448,
+            "shift_mm": 2.9802322387695312e-06,
+            "left_delta_mm": [
+              0.0,
+              0.0,
+              -1.2500000596046448,
+              1.2500000596046448,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

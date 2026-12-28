@@ -3923,4 +3923,5 @@ both high-preload readings pass six seconds of simulated motion.
 The larger reading occurs only at signed rounding ties.
 
 The [low-preload replay](docs/physical_ai/pai-5-codesign.md#fine-sensor-transfer)
-also passes at 0.304 N·m. The 0.306 N·m tie case remains unresolved.
+passes at both 0.304 and 0.306 N·m. Across all four readings the largest
+sampled arc error is 0.403 mm and the highest shoulder RMS is 3.2578 N·m.
