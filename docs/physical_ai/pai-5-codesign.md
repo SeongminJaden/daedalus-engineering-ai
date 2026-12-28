@@ -2602,3 +2602,29 @@ These four samples do not bound all intermediate builds. Spring-equipped
 commissioning, full-sequence duty, attachment loads and hardware performance
 remain untested. Reproduce with
 `.venv/bin/python -m projects.manipulator.embodiment_annular_spring_replay`.
+
+## One-point preload calibration
+
+A separate synthetic bench observation measures spring torque at zero
+shoulder angle. At this angle the stiffness term vanishes. Rounding to
+0.01 N·m gives a preload estimate of 0.29 or 0.35 N·m. The controller
+receives the reading and the nominal 0.5 N·m/rad stiffness. The plant
+retains the actual build parameters. No tracking outcomes enter the estimate.
+
+The [paired replay](embodiment-annular-spring-calibration-v1.json) retains
+the same achieved station release, reference and four simulated builds
+as the previous experiment on the 145.462 mm forearm.
+
+| Preload / stiffness | Prior error (mm) | Calibrated error (mm) | Shoulder RMS (N·m) |
+| --- | ---: | ---: | ---: |
+| 90% / 90% | 1.1101 | 0.0900 | 3.2372 |
+| 90% / 110% | 1.0680 | 0.0844 | 3.2374 |
+| 110% / 90% | 1.3907 | 0.2196 | 3.1750 |
+| 110% / 110% | 1.3183 | 0.2029 | 3.1752 |
+
+All four runs pass the nine movement checks without motor clipping.
+The comparison covers the first 16 controller intervals (0.5 s) only.
+It does not identify stiffness or test sensor bias, independent builds,
+assisted commissioning, sustained duty or physical hardware.
+
+Reproduce with `.venv/bin/python -m projects.manipulator.embodiment_annular_spring_calibration`.

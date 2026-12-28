@@ -220,3 +220,22 @@ each moving midpoint and none at the five keys. The offset is specific
 to this camera and scene. No physical camera or service output was tested.
 
 Reproduce with `.venv/bin/python -m scripts.tag_turn_guard_view`.
+
+## Camera mounting tolerance
+
+For the 70 mm guard, the [mounting calculation](tag-mount-v1.json)
+bounds camera translation along positive X at the nine source timestamps.
+The leftmost payload center is expanded by half a projected pixel
+(0.389 mm). At guard height the ray travels one sixth of the lateral
+distance from that point toward the camera. Requiring it to clear the
+guard's right edge gives the lower bound. The left image edge gives the
+upper bound.
+
+The resulting open interval is approximately 388.72 to 461.65 mm.
+Its midpoint is 425.19 mm. The midpoint and offsets 1 mm inside each
+boundary retain all 324 probes in the full scene. Moving 5 mm below the
+lower bound blocks one probe. Moving 5 mm above the upper bound clips
+three. The interval covers the guard and frame only. Other mesh occlusion
+and texture agreement were checked at the five listed positions.
+
+Reproduce with `.venv/bin/python -m scripts.tag_turn_mount`.

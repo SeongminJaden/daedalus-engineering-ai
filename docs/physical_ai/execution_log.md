@@ -24894,3 +24894,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - The [closed-loop replay](pai-5-codesign.md#closed-loop-spring-replay) reproduced the unassisted control. All four spring tolerance corners failed the 1 mm endpoint gate under nominal compensation, despite lower motor torque. Next isolate preload and stiffness mismatch and compare calibration using a separate commissioning observation.
 - The [offset camera](workcell-tag-turn.md#alternate-camera-position) recovered all 324 probes at 400 mm. All 25 focused and neighboring tests passed. Both reports and the two earlier visibility controls replayed byte-identically.
 - WEB listed 19 reports with no reply to #3. APP host approval remains unverified. No upload, service test, charge or cloud action occurred.
+
+## 2026-12-28 KST — One-point calibration and mounting limits
+
+- [Quantized preload calibration](pai-5-codesign.md#one-point-preload-calibration) recovered all four prior first-segment failures with a worst endpoint error of 0.220 mm. Next evaluate sensor bias and independent spring settings before extending the trajectory.
+- [Camera mounting bounds](workcell-tag-turn.md#camera-mounting-tolerance) predicted clear guard and frame geometry for all three interior controls. Both exterior controls failed for different reasons. 25 focused tests passed.
+- Both guide pages were reviewed. WEB still advises checking the run-button price. No reply appeared on #3 among 19 reports. APP host approval remains unverified. No service test, upload, debit or cloud action occurred.

@@ -1,0 +1,44 @@
+{
+  "schema": "daedalus.tag_mount.v1",
+  "source_sha256": "3709ec11675758c0d45a90e87c6c0a65208f833c6d0d27d9cc235876f9db3831",
+  "half_pixel_m": 0.0003885897151291656,
+  "open_window_m": [
+    0.38871968601913065,
+    0.4616508981615058
+  ],
+  "midpoint_m": 0.4251852920903182,
+  "half_width_m": 0.03646560607118757,
+  "checks": [
+    {
+      "dx_m": 0.38371968601913065,
+      "visible": 323,
+      "outside": 0,
+      "eligible": false
+    },
+    {
+      "dx_m": 0.38971968601913065,
+      "visible": 324,
+      "outside": 0,
+      "eligible": true
+    },
+    {
+      "dx_m": 0.4251852920903182,
+      "visible": 324,
+      "outside": 0,
+      "eligible": true
+    },
+    {
+      "dx_m": 0.4606508981615058,
+      "visible": 324,
+      "outside": 0,
+      "eligible": true
+    },
+    {
+      "dx_m": 0.4666508981615058,
+      "visible": 321,
+      "outside": 3,
+      "eligible": false
+    }
+  ],
+  "scope": "Sufficient guard and frame bounds at nine source times with half-pixel uncertainty. Other mesh occlusion and payload correctness checked only at the listed offsets."
+}

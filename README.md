@@ -3912,3 +3912,8 @@ limits. The lowest qualifying preload is 0.32 N·m at 0.5 N·m/rad stiffness.
 reveals a tracking failure hidden by the fixed-motion calculation. Nominal
 compensation reduces shoulder RMS from 3.524 to 3.206 N·m, but all four
 tested tolerance corners exceed 1 mm endpoint error on the first segment.
+
+[One-point calibration](docs/physical_ai/pai-5-codesign.md#one-point-preload-calibration)
+reduces the largest endpoint error from 1.391 to 0.220 mm on the same four
+simulated builds. The controller uses one synthetic preload reading and
+retains nominal stiffness. Only the first half-second segment was tested.
