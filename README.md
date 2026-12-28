@@ -3941,6 +3941,6 @@ can narrow the sensor choice. The evaluator retains both simulated builds
 when their measurement intervals meet and abstains outside both ranges.
 
 The [opposite 30° sector](docs/physical_ai/pai-5-codesign.md#opposite-sector-transfer-protocol)
-shares the release station and changes all four Cartesian targets. Its
-registration keeps the original route's sensor decision separate until
-the new motions are tested.
+shares the release station and changes all four Cartesian targets. All four
+[static checks](docs/physical_ai/pai-5-codesign.md#opposite-sector-static-checks)
+pass with a minimum sampled stock gap of 55.555 mm. Dynamic transfer remains open.

@@ -2990,3 +2990,19 @@ and repeat. The shared release limits claims of task independence.
 ```sh
 python -m projects.manipulator.embodiment_annular_task_transfer
 ```
+
+## Opposite sector static checks
+
+The [static replay](embodiment-annular-opposite-ik-v1.json) solves each
+position target from the preceding accepted reference. The first leg
+starts at the achieved station posture. Maximum position residual was
+0.000066 mm against a 0.1 mm tolerance. Each leg samples both endpoints
+and three intermediate joint-linear postures. All ten nonadjacent blank
+pairs had positive gaps and all sampled joints stayed within limits.
+Minimum gaps by leg were 55.837, 55.690, 55.603 and 55.555 mm.
+These samples leave continuous clearance, loaded tracking, return and
+motor duty unresolved.
+
+```sh
+python -m projects.manipulator.embodiment_annular_opposite_ik
+```

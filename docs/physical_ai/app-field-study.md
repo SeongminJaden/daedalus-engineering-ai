@@ -3140,3 +3140,17 @@ uncompressed source as the second scene.
 ```sh
 python -m scripts.encoder_phase_pair docs/physical_ai/encoder-disk-001.glb c49f3a9f4b1aa7d60e963edde97d3b2c3739543d3d7b0c75bce943d8ebdeb447
 ```
+
+## Missing encoder apertures
+
+The [blocked-slot control](encoder-slot-loss-control-v1.json) closes the
+first of 512 slots. The reader assigns projected openings to nominal
+angular cells at radius 27.5 mm and records absent indices separately
+from pulses suppressed by the 120 µm detector. A split opening or an
+aperture crossing a cell guard leaves angular correspondence unresolved.
+
+Run `python -m scripts.encoder_slot_loss` for the local control. For a
+registered return use `--candidate FILE.glb SHA256` with an independently
+recorded digest. Preserve the angular datum before comparing indices.
+A rigid 17-pitch rotation of the control moves the detected loss from
+index 0 to 17 without changing any count ranges or phase fractions.

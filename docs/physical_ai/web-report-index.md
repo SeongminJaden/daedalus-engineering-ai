@@ -2781,3 +2781,9 @@ The longer exposure adds 65.235 percentage points of phase coverage with
 a deficit. The source GLB has no deficit at either exposure or at 5.26 µs.
 These fractions measure intervals of initial phase in a model. No new
 optimization or physical experiment took place.
+
+[Missing encoder apertures](app-field-study.md#missing-encoder-apertures)
+compares a synthetic blocked slot with archived WEB 615. At 4.39 µs the
+control yields 2044 counts for every initial phase while WEB 615 has
+a deficit over 0.668% of phases. The comparison distinguishes complete
+slot loss from phase-dependent readout error without a new optimizer run.

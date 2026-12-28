@@ -25008,3 +25008,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 - [Second sector](pai-5-codesign.md#opposite-sector-transfer-protocol) shares one station and no index prefix. Next verify the sealed registration, solve the four new IK targets sequentially and retain failed joint or stock checks before dynamic replay.
 - [Matched encoder phases](web-report-index.md#clock-phase-overlap-on-web-615) reproduced the archived WEB 615 comparison using the local source. The future APP reader requires a pinned mesh digest. 43 focused tests passed.
 - WEB still displayed 19 reports without pricing or encoder replies. APP approval remains unverified. No service run, upload, credit debit or cloud session.
+
+## 2026-12-28 KST — Opposite sector static feasibility and missing slot control
+
+- [Sequential IK](pai-5-codesign.md#opposite-sector-static-checks) passed four targets. The report reproduced byte-for-byte. Next replay the first 16 commands under the low-preload 0.304 N·m reading with the opposite signed arc. Check the achieved state and actuator gates before continuing.
+- [Missing slot control](app-field-study.md#missing-encoder-apertures) located a blocked aperture after rotation despite unchanged counts. 36 focused tests passed.
+- WEB still showed 19 reports without a pricing reply. APP approval remains unverified. No uploads, charges or GPU sessions.
