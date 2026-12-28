@@ -25142,3 +25142,8 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [WEB 388](web-report-index.md#web-388-reverse-side-visibility) changed reverse-side visibility at 289 simulated camera sites. Direct vertex winding, the flag-only control and an inverted sheet regression confirm the calculation. One focused test passed.
 - Hold for preset clarification. No new report, run or charge. The pricing and Converter issues remain New.
+
+## 2026-12-28 KST — Workcell section filtering
+
+- [Archived WEB 400 bounds](web-report-index.md#web-400-position-bounds-after-draco-decoding) exclude a section intersecting 12 roller faces. A separate decode confirmed the 40.174 µm minimum-X discrepancy. All 147 source primitives passed.
+- Hold for the related WEB 348 accessor response. No duplicate submission or new service run.

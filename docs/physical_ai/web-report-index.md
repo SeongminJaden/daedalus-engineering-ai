@@ -3133,3 +3133,24 @@ in a simulated camera's foreground mask when looking up through a sheet.
 This is a local culling calculation. No actual camera frames were recorded.
 Confirm whether the preset intentionally enables two-sided rendering before
 classifying the difference. Keep this separate from the resolved volume issue.
+
+## WEB 400 position bounds after Draco decoding
+
+Run `python -m scripts.check_workcell_bounds artifacts/beta/complex-workcell-001`
+with DracoPy 2.2.0. The [archived pair](workcell-web-400.json) fixes both
+input hashes. At a 0.1 µm outward tolerance, zero of 147 source primitives
+and 113 of 114 returned primitives have points outside their declared
+POSITION extrema. This threshold is an analysis choice.
+
+For roller-12, accessor 76 declares a minimum X of 580.000341 mm.
+The decoded minimum is 579.960167 mm. A section plane at 579.980 mm
+would be rejected by the declared bounds although it crosses 12 decoded
+triangles. The plane was selected after inspection to demonstrate a
+possible missed section. It does not represent a physical collision or
+a measured failure in the WEB viewer.
+
+The [Khronos extension](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md)
+requires accessor properties to agree with decompressed data. Recompute
+extrema from the final decoded positions before packaging. Keep this
+evidence with the pending WEB 348 accessor follow-up until the current
+exporter's behavior is known.
