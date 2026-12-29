@@ -3381,3 +3381,33 @@ constant Ks and Ns and no spatial metalness or roughness maps. The
 three surface classes therefore cannot be compared under matched
 lighting from this delivery. No defect was inferred. A separate USDZ
 check can test whether the material inputs survive that route.
+
+### Worn plate USDZ shading
+
+29 December 2026, 12:29 KST. WEB Converter, Greneta, USDZ. Chrome
+159.0.8154.113 on macOS 27.3. The [same plate](#worn-plate-001) yielded
+260,377 bytes, SHA-256
+`fc2146fed013917943b5c4f2ed7eb1da8d65eb879f6f9793ca53c77b62cd77f0`.
+The package passed usdchecker. The 536 triangle indices matched.
+Both 640 × 320 maps decoded identically to their GLB references. The
+bound PreviewSurface uses sRGB diffuse and raw green roughness and blue
+metallic channels. Steel, paint and oxidation returned the expected pairs.
+Maximum absolute UV difference was below 0.00000007.
+
+The GLB provides POSITION and TEXCOORD_0. The [glTF mesh specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html#meshes)
+defines flat normals in the absence of NORMAL. The USDZ instead provides
+interpolated normals. On the planar top, 113 of 134 vertices deviated
+from +Y by over one degree, reaching 19.554°. Run
+`python -m scripts.check_worn_plate_usdz worn-plate.usdz` on this archive.
+
+Use the orthographic setup above in Three.js r187 with GLTFLoader and
+USDLoader, no antialiasing, ambient 0.05 and directional 0.5 to avoid
+clipping. Under frontal light 42,654 pixels differed by at least 20
+levels in one or more RGB channels. Pixel (130, 300) changed from
+(124, 132, 130) to (61, 65, 64). The unlit views matched. Setting only
+flatShading on the USDZ material and flagging it for update restored
+pixel equality in both light directions. False dark bands could affect
+surface inspection. No physical detector was tested.
+
+One SaaS Converter report appeared as New with the GLB, USDZ and three
+frontal renders submitted. Retest after a relevant fix or reply.

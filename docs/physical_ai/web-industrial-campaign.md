@@ -24,10 +24,10 @@ third-party or customer data on the strength of a local file path.
 3. Both workcell OBJ checks are complete. The [high-detail result](web-report-index.md#high-detail-workcell-obj)
    preserved all 36 section clearance signs. The [worn plate](web-report-index.md#worn-plate-001)
    [OBJ delivery](web-report-index.md#worn-plate-obj-delivery) preserved
-   diffuse registration. Next, check the same original plate in USDZ
-   only if free, to inspect roughness and metallic channel bindings
-   unavailable in this OBJ. Verify texture coordinates, channel selection
-   and colour space before comparing lighting. Keep NVIDIA references local.
+   diffuse registration. The [USDZ shading report](web-report-index.md#worn-plate-usdz-shading)
+   is pending. Hold both plate routes until feedback or a relevant fix.
+   Keep NVIDIA references local. Prioritize organizer replies, then
+   inspect a distinct sector from the rotating matrix.
    The WEB 409 report-size question is pending. Avoid separate issues
    for similar fields on other jobs. Job 407 predates the animation update.
    Prioritize the existing animated workcell draft once a quote is visible.

@@ -25246,3 +25246,10 @@ The [WEB conversion](web-report-index.md#worn-plate-obj-delivery) retained
 the registered paint mark and diffuse texture. The archive lacked spatial
 roughness and metalness maps. The lighting comparison stopped at this
 format boundary. No manual issue was submitted.
+
+## 2026-12-29 KST — USDZ shading on a flat plate
+
+The [USDZ material check](web-report-index.md#worn-plate-usdz-shading)
+verified both texture maps. The exported normals introduced false bands
+under lighting. A local flat-shading override restored matching frames.
+One new Converter report was acknowledged. Await review.
