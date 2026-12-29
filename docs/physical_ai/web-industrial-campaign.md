@@ -188,6 +188,33 @@ at 0.5 on row 80 preserved 26 transitions and all 41 source bits at
 columns 56 + 10j for j = 0 through 40. Setting d to 1 locally removed
 all transitions. Lighting, blur and camera detection remain untested.
 
+### Lateral clearance under yaw
+
+A local replay of the same OBJ and source GLB rotated the paired fork
+envelopes about the entry midpoint at Z = 400 mm. Both kept their
+original height. The table measures horizontal separation from runner
+faces only. Negative values indicate overlap along X.
+
+| Yaw | Minimum GLB gap (mm) | Minimum OBJ gap (mm) |
+| ---: | ---: | ---: |
+| 0° | 170.000 | 170.000 |
+| ±5° | 100.830 | 100.830 |
+| 12° | 4.758 | 4.758 |
+| 13° | −9.039 | −9.039 |
+
+For each tine let u span its 120 mm width about ±275 mm and let d run
+from −700 to 800 mm along insertion. With c and s the cosine and sine
+of yaw, minimize and maximize X = cu + sd subject to the runner depth
+bounds on Z = 400 + su − cd. Compare those extrema with the adjacent
+runner faces. Reversing yaw exchanges the limiting tine. At the tested
+positive angles the inner edge meets the rear plane, giving the
+independent center-runner check 215/c − 800s/c − 45 mm. The outer
+edge can stop short of that plane, so retain the finite d bounds.
+
+The fixture preserves the change in contact classification between
+12° and 13°. These are static synthetic poses. No motion controller,
+load transfer or physical operating limit was evaluated.
+
 ## Material follow-up after WEB 396
 
 GRENETA confirmed that its rerun kept all four spheres’ metallic and

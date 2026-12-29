@@ -25396,3 +25396,10 @@ The [sorting preflight](web-industrial-campaign.md#coupon-sorting-on-the-conveyo
 now measures actual bore centers independently of node names and vertex
 order. A local OBJ round trip and three tests passed. The source hash
 is unchanged. The WEB conversion remains pending.
+
+## 2026-12-29 KST — Lateral pallet access
+
+The [finite fork envelope](web-industrial-campaign.md#lateral-clearance-under-yaw)
+gave matching lateral clearance signs for the source and archived OBJ
+at five yaw angles. A rear-plane calculation independently confirmed
+the limiting gap. No conversion or issue submission.
