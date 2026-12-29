@@ -63,6 +63,25 @@ a separate endpoint. For a robot task, measure tool pose error, jaw-edge
 location and grasp success under partial occlusion. Record camera intrinsics
 and depth units before comparing to a real RGB-D capture.
 
+### What the archived OBJ files can establish
+
+Across eight archived OBJ deliveries, all 33 MTL material records
+specify zero specular reflectance (Ks) and a specular exponent (Ns) of
+10. None binds a specular, exponent, roughness or metalness map. The
+archives cover both workcells, the PCB, pallet, worn plate, label roll,
+process elbow and flow atlas.
+
+The [elbow](web-report-index.md#process-elbow-001) illustrates the
+distinction. All 31,872 faces retain their material assignments. Enamel,
+machined steel and welds retain distinct diffuse colors. Their source
+(metallic, roughness) pairs are (0.30, 0.38), (0.86, 0.30) and
+(0.74, 0.52). The shared Ks and Ns cannot identify these finishes.
+
+Use these deliveries for shape, diffuse registration and visibility.
+For highlight-based inspection, first verify that the target material
+retains the relevant channels. This limitation of the observed exports
+does not establish a converter defect.
+
 ### Local material references, 29 December 2026
 
 * [NVIDIA PhysicalAI SimReady Warehouse 01](https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01),
