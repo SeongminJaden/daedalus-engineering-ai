@@ -25370,3 +25370,9 @@ The [archived OBJ comparison](web-report-index.md#workcell-obj-shell-connectivit
 matched the component sizes and edge incidence counts of 294 objects
 across the two workcell resolutions. The split-edge control distinguished
 point contact from a shared edge. No new conversion or report.
+
+## 2026-12-29 KST — Conveyor sorting preflight
+
+Prepared [coupon-sort-001](web-industrial-campaign.md#coupon-sorting-on-the-conveyor)
+for the next distinct testing date. Two source tests passed, including
+lost rotation and shifted UV controls. No submission or service result.

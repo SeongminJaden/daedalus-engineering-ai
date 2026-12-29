@@ -202,3 +202,35 @@ If simplification changes triangle correspondence, stop the exact comparison
 and check [surface registration](workcell-material-surface.md) before
 interpreting pixel differences. Missing normal and emissive maps in the
 source leave those channels untested. Do not repeat the sphere submission.
+
+## Coupon sorting on the conveyor
+
+Prepared locally for the next distinct testing date. No WEB submission.
+The [assembly](../../scripts/web_coupon_sort.py) places two instances of
+one textured steel coupon on the high-detail conveyor. One is rotated
+180° about Y. The task is to distinguish feeder orientation from the
+relative positions of an eccentric bore and a painted notch. This tests
+instance registration across the whole cell. The standalone plate
+shading report remains open.
+
+Run `python -m scripts.web_coupon_sort` and
+`python -m pytest -q tests/test_web_coupon_sort.py`. The 3,488,548-byte
+coupon-sort-001.glb has 149 mesh nodes and 500,218 instanced triangles.
+SHA-256 `645cdfbab6d99e34d9d08ceaf85fd40dfae42ab99fd781d2a1bb75f044378fd8`.
+
+| Instance | Bore X/Z (mm) | Notch X/Z (mm) | Intact paint X/Z (mm) |
+| --- | --- | --- | --- |
+| Forward | 302, −184 | 312, −218.4 | 314, −218.4 |
+| Reverse | 798, −216 | 788, −181.6 | 786, −181.6 |
+
+At Y = 803 mm both top faces give red 79 at the notch and 236 on
+adjacent paint by barycentric UV lookup. A second paint sample 2 mm
+farther along each direction gives 236. Removing the half-turn fails
+the bore check. Shifting U by ten texels fails the notch check.
+
+Allow one Greneta OBJ conversion after verifying the free quote.
+Locate both top faces by world position regardless of object names.
+Stop if either bore center differs by over 0.1 mm, if a face lacks
+texture coordinates or if the notch and paint exchange order. Preserve
+the archive and inspect the first mismatch before further testing.
+Do not infer appearance under lighting from diffuse samples.
