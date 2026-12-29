@@ -3930,3 +3930,26 @@ UVs and triangle indices for each of the eight meshes. The 5,760-byte
 saving applies to the binary chunk alone. Even with this change, the
 binary chunk exceeds the source by 3,696 bytes. Current WEB behavior
 remains unverified.
+
+## WEB 400 opposing normals on bushing facets
+
+The [archived workcell](workcell-web-400.json) has three nonzero-area
+triangles for which all three decoded vertex normals point into the
+opposite hemisphere from the geometric face normal. The source has no
+authored vertex normals. This is a comparison within the delivery.
+
+| Mesh | Face | Area (mm²) | Largest corner dot product | Face above | Vertical gap (µm) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| bushing-2-1 | 0 | 0.067836 | −0.4741 | 301 | 11.9280 |
+| bushing-2-1 | 414 | 0.022877 | −0.7221 | 246 | 0.4285 |
+| bushing-3-0 | 421 | 0.040161 | −0.5690 | 412 | 27.4069 |
+
+Use zero-based DracoPy 2.2.0 face order. Normalize the cross product
+of the two edges from corner zero and take its dot product with each
+stored corner normal. Trimesh 5.2.2 with processing disabled identified
+the same faces. Each centroid ray toward +Y met another triangle of
+the same bushing. Interpolating Y at the centroid's X/Z coordinates
+independently reproduced the three gaps. An overhead camera therefore
+cannot see these centroids directly. The test establishes a directional
+disagreement, without establishing an exposed shading defect or a
+collision. Retain this evidence for follow-up on the archived workcell.

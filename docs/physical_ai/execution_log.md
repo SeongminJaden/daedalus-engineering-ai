@@ -25442,3 +25442,9 @@ uses the archived delivery. No new service run or report.
 The [job 350 binary breakdown](web-report-index.md#web-350-louver-storage)
 accounts for all four streams. A local repack reused identical payloads
 and preserved all eight decoded meshes. No new job or issue report.
+
+## 2026-12-29 KST — WEB 400 normal orientation
+
+Three [bushing facets](web-report-index.md#web-400-opposing-normals-on-bushing-facets)
+had negative dot products at every corner. All three centroids were
+occluded from above. No new service run or issue report.
