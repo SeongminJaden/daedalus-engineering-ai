@@ -3252,7 +3252,6 @@ reply. The checker pins the old delivery and rejects other files.
 Run `python -m scripts.web_battery_indicator` to generate and check the
 original synthetic panel in memory. The 4,220-byte GLB has SHA-256
 `1a0e522f11d2f8c4e1c01997fcd1203901eb569394fdd475fb7cbcc566040f23`.
-No WEB submission or camera capture has occurred.
 
 A 256 × 64 emission map carries four indicators on an 80 mm housing.
 At X = −24, −8, 8 and 24 mm, Y = −6 mm, Z = 1 mm, the decoded linear
@@ -3261,10 +3260,22 @@ reads 1011. Scaling emission to 0.4 changes only the third decision,
 yielding 1001. This tests the material input before lighting or exposure.
 It does not measure luminance or represent actual battery telemetry.
 
-Stop if the panel is missing, moved, remapped to an unsupported UV set
-or ambiguously sampled. If the emission map disappears, check for a
-different representation before reporting loss. Use only a route that
-documents support for emission.
+On 2026-12-29 at 12:36 KST, WEB Converter (Greneta, GLB → USDZ)
+returned an 11,534-byte archive with SHA-256
+`9d5df917d58499f60c151880426e71dc142e3996c267094d7e526d1483f2a0a7`.
+It passed `usdchecker`. Material_44 connects the sRGB texture to
+[Preview Surface emission](https://openusd.org/release/spec_usdpreviewsurface.html).
+All 16,384 RGB texels matched the source. Barycentric interpolation on
+Geometry_24 gave U = 0.125, 0.375, 0.625 and 0.875 at V = 0.5.
+The four decisions remained 1011.
+
+A local Three.js cross-check loaded each file separately with GLTFLoader
+or USDLoader. An orthographic camera at (0, 0, 300) mm viewed an 80 × 32 mm
+field along −Z with no lights or antialiasing. At row 88, columns 64, 128,
+192 and 256, both renders yielded green bytes 255, 0, 192 and 255.
+All 320 × 128 RGB pixels matched. This isolates emission under one
+rendering configuration. No physical camera was used. Close this case
+without a defect report unless the export path changes.
 
 ## pallet-access-001
 

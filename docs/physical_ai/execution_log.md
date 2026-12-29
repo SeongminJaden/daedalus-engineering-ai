@@ -25253,3 +25253,10 @@ The [USDZ material check](web-report-index.md#worn-plate-usdz-shading)
 verified both texture maps. The exported normals introduced false bands
 under lighting. A local flat-shading override restored matching frames.
 One new Converter report was acknowledged. Await review.
+
+## 2026-12-29 KST — Battery status display
+
+A single WEB Converter run preserved the synthetic [panel emission map](web-report-index.md#battery-indicator-001).
+Archive sampling and a local dark-scene render agreed on 1011. No defect
+was observed. Keep the display as a positive control and prioritize
+organizer replies before testing another material channel.

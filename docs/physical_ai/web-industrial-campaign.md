@@ -94,7 +94,7 @@ infer detector performance from texture equality.
 | Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [OBJ clearance verified](web-report-index.md#process-elbow-001) |
 | Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [Local control only](workcell-packed-material.md), behind the animated draft |
 | Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Compare open-hole count and fixture datum error against flat sheet | Planned |
-| Battery inspection | Copper busbar, insulator and emissive display | Read four status lights at fixed panel coordinates | [Local display control](web-report-index.md#battery-indicator-001), terminal geometry deferred |
+| Battery inspection | Copper busbar, insulator and emissive display | Read four status lights at fixed panel coordinates | [WEB USDZ verified](web-report-index.md#battery-indicator-001), all four states preserved, terminal geometry deferred |
 | Outdoor mobile robot yard | Rough concrete, wet patches, mesh fencing and ramp edges | Compare traversable width and visibility at two fixed sun angles with dry baseline | Planned |
 | Precision metrology | Cast housing, tool marks, dense fillets and narrow slots | Compare section profiles and datum distances against CAD tessellation at two resolutions | Planned |
 
