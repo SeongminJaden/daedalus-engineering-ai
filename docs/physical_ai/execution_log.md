@@ -25342,3 +25342,10 @@ The [WEB OBJ export](web-report-index.md#flow-atlas-001) mapped the
 transformed plate to the same directional arrow as its baked control.
 Both diffuse images matched the source. The source test passed.
 No issue filed. The four reports in progress still had no written reply.
+
+## 2026-12-29 KST — Oblique workcell registration
+
+A [local Storm replay](web-report-index.md#oblique-workcell-registration)
+of the archived WEB USDZ recovered ID 17 once. All four ordered corners
+landed within 0.82 px of the source projection. A cyclic permutation
+moved every correspondence by over 43 px. No new conversion or issue.

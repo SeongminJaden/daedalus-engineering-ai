@@ -3716,3 +3716,60 @@ tile boundaries and camera readability remain outside this check.
 
 Run `python -m scripts.web_flow_atlas` and
 `python -m pytest -q tests/test_web_flow_atlas.py` for the source control.
+
+## Oblique workcell registration
+
+The archived workcell-orm-001 USDZ returned one AprilTag 36h11 ID 17
+in a full 1920 × 1080 Storm view. The ordered black border corners were
+(1344, 327), (1410, 327), (1422, 369) and (1354, 369) px. Their distances
+from the GLB projection were 0.303, 0.669, 0.815 and 0.770 px. Shifting
+the corner indices by one preserved the ID but raised the smallest error
+to 43.439 px. This checks orientation as well as identity in one local
+render. It does not measure physical camera accuracy.
+
+The [source](../../scripts/prepare_fiducial_target.py) insets the black
+border by 16 of 160 texels on each side of a 100 mm square. The resulting
+80 mm square lies on Y = 0.7501 m. Replay with Apple USD Tools 0.25.11
+and OpenCV 4.11.0 from the repository root using the pinned archive
+from the pin clearance check. Save this session as `view.usda`.
+
+```usda
+#usda 1.0
+def Camera "Probe" {
+    float focalLength = 35
+    float horizontalAperture = 36
+    float verticalAperture = 20.25
+    float2 clippingRange = (0.01,10)
+    double3 xformOp:translate = (0.60, 2.15, 1.1)
+    float xformOp:rotateX = -45
+    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:rotateX"]
+}
+```
+
+```sh
+usdrecord -r Storm --sessionLayer view.usda --camera /Probe -w 1920 workcell-orm-001.usdz cell.png
+```
+
+The detector uses integer pixel centers. The principal point therefore
+falls halfway between the central pixels on each axis.
+
+```python
+import cv2
+import numpy as np
+from scripts.prepare_fiducial_target import detect
+
+dictionary = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_APRILTAG_36h11)
+frame = cv2.imread("cell.png", 0)
+assert frame.shape == (1080, 1920)
+ids, corners = detect(frame, dictionary)
+assert ids == [17]
+x = np.array([1.06, 1.14, 1.14, 1.06]) - .60
+down = 2.15 - .7501
+forward = 1.1 + np.array([.66, .66, .58, .58])
+depth = (down + forward) / np.sqrt(2)
+xy = np.column_stack((x, (down - forward) / np.sqrt(2)))
+expected = [959.5, 539.5] + (1920 * 35 / 36) * xy / depth[:, None]
+for offset in (0, 1):
+    observed = np.roll(corners[0][0], offset, axis=0)
+    print(np.linalg.norm(observed - expected, axis=1).round(3))
+```
