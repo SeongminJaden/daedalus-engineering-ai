@@ -3889,3 +3889,20 @@ locally leaves six edges incident to one face each.
 The WEB report appeared as New with the automatic engine log on December 29.
 The QA stage and criterion remain unknown. Recheck after clarification or a
 change to the encoder or QA calculation.
+
+## WEB 415 uniform texture cost
+
+The archived bushing source contains 1,536 identical COLOR_0 values
+(RGBA bytes 167, 180, 192, 255) and no images. The 41,868-byte delivery
+uses a 17,771-byte base-color JPEG, or 42.45% of the file. Pillow and
+macOS sips independently decoded all 1,086,776 pixels (1037 × 1048)
+to RGB 212, 219, 225. Vertex colors and JPEG samples use different
+transfer functions. The byte difference alone does not establish a color error.
+
+To reproduce, extract the image buffer view from the GLB binary chunk
+and count unique RGB tuples after decoding. Delivery SHA-256
+`f414247eaa6b58f8415fde64ed9ca04a45fd71b4906f7d2bf777d34f67de7ebb`.
+A constant material factor could avoid the texture allocation. Verify
+linear color and material bindings before proposing a substitution.
+This is a storage observation on a historical export. Current behavior
+and net savings remain unmeasured.

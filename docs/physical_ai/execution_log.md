@@ -25417,3 +25417,9 @@ The [job 615 replay](web-report-index.md#encoder-triangle-area-after-delivery)
 identified two exactly collinear triangles in the downloaded GLB. WEB QA
 displayed zero. Submitted the reproduction script link and automatic job log.
 Issue Reports listed the entry as New. No optimization was repeated.
+
+## 2026-12-29 KST — Archived bushing texture allocation
+
+Two decoders agreed that the [WEB 415 JPEG](web-report-index.md#web-415-uniform-texture-cost)
+contains one color. Retain this as an optimization opportunity pending
+evidence from a current export. No issue filed or job started.
