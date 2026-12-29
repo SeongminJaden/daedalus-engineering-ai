@@ -21,9 +21,10 @@ third-party or customer data on the strength of a local file path.
    for job 400. No attribution or score change has been established.
 2. The PCB passed the STL and OBJ checks after Chrome restarted. Keep
    the input recovery issue open until a fallback can be tested.
-3. The wrapped pallet passed the OBJ checks. Next, test the process
-   elbow in a free geometry export after checking for organizer replies.
-   Confirm scale and wall continuity before the inspection sphere sweep.
+3. With WebGL restored, return to the existing complex-workcell-001
+   OBJ baseline after checking replies and history. The December 28
+   attempt produced no verified output. Compare cable clearance and
+   label registration before increasing scene complexity.
    The WEB 409 report-size question is pending. Avoid separate issues
    for similar fields on other jobs. Job 407 predates the animation update.
    Prioritize the existing animated workcell draft once a quote is visible.
@@ -49,7 +50,7 @@ third-party or customer data on the strength of a local file path.
 | Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | STL geometry and OBJ artwork verified |
 | Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | Existing label-roll controls, check eligibility |
 | Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | OBJ fork and stripe checks passed |
-| Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [Local control only](web-report-index.md#process-elbow-001) |
+| Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [OBJ clearance verified](web-report-index.md#process-elbow-001) |
 | Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [Local control only](workcell-packed-material.md), behind the animated draft |
 | Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Compare open-hole count and fixture datum error against flat sheet | Planned |
 | Battery inspection | Copper busbar, insulator and emissive display | Read four status lights at fixed panel coordinates | [Local display control](web-report-index.md#battery-indicator-001), terminal geometry deferred |

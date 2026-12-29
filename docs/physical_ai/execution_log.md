@@ -25201,3 +25201,10 @@ pallet is next for fork access and stripe placement.
 The [WEB OBJ export](web-industrial-campaign.md#web-pallet-obj-result)
 preserved fork clearance, label placement and film opacity to four decimal
 places. The stripe test used a local blend model. No manual issue was filed.
+
+## 2026-12-29 KST — Process elbow
+
+The [WEB OBJ delivery](web-report-index.md#process-elbow-001) retained
+five closed shells and the expected pass and interference outcomes for
+19 and 21 mm inspection radii. The result applies to the prescribed path.
+No new issue. Return to the workcell baseline after WebGL recovery.

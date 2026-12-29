@@ -3139,7 +3139,7 @@ of the encoder aperture measurements.
 
 ### process-elbow-001
 
-Local synthetic control, unsubmitted. Generate with
+Synthetic input. Generate with
 `python -m scripts.web_process_elbow source.glb` and reproduce the source
 measurement with `python -m scripts.check_process_elbow`. The 540,360-byte
 GLB contains 31,872 triangles. SHA-256
@@ -3153,11 +3153,23 @@ below at 19.4282 mm. A 19 mm radius clears the surfaces. A 21 mm radius
 intersects them. This test covers the prescribed path only. It makes no
 claim about flow, physical tolerances or free motion off that path.
 
-For a future delivery, verify units, pose and wall continuity first.
-Stop on missing geometry or uncertain registration. Repeat the distance
-measurement on the decoded triangles. If the bounds straddle 19 mm,
-refine spacing before classifying. An intersection requires a witness
-within 19 mm. Archive its station and triangle before reporting.
+WEB Converter, Greneta OBJ, 29 December 2026 at 11:20 KST. The 322,215-byte
+archive has SHA-256 `a86bb833b06841d6e7c3b45edc8199849b298f6db867b45df8730ea8b6ca78a9`.
+After conversion from metres to mm, nearest-centroid matching paired all
+31,872 triangles one to one. Maximum coordinate error after cyclic vertex
+alignment was below 0.000005 mm. The five objects retained closed shells
+with positive volume. Each flange had Euler characteristic −16.
+
+At X = −8 mm and Y = 83 mm, the respective flange sections each had ten
+closed contours including eight bolt holes. At the bend midpoint the
+two contours spanned 40 and 48 mm along Z. Endpoints within 0.00001 mm
+were joined by distance. Rounding coordinates to a fixed grid of the same
+spacing split some endpoints across bin edges and gave false gaps.
+
+Applying `scripts.check_process_elbow.bounds` to the OBJ triangles in mm
+gave a continuous minimum distance between 19.42820 and 19.98215 mm.
+The 19 mm sphere clears by at least 0.428 mm. The 21 mm control intersects.
+No physical test or manual issue report followed.
 
 ## WEB 348 Draco point counts
 
