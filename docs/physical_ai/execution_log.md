@@ -25233,3 +25233,9 @@ The [WEB OBJ check](web-report-index.md#high-detail-workcell-obj) found
 positive radial clearance in all 36 sampled sections. Marker placement
 and decoded vertex colour classes were preserved. No optimizer job or
 manual report was submitted.
+
+## 2026-12-29 KST — Worn metal inspection
+
+The [local coupon](web-report-index.md#worn-plate-001) passed three tests.
+Fixed-view lighting changed notch contrast without any geometry change.
+Chrome disconnected before file selection. No WEB submission or issue.

@@ -3339,3 +3339,28 @@ The 160 × 160 marker retained its RGB pixels and corner UVs. The
 gave zero changed nearest-palette assignments after inverse sRGB decoding
 across 249,792 coloured vertices. Direct linear interpretation changed
 15,016 assignments. This test did not measure detector accuracy.
+
+## Worn plate 001
+
+Local synthetic source. Run `python -m scripts.web_worn_plate` and
+`python -m pytest -q tests/test_web_worn_plate.py`. The 142,272-byte
+GLB has SHA-256 `194d9461e2ee0e12308ceecb92057e8b6935f0d64d3d5186fb67c08a8d803b17`.
+The 128 × 64 × 3 mm coupon contains an offset 10 mm bore and three
+surface classes. Packed roughness and metalness bytes are 110/240 for
+steel, 225/18 for oxidation and 150/0 for paint.
+
+A local Three.js r187 orthographic view looks down −Y with −Z up.
+The 640 × 320 frame spans the coupon at 0.2 mm per pixel. A dark
+1.6 mm notch interrupts the amber arrow. Measure the mean red channel
+of columns 136–143 minus columns 126–133, both at rows 64–71, counting
+from zero at the top left. The unlit result was 157 levels. Comparing
+the same reference with columns 146–153 of intact paint gave zero.
+All 12,880 unlit pixels in columns 70–437 and rows 55–89 matched the
+decoded texture.
+
+With white ambient intensity 0.25, white directional intensity 3 and
+no tone mapping, the difference fell to 134 levels with light from
+(0, 1, 0) and 92 from (4, 1, 0). These are simulated image values.
+For OBJ, verify diffuse registration and the notch before interpreting
+contrast. Stop the material comparison if the output omits the spatial
+roughness or metalness map. No camera detection claim follows.
