@@ -188,6 +188,28 @@ at 0.5 on row 80 preserved 26 transitions and all 41 source bits at
 columns 56 + 10j for j = 0 through 40. Setting d to 1 locally removed
 all transitions. Lighting, blur and camera detection remain untested.
 
+### Pallet label sampling distance
+
+An ideal frontal pinhole model with horizontal focal length 1,000 pixels
+projects a 3.125 mm bit to 3,125 / D pixels at distance D in mm. At
+each phase k/64 for k = 0 through 63, average row 80 over the detector
+pixel containing each bit center. In texture coordinates, let w = D/312.5
+and x = 56 + 10j. Integrate from w(floor(x/w + k/64) − k/64) over
+width w. Use the red channel, a single film layer and threshold 0.5.
+The source uses linear red 170/255. For the OBJ assume sRGB decoding
+of Kd = 0.8360 before blending. The label row itself is binary.
+
+| Distance (m) | Phases with all 41 bits correct | Wrong bits out of 2,624 |
+| ---: | ---: | ---: |
+| 1, 1.5, 2, 2.5 (each) | 64 | 0 |
+| 3 | 50 | 17 |
+| 4 | 0 | 358 |
+
+The source and archived OBJ predictions agreed for every bit. Direct
+integer overlap weights reproduced the cumulative integral counts.
+The loss at distance follows from spatial sampling in this model.
+The calculation excludes lighting, optical blur and importer behavior.
+
 ### Lateral clearance under yaw
 
 A local replay of the same OBJ and source GLB rotated the paired fork

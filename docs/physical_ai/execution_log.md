@@ -25429,3 +25429,10 @@ evidence from a current export. No issue filed or job started.
 The [pin clearance check](web-industrial-campaign.md#pin-clearance-above-the-rollers)
 detects an obstruction missed by the midplane section. Both original
 instances pass. The fixture hash is unchanged. No WEB run or submission.
+
+## 2026-12-29 KST — Pallet label sampling
+
+The [frontal pixel model](web-industrial-campaign.md#pallet-label-sampling-distance)
+gave identical source and OBJ decisions at six distances and 64 phases.
+At 3 m, 50 phases retained the complete pattern. This local calculation
+uses the archived delivery. No new service run or report.
