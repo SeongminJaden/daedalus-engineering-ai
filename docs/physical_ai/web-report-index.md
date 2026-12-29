@@ -3660,3 +3660,34 @@ python -m scripts.web_guard_mask
 python -m pytest -q tests/test_web_guard_mask.py
 python -m scripts.check_guard_mask guard-mask-001.usdz NEW_DIRECTORY
 ```
+
+## Mirrored gripper STL
+
+On December 29, 2026 at 14:07 KST, WEB Converter (Greneta, STL)
+exported the [shared jaw fixture](../../scripts/prepare_mirrored_jaws.py)
+in Chrome 159.0.8154.113 on macOS 27.3. The right instance reflects X.
+This tests orientation when baking a reflection into facets. The
+[optimizer report-size question](#web-409-report-size-provenance) remains separate.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| mirrored.glb | 1,292 | `6df45411cd9848b758c650ded6eb45c8f77214b33a0d99ae67509a3b070e74ac` |
+| mirrored.stl | 2,084 | `b08a1c577640a0c392d09e83fc1e380cdaeaa787cef95cc14078524b05d3a267` |
+
+The [raw STL check](../../scripts/check_web_jaw_stl.py) used the PCB
+conversion convention of 1,000 × (x, −z, y) for GLB coordinates in
+metres. Both sets of 20 triangles matched the baked control under cyclic
+corner shifts within 0.000001 mm per coordinate. Every stored normal
+agreed with the cross product. Both signed volumes were +3,720 mm³,
+consistent with the extruded profile (6 × 30 + 13 × 10) × 12.
+Each inward pad retained 120 mm² across the 30 mm opening.
+
+A local control reversed the right facets without moving their vertices.
+The opening stayed the same while the right signed volume became negative
+and the inward-facing area fell to zero. The WEB delivery showed no
+such reversal. This checks orientation, without simulating contact forces.
+
+```sh
+python -m scripts.check_web_jaw_stl mirrored.stl
+python -m pytest -q tests/test_web_jaw_stl.py
+```

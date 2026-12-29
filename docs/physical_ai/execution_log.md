@@ -25328,3 +25328,10 @@ guard was New. No fix or request for more data was visible on those rows.
 The [evidence index](web-report-index.md) now lists independent acceptance
 checks for all four USDZ cases. The three archived input and output pairs
 under review matched their hashes. Ten local tests passed. No resubmission.
+
+## 2026-12-29 KST — Reflected gripper tooling
+
+The [WEB STL](web-report-index.md#mirrored-gripper-stl) retained the
+orientation of both contact pads. The baked reference and reversed-face
+control distinguished correct winding from an unchanged aperture alone.
+Two targeted tests passed. No issue filed. The optimizer was not rerun.
