@@ -25311,3 +25311,11 @@ none of 260 interior columns resolved every gap. A synthetic control
 distinguished adjacent colours from separated cables. No report filed.
 The animated draft still displayed a reduction time without a credit quote.
 No optimizer job started.
+
+## 2026-12-29 KST — Guard inspection window
+
+The [USDZ mask check](web-report-index.md#inspection-guard-alpha-factor)
+reproduced loss of the lower strip’s alpha factor. Restoring it in a
+local session layer exposed the expected window. The control row was
+unchanged. A source test passed. The Converter report appeared in the
+list after submission with the original GLB and both renders. Await review.
