@@ -9,9 +9,10 @@ control. A 60° rotation preserves the sampled head silhouette. It does not
 establish a WEB defect or detector performance.
 
 The [execution log](execution_log.md) distinguishes manual reports from
-automatic attachments and local controls. On December 29 the issue list showed four reports
-in progress, including three USDZ conversions and the encoder summary.
-None of the four had a written reply. The inspection guard report was New.
+automatic attachments and local controls. At 16:05 KST on December 29,
+six reports were in progress. The inspection guard and weld impressions
+joined the three earlier USDZ reports and the encoder summary. All six
+reply fields were empty.
 [Draft restoration and the 3DGS Editor](#december-28-resolution-checks)
 were marked Resolved. Only draft restoration worked in the follow-up check.
 Report status alone does not establish an independent reproduction of a fix.
@@ -22,6 +23,7 @@ Report status alone does not establish an independent reproduction of a fix.
 | [Bushing occlusion](workcell-packed-material.md#web-usdz-occlusion) | Partial strength subtracts 0.20 | Recover 0.890196 at red byte 220 without changing roughness or metalness. Accept equivalent baked values. |
 | [Warning flags](#yard-flags-001) | Rear stripes turn black | Recover the mirrored warning crop without an override. Keep the one-sided control dark or culled. |
 | [Inspection guard](#inspection-guard-alpha-factor) | A missing alpha factor blocks the second window | Recover 0111 above and 0011 below without a local override. |
+| [Weld impressions](#vertical-weld-response-in-storm) | Vertical contrast reverses in Storm | Check positive contrast on both axes at all six welds without a green override. Compare flat paint under the same camera lights. |
 | [348 geometry](#web-348-draco-point-counts) | Camera and lens indices exceed declared attribute counts | Check decoded lengths against the current export and [position bounds](#web-400-position-bounds-after-draco-decoding) |
 | [615 summary](#encoder-vertex-count-in-the-summary-and-qa-table) | WEB and PDF show −1 vertex while QA shows 20,254 | Reconcile both summaries with decoded geometry |
 | [409](#web-409-report-size-provenance) | Delivered size is blank and QA differs from the downloaded byte count | Identify the file measured at each stage |
@@ -3494,7 +3496,7 @@ decode from 2G − 1 to 1 − 2G restored the expected signs. The archive
 retains the texture bytes while reversing V. Neither asset supplies
 explicit tangents. The observation concerns this exporter and Storm
 combination. Other renderers remain untested. Filed one Converter
-report with the synthetic source and replay link. Status New.
+report with the synthetic source and replay link. Review is in progress.
 
 Run `python -m scripts.check_web_weld_relief weld-flange-001.glb weld-flange-001.usdz NEW_DIRECTORY`
 for the archived pair. The script checks both hashes before rendering.

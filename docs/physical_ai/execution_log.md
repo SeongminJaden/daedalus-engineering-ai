@@ -25376,3 +25376,9 @@ point contact from a shared edge. No new conversion or report.
 Prepared [coupon-sort-001](web-industrial-campaign.md#coupon-sorting-on-the-conveyor)
 for the next distinct testing date. Two source tests passed, including
 lost rotation and shifted UV controls. No submission or service result.
+
+## 2026-12-29 16:05 KST — Converter review
+
+The [guard and weld reports](web-report-index.md) changed from New to
+In progress. Neither had a written reply. Hold both original archives
+for comparison when a fix or a request for further evidence arrives.

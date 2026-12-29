@@ -41,7 +41,7 @@ third-party or customer data on the strength of a local file path.
    The separate vertex-count report is in progress. Recheck after a fix.
    Check organizer replies and existing
    deliveries for distinct failures before preparing any more inputs.
-4. For the [three USDZ reports under review](web-report-index.md), wait
+4. For the [five USDZ reports under review](web-report-index.md), wait
    for a relevant fix or a request from the organizer. Match the input
    hash and export method, preserve both archives and inspect the new
    material bindings before replaying any comparison. The existing
@@ -98,7 +98,7 @@ infer detector performance from texture equality.
 | Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | STL geometry and OBJ artwork verified |
 | Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | [WEB OBJ directional cues verified](web-report-index.md#label-roll-obj-delivery) at one pose. Transparent film deferred |
 | Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | OBJ fork and stripe checks passed |
-| Guarded inspection | Paired cutout masks over blue backing | Check which windows expose the target at alpha factors 1 and 0.7 | [USDZ scale loss reported](web-report-index.md#inspection-guard-alpha-factor), await review |
+| Guarded inspection | Paired cutout masks over blue backing | Check which windows expose the target at alpha factors 1 and 0.7 | [USDZ scale loss reported](web-report-index.md#inspection-guard-alpha-factor), review in progress |
 | Gripper tooling | One shared jaw mesh with a reflected instance | Compare oriented contact surfaces against baked jaws | [STL winding verified](web-report-index.md#mirrored-gripper-stl) |
 | Process plant | Enamel elbow, flanges and flow arrows | Check inspection head clearance and arrow direction | [OBJ clearance](web-report-index.md#process-elbow-001) and [atlas mapping](web-report-index.md#flow-atlas-001) verified |
 | Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [USDZ occlusion review in progress](workcell-packed-material.md#web-usdz-occlusion), hold for review |
