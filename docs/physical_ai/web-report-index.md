@@ -2920,7 +2920,7 @@ attached. Verify input retention and a usable preview fallback after a fix.
 December 29 follow-up. After a Chrome restart, WebGL 2 was available
 and the same GLB reached Ready. The [STL export](web-industrial-campaign.md#pcb-reproduction)
 completed. Recovery does not establish whether the fallback retains input
-during context failure. The original OBJ path remains unverified.
+during context failure. The subsequent [OBJ export](web-industrial-campaign.md#pcb-artwork-in-the-web-obj-export) preserved the artwork and UV placement.
 
 ## Historical platform labels
 

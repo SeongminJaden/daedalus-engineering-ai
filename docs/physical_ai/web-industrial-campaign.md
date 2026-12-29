@@ -19,11 +19,11 @@ third-party or customer data on the strength of a local file path.
 1. Await the organizer's reply on the historical WEB platform labels.
    The SaaS / Other report names jobs 346 and 348 and compares records
    for job 400. No attribution or score change has been established.
-2. Follow the Converter recovery report. Previews failed on local and
-   library files. Do not keep trying more models on the same broken path.
-   Resume after a relevant change or a verified working graphics context.
-3. The WEB 392 archive supports colour classification only. The wrapped
-   pallet is ready locally. Hold that input until a suitable route works.
+2. The PCB passed the STL and OBJ checks after Chrome restarted. Keep
+   the input recovery issue open until a fallback can be tested.
+3. Next, use the wrapped pallet in Converter with OBJ if still free.
+   Check fork access and printed stripe placement. Inspect the material
+   definition before interpreting transparency in a particular viewer.
    The WEB 409 report-size question is pending. Avoid separate issues
    for similar fields on other jobs. Job 407 predates the animation update.
    Prioritize the existing animated workcell draft once a quote is visible.
@@ -46,9 +46,9 @@ third-party or customer data on the strength of a local file path.
 
 | Sector and scene | Surface and geometry | Measurement and control | State |
 |---|---|---|---|
-| Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | STL geometry verified, OBJ appearance pending |
+| Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | STL geometry and OBJ artwork verified |
 | Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | Existing label-roll controls, check eligibility |
-| Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | Local control only, held for a working route |
+| Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | Local control ready for OBJ |
 | Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [Local control only](web-report-index.md#process-elbow-001) |
 | Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [Local control only](workcell-packed-material.md), behind the animated draft |
 | Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Compare open-hole count and fixture datum error against flat sheet | Planned |
@@ -81,6 +81,27 @@ Allowing cyclic vertex order, the maximum absolute coordinate difference
 was 0.0000016 mm. Above Z = 5.2 mm, both rows retained seven 0.65 mm
 square posts at 2.54 mm pitch. STL cannot establish whether the printed
 inspection marks survive a textured export.
+
+### PCB artwork in the WEB OBJ export
+
+On 29 December 2026 at 11:02 KST, Greneta Converter returned a 122,026-byte
+ZIP (SHA-256 `f51bb8df8890dfb8cbeff97fdcb0d22d6aaaa1f510420e4022132cbda21898d0`).
+The same triangle comparison in the original GLB axes paired all 2,978
+faces within 0.0000005 mm per coordinate.
+
+Both faces of `Mask_and_legends` reference `Emerald solder mask`. Its MTL
+diffuse map decoded to the same 2,304,000 RGB pixels as the source.
+The four OBJ UV pairs matched the GLB loaded with trimesh. For board
+coordinates in mm they give u = (X + 40)/80 and v = (25 − Z)/50.
+
+| Feature | Pixel from upper left | RGB | RGB after vertical flip |
+|---|---|---|---|
+| Trace | 889, 815 | 38, 104, 74 | 19, 71, 55 |
+| Silkscreen | 104, 835 | 222, 226, 202 | 19, 71, 55 |
+| Mask | 655, 1151 | 19, 71, 55 | 19, 71, 55 |
+
+The flip is a local negative control. This test establishes diffuse map
+placement. It does not measure camera readability or specular response.
 
 ## Pallet access and film contrast
 

@@ -25188,3 +25188,10 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 One free [STL conversion](web-industrial-campaign.md#pcb-reproduction)
 preserved all 2,978 triangles after axis and scale alignment. The preview
 listed 138 source meshes and one output mesh. No duplicate report was filed.
+
+### PCB artwork follow-up at 11:02 KST
+
+The [WEB OBJ archive](web-industrial-campaign.md#pcb-artwork-in-the-web-obj-export)
+preserved the board artwork and all triangles. A local vertical flip changed
+both inspection targets to mask green. No issue was submitted. The wrapped
+pallet is next for fork access and stripe placement.
