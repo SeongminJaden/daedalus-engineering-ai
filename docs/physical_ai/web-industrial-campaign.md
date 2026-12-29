@@ -303,6 +303,13 @@ texture coordinates or if the notch and paint exchange order. Preserve
 the archive and inspect the first mismatch before further testing.
 Do not infer appearance under lighting from diffuse samples.
 
+For the paint check, pass the textured scene with its MTL and images to
+`scripts.web_coupon_sort.measure_paint`. It samples both poses in world
+coordinates at the delivered texture resolution. A local OBJ round trip
+with a nearest-neighbor enlargement to 1280 × 640 retained both red
+triplets. A U shift of 1/64 moved the forward notch sample onto paint.
+Missing or conflicting samples require manual inspection.
+
 For the bore check, pass the world-space mesh in metres to
 `scripts.web_coupon_sort.measure_bores`. It sections the assembly at
 Y = 801.5 mm and takes the midpoint of the inner loop bounds in X/Z.

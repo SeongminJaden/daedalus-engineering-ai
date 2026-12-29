@@ -87,7 +87,41 @@ def gauge_clearances(mesh):
         yield name, radius - 4.9
 
 
+def measure_paint(scene):
+    """Sample the red channel at six fixed locations in a textured GLB or OBJ scene."""
+    hits = {name: [set() for _ in range(3)] for name, _, _ in POSES}
+    for mesh in scene.dump():
+        top = np.isclose(mesh.vertices[:, 1], .803, rtol=0, atol=1e-7)
+        faces = mesh.faces[top[mesh.faces].all(axis=1)]
+        if not len(faces):
+            continue
+        vertices = mesh.vertices[faces][:, :, [0, 2]]
+        basis = np.concatenate([vertices, np.ones((*vertices.shape[:2], 1))], axis=2)
+        inverse = np.linalg.inv(basis)
+        for name, x, sign in POSES:
+            for samples, offset in zip(hits[name], (.038, .036, .034)):
+                weights = [x - sign*offset, -.2 - sign*.0184, 1] @ inverse
+                for i in np.flatnonzero(weights.min(axis=1) >= -1e-7):
+                    visual = mesh.visual
+                    material = getattr(visual, 'material', None)
+                    image = getattr(material, 'baseColorTexture', None)
+                    if image is None:
+                        image = getattr(material, 'image', None)
+                    if image is None or getattr(visual, 'uv', None) is None:
+                        raise ValueError('Missing diffuse texture or UVs')
+                    u, v = weights[i] @ visual.uv[faces[i]]
+                    if not (0 <= u < 1 and 0 < v <= 1):
+                        raise ValueError('Check UV wrapping')
+                    if image.mode not in ('RGB', 'RGBA'):
+                        image = image.convert('RGB')
+                    samples.add(image.getpixel((int(u*image.width), int((1-v)*image.height)))[0])
+    if any(len(s) != 1 for row in hits.values() for s in row):
+        raise ValueError('Missing or ambiguous paint sample')
+    return {name: [next(iter(s)) for s in row] for name, row in hits.items()}
+
+
 def inspect(scene):
+    paint = measure_paint(scene)
     for name, x, sign in POSES:
         pose, key = scene.graph[name]
         mesh = scene.geometry[key]
@@ -98,20 +132,7 @@ def inspect(scene):
         rim = planar[top & np.isclose(np.linalg.norm(planar-hole, axis=1), .005, atol=1e-7)]
         if len(rim) != 67 or np.max(abs(rim.min(0) + rim.max(0) - 2*np.array(hole))) > 2e-7:
             raise ValueError('Bore mismatch')
-        faces = mesh.faces[top[mesh.faces].all(axis=1)]
-        vertices = planar[faces]
-        basis = np.concatenate([vertices, np.ones((*vertices.shape[:2], 1))], axis=2)
-        rgb = np.asarray(mesh.visual.material.baseColorTexture)
-        samples = []
-        for col in (130, 140, 150):
-            point = [x + sign*(col-320)*.0002, -.2 + sign*(68-160)*.0002, 1]
-            weights = point @ np.linalg.inv(basis)
-            hit = np.flatnonzero(weights.min(axis=1) >= -1e-7)
-            if not len(hit):
-                raise ValueError('No top surface')
-            i = hit[0]
-            u, v = weights[i] @ mesh.visual.uv[faces[i]]
-            samples.append(int(rgb[int((1-v)*320), int(u*640), 0]))
+        samples = paint[name]
         if samples != [79, 236, 236]:
             raise ValueError('Notch mismatch')
         yield name, hole, samples

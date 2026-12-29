@@ -56,3 +56,24 @@ def test_pin_detects_cap_above_midplane():
     assert all(error < .001 for _, _, error in measure_bores(blocked))
     assert dict(gauge_clearances(blocked)) == pytest.approx(
         {'forward': -4.9, 'reverse': expected}, abs=1e-5)
+
+
+def test_paint_on_anonymous_obj_with_resized_texture():
+    import io
+    import trimesh
+    from PIL import Image
+    from scripts.web_coupon_sort import measure_paint
+
+    scene = load(build())
+    material = scene.geometry['coupon'].visual.material
+    material.baseColorTexture = material.baseColorTexture.resize(
+        (1280, 640), Image.Resampling.NEAREST)
+    plates = trimesh.Scene([m for m in scene.dump() if m.metadata['name'] == 'coupon'])
+    obj, files = trimesh.exchange.obj.export_obj(plates, return_texture=True)
+    returned = trimesh.load_scene(io.BytesIO(obj.encode()), file_type='obj',
+                                  resolver=trimesh.resolvers.ZipResolver(files), process=False)
+    assert not {'forward', 'reverse'}.intersection(returned.graph.nodes_geometry)
+    assert measure_paint(returned) == {'forward': [79, 236, 236], 'reverse': [79, 236, 236]}
+    for mesh in returned.geometry.values():
+        mesh.visual.uv[:, 0] += 10/640
+    assert measure_paint(returned)['forward'][0] == 236
