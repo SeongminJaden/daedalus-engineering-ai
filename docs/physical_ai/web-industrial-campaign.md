@@ -25,7 +25,7 @@ third-party or customer data on the strength of a local file path.
    preserved all 36 section clearance signs. The [worn plate](web-report-index.md#worn-plate-001)
    [OBJ delivery](web-report-index.md#worn-plate-obj-delivery) preserved
    diffuse registration. The [USDZ shading report](web-report-index.md#worn-plate-usdz-shading)
-   is pending. Hold both plate routes until feedback or a relevant fix.
+   is in progress. Hold both plate routes until feedback or a relevant fix.
    Keep NVIDIA references local. Prioritize organizer replies, then
    inspect a distinct sector from the rotating matrix.
    The WEB 409 report-size question is pending. Avoid separate issues
@@ -41,7 +41,14 @@ third-party or customer data on the strength of a local file path.
    The separate vertex-count report is in progress. Recheck after a fix.
    Check organizer replies and existing
    deliveries for distinct failures before preparing any more inputs.
-4. When a run is possible, use one asset and a single stated target.
+4. For the [three USDZ reports under review](web-report-index.md), wait
+   for a relevant fix or a request from the organizer. Match the input
+   hash and export method, preserve both archives and inspect the new
+   material bindings before replaying any comparison. The existing
+   local overrides identify the original failure. Judge the new export
+   without overrides. If mesh layout or shader names change, compare
+   the rendered result and effective values before classifying it.
+5. When a run is possible, use one asset and a single stated target.
    Confirm the quote, balance and job history. Compare a returned file to
    its source in a second tool. Treat conversion format limitations separately
    from regressions. Record unsupported or unmeasurable properties explicitly.
@@ -93,10 +100,10 @@ infer detector performance from texture equality.
 | Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | OBJ fork and stripe checks passed |
 | Guarded inspection | Paired cutout masks over blue backing | Check which windows expose the target at alpha factors 1 and 0.7 | [USDZ scale loss reported](web-report-index.md#inspection-guard-alpha-factor), await review |
 | Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [OBJ clearance verified](web-report-index.md#process-elbow-001) |
-| Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [USDZ occlusion offset reported](workcell-packed-material.md#web-usdz-occlusion), hold for review |
+| Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [USDZ occlusion review in progress](workcell-packed-material.md#web-usdz-occlusion), hold for review |
 | Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Check two bore centers and six pairs of weld slopes against flat paint | [USDZ geometry and normal texture verified](web-report-index.md#weld-flange-001) |
 | Battery inspection | Copper busbar, insulator and emissive display | Read four status lights at fixed panel coordinates | [WEB USDZ verified](web-report-index.md#battery-indicator-001), all four states preserved, terminal geometry deferred |
-| Outdoor mobile robot yard | Two freestanding warning flags | Compare front and rear visibility with a single-sided control | [USDZ sidedness reported](web-report-index.md#yard-flags-001), hold for review. Ramp and wet concrete deferred |
+| Outdoor mobile robot yard | Two freestanding warning flags | Compare front and rear visibility with a single-sided control | [USDZ sidedness review in progress](web-report-index.md#yard-flags-001), hold for review. Ramp and wet concrete deferred |
 | Precision metrology | Cast housing, tool marks, dense fillets and narrow slots | Compare two bushing resolutions under pin tilt | [Archived USDZ verified across 612 poses](web-report-index.md#full-depth-metrology-on-the-packed-workcell). Cast housing deferred |
 
 For each scene vary one factor first. Test base color, normal, roughness,

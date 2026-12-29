@@ -25319,3 +25319,12 @@ reproduced loss of the lower strip’s alpha factor. Restoring it in a
 local session layer exposed the expected window. The control row was
 unchanged. A source test passed. The Converter report appeared in the
 list after submission with the original GLB and both renders. Await review.
+
+## 2026-12-29 KST — Converter review status
+
+The plate normals, bushing occlusion and warning flag reports moved to
+In progress. The encoder summary remained in progress and the inspection
+guard was New. No fix or request for more data was visible on those rows.
+The [evidence index](web-report-index.md) now lists independent acceptance
+checks for all four USDZ cases. The three archived input and output pairs
+under review matched their hashes. Ten local tests passed. No resubmission.
