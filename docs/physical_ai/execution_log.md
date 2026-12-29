@@ -25363,3 +25363,10 @@ found reversed vertical contrast at six of six welds in the archived USDZ.
 A green-channel override restored the expected sign. Both source tests
 passed. Confirmed a new SaaS Converter report with the original synthetic
 GLB and replay script link. Wait for organizer review before reconversion.
+
+## 2026-12-29 KST — Workcell shell connectivity
+
+The [archived OBJ comparison](web-report-index.md#workcell-obj-shell-connectivity)
+matched the component sizes and edge incidence counts of 294 objects
+across the two workcell resolutions. The split-edge control distinguished
+point contact from a shared edge. No new conversion or report.

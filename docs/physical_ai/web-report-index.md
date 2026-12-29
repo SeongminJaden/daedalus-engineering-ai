@@ -3820,3 +3820,24 @@ for offset in (0, 1):
     observed = np.roll(corners[0][0], offset, axis=0)
     print(np.linalg.norm(observed - expected, axis=1).round(3))
 ```
+
+## Workcell OBJ shell connectivity
+
+The [baseline](#workcell-obj-recovery) and [high-detail](#high-detail-workcell-obj)
+archives preserve the edge connectivity of all 147 named objects apiece.
+Each object has one connected component. In each file 146 objects have
+two incident faces per edge throughout. The remaining object has four
+boundary edges. No edge has more than two incident faces. No OBJ position
+index crosses object boundaries. Neither source contains authored normals.
+
+To reproduce, load the reference GLBs without vertex processing. The
+baseline reference SHA-256 is
+`7b33ebebee27b6ade7a13edd6efe18b49d5091f15dc21d4ee1ae5533970a210b`.
+For each object, sort the two position indices of each triangle edge.
+Construct a sparse face-by-edge incidence matrix B and count connected
+components of B times its transpose. Compare sorted component face
+counts, boundary counts and counts of edges with over two faces.
+The two deliveries cover 666,516 triangles. Replacing one endpoint of
+the shared edge in a two-triangle control left one shared vertex and
+split the component in two. This test excludes coordinate-based welding
+during import and contacts between separate parts.
