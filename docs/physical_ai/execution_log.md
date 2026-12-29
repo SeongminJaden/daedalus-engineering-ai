@@ -25436,3 +25436,9 @@ The [frontal pixel model](web-industrial-campaign.md#pallet-label-sampling-dista
 gave identical source and OBJ decisions at six distances and 64 phases.
 At 3 m, 50 phases retained the complete pattern. This local calculation
 uses the archived delivery. No new service run or report.
+
+## 2026-12-29 KST — Louver storage attribution
+
+The [job 350 binary breakdown](web-report-index.md#web-350-louver-storage)
+accounts for all four streams. A local repack reused identical payloads
+and preserved all eight decoded meshes. No new job or issue report.

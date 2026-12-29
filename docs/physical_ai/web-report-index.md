@@ -3906,3 +3906,27 @@ A constant material factor could avoid the texture allocation. Verify
 linear color and material bindings before proposing a substitution.
 This is a storage observation on a historical export. Current behavior
 and net savings remain unmeasured.
+
+## WEB 350 louver storage
+
+The [archived GLBs](louver-web-350.json) grew from 4,752 to 18,040 bytes.
+The JSON chunk grew by 3,832 bytes. Counting each referenced buffer view
+once gives the remaining 9,456 bytes of growth.
+
+| Binary payload | Source bytes | Delivered bytes | Distinct delivered bytes |
+| --- | ---: | ---: | ---: |
+| Positions | 768 | 3,456 | 3,456 |
+| Normals | 0 | 3,456 | 432 |
+| Texture coordinates | 0 | 2,304 | 576 |
+| Indices | 144 | 1,152 | 144 |
+| Total | 912 | 10,368 | 4,608 |
+
+The eight blades share one normal array, one index sequence and two UV
+patterns by byte equality. To reproduce the local control, group views
+by payload and all view fields except byteOffset. Append each distinct
+payload once, update offsets and buffer length, then reload without
+mesh processing. Trimesh 5.2.2 returned identical positions, normals,
+UVs and triangle indices for each of the eight meshes. The 5,760-byte
+saving applies to the binary chunk alone. Even with this change, the
+binary chunk exceeds the source by 3,696 bytes. Current WEB behavior
+remains unverified.
