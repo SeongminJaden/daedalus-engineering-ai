@@ -3791,6 +3791,20 @@ texels in the original atlas. Selecting the left half instead changes
 separate names. No mapping defect was found. Rotation, filtering near
 tile boundaries and camera readability remain outside this check.
 
+Both source materials select texture 0. The GLB has two image entries
+pointing to the same 592-byte buffer view. The delivered PNGs were
+byte-identical at 1,170 bytes each. To isolate the cost of the second
+copy, rebuild the ZIP twice with Python 3.12.13 `zipfile.ZipFile.writestr`,
+passing each filename, payload and original compression method in
+archive order. Keep all entries for the control. For the second run,
+replace `_tex_1.png` with `_tex_0.png` in the MTL and omit the second PNG.
+
+The local archives measured 3,108 and 1,810 bytes respectively, a
+1,298-byte saving relative to the local control. Trimesh 5.2.2 with
+`process=False` recovered identical triangles, face-corner UVs and RGBA
+pixels for both materials. Sharing would couple later edits to the two
+images. The measurement concerns storage for this static pair only.
+
 Run `python -m scripts.web_flow_atlas` and
 `python -m pytest -q tests/test_web_flow_atlas.py` for the source control.
 
