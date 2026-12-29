@@ -3271,3 +3271,27 @@ documents support for emission.
 The [WEB OBJ export](web-industrial-campaign.md#web-pallet-obj-result)
 preserved fork clearance, label placement and film opacity to four decimal
 places. The stripe test used a local blend model. No manual issue was filed.
+
+## Workcell OBJ recovery
+
+29 December 2026, 11:37 KST. After WebGL recovery, Greneta WEB Converter
+returned a 1,769,454-byte OBJ ZIP for the existing `complex-workcell-001`
+library GLB. Archive SHA-256
+`0c2c2a9d20ab9ccb13cbc52347f320a7909fdb95d3e1ae49cbdf60e93e297cf4`.
+The preview matched the December 28 reference counts. The UI did not expose
+a source hash. No optimizer draft was run.
+
+Matching triangle centroids within each of 147 named objects paired all
+167,370 triangles uniquely. Allowing cyclic vertex order, maximum absolute
+coordinate error was below 0.000051 mm. The eight cable crowns reached
+Y = 770 mm, leaving 0.100 mm below a probe at 770.100 mm. All seven lateral
+gaps measured 3 mm. This conversion does not retest optimizer job 400.
+
+At Y = 766 mm, the minimum distance from the X/Z axis point (800, −550) mm
+to the section segments of `bushing-3-0`, less a 9.980 mm pin radius,
+gave 16.958 µm clearance in the source and 16.934 µm in the OBJ.
+This result applies to one section.
+
+The 160 × 160 tag17 RGB array matched exactly. Both OBJ faces mapped
+the 100 mm square with u = (X − 1050)/100 and v = (−570 − Z)/100 in mm.
+The plate offset remained 0.1 mm. Camera detection was not tested.

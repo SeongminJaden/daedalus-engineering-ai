@@ -25208,3 +25208,9 @@ The [WEB OBJ delivery](web-report-index.md#process-elbow-001) retained
 five closed shells and the expected pass and interference outcomes for
 19 and 21 mm inspection radii. The result applies to the prescribed path.
 No new issue. Return to the workcell baseline after WebGL recovery.
+
+## 2026-12-29 KST — Workcell OBJ recovery
+
+The [library conversion](web-report-index.md#workcell-obj-recovery)
+preserved the cable gap and tag mapping. Section clearance remained positive
+with a 0.024 µm decrease. No manual report was filed.
