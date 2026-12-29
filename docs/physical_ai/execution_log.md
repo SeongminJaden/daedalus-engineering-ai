@@ -25278,3 +25278,12 @@ probe. Two source tests passed. No issue filed. Both recent USDZ reports
 remain pending. A separate workcell review found a plate 0.1 mm behind
 the double-sided tag. Its back is obstructed in situ, so the omitted
 sidedness flag alone does not establish a camera failure.
+
+## 2026-12-29 KST — Yard warning flags
+
+The [freestanding flag check](web-report-index.md#yard-flags-001) exposed
+a rear-view stripe loss in a local Storm render of the WEB USDZ.
+Restoring only the warning mesh sidedness recovered the full registered
+crop. The one-sided control stayed black from behind. One source test
+passed. The Converter report appeared in the list after submission with
+the synthetic GLB and three comparison frames. Await review.
