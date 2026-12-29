@@ -25260,3 +25260,12 @@ A single WEB Converter run preserved the synthetic [panel emission map](web-repo
 Archive sampling and a local dark-scene render agreed on 1011. No defect
 was observed. Keep the display as a positive control and prioritize
 organizer replies before testing another material channel.
+
+## 2026-12-29 KST — Packed workcell occlusion
+
+The [WEB USDZ export](workcell-packed-material.md#web-usdz-occlusion)
+preserved the texture but omitted the additive term for partial occlusion
+strength. All 121,536 probes showed the same −0.20 offset. Five source
+tests passed. The Converter issue appeared in the list with the expected
+title after upload. Await a response before retesting. Treat the ten
+nearest-texel metalness differences as sampler-sensitive.
