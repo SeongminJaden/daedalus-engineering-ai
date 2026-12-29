@@ -25287,3 +25287,10 @@ Restoring only the warning mesh sidedness recovered the full registered
 crop. The one-sided control stayed black from behind. One source test
 passed. The Converter report appeared in the list after submission with
 the synthetic GLB and three comparison frames. Await review.
+
+## 2026-12-29 KST — Full-depth pin clearance
+
+Reused the archived packed workcell USDZ. The [612 pose pairs](web-report-index.md#full-depth-metrology-on-the-packed-workcell)
+retained every clearance sign. A high-resolution substitution isolated
+48 marginal tilt failures to source geometry. Four checks passed.
+No service submission. Keep the existing material report separate.

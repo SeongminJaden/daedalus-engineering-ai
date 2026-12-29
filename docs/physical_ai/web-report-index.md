@@ -3506,3 +3506,44 @@ python -m pytest -q tests/test_web_yard_flags.py
 usdcat --flatten yard-flags-001.usdz
 python -m scripts.check_yard_flags yard-flags-001.usdz artifacts/beta/yard-replay
 ```
+
+## Full-depth metrology on the packed workcell
+
+The [archived USDZ and original GLB](workcell-packed-material.md#web-usdz-occlusion)
+allow a second check independent of surface appearance. Does conversion
+change whether a long rigid 19.960 mm pin clears each of 36 bushings?
+
+The [verifier](../../scripts/check_workcell_usdz_pin.py) fixes the pivot
+at each source bounding-box center. It projects the complete triangle
+surface onto a plane normal to the pin axis. For every projected triangle,
+a separating line through the origin must put all three vertices on one
+side. Otherwise the check stops. The closest projected point then lies on
+an edge. Subtracting the pin radius gives a signed gap over the full
+bushing depth. Tilts use four cardinal azimuths, except at zero tilt.
+
+| Tilt | Poses | Source interference | USDZ interference | Largest absolute change (µm) |
+| ---: | ---: | ---: | ---: | ---: |
+| 0° | 36 | 0 | 0 | 0.0656 |
+| 0.05° | 144 | 48 | 48 | 0.0489 |
+| 0.06° | 144 | 144 | 144 | 0.0468 |
+| 0.07° | 144 | 144 | 144 | 0.0447 |
+| 0.10° | 144 | 144 | 144 | 0.0337 |
+
+All 612 paired signs agreed. At zero tilt the source gaps matched the
+independent mid-plane intersection calculation. All face indices matched.
+No gap change exceeded its mesh's maximum vertex displacement, bounded
+across the bank by 0.0843 µm.
+
+The 48 interferences at 0.05° were present before export. They occurred
+on the twelve 3,376-triangle bushings. Substituting the corresponding
+12,288-triangle meshes from [complex-workcell-002](complex-workcell-002.glb)
+at the same source pivots restored 2.789 to 2.791 µm of positive gap in
+those 48 poses. The other 24 meshes matched the reference exactly.
+This sensitivity to the input tessellation matters for virtual assembly.
+The test excludes compliance, manufacturing deviations and insertion
+trajectories. No new conversion or issue report was needed.
+
+```sh
+python -m scripts.check_workcell_usdz_pin workcell-orm-001.glb workcell-orm-001.usdz
+python -m pytest -q tests/test_workcell_usdz_pin.py tests/test_check_complex_workcell_bore_resolution.py
+```
