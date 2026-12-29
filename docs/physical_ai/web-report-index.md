@@ -3583,3 +3583,35 @@ animation fidelity, rendered appearance and physical camera recognition.
 ```sh
 python -m scripts.check_web_label_roll_zip label-roll-texture-motion.glb label-roll-texture-motion.zip
 ```
+
+## Cable separation in a rendered workcell
+
+The [packed workcell archive](workcell-packed-material.md#web-usdz-occlusion)
+contains eight alternating orange and teal cables. The source and USDZ
+face indices agree. The seven gaps between adjacent Z extents in the USDZ
+are 3.000 mm to three decimal places. Can an overhead camera distinguish
+the order of the cables even when the gaps disappear?
+
+The [local replay](../../scripts/check_web_cable_view.py) uses Storm and a
+1,150 × 100 mm orthographic field looking down the Y axis. Each column
+in the central 90% is read from top to bottom. Classify a pixel as orange
+when R − B exceeds 20, otherwise teal when G − R exceeds 20, otherwise
+background. Collapse consecutive identical labels. The order test requires
+four orange/teal pairs. The separation test also requires background
+between each pair of adjacent cables and at both ends of the scanline.
+
+| Frame | Columns | Correct order | Correct order with gaps |
+| --- | ---: | ---: | ---: |
+| 1150 × 100 | 1,034 | 1,034 | 1,034 |
+| 575 × 50 | 517 | 517 | 517 |
+| 383 × 33 | 345 | 345 | 345 |
+| 288 × 25 | 260 | 260 | 0 |
+
+Thresholds 15 and 25 gave the same counts. At 25 rows, each pixel spans
+4 mm vertically. A robot vision test based on colour order alone could
+pass while the image lacks evidence of clearance. This is a sampling
+limit for one camera alignment and lighting setup. It does not establish
+a converter defect or a minimum resolution for a physical camera.
+
+Run `python -m scripts.check_web_cable_view workcell-orm-001.usdz NEW_DIRECTORY`
+with Apple USD Tools 0.25.11. The three final columns give the counts above.

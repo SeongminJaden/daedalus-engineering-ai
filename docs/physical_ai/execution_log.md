@@ -25302,3 +25302,12 @@ moved to In progress. The live discrepancy persists. Await a fix.
 The [label-roll OBJ](web-report-index.md#label-roll-obj-delivery) retained
 all three directional cues seen along the slot at the matched pose.
 Six local tests passed. No new report or optimizer run.
+
+## 2026-12-29 KST — Cable separation under image sampling
+
+The [archived USDZ camera replay](web-report-index.md#cable-separation-in-a-rendered-workcell)
+kept the eight cable colours in order at all four resolutions. At 25 rows,
+none of 260 interior columns resolved every gap. A synthetic control
+distinguished adjacent colours from separated cables. No report filed.
+The animated draft still displayed a reduction time without a credit quote.
+No optimizer job started.
