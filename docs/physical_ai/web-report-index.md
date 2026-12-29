@@ -3140,6 +3140,10 @@ Run `python -m scripts.check_encoder_report RETURN.glb` with the original
 WEB 615 delivery and DracoPy installed. This display issue is independent
 of the encoder aperture measurements.
 
+On December 29 the vertex-count issue moved to In progress. The live
+WEB summary still showed −1 and the QA table still showed 20,254.
+There was no written reply. The earlier PDF was not regenerated.
+
 ### process-elbow-001
 
 Synthetic input. Generate with
@@ -3546,4 +3550,36 @@ trajectories. No new conversion or issue report was needed.
 ```sh
 python -m scripts.check_workcell_usdz_pin workcell-orm-001.glb workcell-orm-001.usdz
 python -m pytest -q tests/test_workcell_usdz_pin.py tests/test_check_complex_workcell_bore_resolution.py
+```
+
+## Label roll OBJ delivery
+
+On 29 December 2026 at 13:27 KST, WEB Converter (Greneta, OBJ ZIP)
+processed the [directional spool workcell](workcell-label-roll-texture-motion.md)
+in Chrome 159.0.8154.113 on macOS 27.3. The preview showed 505,338 faces.
+Converter explicitly warned that OBJ retains only the current pose.
+
+| Asset | Bytes | SHA-256 |
+| --- | ---: | --- |
+| label-roll-texture-motion.glb | 3,831,904 | `34171f92958b1c796b63c9bc4fd7c5e8e7fb94ffc8a34900667061c28a201020` |
+| label-roll-texture-motion.zip | 5,421,711 | `6a02e03ca594523fbc3643fb42e5ba1655e76d1b1f89071e7efdd726b84a6ef9` |
+
+All six fixture meshes matched the source pose at 1 s within 1 µm per
+coordinate. This identifies a matching configuration, not a playback
+timestamp. All 15,360 spool corners and six marker corners had valid
+texture references. The 256 × 128 spool RGB array matched exactly.
+The index offset seen in the local OBJ control did not occur here.
+
+The [archive replay](../../scripts/check_web_label_roll_zip.py) traced
+32 registered flank probes from each 1280 × 720 camera using double-sided
+triangle intersections. The overhead view exposed no probes. The oblique
+view exposed two background probes. Along the slot, probes 18 through 29
+were visible, including directional cues 19, 22 and 23. All three identities
+matched the [source](workcell-label-roll-texture-visibility-v1.json).
+The local one-eighth-turn UV shift changes two identities despite an
+unchanged cue count. No issue was filed. These measurements exclude
+animation fidelity, rendered appearance and physical camera recognition.
+
+```sh
+python -m scripts.check_web_label_roll_zip label-roll-texture-motion.glb label-roll-texture-motion.zip
 ```

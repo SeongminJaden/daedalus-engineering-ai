@@ -25294,3 +25294,11 @@ Reused the archived packed workcell USDZ. The [612 pose pairs](web-report-index.
 retained every clearance sign. A high-resolution substitution isolated
 48 marginal tilt failures to source geometry. Four checks passed.
 No service submission. Keep the existing material report separate.
+
+## 2026-12-29 KST — Encoder review and packaging inspection
+
+The [615 summary issue](web-report-index.md#encoder-vertex-count-in-the-summary-and-qa-table)
+moved to In progress. The live discrepancy persists. Await a fix.
+The [label-roll OBJ](web-report-index.md#label-roll-obj-delivery) retained
+all three directional cues seen along the slot at the matched pose.
+Six local tests passed. No new report or optimizer run.

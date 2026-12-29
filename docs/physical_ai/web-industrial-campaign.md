@@ -38,7 +38,7 @@ third-party or customer data on the strength of a local file path.
    The workcell PDF and direct report download both worked. Keep
    exports private. The 409 GLB matched its archive. Wait for a reply
    before further delivery checks. The 615 optical issue remains open.
-   A separate impossible vertex count was reproduced and reported once.
+   The separate vertex-count report is in progress. Recheck after a fix.
    Check organizer replies and existing
    deliveries for distinct failures before preparing any more inputs.
 4. When a run is possible, use one asset and a single stated target.
@@ -89,7 +89,7 @@ infer detector performance from texture equality.
 | Sector and scene | Surface and geometry | Measurement and control | State |
 |---|---|---|---|
 | Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | STL geometry and OBJ artwork verified |
-| Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | Existing label-roll controls, check eligibility |
+| Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | [WEB OBJ directional cues verified](web-report-index.md#label-roll-obj-delivery) at one pose. Transparent film deferred |
 | Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | OBJ fork and stripe checks passed |
 | Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [OBJ clearance verified](web-report-index.md#process-elbow-001) |
 | Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [USDZ occlusion offset reported](workcell-packed-material.md#web-usdz-occlusion), hold for review |

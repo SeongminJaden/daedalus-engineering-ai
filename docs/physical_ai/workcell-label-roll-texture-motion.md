@@ -4,7 +4,7 @@ The [source manifest](workcell-label-roll-texture-motion-source-v1.json) describ
 
 The [local controls](workcell-label-roll-texture-motion-controls-v1.json) compare nearest-texel RGB values at 128 registered static flank points. Identity preserves all samples. A UV shift of one eighth of a turn changes 61/128 samples, with unchanged surface registration. The geometric tolerance is 1 µm. A missing texture or unregistered surface remains unresolved.
 
-This is a source candidate for a future single-file WEB or APP test. The local archive check found no matching submitted scene. The live job list, credit quote, APP entitlement and device eligibility remain unverified. No service result was evaluated. The screen does not measure rendered detection, mipmaps, motion, lighting or physical camera performance.
+The [WEB OBJ conversion](web-report-index.md#label-roll-obj-delivery) covers one static pose. Optimizer and APP motion fidelity remain unverified. The screen does not measure rendered detection, mipmaps, motion, lighting or physical camera performance.
 
 ```sh
 python -m scripts.prepare_label_roll_texture_motion --manifest
