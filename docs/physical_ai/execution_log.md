@@ -25410,3 +25410,10 @@ The [archived Draco counts](web-report-index.md#decoded-rows-and-distinct-attrib
 match distinct attribute tuples on the two affected primitives. Truncating
 the decoded arrays would discard 16 distinct tuples across them. A local
 index remap preserved the ordered corner values. No new report or upload.
+
+### 2026-12-29 18:39 KST — Encoder QA and delivered triangle area
+
+The [job 615 replay](web-report-index.md#encoder-triangle-area-after-delivery)
+identified two exactly collinear triangles in the downloaded GLB. WEB QA
+displayed zero. Submitted the reproduction script link and automatic job log.
+Issue Reports listed the entry as New. No optimization was repeated.

@@ -25,6 +25,7 @@ Report status alone does not establish an independent reproduction of a fix.
 | [Inspection guard](#inspection-guard-alpha-factor) | A missing alpha factor blocks the second window | Recover 0111 above and 0011 below without a local override. |
 | [Weld impressions](#vertical-weld-response-in-storm) | Vertical contrast reverses in Storm | Check positive contrast on both axes at all six welds without a green override. Compare flat paint under the same camera lights. |
 | [348 geometry](#web-348-draco-point-counts) | Camera and lens indices exceed declared attribute counts | Check decoded lengths against the current export and [position bounds](#web-400-position-bounds-after-draco-decoding) |
+| [615 zero-area faces](#encoder-triangle-area-after-delivery) | QA lists zero, decoded GLB contains two | Confirm measurement stage and degeneracy criterion |
 | [615 summary](#encoder-vertex-count-in-the-summary-and-qa-table) | WEB and PDF show −1 vertex while QA shows 20,254 | Reconcile both summaries with decoded geometry |
 | [409](#web-409-report-size-provenance) | Delivered size is blank and QA differs from the downloaded byte count | Identify the file measured at each stage |
 | [Platform labels](#historical-platform-labels) | Historical WEB reports appear under App | Confirm attribution with the organizer |
@@ -3870,3 +3871,21 @@ The two deliveries cover 666,516 triangles. Replacing one endpoint of
 the shared edge in a two-triangle control left one shared vertex and
 split the component in two. This test excludes coordinate-based welding
 during import and contacts between separate parts.
+
+## Encoder triangle area after delivery
+
+Job 615 used Modeled Asset, Measurement / Digital Twin, Triangle, Auto and GLB.
+On December 29 the WEB QA panel showed zero degenerate faces for both meshes.
+Run the [hash-checked comparison](../../scripts/check_encoder_degeneracy.py)
+with `python -m scripts.check_encoder_degeneracy JOB_615.glb` using the archived download.
+
+The source had zero collapsed faces in 100,356 triangles. DracoPy 2.2.0
+returned 42,560 triangles. At zero-based indices 27272 and 34053, three
+distinct positions lie exactly on a line. Integer cross products and Trimesh
+agree on zero area. Neither triangle has a defined geometric normal.
+The delivered index topology is closed. Discarding only these two triangles
+locally leaves six edges incident to one face each.
+
+The WEB report appeared as New with the automatic engine log on December 29.
+The QA stage and criterion remain unknown. Recheck after clarification or a
+change to the encoder or QA calculation.
