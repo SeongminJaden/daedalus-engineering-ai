@@ -25335,3 +25335,10 @@ The [WEB STL](web-report-index.md#mirrored-gripper-stl) retained the
 orientation of both contact pads. The baked reference and reversed-face
 control distinguished correct winding from an unchanged aperture alone.
 Two targeted tests passed. No issue filed. The optimizer was not rerun.
+
+## 2026-12-29 KST — Pipe flow markings
+
+The [WEB OBJ export](web-report-index.md#flow-atlas-001) mapped the
+transformed plate to the same directional arrow as its baked control.
+Both diffuse images matched the source. The source test passed.
+No issue filed. The four reports in progress still had no written reply.

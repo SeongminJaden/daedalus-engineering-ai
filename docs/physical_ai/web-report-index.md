@@ -3691,3 +3691,28 @@ such reversal. This checks orientation, without simulating contact forces.
 python -m scripts.check_web_jaw_stl mirrored.stl
 python -m pytest -q tests/test_web_jaw_stl.py
 ```
+
+## flow-atlas-001
+
+WEB Converter, Greneta, OBJ ZIP, December 29 at 14:17 KST. The
+[synthetic flow indicators](../../scripts/web_flow_atlas.py) each span
+128 × 64 mm. A 256 × 64 atlas contains opposing arrows. The upper plate
+requires [KHR_texture_transform](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_transform/README.md)
+with U scale 0.5 and offset 0.5. The lower plate stores the equivalent
+right-hand coordinates directly. Both should indicate flow to the right.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| flow-atlas-001.glb | 3,052 | `814660d74b43e59987affdb18ca6ad5a645d8d4e8e2b8d927cd462207a94f266` |
+| flow-atlas-001.zip | 3,187 | `3781e2ab068f10a41336848cca77c051c76b9c7b50f5d93c3a9eba013876065c` |
+
+Both OBJ plates selected the right half with U coordinates 0.5, 1, 1,
+0.5 and V coordinates 0, 0, 1, 1. All twelve face corners agreed after
+the V convention change. Each MTL diffuse PNG matched all 16,384 RGB
+texels in the original atlas. Selecting the left half instead changes
+1,046 of the 8,192 tile pixels. The two identical PNGs were stored under
+separate names. No mapping defect was found. Rotation, filtering near
+tile boundaries and camera readability remain outside this check.
+
+Run `python -m scripts.web_flow_atlas` and
+`python -m pytest -q tests/test_web_flow_atlas.py` for the source control.
