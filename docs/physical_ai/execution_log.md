@@ -25448,3 +25448,10 @@ and preserved all eight decoded meshes. No new job or issue report.
 Three [bushing facets](web-report-index.md#web-400-opposing-normals-on-bushing-facets)
 had negative dot products at every corner. All three centroids were
 occluded from above. No new service run or issue report.
+
+## 2026-12-29 KST — WEB 400 nonadjacent intersections
+
+The [strict crossing check](web-report-index.md#web-400-strict-surface-crossings)
+found three face pairs on one returned bushing and none on its source.
+Review earlier geometry replies before considering a follow-up. No new
+job or submission.

@@ -3953,3 +3953,27 @@ independently reproduced the three gaps. An overhead camera therefore
 cannot see these centroids directly. The test establishes a directional
 disagreement, without establishing an exposed shading defect or a
 collision. Retain this evidence for follow-up on the archived workcell.
+
+## WEB 400 strict surface crossings
+
+For `bushing-2-1`, the 3,072 source triangles gave no strict crossings
+between faces without a common vertex position. The 836 delivered
+triangles gave three such pairs in zero-based DracoPy 2.2.0 order.
+The pairs were (11, 292), (245, 412) and (245, 413). These are face
+pairs, not three independent defects. None contains the two opposing
+normal faces 0 and 414 discussed above.
+
+The [checker](../../scripts/check_web400_crossings.py) tests both edge
+directions between candidate triangles using exact signed determinants
+on the decoded coordinates. Endpoints, boundary hits and coplanar overlap
+are excluded. A separate floating-point segment solve with barycentric
+margins above 0.000001 recovered the same pairs. This prevents treating
+the archived surface as a simple solid boundary for volume calculations.
+It does not establish a collision or identify the processing step.
+
+Run with the archived input and output in that order.
+
+```sh
+python -m scripts.check_web400_crossings workcell.glb workcell_glb.low.glb
+python -m pytest -q tests/test_web400_crossings.py
+```
