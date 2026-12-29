@@ -18,6 +18,8 @@ def compare(triangles, stored):
     ref = reference()
     if triangles.shape != ref.shape or not np.isfinite(triangles).all():
         raise ValueError('Unexpected jaw geometry')
+    if stored.shape != (len(ref), 3) or not np.isfinite(stored).all():
+        raise ValueError('Invalid STL facet normals')
     distances = np.linalg.norm(ref.mean(1)[:, None] - triangles.mean(1), axis=2)
     order = distances.argmin(axis=1)
     if len(np.unique(order)) != len(ref):
