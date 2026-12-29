@@ -3316,3 +3316,26 @@ The archive gives (0.4571, 0.8272, 0.8138). For each component above
 Use this conversion only when the importer has not already decoded sRGB.
 This is a local importer control. It does not establish a converter defect
 or measure camera recognition.
+
+## High-detail workcell OBJ
+
+29 December 2026, 11:50 KST. Greneta WEB Converter, existing library
+asset complex-workcell-002, OBJ. The preview had 147 meshes and 499,146
+triangles. The server did not display a source hash. Local reference
+SHA-256 `e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032`.
+The 5,244,914-byte archive had SHA-256
+`0149df2ca92f3a1a9baecc38459ec5f03b002bcd768e963abf929a942f7df226`.
+
+The [baseline comparison](#workcell-obj-recovery) paired all triangles
+uniquely within each named object. Maximum coordinate error was below
+0.000051 mm. The seven lateral cable gaps remained 3 mm. For a centred
+19.960 mm pin at Y = 766 mm, radial clearance across 36 bushings ranged
+from 19.772 to 19.788 µm in the GLB and 19.732 to 19.748 µm in the OBJ.
+The largest paired change was 0.0461 µm. This section does not establish
+full insertion under tilt or manufacturing variation.
+
+The 160 × 160 marker retained its RGB pixels and corner UVs. The
+[vertex colour control](#workcell-obj-vertex-colour-interpretation)
+gave zero changed nearest-palette assignments after inverse sRGB decoding
+across 249,792 coloured vertices. Direct linear interpretation changed
+15,016 assignments. This test did not measure detector accuracy.

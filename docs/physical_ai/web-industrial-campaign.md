@@ -21,11 +21,10 @@ third-party or customer data on the strength of a local file path.
    for job 400. No attribution or score change has been established.
 2. The PCB passed the STL and OBJ checks after Chrome restarted. Keep
    the input recovery issue open until a fallback can be tested.
-3. The [workcell OBJ baseline](web-report-index.md#workcell-obj-recovery)
-   passed. After checking replies and history, use the existing high-detail
-   complex-workcell-002 asset for the next free OBJ check. Its earlier
-   preview failed before a delivery was verified. Compare against its own
-   source and check small bore clearance before drawing conclusions.
+3. Both workcell OBJ checks are complete. The [high-detail result](web-report-index.md#high-detail-workcell-obj)
+   preserved all 36 section clearance signs. Next, prioritize the original
+   worn-surface and inspection-mark case below. Establish a registered
+   image baseline and a known loss of contrast before a WEB comparison.
    The WEB 409 report-size question is pending. Avoid separate issues
    for similar fields on other jobs. Job 407 predates the animation update.
    Prioritize the existing animated workcell draft once a quote is visible.

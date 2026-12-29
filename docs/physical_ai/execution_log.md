@@ -25226,3 +25226,10 @@ of the renderer for the pliers. No third-party asset was sent to the beta.
 The [archived OBJ comparison](web-report-index.md#workcell-obj-vertex-colour-interpretation)
 isolated colour-space handling as a confounder for cable classification.
 The high-detail case remains pending authentication. No new conversion.
+
+## 2026-12-29 KST — High-detail workcell
+
+The [WEB OBJ check](web-report-index.md#high-detail-workcell-obj) found
+positive radial clearance in all 36 sampled sections. Marker placement
+and decoded vertex colour classes were preserved. No optimizer job or
+manual report was submitted.
