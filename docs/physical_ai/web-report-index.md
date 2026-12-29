@@ -3295,3 +3295,24 @@ This result applies to one section.
 The 160 × 160 tag17 RGB array matched exactly. Both OBJ faces mapped
 the 100 mm square with u = (X − 1050)/100 and v = (−570 − Z)/100 in mm.
 The plate offset remained 0.1 mm. Camera detection was not tested.
+
+### Workcell OBJ vertex colour interpretation
+
+A local inspection of the same ZIP found 83,904 coloured vertices across
+146 objects. The textured marker uses a separate material. The five
+reference colours were read from normalized unsigned-byte COLOR_0 data
+in the original GLB and cross-checked with trimesh.
+
+Assign each OBJ vertex to the nearest reference RGB triplet by Euclidean
+distance in linear space. Treating OBJ values directly as linear changed
+15,016 assignments. All 12,384 teal cable vertices mapped to steel, as
+did 2,472 frame vertices. The 160 blue bin vertices mapped to teal.
+Applying the inverse sRGB transfer first restored all assignments. The
+maximum absolute channel difference dropped from 0.287163 to 0.000092.
+
+For example, cable-0 has source RGB (45, 166, 160) divided by 255.
+The archive gives (0.4571, 0.8272, 0.8138). For each component above
+0.04045 use ((c + 0.055) / 1.055) raised to 2.4, otherwise c / 12.92.
+Use this conversion only when the importer has not already decoded sRGB.
+This is a local importer control. It does not establish a converter defect
+or measure camera recognition.

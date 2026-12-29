@@ -25220,3 +25220,9 @@ with a 0.024 µm decrease. No manual report was filed.
 Rendered [two maintenance tools](web-industrial-campaign.md#appearance-and-camera-validation)
 in PBR, clay and wireframe modes. Verified source map content independently
 of the renderer for the pliers. No third-party asset was sent to the beta.
+
+## 2026-12-29 KST — Workcell colour interpretation
+
+The [archived OBJ comparison](web-report-index.md#workcell-obj-vertex-colour-interpretation)
+isolated colour-space handling as a confounder for cable classification.
+The high-detail case remains pending authentication. No new conversion.
