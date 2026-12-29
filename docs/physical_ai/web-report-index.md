@@ -24,14 +24,14 @@ Report status alone does not establish an independent reproduction of a fix.
 | [Warning flags](#yard-flags-001) | Rear stripes turn black | Recover the mirrored warning crop without an override. Keep the one-sided control dark or culled. |
 | [Inspection guard](#inspection-guard-alpha-factor) | A missing alpha factor blocks the second window | Recover 0111 above and 0011 below without a local override. |
 | [Weld impressions](#vertical-weld-response-in-storm) | Vertical contrast reverses in Storm | Check positive contrast on both axes at all six welds without a green override. Compare flat paint under the same camera lights. |
-| [348 geometry](#web-348-draco-point-counts) | Camera and lens indices exceed declared attribute counts | Check decoded lengths against the current export and [position bounds](#web-400-position-bounds-after-draco-decoding) |
+| [348 geometry](#web-348-draco-point-counts) | Camera and lens indices exceed declared attribute counts | Compare decoded lengths with accessor counts. See the separate [job 400 position bounds check](#web-400-position-bounds-after-draco-decoding) |
 | [615 zero-area faces](#encoder-triangle-area-after-delivery) | QA lists zero, decoded GLB contains two | Confirm measurement stage and degeneracy criterion |
 | [615 summary](#encoder-vertex-count-in-the-summary-and-qa-table) | WEB and PDF show −1 vertex while QA shows 20,254 | Reconcile both summaries with decoded geometry |
 | [409](#web-409-report-size-provenance) | Delivered size is blank and QA differs from the downloaded byte count | Identify the file measured at each stage |
 | [Platform labels](#historical-platform-labels) | Historical WEB reports appear under App | Confirm attribution with the organizer |
 | [Converter](#converter-loses-the-input-after-a-preview-error) | A preview failure clears the selected model before Run | Recover the selected GLB without a second import |
-| [Draft restoration](execution_log.md#2026-12-24--cad-stock-audit-of-achieved-servo-knots) | Continue in Optimizer opened an empty import step for draft #771 | Restore the source and operation settings before offering review |
-| [3DGS Editor](web-3dgs-editor.md) | Authenticated WEB editor route shows “Something went wrong.” before a file is selected; one retry reproduces it | Open the editor to its import screen before selecting an input |
+| [Draft 771](#december-28-resolution-checks) | Resolved. On December 28 the empty import step briefly appeared before the saved asset and settings loaded | Allow loading to finish before judging restoration |
+| [3DGS Editor](web-3dgs-editor.md) | Marked Resolved. The [December 28 retest](#december-28-resolution-checks) still failed before file selection | Open the editor to its import screen before selecting an input |
 | [Preflight](pai-2-compression.md#shared-workcell-preflight) | Live preflight still omits the credit amount while stating that charges begin when the job starts | Verify a visible quote or an explicit quote-only action before starting |
 | [339](execution_log.md#job-339-manual-beta-feedback--2026-12-09) | Hub keyway loses positive-Z clearance | [Check seated offsets](#web-339-seated-key-check) before evaluating insertion travel |
 | [346](helical-sleeve-web-346.json) | Sleeve clearance reverses on the shared stations | Check axial coverage before comparing shared radial gaps |
@@ -41,8 +41,8 @@ Report status alone does not establish an independent reproduction of a fix.
 | [388](surface-web-388.json) | Volume change reported for an open surface | Revisit report semantics with the closed control |
 | [390](alpha-web-390.json) | Masked regions become opaque | Recheck the four visibility decisions |
 | [396](execution_log.md#web-job-396--loss-of-metallic-and-roughness-factors--2026-12-11-kst) | Four finishes share reset metallic and roughness values | Compare authored and returned material factors |
-| [400](marker-web-402.json) | Mixed-scene marker identity lost | Use isolated job 402 as the reference |
-| [400](roller-web-405.json) | Axle pins lose central spans | Use isolated job 405 and both ends |
+| [400](workcell-web-400.json) | Mixed-scene marker identity lost | Recover ID 17 at 128, 64, 48 and 32 px in [isolated control 402](marker-web-402.json) |
+| [400](workcell-web-400.json) | Axle pins lose central spans | Recover all three stations at each end in [isolated control 405](roller-web-405.json) |
 | [400](workcell-web-400-tray-nodes.json) | Named floor selection includes unrelated geometry | Compare selected projected areas |
 | [413](pai-2-compression.md#web-job-413--offset-hinge) | Hinge pivot lost during export | Compare the tip after a quarter turn |
 | [400](workcell-web-400-probe-tilt.json) | Flat bushing faces produce apparent approach tilt | Replay [site 15 on bushing-2-5](pai-2-compression.md#registration-sensitivity-at-two-bushing-sites) with the same four rays |
