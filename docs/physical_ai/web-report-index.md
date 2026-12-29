@@ -3469,8 +3469,35 @@ right dot product from the left under each unit light in tangent space.
 | Flat control, both assets | 0 | 0 |
 
 This calculation excludes albedo, camera exposure and renderer-specific
-tangent reconstruction. No physical weld or camera was measured. Close
-the case without a report unless an importer shows a reproducible mismatch.
+tangent reconstruction. No physical weld or camera was measured.
+
+### Vertical weld response in Storm
+
+The original lighting vectors had zero Y component. They could not
+detect a reversal of the green channel. A [second check](../../scripts/check_web_weld_relief.py)
+read UVs and signed normal slopes directly from the GLB. Increasing V
+moves toward −Y. Both axes encode inward slopes at all six impressions.
+
+Apple USD Tools 0.25.11 Storm rendered the archived USDZ at 1024 × 512
+with the default camera light. For each rotation axis, subtract the −60°
+view from the +60° view using mean RGB in 8-bit levels. Compare the
+opposite sides of each impression in the difference image. Positive
+contrast is expected on both axes.
+
+| Camera rotation and sample order | Delivered | Local green inversion |
+| --- | ---: | ---: |
+| X, top minus bottom | −32.67 to −31.00 | 31.33 to 33.00 |
+| Y, left minus right | 30.67 to 32.00 | 31.00 to 32.67 |
+
+Flat paint stayed within 0.67 levels of zero. Changing only the green
+decode from 2G − 1 to 1 − 2G restored the expected signs. The archive
+retains the texture bytes while reversing V. Neither asset supplies
+explicit tangents. The observation concerns this exporter and Storm
+combination. Other renderers remain untested. Filed one Converter
+report with the synthetic source and replay link. Status New.
+
+Run `python -m scripts.check_web_weld_relief weld-flange-001.glb weld-flange-001.usdz NEW_DIRECTORY`
+for the archived pair. The script checks both hashes before rendering.
 
 ## yard-flags-001
 

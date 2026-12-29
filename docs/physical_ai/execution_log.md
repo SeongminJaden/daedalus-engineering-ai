@@ -25355,3 +25355,11 @@ moved every correspondence by over 43 px. No new conversion or issue.
 The [archived OBJ sampler comparison](web-report-index.md#spool-edge-sampling)
 found no difference through level 4. Coarser levels depend on importer
 settings. No evidence of a visible failure or reason for another upload.
+
+## 2026-12-29 KST — Weld shading in Storm
+
+The [two-axis camera test](web-report-index.md#vertical-weld-response-in-storm)
+found reversed vertical contrast at six of six welds in the archived USDZ.
+A green-channel override restored the expected sign. Both source tests
+passed. Confirmed a new SaaS Converter report with the original synthetic
+GLB and replay script link. Wait for organizer review before reconversion.
