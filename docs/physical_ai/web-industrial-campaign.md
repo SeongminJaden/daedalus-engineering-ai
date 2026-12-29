@@ -46,7 +46,7 @@ third-party or customer data on the strength of a local file path.
 
 | Sector and scene | Surface and geometry | Measurement and control | State |
 |---|---|---|---|
-| Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | Converter blocked before Run, reported |
+| Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | STL geometry verified, OBJ appearance pending |
 | Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | Existing label-roll controls, check eligibility |
 | Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | Local control only, held for a working route |
 | Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [Local control only](web-report-index.md#process-elbow-001) |
@@ -72,6 +72,15 @@ The [generator](../../scripts/web_pcb_cell.py) creates an original
 eight materials and a 1920 × 1200 image. The checks independently reload
 the GLB and inspect header locations, polarity geometry and pixel counts.
 This is an inspection fixture without an electrical netlist.
+
+On 29 December 2026, WEB Converter returned a 148,984-byte binary STL
+(SHA-256 `84f08e0f383df2d386c4f7431049d0d9c69be9ad279e24fb9bad6a3f37151724`).
+The unitless coordinates matched 1,000 × (x, −z, y) for GLB positions in
+metres. Nearest-centroid matching paired all 2,978 triangles one to one.
+Allowing cyclic vertex order, the maximum absolute coordinate difference
+was 0.0000016 mm. Above Z = 5.2 mm, both rows retained seven 0.65 mm
+square posts at 2.54 mm pitch. STL cannot establish whether the printed
+inspection marks survive a textured export.
 
 ## Pallet access and film contrast
 

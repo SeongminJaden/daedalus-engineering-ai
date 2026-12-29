@@ -25182,3 +25182,9 @@ Authenticated Issue Reports remains at 18 entries. The 3DGS Editor generic-error
 
 - [Three.js playback](workcell-tag-turn.md#independent-playback-of-the-source) confirmed the staggered pin lifts and tag rotation between source keys. The terminal corner displacement agrees with the geometric prediction within 0.001 mm.
 - The existing WEB draft remains on hold pending a numeric quote. No service run or new upload.
+
+## 2026-12-29 KST — WEB inspection board
+
+One free [STL conversion](web-industrial-campaign.md#pcb-reproduction)
+preserved all 2,978 triangles after axis and scale alignment. The preview
+listed 138 source meshes and one output mesh. No duplicate report was filed.

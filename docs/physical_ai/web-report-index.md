@@ -2917,6 +2917,11 @@ creation error. Its cause is unconfirmed. No Run click or converted
 artifact. One SaaS Converter report was acknowledged as New with the GLB
 attached. Verify input retention and a usable preview fallback after a fix.
 
+December 29 follow-up. After a Chrome restart, WebGL 2 was available
+and the same GLB reached Ready. The [STL export](web-industrial-campaign.md#pcb-reproduction)
+completed. Recovery does not establish whether the fallback retains input
+during context failure. The original OBJ path remains unverified.
+
 ## Historical platform labels
 
 December 28, 2026 KST. The WEB job history lists completed jobs 346
