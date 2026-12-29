@@ -31,6 +31,31 @@ def build():
     return scene.export(file_type='glb')
 
 
+def measure_bores(mesh):
+    """Measure a world-space triangle mesh in metres, without node or UV assumptions."""
+    section = mesh.section([0, 1, 0], [0, .8015, 0])
+    if section is None:
+        raise ValueError('Missing coupon section')
+    rows = []
+    for name, x, sign in POSES:
+        loops = []
+        for entity in section.entities:
+            points = section.vertices[entity.points][:, [0, 2]]
+            if np.all(abs(points - [x, -.2]) < [.070, .040]):
+                if not entity.closed:
+                    raise ValueError('Open coupon section')
+                loops.append(np.array([points.min(0), points.max(0)]))
+        if len(loops) != 2:
+            raise ValueError('Ambiguous coupon section')
+        inner, outer = sorted(loops, key=lambda b: np.prod(b[1] - b[0]))
+        if not (np.all(inner[0] > outer[0]) and np.all(inner[1] < outer[1])):
+            raise ValueError('Non-nested coupon bounds')
+        center = inner.mean(axis=0)*1000
+        error = np.linalg.norm(center - [x*1000 - sign*48, -200 + sign*16])
+        rows.append((name, center.tolist(), float(error)))
+    return rows
+
+
 def inspect(scene):
     for name, x, sign in POSES:
         pose, key = scene.graph[name]
@@ -63,7 +88,9 @@ def inspect(scene):
 
 if __name__ == '__main__':
     raw = build()
-    print(list(inspect(load(raw))))
+    scene = load(raw)
+    print(list(inspect(scene)))
+    print(measure_bores(scene.to_mesh()))
     out = Path('artifacts/beta/coupon-sort-001/coupon-sort-001.glb')
     out.parent.mkdir(parents=True, exist_ok=True)
     if not out.exists():

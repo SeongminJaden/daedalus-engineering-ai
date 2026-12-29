@@ -234,3 +234,16 @@ Stop if either bore center differs by over 0.1 mm, if a face lacks
 texture coordinates or if the notch and paint exchange order. Preserve
 the archive and inspect the first mismatch before further testing.
 Do not infer appearance under lighting from diffuse samples.
+
+For the bore check, pass the world-space mesh in metres to
+`scripts.web_coupon_sort.measure_bores`. It sections the assembly at
+Y = 801.5 mm and takes the midpoint of the inner loop bounds in X/Z.
+The third value per row is Euclidean center displacement in mm. Stop
+for manual inspection if a section is missing, open or ambiguous. The
+named source check alone cannot measure a displaced bore.
+
+A local geometry-only OBJ round trip at seven decimal places recovered
+both centers. With vertices split and face order reversed, translating
+both X and Z by 0.06 mm gave 0.08485 mm displacement. At 0.08 mm per
+axis the displacement exceeded the 0.1 mm limit. These checks exclude
+texture registration, which requires the original face UV references.
