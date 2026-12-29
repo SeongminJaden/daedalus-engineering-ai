@@ -25195,3 +25195,9 @@ The [WEB OBJ archive](web-industrial-campaign.md#pcb-artwork-in-the-web-obj-expo
 preserved the board artwork and all triangles. A local vertical flip changed
 both inspection targets to mask green. No issue was submitted. The wrapped
 pallet is next for fork access and stripe placement.
+
+## 2026-12-29 KST — Wrapped pallet
+
+The [WEB OBJ export](web-industrial-campaign.md#web-pallet-obj-result)
+preserved fork clearance, label placement and film opacity to four decimal
+places. The stripe test used a local blend model. No manual issue was filed.

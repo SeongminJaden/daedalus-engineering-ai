@@ -3253,3 +3253,9 @@ Stop if the panel is missing, moved, remapped to an unsupported UV set
 or ambiguously sampled. If the emission map disappears, check for a
 different representation before reporting loss. Use only a route that
 documents support for emission.
+
+## pallet-access-001
+
+The [WEB OBJ export](web-industrial-campaign.md#web-pallet-obj-result)
+preserved fork clearance, label placement and film opacity to four decimal
+places. The stripe test used a local blend model. No manual issue was filed.

@@ -21,9 +21,9 @@ third-party or customer data on the strength of a local file path.
    for job 400. No attribution or score change has been established.
 2. The PCB passed the STL and OBJ checks after Chrome restarted. Keep
    the input recovery issue open until a fallback can be tested.
-3. Next, use the wrapped pallet in Converter with OBJ if still free.
-   Check fork access and printed stripe placement. Inspect the material
-   definition before interpreting transparency in a particular viewer.
+3. The wrapped pallet passed the OBJ checks. Next, test the process
+   elbow in a free geometry export after checking for organizer replies.
+   Confirm scale and wall continuity before the inspection sphere sweep.
    The WEB 409 report-size question is pending. Avoid separate issues
    for similar fields on other jobs. Job 407 predates the animation update.
    Prioritize the existing animated workcell draft once a quote is visible.
@@ -35,7 +35,7 @@ third-party or customer data on the strength of a local file path.
    exports private. The 409 GLB matched its archive. Wait for a reply
    before further delivery checks. The 615 optical issue remains open.
    A separate impossible vertex count was reproduced and reported once.
-   Hold the prepared process elbow. Check organizer replies and existing
+   Check organizer replies and existing
    deliveries for distinct failures before preparing any more inputs.
 4. When a run is possible, use one asset and a single stated target.
    Confirm the quote, balance and job history. Compare a returned file to
@@ -48,7 +48,7 @@ third-party or customer data on the strength of a local file path.
 |---|---|---|---|
 | Electronics inspection bench | PCB solder mask, silkscreen, plated headers, repeated packages | 2.54 mm pitch, pin-one dot, two polarity stripes, texture transitions vs local decode | STL geometry and OBJ artwork verified |
 | Conveyor packaging | Printed film, transparent window, curved moving label | Read known identifiers at fixed angles against a flat opaque reference | Existing label-roll controls, check eligibility |
-| Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | Local control ready for OBJ |
+| Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | OBJ fork and stripe checks passed |
 | Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [Local control only](web-report-index.md#process-elbow-001) |
 | Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [Local control only](workcell-packed-material.md), behind the animated draft |
 | Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Compare open-hole count and fixture datum error against flat sheet | Planned |
@@ -120,9 +120,22 @@ intersection on any simplified output before drawing a collision conclusion.
 
 A frontal idealized scanline at image row 80 retains 26 transitions with
 one film surface at alpha 36/255. An opaque override removes all 26.
-No lighting, camera blur or service export was tested. Only compare
-appearance on a route preserving alpha and base colour. Stop if the
-format drops those channels by design or registration cannot be verified.
+
+### WEB pallet OBJ result
+
+On 29 December 2026 at 11:10 KST, WEB Converter returned an 8,910-byte
+OBJ archive (SHA-256 `9d1b822b0c9b5d927bc455b3d3352a134a1b6c6a7e2abc72c4883c0dd998bfcf`).
+Nearest-centroid pairing matched all 396 triangles one to one. Maximum
+coordinate error after cyclic vertex alignment was below 0.000024 mm.
+With the source box geometry intact, the returned bounds gave 24, 0 and
+−1 mm signed gaps for both forks at lifts of 0, 24 and 25 mm respectively.
+
+All nine labels retained the expected UV corners. The 512 × 192 diffuse
+map matched every source RGB pixel. The film MTL specifies d = 0.1412
+and red diffuse coefficient 0.8360. Thresholding the single-layer blend
+at 0.5 on row 80 preserved 26 transitions and all 41 source bits at
+columns 56 + 10j for j = 0 through 40. Setting d to 1 locally removed
+all transitions. Lighting, blur and camera detection remain untested.
 
 ## Material follow-up after WEB 396
 
