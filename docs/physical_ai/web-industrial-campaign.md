@@ -44,6 +44,44 @@ third-party or customer data on the strength of a local file path.
    its source in a second tool. Treat conversion format limitations separately
    from regressions. Record unsupported or unmeasurable properties explicitly.
 
+## Appearance and camera validation
+
+Use a matched camera pose for geometry, diffuse-only and full material
+renders. Lock the exposure, record the light orientation and change one
+factor per comparison. Start with diffuse registration, then test the
+normal map and roughness under grazing light. Keep geometry clearance as
+a separate endpoint. For a robot task, measure tool pose error, jaw-edge
+location and grasp success under partial occlusion. Record camera intrinsics
+and depth units before comparing to a real RGB-D capture.
+
+### Local material references, 29 December 2026
+
+* [NVIDIA PhysicalAI SimReady Warehouse 01](https://huggingface.co/datasets/nvidia/PhysicalAI-SimReady-Warehouse-01),
+  [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+  The catalog contained 753 unique paths. For sm_tool_plier_a01_simready_01
+  we triangulated 30,528 quads in the two local meshes and mapped albedo,
+  normal and packed occlusion, roughness and metalness to glTF. The
+  decoded 2048 × 2048 RGB arrays matched the source PNGs. The standalone
+  preview omits USD physics and uses a glTF material approximation.
+  The local USD checker could not resolve OmniPBR.mdl or physics_metal.usda.
+  Shader equivalence, joint motion and contact dynamics remain unverified.
+* [Pipe wrench by Will Evarts](https://polyhaven.com/a/pipe_wrench),
+  CC0. Repacked 10,746 triangles and three 2K maps into GLB. Use paint
+  wear, rust and stamped markings as local inspection targets. Both tools
+  use [Aircraft Workshop 01](https://polyhaven.com/a/aircraft_workshop_01)
+  environment lighting. The PBR, clay and wireframe views share a camera
+  per tool. These previews are synthetic.
+* [NVIDIA HOPE](https://github.com/swtyree/hope-dataset) supplies paired
+  RGB-D observations, poses and textured models for a separate potential
+  real-image control. Its noncommercial license requires review before
+  company use. No HOPE data was imported.
+
+Keep these references local. Current WEB uploads are limited to original
+synthetic GLBs. For the next eligible workcell, include an original worn
+surface and an inspection marking with known location. Compare registered
+views only when the output format supports the tested channels. Do not
+infer detector performance from texture equality.
+
 ## Rotating test matrix
 
 | Sector and scene | Surface and geometry | Measurement and control | State |

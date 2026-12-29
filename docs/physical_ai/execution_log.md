@@ -25214,3 +25214,9 @@ No new issue. Return to the workcell baseline after WebGL recovery.
 The [library conversion](web-report-index.md#workcell-obj-recovery)
 preserved the cable gap and tag mapping. Section clearance remained positive
 with a 0.024 µm decrease. No manual report was filed.
+
+## 2026-12-29 KST — Local material references
+
+Rendered [two maintenance tools](web-industrial-campaign.md#appearance-and-camera-validation)
+in PBR, clay and wireframe modes. Verified source map content independently
+of the renderer for the pliers. No third-party asset was sent to the beta.
