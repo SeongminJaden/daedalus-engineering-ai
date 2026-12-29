@@ -25382,3 +25382,10 @@ lost rotation and shifted UV controls. No submission or service result.
 The [guard and weld reports](web-report-index.md) changed from New to
 In progress. Neither had a written reply. Hold both original archives
 for comparison when a fix or a request for further evidence arrives.
+
+## 2026-12-29 KST — Packed material replay
+
+The [archive checker](workcell-packed-material.md#archive-check) now runs
+as a module and verifies both file hashes. It reproduced all 121,536
+error triples from the inline calculation and rejected a substituted
+archive. Five material tests passed. No new conversion or report.

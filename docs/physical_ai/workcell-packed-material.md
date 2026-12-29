@@ -63,51 +63,18 @@ No rendered brightness or physical camera error was measured.
 
 ### Archive check
 
-Generate the source with the command above and save the following as
-`check.py`. From the repository root run
-`PYTHONPATH=. .venv/bin/python check.py workcell-orm-001.glb workcell-orm-001.usdz`.
-The check targets the named archive and its specific USDA layout.
-Columns give roughness, metalness and occlusion in that order.
-A changed exporter or shader graph requires a fresh binding review.
+Generate the source with the command above using `workcell-orm-001.glb`
+as the output name. From the repository root, run the
+[archive checker](../../scripts/check_web_workcell_orm.py) with that
+source and the original download.
 
-```python
-from scripts import study_workcell_packed_material as m
-from pathlib import Path
-from zipfile import ZipFile
-from PIL import Image
-import io, numpy as np, re, sys
-doc, binary = m.parse(Path(sys.argv[1]).read_bytes())
-z = ZipFile(sys.argv[2])
-model = z.read('model.usda').decode()
-rgb = np.array(Image.open(io.BytesIO(z.read('textures/Texture_38_false.png'))).convert('RGB'))
-weights = np.eye(3)*.4 + .2
-errors = []
-for name in m.texture.bank.NAMES[:12]:
-    pos, uv, mr, ao, factors = m.binding(doc, binary, name)
-    assert np.array_equal(rgb, mr) and np.array_equal(rgb, ao)
-    block = model.split('def Xform "' + name.replace('-', '') + '"')[1].split('}')[0]
-    assert 'binding = </Materials/Material_40>' in block
-    geom = z.read(block.split('@./')[1].split('@')[0]).decode()
-    def arr(k, n):
-        raw = geom.split(' '+k+' = [')[1].split(']')[0]
-        return np.fromstring(raw.replace('(', '').replace(')', ''), sep=',').reshape(-1,n)
-    f = arr('faceVertexIndices', 3).astype(int)
-    st = arr('primvars:st', 2)[f]
-    st[:,:,1] = 1 - st[:,:,1]
-    assert np.max(abs(arr('points',3)[f]-pos)) < 1e-6 and np.max(abs(st-uv)) < 1e-6
-    a = m.sample((weights@uv).reshape(-1,2),mr,ao,factors)
-    b = m.sample((weights@st).reshape(-1,2),rgb,rgb,(1.,1.,1.))
-    for i, (key,channel) in enumerate(zip(['roughness','metallic','occlusion'],'gbr')):
-        target = 'Texture_38_'+key
-        assert f'inputs:{key}.connect = </Materials/Material_40/{target}.outputs:{channel}>' in model
-        shader = model.split('def Shader "'+target+'"')[1].split('}')[0]
-        assert 'Texture_38_false.png' in shader and 'sourceColorSpace = "raw"' in shader
-        def factor(k, default):
-            match = re.search('inputs:'+k+r' = \(([^)]+)',shader)
-            return float(match[1].split(',')['rgb'.index(channel)]) if match else default
-        b[:,i] = b[:,i]*factor('scale',1) + factor('bias',0)
-    errors.append(b-a)
-delta = np.vstack(errors)
-print(len(delta),delta.min(0),delta.max(0),abs(delta).mean(0))
-print(np.unique(delta.round(5),axis=0,return_counts=True))
+```sh
+.venv/bin/python -m scripts.check_web_workcell_orm workcell-orm-001.glb workcell-orm-001.usdz
 ```
+
+The checker verifies both SHA-256 values before reading the named USDA
+layers. It prints the sample count, minimum and maximum signed errors,
+mean absolute errors and frequencies of rounded error triples. Columns
+are roughness, metalness and occlusion. Of 121,536 probes, 121,526 gave
+(0, 0, −0.2). The remaining ten differed in metalness by −200/255 twice
+and +200/255 eight times. A new export requires a fresh binding review.
