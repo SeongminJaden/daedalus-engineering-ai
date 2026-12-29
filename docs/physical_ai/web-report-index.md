@@ -3588,6 +3588,26 @@ animation fidelity, rendered appearance and physical camera recognition.
 python -m scripts.check_web_label_roll_zip label-roll-texture-motion.glb label-roll-texture-motion.zip
 ```
 
+### Spool edge sampling
+
+The GLB requests repeat along U and clamp-to-edge along V. The delivered
+MTL names the diffuse PNG without specifying per-axis addressing. For
+importers that repeat both axes, does this change the sampled color?
+
+At all 15,360 triangle corners the two choices agree at levels 0 through
+4. At level 5 (8 × 4), 3,420 corners differ, with a maximum absolute
+channel change of 8.508 on a 0–255 scale. At level 6 (4 × 2), 15,300
+differ by at most 3.629. Corners include repeated references.
+
+To reproduce, box-average the delivered encoded RGB in floating point
+over nonoverlapping squares of side 2^level. Interpolate the signed
+first-minus-last row RGB difference at U × width − 0.5 with periodic
+indices. Multiply its absolute value by
+`max(0, 0.5 - height * min(V, 1 - V))`. Direct block means and successive
+2 × 2 means gave identical maxima. This models bilinear sampling at
+integer levels. No viewer default, visible cue loss or defect was
+established. Retain the GLB sampler settings when importing the spool.
+
 ## Cable separation in a rendered workcell
 
 The [packed workcell archive](workcell-packed-material.md#web-usdz-occlusion)

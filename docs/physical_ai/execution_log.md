@@ -25349,3 +25349,9 @@ A [local Storm replay](web-report-index.md#oblique-workcell-registration)
 of the archived WEB USDZ recovered ID 17 once. All four ordered corners
 landed within 0.82 px of the source projection. A cyclic permutation
 moved every correspondence by over 43 px. No new conversion or issue.
+
+## 2026-12-29 KST — Spool edge sampling
+
+The [archived OBJ sampler comparison](web-report-index.md#spool-edge-sampling)
+found no difference through level 4. Coarser levels depend on importer
+settings. No evidence of a visible failure or reason for another upload.
