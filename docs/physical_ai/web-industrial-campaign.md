@@ -93,7 +93,7 @@ infer detector performance from texture equality.
 | Warehouse picking | Cartons, translucent wrap, striped labels | Fork clearance and a frontal label scanline | OBJ fork and stripe checks passed |
 | Process plant | Enamel elbow, steel flanges and weld beads | Sweep a spherical inspection head through the bend | [OBJ clearance verified](web-report-index.md#process-elbow-001) |
 | Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [USDZ occlusion offset reported](workcell-packed-material.md#web-usdz-occlusion), hold for review |
-| Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Compare open-hole count and fixture datum error against flat sheet | Planned |
+| Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Check two bore centers and six pairs of weld slopes against flat paint | [USDZ geometry and normal texture verified](web-report-index.md#weld-flange-001) |
 | Battery inspection | Copper busbar, insulator and emissive display | Read four status lights at fixed panel coordinates | [WEB USDZ verified](web-report-index.md#battery-indicator-001), all four states preserved, terminal geometry deferred |
 | Outdoor mobile robot yard | Rough concrete, wet patches, mesh fencing and ramp edges | Compare traversable width and visibility at two fixed sun angles with dry baseline | Planned |
 | Precision metrology | Cast housing, tool marks, dense fillets and narrow slots | Compare section profiles and datum distances against CAD tessellation at two resolutions | Planned |

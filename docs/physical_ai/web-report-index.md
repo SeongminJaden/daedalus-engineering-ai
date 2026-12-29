@@ -3425,3 +3425,41 @@ surface inspection. No physical detector was tested.
 
 One SaaS Converter report appeared as New with the GLB, USDZ and three
 frontal renders submitted. Retest after a relevant fix or reply.
+
+## weld-flange-001
+
+On 29 December 2026 at 12:57 KST, WEB Converter (Greneta, USDZ)
+processed an original synthetic automotive flange in Chrome 159.0.8154.113
+on macOS 27.3. The 256 × 128 mm sheet has a 1.5 mm vertical gauge,
+a 4 mm stamped rib, two pierced datums and six simulated weld impressions.
+The impressions use a normal map. They do not deform the collision mesh.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| weld-flange-001.glb | 448,564 | `f5d902a0d1c8cf8bc5c51b8c3dea0c3fda009319947cd9897008b3bbed5b7753` |
+| weld-flange-001.usdz | 850,158 | `e49e1467cda2dd12de7826de94a8ae40ffd20e6ac377044fbaa8ecf1aff9f79b` |
+
+Regenerate with `python -m scripts.web_weld_flange` and run
+`python -m pytest -q tests/test_web_weld_flange.py`. The [source tests](../../tests/test_web_weld_flange.py)
+compare enclosed volume against projected polygon area times gauge.
+The archive passed `usdchecker`. Geometry_15 and Geometry_16 retained
+all 3,280 triangle index triples. Joining the material boundaries gave a
+closed mesh with Euler characteristic −2. The two 96-vertex rim centroids
+were within 0.00001 mm of (±88, 14, 0) mm.
+
+Material_36 bound Texture_37 as raw normal data with RGB scale 2 and
+bias −1. Both 1024 × 512 RGB arrays matched the source. To isolate relief,
+use an orthographic view along −Z, four pixels/mm, centered on the sheet.
+At row 96, sample columns 112 + 160k with offsets −7 and +6 for k = 0…5.
+Repeat at row 32 for flat paint. Barycentric UV lookup selected the same
+24 texels in both files. Normalize the signed normals and subtract the
+right dot product from the left under each unit light in tangent space.
+
+| Local normal response | Frontal (0, 0, 1) | Grazing (0.96, 0, 0.28) |
+| --- | ---: | ---: |
+| Each weld pair, both assets | 0 | 0.309502 |
+| Flat control, both assets | 0 | 0 |
+
+This calculation excludes albedo, camera exposure and renderer-specific
+tangent reconstruction. No physical weld or camera was measured. Close
+the case without a report unless an importer shows a reproducible mismatch.

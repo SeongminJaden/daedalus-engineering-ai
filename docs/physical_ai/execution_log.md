@@ -25269,3 +25269,12 @@ strength. All 121,536 probes showed the same −0.20 offset. Five source
 tests passed. The Converter issue appeared in the list with the expected
 title after upload. Await a response before retesting. Treat the ten
 nearest-texel metalness differences as sampler-sensitive.
+
+## 2026-12-29 KST — Automotive flange and weld inspection
+
+The [WEB USDZ flange](web-report-index.md#weld-flange-001) retained both
+pierced datums and the six normal-map impressions under a local two-light
+probe. Two source tests passed. No issue filed. Both recent USDZ reports
+remain pending. A separate workcell review found a plate 0.1 mm behind
+the double-sided tag. Its back is obstructed in situ, so the omitted
+sidedness flag alone does not establish a camera failure.
