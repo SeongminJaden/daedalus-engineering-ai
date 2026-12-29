@@ -3463,3 +3463,46 @@ right dot product from the left under each unit light in tangent space.
 This calculation excludes albedo, camera exposure and renderer-specific
 tangent reconstruction. No physical weld or camera was measured. Close
 the case without a report unless an importer shows a reproducible mismatch.
+
+## yard-flags-001
+
+WEB Converter, Greneta, USDZ, 29 December 2026 at 13:07 KST.
+Chrome 159.0.8154.113 on macOS 27.3. Two freestanding synthetic flags
+share the same stripe artwork, +Z winding and 320 × 160 mm dimensions.
+The [source](../../scripts/web_yard_flags.py) sets glTF `doubleSided`
+on the warning flag only. The control faces one direction.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| yard-flags-001.glb | 5,452 | `fbe8f7f00cde8f61ef1af092e1875d540ca4b9bc7d13ba173e57c601fad898a9` |
+| yard-flags-001.usdz | 13,795 | `d8e54f3afa247e2d0cbc50a92641634cced973b76c6cbda1e9ac811de45d653c` |
+
+The archive passed `usdchecker`. The flattened stage retained exactly
+two triangles per flag, identity transforms and original winding.
+Neither mesh authored `doubleSided`. The [OpenUSD Gprim schema](https://github.com/PixarAnimationStudios/OpenUSD/blob/release/pxr/usd/usdGeom/schema.usda)
+defaults to false. Compare the [glTF material definition](https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/schema/material.schema.json).
+
+The [local camera check](../../scripts/check_yard_flags.py) used Apple USD
+Tools 0.25.11, Storm, camera lighting and 1000 × 300 orthographic frames.
+The cameras at (0, 1, ±2) m face the flags. Count red bytes above 120
+inside each 300 × 140 pixel crop, excluding the poles and outer edges.
+
+| View | Warning | Single-sided control |
+| --- | ---: | ---: |
+| Front | 20,470 | 20,470 |
+| Rear | 0 | 0 |
+| Rear with warning mesh override | 20,470 | 0 |
+
+The warning remained opaque but black from behind. A local session layer
+set only `/Root/Scenes/Scene/Object/warning/Geometry.doubleSided` to true.
+After horizontal registration, the rear crop then matched the front in
+all 42,000 pixels. This isolates the lost stripe cue in this renderer.
+It does not measure real camera detection or establish universal culling.
+
+```sh
+python -m scripts.web_yard_flags
+python -m pytest -q tests/test_web_yard_flags.py
+# Convert the generated GLB in WEB. Use the downloaded USDZ and a new output directory.
+usdcat --flatten yard-flags-001.usdz
+python -m scripts.check_yard_flags yard-flags-001.usdz artifacts/beta/yard-replay
+```
