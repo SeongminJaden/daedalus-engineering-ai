@@ -3364,3 +3364,20 @@ no tone mapping, the difference fell to 134 levels with light from
 For OBJ, verify diffuse registration and the notch before interpreting
 contrast. Stop the material comparison if the output omits the spatial
 roughness or metalness map. No camera detection claim follows.
+
+### Worn plate OBJ delivery
+
+29 December 2026, 12:06 KST. WEB Converter, Greneta, worn-plate.glb
+to OBJ. The 214,988-byte ZIP had SHA-256
+`4d286edd8af09f4c4aec9c90b8f6691c248346fb51fccae071736f8e77f822b5`.
+The returned Inspection_plate was a closed volume. Comparing the 536
+faces in order gave 1,608 valid UV corners, maximum UV coordinate error
+below 0.00000051 and maximum vertex displacement below 0.000007 mm.
+The MTL diffuse image matched all 204,800 source RGB pixels. The dark
+mark retained its 157-level red difference at the registered location.
+
+The archive contained one PNG referenced by map_Kd. The MTL supplied
+constant Ks and Ns and no spatial metalness or roughness maps. The
+three surface classes therefore cannot be compared under matched
+lighting from this delivery. No defect was inferred. A separate USDZ
+check can test whether the material inputs survive that route.

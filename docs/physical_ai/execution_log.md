@@ -25239,3 +25239,10 @@ manual report was submitted.
 The [local coupon](web-report-index.md#worn-plate-001) passed three tests.
 Fixed-view lighting changed notch contrast without any geometry change.
 Chrome disconnected before file selection. No WEB submission or issue.
+
+## 2026-12-29 KST — Worn plate OBJ
+
+The [WEB conversion](web-report-index.md#worn-plate-obj-delivery) retained
+the registered paint mark and diffuse texture. The archive lacked spatial
+roughness and metalness maps. The lighting comparison stopped at this
+format boundary. No manual issue was submitted.

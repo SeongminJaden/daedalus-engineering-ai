@@ -23,8 +23,11 @@ third-party or customer data on the strength of a local file path.
    the input recovery issue open until a fallback can be tested.
 3. Both workcell OBJ checks are complete. The [high-detail result](web-report-index.md#high-detail-workcell-obj)
    preserved all 36 section clearance signs. The [worn plate](web-report-index.md#worn-plate-001)
-   has a registered local baseline. Check the OBJ diffuse map when
-   browser access resumes. Keep the NVIDIA references local.
+   [OBJ delivery](web-report-index.md#worn-plate-obj-delivery) preserved
+   diffuse registration. Next, check the same original plate in USDZ
+   only if free, to inspect roughness and metallic channel bindings
+   unavailable in this OBJ. Verify texture coordinates, channel selection
+   and colour space before comparing lighting. Keep NVIDIA references local.
    The WEB 409 report-size question is pending. Avoid separate issues
    for similar fields on other jobs. Job 407 predates the animation update.
    Prioritize the existing animated workcell draft once a quote is visible.
