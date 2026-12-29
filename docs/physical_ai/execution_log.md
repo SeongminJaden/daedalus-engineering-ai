@@ -25403,3 +25403,10 @@ The [finite fork envelope](web-industrial-campaign.md#lateral-clearance-under-ya
 gave matching lateral clearance signs for the source and archived OBJ
 at five yaw angles. A rear-plane calculation independently confirmed
 the limiting gap. No conversion or issue submission.
+
+## 2026-12-29 KST — WEB 348 point identity
+
+The [archived Draco counts](web-report-index.md#decoded-rows-and-distinct-attribute-tuples)
+match distinct attribute tuples on the two affected primitives. Truncating
+the decoded arrays would discard 16 distinct tuples across them. A local
+index remap preserved the ordered corner values. No new report or upload.

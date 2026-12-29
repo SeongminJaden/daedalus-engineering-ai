@@ -3204,6 +3204,33 @@ declarations would flag 15 of 234 triangles. No viewer crash was observed.
 Check final encoded point counts before writing accessors. The archive
 cannot establish whether current exports still exhibit this discrepancy.
 
+### Decoded rows and distinct attribute tuples
+
+For both affected primitives, the declaration equals the number of
+distinct decoded position, normal and UV tuples. It does not equal the
+number of rows addressed by the decoded triangles. Truncating to the
+declared length would retain only 123 distinct tuples on the post and
+107 on the lens, losing nine and seven respectively.
+
+To reproduce inside the Draco branch of
+[the replay](../../scripts/check_stage_draco.py), after decoding either
+affected primitive, compare complete tuples including UV seams.
+
+```python
+rows = np.column_stack([decoded.points, decoded.normals, decoded.tex_coord])
+unique, inverse = np.unique(rows, axis=0, return_inverse=True)
+remapped = inverse.ravel()[decoded.faces]
+print(len(unique), len(np.unique(rows[:declared], axis=0)))
+np.testing.assert_array_equal(unique[remapped], rows[decoded.faces])
+assert np.all(np.diff(np.sort(remapped, axis=1), axis=1) > 0)
+```
+
+The local remap retained every ordered corner attribute without repeated
+indices within a face. It changes point identity and can join separate
+surfaces. For the original stream, compare accessors with the final
+decoded row count before export. This observation does not identify
+the exporter's counting algorithm.
+
 ## WEB 388 reverse-side visibility
 
 The [archived pair](surface-web-388.json) uses the Measurement · Digital
