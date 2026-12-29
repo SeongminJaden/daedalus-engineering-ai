@@ -56,6 +56,37 @@ def measure_bores(mesh):
     return rows
 
 
+def gauge_clearances(mesh):
+    """Minimum signed radial gap (mm) to a nominal 9.8 mm pin at Y = 800.001 to 803 mm."""
+    triangles = mesh.triangles * 1000
+    low, high = triangles.min(1), triangles.max(1)
+    for name, x, sign in POSES:
+        axis = np.array([x*1000 - sign*48, 800., -200 + sign*16])
+        keep = ((high >= axis - [6, 0, 6]) & (low <= axis + [6, 3, 6])).all(1)
+        vertices = triangles[keep].reshape(-1, 3) - axis
+        faces = np.arange(len(vertices)).reshape(-1, 3)
+        for normal, y in [([0, 1, 0], .001), ([0, -1, 0], 3)]:
+            if not len(faces):
+                raise ValueError('Missing bore wall')
+            vertices, faces, _ = trimesh.intersections.slice_faces_plane(
+                vertices, faces, np.array(normal), np.array([0., y, 0.]))
+        if not len(faces):
+            raise ValueError('Missing bore wall')
+
+        # The projected origin can fall inside a cap or on a collapsed wall edge.
+        a = vertices[faces][:, :, [0, 2]]
+        edge = np.roll(a, -1, axis=1) - a
+        cross = a[:, :, 0]*edge[:, :, 1] - a[:, :, 1]*edge[:, :, 0]
+        inside = (cross > 0).all(1) | (cross < 0).all(1)
+        length2 = (edge*edge).sum(2)
+        t = np.divide(-(a*edge).sum(2), length2, out=np.zeros_like(length2), where=length2 > 0)
+        nearest = a + np.clip(t, 0, 1)[:, :, None]*edge
+        radius = 0. if inside.any() else float(np.linalg.norm(nearest, axis=2).min())
+        if not np.isfinite(radius) or radius >= 6:
+            raise ValueError('Bore outside search window')
+        yield name, radius - 4.9
+
+
 def inspect(scene):
     for name, x, sign in POSES:
         pose, key = scene.graph[name]
@@ -90,7 +121,9 @@ if __name__ == '__main__':
     raw = build()
     scene = load(raw)
     print(list(inspect(scene)))
-    print(measure_bores(scene.to_mesh()))
+    mesh = scene.to_mesh()
+    print(measure_bores(mesh))
+    print(list(gauge_clearances(mesh)))
     out = Path('artifacts/beta/coupon-sort-001/coupon-sort-001.glb')
     out.parent.mkdir(parents=True, exist_ok=True)
     if not out.exists():

@@ -25423,3 +25423,9 @@ Issue Reports listed the entry as New. No optimization was repeated.
 Two decoders agreed that the [WEB 415 JPEG](web-report-index.md#web-415-uniform-texture-cost)
 contains one color. Retain this as an optimization opportunity pending
 evidence from a current export. No issue filed or job started.
+
+## 2026-12-29 KST — Coupon gauge control
+
+The [pin clearance check](web-industrial-campaign.md#pin-clearance-above-the-rollers)
+detects an obstruction missed by the midplane section. Both original
+instances pass. The fixture hash is unchanged. No WEB run or submission.

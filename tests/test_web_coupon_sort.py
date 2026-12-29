@@ -41,3 +41,18 @@ def test_bore_measurement_without_object_names():
     mesh.apply_translation([0, .005, 0])
     with pytest.raises(ValueError):
         measure_bores(mesh)
+
+
+def test_pin_detects_cap_above_midplane():
+    import trimesh
+    from scripts.web_coupon_sort import gauge_clearances, measure_bores
+
+    mesh = load(build()).to_mesh()
+    expected = 5*np.cos(np.pi/64) - 4.9
+    assert list(dict(gauge_clearances(mesh)).values()) == pytest.approx([expected]*2, abs=1e-5)
+    cap = trimesh.creation.box(extents=[.011, .0001, .011])
+    cap.apply_translation([.3022, .8025, -.184])
+    blocked = trimesh.util.concatenate([mesh, cap])
+    assert all(error < .001 for _, _, error in measure_bores(blocked))
+    assert dict(gauge_clearances(blocked)) == pytest.approx(
+        {'forward': -4.9, 'reverse': expected}, abs=1e-5)

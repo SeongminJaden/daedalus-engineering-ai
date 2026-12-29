@@ -274,3 +274,20 @@ both centers. With vertices split and face order reversed, translating
 both X and Z by 0.06 mm gave 0.08485 mm displacement. At 0.08 mm per
 axis the displacement exceeded the 0.1 mm limit. These checks exclude
 texture registration, which requires the original face UV references.
+
+### Pin clearance above the rollers
+
+A closed contour at mid-depth cannot exclude a cap near the top.
+Run `dict(gauge_clearances(mesh))` alongside the center check. Clip
+the assembly triangles to Y = 800.001–803 mm, project onto X/Z and
+measure the nearest surface to each nominal axis. Subtract the
+4.9 mm pin radius. Stop on a nonpositive gap or an ambiguous section.
+
+Both source gaps are 0.093976 mm. The independent polygon estimate is
+5 cos(π/64) − 4.9 = 0.093977 mm. The 1 µm setback excludes support
+contact at the bottom. The forward roller reaches Y = 800.000012 mm
+in the GLB. The result does not establish clearance below the plate.
+
+A local 0.1 mm cap at Y = 802.5 mm leaves both center measurements
+unchanged. The forward gap drops to −4.9 mm while the reverse gap
+stays positive. This tests the measurement procedure only.
