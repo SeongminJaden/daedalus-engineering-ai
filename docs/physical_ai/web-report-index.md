@@ -3615,3 +3615,44 @@ a converter defect or a minimum resolution for a physical camera.
 
 Run `python -m scripts.check_web_cable_view workcell-orm-001.usdz NEW_DIRECTORY`
 with Apple USD Tools 0.25.11. The three final columns give the counts above.
+
+## Inspection guard alpha factor
+
+WEB Converter, Greneta, USDZ, December 29 at 13:49 KST, Chrome
+159.0.8154.113 on macOS 27.3. The [synthetic guard](../../scripts/web_guard_mask.py)
+has two orange strips over blue backing. Both use the same RGBA texture,
+a MASK cutoff of 0.5 and alpha bytes 0, 160, 224 and 255. The top
+material has a unit alpha factor and the bottom has 0.7.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| guard-mask-001.glb | 3,856 | `b37981bec46f1c5adf155efc2636fc7df868ae189d9f3c60086ff0e85e0ed400` |
+| guard-mask-001.usdz | 9,813 | `f6eb70db95a5967f91bebbb1c4562a45645f4ebb2fe2556e2bc7e9c06fcfbd89` |
+
+The second band should expose the backing in the bottom row.
+Multiplying 160/255 by 0.7 gives 0.4392, below the [glTF cutoff](https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/schema/material.schema.json).
+The archive passes usdchecker and retains the alpha bytes and threshold.
+Material_41 and Material_42 both use unit alpha scales. Consequently
+the bottom second band instead tests 0.6275 and hides the backing.
+
+The [local Storm replay](../../scripts/check_guard_mask.py) samples
+640 × 320 frames at columns 80, 240, 400 and 560, rows 80 and 240.
+A red byte greater than blue indicates the orange guard. Apple USD Tools
+0.25.11 gave the following results under camera lighting.
+
+| Test | Top | Bottom |
+| --- | --- | --- |
+| GLB mask calculation | 0111 | 0011 |
+| Delivered USDZ render | 0111 | 0111 |
+| Local override of Material_42 texture scale alpha to 0.7 | 0111 | 0011 |
+
+The override changed 25,600 RGB pixels, all in the lower row. Of these,
+25,440 lay in band two and 160 in band four. Only the second band changed
+its center decision. This measures simulated inspection visibility.
+The earlier job 390 optimizer finding concerned loss of mask mode in GLB.
+
+```sh
+python -m scripts.web_guard_mask
+python -m pytest -q tests/test_web_guard_mask.py
+python -m scripts.check_guard_mask guard-mask-001.usdz NEW_DIRECTORY
+```
