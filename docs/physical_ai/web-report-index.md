@@ -4446,3 +4446,8 @@ weld across parts changes edge multiplicity, so these counts alone do
 not establish how the service groups parts. Displaying the area tolerance
 and measurement scale would help distinguish small features from collapsed
 triangles before repair.
+
+A single SaaS / Post Process report with the source GLB and a link to
+the pinned audit appeared as New. Await clarification of the tolerance
+and scale before retesting. This concerns input classification, separate
+from the zero-area triangles in the optimized output of job 615.
