@@ -4131,3 +4131,26 @@ left and 24 and 35.999998 mm on the right. Direct vertex parsing and
 Trimesh both gave 11.999998 mm for each aperture. Both retained the
 interference with a virtual 16 mm block. This verifies the static pose
 only. No issue filed.
+
+## thermal-fins-001
+
+On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to
+USDZ) returned a 21,494-byte archive for the [paired heat sinks](web-industrial-campaign.md#heat-sink-false-colors).
+SHA-256 `006fd87b644e9e9d9033799cbc7979b2c2d3609005020e076031f70c319bbc38`.
+No matching Jobs row appeared. An earlier same-name download produced
+the same flattened stage after excluding the local layer path. Both
+downloads represent one case.
+
+In Apple USD Tools 0.25.11, `usdcat --flatten web.usdz` showed both
+Preview Surface diffuse inputs reading displayColor directly. All 64
+vertices in the scaled bank retained their unmultiplied RGB. On the
+second fin that gave (128, 100, 80) instead of (64, 100, 20) in units
+of 1/255. The baked bank matched the source product.
+
+Run `usdrecord --renderer Storm --imageWidth 1000 web.usdz storm.png`.
+At row 365, sample x = 360 + round(16.5 i) on the left and
+525 + round(16.5 i) on the right for i = 0 through 7. Red exceeded
+green on six left fins and two right fins. The four extra positives
+agree with classification before lighting. The input is an opaque
+synthetic color annotation, with no temperature measurements.
+Submitted the GLB, USDZ and render together. Await a relevant fix.

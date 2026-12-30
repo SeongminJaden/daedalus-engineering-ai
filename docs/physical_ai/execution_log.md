@@ -25537,3 +25537,11 @@ weighted and baked openings within 0.00001 mm. No further run planned.
 Both [fin banks](web-industrial-campaign.md#heat-sink-false-colors)
 marked the same two fins. Omitting the multiplier locally added four
 false positives. No WEB run yet.
+
+## 2026-12-30 KST — WEB heat sink color transfer
+
+The [paired fin export](web-report-index.md#thermal-fins-001) changed
+four synthetic classifications. The unlit shader inputs and Storm
+render agreed. One Converter report was acknowledged. Check local
+downloads alongside Jobs before any future conversion, since this
+export appeared in the converter without a searchable job.

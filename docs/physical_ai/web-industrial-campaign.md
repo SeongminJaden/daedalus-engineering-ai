@@ -454,7 +454,7 @@ It does not require an editable target or an animation in OBJ.
 
 ## Heat sink false colors
 
-Prepared locally on December 30. Run `python -m scripts.web_thermal_fins`
+Reported on December 30. See the [WEB result](web-report-index.md#thermal-fins-001). Run `python -m scripts.web_thermal_fins`
 and `python -m pytest -q tests/test_web_thermal_fins.py`.
 The synthetic thermal-fins-001.glb has 6,160 bytes and SHA-256
 `8343aa54860ff93d4db7f4f1ed7aea68a7382f9c1e4544cd59be5b6575074a40`.
@@ -467,7 +467,7 @@ From left to right within each bank, expected red values in units of
 and blue at 20. Red exceeds green only at zero-based fins 3 and 4.
 Ignoring the multiplier on the left marks six fins instead of two.
 
-Use one free Greneta USDZ export. Trace Preview Surface diffuse color
+After a relevant fix, use one free Greneta USDZ export. Trace Preview Surface diffuse color
 through any primvar reader. Compare effective linear colors before
 lighting, allowing a baked product. Stop if any channel differs by
 more than 1/255 or any classification changes. Confirm any discrepancy
