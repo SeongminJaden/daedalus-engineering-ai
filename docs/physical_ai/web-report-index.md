@@ -4966,3 +4966,31 @@ the preview unreliable for comparing parcel clearance across lanes.
 The cause and exported dimensions remain unverified. The test ended
 with Undo and Close file. One SaaS / 3D Editor report with the original
 GLB appeared as New.
+
+## Wafer transfer blade tilt
+
+A local calculation on the [archived WEB OBJ](#wafer-stack-001) asks
+whether adjusting blade height alone can clear a bowed wafer. Model an
+8.8 mm thick rigid blade spanning the full disk, translating along Z.
+Its midplane is y = h + x tan θ. Thickness is measured normal to the
+blade. The model excludes the cassette, compliance and positioning error.
+
+For each referenced triangle vertex in world millimetres, compute
+q = y − x tan θ. The feasible interval for h, including contact, is
+[max(q on wafer 11) + 4.4 / cos θ, min(q on wafer 12) − 4.4 / cos θ].
+Linear extrema on triangles occur at vertices. Both files gave 24,576
+triangles per wafer when grouped by nearest 10 mm centre height.
+
+| Tilt | GLB interval width (µm) | WEB OBJ interval width (µm) |
+| --- | ---: | ---: |
+| 0° | 175.000 | 175.000 |
+| 0.05° | 26.997 | 27.002 |
+| ±0.06° | −6.667 | −6.664 |
+
+At zero tilt the blade centre must lie between 114.7875 and 114.9625 mm.
+At 0.06° no vertical adjustment clears both surfaces. Solving for zero
+width between 0° and 0.1° gave 0.058039° for the GLB and 0.058040° for
+the OBJ. As an independent check, minimize
+9.225 − 0.25(1 − (r/150)²) − (150 + r)|tan θ| − 8.8 / cos θ
+over the 25 design radii r = 0, 6.25, …, 150 mm. The resulting width
+at 0.06° was −6.667 µm. The loss of clearance originates in the design.

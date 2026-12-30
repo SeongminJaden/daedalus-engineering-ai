@@ -25798,3 +25798,9 @@ restored before closing. No issue filed.
 The [morph and baked jaws](web-report-index.md#jaw-pose-001) retained
 equal projected openings through a 1.5× width edit and Undo. The
 preview was closed without saving. No additional report filed.
+
+## 2026-12-30 KST — Wafer tilt on archived geometry
+
+The [full-width blade calculation](web-report-index.md#wafer-transfer-blade-tilt)
+found a feasible height at 0.05° and none at 0.06° in both files.
+This offline comparison required no new conversion or report.
