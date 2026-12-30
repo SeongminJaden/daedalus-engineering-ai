@@ -25467,3 +25467,9 @@ No issue filed. Hold this route unless a relevant conversion change occurs.
 Replayed the hash-checked [bushing intersections](web-report-index.md#web-400-strict-surface-crossings)
 and confirmed all three by plane clipping. Submitted one manual report
 with the checker link and output. The issue list showed New. No rerun.
+
+## 2026-12-30 KST — Docking marker control
+
+The [paired docking signs](web-industrial-campaign.md#agv-docking-marker)
+matched locally. Replacing mirror addressing with repeat reversed the
+right arrow. This is a source control awaiting WEB conversion.

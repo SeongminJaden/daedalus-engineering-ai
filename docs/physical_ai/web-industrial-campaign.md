@@ -339,3 +339,24 @@ in the GLB. The result does not establish clearance below the plate.
 A local 0.1 mm cap at Y = 802.5 mm leaves both center measurements
 unchanged. The forward gap drops to −4.9 mm while the reverse gap
 stays positive. This tests the measurement procedure only.
+
+## AGV docking marker
+
+Prepared locally on December 30. No service run. Use
+`python -m scripts.web_dock_marker` and
+`python -m pytest -q tests/test_web_dock_marker.py`.
+The 4,408-byte synthetic dock-marker-001.glb has SHA-256
+`c1af751b05c55b7031ae42853b6bd20a2aff8f2f5067f0a951ffac47ad5e40af`.
+
+Two 640 × 160 mm signs face +Z at Y = 450 and 250 mm. The upper
+sign uses MIRRORED_REPEAT over U = 0 to 2. The lower sign bakes both
+inward arrows into one image. The two decoded source patterns agree
+at all 512 × 128 texel centers. On row 40, columns 96, 160, 351 and
+415 have red values 25, 245, 245, 25. Ordinary repeat gives 25, 245,
+25, 245 and reverses the right arrow.
+
+Use a single verified free Greneta USDZ conversion. Inspect the effective
+UVs, texture and wrap mode, allowing an equivalent baked pattern. Compare
+both rows from +Z at the same scale. Stop if the baked reference fails
+or if only the upper right arrow reverses. In the latter case verify
+the effect independently before reporting. No robot motion is inferred.
