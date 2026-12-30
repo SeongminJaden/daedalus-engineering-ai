@@ -25637,3 +25637,9 @@ contact plane does not identify the hinge axis. No Desktop run.
 The [WEB OBJ full-frame view](web-report-index.md#high-detail-obj-marker-detection)
 recovered ID 17 and its orientation. Retain the camera for the pending
 Desktop comparison alongside the bore and cable checks. No service run.
+
+## 2026-12-30 KST — Ramp appearance
+
+The [fixed-camera comparison](web-report-index.md#ramp-appearance-under-directional-light)
+distinguished doubled roughness from an equivalent bake in the archived
+WEB USDZ. No new conversion, report or Desktop run.

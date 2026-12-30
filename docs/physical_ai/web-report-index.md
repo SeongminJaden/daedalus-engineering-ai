@@ -4364,3 +4364,27 @@ The largest projection residual was 0.815 px. Cycling the corner order
 by one raised the smallest residual to 43.439 px. The same pixel
 coordinates occurred in the separate Storm reference. This confirms
 one pose under constant lighting. The Desktop output remains untested.
+
+## Ramp appearance under directional light
+
+Render the [archived ramp](#yard-ramp-001) in Storm at 1020 × 600
+with sRGB output and the camera light disabled. In metres, place an
+orthographic camera at (0, 1.56, 2.598076) with X rotation −30°,
+apertures 20.4 and 12 in USD camera units, and clipping at 0.01 and 10.
+Use one distant light with intensity 1 and X rotation −141°.
+
+Compare the same pixels across frames. Comparing neighbouring lanes
+within a single frame introduced differences up to 8 RGB code values
+even with equivalent material inputs. In two local session layers set
+Material_35/Texture_38_roughness scale to (1, 1, 1, 1). In the first,
+also bind the extracted Texture_39_false.png from the other lane. In
+the second, keep the original texture to double effective roughness.
+
+| Left half compared with delivered material | Pixels with any RGB change | Pixels changing by more than one code value | Largest channel change |
+| --- | ---: | ---: | ---: |
+| Equivalent baked map | 4 | 0 | 1 |
+| Doubled roughness control | 205,618 | 196,424 | 10 |
+
+All 306,000 right-half pixels remained identical in both comparisons.
+The delivered material agrees with the baked reference within one code
+value in this view. The override demonstrates sensitivity to scale.
