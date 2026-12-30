@@ -25508,3 +25508,9 @@ to amber. Close this route pending a relevant change.
 A [rigid sleeve sensitivity check](web-report-index.md#cable-terminal-envelopes)
 found left-end clearance reversals in both archived isolated models at
 a selected bore diameter. No new service job or duplicate report.
+
+## 2026-12-30 KST — Ramp material control
+
+The [wet ramp](web-industrial-campaign.md#wet-concrete-ramp) has matched
+roughness across two lanes with different multipliers. The local control
+detected an omitted factor at every texel. No service test yet.

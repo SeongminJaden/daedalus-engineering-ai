@@ -123,7 +123,7 @@ infer detector performance from texture equality.
 | Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [USDZ occlusion review in progress](workcell-packed-material.md#web-usdz-occlusion), hold for review |
 | Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Check two bore centers and six pairs of weld slopes against flat paint | Geometry verified. [Vertical shading reversal in Storm reported](web-report-index.md#vertical-weld-response-in-storm) |
 | Battery inspection | Copper busbar, insulator and emissive display | Read four status lights at fixed panel coordinates | [WEB USDZ verified](web-report-index.md#battery-indicator-001), all four states preserved, terminal geometry deferred |
-| Outdoor mobile robot yard | Two freestanding warning flags | Compare front and rear visibility with a single-sided control | [USDZ sidedness review in progress](web-report-index.md#yard-flags-001), hold for review. Ramp and wet concrete deferred |
+| Outdoor mobile robot yard | Two freestanding warning flags | Compare front and rear visibility with a single-sided control | [USDZ sidedness review in progress](web-report-index.md#yard-flags-001), hold for review. [Wet ramp prepared](#wet-concrete-ramp) |
 | Precision metrology | Cast housing, tool marks, dense fillets and narrow slots | Compare two bushing resolutions under pin tilt | [Archived USDZ verified across 612 poses](web-report-index.md#full-depth-metrology-on-the-packed-workcell). Cast housing deferred |
 
 For each scene vary one factor first. Test base color, normal, roughness,
@@ -406,3 +406,25 @@ Compare the two centers in a frontal orthographic Storm render. Stop
 if the reference fails or the lamps differ. If only the left turns
 amber, verify the GLB in a second reader and isolate the UV selection
 in a local override before reporting. No actual machine state is encoded.
+
+## Wet concrete ramp
+
+Prepared locally on December 30. Run `python -m scripts.web_yard_ramp`
+and `python -m pytest -q tests/test_web_yard_ramp.py`.
+The 546,720-byte synthetic yard-ramp-001.glb has SHA-256
+`361cdae370df13a630c8a03700e4529c119f1a9f45522cfbe3dede7467f3c84b`.
+
+Two 1 m lanes rise 120 mm over a 2 m horizontal run. Both use the
+same 512 × 1024 concrete color map, including joints and lane paint.
+The negative-X lane encodes wet and dry roughness as green bytes 48
+and 208 with a factor of 0.5. The other lane bakes 24 and 104 with
+a unit factor. All 524,288 effective roughness values match. Ignoring
+the multiplier doubles them in the first lane.
+
+For one verified free Greneta USDZ conversion, trace the roughness input
+through the shader to the raw green channel. Compare row 500 at columns
+160 and 390 in source image coordinates. Allow baked or scaled values.
+Stop for an unresolved binding or an absolute difference above 1/255
+from 24/255 and 104/255 respectively. If the lanes differ, isolate the
+factor in a local session layer before reporting. This checks visual
+material parameters only. Tire friction and braking remain unmeasured.
