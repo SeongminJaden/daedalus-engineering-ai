@@ -25558,3 +25558,9 @@ against its archived WEB reference. No fixes have been verified.
 [Front-face filtering](web-report-index.md#spool-visibility-with-backface-culling)
 preserved the visible probe sets at three camera poses. The reversed
 occluder control changed depth as expected. No service run or report.
+
+## 2026-12-30 KST — WEB reflected inspection tab
+
+The [USDZ](web-report-index.md#jaw-tab-001) matched the baked control
+from both sides. Rear alpha coverage remained despite zero RGB.
+No issue filed. Retain the two views as a regression reference.

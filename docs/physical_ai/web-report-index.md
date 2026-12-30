@@ -4166,3 +4166,32 @@ green on six left fins and two right fins. The four extra positives
 agree with classification before lighting. The input is an opaque
 synthetic color annotation, with no temperature measurements.
 Submitted the GLB, USDZ and render together. Await a relevant fix.
+
+## jaw-tab-001
+
+On 30 December 2026 KST, WEB Converter (Greneta, Run Free) converted
+a [single-sided inspection tab](../../scripts/web_jaw_tab.py) to USDZ.
+The left tab inherits an X reflection from its mount. The right tab
+bakes the same reflection into positions and reverses each triangle.
+Both have a 40 × 24 mm outline with an 8 × 8 mm triangular corner cut,
+giving 928 mm² per tab. Their centers are 60 mm apart.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| GLB | 1,900 | `ff336caa1b4294228310fc164f3bb1bb08ebf20ff3531be015e23a742c148fea` |
+| USDZ | 4,060 | `725b49e8fe4ef1abd8c71aa8ec2de9d320311d977f8e2987c40db72fb912545f` |
+
+The [source check](../../tests/test_web_jaw_tab.py) compares vertices
+after removing translation and checks winding with the transform sign.
+The archive passed usdchecker. In the flattened stage the mount retained
+its negative X scale, both sets of normals pointed along +Z, and the
+five landmarks coincided after translation and reflection.
+
+Apple USD Tools 0.25.11 Storm rendered a 120 × 40 mm orthographic field
+at 1200 × 400 from Z = +2 m and −2 m, rotating the rear camera 180°
+about Y. The two 600-pixel halves matched byte for byte in each view.
+Each front half had 92,840 pixels with red above 30. Both rear halves
+had zero, but each retained 92,840 pixels with alpha above 127.
+The rear surfaces rendered black. The comparison establishes matching
+orientation response under this lighting, not removal of back faces.
+No discrepancy between the two representations warranted a report.
