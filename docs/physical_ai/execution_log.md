@@ -25502,3 +25502,9 @@ test lamp from green to amber. No service conversion yet.
 The [USDZ delivery](web-report-index.md#station-lamps-001) preserved
 both green indicators. A local UV override switched only the left lamp
 to amber. Close this route pending a relevant change.
+
+## 2026-12-30 KST — Archived cable ends
+
+A [rigid sleeve sensitivity check](web-report-index.md#cable-terminal-envelopes)
+found left-end clearance reversals in both archived isolated models at
+a selected bore diameter. No new service job or duplicate report.

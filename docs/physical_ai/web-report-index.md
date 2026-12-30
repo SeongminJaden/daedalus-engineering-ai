@@ -4076,3 +4076,27 @@ red. A local session layer setting only Material_35/PrimvarReader_emissive
 inputs:varname to st changed the left center to (255, 156, 25) and
 produced 12,592 classification disagreements. The right center stayed
 green. The delivered file passed without that override. No issue filed.
+
+## Cable terminal envelopes
+
+The earlier crown sweep excluded both ends. A separate local fit check
+on the [archived jacket meshes](cable-web-619.json) uses a hypothetical
+rigid sleeve with a 6.10 mm bore. Its axis runs along X at Y = 767 mm,
+Z = 85 mm. The bore was selected after inspecting the sections. It is
+a sensitivity example, not a manufacturing specification.
+
+| Mesh | Left maximum radius (mm) | Right maximum radius (mm) | Left margin (µm) | Right margin (µm) |
+| --- | ---: | ---: | ---: | ---: |
+| Source | 3.024128 | 3.024128 | +25.872 | +25.872 |
+| WEB 617 Simulation | 3.101424 | 3.048513 | −51.424 | +1.487 |
+| WEB 619 Real-time Render | 3.093330 | 3.090987 | −43.330 | −40.987 |
+
+In world millimetres, clip each triangle to X = 0–5 or 1145–1150.
+The largest distance to the axis occurs at a clipped polygon vertex
+by convexity. Subtract that radius from 3.05 mm. An independent check
+using the original vertices inside each slab and the section endpoints
+from Trimesh mesh_plane agreed within 0.001 µm. The left margin changes
+sign in both deliveries over the common radius interval
+(3.024129, 3.093329) mm. This comparison excludes jacket compliance,
+realignment and insertion dynamics. Keep it with the existing cable
+feedback unless the organizer requests separate evidence.
