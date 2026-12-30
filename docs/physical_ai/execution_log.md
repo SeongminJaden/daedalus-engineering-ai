@@ -25852,3 +25852,9 @@ These are offline checks.
 The [two USDZ variants](app-field-study.md#conveyor-mass-accounting)
 agreed on total mass within 0.12 mg. Counting prototype geometry twice
 would double the estimate. No new Desktop run or report.
+
+## 2026-12-30 KST — Shared workcell geometry
+
+[Three archived WEB exports](web-report-index.md#shared-workcell-geometry-across-three-web-exports)
+retained all 147 shared objects after accounting for OBJ index offsets.
+No upload or report was needed.

@@ -5116,3 +5116,27 @@ perimeter edges each had three incident faces and the shared diagonal
 had four. Two triangles duplicated existing faces. A zero boundary count
 alone would miss this failure. Keep artwork separate during welding.
 The extra incidences arose only in the local control.
+
+## Shared workcell geometry across three WEB exports
+
+The [high-detail workcell](#high-detail-workcell-obj) provides a fixed
+reference for the [label roll](#label-roll-obj-delivery) and
+[threaded station](#threaded-station-registration). The extended scenes
+added six and fifteen objects respectively. All 147 original objects
+retained their 249,796 position records and 499,146 ordered triangles
+in both OBJ deliveries.
+
+| Comparison with the reference | Matching raw face lists | Matching local face lists |
+| --- | ---: | ---: |
+| Label roll | 147 | 147 |
+| Threaded station | 0 | 147 |
+
+Split each OBJ at object declarations and pair objects by name.
+Compare vertex lines in order. For each face corner, take the index
+before the first slash and subtract the number of position records
+preceding the object. Verify that each result lies in 1 through the
+object's vertex count. Compare triples without sorting or reversing.
+For example, the threaded export moves tag17 from positions 1–4 to
+249,793–249,796. Its local triangles remain (1, 2, 3) and (1, 3, 4).
+A comparison based on global indices would flag every shared part.
+The result covers static geometry and winding only.
