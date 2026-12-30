@@ -4096,6 +4096,15 @@ with zero classification disagreements. The four red samples were
 by one count in at least one channel. No channel differed by more than one.
 The inward arrows survived this view. No issue was filed.
 
+In a separate WEB 3D Editor preview, open the original GLB and select
+Front → Lighting. Switch between Studio and Dark with key angle 45°,
+key intensity 1.2 and rim light 0.6. Both signs retained two inward
+arrows in both environments. At the sign centres in an 800 × 480 crop
+starting at (650, 215), the opposing tips lay near x = 382 and 425 px
+in each row. The right arrow would point outward under ordinary repeat.
+This visual check covers direction only. It does not establish camera
+detection performance or calibrated luminance.
+
 ## wafer-stack-001
 
 On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to OBJ)

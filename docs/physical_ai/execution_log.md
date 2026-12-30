@@ -25776,3 +25776,8 @@ report was received. Retest after an editor change or organizer request.
 The [WEB editor](web-report-index.md#fuse-bank-material-bindings)
 distinguished both upper caps by component name and preserved the
 control row's colour order. No issue filed.
+
+## 2026-12-30 KST — AGV sign lighting
+
+The [mirrored docking sign](web-report-index.md#dock-marker-001) matched
+the baked control in Studio and Dark WEB previews. No issue filed.
