@@ -34,7 +34,7 @@ third-party or customer data on the strength of a local file path.
    WEB 386 preserved the cavity. Hold its QA discrepancy for stage
    clarification. The old 388 display matches the historical caveat.
    Do not file it again. Draft 771 now restores after loading. The
-   3DGS Editor remains inaccessible here despite its Resolved label.
+   [3DGS Editor](web-3dgs-editor.md#current-status) opened on December 30. Keep PLY and SPZ inputs offline.
    The workcell PDF and direct report download both worked. Keep
    exports private. The 409 GLB matched its archive. Wait for a reply
    before further delivery checks. The 615 optical issue remains open.

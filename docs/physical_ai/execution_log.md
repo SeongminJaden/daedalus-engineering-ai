@@ -25649,3 +25649,9 @@ WEB USDZ. No new conversion, report or Desktop run.
 The [WEB OBJ](web-report-index.md#terminal-access-001) preserved the
 centered lug clearance and the offset lug interference. Two local tests
 passed, including a missing-component control. No Desktop run.
+
+## 2026-12-30 KST — WEB editor entry recovered
+
+The [3DGS Editor](web-3dgs-editor.md#current-status) reached its import
+screen after WebGL recovery. This closes the pre-selection check only.
+No input was selected, no save was attempted and no duplicate report filed.

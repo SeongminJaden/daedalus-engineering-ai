@@ -14,7 +14,7 @@ six reports were in progress. The inspection guard and weld impressions
 joined the three earlier USDZ reports and the encoder summary. All six
 reply fields were empty.
 [Draft restoration and the 3DGS Editor](#december-28-resolution-checks)
-were marked Resolved. Only draft restoration worked in the follow-up check.
+were marked Resolved. Only draft restoration worked on December 28. The [editor import screen](web-3dgs-editor.md#current-status) opened on December 30.
 Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
@@ -32,7 +32,7 @@ Report status alone does not establish an independent reproduction of a fix.
 | [Platform labels](#historical-platform-labels) | Historical WEB reports appear under App | Confirm attribution with the organizer |
 | [Converter](#converter-loses-the-input-after-a-preview-error) | A preview failure clears the selected model before Run | Recover the selected GLB without a second import |
 | [Draft 771](#december-28-resolution-checks) | Resolved. On December 28 the empty import step briefly appeared before the saved asset and settings loaded | Allow loading to finish before judging restoration |
-| [3DGS Editor](web-3dgs-editor.md) | Marked Resolved. The [December 28 retest](#december-28-resolution-checks) still failed before file selection | Open the editor to its import screen before selecting an input |
+| [3DGS Editor](web-3dgs-editor.md) | The [December 28 retest](#december-28-resolution-checks) failed. Entry recovered on December 30 | Stop at the import screen. No PLY or SPZ test performed |
 | [Preflight](pai-2-compression.md#shared-workcell-preflight) | Live preflight still omits the credit amount while stating that charges begin when the job starts | Verify a visible quote or an explicit quote-only action before starting |
 | [339](execution_log.md#job-339-manual-beta-feedback--2026-12-09) | Hub keyway loses positive-Z clearance | [Check seated offsets](#web-339-seated-key-check) before evaluating insertion travel |
 | [346](helical-sleeve-web-346.json) | Sleeve clearance reverses on the shared stations | Check axial coverage before comparing shared radial gaps |

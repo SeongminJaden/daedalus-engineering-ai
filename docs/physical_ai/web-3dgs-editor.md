@@ -20,7 +20,17 @@ The guard can be removed as a deliberate editor operation. Before the edit, boun
 
 ## Current status
 
-The deterministic source fixture is locally generated and validated. On 23 December, opening EDIT → 3DGS Editor from the authenticated WEB workspace produced a page containing only “Something went wrong.” and “Try again”. One retry showed the same error. This happened before selecting or uploading the fixture. A report was submitted through the authenticated Issue Reports form under 3DGS Editor; the list now contains 18 reports and the new entry is New. No upload or editor save occurred. The organizer's credit-free save statement is not yet independently verified.
+On 30 December 2026 at 16:01 KST, the signed-in WEB workspace opened
+the 3DGS Editor and displayed the PLY or SPZ drop target described in
+section 13 of the WEB guide. This was the first documented entry check
+after Chrome recovered WebGL 2. The report was marked Resolved.
+The browser state and service build were not isolated, so the cause of
+recovery is unknown. Stop before file selection. The campaign covers
+GLB inputs only. Splat import, editing, saving and billing remain untested.
+
+## Initial report
+
+The deterministic source fixture is locally generated and validated. On 23 December, opening EDIT → 3DGS Editor from the authenticated WEB workspace produced a page containing only “Something went wrong.” and “Try again”. One retry showed the same error. This happened before selecting or uploading the fixture. A report was submitted through the authenticated Issue Reports form under 3DGS Editor; the list then contained 18 reports and the new entry was marked New. No upload or editor save occurred. The organizer's credit-free save statement is not yet independently verified.
 
 Reproduce the fixture and tests with:
 
