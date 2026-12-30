@@ -3092,6 +3092,34 @@ Run `python -m scripts.web_388_boundary` with the archived WEB pair.
 The [public controls](../../tests/test_web_388_boundary.py) check a
 known translation, reversed edges, a connectivity change and a tie.
 
+### WEB 388 surface orientation across the full footprint
+
+The [289 probes](execution_log.md#surface-orientation-after-web-optimization--2026-12-11-kst)
+sampled a maximum normal difference of 2.467°. Comparing overlapping
+triangles in the [archived pair](surface-web-388.json) gave 5.187158°
+on a 0.022185 mm² patch containing (859.07249, 241.79105) mm.
+For a tool aligned to the local geometric normal, the original grid
+missed this small region of larger orientation change.
+
+Project each triangle onto XY. For each pair, collect vertices inside
+the opposite triangle and all edge crossings. Sort those points by
+angle about their mean and compute the polygon area. Weight the angle
+between the original 3D face normals by that area. Ignore intersections
+of zero area, where a unique pair of normals need not exist.
+
+| Normal difference above | Fraction of projected area |
+| ---: | ---: |
+| 1° | 35.7414% |
+| 2° | 3.2773% |
+| 3° | 0.1038% |
+| 4° | 0.00251% |
+
+The intersections summed to 1 m² and reproduced each triangle's
+projected area within 4 × 10⁻¹⁸ m² on both meshes. Successive clipping
+against three half-planes independently recovered the peak patch area.
+No application tolerance was specified. These are geometric angles
+before shading or tool compliance.
+
 ## December 28 resolution checks
 
 Two reports changed to Resolved without written replies. For draft 771,

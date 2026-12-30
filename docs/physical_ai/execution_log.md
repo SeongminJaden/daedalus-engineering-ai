@@ -25891,3 +25891,10 @@ The [archived hub](web-report-index.md#shaft-axis-clocking-of-the-seated-key)
 lost the source intersection at −0.60° and −0.70° of key rotation.
 The positive-angle controls retained it. Keep these results with the
 historical report. No new submission or test of a later build.
+
+## 2026-12-31 KST — WEB 388 orientation between probes
+
+The [projected triangle comparison](web-report-index.md#web-388-surface-orientation-across-the-full-footprint)
+found a 5.187158° local difference between geometric normals. Only
+0.1038% of the shared footprint exceeded 3°. This offline analysis
+uses the existing delivery. No new service run or issue.
