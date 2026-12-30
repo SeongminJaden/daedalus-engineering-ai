@@ -5051,3 +5051,24 @@ represent a uniform colour patch. It cannot support inversion of the
 local two-dimensional UV map. A downstream tangent calculation should
 check this determinant before division. The counts alone establish
 neither a visible defect nor a change from the original mapping.
+
+## WEB 396 repeated JPEG payloads
+
+The [archived spheres](execution_log.md#web-job-396--loss-of-metallic-and-roughness-factors--2026-12-11-kst)
+store the same 614-byte JPEG at four distinct BIN offsets. Each decodes
+to one RGB pixel (161, 161, 161). The four byte strings match exactly,
+with SHA-256 `86a3628783e3c8d84a3fd3c0818c683751f3010c2f9084d95482afab09ba9ccf`.
+
+A local repack retained all image, texture and material indices. Using
+[parse and encode](../../scripts/prepare_animated_slide.py), copy buffer
+views 0, 1, 2, 4 and 6 in order, aligning each start to four bytes.
+Point views 3, 5 and 7 to the same offset as view 1 (5,392). Set the
+buffer length to 22,202 bytes before encoding. The resulting GLB occupied
+26,064 bytes versus 27,912 bytes delivered, a 1,848-byte reduction.
+After reparsing, all eight views returned their original bytes, including
+the four Draco streams. Khronos glTF Validator reported zero errors and
+warnings for both files.
+
+This is a packing opportunity on one small asset. Sharing image bytes
+does not restore the material factors in the original report. No new
+service run or issue submission was made.

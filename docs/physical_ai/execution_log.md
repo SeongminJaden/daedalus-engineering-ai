@@ -25817,3 +25817,9 @@ No new conversion or issue submission.
 [Four archived WEB deliveries](web-report-index.md#uv-rank-on-decoded-web-triangles)
 contained 278 nonzero-area triangles mapping to UV points or lines.
 Both marker triangles in WEB 400 retained full UV rank. No issue filed.
+
+## 2026-12-30 KST — Shared image storage
+
+A [local repack of WEB 396](web-report-index.md#web-396-repeated-jpeg-payloads)
+saved 1,848 bytes while preserving every referenced buffer view payload.
+The original archive was unchanged.
