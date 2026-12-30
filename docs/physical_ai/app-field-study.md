@@ -29,6 +29,19 @@ One variant used one body and eight colliders. The other used eight
 bodies and seven fixed joints. Neither demonstrates independent roller
 motion. No separate Isaac Sim run or physical measurement was performed.
 
+The archived input matched the [conveyor baseline](conveyor-app-baseline.json)
+source byte for byte. The [section replay](../../scripts/compare_app_conveyor_sections.py)
+on `conveyor-8.low.glb` retained eight roller intervals at each plane.
+The largest absolute change among the seven projected gaps was 0.03353 µm
+at Y = 50 mm, 0.04470 µm at 200 mm and 0.07660 µm at 350 mm.
+A separate Trimesh plane intersection grouped by nominal roller axis
+reproduced these maxima. All 21 sampled openings measured between
+9.99999 and 10.00008 mm. This measures the visual mesh only.
+The [shortened roller control](execution_log.md#conveyor-end-coverage--2026-12-10-kst)
+widens one end opening to 60 mm while leaving the middle section intact.
+
+Output SHA-256: `301a6292df4dba208f18c4c4f30f183250170c1ae04c83253f105baaa24208dc`.
+
 ### Textured surface
 
 The 63-second Real-time Render run reduced a synthetic grid from 294,912
@@ -108,7 +121,7 @@ missed detections separately. [Source calibration and replay command](execution_
 ## Order of experiments
 
 1. **Establish access.** Record APP entitlement, desktop build, host specification, driver health and available workspace. The current laptop falls below the published RAM and VRAM minima. Offline collection proceeds on it. APP optimization requires a qualifying authorized host. [Host record](execution_log.md#desktop-app-eligibility--2026-12-09)
-2. **Run a calibrated functional case first.** Select the helical sleeve if reuse for a paired APP/WEB comparison is eligible. Use the same input hash and existing section evaluator as WEB job 346. The eight-blade louver has also been run on WEB (job 350). If independent desktop coverage is required, use the eight-roller conveyor from the workcell archive. Check the ledger for prior use before import. Compare the eight roller intervals and seven openings at y = 0.05, 0.20 and 0.35 m in the source and returned meshes. The shortened-roller control preserves the middle section and widens one opening to 60 mm at the last section. [End coverage calibration](execution_log.md#conveyor-end-coverage--2026-12-10-kst). Removing the third roller opens one gap from 10 mm to 60 mm in the local control. For a paired sleeve run report the worst measured clearance and sign changes at identical probes. [Conveyor section baseline](conveyor-app-baseline.json). Preserve the first failure and confirm it on one controlled repeat if permitted.
+2. **Compare the high-detail workcell.** The [conveyor](#conveyor) and [textured surface](#textured-surface) runs are complete. Use the [next Desktop comparison](#next-desktop-comparison) for the paired WEB reference. Reserve the helical sleeve (WEB 346) for a thread-specific question. The eight-blade louver already has a WEB result (350).
 3. **Isolate cost.** Start at 128 cells and 512 pixels. Increase one axis at a time when the previous measurement leaves capacity. Capture wall time, peak process-tree RSS, sampled GPU memory, output bytes, triangles and readable textures. Record sampler interval, idle baseline and competing GPU processes. If an export fails, record the last completed input and error. Stage the remaining grid locally until there is a specific comparison to run.
 4. **Test perception and structure.** Select one inspection target and one multi-part asset with a practical task. Report image resolution, pattern survival, spatial measurements and part identity separately. A renamed or merged node alone does not establish a closed gap. Archive the original and returned GLB, raw measurements, paired views at the same camera pose, and tool versions.
 5. **Close the feedback loop.** File one report per reproducible failure mechanism with the smallest failing input, a passing neighbour, settings and measured impact. Record successful controls as controls. On a new build rerun the exact failing hash and report whether the observed behavior changed. Keep APP, WEB, local geometry and simulation records distinguishable. [Issue record](beta_issue_template.md)
@@ -198,7 +211,7 @@ The [offline panel record](inspection-stage-web-348-junctions.json) is a referen
 
 ### Pixel footprint control
 
-The unprocessed inspection-grid-4 panel retained all 961 polarity-correct junctions at 64, 96 and 128 pixels across the panel for each of three simulated offsets. At 32 pixels a half-pixel shift erased the pattern even before optimization. For the first desktop comparison, retain the aligned and shifted source images at 64 pixels or higher as controls. [Sampling protocol](pai-2-compression.md#checker-sampling-under-finite-pixel-footprints). The desktop optimizer has not run on this input.
+The unprocessed inspection-grid-4 panel retained all 961 polarity-correct junctions at 64, 96 and 128 pixels across the panel for each of three simulated offsets. At 32 pixels a half-pixel shift erased the pattern even before optimization. For a future grid comparison, retain the aligned and shifted source images at 64 pixels or higher as controls. [Sampling protocol](pai-2-compression.md#checker-sampling-under-finite-pixel-footprints). The desktop optimizer has not run on this input.
 
 ### Two-dowel registration
 
@@ -806,7 +819,7 @@ The [strip reference](pai-2-compression.md#analytical-strip-coverage) checks loc
 
 [Workcell position grid](pai-2-compression.md#workcell-position-grid) supplies a local positive control and a failure control at the same pitch for a future APP clearance check. Record closure and signed clearance separately. These local variants have no APP observations.
 
-[Placement order](pai-2-compression.md#rounding-before-or-after-placement) provides a local control for future APP testing. Record shared mesh bindings, instance transforms and each fixed-axis gap. Compare the decoded asset with the original axes even if its mesh count changes. No APP run has taken place.
+[Placement order](pai-2-compression.md#rounding-before-or-after-placement) provides a local control for future APP testing. Record shared mesh bindings, instance transforms and each fixed-axis gap. Compare the decoded asset with the original axes even if its mesh count changes. This placement control remains untested in Desktop.
 
 The 21 December guide check confirmed Ubuntu 24.04 x86-64, a supported NVIDIA GPU with at least 16 GB VRAM and a bundled CUDA 12.8 runtime. Retain the [shared workcell](workcell-reuse-001.glb) locally for a matched APP trial after entitlement, cloud eligibility and billing are confirmed. The WEB upload has no optimizer output yet.
 
@@ -3327,6 +3340,4 @@ the assigned host. A vCPU count cannot establish physical core count.
 Verify a timed [Pod stop](https://docs.runpod.io/pods/manage-pods)
 before the session. Allow time to export results and sign out of
 AeroPyle to release the license before the temporary disk is cleared.
-Check for billable volumes after stopping. The first proposed input is
-the [eight-roller conveyor](app-conveyor-return-audit.md).
-No RunPod desktop result has been recorded.
+Check for billable volumes after stopping. See the [completed trial](#desktop-observations-on-30-december-2026) and the [pending workcell comparison](#next-desktop-comparison).

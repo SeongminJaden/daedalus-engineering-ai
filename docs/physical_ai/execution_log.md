@@ -25585,3 +25585,10 @@ Two independent checks of the archived WEB OBJ agreed on the maximum
 UV component error (0.000128 texel) and exact decoded pixel equality
 for the angular markers. The scaled fixture replay now checks both
 alongside the 48 radial measurements. No new conversion or report.
+
+## 2026-12-30 KST — Archived Desktop conveyor sections
+
+All 21 [roller openings](app-field-study.md#conveyor) remained open in
+the low-poly GLB. Two section methods agreed on a maximum absolute
+change of 0.07660 µm. This does not test collider clearance. The next
+Desktop input remains complex-workcell-002. No GPU session or new report.
