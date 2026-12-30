@@ -4901,3 +4901,27 @@ at 0.001° increments in the reference GLB and archived OBJ gave the same
 first and last interfering samples, 87.709° and 89.427°. A stop at
 200.100 mm clears the entire sweep. This calculation supplies the pivot
 externally and checks only the cover against the hypothetical stop.
+
+## Conveyor gate alignment during width edits
+
+30 December 2026 KST, Chrome on macOS. Open the [same diverter GLB](#conveyor-diverter-static-pose)
+in WEB 3D Editor. Select Top and keep the camera fixed. Under Form →
+Whole model, change Width from 50 to 100 mm and press Tab. Keep height
+at 30 mm and depth at 130 mm. The displayed initial width matches the
+raw mesh bounds. The posed envelope spans X = 7 to 45 mm.
+
+| Preview | Upper gate left edge (px) | Lower gate left edge (px) | Absolute offset (px) |
+| --- | ---: | ---: | ---: |
+| Initial | 215 | 215 | 0 |
+| Width 100 mm | 87 | 142 | 55 |
+| Undo | 215 | 215 | 0 |
+| Redo | 87 | 142 | 55 |
+
+Approximate X coordinates use a fixed 550 × 635 pixel crop starting
+at (780, 135) in the browser capture. Both right rails ended at x ≈ 488
+after resizing. A common scale should preserve alignment between the
+joint-driven gate and the baked control. The differing openings make
+the preview unreliable for comparing parcel clearance across lanes.
+The cause and exported dimensions remain unverified. The test ended
+with Undo and Close file. One SaaS / 3D Editor report with the original
+GLB appeared as New.

@@ -25763,3 +25763,10 @@ accounted for 249,796 vertices. No export or save was requested.
 The [paired guard panels](web-report-index.md#gpu-instanced-guard-panels)
 rendered all 18 bars across 10 component entries. The envelope matched
 the source. Closed without saving or exporting. No issue filed.
+
+## 2026-12-30 KST — Conveyor gate width edit
+
+[Changing whole-model width](web-report-index.md#conveyor-gate-alignment-during-width-edits)
+separated two previously aligned gate edges by approximately 55 screen
+pixels. Undo restored alignment and Redo reproduced the offset. One
+report was received. Retest after an editor change or organizer request.
