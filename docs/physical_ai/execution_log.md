@@ -25804,3 +25804,10 @@ preview was closed without saving. No additional report filed.
 The [full-width blade calculation](web-report-index.md#wafer-transfer-blade-tilt)
 found a feasible height at 0.05° and none at 0.06° in both files.
 This offline comparison required no new conversion or report.
+
+## 2026-12-30 KST — OBJ material libraries
+
+[Fourteen archived deliveries](web-report-index.md#material-scope-across-archived-obj-deliveries)
+resolved all material and diffuse image references. The two workcells
+swap marker material names. Keep library scope when combining scenes.
+No new conversion or issue submission.

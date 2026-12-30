@@ -4994,3 +4994,34 @@ the OBJ. As an independent check, minimize
 9.225 − 0.25(1 − (r/150)²) − (150 + r)|tan θ| − 8.8 / cos θ
 over the 25 design radii r = 0, 6.25, …, 150 mm. The resulting width
 at 0.06° was −6.667 µm. The loss of clearance originates in the design.
+
+## Material scope across archived OBJ deliveries
+
+A local audit covered 14 WEB Converter ZIPs. Each OBJ named one MTL.
+All 826 usemtl statements resolved to a single definition within their
+own library. All 45 definitions were used. All ten map_Kd paths resolved
+to PNGs that passed Pillow verification. Together the archives held 38
+files. ZIP integrity checks passed and no member names collided under
+case folding within an archive.
+
+The [baseline](#workcell-obj-recovery) and [high-detail](#high-detail-workcell-obj)
+workcells illustrate why an importer must keep libraries separate.
+
+| OBJ | tag17 material | Material on 146 other objects |
+| --- | --- | --- |
+| complex-workcell-001 | material_3 | material_2 |
+| complex-workcell-002 | material_2 | material_3 |
+
+Both libraries define white diffuse factors for both materials. Only
+the marker material has a diffuse map. Read each 160 × 160 PNG as
+grayscale and count values below 128. Each has 11,776 dark texels.
+In a hypothetical importer that keeps only the last definition per
+name, either loading order leaves the first marker with an untextured
+white material and zero dark texels under diffuse-only shading.
+Keying materials by archive, library and name avoids this failure.
+Both standalone archives passed. No WEB defect was observed.
+
+The other ZIP stems were dial-001, fuse-bank-001, inspection-pcb,
+jaw-pose-001, label-roll-texture-motion, pallet-access-001,
+process-elbow-001, right-hinge, terminal-access-001, threaded-workcell,
+wafer-stack-001 and worn-plate.
