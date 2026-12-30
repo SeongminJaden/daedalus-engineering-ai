@@ -4681,3 +4681,23 @@ with processing disabled both give an 18 mm opening. A 20 mm parcel
 would interfere by 2 mm in either lane. Skipping the joint would
 instead predict 10 mm of clearance in the first lane. This verifies
 one static joint pose. No manual report was filed.
+
+## USDZ package integrity across industrial scenes
+
+An offline check covered one archived WEB delivery per fixture for the
+worn plate, station lamps, packed workcell, yard flags, inspection guard,
+dock marker, battery panel, yard ramp, weld flange, thermal fins and jaw
+tabs. All eleven root layers declared Y up and one metre per stage unit.
+
+The archives contained 182 USDA layers and 15 PNGs. All 197 entries
+passed ZIP CRC checks, used stored bytes and began on 64-byte boundaries.
+Compute the data offset from the local header position plus 30 bytes
+and the local filename and extra-field lengths. Central directory
+extra-field lengths can differ.
+
+Starting at model.usda, resolve each authored asset path relative to
+its containing layer and normalize dot segments before matching ZIP
+names. All entries were reachable and no reference was missing.
+A literal string comparison incorrectly marked geometry paths starting
+with `./geometries/` as absent. These checks isolate package integrity
+from the open material reports. They do not establish visual parity.
