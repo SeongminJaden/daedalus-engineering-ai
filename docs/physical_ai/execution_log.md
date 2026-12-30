@@ -25681,3 +25681,10 @@ The [WEB thickness warning](web-report-index.md#forearm-print-thickness)
 agrees with all twelve scaled wall measurements. This is a print preview
 of a reduced model. Full-size structural performance and Desktop compression
 remain separate questions.
+
+## 2026-12-30 KST — Wafer inspection after OBJ export
+
+The [local rim calculation](web-report-index.md#wafer-rim-highlight)
+predicts loss of a 22.3 mm highlight despite agreement on all 96
+blade-clearance signs. Both diffuse colour interpretations gave the
+same detector outcome. No new conversion or issue submission.

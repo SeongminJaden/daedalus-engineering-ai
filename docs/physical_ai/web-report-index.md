@@ -4495,3 +4495,36 @@ edges and 16,384 degenerate faces. The [area comparison](#web-print-area-classif
 counts 16,384 triangles below 1 mm² at original size and all 32,768
 at print size. No triangle has zero area. Keep this second observation
 with the existing clarification request. No additional issue filed.
+
+## Wafer rim highlight
+
+A local optical control on the [wafer stack](#wafer-stack-001) asks
+whether a detector keyed to a bright reflection could locate the rim
+after OBJ conversion. All 25 objects use material_2 with zero specular
+RGB and Ns = 10. Decoding its diffuse RGB as sRGB recovers the source
+linear base colour within 0.000050 per channel.
+
+Sample the front rim of wafer 00 at mid-height from X = −139.95 to
+139.95 mm in 0.1 mm steps. Use flat triangle normals, orthographic
+view toward −Z and a directional light toward the source at
+(√3/2, 0, 1/2). Corresponding normal components differed by at most
+0.00000237. Set incident irradiance at normal incidence to π so a
+white Lambertian surface facing the light returns unit luminance.
+Use linear Rec. 709 weights and no ambient light or tone mapping.
+
+| Shading model | Samples at luminance ≥ 0.95 out of 2,800 |
+| --- | ---: |
+| GLB metallic 0.65, roughness 0.17 | 223 |
+| GLB with specular contribution suppressed | 0 |
+| MTL diffuse, sRGB decoded | 0 |
+| MTL diffuse, coefficients interpreted as linear | 0 |
+
+The source model uses GGX with α = roughness², separable Smith masking,
+Schlick Fresnel F with dielectric F₀ = 0.04 blended toward base colour
+by metallic fraction, and diffuse reflectance (1 − F)(1 − metallic)
+times base colour. The bright band spans seven facets from X = 64.15
+to 86.35 mm by sample centre. Suppressing the specular term alone
+removes the cue. For this simulated inspection, use geometric edges or
+restore the source material before calibrating a highlight detector.
+This comparison measures a material representation limit in a local
+model. No camera measurements or new service failures are claimed.
