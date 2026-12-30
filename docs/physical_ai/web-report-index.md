@@ -4815,6 +4815,13 @@ A 45 mm wide axis-aligned probe cannot pass through these gaps.
 Omitting an interior bar would create a 90 mm opening. The delivered
 STL retained all positions. No manual report was filed.
 
+**3D Editor import, 30 December.** Open the same GLB and select Top.
+Both Perspective and Top showed two rows of nine bars. The inspector
+reported H 250 × W 410 × D 312 mm, matching the source envelope.
+The panel listed 10 components and 80 vertices, consistent with counting
+eight vertices per node across one instanced node and nine ordinary nodes.
+The two views confirm bar presence. They do not measure individual gaps.
+
 ## Chain travel after static conversion
 
 The [archived STL](#interlocked-chain-stl) permits 4.400061 mm of

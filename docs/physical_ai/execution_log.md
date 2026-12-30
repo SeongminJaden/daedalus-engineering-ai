@@ -25757,3 +25757,9 @@ error without changing the binary payload. One new report was received.
 The [editor import](web-report-index.md#3d-editor-recovery-on-30-december)
 completed after the earlier WebGL failure. All 147 component entries
 accounted for 249,796 vertices. No export or save was requested.
+
+## 2026-12-30 KST — Guard rack editor import
+
+The [paired guard panels](web-report-index.md#gpu-instanced-guard-panels)
+rendered all 18 bars across 10 component entries. The envelope matched
+the source. Closed without saving or exporting. No issue filed.
