@@ -25837,3 +25837,12 @@ The [flange input](web-report-index.md#weld-flange-001) contained 527
 unused zero normals. A local compact control preserved every indexed
 normal and removed all validation errors. The historical replay retains
 its original hash. No new upload or issue.
+
+## 2026-12-30 KST — Source validation before upload
+
+The [single-file check](web-industrial-campaign.md#source-validation-before-upload)
+passed the high-detail workcell and wrapped pallet. Independent index
+inspection found all 249,796 and 40 stored position rows referenced,
+respectively. Neither source supplies vertex normals. The original
+flange failed and the guard rack flagged an unsupported extension.
+These are offline checks.

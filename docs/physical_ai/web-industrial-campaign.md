@@ -14,6 +14,16 @@ assembly, record its author, permitted disclosure, units, manufacturing
 purpose and actual use before seeking separate authorization. Never upload
 third-party or customer data on the strength of a local file path.
 
+## Source validation before upload
+
+With gltf-validator 2.0.0-dev.3.10 available to Node, run
+`node scripts/check_web_source.cjs SOURCE.glb` on the candidate.
+Compare the printed SHA-256 with the intended input. Exit 1 indicates
+a failed or incomplete check. Exit 2 calls for review of a warning or
+unsupported extension. For example, the guard rack needs independent
+instance decoding. Exit 0 covers the validator's checks only. Verify
+scene placement, material behavior and task measurements separately.
+
 ## Next actions
 
 1. Await the organizer's reply on the historical WEB platform labels.
