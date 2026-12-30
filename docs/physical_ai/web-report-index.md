@@ -3465,6 +3465,16 @@ from 19.772 to 19.788 µm in the GLB and 19.732 to 19.748 µm in the OBJ.
 The largest paired change was 0.0461 µm. This section does not establish
 full insertion under tilt or manufacturing variation.
 
+For a named replay in Trimesh 5.2.2, load the extracted OBJ with
+`trimesh.load_scene(path, process=False, group_material=False, split_objects=True)`.
+All 147 node names then matched the GLB. The largest absolute difference
+between corresponding world bounding box coordinates was 0.0477 µm.
+With `split_objects=False`, the loader still returned 147 geometries,
+but only one node name matched. That name, `tag17`, identified a
+12-triangle box instead of the two-triangle marker. The OBJ itself
+contains 147 distinct object names. This local import setting can
+invalidate a camera check even when the geometry count agrees.
+
 The 160 × 160 marker retained its RGB pixels and corner UVs. The
 [vertex colour control](#workcell-obj-vertex-colour-interpretation)
 gave zero changed nearest-palette assignments after inverse sRGB decoding

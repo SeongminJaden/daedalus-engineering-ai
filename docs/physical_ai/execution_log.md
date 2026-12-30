@@ -25904,3 +25904,9 @@ uses the existing delivery. No new service run or issue.
 The [archived edge comparison](app-field-study.md#continuous-perimeter-error)
 found a maximum vertical difference of 32.129 µm at matched positions
 on the perimeter. No additional Desktop run or issue submission.
+
+## 2026-12-31 KST — Workcell OBJ import settings
+
+The [high-detail OBJ replay](web-report-index.md#high-detail-workcell-obj)
+recovered all 147 source names with explicit object splitting. The
+local loader default misidentified the marker. No new WEB job or issue.
