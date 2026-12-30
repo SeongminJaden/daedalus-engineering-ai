@@ -25496,3 +25496,9 @@ local interference and all 95 positive margins. No further run planned.
 The [dual-UV display](web-industrial-campaign.md#station-lamp-uv-selection)
 and reference agreed locally. Selecting UV0 on both changed only the
 test lamp from green to amber. No service conversion yet.
+
+## 2026-12-30 KST — WEB station lamps
+
+The [USDZ delivery](web-report-index.md#station-lamps-001) preserved
+both green indicators. A local UV override switched only the left lamp
+to amber. Close this route pending a relevant change.

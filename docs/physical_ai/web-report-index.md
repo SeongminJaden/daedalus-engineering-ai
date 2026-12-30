@@ -4058,3 +4058,21 @@ Z = 0.6 mm confirmed the source margins by edge interpolation. All 96
 signs matched between source and delivery. Maximum absolute drift was
 0.000001844 mm. The sole negative margin was present in the input.
 No manual issue was filed.
+
+## station-lamps-001
+
+On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to USDZ)
+returned 9,192 bytes for the [paired status lamps](web-industrial-campaign.md#station-lamp-uv-selection).
+SHA-256 `a5c9f6f3f6e6d023967996303d6e0d898af8bd60a71fcf55e364dd3d3a1f6e03`.
+The archive passed usdchecker. Independent source decoding with
+pygltflib 1.16.5 and Pillow placed both centers at green texel (192, 64).
+Material_35 read st1 and Material_36 read st from their respective meshes.
+Both sampled the green half of the same 256 × 128 emission atlas.
+
+Storm rendered a 120 × 60 mm orthographic field from +Z at 480 × 240.
+At row 120, columns 120 and 360 both read RGB (25, 255, 25).
+The two 160 × 160 crops agreed at every pixel on whether green exceeded
+red. A local session layer setting only Material_35/PrimvarReader_emissive
+inputs:varname to st changed the left center to (255, 156, 25) and
+produced 12,592 classification disagreements. The right center stayed
+green. The delivered file passed without that override. No issue filed.

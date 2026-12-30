@@ -387,7 +387,8 @@ No physical process or wafer stress was measured.
 
 ## Station lamp UV selection
 
-Prepared locally on December 30. Run `python -m scripts.web_station_lamps`
+The [WEB USDZ delivery](web-report-index.md#station-lamps-001) passed on December 30.
+Run `python -m scripts.web_station_lamps`
 and `python -m pytest -q tests/test_web_station_lamps.py`. The synthetic
 station-lamps-001.glb is 3,500 bytes with SHA-256
 `33a2de82327df82a8656baf69d5d756f9913138e3c421449023030bf725e9ba0`.
@@ -399,7 +400,7 @@ green directly with TEXCOORD_0. The decoded centers both read RGB
 (0, 255, 0). Forcing the first UV set changes only the left center to
 (255, 154, 0). No texture transform extension is needed.
 
-Use one free Greneta USDZ conversion. Trace each emission binding to
+For the archived Greneta USDZ, trace each emission binding to
 the effective coordinates and image. Accept an equivalent texture bake.
 Compare the two centers in a frontal orthographic Storm render. Stop
 if the reference fails or the lamps differ. If only the left turns
