@@ -25578,3 +25578,10 @@ The [unnamed section check](web-report-index.md#unnamed-workcell-sections)
 reproduced all 36 positive clearance signs in the archived WEB OBJ.
 A local undersized ring registered interference and an absent ring
 remained unresolved. No new Desktop or WEB job ran.
+
+## 2026-12-30 KST — Scaled fixture marker registration
+
+Two independent checks of the archived WEB OBJ agreed on the maximum
+UV component error (0.000128 texel) and exact decoded pixel equality
+for the angular markers. The scaled fixture replay now checks both
+alongside the 48 radial measurements. No new conversion or report.

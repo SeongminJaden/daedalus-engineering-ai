@@ -4239,3 +4239,10 @@ one transformed component in the static export. No issue filed.
 ```sh
 python -m scripts.check_web_scaled_obj web-scaled-fixture-001.glb web-scaled-fixture-001.zip
 ```
+
+The same replay follows the bushing's base color binding through the GLB
+and OBJ material library. All 32,768 decoded RGBA pixels matched. After
+reversing the OBJ V axis, the largest absolute UV component difference
+over 10,128 face corners was 0.000128 texel at 256 × 128 resolution.
+This checks angular marker registration on the bushing only. It does
+not measure appearance under lighting.
