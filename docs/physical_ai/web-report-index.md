@@ -4730,3 +4730,25 @@ The [full assembly check](web-threaded-fixture.md#whole-assembly-registration)
 paired all 699,982 source and WEB OBJ triangles with consistent winding.
 This extends the earlier radial comparison to all 162 parts using the
 same delivery.
+
+## Sealed cavity in print analysis
+
+30 December 2026 KST. WEB Post process → Analyze → Meshy AI → Check
+Free, with wall thickness off. Input was the original [two-shell
+fixture](../../scripts/prepare_hollow_block.py), SHA-256
+`e4647bc773ee6b212c438d28bff9bb13b283615eff7c176f31fa8256dcc0d701`.
+Inline evaluation 1798624350403 returned watertight true, zero holes,
+zero non-manifold edges, zero degenerate faces and no errors or warnings.
+
+The displayed volume was 0.00016799998705834172 without a unit label.
+Summing det(a, b, c)/6 for each oriented triangle in metres agreed
+within 10⁻¹⁸ m³. The twelve outer faces give 192 cm³ and the twelve
+inward faces subtract 24 cm³ to the nearest cubic centimetre. Direct
+box dimensions give the same result, (80 × 60 × 40 − 40 × 30 × 20)
+mm³ = 168 cm³. The solid control measured 192 cm³ locally. Only the
+hollow input was submitted.
+
+A sealed void reduces material volume without creating an open edge.
+This result applies to the original input in Print Analyze. The
+separate question about Optimizer job 386 remains open. No repair
+or additional report followed.

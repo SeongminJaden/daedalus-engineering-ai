@@ -25727,3 +25727,9 @@ used no additional Desktop session.
 [Duplicate material names](web-report-index.md#fuse-bank-material-bindings)
 in a synthetic fuse bank remained distinguishable after WEB OBJ export.
 Each cap retained its expected colour at the corresponding position.
+
+## 2026-12-30 KST — Sealed cavity volume
+
+[WEB Print Analyze](web-report-index.md#sealed-cavity-in-print-analysis)
+returned a volume consistent with 168 cm³ of material and no open holes.
+Independent shell sums and box dimensions agreed. Job 386 was not rerun.
