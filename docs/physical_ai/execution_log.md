@@ -25592,3 +25592,10 @@ All 21 [roller openings](app-field-study.md#conveyor) remained open in
 the low-poly GLB. Two section methods agreed on a maximum absolute
 change of 0.07660 µm. This does not test collider clearance. The next
 Desktop input remains complex-workcell-002. No GPU session or new report.
+
+## 2026-12-30 KST — WEB cable STL control
+
+The [free STL conversion](web-report-index.md#cable-terminal-stl-control)
+preserved both terminal margins after axis and scale registration.
+Archived the binary result and verified the two end slabs independently.
+No optimizer rerun or Desktop session.

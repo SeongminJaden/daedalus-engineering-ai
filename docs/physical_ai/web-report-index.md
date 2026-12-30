@@ -4246,3 +4246,27 @@ reversing the OBJ V axis, the largest absolute UV component difference
 over 10,128 face corners was 0.000128 texel at 256 × 128 resolution.
 This checks angular marker registration on the bushing only. It does
 not measure appearance under lighting.
+
+## Cable terminal STL control
+
+30 December 2026, 14:22 KST. In WEB Converter, select the existing
+synthetic cable-sweep-001 GLB (3,096 vertices, 6,188 faces, one mesh),
+choose STL, run the free Greneta conversion and download the binary STL.
+The preview matched the local reference counts. The library did not
+expose a source digest.
+
+- [Local GLB](cable-sweep-001.glb) SHA-256 `839c3a8ef512e5d6c9fb768cfc4d152d90dc743e226153e259df4477611a9790`
+- STL, 309,484 bytes, SHA-256 `dbc1888c880ce369e82a40cfd0fdb6fdbde3a0deea55755cc14449fce8938014`
+
+STL carries no unit declaration. The 1,150-unit span and endpoint
+locations matched the GLB after mapping metres to millimetres with
+(x, y, z) → 1000 (x, −z, y). In file order, the maximum absolute
+coordinate difference over 18,564 corners was 0.06104 µm. Trimesh
+recovered one closed, consistently wound shell with Euler number 2.
+
+Repeat the [terminal check](#cable-terminal-envelopes) about the STL
+axis at Y = −85, Z = 767. Both 5 mm end slabs retained +25.873 µm
+of radial margin, versus +25.872 µm in the reference. Direct triangle
+edge clipping and Trimesh plane sections agreed within 0.001 µm.
+The sign reversal observed in optimizer jobs 617 and 619 did not
+occur in this conversion. No issue filed.
