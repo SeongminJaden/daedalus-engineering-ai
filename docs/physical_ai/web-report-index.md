@@ -4348,3 +4348,19 @@ The [opposite hinge controls](../../scripts/prepare_hinge_datum.py)
 share the same closed geometry. This checks static placement only.
 It cannot determine the pivot or resolve the rotation finding on GLB
 job 413. No issue filed.
+
+## High-detail OBJ marker detection
+
+Load the [high-detail OBJ](#high-detail-workcell-obj) with its MTL and
+PNG in macOS 27.3 SceneKit. Set constant lighting on all materials and
+render the entire assembly with SCNRenderer and Metal, no antialiasing.
+Use the [oblique camera and detector](#oblique-workcell-registration)
+with horizontal field of view 2 atan(18/35), clipping at 0.01 and 10 m,
+and a 1920 × 1080 image.
+
+OpenCV 4.11.0 recovered exactly one 36h11 marker, ID 17. Its ordered
+corners were (1344, 327), (1410, 327), (1422, 369) and (1354, 369) px.
+The largest projection residual was 0.815 px. Cycling the corner order
+by one raised the smallest residual to 43.439 px. The same pixel
+coordinates occurred in the separate Storm reference. This confirms
+one pose under constant lighting. The Desktop output remains untested.

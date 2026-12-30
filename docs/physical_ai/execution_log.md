@@ -25631,3 +25631,9 @@ against the source and archived WEB OBJ. No Desktop run.
 The [WEB right-hinge OBJ](web-report-index.md#offset-hinge-obj)
 retained the closed cover and base as separate shells. The shared
 contact plane does not identify the hinge axis. No Desktop run.
+
+## 2026-12-30 KST — High-detail workcell camera reference
+
+The [WEB OBJ full-frame view](web-report-index.md#high-detail-obj-marker-detection)
+recovered ID 17 and its orientation. Retain the camera for the pending
+Desktop comparison alongside the bore and cable checks. No service run.
