@@ -25545,3 +25545,10 @@ four synthetic classifications. The unlit shader inputs and Storm
 render agreed. One Converter report was acknowledged. Check local
 downloads alongside Jobs before any future conversion, since this
 export appeared in the converter without a searchable job.
+
+## 2026-12-30 KST — Desktop beta field study
+
+Two [Desktop workflows](app-field-study.md#desktop-observations-on-30-december-2026)
+completed. The License, SimReady and Report submissions each appeared
+as New under App. The next comparison uses the high-detail workcell
+against its archived WEB reference. No fixes have been verified.

@@ -2,7 +2,56 @@
 
 ## Contribution objective
 
-The primary endpoint is a finding that a GRENETA engineer can reproduce from a specific desktop build, input and preset, and that changes a robotics user's choice of asset or compression setting. Keep separate counts of distinct APP workflows completed, findings reproduced, issues acknowledged and fixes retested. The organizer determines eligibility and rank. No APP scoring weights have been verified. As of 23 December 2026, the study has recorded zero desktop optimizer runs. [Tester guide](https://app.notion.com/p/AeroPyle-Beta-Tester-Guide-42adb5e2c21a811a94a1f04bb60f2979) · [Installer and requirements](https://greneta.ai/download)
+The primary endpoint is a finding that a GRENETA engineer can reproduce from a specific desktop build, input and preset, and that changes a robotics user's choice of asset or compression setting. Keep separate counts of distinct APP workflows completed, findings reproduced, issues acknowledged and fixes retested. The organizer determines eligibility and rank. No APP scoring weights have been verified. Two Desktop workflows completed on 30 December 2026. Earlier eligibility notes are historical. [Tester guide](https://app.notion.com/p/AeroPyle-Beta-Tester-Guide-42adb5e2c21a811a94a1f04bb60f2979) · [Installer and requirements](https://greneta.ai/download)
+
+## Desktop observations on 30 December 2026
+
+The beta client (0.4.1-canary11, bac05b8cac55) ran on Ubuntu 24.04.3
+with an RTX PRO 6000 Blackwell Server Edition and driver 595.112.13.
+A Full license was acquired and returned. This establishes one working
+container configuration. It does not establish vendor support for other
+hosts. Three manual reports appeared as New, separately from telemetry.
+None has a confirmed fix.
+
+| Workflow | Observation | Retest criterion |
+| --- | --- | --- |
+| License | CLI 0.3.2 reported an inactive Sentinel runtime under docker-init. The installer probe and Desktop checkout succeeded. | Compare the CLI verdict to actual checkout on the same host. Record whether systemd is available. |
+| SimReady | The review listed GLB, USD and Collision mesh. Reports listed one GLB export. A USDZ with physics variants was present in the job directory. | Account for every requested file or show which variant contains it. |
+| Report | The delivered atlas label said Draco+JPEG. The GLB required Draco and embedded a PNG. | Compare the label with the MIME type and image signature in the delivered file. |
+
+### Conveyor
+
+The 68-second Isaac Sim preset run reduced 768 triangles to 736 but
+increased GLB size from 9,900 to 12,692 bytes. The size check correctly
+flagged the increase. The USDZ passed usdchecker. Its embedded source
+decompressed to the original bytes. Both three-second drop tests settled.
+One variant used one body and eight colliders. The other used eight
+bodies and seven fixed joints. Neither demonstrates independent roller
+motion. No separate Isaac Sim run or physical measurement was performed.
+
+### Textured surface
+
+The 63-second Real-time Render run reduced a synthetic grid from 294,912
+triangles to 6,450 and from 6,533,368 to 54,820 bytes. DracoPy decoded
+3,994 vertices. The 2048 × 2048 PNG retained all 28,720 bytes. Its
+signature was 89 50 4e 47 0d 0a 1a 0a and Pillow verified the format.
+
+At each decoded vertex, evaluate 2048 times the Euclidean distance
+between (u, v) and (x, 1 − y) for the unit square. Residuals were
+0.104 texel RMS, 0.172 at the 95th percentile and 0.242 maximum.
+The source maximum was below 0.000062 texel. These measurements cover
+vertex registration only. They do not predict filtered image quality.
+
+### Next Desktop comparison
+
+Use the [high-detail workcell](complex-workcell-002.glb) with the
+[existing WEB reference](web-report-index.md#high-detail-workcell-obj).
+The local source has 147 meshes and 499,146 triangles. Compare the
+36 signed clearances at Y = 766 mm for a centered 19.960 mm pin,
+the seven 3 mm cable gaps and the 160 × 160 marker. Retain the
+source and output separately. Stop at the first sign reversal,
+merged cable pair or missing marker and isolate the affected part.
+This Desktop comparison is pending.
 
 ## Official feature update reviewed 23 December 2026
 
