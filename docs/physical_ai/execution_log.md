@@ -25781,3 +25781,8 @@ control row's colour order. No issue filed.
 
 The [mirrored docking sign](web-report-index.md#dock-marker-001) matched
 the baked control in Studio and Dark WEB previews. No issue filed.
+
+## 2026-12-30 KST — Machine status display
+
+The [WEB preview](web-report-index.md#station-lamps-001) showed green
+for both emissive UV selections under two lighting conditions. No issue filed.

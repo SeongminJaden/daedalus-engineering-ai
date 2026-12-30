@@ -4138,6 +4138,12 @@ inputs:varname to st changed the left center to (255, 156, 25) and
 produced 12,592 classification disagreements. The right center stayed
 green. The delivered file passed without that override. No issue filed.
 
+The WEB 3D Editor also displayed two green lamps in Front view before
+and after switching Lighting to Dark. The left lamp would be amber if
+the preview used its first UV set for emission. The inspector showed
+two components and a 100 × 40 mm envelope. This visual test checks
+signal identity only. The file was closed without saving or exporting.
+
 ## Cable terminal envelopes
 
 The earlier crown sweep excluded both ends. A separate local fit check
