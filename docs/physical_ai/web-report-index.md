@@ -4752,3 +4752,21 @@ A sealed void reduces material volume without creating an open edge.
 This result applies to the original input in Print Analyze. The
 separate question about Optimizer job 386 remains open. No repair
 or additional report followed.
+
+## Rigid probe registration at the battery terminals
+
+The [nominal interference](#terminal-access-001) can be removed by moving
+both probe axes together. With pitch fixed at 30 mm and Y fixed at zero,
+the feasible X shift including contact is −0.249096 to −0.100904 mm in
+both the GLB and archived WEB OBJ, rounded to six decimal places.
+At −0.175 mm, both lug clearances are 0.074074 mm and both insulator
+clearances are 0.323999 mm.
+
+Pass each file's bytes to [shared_window](../../scripts/web_terminal_access.py).
+For each of four extruded bores, match end vertices to the interface
+at Z = 0 within 0.000001 mm in Z. Intersect the 512 edge half-planes
+after offsetting each inward by the probe radius. As an independent
+check, `margins(blob, shift_mm)` measures distances to section segments.
+Both endpoints give contact. Moving 0.001 mm outside either endpoint
+produces 0.0009997 mm interference. This ideal rigid fit excludes
+tilt, housing collisions and electrical contact quality.

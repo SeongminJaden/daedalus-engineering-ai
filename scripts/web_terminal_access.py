@@ -25,7 +25,7 @@ def build():
     return scene.export(file_type='glb')
 
 
-def margins(blob):
+def load_mesh(blob):
     if blob.startswith(b'PK'):
         with ZipFile(io.BytesIO(blob)) as archive:
             obj, = [n for n in archive.namelist() if n.endswith('.obj')]
@@ -33,14 +33,47 @@ def margins(blob):
                                        skip_materials=True, process=False)
     else:
         scene = trimesh.load_scene(io.BytesIO(blob), file_type='glb', process=False)
-    mesh = scene.to_mesh()
+    return scene.to_mesh()
+
+
+def shared_window(blob):
+    """Feasible lateral shift of two fixed-pitch probes in this extruded fixture."""
+    mesh = load_mesh(blob)
+    points = mesh.vertices * 1000
+    lower, upper = -np.inf, np.inf
+    for x in (-15, 15):
+        local = points[:, :2] - [x, 0]
+        near = np.linalg.norm(local, axis=1) < 4
+        middle = set(map(tuple, local[near & np.isclose(points[:, 2], 0, atol=1e-6)]))
+        for z in (-2, 2):
+            end = near & np.isclose(points[:, 2], z)
+            ring = np.unique(local[end], axis=0)
+            if len(ring) != 128 or not middle.issuperset(map(tuple, ring)):
+                raise ValueError('Expected a complete 128-sided bore')
+            ring = ring[np.argsort(np.arctan2(ring[:, 1], ring[:, 0]))]
+            edges = np.roll(ring, -1, axis=0) - ring
+            outward = edges[:, [1, 0]] * [1, -1]
+            outward /= np.linalg.norm(outward, axis=1)[:, None]
+            room = (outward * ring).sum(axis=1) - 3
+            nx = outward[:, 0]
+            if np.any((nx == 0) & (room < 0)):
+                raise ValueError('No lateral solution')
+            lower = max(lower, (room[nx < 0] / nx[nx < 0]).max())
+            upper = min(upper, (room[nx > 0] / nx[nx > 0]).min())
+    if lower > upper:
+        raise ValueError('No lateral solution')
+    return float(lower), float(upper)
+
+
+def margins(blob, shift_mm=0.):
+    mesh = load_mesh(blob)
     rows = []
     for z in (-1, 1):
         cut = mesh.section(plane_normal=[0, 0, 1], plane_origin=[0, 0, z/1000])
         if cut is None or len(cut.entities) != 4 or not all(e.closed for e in cut.entities):
             raise ValueError('Expected four closed contours')
         for x in (-15, 15):
-            loops = [cut.vertices[e.points, :2]*1000 - [x, 0] for e in cut.entities]
+            loops = [cut.vertices[e.points, :2]*1000 - [x + shift_mm, 0] for e in cut.entities]
             local = [line for line in loops if np.max(np.abs(line)) < 11]
             if len(local) != 2:
                 raise ValueError('Expected bore and outer boundary')
