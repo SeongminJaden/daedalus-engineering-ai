@@ -25714,3 +25714,10 @@ One WEB report was received as New. No optimizer or Desktop job ran.
 The [WEB STL converter](web-report-index.md#conveyor-diverter-static-pose)
 retained the 18 mm opening of a joint-driven gate. The baked reference
 and an independent binary read agreed. No animation was requested.
+
+## 2026-12-30 KST — Desktop height field replay
+
+The [archived render output](app-field-study.md#height-error-at-the-reference-grid)
+retained the boundary loop but exceeded a hypothetical 0.1 mm vertical
+error threshold at 807 of 148,225 reference vertices. This offline replay
+used no additional Desktop session.

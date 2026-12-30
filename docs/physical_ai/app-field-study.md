@@ -63,6 +63,33 @@ between (u, v) and (x, 1 − y) for the unit square. Residuals were
 The source maximum was below 0.000062 texel. These measurements cover
 vertex registration only. They do not predict filtered image quality.
 
+#### Height error at the reference grid
+
+Compare the [384-cell, 2048-pixel reference](app-stress-inputs-001.json)
+with the archived Desktop Real-time Render output. Reference SHA-256
+`b76b5b3b5810f197594051808109929fe0872450f3503dc5098c95b39b90d80f`,
+output `2d8d286f589b254147412a01dad70b17cb482c04fe39da243b3e9cf8137b8bdd`.
+Both meshes have one connected component, one boundary loop with 1,536
+edges, Euler characteristic one and no edges incident to over two faces.
+
+Project each decoded triangle onto XY. Interpolate Z barycentrically
+at all reference vertices in the projected triangle. All 148,225 points
+were covered. No decoded triangle had nonpositive projected signed area.
+Median absolute height error was 24.21 µm and the 95th percentile was
+70.00 µm. A hypothetical 100 µm vertical tolerance was exceeded at 807
+points, despite subpixel texture registration.
+
+| Reference X, Y (mm) | Desktop minus reference Z (µm) |
+| --- | ---: |
+| 544.27081, 505.20831 | −185.10 |
+| 960.93750, 510.41669 | +162.50 |
+
+A separate homogeneous barycentric solve over all 6,450 output triangles
+reproduced both extrema. These values concern vertical displacement on
+a discrete grid. They do not bound continuous surface error or predict
+finite probe contact. The rendering preset has no established 100 µm
+requirement. No additional issue was submitted.
+
 ### Next Desktop comparison
 
 Use the [high-detail workcell](complex-workcell-002.glb) with the
