@@ -4546,3 +4546,29 @@ consistent with the mapping (x, −z, y). All six stored normals agreed
 with the triangle orientation. Trimesh with processing disabled returned
 1,856 mm² total and six normals along −Y. Both surfaces are open by
 design. Signed volume would give no useful orientation check here.
+
+## Elbow flange alignment
+
+At 0.40° of clocking error an ideal eight-pin tool clears the circular
+design by 12.64 µm but overlaps the polygonal openings in both the
+[source GLB and WEB OBJ](#process-elbow-001) by about 4.74 µm. The
+sign change originates in the synthetic input tessellation.
+
+Use eight parallel 6.5 mm diameter pins on a 34 mm radius, centred on
+the flange axis. Test the inlet at X = −12 mm in coordinates (Y, Z)
+and the outlet at Y = 87 mm in (75 − X, Z), in mm. Rotate each pattern
+by both signs of the listed angle. For each hole, sort the 40 rim
+vertices within 4 mm of the nominal centre by polar angle. Take the
+smallest inward distance from each pin centre to the polygon edges
+and subtract 3.25 mm. A second calculation using closest points on
+finite segments agreed within 0.000001 µm at both nonzero angles.
+
+| Absolute rotation | Ideal margin (µm) | GLB inlet / outlet (µm) | OBJ inlet / outlet (µm) |
+| --- | ---: | ---: | ---: |
+| 0° | 250.00 | 215.09 / 215.09 | 215.08 / 215.09 |
+| 0.39° | 18.57 | 1.20 / 1.20 | 1.20 / 1.19 |
+| 0.40° | 12.64 | −4.74 / −4.74 | −4.73 / −4.74 |
+
+The circular reference is 0.25 − 68 sin(|θ|/2) mm. The eightfold
+symmetry leaves clocking ambiguous modulo 45°. This is a planar
+entry check without tilt, compliance or manufacturing variation.

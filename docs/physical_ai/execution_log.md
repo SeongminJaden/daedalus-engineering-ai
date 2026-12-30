@@ -25695,3 +25695,10 @@ The [WEB STL export](web-report-index.md#inherited-reflection-in-stl)
 preserved the inspection side of an open tab reflected by its parent.
 Both the binary records and Trimesh agreed with the baked reference.
 No manual report was filed.
+
+## 2026-12-30 KST — Process elbow tool alignment
+
+The [eight-pin entry check](web-report-index.md#elbow-flange-alignment)
+found interference at 0.40° in the original GLB and archived WEB OBJ.
+The ideal circles still clear at this angle. No new service run or
+defect report was warranted.
