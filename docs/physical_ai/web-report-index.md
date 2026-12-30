@@ -4572,3 +4572,34 @@ finite segments agreed within 0.000001 µm at both nonzero angles.
 The circular reference is 0.25 − 68 sin(|θ|/2) mm. The eightfold
 symmetry leaves clocking ambiguous modulo 45°. This is a planar
 entry check without tilt, compliance or manufacturing variation.
+
+## Dial texture rotation
+
+On 30 December 2026 KST, WEB Converter → Greneta → OBJ → Run Free
+(Chrome 159.0.8154.113, macOS 27.3) produced opposite needle directions
+for equivalent 100 mm dial faces. The [source](../../scripts/web_dial.py)
+uses the [Khronos transform](https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_transform/README.md)
+with rotation π/2 and offset (1, 0) on the left. The right face stores
+the equivalent coordinates (1 − v, u). Both use the same texture.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| dial-001.glb | 5,704 | `d8176f634d801a8196cdb3ae341f00617566837045deac42cd7fcac90131ca49` |
+| dial-001.zip | 13,755 | `7f577fc01415861d1a6a88cc57ca3d4a4e26cd8f4d359a4dd3ce28e5773e5322` |
+
+In bottom-left, bottom-right, top-right, top-left order, the rotated
+OBJ face had UVs (2,1), (2,2), (1,2), (1,1). The baked face had
+(0,1), (0,0), (1,0), (1,1). Both PNGs retained every source RGB value.
+Under repeat wrapping the first dial points lower right instead of
+upper left. At source UV (0.20, 0.35) the expected red needle at
+pixel (166,51) becomes the ivory face at (89,204). The rotation sign
+relative to the V flip warrants review. Baking UVs before export
+preserved the reference in this case.
+
+Run the [source test](../../tests/test_web_dial.py), then
+`python -m scripts.check_web_dial dial-001.glb dial-001.zip comparison.png`.
+The [checker](../../scripts/check_web_dial.py) samples all 65,536 texel
+centres. The reference, rotated OBJ and baked OBJ appear left to right.
+The latter two differed from the reference at 3,072 and zero pixels.
+A manual SaaS Converter report with all three files appeared as New.
+Retest this input only after a relevant fix or organizer request.

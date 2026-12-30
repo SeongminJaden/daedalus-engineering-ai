@@ -25702,3 +25702,9 @@ The [eight-pin entry check](web-report-index.md#elbow-flange-alignment)
 found interference at 0.40° in the original GLB and archived WEB OBJ.
 The ideal circles still clear at this angle. No new service run or
 defect report was warranted.
+
+## 2026-12-30 KST — Dial reading reverses after OBJ conversion
+
+[Paired dials](web-report-index.md#dial-texture-rotation) isolated a
+180° reversal in the rotation path. Baked UVs preserved the reading.
+One WEB report was received as New. No optimizer or Desktop job ran.
