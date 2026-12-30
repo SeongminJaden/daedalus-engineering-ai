@@ -25643,3 +25643,9 @@ Desktop comparison alongside the bore and cable checks. No service run.
 The [fixed-camera comparison](web-report-index.md#ramp-appearance-under-directional-light)
 distinguished doubled roughness from an equivalent bake in the archived
 WEB USDZ. No new conversion, report or Desktop run.
+
+## 2026-12-30 KST — Battery terminal access
+
+The [WEB OBJ](web-report-index.md#terminal-access-001) preserved the
+centered lug clearance and the offset lug interference. Two local tests
+passed, including a missing-component control. No Desktop run.

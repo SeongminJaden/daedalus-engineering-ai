@@ -4388,3 +4388,30 @@ the second, keep the original texture to double effective roughness.
 All 306,000 right-half pixels remained identical in both comparisons.
 The delivered material agrees with the baked reference within one code
 value in this view. The override demonstrates sensitivity to scale.
+
+## Terminal access 001
+
+30 December 2026, 15:52 KST. WEB Converter → Greneta → OBJ → Run Free.
+The [synthetic battery fixture](../../scripts/web_terminal_access.py)
+contained four meshes, 2,048 vertices and 4,096 triangles.
+
+- GLB (27,024 bytes) SHA-256 `e0035fd2d13356a61f967f6942c19d0cb0f5d6a69db2c2b45942bab445afea78`
+- ZIP (32,823 bytes) SHA-256 `9c9cc99ab53057591bf59490df6f21beba513b1c83994e205be0c61388147880`
+
+Fix two 6 mm diameter probes at X = ±15 mm, Y = 0. Section the insulators
+at Z = −1 mm and copper lugs at Z = 1 mm. The right lug is intentionally
+offset 0.35 mm toward the left. For each inscribed 128-sided bore, the
+expected margin in mm is (radius − offset) cos(π/128) − 3.
+
+| Section | Source margin (mm) | WEB margin (mm) |
+| --- | ---: | ---: |
+| Both insulators | +0.498946 | +0.498945 |
+| Left lug | +0.249021 | +0.249021 |
+| Right lug | −0.100873 | −0.100874 |
+
+Run `python -m scripts.web_terminal_access` and pass the returned ZIP
+bytes to `margins`. A separate check sorted OBJ bore vertices by angle
+and measured perpendicular distances to the polygon edges. Both methods
+preserved the intended interference and clearance signs. Stop on an
+unresolved contour or sign reversal. No issue filed. The probes represent
+static geometry only.
