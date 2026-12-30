@@ -4796,6 +4796,32 @@ A literal string comparison incorrectly marked geometry paths starting
 with `./geometries/` as absent. These checks isolate package integrity
 from the open material reports. They do not establish visual parity.
 
+### Reusing an extracted mesh layer
+
+Across the eleven packages, all 171 geometry layers declare
+`defaultPrim = "Root"` but define only `/Geometry` at the top level.
+Each package targets `</Geometry>` explicitly. This distinction matters
+when an assembly pipeline extracts individual parts for reuse.
+
+The thermal fins package (SHA-256
+`006fd87b644e9e9d9033799cbc7979b2c2d3609005020e076031f70c319bbc38`)
+passed `usdchecker`. Extract `geometries/Geometry_15.usda` as `mesh.usda`.
+Running the same checker on that file alone returned
+`StageMetadataChecker.MissingDefaultPrim`. Save the following beside it
+as `ref.usda` and inspect `usdcat --flatten ref.usda` for a mesh definition.
+
+```usda
+#usda 1.0
+def Xform "Test" (prepend references = @./mesh.usda@) {}
+```
+
+The command exited successfully with a warning and no mesh. Targeting
+`@./mesh.usda@</Geometry>` restored the mesh. Independently, changing
+only the extracted layer's default prim to `Geometry` restored the mesh
+with the original reference and cleared the validation error. Keep the
+explicit path when reusing parts. No failure of the packaged scene was
+observed in this check. No issue filed.
+
 ## Fuse bank material bindings
 
 On 30 December 2026 KST, WEB Converter → Greneta → OBJ → Run Free

@@ -25864,3 +25864,10 @@ No upload or report was needed.
 The [archived conveyor](web-report-index.md#gauge-travel-above-the-conveyor)
 showed about 0.263 mm less travel for a flat gauge than a centre ray
 predicted. The source and WEB OBJ agreed. No new service run or issue.
+
+## 2026-12-30 KST — Reuse of extracted USD geometry
+
+The [offline reference test](web-report-index.md#reusing-an-extracted-mesh-layer)
+found that an implicit reference to an extracted thermal fin layer
+omitted the mesh. The explicit path used in the package worked. No
+new conversion or report.
