@@ -25898,3 +25898,9 @@ The [projected triangle comparison](web-report-index.md#web-388-surface-orientat
 found a 5.187158° local difference between geometric normals. Only
 0.1038% of the shared footprint exceeded 3°. This offline analysis
 uses the existing delivery. No new service run or issue.
+
+## 2026-12-31 KST — Desktop surface perimeter
+
+The [archived edge comparison](app-field-study.md#continuous-perimeter-error)
+found a maximum vertical difference of 32.129 µm at matched positions
+on the perimeter. No additional Desktop run or issue submission.

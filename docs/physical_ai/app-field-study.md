@@ -116,6 +116,22 @@ a discrete grid. They do not bound continuous surface error or predict
 finite probe contact. The rendering preset has no established 100 µm
 requirement. No additional issue was submitted.
 
+#### Continuous perimeter error
+
+Each side of the unit square has 384 boundary segments in each mesh.
+At fixed X or Y, sort the boundary vertices by the other coordinate.
+The union of the two sets of breakpoints contains 766 positions per
+side. Between successive positions both heights are linear, so the
+maximum absolute height difference occurs at a breakpoint.
+
+The maxima at X = 0 and X = 1 m were 24.266 and 24.270 µm. Both Y
+edges reached 32.129 µm at X = 460.966 mm. Direct interpolation
+between reference columns 177 and 178 at that decoded vertex confirmed
+a signed difference of −32.129 µm on each edge. Pairing vertices by
+index gives only 30.072 µm on those edges because corresponding X
+coordinates differ by up to 30.518 µm. For a mating edge, compare
+heights at the same position. This bound covers the perimeter only.
+
 ### Next Desktop comparison
 
 Use the [high-detail workcell](complex-workcell-002.glb) with the
