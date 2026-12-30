@@ -4811,3 +4811,25 @@ Moving the opposite ring along −X reproduced each relative stroke
 within 0.000001 mm. Independent surface distances at the accumulated
 offsets were at most 0.000001 mm. This measures rigid travel with fixed
 orientations and excludes tension and compliance.
+
+## Through-bores in a closed robot flange
+
+30 December 2026 KST. WEB Post process → Analyze → Meshy AI → Check
+Free with wall thickness off. The [Daedalus flange](robot-flange-insertion-001.zip)
+input.glb has SHA-256 `7019f64939b3fec929b214e792a019e1dc5b59d185a810e60947111ff7bb486a`.
+Evaluation 1798626760081 returned watertight true, zero holes, zero
+non-manifold edges, one warning and no errors.
+
+The central bore and six bolt passages form seven handles. Every edge
+has two incident triangles. The single shell has Euler characteristic
+2,016 − 6,084 + 4,056 = −12, giving genus seven. A section normal to
+X at mid-thickness returned eight closed contours including the outer
+rim. The zero hole count is consistent with counting open boundaries.
+The volume field, 0.0001425691590663027, agrees with the local signed
+volume in cubic metres within 10⁻¹⁸.
+
+The warning listed 924 degenerate faces. Both Heron's formula and
+cross products gave 924 areas below 1 mm² and none equal to zero.
+The minimum was 0.243662 mm². This supports the existing
+[area classification inquiry](#web-print-area-classification).
+No repair or duplicate report was submitted.

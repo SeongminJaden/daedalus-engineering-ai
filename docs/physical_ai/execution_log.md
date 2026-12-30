@@ -25739,3 +25739,9 @@ Independent shell sums and box dimensions agreed. Job 386 was not rerun.
 The [WEB STL delivery](web-report-index.md#gpu-instanced-guard-panels)
 retained nine GPU instances and nine ordinary placements as static
 geometry. All sixteen inter-bar openings measured 40 mm.
+
+## 2026-12-30 KST — Robot flange print analysis
+
+[WEB Analyze](web-report-index.md#through-bores-in-a-closed-robot-flange)
+returned zero holes for a closed flange with seven through-bores.
+The small-face count matched the open area classification inquiry.
