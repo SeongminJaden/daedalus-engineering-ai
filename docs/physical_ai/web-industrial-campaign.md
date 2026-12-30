@@ -363,7 +363,7 @@ the effect independently before reporting. No robot motion is inferred.
 
 ## Wafer transfer under local bow
 
-Prepared locally on December 30 for one free Greneta OBJ conversion.
+The [December 30 OBJ delivery](web-report-index.md#wafer-stack-001) preserved all 96 gap signs.
 Run `python -m scripts.web_wafer_stack` and
 `python -m pytest -q tests/test_web_wafer_stack.py`.
 The synthetic wafer-stack-001.glb contains 25 instances of two meshes,

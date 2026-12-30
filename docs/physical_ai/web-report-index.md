@@ -4043,3 +4043,18 @@ with zero classification disagreements. The four red samples were
 51, 243, 243, 51 in each crop. At 15,392 pixels the RGB triplets differed
 by one count in at least one channel. No channel differed by more than one.
 The inward arrows survived this view. No issue was filed.
+
+## wafer-stack-001
+
+On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to OBJ)
+returned a 6,056,431-byte ZIP for the [synthetic wafer stack](web-industrial-campaign.md#wafer-transfer-under-local-bow).
+SHA-256 `f5dd80c904f369efe57827940fd26a4563086aeeaceb215fa5f23222284eabeb`.
+The OBJ had 25 object records and 614,400 face records. Trimesh loaded
+614,400 triangles with processing disabled.
+
+At blade height Y = 115 mm, the OBJ upper margin measured −0.037414 mm
+near the axis and +0.165128 mm near the rim. An independent section at
+Z = 0.6 mm confirmed the source margins by edge interpolation. All 96
+signs matched between source and delivery. Maximum absolute drift was
+0.000001844 mm. The sole negative margin was present in the input.
+No manual issue was filed.

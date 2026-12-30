@@ -25485,3 +25485,8 @@ Close this route pending a relevant change.
 The [wafer stack](web-industrial-campaign.md#wafer-transfer-under-local-bow)
 has a positive rim gap and local interference near the center in one
 slot. The offset and missing-disk controls passed locally. No WEB run.
+
+## 2026-12-30 KST — WEB wafer transfer
+
+One [OBJ conversion](web-report-index.md#wafer-stack-001) preserved the
+local interference and all 95 positive margins. No further run planned.
