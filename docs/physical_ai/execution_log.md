@@ -25811,3 +25811,9 @@ This offline comparison required no new conversion or report.
 resolved all material and diffuse image references. The two workcells
 swap marker material names. Keep library scope when combining scenes.
 No new conversion or issue submission.
+
+## 2026-12-30 KST — Decoded texture coordinates
+
+[Four archived WEB deliveries](web-report-index.md#uv-rank-on-decoded-web-triangles)
+contained 278 nonzero-area triangles mapping to UV points or lines.
+Both marker triangles in WEB 400 retained full UV rank. No issue filed.

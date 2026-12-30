@@ -5025,3 +5025,29 @@ The other ZIP stems were dial-001, fuse-bank-001, inspection-pcb,
 jaw-pose-001, label-roll-texture-motion, pallet-access-001,
 process-elbow-001, right-hinge, terminal-access-001, threaded-workcell,
 wafer-stack-001 and worn-plate.
+
+## UV rank on decoded WEB triangles
+
+A local screen of archived Draco streams separated loss of texture
+area from loss of geometric area. The counts below exclude triangles
+with a zero 3D cross product. Both excluded faces were in WEB 400.
+
+| Archive | Decoded triangles before exclusion | UV point | UV line |
+| --- | ---: | ---: | ---: |
+| [348](inspection-stage-web-348.json) | 234 | 14 | 0 |
+| [400](workcell-web-400.json) | 50,656 | 68 | 182 |
+| [617](cable-web-617.json) | 1,716 | 0 | 1 |
+| [619](cable-web-619.json) | 4,380 | 0 | 13 |
+
+Decode each primitive with DracoPy and select TEXCOORD_0 by its
+extension attribute ID. Gather the three UV pairs by decoded face
+indices and promote them to float64. Subtract the first pair from
+each of the other two. For zero determinant, identical pairs indicate
+a point and all other cases indicate a line. NumPy matrix_rank on
+the two difference vectors independently reproduced the totals.
+
+Both WEB 400 tag17 faces retained rank two. A point or line can
+represent a uniform colour patch. It cannot support inversion of the
+local two-dimensional UV map. A downstream tangent calculation should
+check this determinant before division. The counts alone establish
+neither a visible defect nor a change from the original mapping.
