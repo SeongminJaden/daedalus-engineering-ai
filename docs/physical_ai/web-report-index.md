@@ -18,6 +18,9 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Conveyor gate preview](#conveyor-gate-alignment-during-width-edits) | Doubling width separated the joint-driven and baked gate edges by about 55 px. Undo restored alignment. | Keep both edges aligned in Top view through the 50 to 100 mm edit, Undo and Redo. |
+| [Dial OBJ](#dial-texture-rotation) | The transformed dial disagreed with the reference at 3,072 of 65,536 texel centres. The baked dial matched throughout. | Recover the upper-left needle on both faces and compare sampled colours against the reference. |
+| [615 GLB schema](#empty-materials-array-in-web-615) | The archived download failed validation at the empty materials array. | Validate a fresh export after an exporter change. Check that the unassigned primitive still renders without an explicit material. |
 | [Heat sink fins](#thermal-fins-001) | Vertex colors omit the material multiplier | Recover two positive fins in each bank before lighting and in Storm. |
 | [Plate normals](#worn-plate-usdz-shading) | False shading bands on a planar face | Compare top normals with +Y and both lighting directions with the flat reference. Keep the unlit image fixed. |
 | [Bushing occlusion](workcell-packed-material.md#web-usdz-occlusion) | Partial strength subtracts 0.20 | Recover 0.890196 at red byte 220 without changing roughness or metalness. Accept equivalent baked values. |
