@@ -5072,3 +5072,33 @@ warnings for both files.
 This is a packing opportunity on one small asset. Sharing image bytes
 does not restore the material factors in the original report. No new
 service run or issue submission was made.
+
+## STL boundary edges and PCB welding
+
+Seven archived binary STL deliveries contained 83,204 facets. Reading
+the 50-byte records from byte 84, every facet had positive area and its
+stored normal agreed with the vertex cross product to within 0.004°.
+After merging identical XYZ triples, no edge had more than two incident
+faces. A separate component check found closed shells for the cable,
+diverter, guard rack, chain and mirrored jaws. Each open jaw tab had
+five boundary edges by design.
+
+The [inspection PCB](web-industrial-campaign.md#pcb-reproduction) had
+137 closed components and one open sheet. Its four boundary edges
+outline the 80 × 50 mm artwork plane at Z = 0.006 mm, as specified by
+the [generator](../../scripts/web_pcb_cell.py). A local import control
+tested the risk of merging that plane into the substrate.
+
+| Weld radius | Vertex pairs merged | Boundary edges | Edges with more than two faces |
+| --- | ---: | ---: | ---: |
+| Exact | 0 | 4 | 0 |
+| 5 µm | 0 | 4 | 0 |
+| 7 µm | 4 | 0 | 5 |
+
+Run cKDTree.query_pairs on unique STL positions in millimetres with
+radii 0.005 and 0.007. Remap each disjoint pair to one index and count
+sorted edge pairs before removing duplicate triangles. At 7 µm the four
+perimeter edges each had three incident faces and the shared diagonal
+had four. Two triangles duplicated existing faces. A zero boundary count
+alone would miss this failure. Keep artwork separate during welding.
+The extra incidences arose only in the local control.

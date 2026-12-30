@@ -25823,3 +25823,10 @@ Both marker triangles in WEB 400 retained full UV rank. No issue filed.
 A [local repack of WEB 396](web-report-index.md#web-396-repeated-jpeg-payloads)
 saved 1,848 bytes while preserving every referenced buffer view payload.
 The original archive was unchanged.
+
+## 2026-12-30 KST — PCB import tolerance
+
+[Seven archived STL files](web-report-index.md#stl-boundary-edges-and-pcb-welding)
+passed normal and edge incidence checks. A local 7 µm weld merged the
+PCB artwork into the substrate and produced five nonmanifold edges.
+No new service job or report.
