@@ -25619,3 +25619,9 @@ changes. No optimizer rerun or Desktop session.
 The [archived pallet render](web-industrial-campaign.md#pallet-film-in-scenekit)
 retained 26 transitions through the film. Matching the label width to
 512 pixels was necessary for the fixed-column decoder. No new service run.
+
+## 2026-12-30 KST — Desktop workcell preparation
+
+The [unnamed cable check](web-report-index.md#unnamed-cable-sections)
+now measures seven gaps alongside the 36 bore measurements. Verified
+against the source and archived WEB OBJ. No Desktop run.

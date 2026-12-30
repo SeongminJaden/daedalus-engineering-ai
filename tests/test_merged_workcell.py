@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import trimesh
 
-from scripts.check_merged_workcell import check, section, SOURCE_NAME
+from scripts.check_merged_workcell import cable_gaps, check, section, SOURCE_NAME
 from scripts.check_complex_workcell_bore_resolution import ROOT, PINS
 
 
@@ -10,6 +10,7 @@ def test_merged_source_against_registered_ranges():
     report = check(ROOT / SOURCE_NAME)
     assert report['sha256'] == PINS[SOURCE_NAME]
     assert len(set(report['source_axes'])) == 36
+    assert report['midpoint_z_gaps_mm'] == pytest.approx([3.] * 7, abs=.0001)
     values = report['nominal_clearance_um']
     assert len(values) == 36
     assert min(values) == pytest.approx(19.77158, abs=.0001)
@@ -24,3 +25,13 @@ def test_merged_interference_and_absent_axis():
     interference, absent = section(blank, np.array([[0., 0.], [.1, 0.]]))
     assert interference == pytest.approx((9.95*np.cos(np.pi/128)-9.98)*1000)
     assert absent is None
+
+
+def test_cable_gaps_reject_missing_and_clipped_contours():
+    boxes = [trimesh.creation.box([.02, .006, .006]).apply_translation(
+        [.575, .767, .040 + .009*i]) for i in range(8)]
+    assert cable_gaps(trimesh.util.concatenate(boxes[:-1])) is None
+    boxes[-1].apply_translation([0, 0, -.001])
+    assert cable_gaps(trimesh.util.concatenate(boxes)) == pytest.approx([3.] * 6 + [2.])
+    boxes[-1].apply_translation([0, .007, 0])
+    assert cable_gaps(trimesh.util.concatenate(boxes)) is None

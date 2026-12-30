@@ -4313,3 +4313,17 @@ different operation and returned an optimized GLB. No issue filed.
 The [SceneKit comparison](web-industrial-campaign.md#pallet-film-in-scenekit)
 recovered all 41 stripe samples through the archived WEB OBJ film.
 A local opaque override removed all transitions. No new report.
+
+## Unnamed cable sections
+
+The [merged workcell check](../../scripts/check_merged_workcell.py)
+also reports seven projected Z gaps at X = 575 mm. In the registered
+frame it requires eight closed contours inside Y = 758–776 mm and
+Z = 31–112 mm. Point intersections carry no span. Missing or clipped
+contours return null. Sort the intervals along Z before subtracting
+each upper edge from the next lower edge.
+
+The high-detail GLB and archived WEB OBJ both gave 3.000 mm for each
+gap. Direct intersection by OBJ object name independently gave the
+same result. A local 1 mm shift reduced the last gap to 2 mm.
+This single section cannot establish separation along the entire cable.

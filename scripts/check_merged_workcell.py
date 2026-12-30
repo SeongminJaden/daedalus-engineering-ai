@@ -1,4 +1,4 @@
-"""Measure one Y-up section without relying on exported part names."""
+"""Measure registered bore and cable sections without relying on exported part names."""
 import argparse
 import io
 import json
@@ -22,6 +22,28 @@ def section(mesh, centers):
     return result
 
 
+def cable_gaps(mesh):
+    """Projected Z gaps at X = 575 mm, or None for ambiguous contours."""
+    cut = mesh.section(plane_origin=[.575, 0, 0], plane_normal=[1, 0, 0])
+    if cut is None:
+        return None
+    intervals = []
+    for entity in cut.entities:
+        yz = cut.vertices[entity.points, 1:] * 1000
+        lo, hi = yz.min(axis=0), yz.max(axis=0)
+        if np.array_equal(lo, hi):  # A point at a section vertex contributes no span.
+            continue
+        if (hi < [758, 31]).any() or (lo > [776, 112]).any():
+            continue
+        if not entity.closed or (lo <= [758, 31]).any() or (hi >= [776, 112]).any():
+            return None
+        intervals.append((lo[1], hi[1]))
+    if len(intervals) != 8:
+        return None
+    spans = np.array(sorted(intervals))
+    return (spans[1:, 0] - spans[:-1, 1]).tolist()
+
+
 def check(path):
     raw = REFERENCE.read_bytes()
     if digest(raw) != REFERENCE_SHA:
@@ -39,7 +61,8 @@ def check(path):
     mesh = scene.to_mesh()
     return dict(sha256=digest(blob), source_axes=[r['name'] for r in ref['bushings']],
                 nominal_clearance_um=section(mesh, centers.round(3)),
-                bounds_clearance_um=section(mesh, centers))
+                bounds_clearance_um=section(mesh, centers),
+                midpoint_z_gaps_mm=cable_gaps(mesh))
 
 
 if __name__ == '__main__':
