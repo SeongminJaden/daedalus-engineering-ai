@@ -4270,3 +4270,11 @@ of radial margin, versus +25.872 µm in the reference. Direct triangle
 edge clipping and Trimesh plane sections agreed within 0.001 µm.
 The sign reversal observed in optimizer jobs 617 and 619 did not
 occur in this conversion. No issue filed.
+
+## Draft 1017 pricing follow-up, 30 December 2026
+
+Jobs → Continue in Optimizer restored the animated GLB preflight.
+The displayed 0:03 estimate applies to the reduction step on 499,146
+triangles. It excludes UV unwrapping, baking and saving. The screen
+still gave no numeric credit estimate before Run Optimization. The
+existing pricing inquiry remains New. Leave the draft unstarted.

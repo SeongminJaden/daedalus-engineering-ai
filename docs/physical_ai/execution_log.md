@@ -25599,3 +25599,10 @@ The [free STL conversion](web-report-index.md#cable-terminal-stl-control)
 preserved both terminal margins after axis and scale registration.
 Archived the binary result and verified the two end slabs independently.
 No optimizer rerun or Desktop session.
+
+## 2026-12-30 KST — Preflight timing and collider inputs
+
+[Draft 1017](web-report-index.md#draft-1017-pricing-follow-up-30-december-2026)
+now shows a reduction time without a price. No run started.
+The archived [Desktop conveyor](app-field-study.md#conveyor) preserves
+seven openings in the collision input meshes. Runtime hulls remain unmeasured.

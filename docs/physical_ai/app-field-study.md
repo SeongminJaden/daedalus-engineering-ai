@@ -42,6 +42,14 @@ widens one end opening to 60 mm while leaving the middle section intact.
 
 Output SHA-256: `301a6292df4dba208f18c4c4f30f183250170c1ae04c83253f105baaa24208dc`.
 
+The USDZ variants `physics` and `rigid_groups` each apply
+`PhysicsCollisionAPI` to eight roller meshes and request
+`convexDecomposition`. With one metre per stage unit, subtracting each
+mesh's largest X from the next mesh's smallest X gives seven gaps of
+9.99999–10.00005 mm after restoring the authored point values to float32.
+These are bounds on the input meshes. Testing passage of a 10 mm gauge
+requires the generated collision hulls and runtime contact offsets.
+
 ### Textured surface
 
 The 63-second Real-time Render run reduced a synthetic grid from 294,912
