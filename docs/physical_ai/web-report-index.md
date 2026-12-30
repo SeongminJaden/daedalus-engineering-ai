@@ -602,6 +602,28 @@ After resetting the converter, selecting the smaller existing `workcell-reuse-00
 
 The separate 3D Editor showed its file-open interface. Selecting the synthetic high-detail workcell left the viewport at Loading. The browser log recorded “Error creating WebGL context.” The local GLB was 3,344,668 bytes, SHA-256 `e6d08990e13db08b46be728a7e1a78532b8223049aeb573d0eb4898b8b3ff032`. The file was closed without saving. No new job or credit change was observed. The same context error occurred in the converter check; no distinct root cause or service-side defect is established. Retest only if a WebGL-capable environment or relevant service change becomes available.
 
+### 3D Editor recovery on 30 December
+
+After Chrome WebGL recovery, 3D Editor → Open file loaded the same
+[workcell](complex-workcell-002.glb). The editor listed 147 distinct
+component names and 249,796 vertices. Summing the 147 individual
+vertex counts independently reproduced the displayed total.
+
+| Group | Components | Vertices per component |
+| --- | ---: | ---: |
+| Bushings | 36 | 6,144 |
+| Cables | 8 | 3,096 |
+| Pins and rollers | 48 + 24 | 50 |
+| Plate, terminals, rims, bins, rails, legs and bench | 30 | 8 |
+| tag17 | 1 | 4 |
+
+Grouping source mesh nodes by name prefix and POSITION accessor count
+gave the same inventory. The Download dialog offered GLB, OBJ, STL and
+USDZ without an explicit price. It was cancelled and the unedited file
+closed without saving. This confirms recovery of import and component
+enumeration. Export fidelity and recovery from a lost context remain
+untested.
+
 ## Access check — 25 December 2026
 
 The existing issue-report tab displayed the GRENETA Sign In form. Current issue statuses, replies and the job list could not be verified. No login was attempted and no report or optimizer job was submitted. Resume the controlled retest only after an authenticated session, a relevant fix and a verified quote and balance.

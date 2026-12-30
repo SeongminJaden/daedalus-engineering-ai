@@ -25751,3 +25751,9 @@ The small-face count matched the open area classification inquiry.
 [WEB 615](web-report-index.md#empty-materials-array-in-web-615) failed
 a material-array schema check. Omitting the unused member removed the
 error without changing the binary payload. One new report was received.
+
+## 2026-12-30 KST — High-detail 3D Editor recovery
+
+The [editor import](web-report-index.md#3d-editor-recovery-on-30-december)
+completed after the earlier WebGL failure. All 147 component entries
+accounted for 249,796 vertices. No export or save was requested.
