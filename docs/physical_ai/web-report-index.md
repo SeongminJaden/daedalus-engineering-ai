@@ -1,8 +1,7 @@
 # WEB issue evidence index
 
-The [threaded workcell control](web-threaded-fixture.md) is a local candidate
-with a single phase-shift failure control. No WEB submission or service result
-is recorded for it.
+The [threaded workcell OBJ](web-threaded-fixture.md#web-obj-delivery)
+retained positive sampled gaps at four stations. The phase control remains local.
 
 The [hex-head pose audit](web-fastener-pose-v1.json) is a local camera geometry
 control. A 60° rotation preserves the sampled head silhouette. It does not

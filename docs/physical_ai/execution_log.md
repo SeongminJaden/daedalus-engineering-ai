@@ -25668,3 +25668,9 @@ The [mixed workcell audit](web-report-index.md#print-volume-on-mixed-geometry)
 reproduced the displayed volume as a signed sum. A local translation
 changed only the open marker contribution. Retain this evidence for
 follow-up on the same Analyze response. No new run or report.
+
+## 2026-12-30 KST — Threaded station WEB conversion
+
+The [699,982-triangle assembly](web-threaded-fixture.md#web-obj-delivery)
+retained all 768 sampled clearance signs through the free OBJ route.
+Direct triangle intersections confirmed the section results. No Desktop run.

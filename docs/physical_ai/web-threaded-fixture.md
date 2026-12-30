@@ -13,7 +13,7 @@ control reaches −0.448105 mm at the first pair, with 57 negative samples acros
 its three sections. The other pairs retain positive sampled gaps. The generator
 also checks the original scene's geometry and texture after export. Neither
 candidate matches the 23 indexed historical input hashes or the six available
-archived scene fingerprints. The live job list was not verified.
+archived scene fingerprints. The offline audit excludes live history.
 
 Generate new files in a directory that does not exist. The audit and generator
 do not submit files or authorize spending.
@@ -23,8 +23,24 @@ do not submit files or authorize spending.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_threaded_fixture
 ```
 
-The nominal file is a proposed single WEB test after live duplicate, quote and
-balance checks. The phase file is a local failure control, not a second upload.
+## WEB OBJ delivery
+
+30 December 2026, 16:32 KST. After checking the job list, select only
+the nominal GLB in WEB Converter, choose OBJ and run the free Greneta
+conversion. The preview showed 162 meshes and 699,982 triangles. The
+phase control remained local.
+
+- GLB, 5,262,108 bytes, SHA-256 `67ab9c59b432c1365fbc2ed7e5ac5c4ab772fffe3fff0a92603e2e60988051fa`
+- ZIP, 7,235,448 bytes, SHA-256 `eb3c2a66aa5aa0b78d61cc736df2424dd9354949b814feef3b1735fa13986104`
+
+Run `python -m scripts.check_web_threaded_obj threaded-workcell.glb threaded-workcell.zip`
+to [replay the comparison](../../scripts/check_web_threaded_obj.py).
+All 768 radial gaps remained positive. The sampled minimum changed from
+0.119891 to 0.119868 mm. The largest absolute paired difference was
+0.08923 µm or less. Direct ray intersections with the OBJ triangles
+at Y = 751.8, 754.5 and 757.2 mm reproduced the section measurements
+within 10⁻⁹ mm. No issue filed.
+
 Radial samples do not establish continuous collision, assembly motion, actual
 thread engagement or a service defect.
 
