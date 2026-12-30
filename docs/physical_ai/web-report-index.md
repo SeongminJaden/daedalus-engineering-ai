@@ -4092,6 +4092,27 @@ cleared the sampled plate thickness in both poses. The test excludes the
 support below the plate and does not measure camera accuracy under lighting.
 No manual issue was filed.
 
+### Gauge travel above the conveyor
+
+A separate offline check includes the supporting rollers. At both
+coupon poses a centre ray overestimates the travel available to a
+flat-ended 9.8 mm diameter pin. Measure downward from nominal Y = 803 mm.
+
+| Contact depth | Source GLB (mm) | WEB OBJ (mm) |
+| --- | ---: | ---: |
+| Centre ray, forward | 3.263306 | 3.263310 |
+| Centre ray, reverse | 3.263309 | 3.263310 |
+| Pin face, either pose | 2.999988 | 3.000000 |
+
+Intersect a vertical ray at each bore centre with the triangles by
+barycentric interpolation in XZ. Repeat at X = 300 and 800 mm respectively,
+keeping Z fixed. The roller crowns lie 2 mm from their respective axes,
+inside the 4.9 mm radius. Each crown edge spans the bore's Z coordinate
+and attains the maximum support height. A stroke of 2.9 mm clears the
+rollers. At 3.1 mm both centre rays still clear while both pin faces
+intersect the rollers. The radial fit through the plate alone therefore
+cannot establish through-travel. The same constraint exists in the source.
+
 ## dock-marker-001
 
 On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to USDZ)

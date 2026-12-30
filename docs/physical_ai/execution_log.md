@@ -25858,3 +25858,9 @@ would double the estimate. No new Desktop run or report.
 [Three archived WEB exports](web-report-index.md#shared-workcell-geometry-across-three-web-exports)
 retained all 147 shared objects after accounting for OBJ index offsets.
 No upload or report was needed.
+
+## 2026-12-30 KST — Coupon gauge travel
+
+The [archived conveyor](web-report-index.md#gauge-travel-above-the-conveyor)
+showed about 0.263 mm less travel for a flat gauge than a centre ray
+predicted. The source and WEB OBJ agreed. No new service run or issue.
