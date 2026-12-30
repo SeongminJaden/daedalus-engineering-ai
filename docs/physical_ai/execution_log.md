@@ -25613,3 +25613,9 @@ The [STL conversion](web-report-index.md#interlocked-chain-stl)
 retained all 11 linked neighbours. The minimum clearance remained
 above 0.3997 mm. Face correspondence independently bounded the gap
 changes. No optimizer rerun or Desktop session.
+
+## 2026-12-30 KST — Warehouse film visibility
+
+The [archived pallet render](web-industrial-campaign.md#pallet-film-in-scenekit)
+retained 26 transitions through the film. Matching the label width to
+512 pixels was necessary for the fixed-column decoder. No new service run.

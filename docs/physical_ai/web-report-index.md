@@ -4307,3 +4307,9 @@ triples. The sum of the two largest vertex displacements per adjacent
 pair, one maximum per ring, bounded any gap change by 0.03055 µm.
 This static conversion preserved the chain topology. Job 613 used a
 different operation and returned an optimized GLB. No issue filed.
+
+## Pallet film render
+
+The [SceneKit comparison](web-industrial-campaign.md#pallet-film-in-scenekit)
+recovered all 41 stripe samples through the archived WEB OBJ film.
+A local opaque override removed all transitions. No new report.

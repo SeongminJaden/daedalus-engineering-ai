@@ -207,6 +207,29 @@ at 0.5 on row 80 preserved 26 transitions and all 41 source bits at
 columns 56 + 10j for j = 0 through 40. Setting d to 1 locally removed
 all transitions. Lighting, blur and camera detection remain untested.
 
+### Pallet film in SceneKit
+
+On macOS 27.3, load the archived OBJ with SCNScene, set every material
+to constant lighting and render the centre label from (0, 0.517, 1.3923)
+metres along −Z. Use SCNRenderer with Metal, no antialiasing, a 512 × 192
+target and orthographicScale 0.03. Confirm the scale by checking that
+the first dark stripe starts at column 51 and ends at 60 inclusive.
+
+Read the red byte from the rendered PNG at row 80. Classify values below
+128 as dark at columns 56 + 10j for j = 0 through 40. For the two controls,
+change only the film's MTL dissolve value in separate copies.
+
+| Film d | Red range across row | Transitions | Incorrect bits |
+| --- | --- | ---: | ---: |
+| 0 | 40–255 | 26 | 0 |
+| 0.1412 (as delivered) | 94–250 | 26 | 0 |
+| 1 | 214–214 | 0 | 22 |
+
+SceneKit put the dissolve value in the material's transparent contents
+while the transparency multiplier stayed at 1. The film reduced contrast
+without changing the sampled code in this view. The opaque control lost
+the entire pattern. This is a local reader check under constant lighting.
+
 ### Pallet label sampling distance
 
 An ideal frontal pinhole model with horizontal focal length 1,000 pixels
