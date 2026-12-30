@@ -25786,3 +25786,9 @@ the baked control in Studio and Dark WEB previews. No issue filed.
 
 The [WEB preview](web-report-index.md#station-lamps-001) showed green
 for both emissive UV selections under two lighting conditions. No issue filed.
+
+## 2026-12-30 KST — Wafer stack visibility
+
+The [WEB editor](web-report-index.md#wafer-stack-001) isolated a bowed
+wafer and one placement of a shared flat mesh independently. Both were
+restored before closing. No issue filed.

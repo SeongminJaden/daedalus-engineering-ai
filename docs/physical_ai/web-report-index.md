@@ -4120,6 +4120,14 @@ signs matched between source and delivery. Maximum absolute drift was
 0.000001844 mm. The sole negative margin was present in the input.
 No manual issue was filed.
 
+WEB 3D Editor listed 25 components and 307,250 vertices for the
+original GLB. In Front view, hiding the bowed wafer-12 removed the
+central profile. Restoring it and hiding wafer-13 removed the profile
+immediately above it while other flat wafers remained visible. This
+distinguishes a single placement from the mesh shared by 24 wafers.
+Both profiles returned on Show. Perspective obscured gaps toward the
+ends of the stack, so the preview cannot verify the blade margins.
+
 ## station-lamps-001
 
 On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to USDZ)
