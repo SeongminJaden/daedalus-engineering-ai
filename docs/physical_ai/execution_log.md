@@ -25655,3 +25655,9 @@ passed, including a missing-component control. No Desktop run.
 The [3DGS Editor](web-3dgs-editor.md#current-status) reached its import
 screen after WebGL recovery. This closes the pre-selection check only.
 No input was selected, no save was attempted and no duplicate report filed.
+
+## 2026-12-30 KST — Print analysis after WebGL recovery
+
+The [free Analyze retest](web-report-index.md#web-print-area-classification)
+returned four warnings. The displayed degenerate face count matches the
+number of source triangles below 1 mm². The exact criterion remains unknown.

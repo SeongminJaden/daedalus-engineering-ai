@@ -4415,3 +4415,34 @@ and measured perpendicular distances to the polygon edges. Both methods
 preserved the intended interference and clearance signs. Stop on an
 unresolved contour or sign reversal. No issue filed. The probes represent
 static geometry only.
+
+## WEB print area classification
+
+30 December 2026, 16:12 KST. After Chrome WebGL recovery, the December
+23 input reached Post process → Analyze → Meshy AI → Check Free.
+Wall thickness was unchecked. The inline result gave warning status,
+four warnings and zero errors. No new Jobs row was visible. The panel
+showed `evaluated at` 1798614757672.
+
+| Field | Value |
+| --- | ---: |
+| is_watertight | false |
+| holes | 1 |
+| non_manifold_edges | 4 |
+| degenerate_faces | 55,424 |
+
+Rebuild the [synthetic source](../../scripts/workcell_separation.py)
+and run `python -m scripts.check_web_print_area`. The [area audit](../../scripts/check_web_print_area.py)
+pins the submitted GLB and checks cross products against Heron's formula
+for all 167,370 triangles. The smallest area was 0.079364 mm². None
+had zero area. Exactly 55,424 were below 1 mm², with adjacent ordered
+values of 0.937008 and 1.011334 mm² bracketing the cutoff. Many thresholds
+could reproduce that count. The provider's rule and evaluation stage
+are unknown. Doubling the coordinates locally leaves 64 triangles below
+1 mm² and zero collapsed faces. This scale control was not submitted.
+
+The open two-triangle marker accounts for four boundary edges. A global
+weld across parts changes edge multiplicity, so these counts alone do
+not establish how the service groups parts. Displaying the area tolerance
+and measurement scale would help distinguish small features from collapsed
+triangles before repair.
