@@ -4610,3 +4610,24 @@ with the delivered UVs unchanged. Both faces then matched all 65,536
 samples. The original ZIP still produced the same comparison image
 byte for byte. The control demonstrates a possible correction and
 does not establish a service update.
+
+## Tray seams before Desktop compression
+
+The [high-detail WEB OBJ](#high-detail-workcell-obj) and local GLB
+reference each contain four trays with five closed shells per tray.
+Counting edges within each object gives two incident faces throughout.
+Combining the shells by exact position instead yields 24 edges with
+four incident faces across the trays. These contacts predate compression.
+
+For each tray index i from 0 through 3, select bin-i and its four
+rim-x and rim-z parts. Transform GLB vertices into world coordinates.
+Within each file, key each triangle edge by its two endpoint triples
+in lexicographic order. Count without rounding. Each tray has 78 edges
+of incidence two and six of incidence four. Four vertical corner seams
+measure 80 mm each and two floor seams measure 240 mm each to within
+0.00003 mm in both files. The total per tray is 800 mm within 0.001 mm.
+
+If a Desktop result merges the shells, compare the location and covered
+length of these seams before interpreting a nonmanifold edge count.
+Splitting a collinear edge changes the count without changing contact.
+The test excludes partial overlaps without matching endpoints.

@@ -72,7 +72,7 @@ The local source has 147 meshes and 499,146 triangles. Compare the
 the seven 3 mm cable gaps and the 160 × 160 marker. Retain the
 source and output separately. Stop at the first sign reversal,
 merged cable pair or missing marker and isolate the affected part.
-If the export merges parts, use the [unnamed section check](web-report-index.md#unnamed-workcell-sections) on a registered GLB. Keep unresolved sections separate from measured interference. This Desktop comparison is pending.
+If the export merges parts, use the [unnamed section check](web-report-index.md#unnamed-workcell-sections) on a registered GLB. Keep unresolved sections separate from measured interference. Check the [tray seam baseline](web-report-index.md#tray-seams-before-desktop-compression) before attributing four-face edges to compression. This Desktop comparison is pending.
 
 ## Official feature update reviewed 23 December 2026
 
