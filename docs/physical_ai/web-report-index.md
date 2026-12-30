@@ -4116,3 +4116,18 @@ texel. After scaling, each lane had 148,145 wet texels at 24/255 and
 160 and 390 of row 500. Independent GLB decoding with pygltflib and
 Pillow confirmed both counts. This checks shader inputs before lighting.
 No issue filed.
+
+## jaw-pose-001
+
+On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to OBJ)
+returned a 794-byte ZIP for the [static jaw pair](web-industrial-campaign.md#static-jaw-pose).
+SHA-256 `f8f2f64d74e0c854d2b290990f8fd7f99529253d0fd5bb6c56600eb05ea7bf94`.
+
+Independent GLB decoding with pygltflib confirmed the default weight
+of 1 and no node overrides. The weighted pair opened 11.999999 mm
+at that weight and 20 mm at zero. The baked reference opened 11.999998 mm.
+In the OBJ, the opposed faces lay at X = −35.999998 and −24 mm on the
+left and 24 and 35.999998 mm on the right. Direct vertex parsing and
+Trimesh both gave 11.999998 mm for each aperture. Both retained the
+interference with a virtual 16 mm block. This verifies the static pose
+only. No issue filed.

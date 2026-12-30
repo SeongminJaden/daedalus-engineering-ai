@@ -432,7 +432,8 @@ material parameters only. Tire friction and braking remain unmeasured.
 
 ## Static jaw pose
 
-Prepared locally on December 30. Run `python -m scripts.web_jaw_pose`
+The [December 30 OBJ result](web-report-index.md#jaw-pose-001) passed.
+Run `python -m scripts.web_jaw_pose`
 and `python -m pytest -q tests/test_web_jaw_pose.py`. The original
 synthetic jaw-pose-001.glb has 2,332 bytes and SHA-256
 `9368dd9f6e7e6ea7cf801783f819aa06de0d90a123442b0d0a93068b6ee8a1ba`.
@@ -444,7 +445,7 @@ There are no animation tracks or node overrides. A virtual 16 mm block
 has 4 mm total interference in both default poses. Ignoring the weight
 would predict 4 mm total clearance on the left.
 
-Use one free Greneta OBJ conversion. Compare world vertices in mm with
+For the archived Greneta OBJ, compare world vertices in mm with
 `scripts.web_jaw_pose.apertures`. Stop if either opening differs from
 12 mm by more than 0.01 mm. Check the reference and source in a second
 reader before interpreting any mismatch. The December 18 notice concerns

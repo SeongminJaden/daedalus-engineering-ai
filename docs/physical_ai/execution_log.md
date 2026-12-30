@@ -25526,3 +25526,8 @@ No further run planned.
 The [static gripper pair](web-industrial-campaign.md#static-jaw-pose)
 agreed at 12 mm after applying the mesh weight. Ignoring it opened
 the left pair to 20 mm locally. No service run yet.
+
+## 2026-12-30 KST — WEB static gripper pose
+
+The [OBJ export](web-report-index.md#jaw-pose-001) reproduced the
+weighted and baked openings within 0.00001 mm. No further run planned.
