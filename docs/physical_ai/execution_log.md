@@ -25688,3 +25688,10 @@ The [local rim calculation](web-report-index.md#wafer-rim-highlight)
 predicts loss of a 22.3 mm highlight despite agreement on all 96
 blade-clearance signs. Both diffuse colour interpretations gave the
 same detector outcome. No new conversion or issue submission.
+
+## 2026-12-30 KST — Gripper marker orientation
+
+The [WEB STL export](web-report-index.md#inherited-reflection-in-stl)
+preserved the inspection side of an open tab reflected by its parent.
+Both the binary records and Trimesh agreed with the baked reference.
+No manual report was filed.

@@ -4528,3 +4528,21 @@ removes the cue. For this simulated inspection, use geometric edges or
 restore the source material before calibrating a highlight detector.
 This comparison measures a material representation limit in a local
 model. No camera measurements or new service failures are claimed.
+
+## Inherited reflection in STL
+
+On 30 December 2026 at 17:02 KST, WEB Converter (Greneta, Run Free)
+flattened the [jaw tab GLB](#jaw-tab-001) to a 384-byte binary STL,
+SHA-256 `59c0d7ea895d21d680a6d2ae0a7c6527dd02c353bae1c36c195a3bdfce1b117f`.
+The earlier [closed jaw](#mirrored-gripper-stl) tested an instance
+reflection. Here only the parent of the left tab has negative scale.
+STL must bake that transform into the facets.
+
+Read six 50-byte records starting at byte 84. Group faces by the sign
+of centroid X. Translating the left outline by +60 mm along X aligned
+all five landmarks with the baked control. Half the sum of the three
+edge cross products per tab gave (0, −928, 0) mm² to within 10⁻⁹ mm²,
+consistent with the mapping (x, −z, y). All six stored normals agreed
+with the triangle orientation. Trimesh with processing disabled returned
+1,856 mm² total and six normals along −Y. Both surfaces are open by
+design. Signed volume would give no useful orientation check here.
