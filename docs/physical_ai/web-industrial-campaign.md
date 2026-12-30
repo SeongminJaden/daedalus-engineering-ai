@@ -123,7 +123,7 @@ infer detector performance from texture equality.
 | Workcell finish inspection | Twelve bushings with a shared 256 × 128 occlusion, roughness and metalness map | Compare each channel with the identity, swapped-channel and missing-occlusion controls | [USDZ occlusion review in progress](workcell-packed-material.md#web-usdz-occlusion), hold for review |
 | Automotive weld station | Painted sheet metal, spot welds, stamped seams, perforations | Check two bore centers and six pairs of weld slopes against flat paint | Geometry verified. [Vertical shading reversal in Storm reported](web-report-index.md#vertical-weld-response-in-storm) |
 | Battery inspection | Copper busbar, insulator and emissive display | Read four status lights at fixed panel coordinates | [WEB USDZ verified](web-report-index.md#battery-indicator-001), all four states preserved, terminal geometry deferred |
-| Outdoor mobile robot yard | Two freestanding warning flags | Compare front and rear visibility with a single-sided control | [USDZ sidedness review in progress](web-report-index.md#yard-flags-001), hold for review. [Wet ramp prepared](#wet-concrete-ramp) |
+| Outdoor mobile robot yard | Two freestanding warning flags | Compare front and rear visibility with a single-sided control | [USDZ sidedness review in progress](web-report-index.md#yard-flags-001), hold for review. [Wet ramp roughness verified](web-report-index.md#yard-ramp-001) |
 | Precision metrology | Cast housing, tool marks, dense fillets and narrow slots | Compare two bushing resolutions under pin tilt | [Archived USDZ verified across 612 poses](web-report-index.md#full-depth-metrology-on-the-packed-workcell). Cast housing deferred |
 
 For each scene vary one factor first. Test base color, normal, roughness,
@@ -409,7 +409,8 @@ in a local override before reporting. No actual machine state is encoded.
 
 ## Wet concrete ramp
 
-Prepared locally on December 30. Run `python -m scripts.web_yard_ramp`
+The [WEB USDZ result](web-report-index.md#yard-ramp-001) passed on December 30.
+Run `python -m scripts.web_yard_ramp`
 and `python -m pytest -q tests/test_web_yard_ramp.py`.
 The 546,720-byte synthetic yard-ramp-001.glb has SHA-256
 `361cdae370df13a630c8a03700e4529c119f1a9f45522cfbe3dede7467f3c84b`.
@@ -421,7 +422,7 @@ and 208 with a factor of 0.5. The other lane bakes 24 and 104 with
 a unit factor. All 524,288 effective roughness values match. Ignoring
 the multiplier doubles them in the first lane.
 
-For one verified free Greneta USDZ conversion, trace the roughness input
+For the archived Greneta USDZ conversion, trace the roughness input
 through the shader to the raw green channel. Compare row 500 at columns
 160 and 390 in source image coordinates. Allow baked or scaled values.
 Stop for an unresolved binding or an absolute difference above 1/255

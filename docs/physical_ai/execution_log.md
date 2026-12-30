@@ -25514,3 +25514,9 @@ a selected bore diameter. No new service job or duplicate report.
 The [wet ramp](web-industrial-campaign.md#wet-concrete-ramp) has matched
 roughness across two lanes with different multipliers. The local control
 detected an omitted factor at every texel. No service test yet.
+
+## 2026-12-30 KST — WEB ramp roughness
+
+The [USDZ export](web-report-index.md#yard-ramp-001) preserved the
+roughness multiplier and matched the baked lane at every texel.
+No further run planned.

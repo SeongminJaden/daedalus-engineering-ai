@@ -4100,3 +4100,19 @@ sign in both deliveries over the common radius interval
 (3.024129, 3.093329) mm. This comparison excludes jacket compliance,
 realignment and insertion dynamics. Keep it with the existing cable
 feedback unless the organizer requests separate evidence.
+
+## yard-ramp-001
+
+On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to USDZ)
+returned 721,386 bytes for the [wet ramp](web-industrial-campaign.md#wet-concrete-ramp).
+SHA-256 `67bb8dfd60548b27b7779ce4e5c544aae354df7ecd9a251d27d28f8caece95bb`.
+The archive passed usdchecker. Material_35 and Material_36 read raw
+green from Texture_38 and Texture_39 with scales 0.5 and 1 respectively.
+Both lanes retained the same st coordinates and shared sRGB Texture_40.
+
+The decoded base color and packed RGB images matched the GLB at every
+texel. After scaling, each lane had 148,145 wet texels at 24/255 and
+376,143 dry texels at 104/255. These values also matched at columns
+160 and 390 of row 500. Independent GLB decoding with pygltflib and
+Pillow confirmed both counts. This checks shader inputs before lighting.
+No issue filed.
