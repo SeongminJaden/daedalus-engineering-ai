@@ -451,3 +451,25 @@ For the archived Greneta OBJ, compare world vertices in mm with
 reader before interpreting any mismatch. The December 18 notice concerns
 GLB output. This test asks which static pose the OBJ converter exports.
 It does not require an editable target or an animation in OBJ.
+
+## Heat sink false colors
+
+Prepared locally on December 30. Run `python -m scripts.web_thermal_fins`
+and `python -m pytest -q tests/test_web_thermal_fins.py`.
+The synthetic thermal-fins-001.glb has 6,160 bytes and SHA-256
+`8343aa54860ff93d4db7f4f1ed7aea68a7382f9c1e4544cd59be5b6575074a40`.
+
+Two banks centered at X = ±50 mm each have eight 8 mm fins at 10 mm
+pitch. Each left fin uses normalized COLOR_0 multiplied by a linear RGB
+factor of (0.5, 1, 0.25). The right bank stores the product directly.
+From left to right within each bank, expected red values in units of
+1/255 are 32, 64, 80, 112, 120, 96, 72 and 48. Green stays at 100
+and blue at 20. Red exceeds green only at zero-based fins 3 and 4.
+Ignoring the multiplier on the left marks six fins instead of two.
+
+Use one free Greneta USDZ export. Trace Preview Surface diffuse color
+through any primvar reader. Compare effective linear colors before
+lighting, allowing a baked product. Stop if any channel differs by
+more than 1/255 or any classification changes. Confirm any discrepancy
+with a paired front view in Storm before reporting. The classes are
+synthetic annotations and carry no measured temperatures.

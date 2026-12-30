@@ -25531,3 +25531,9 @@ the left pair to 20 mm locally. No service run yet.
 
 The [OBJ export](web-report-index.md#jaw-pose-001) reproduced the
 weighted and baked openings within 0.00001 mm. No further run planned.
+
+## 2026-12-30 KST — Heat sink control
+
+Both [fin banks](web-industrial-campaign.md#heat-sink-false-colors)
+marked the same two fins. Omitting the multiplier locally added four
+false positives. No WEB run yet.
