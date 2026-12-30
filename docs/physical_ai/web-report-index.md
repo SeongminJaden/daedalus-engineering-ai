@@ -4792,3 +4792,22 @@ a watertight mesh with volume 540,000 mm³, equal to 18 solid bars.
 A 45 mm wide axis-aligned probe cannot pass through these gaps.
 Omitting an interior bar would create a 90 mm opening. The delivered
 STL retained all positions. No manual report was filed.
+
+## Chain travel after static conversion
+
+The [archived STL](#interlocked-chain-stl) permits 4.400061 mm of
+constrained take-up compared with 4.400027 mm for the local source.
+The largest change at any one interface is 0.01765 µm or less.
+The [4.319696 mm result](chain-web-613-takeup.json) belongs to the
+separate job 613 optimized GLB.
+
+Map the twelve STL shells into source metres as above. Compute each
+adjacent pair's [rest gap](../../scripts/measure_chain_clearance.py).
+Pass the ordered shells and these gaps to
+[take_up](../../scripts/measure_chain_pull.py). Anchor ring zero and
+translate each remaining group along +X by at most 0.5 mm until the
+first contact. The eleven strokes range from 0.399994 to 0.400024 mm.
+Moving the opposite ring along −X reproduced each relative stroke
+within 0.000001 mm. Independent surface distances at the accumulated
+offsets were at most 0.000001 mm. This measures rigid travel with fixed
+orientations and excludes tension and compliance.
