@@ -35,3 +35,14 @@ def test_cable_gaps_reject_missing_and_clipped_contours():
     assert cable_gaps(trimesh.util.concatenate(boxes)) == pytest.approx([3.] * 6 + [2.])
     boxes[-1].apply_translation([0, .007, 0])
     assert cable_gaps(trimesh.util.concatenate(boxes)) is None
+
+
+def test_long_obstruction_cannot_be_filtered_out_as_a_distant_wall():
+    ring = trimesh.creation.annulus(r_min=.01, r_max=.018, height=.03, sections=128)
+    ring.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2, [1, 0, 0]))
+    ring.apply_translation([0, .766, 0])
+    bar = trimesh.creation.box([.08, .003, .002]).apply_translation([0, .766, 0])
+    axis = np.array([[0., 0.]])
+    assert section(trimesh.util.concatenate([ring, bar]), axis) == [None]
+    bar.apply_translation([0, 0, .04])
+    assert section(trimesh.util.concatenate([ring, bar]), axis) == section(ring, axis)

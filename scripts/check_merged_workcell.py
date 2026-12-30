@@ -12,11 +12,25 @@ from scripts.compare_workcell_bore_returns import REFERENCE, REFERENCE_SHA, SOUR
 from scripts.measure_workcell_bores import radius_mm
 
 
+def _crosses_probe_window(points, center):
+    # radius_mm skips profiles extending outside its 32 mm local window.
+    # A long segment can still cross the pin with both endpoints outside.
+    delta = points - center
+    if np.max(np.abs(delta)) <= .032:
+        return False
+    lo = np.minimum(delta[:-1], delta[1:])
+    hi = np.maximum(delta[:-1], delta[1:])
+    return np.any(((lo <= .009980) & (hi >= -.009980)).all(axis=1))
+
+
 def section(mesh, centers):
     cut = mesh.section(plane_origin=[0, .766, 0], plane_normal=[0, 1, 0])
     loops = [] if cut is None else [cut.vertices[e.points][:, [0, 2]] for e in cut.entities]
     result = []
     for center in centers:
+        if any(_crosses_probe_window(points, center) for points in loops):
+            result.append(None)
+            continue
         radius = radius_mm(loops, center)
         result.append(None if radius is None else (radius - 9.980) * 1000)
     return result

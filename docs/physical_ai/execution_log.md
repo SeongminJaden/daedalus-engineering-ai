@@ -25871,3 +25871,16 @@ The [offline reference test](web-report-index.md#reusing-an-extracted-mesh-layer
 found that an implicit reference to an extracted thermal fin layer
 omitted the mesh. The explicit path used in the package worked. No
 new conversion or report.
+
+## 2026-12-31 KST — Long obstructions in a registered bore section
+
+An 80 mm bar across a synthetic bore exposed a false clearance of
+16.99 µm in the local [section checker](../../scripts/check_merged_workcell.py).
+The profile extended beyond the 32 mm search window. The checker now
+returns null when a skipped segment's bounding box overlaps the square
+around the pin. This conservative screen can flag a near miss. Moving
+the bar 40 mm away restored the reference result.
+
+The [archived WEB OBJ](web-report-index.md#unnamed-workcell-sections)
+retained all 36 positive nominal margins and seven 3 mm midpoint gaps.
+Those gaps establish local spacing only. No service defect or new run.
