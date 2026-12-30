@@ -89,6 +89,31 @@ between (u, v) and (x, 1 − y) for the unit square. Residuals were
 The source maximum was below 0.000062 texel. These measurements cover
 vertex registration only. They do not predict filtered image quality.
 
+#### What the Draco displacement measures
+
+For Desktop job `JOB-20261230-035545-002`, the Delivered GLB Shape
+check says “points moved at most 30.5 um”. The largest absolute
+coordinate change rounds to that value. The longest 3D displacement
+was **49.658 µm**. Even allowing for rounding to the nearest 0.1 µm,
+1,672 of 3,994 vertices moved more than 30.55 µm in three dimensions.
+
+Compare the uncompressed low-poly master with the delivery. Both
+contain 6,450 triangles. Reciprocal nearest neighbours yielded a
+bijection that preserved every unordered triangle. For each matched
+pair compute the absolute coordinate differences and the Euclidean
+distance. The maxima along X, Y and Z were 30.5176, 30.5176 and
+30.5183 µm respectively. The wording “maximum per-axis displacement”
+would distinguish the two measures. This observation leaves the
+separate source-surface p95 pass criterion unchanged.
+
+[Replay script](../../scripts/check_app_draco_motion.py) with DracoPy
+2.2.0 and Trimesh 5.2.2. Both files are identified by SHA-256 in the
+script. Run from the repository root with the archived files.
+
+```sh
+python -m scripts.check_app_draco_motion "$MASTER" "$DELIVERY"
+```
+
 #### Height error at the reference grid
 
 Compare the [384-cell, 2048-pixel reference](app-stress-inputs-001.json)

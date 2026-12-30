@@ -25910,3 +25910,9 @@ on the perimeter. No additional Desktop run or issue submission.
 The [high-detail OBJ replay](web-report-index.md#high-detail-workcell-obj)
 recovered all 147 source names with explicit object splitting. The
 local loader default misidentified the marker. No new WEB job or issue.
+
+## 2026-12-31 KST — Desktop Draco displacement units
+
+[Archive replay](app-field-study.md#what-the-draco-displacement-measures)
+separated the largest coordinate change from the 3D point displacement.
+The QA wording needs clarification. No new run or report submission.
