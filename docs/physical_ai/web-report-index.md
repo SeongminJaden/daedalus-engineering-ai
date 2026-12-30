@@ -4770,3 +4770,25 @@ check, `margins(blob, shift_mm)` measures distances to section segments.
 Both endpoints give contact. Moving 0.001 mm outside either endpoint
 produces 0.0009997 mm interference. This ideal rigid fit excludes
 tilt, housing collisions and electrical contact quality.
+
+## GPU-instanced guard panels
+
+30 December 2026 KST. WEB Converter → Greneta → STL → Run Free.
+The [synthetic fixture](../../scripts/web_guard_rack.py) compares nine
+bars placed with [EXT_mesh_gpu_instancing](https://github.com/KhronosGroup/glTF/tree/main/extensions/2.0/Vendor/EXT_mesh_gpu_instancing)
+against nine ordinary nodes sharing the same mesh. Each bar measures
+10 × 250 × 12 mm. Three.js 0.187.0 GLTFLoader and the [accessor test](../../tests/test_web_guard_rack.py)
+both recovered X centres from −200 to 200 mm at 50 mm pitch in both
+rows. The local glTF validator did not support the extension.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| guard-rack-001.glb | 2,088 | `9e7722e4c9aa3b6fb108c35c2ac75f120eff4aca5f8a9aee814b27c73f39766d` |
+| guard-rack-001.stl | 10,884 | `6b2c31dc62b396eb40f91906d8626c7d7b52a0a4be09c8ef5391684db5ac9db4` |
+
+Run `python -m scripts.web_guard_rack guard-rack-001.stl`. Each row
+contains 108 triangles and eight 40 mm openings. Trimesh reported
+a watertight mesh with volume 540,000 mm³, equal to 18 solid bars.
+A 45 mm wide axis-aligned probe cannot pass through these gaps.
+Omitting an interior bar would create a 90 mm opening. The delivered
+STL retained all positions. No manual report was filed.

@@ -25733,3 +25733,9 @@ Each cap retained its expected colour at the corresponding position.
 [WEB Print Analyze](web-report-index.md#sealed-cavity-in-print-analysis)
 returned a volume consistent with 168 cm³ of material and no open holes.
 Independent shell sums and box dimensions agreed. Job 386 was not rerun.
+
+## 2026-12-30 KST — Instanced guarding
+
+The [WEB STL delivery](web-report-index.md#gpu-instanced-guard-panels)
+retained nine GPU instances and nine ordinary placements as static
+geometry. All sixteen inter-bar openings measured 40 mm.
