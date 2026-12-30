@@ -3970,6 +3970,10 @@ collision. Retain this evidence for follow-up on the archived workcell.
 
 ## WEB 400 strict surface crossings
 
+One manual SaaS Optimizer report was acknowledged as New on December 30.
+It references the archived Real-time Render output. Current build behavior
+remains unverified. Await a response before repeating the test.
+
 For `bushing-2-1`, the 3,072 source triangles gave no strict crossings
 between faces without a common vertex position. The 836 delivered
 triangles gave three such pairs in zero-based DracoPy 2.2.0 order.
@@ -3985,10 +3989,15 @@ margins above 0.000001 recovered the same pairs. This prevents treating
 the archived surface as a simple solid boundary for volume calculations.
 It does not establish a collision or identify the processing step.
 
+Clipping each triangle against the other plane and projecting both
+segments onto the unit intersection direction gave overlap lengths of
+40.147, 12.796 and 0.187 µm in the pair order above. These lengths
+describe the decoded mesh and do not measure physical penetration depth.
+
 Run with the archived input and output in that order.
 
 ```sh
-python -m scripts.check_web400_crossings workcell.glb workcell_glb.low.glb
+python -m scripts.check_web400_crossings docs/physical_ai/complex-workcell-001.glb workcell_glb.low.glb
 python -m pytest -q tests/test_web400_crossings.py
 ```
 

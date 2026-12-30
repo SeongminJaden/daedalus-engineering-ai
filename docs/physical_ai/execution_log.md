@@ -25461,3 +25461,9 @@ job or submission.
 One [free browser OBJ conversion](web-report-index.md#coupon-sort-001-obj)
 preserved both bore positions, positive pin gaps and all six diffuse samples.
 No issue filed. Hold this route unless a relevant conversion change occurs.
+
+## 2026-12-30 KST — WEB 400 feedback
+
+Replayed the hash-checked [bushing intersections](web-report-index.md#web-400-strict-surface-crossings)
+and confirmed all three by plane clipping. Submitted one manual report
+with the checker link and output. The issue list showed New. No rerun.
