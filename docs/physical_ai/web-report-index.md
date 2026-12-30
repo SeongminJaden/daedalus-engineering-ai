@@ -4207,6 +4207,17 @@ Trimesh both gave 11.999998 mm for each aperture. Both retained the
 interference with a virtual 16 mm block. This verifies the static pose
 only. No issue filed.
 
+**WEB 3D Editor width control.** Open the original GLB in Front view.
+Change whole-model width from 84 to 126 mm and press Tab, leaving
+height and depth at 30 and 12 mm. At the vertical midpoint, the visible
+background between the fingers spanned about 57 pixels on both sides
+before the edit and 85 pixels on both sides afterward. Undo restored
+both gaps. Perspective exposes the side faces, so these widths measure
+silhouette gaps only. The morph target and baked geometry remained
+aligned in scale. The [joint-driven conveyor](#conveyor-gate-alignment-during-width-edits)
+uses a different deformation mechanism and scale factor. The cause of
+its offset remains open.
+
 ## thermal-fins-001
 
 On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to

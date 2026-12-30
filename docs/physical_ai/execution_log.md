@@ -25792,3 +25792,9 @@ for both emissive UV selections under two lighting conditions. No issue filed.
 The [WEB editor](web-report-index.md#wafer-stack-001) isolated a bowed
 wafer and one placement of a shared flat mesh independently. Both were
 restored before closing. No issue filed.
+
+## 2026-12-30 KST — Gripper width control
+
+The [morph and baked jaws](web-report-index.md#jaw-pose-001) retained
+equal projected openings through a 1.5× width edit and Undo. The
+preview was closed without saving. No additional report filed.
