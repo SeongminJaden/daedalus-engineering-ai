@@ -4603,3 +4603,10 @@ centres. The reference, rotated OBJ and baked OBJ appear left to right.
 The latter two differed from the reference at 3,072 and zero pixels.
 A manual SaaS Converter report with all three files appeared as New.
 Retest this input only after a relevant fix or organizer request.
+
+For a future retest, compare sampled colours even if the PNG changes.
+A local in-memory control rotated only the first returned PNG by 180°
+with the delivered UVs unchanged. Both faces then matched all 65,536
+samples. The original ZIP still produced the same comparison image
+byte for byte. The control demonstrates a possible correction and
+does not establish a service update.

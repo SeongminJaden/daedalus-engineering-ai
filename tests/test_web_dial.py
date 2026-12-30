@@ -27,3 +27,15 @@ def test_dial_rotation_and_needle():
     with Image.open(io.BytesIO(data[start:start+view['byteLength']])) as image:
         assert image.getpixel((166, 51)) == (207, 54, 27)
         assert image.getpixel((51, 89)) == (228, 230, 219)
+
+
+def test_baked_texture_with_compensating_uvs():
+    from scripts.check_web_dial import sample
+
+    # A non-square image also checks that sampling follows the returned dimensions.
+    pixels = np.arange(18).reshape(2, 3, 3)
+    y, x = np.indices((2, 3))
+    u, v = (x + .5) / 3, 1 - (y + .5) / 2
+    baked = np.rot90(pixels)
+    np.testing.assert_array_equal(sample(baked, 1-v, u), pixels)
+    assert not np.array_equal(sample(baked, u, v), pixels)

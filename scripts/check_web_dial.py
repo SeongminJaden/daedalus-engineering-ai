@@ -10,6 +10,12 @@ from PIL import Image
 from scripts.web_dial import parse
 
 
+def sample(texture, u, v):
+    """OBJ bottom-origin UVs with repeat wrapping and nearest sampling."""
+    height, width = texture.shape[:2]
+    return texture[((1-v)%1*height).astype(int), (u%1*width).astype(int)]
+
+
 def check(source, archive):
     doc, data = parse(source.read_bytes())
     view = doc['bufferViews'][doc['images'][doc['textures'][0]['source']]['bufferView']]
@@ -28,7 +34,7 @@ def check(source, archive):
             block = mtl.split('newmtl '+material+'\n')[1].split('\nnewmtl ')[0]
             image = block.split('map_Kd ')[1].splitlines()[0]
             texture = np.asarray(Image.open(io.BytesIO(z.read(image))).convert('RGB'))
-            np.testing.assert_array_equal(texture, ref)
+            print(name, 'unchanged texture:', np.array_equal(texture, ref))
             vertices = np.array([l.split()[1:3] for l in part.splitlines() if l.startswith('v ')], float)
             # Fit the affine map from physical corners to submitted OBJ UV indices.
             corners = [token.split('/') for l in part.splitlines() if l.startswith('f ')
@@ -40,7 +46,7 @@ def check(source, archive):
             matrix = np.linalg.lstsq(design, st, rcond=None)[0]
             np.testing.assert_allclose(design @ matrix, st, atol=1e-8)
             u, v = np.moveaxis(np.dstack((xy[:, 0].min()+x*.1, .05-y*.1, np.ones_like(x))) @ matrix, -1, 0)
-            face = texture[((1-v)%1*256).astype(int), (u%1*256).astype(int)]
+            face = sample(texture, u, v)
             print(name, np.any(face != expected, axis=2).sum(), 'changed RGB pixels')
             faces.append(face)
     np.testing.assert_array_equal(faces[1], expected)
