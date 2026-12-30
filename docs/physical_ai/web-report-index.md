@@ -3316,6 +3316,29 @@ zero at −100, 0 and +75 µm. These four static poses do not measure swept
 insertion or forces. The report is marked Resolved without a written
 reply. The checker pins the old delivery and rejects other files.
 
+### Shaft-axis clocking of the seated key
+
+At −0.60° the source hub intersects the key while the archived WEB 339
+mesh shows no surface inside it. At +0.60° both intersect. The same
+difference between directions persists at 0.70°.
+
+| Key rotation about +X | Source area inside inset key (mm²) | WEB 339 area (mm²) |
+| ---: | ---: | ---: |
+| −0.70° | 52.913182 | 0 |
+| −0.60° | 12.127894 | 0 |
+| −0.55° | 0 | 0 |
+| +0.55° | 0 | 0 |
+| +0.60° | 12.127894 | 23.351728 |
+| +0.70° | 52.913182 | 62.515449 |
+
+Use the same archived pair and key bounds as above. Hold the shaft
+axis at Y = Z = 0 and set lateral offset to zero. For each angle θ,
+rotate a fresh copy of the hub by −θ about X and call
+`area(rotated_hub, box, 0, 0.1)`. Rotating all six clipping planes by
++θ instead agreed within 10⁻⁷ mm² using the same clipping routine.
+These are static surface measurements. A zero does not establish a
+clear insertion path. No current exporter retest was performed.
+
 ## battery-indicator-001
 
 Run `python -m scripts.web_battery_indicator` to generate and check the

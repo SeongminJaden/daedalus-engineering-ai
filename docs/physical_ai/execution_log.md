@@ -25884,3 +25884,10 @@ the bar 40 mm away restored the reference result.
 The [archived WEB OBJ](web-report-index.md#unnamed-workcell-sections)
 retained all 36 positive nominal margins and seven 3 mm midpoint gaps.
 Those gaps establish local spacing only. No service defect or new run.
+
+## 2026-12-31 KST — Angular sensitivity of WEB 339
+
+The [archived hub](web-report-index.md#shaft-axis-clocking-of-the-seated-key)
+lost the source intersection at −0.60° and −0.70° of key rotation.
+The positive-angle controls retained it. Keep these results with the
+historical report. No new submission or test of a later build.
