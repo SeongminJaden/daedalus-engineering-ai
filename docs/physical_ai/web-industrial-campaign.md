@@ -384,3 +384,24 @@ profile agrees within 0.00025 mm. Stop for a missing or ambiguous
 section, a sign change or drift over 0.005 mm in any of 96 margins.
 These two probes cannot establish clearance throughout insertion.
 No physical process or wafer stress was measured.
+
+## Station lamp UV selection
+
+Prepared locally on December 30. Run `python -m scripts.web_station_lamps`
+and `python -m pytest -q tests/test_web_station_lamps.py`. The synthetic
+station-lamps-001.glb is 3,500 bytes with SHA-256
+`33a2de82327df82a8656baf69d5d756f9913138e3c421449023030bf725e9ba0`.
+
+Two 40 mm square machine status displays face +Z at X = −30 and +30 mm.
+The left display selects the green half of an emission atlas with
+TEXCOORD_1. Its first UV set selects amber. The right reference selects
+green directly with TEXCOORD_0. The decoded centers both read RGB
+(0, 255, 0). Forcing the first UV set changes only the left center to
+(255, 154, 0). No texture transform extension is needed.
+
+Use one free Greneta USDZ conversion. Trace each emission binding to
+the effective coordinates and image. Accept an equivalent texture bake.
+Compare the two centers in a frontal orthographic Storm render. Stop
+if the reference fails or the lamps differ. If only the left turns
+amber, verify the GLB in a second reader and isolate the UV selection
+in a local override before reporting. No actual machine state is encoded.

@@ -25490,3 +25490,9 @@ slot. The offset and missing-disk controls passed locally. No WEB run.
 
 One [OBJ conversion](web-report-index.md#wafer-stack-001) preserved the
 local interference and all 95 positive margins. No further run planned.
+
+## 2026-12-30 KST — Station lamp source check
+
+The [dual-UV display](web-industrial-campaign.md#station-lamp-uv-selection)
+and reference agreed locally. Selecting UV0 on both changed only the
+test lamp from green to amber. No service conversion yet.
