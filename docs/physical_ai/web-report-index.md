@@ -4025,3 +4025,21 @@ distinguishable from adjacent paint after the half-turn. The 9.8 mm pin
 cleared the sampled plate thickness in both poses. The test excludes the
 support below the plate and does not measure camera accuracy under lighting.
 No manual issue was filed.
+
+## dock-marker-001
+
+On December 30, 2026 KST, WEB Converter (Greneta, Run Free, GLB to USDZ)
+returned 12,016 bytes for the [paired AGV signs](web-industrial-campaign.md#agv-docking-marker).
+SHA-256 `eb4cbbdbc3ef2d7bc8dfb40162cbd98ef9b3c4b15573ea51a55159722716d4b7`.
+The archive passed usdchecker. The upper sign retained mirror addressing
+over U = 0 to 2. The reference retained clamp over U = 0 to 1. Mirroring
+the delivered tile reproduced all 65,536 reference RGB texels. Ordinary
+repeat in the source control changed 5,186 texels.
+
+Storm rendered a 640 × 400 orthographic frame from (0, 350, 2000) mm
+along −Z with an 800 × 500 mm field. Compare columns [64, 576) in rows
+[56, 184) and [216, 344). Both crops had 15,746 pixels above red 120
+with zero classification disagreements. The four red samples were
+51, 243, 243, 51 in each crop. At 15,392 pixels the RGB triplets differed
+by one count in at least one channel. No channel differed by more than one.
+The inward arrows survived this view. No issue was filed.

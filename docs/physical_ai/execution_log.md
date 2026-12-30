@@ -25473,3 +25473,9 @@ with the checker link and output. The issue list showed New. No rerun.
 The [paired docking signs](web-industrial-campaign.md#agv-docking-marker)
 matched locally. Replacing mirror addressing with repeat reversed the
 right arrow. This is a source control awaiting WEB conversion.
+
+## 2026-12-30 KST — WEB docking signs
+
+One [USDZ conversion](web-report-index.md#dock-marker-001) retained the
+mirrored arrow and matched the baked control at every Storm mask pixel.
+Close this route pending a relevant change.

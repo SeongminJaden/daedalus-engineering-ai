@@ -342,7 +342,7 @@ stays positive. This tests the measurement procedure only.
 
 ## AGV docking marker
 
-Prepared locally on December 30. No service run. Use
+The [WEB USDZ result](web-report-index.md#dock-marker-001) passed on December 30. To reproduce the source, use
 `python -m scripts.web_dock_marker` and
 `python -m pytest -q tests/test_web_dock_marker.py`.
 The 4,408-byte synthetic dock-marker-001.glb has SHA-256
@@ -355,7 +355,7 @@ at all 512 × 128 texel centers. On row 40, columns 96, 160, 351 and
 415 have red values 25, 245, 245, 25. Ordinary repeat gives 25, 245,
 25, 245 and reverses the right arrow.
 
-Use a single verified free Greneta USDZ conversion. Inspect the effective
+One free Greneta USDZ conversion was completed. Inspect the effective
 UVs, texture and wrap mode, allowing an equivalent baked pattern. Compare
 both rows from +Z at the same scale. Stop if the baked reference fails
 or if only the upper right arrow reverses. In the latter case verify
