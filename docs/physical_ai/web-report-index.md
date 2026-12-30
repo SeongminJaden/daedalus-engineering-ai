@@ -4723,3 +4723,10 @@ in both rows. Trimesh with group_material=False confirmed all four
 colours by bounding-box centre, independent of imported node names.
 Resolving the source by name alone with the last entry winning would
 turn the upper left cap blue. No issue was filed.
+
+## Threaded station registration
+
+The [full assembly check](web-threaded-fixture.md#whole-assembly-registration)
+paired all 699,982 source and WEB OBJ triangles with consistent winding.
+This extends the earlier radial comparison to all 162 parts using the
+same delivery.

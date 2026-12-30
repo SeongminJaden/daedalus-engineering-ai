@@ -29,3 +29,17 @@ def test_exact_regeneration_and_isolated_phase_control():
         assert not row["history"]["exact_matches"]
         assert not row["history"]["archived_scenes"]["matching_jobs"]
     assert report["live_job_list_verified"] is False
+
+
+def test_obj_corner_matching_preserves_winding():
+    from scripts.check_web_threaded_obj import corner_error
+
+    triangle = np.eye(3)
+    ref = np.stack([triangle, triangle + 2])
+    assert corner_error(ref, np.roll(ref[::-1], 1, axis=1)) == 0
+    with np.testing.assert_raises(ValueError):
+        corner_error(ref, ref[:, ::-1])
+    with np.testing.assert_raises(ValueError):
+        corner_error(ref, ref[:1])
+    with np.testing.assert_raises(ValueError):
+        corner_error(ref, np.stack([triangle, triangle + 10]))

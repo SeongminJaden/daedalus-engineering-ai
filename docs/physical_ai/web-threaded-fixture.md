@@ -119,3 +119,16 @@ and does not establish continuous motion, mesh fidelity or service playback.
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_keyframes RETURNED.glb
 OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_thread_keyframes
 ```
+
+### Whole assembly registration
+
+The same archive replay checks the 162 named parts before measuring
+the thread profiles. Pair each source triangle to the closest delivered
+centroid within its part and require a one-to-one assignment. Minimize
+the largest coordinate discrepancy over the three cyclic shifts of
+each matched triangle. Across 699,982 pairs, the largest world-space
+coordinate difference was below 0.051 µm. Every pair of geometric
+normals had a positive dot product. These checks include all four
+screw heads, the station plate and both supports. They exclude material
+bindings and changes in vertex sharing. Local controls reject a reversed
+face, a missing triangle and a many-to-one centroid assignment.
