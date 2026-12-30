@@ -4746,6 +4746,13 @@ colours by bounding-box centre, independent of imported node names.
 Resolving the source by name alone with the last entry winning would
 turn the upper left cap blue. No issue was filed.
 
+In WEB 3D Editor, Front view showed red on the left and blue on the
+right in both rows. The inspector listed five components, 96 vertices
+and a 42 × 53 × 5 mm XYZ envelope. Selecting the upper caps in turn
+changed the Surfacing heading from `shared_left` to `shared_right`
+despite both material labels reading `cap`. This checks visual identity
+and selection only. No material edits or exports were made.
+
 ## Threaded station registration
 
 The [full assembly check](web-threaded-fixture.md#whole-assembly-registration)

@@ -25770,3 +25770,9 @@ the source. Closed without saving or exporting. No issue filed.
 separated two previously aligned gate edges by approximately 55 screen
 pixels. Undo restored alignment and Redo reproduced the offset. One
 report was received. Retest after an editor change or organizer request.
+
+## 2026-12-30 KST — Fuse bank component selection
+
+The [WEB editor](web-report-index.md#fuse-bank-material-bindings)
+distinguished both upper caps by component name and preserved the
+control row's colour order. No issue filed.
