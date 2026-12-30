@@ -25721,3 +25721,9 @@ The [archived render output](app-field-study.md#height-error-at-the-reference-gr
 retained the boundary loop but exceeded a hypothetical 0.1 mm vertical
 error threshold at 807 of 148,225 reference vertices. This offline replay
 used no additional Desktop session.
+
+## 2026-12-30 KST — Electrical inspection
+
+[Duplicate material names](web-report-index.md#fuse-bank-material-bindings)
+in a synthetic fuse bank remained distinguishable after WEB OBJ export.
+Each cap retained its expected colour at the corresponding position.

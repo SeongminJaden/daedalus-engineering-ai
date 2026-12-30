@@ -4701,3 +4701,25 @@ names. All entries were reachable and no reference was missing.
 A literal string comparison incorrectly marked geometry paths starting
 with `./geometries/` as absent. These checks isolate package integrity
 from the open material reports. They do not establish visual parity.
+
+## Fuse bank material bindings
+
+On 30 December 2026 KST, WEB Converter → Greneta → OBJ → Run Free
+exported a [synthetic blade fuse bank](../../scripts/web_fuse_bank.py).
+At Y = +16 mm, the two caps have different glTF material indices with
+the same name, cap. At Y = −16 mm, the reference caps have unique names.
+The [source test](../../tests/test_web_fuse_bank.py) checks the four
+indices, names and colours. Khronos glTF Validator returned no errors
+or warnings.
+
+| File | Bytes | SHA-256 |
+| --- | ---: | --- |
+| fuse-bank-001.glb | 5,828 | `b1357288294e44cecb84778d24a73b8576d3aa2b032e40c8cf6dc2ae4e513cf1` |
+| fuse-bank-001.zip | 1,527 | `7c1a6b9476df4abf52b021a9d05de65b9226302d0d6f764db272c4f18febb96f` |
+
+The OBJ assigned cap and cap_2 to the upper pair. Each usemtl resolved
+to exactly one newmtl. Kd was red at X = −12 mm and blue at X = +12 mm
+in both rows. Trimesh with group_material=False confirmed all four
+colours by bounding-box centre, independent of imported node names.
+Resolving the source by name alone with the last entry winning would
+turn the upper left cap blue. No issue was filed.
