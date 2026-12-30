@@ -4855,3 +4855,20 @@ unverified.
 
 The SaaS Optimizer report appeared as New with the original, download
 and validation log attached. Retest after a relevant exporter change.
+
+## Hinge clearance between endpoint poses
+
+A local sweep of the [offset cover](#offset-hinge-obj) illustrates an
+endpoint check that misses interference. Restore the design pivot at
+(200, 0, 0) mm and rotate clockwise about Z from 0° to 90°. For an
+illustrative horizontal stop at Y = 200.040 mm both endpoints clear,
+but the outer corner reaches 200.06249 mm at 88.568°. The stop height
+was chosen to expose this difference.
+
+For the OBJ the upper envelope in mm is 200 sin θ + 5 cos θ. Its
+maximum is √(200² + 5²). The two stop crossings lie at 87.709° and
+89.427° to three decimals. Independently, transforming all eight corners
+at 0.001° increments in the reference GLB and archived OBJ gave the same
+first and last interfering samples, 87.709° and 89.427°. A stop at
+200.100 mm clears the entire sweep. This calculation supplies the pivot
+externally and checks only the cover against the hypothetical stop.
