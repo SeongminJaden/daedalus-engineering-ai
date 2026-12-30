@@ -4833,3 +4833,25 @@ cross products gave 924 areas below 1 mm² and none equal to zero.
 The minimum was 0.243662 mm². This supports the existing
 [area classification inquiry](#web-print-area-classification).
 No repair or duplicate report was submitted.
+
+## Empty materials array in WEB 615
+
+On 30 December 2026 KST, a local check of the [archived encoder
+pair](encoder-web-615-report.json) found a JSON schema error in the
+85,520-byte WEB GLB. Khronos gltf-validator 2.0.0-dev.3.10 returned
+zero errors on the source and one EMPTY_ENTITY at /materials on the
+download. The [glTF schema](https://github.com/KhronosGroup/glTF/blob/main/specification/2.0/schema/glTF.schema.json)
+requires at least one entry when the optional array is present.
+Neither asset assigns a material to the primitive.
+
+Run `node scripts/check_encoder_materials.cjs encoder-disk-001_glb.low.glb`
+with that validator available to Node. The [checker](../../scripts/check_encoder_materials.cjs)
+pins both hashes and replaces only the empty member and following
+comma with spaces in memory. The control returned zero errors with
+unchanged file length and identical BIN bytes. This validator does
+not check the compressed Draco payload. A zero-error import gate
+would reject the archived result. Current exporter behaviour remains
+unverified.
+
+The SaaS Optimizer report appeared as New with the original, download
+and validation log attached. Retest after a relevant exporter change.

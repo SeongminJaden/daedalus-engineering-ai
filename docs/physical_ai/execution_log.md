@@ -25745,3 +25745,9 @@ geometry. All sixteen inter-bar openings measured 40 mm.
 [WEB Analyze](web-report-index.md#through-bores-in-a-closed-robot-flange)
 returned zero holes for a closed flange with seven through-bores.
 The small-face count matched the open area classification inquiry.
+
+## 2026-12-30 KST — Encoder GLB schema
+
+[WEB 615](web-report-index.md#empty-materials-array-in-web-615) failed
+a material-array schema check. Omitting the unused member removed the
+error without changing the binary payload. One new report was received.
