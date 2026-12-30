@@ -25674,3 +25674,10 @@ follow-up on the same Analyze response. No new run or report.
 The [699,982-triangle assembly](web-threaded-fixture.md#web-obj-delivery)
 retained all 768 sampled clearance signs through the free OBJ route.
 Direct triangle intersections confirmed the section results. No Desktop run.
+
+## 2026-12-30 KST — Scaled forearm print check
+
+The [WEB thickness warning](web-report-index.md#forearm-print-thickness)
+agrees with all twelve scaled wall measurements. This is a print preview
+of a reduced model. Full-size structural performance and Desktop compression
+remain separate questions.

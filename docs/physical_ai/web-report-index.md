@@ -4471,3 +4471,27 @@ The 3.333335 L change is a local translation control. Only the original
 pose was evaluated by WEB. The closed sum can include overlapping parts
 and is not an estimate of required print material. A mixed input needs
 an explicit qualification or an unavailable volume field.
+
+## Forearm print thickness
+
+30 December 2026, 16:42 KST. WEB Post process → Analyze → Meshy AI.
+Use the [synthetic hollow forearm](app-grating-tube.md) with SHA-256
+`cc2b19bed386d39b7f28a2fff6a62067b842ff98564fb80e620a0a671abf095b`.
+Enable wall thickness, select FDM (1.0 mm), choose Longest side, enter
+30 mm and select Check Free. Evaluation 1798616555565 completed with
+one error and one warning. The panel reported 100.0% thin and Too thin.
+No repair was requested.
+
+The [source sections](app-grating-tube-preflight-v1.json) measure
+four walls at each of three positions. Scaling the 145.461538 mm
+link to 30 mm gives 3.5 × 30 / 145.461538 = 0.721840 mm nominal
+thickness. All twelve scaled measurements fall below 1 mm. The
+reported dimensions (30, 8.249603, 18.561608) mm agree with the
+scaled extents up to axis order. The warning agrees with the section
+measurements. These probes cannot verify an exact surface percentage.
+
+The panel also reported a watertight mesh, no holes, no non-manifold
+edges and 16,384 degenerate faces. The [area comparison](#web-print-area-classification)
+counts 16,384 triangles below 1 mm² at original size and all 32,768
+at print size. No triangle has zero area. Keep this second observation
+with the existing clarification request. No additional issue filed.
