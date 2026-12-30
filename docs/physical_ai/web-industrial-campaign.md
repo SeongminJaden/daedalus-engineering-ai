@@ -429,3 +429,24 @@ Stop for an unresolved binding or an absolute difference above 1/255
 from 24/255 and 104/255 respectively. If the lanes differ, isolate the
 factor in a local session layer before reporting. This checks visual
 material parameters only. Tire friction and braking remain unmeasured.
+
+## Static jaw pose
+
+Prepared locally on December 30. Run `python -m scripts.web_jaw_pose`
+and `python -m pytest -q tests/test_web_jaw_pose.py`. The original
+synthetic jaw-pose-001.glb has 2,332 bytes and SHA-256
+`9368dd9f6e7e6ea7cf801783f819aa06de0d90a123442b0d0a93068b6ee8a1ba`.
+
+The pair at X = −30 mm has a 20 mm base opening. A single POSITION
+target at mesh weight 1 moves each finger inward 4 mm. The pair at
+X = +30 mm has the same 12 mm opening baked into its positions.
+There are no animation tracks or node overrides. A virtual 16 mm block
+has 4 mm total interference in both default poses. Ignoring the weight
+would predict 4 mm total clearance on the left.
+
+Use one free Greneta OBJ conversion. Compare world vertices in mm with
+`scripts.web_jaw_pose.apertures`. Stop if either opening differs from
+12 mm by more than 0.01 mm. Check the reference and source in a second
+reader before interpreting any mismatch. The December 18 notice concerns
+GLB output. This test asks which static pose the OBJ converter exports.
+It does not require an editable target or an animation in OBJ.

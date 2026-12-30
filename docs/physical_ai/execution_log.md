@@ -25520,3 +25520,9 @@ detected an omitted factor at every texel. No service test yet.
 The [USDZ export](web-report-index.md#yard-ramp-001) preserved the
 roughness multiplier and matched the baked lane at every texel.
 No further run planned.
+
+## 2026-12-30 KST — Default jaw pose control
+
+The [static gripper pair](web-industrial-campaign.md#static-jaw-pose)
+agreed at 12 mm after applying the mesh weight. Ignoring it opened
+the left pair to 20 mm locally. No service run yet.
