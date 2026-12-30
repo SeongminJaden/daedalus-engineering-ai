@@ -4278,3 +4278,32 @@ The displayed 0:03 estimate applies to the reduction step on 499,146
 triangles. It excludes UV unwrapping, baking and saving. The screen
 still gave no numeric credit estimate before Run Optimization. The
 existing pricing inquiry remains New. Leave the draft unstarted.
+
+## Interlocked chain STL
+
+30 December 2026, 14:42 KST. In WEB Converter, select the existing
+interlocked-chain-001 GLB (12 meshes, 36,864 vertices, 73,728 faces),
+choose STL, run the free Greneta conversion and download the binary file.
+The preview counts matched the [synthetic source](interlocked-chain-001.glb).
+The library did not display a source digest.
+
+- Local GLB SHA-256 `c2ac25ac5caf907f586ac55e5b1e5555a5f62c22ed01333b5968e2d2e95f878f`
+- STL, 3,686,484 bytes, SHA-256 `af02981b80d43473a432ce74eafa29427381fd2cc51176805d8183e654332fc6`
+
+Weld exact coordinate duplicates and sort connected components along X
+with [shells](../../scripts/prepare_interlocked_chain.py). Map STL
+coordinates to source metres as (x, z, −y) / 1000. The known 34 mm
+outer diameter sets the scale. [Winding and separation](../../scripts/check_chain_links.py)
+confirmed 12 closed rings, 11 linked neighbours and a positive separation
+bound of 0.38971 mm over all 66 pairs.
+
+The [triangle distance check](../../scripts/measure_chain_clearance.py)
+found the smallest clearance between rings 9 and 10 (zero-based) in both
+files. It measured 0.399753 mm in STL and 0.399751 mm in the
+[source](chain-web-613-clearance.json). The largest absolute gap change
+among adjacent pairs was 0.01734 µm. Independently, nearest vertices
+paired bijectively within each ring and preserved all unordered face
+triples. The sum of the two largest vertex displacements per adjacent
+pair, one maximum per ring, bounded any gap change by 0.03055 µm.
+This static conversion preserved the chain topology. Job 613 used a
+different operation and returned an optimized GLB. No issue filed.

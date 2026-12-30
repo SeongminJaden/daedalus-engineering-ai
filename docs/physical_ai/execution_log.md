@@ -25606,3 +25606,10 @@ No optimizer rerun or Desktop session.
 now shows a reduction time without a price. No run started.
 The archived [Desktop conveyor](app-field-study.md#conveyor) preserves
 seven openings in the collision input meshes. Runtime hulls remain unmeasured.
+
+## 2026-12-30 KST — WEB lifting chain
+
+The [STL conversion](web-report-index.md#interlocked-chain-stl)
+retained all 11 linked neighbours. The minimum clearance remained
+above 0.3997 mm. Face correspondence independently bounded the gap
+changes. No optimizer rerun or Desktop session.
