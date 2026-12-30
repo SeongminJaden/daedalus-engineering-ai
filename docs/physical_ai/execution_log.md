@@ -25479,3 +25479,9 @@ right arrow. This is a source control awaiting WEB conversion.
 One [USDZ conversion](web-report-index.md#dock-marker-001) retained the
 mirrored arrow and matched the baked control at every Storm mask pixel.
 Close this route pending a relevant change.
+
+## 2026-12-30 KST — Wafer transfer control
+
+The [wafer stack](web-industrial-campaign.md#wafer-transfer-under-local-bow)
+has a positive rim gap and local interference near the center in one
+slot. The offset and missing-disk controls passed locally. No WEB run.

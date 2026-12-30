@@ -360,3 +360,27 @@ UVs, texture and wrap mode, allowing an equivalent baked pattern. Compare
 both rows from +Z at the same scale. Stop if the baked reference fails
 or if only the upper right arrow reverses. In the latter case verify
 the effect independently before reporting. No robot motion is inferred.
+
+## Wafer transfer under local bow
+
+Prepared locally on December 30 for one free Greneta OBJ conversion.
+Run `python -m scripts.web_wafer_stack` and
+`python -m pytest -q tests/test_web_wafer_stack.py`.
+The synthetic wafer-stack-001.glb contains 25 instances of two meshes,
+614,400 triangles and 593,840 bytes. SHA-256
+`3c6c44c1b20d9f87ac5b5d9eced8838626a6e8e2e5060e6c33f91d422a454ad2`.
+
+Flat 300 mm disks are 0.775 mm thick on 10 mm vertical pitch.
+Disk 12 (zero based) has an imposed downward displacement of
+0.25 × (1 − r²/150²) mm. An 8.8 mm blade centered between flat disks
+has 0.2125 mm clearance per side. Raising it 0.25 mm produces a
+−0.0375 mm upper margin. This is a sensitivity control.
+
+Apply `gaps(scene.to_mesh().triangles * 1000, x, .6)` to the source
+and OBJ in metres for X = 1.1 and 135 mm. At Y = 115 mm the upper
+margin changes from −0.037413 mm near the axis to +0.165126 mm near
+the rim. All other sampled margins are positive. The independent smooth
+profile agrees within 0.00025 mm. Stop for a missing or ambiguous
+section, a sign change or drift over 0.005 mm in any of 96 margins.
+These two probes cannot establish clearance throughout insertion.
+No physical process or wafer stress was measured.
