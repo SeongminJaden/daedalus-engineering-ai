@@ -4451,3 +4451,24 @@ A single SaaS / Post Process report with the source GLB and a link to
 the pinned audit appeared as New. Await clarification of the tolerance
 and scale before retesting. This concerns input classification, separate
 from the zero-area triangles in the optimized output of job 615.
+
+## Print volume on mixed geometry
+
+The same [Analyze response](#web-print-area-classification) returned
+`volume = 0.07710457874221266` alongside `is_watertight = false`.
+The [replay](../../scripts/check_web_print_area.py) sums a · (b × c) / 6
+over oriented world-space triangles in metres. The result agrees with
+the displayed number within 10⁻¹⁴. The display gave no volume unit.
+
+| Local signed sum (m³) | Original | All parts shifted +1 m along Y |
+| --- | ---: | ---: |
+| 146 closed components | 0.074604244 | 0.074604244 |
+| Open tag17 marker | 0.002500335 | 0.005833670 |
+| Combined | 0.077104579 | 0.080437914 |
+
+The marker consists of two triangles in a horizontal plane. Its signed
+contribution is its area times its Y coordinate divided by three.
+The 3.333335 L change is a local translation control. Only the original
+pose was evaluated by WEB. The closed sum can include overlapping parts
+and is not an estimate of required print material. A mixed input needs
+an explicit qualification or an unavailable volume field.

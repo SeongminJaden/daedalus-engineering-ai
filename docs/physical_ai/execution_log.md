@@ -25661,3 +25661,10 @@ No input was selected, no save was attempted and no duplicate report filed.
 The [free Analyze retest](web-report-index.md#web-print-area-classification)
 returned four warnings. The displayed degenerate face count matches the
 number of source triangles below 1 mm². The exact criterion remains unknown.
+
+## 2026-12-30 KST — Print volume control
+
+The [mixed workcell audit](web-report-index.md#print-volume-on-mixed-geometry)
+reproduced the displayed volume as a signed sum. A local translation
+changed only the open marker contribution. Retain this evidence for
+follow-up on the same Analyze response. No new run or report.
