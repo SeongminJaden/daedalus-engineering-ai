@@ -19,6 +19,7 @@ Report status alone does not establish an independent reproduction of a fix.
 
 | Case | Reported observation | Follow-up criterion |
 |---|---|---|
+| [Heat sink fins](#thermal-fins-001) | Vertex colors omit the material multiplier | Recover two positive fins in each bank before lighting and in Storm. |
 | [Plate normals](#worn-plate-usdz-shading) | False shading bands on a planar face | Compare top normals with +Y and both lighting directions with the flat reference. Keep the unlit image fixed. |
 | [Bushing occlusion](workcell-packed-material.md#web-usdz-occlusion) | Partial strength subtracts 0.20 | Recover 0.890196 at red byte 220 without changing roughness or metalness. Accept equivalent baked values. |
 | [Warning flags](#yard-flags-001) | Rear stripes turn black | Recover the mirrored warning crop without an override. Keep the one-sided control dark or culled. |
@@ -3644,6 +3645,17 @@ animation fidelity, rendered appearance and physical camera recognition.
 ```sh
 python -m scripts.check_web_label_roll_zip label-roll-texture-motion.glb label-roll-texture-motion.zip
 ```
+
+### Spool visibility with backface culling
+
+The archive replay also tested each camera with only front-facing
+triangles. For each triangle (a, b, c), retain it when the dot product
+of (b − a) × (c − a) with (eye − a) is positive. Across 96 rays the
+visible probe sets matched the two-sided replay. Twelve probes remained
+visible along the slot, including all three directional cues. A reversed
+occluder in the [control](../../tests/test_web_label_roll_culling.py)
+changed first-hit depth from 1 to 2 when culled. This tests the stored
+pose and triangle winding only.
 
 ### Spool edge sampling
 

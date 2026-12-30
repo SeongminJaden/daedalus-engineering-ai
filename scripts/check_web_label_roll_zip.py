@@ -19,6 +19,13 @@ from scripts.screen_label_roll_texture_visibility import (
 ARCHIVE = '6a02e03ca594523fbc3643fb42e5ba1655e76d1b1f89071e7efdd726b84a6ef9'
 
 
+def front_faces(triangles, eye):
+    """Use OBJ winding rather than interpolated shading normals."""
+    a, b, c = triangles.transpose(1, 0, 2)
+    normals = np.cross(b - a, c - a)
+    return np.einsum('ij,ij->i', normals, eye - a) > 0
+
+
 def check(source, delivery):
     if sha(source) != SOURCE_SHA or sha(delivery) != ARCHIVE:
         raise ValueError('Expected the registered source and OBJ delivery')
@@ -75,7 +82,8 @@ def check(source, delivery):
         if min(eye[0], points[:, 0].min()) <= base_max:
             raise ValueError('Possible occlusion by base')
         xy, _ = project(points, eye, CENTER+[0, .865, 0], [0, 0, -1])
-        visible = []
+        front = fixture[front_faces(fixture, eye)]
+        visible, front_visible = [], []
         for i, (ray, (x, y)) in enumerate(zip(points-eye, xy, strict=True)):
             depth = np.linalg.norm(ray)
             hit = first_hit(fixture, eye, ray/depth)
@@ -83,6 +91,11 @@ def check(source, delivery):
                 raise ValueError('Unresolved ray')
             if hit >= depth-1e-6 and 0 <= x < 1280 and 0 <= y < 720:
                 visible.append(i)
+            near = first_hit(front, eye, ray/depth)
+            if abs(near-depth) <= 1e-6 and 0 <= x < 1280 and 0 <= y < 720:
+                front_visible.append(i)
+        if visible != front_visible:
+            raise ValueError(f'{name}: two-sided {visible}, front-only {front_visible}')
         print(name, visible, 'cues', [i for i in visible if cues[i]])
 
 

@@ -25552,3 +25552,9 @@ Two [Desktop workflows](app-field-study.md#desktop-observations-on-30-december-2
 completed. The License, SimReady and Report submissions each appeared
 as New under App. The next comparison uses the high-detail workcell
 against its archived WEB reference. No fixes have been verified.
+
+## 2026-12-30 KST — Archived WEB spool visibility
+
+[Front-face filtering](web-report-index.md#spool-visibility-with-backface-culling)
+preserved the visible probe sets at three camera poses. The reversed
+occluder control changed depth as expected. No service run or report.
