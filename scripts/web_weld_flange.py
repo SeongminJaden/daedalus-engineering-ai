@@ -29,7 +29,8 @@ def finish():
         normalTexture=Image.fromarray(np.rint(127.5 * (1 + normal)).astype('uint8')))
 
 
-def build():
+def build(*, compact_back=False):
+    """Keep the archived WEB input by default. Compact for a clean control."""
     # Dimensions in mm. Both faces follow the same raised rib profile.
     theta = np.arange(96) * np.pi / 48
     circle = 6 * np.column_stack((np.cos(theta), np.sin(theta)))
@@ -48,6 +49,8 @@ def build():
     n = len(points)
     shell = trimesh.Trimesh(np.vstack((top.vertices, top.vertices - [0, 0, .0015])),
                             np.vstack((faces[:, ::-1]+n, np.c_[b, a, a+n], np.c_[b, a+n, b+n])), process=False)
+    if compact_back:
+        shell.remove_unreferenced_vertices()
     shell.visual = trimesh.visual.TextureVisuals(material=trimesh.visual.material.PBRMaterial(
         name="Bare edges and back", baseColorFactor=[125, 130, 132, 255],
         metallicFactor=.85, roughnessFactor=.48))

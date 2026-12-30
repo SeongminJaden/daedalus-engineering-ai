@@ -43,3 +43,15 @@ def test_six_weld_pairs(scene):
                                (32, [.96, 0, .28], 0)]:
         values = normals[row, pairs] @ light
         np.testing.assert_allclose(values[:, 0] - values[:, 1], target, atol=1e-6)
+
+
+def test_compact_back_preserves_rendered_corners(scene):
+    compact = trimesh.load_scene(io.BytesIO(build(compact_back=True)), file_type="glb", process=False)
+    for name in ("paint", "back"):
+        old, new = scene.geometry[name], compact.geometry[name]
+        assert len(np.unique(new.faces)) == len(new.vertices)
+        np.testing.assert_array_equal(old.triangles, new.triangles)
+        np.testing.assert_allclose(old.vertex_normals[old.faces], new.vertex_normals[new.faces], atol=1e-6)
+        np.testing.assert_allclose(np.linalg.norm(new.vertex_normals, axis=1), 1, atol=1e-6)
+    assert len(compact.geometry["back"].vertices) == 1111
+    np.testing.assert_array_equal(scene.geometry["paint"].visual.uv, compact.geometry["paint"].visual.uv)

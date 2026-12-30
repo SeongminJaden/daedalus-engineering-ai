@@ -3518,6 +3518,20 @@ The impressions use a normal map. They do not deform the collision mesh.
 | weld-flange-001.glb | 448,564 | `f5d902a0d1c8cf8bc5c51b8c3dea0c3fda009319947cd9897008b3bbed5b7753` |
 | weld-flange-001.usdz | 850,158 | `e49e1467cda2dd12de7826de94a8ae40ffd20e6ac377044fbaa8ecf1aff9f79b` |
 
+**Source qualification, 30 December.** Khronos glTF Validator found
+527 zero-length normals on the original back mesh. All belonged to
+unused vertices in both the GLB and Geometry_16 of the USDZ. No face
+references those entries. The separate paint material carries a warning
+about runtime tangent generation, which limits comparisons across renderers.
+
+For a local control, call `scripts.web_weld_flange.build(compact_back=True)`.
+Removing unused vertices reduced the back mesh from 1,638 to 1,111
+vertices. All 9,840 indexed corner normals matched exactly in the raw
+accessors. The 435,916-byte control had zero validator errors and the
+same tangent warning. Its SHA-256 is
+`8a5d1e8b041a75ddc18f8876b1cef28a638d4fa36464c1efc7835e627558e8b4`.
+Only the original file was converted. The following replay uses that file.
+
 Regenerate with `python -m scripts.web_weld_flange` and run
 `python -m pytest -q tests/test_web_weld_flange.py`. The [source tests](../../tests/test_web_weld_flange.py)
 compare enclosed volume against projected polygon area times gauge.

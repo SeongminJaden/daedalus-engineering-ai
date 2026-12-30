@@ -25830,3 +25830,10 @@ The original archive was unchanged.
 passed normal and edge incidence checks. A local 7 µm weld merged the
 PCB artwork into the substrate and produced five nonmanifold edges.
 No new service job or report.
+
+## 2026-12-30 KST — Flange source validation
+
+The [flange input](web-report-index.md#weld-flange-001) contained 527
+unused zero normals. A local compact control preserved every indexed
+normal and removed all validation errors. The historical replay retains
+its original hash. No new upload or issue.
