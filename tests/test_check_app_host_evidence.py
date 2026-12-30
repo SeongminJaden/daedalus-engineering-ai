@@ -72,3 +72,15 @@ def test_lambda_remote_session_and_license_return():
     assert screen(record, NOW)["status"] == "review_required"
     record["evidence"]["remote_nvidia_vulkan"]["host_id"] = "other"
     assert screen(record, NOW)["blockers"] == ["unverified:remote_nvidia_vulkan"]
+
+
+def test_runpod_requires_container_licensing_and_remote_session():
+    record = fixture()
+    record["provider"] = "runpod"
+    needed = ("container_license_runtime", "remote_desktop", "license_return_plan")
+    assert screen(record, NOW)["blockers"] == ["unverified:" + key for key in needed]
+    for key in needed:
+        record["evidence"][key] = dict(record["evidence"]["billing"], reference="synthetic:" + key)
+    assert screen(record, NOW)["status"] == "review_required"
+    record["evidence"]["container_license_runtime"]["host_id"] = "previous-pod"
+    assert screen(record, NOW)["blockers"] == ["unverified:container_license_runtime"]

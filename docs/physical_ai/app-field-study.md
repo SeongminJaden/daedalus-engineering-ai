@@ -3263,3 +3263,21 @@ sampled direction. At 17 µm, four diagonal directions have no passing
 multiple of 128 through 4,096. A direct cast at 45° confirms a missed
 contact at 4,096 rays. Retain unresolved cases for geometric inspection.
 The panel covers discrete synthetic translations, with no desktop output.
+
+## RunPod desktop feasibility, 30 December 2026
+
+The [desktop installer](https://greneta.ai/download) requires a normal
+Linux account with sudo and installs a system-wide Thales runtime.
+A GPU allocation alone leaves the runtime and graphical session untested.
+For a RunPod Pod, record host-specific evidence for
+`container_license_runtime`, `remote_desktop` and `license_return_plan`.
+The 3DGS workflow also requires `remote_nvidia_vulkan`. Recheck the
+physical CPU allocation, driver, memory settings and free workspace on
+the assigned host. A vCPU count cannot establish physical core count.
+
+Verify a timed [Pod stop](https://docs.runpod.io/pods/manage-pods)
+before the session. Allow time to export results and sign out of
+AeroPyle to release the license before the temporary disk is cleared.
+Check for billable volumes after stopping. The first proposed input is
+the [eight-roller conveyor](app-conveyor-return-audit.md).
+No RunPod desktop result has been recorded.

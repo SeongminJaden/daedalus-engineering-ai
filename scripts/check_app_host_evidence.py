@@ -7,7 +7,7 @@ import re
 
 from scripts.check_app_cloud_session_plan import timestamp
 
-PROVIDERS = ("azure", "google_cloud", "nebius", "lambda")
+PROVIDERS = ("azure", "google_cloud", "nebius", "lambda", "runpod")
 REQUIRED = ("host_approval", "desktop_license", "graphics_license", "hardware_inventory",
             "shutdown", "billing")
 
@@ -21,7 +21,9 @@ def version(value):
 
 def required_evidence(record):
     required = REQUIRED
-    if record.get("provider") == "lambda":
+    if record.get("provider") == "runpod":
+        required += ("container_license_runtime",)
+    if record.get("provider") in ("lambda", "runpod"):
         required += ("remote_desktop", "license_return_plan")
         if record.get("workflow") == "3dgs":
             required += ("remote_nvidia_vulkan",)
