@@ -25571,3 +25571,10 @@ The [OBJ export](web-report-index.md#scaled-fixture-obj) preserved the
 rotated bushing under nonuniform parent scale within 0.055 µm on 48
 radial probes. The local shear removal control exceeded 259 µm.
 No repeat planned.
+
+## 2026-12-30 KST — Merged workcell reference
+
+The [unnamed section check](web-report-index.md#unnamed-workcell-sections)
+reproduced all 36 positive clearance signs in the archived WEB OBJ.
+A local undersized ring registered interference and an absent ring
+remained unresolved. No new Desktop or WEB job ran.

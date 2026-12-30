@@ -1,0 +1,26 @@
+import numpy as np
+import pytest
+import trimesh
+
+from scripts.check_merged_workcell import check, section, SOURCE_NAME
+from scripts.check_complex_workcell_bore_resolution import ROOT, PINS
+
+
+def test_merged_source_against_registered_ranges():
+    report = check(ROOT / SOURCE_NAME)
+    assert report['sha256'] == PINS[SOURCE_NAME]
+    assert len(set(report['source_axes'])) == 36
+    values = report['nominal_clearance_um']
+    assert len(values) == 36
+    assert min(values) == pytest.approx(19.77158, abs=.0001)
+    assert max(values) == pytest.approx(19.78765, abs=.0001)
+    assert min(report['bounds_clearance_um']) == pytest.approx(19.78447, abs=.0001)
+
+
+def test_merged_interference_and_absent_axis():
+    blank = trimesh.creation.annulus(r_min=.00995, r_max=.018, height=.03, sections=128)
+    blank.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2, [1, 0, 0]))
+    blank.apply_translation([0, .766, 0])
+    interference, absent = section(blank, np.array([[0., 0.], [.1, 0.]]))
+    assert interference == pytest.approx((9.95*np.cos(np.pi/128)-9.98)*1000)
+    assert absent is None

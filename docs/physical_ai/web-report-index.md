@@ -3393,6 +3393,25 @@ gave zero changed nearest-palette assignments after inverse sRGB decoding
 across 249,792 coloured vertices. Direct linear interpretation changed
 15,016 assignments. This test did not measure detector accuracy.
 
+### Unnamed workcell sections
+
+The [merged mesh check](../../scripts/check_merged_workcell.py) derives
+all 36 axes from the registered source, ignoring names in the delivery.
+At Y = 766 mm, rounding the source XZ axes to the nominal millimetre
+grid reproduced the ranges above. Keeping the original float bounds
+centres gave 19.78447–19.79046 µm in the source and 19.73826–19.75608 µm
+in the WEB OBJ. The largest paired change was 0.04621 µm with bounds
+centres and 0.04606 µm with nominal centres. All signs agreed.
+
+Run the following on an already registered, Y-up mesh in metres.
+The axes are fixed before loading the candidate. A missing or unresolved
+profile returns null. Do not recenter the probe on the returned bore.
+
+```sh
+python -m scripts.check_merged_workcell docs/physical_ai/complex-workcell-002.glb
+python -m scripts.check_merged_workcell complex-workcell-002.zip
+```
+
 ## Worn plate 001
 
 Local synthetic source. Run `python -m scripts.web_worn_plate` and
