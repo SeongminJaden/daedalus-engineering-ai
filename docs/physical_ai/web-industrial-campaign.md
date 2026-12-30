@@ -273,7 +273,7 @@ source leave those channels untested. Do not repeat the sphere submission.
 
 ## Coupon sorting on the conveyor
 
-Prepared locally for the next distinct testing date. No WEB submission.
+The [WEB OBJ conversion](web-report-index.md#coupon-sort-001-obj) passed on December 30. Hold further runs.
 The [assembly](../../scripts/web_coupon_sort.py) places two instances of
 one textured steel coupon on the high-detail conveyor. One is rotated
 180° about Y. The task is to distinguish feeder orientation from the
@@ -296,7 +296,7 @@ adjacent paint by barycentric UV lookup. A second paint sample 2 mm
 farther along each direction gives 236. Removing the half-turn fails
 the bore check. Shifting U by ten texels fails the notch check.
 
-Allow one Greneta OBJ conversion after verifying the free quote.
+The test used one Greneta OBJ conversion with a verified free quote.
 Locate both top faces by world position regardless of object names.
 Stop if either bore center differs by over 0.1 mm, if a face lacks
 texture coordinates or if the notch and paint exchange order. Preserve

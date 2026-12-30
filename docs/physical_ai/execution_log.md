@@ -25455,3 +25455,9 @@ The [strict crossing check](web-report-index.md#web-400-strict-surface-crossings
 found three face pairs on one returned bushing and none on its source.
 Review earlier geometry replies before considering a follow-up. No new
 job or submission.
+
+## 2026-12-30 KST — WEB conveyor sorting
+
+One [free browser OBJ conversion](web-report-index.md#coupon-sort-001-obj)
+preserved both bore positions, positive pin gaps and all six diffuse samples.
+No issue filed. Hold this route unless a relevant conversion change occurs.

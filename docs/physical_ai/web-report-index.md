@@ -3991,3 +3991,28 @@ Run with the archived input and output in that order.
 python -m scripts.check_web400_crossings workcell.glb workcell_glb.low.glb
 python -m pytest -q tests/test_web400_crossings.py
 ```
+
+## Coupon-sort-001 OBJ
+
+On December 30, 2026 KST, the WEB Converter processed the
+[synthetic conveyor](web-industrial-campaign.md#coupon-sorting-on-the-conveyor)
+with Greneta, OBJ and Run Free. The browser returned a 5,470,410-byte ZIP
+with OBJ, MTL and two PNGs. SHA-256
+`e74a3b2373e39b449fb527ce7db901f9ec475702a37f4ea076f9188f85a53677`.
+A direct count of OBJ face records and a Trimesh import both gave
+500,218 triangles, matching the input.
+
+Load each scene with `trimesh.load_scene(path, process=False)` in metres.
+Keep the MTL and images beside the OBJ. Apply `measure_paint` to the scene
+and `measure_bores` and `gauge_clearances` to `scene.to_mesh()`.
+
+| Pose | OBJ bore X/Z (mm) | Source radial gap (mm) | OBJ radial gap (mm) | Red samples in both files |
+| --- | --- | --- | --- | --- |
+| Forward | 302, −184 | 0.093976 | 0.093957 | 79, 236, 236 |
+| Reverse | 798, −216 | 0.093976 | 0.093957 | 79, 236, 236 |
+
+Both centers stayed within 0.001 mm of the source. Both notches remained
+distinguishable from adjacent paint after the half-turn. The 9.8 mm pin
+cleared the sampled plate thickness in both poses. The test excludes the
+support below the plate and does not measure camera accuracy under lighting.
+No manual issue was filed.
