@@ -50,6 +50,32 @@ mesh's largest X from the next mesh's smallest X gives seven gaps of
 These are bounds on the input meshes. Testing passage of a 10 mm gauge
 requires the generated collision hulls and runtime contact offsets.
 
+#### Conveyor mass accounting
+
+Archived Desktop USDZ SHA-256
+`71743d4d0c64f177150547e5ae8aa70db77585378cab1162daddc61398503ddc`.
+The archive specifies a mass estimate density of 1,000 kg/m³. At that
+density, the eight regular 24-sided prisms have a nominal total mass of
+8 × 12 × (0.020 m)² × sin(π/12) × 0.4 m × 1,000 kg/m³ = 3.975461 kg
+to six decimal places.
+
+| Representation | Total mass (kg) |
+| --- | ---: |
+| GLB source, 768 triangles | 3.975460569 |
+| Desktop mesh, 736 triangles | 3.975460026 |
+| Authored physics body | 3.975461006 |
+| Sum of eight rigid_groups bodies | 3.975460887 |
+
+Use `usdcat` on the original package and count each of the eight
+prototype meshes once. Each has one placement. Counting every mesh
+block in flattened text also includes the prototype definitions and
+doubles the result. Read points and mass values as float32, then sum
+in float64. The signed tetrahedral volume sum and Trimesh integration
+agreed within 10⁻¹² kg. The two authored totals differ by 0.12 mg.
+Neither variant specifies an inertia tensor or centre of mass. The
+agreement concerns estimated mass only. Runtime inertia and physical
+roller mass remain unverified.
+
 ### Textured surface
 
 The 63-second Real-time Render run reduced a synthetic grid from 294,912

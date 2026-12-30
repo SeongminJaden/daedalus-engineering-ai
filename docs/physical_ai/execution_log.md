@@ -25846,3 +25846,9 @@ inspection found all 249,796 and 40 stored position rows referenced,
 respectively. Neither source supplies vertex normals. The original
 flange failed and the guard rack flagged an unsupported extension.
 These are offline checks.
+
+## 2026-12-30 KST — Archived Desktop conveyor mass
+
+The [two USDZ variants](app-field-study.md#conveyor-mass-accounting)
+agreed on total mass within 0.12 mg. Counting prototype geometry twice
+would double the estimate. No new Desktop run or report.
