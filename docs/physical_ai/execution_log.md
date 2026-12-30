@@ -25564,3 +25564,10 @@ occluder control changed depth as expected. No service run or report.
 The [USDZ](web-report-index.md#jaw-tab-001) matched the baked control
 from both sides. Rear alpha coverage remained despite zero RGB.
 No issue filed. Retain the two views as a regression reference.
+
+## 2026-12-30 KST — WEB scaled fixture
+
+The [OBJ export](web-report-index.md#scaled-fixture-obj) preserved the
+rotated bushing under nonuniform parent scale within 0.055 µm on 48
+radial probes. The local shear removal control exceeded 259 µm.
+No repeat planned.

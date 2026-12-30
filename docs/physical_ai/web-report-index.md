@@ -1699,7 +1699,7 @@ OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.audit_web_instance_import
 
 ### Synthetic transform hierarchy control
 
-The [hierarchy audit](web-transform-hierarchy-v1.json) compares a rotated bushing under nonuniform fixture scale with two flattening methods. Dropping shear produces up to 0.259807 mm radial error across 48 rays. Baking the target transform into a cloned mesh reduces the maximum to 0.000000406 mm. These are local measurements, with no service submission. Generate a new source with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_transform_hierarchy --output artifacts/beta/new-scaled-fixture.glb`. The output must not already exist.
+The [hierarchy audit](web-transform-hierarchy-v1.json) compares a rotated bushing under nonuniform fixture scale with two flattening methods. Dropping shear produces up to 0.259807 mm radial error across 48 rays. Baking the target transform into a cloned mesh reduces the maximum to 0.000000406 mm. These are local controls for the [WEB OBJ measurement](#scaled-fixture-obj). Generate a new source with `OPENBLAS_NUM_THREADS=1 .venv/bin/python -m scripts.screen_web_transform_hierarchy --output artifacts/beta/new-scaled-fixture.glb`. The output must not already exist.
 
 
 ### Reflected instance facing
@@ -4195,3 +4195,28 @@ had zero, but each retained 92,840 pixels with alpha above 127.
 The rear surfaces rendered black. The comparison establishes matching
 orientation response under this lighting, not removal of back faces.
 No discrepancy between the two representations warranted a report.
+
+## Scaled fixture OBJ
+
+On December 30, 2026 KST, WEB Converter (Greneta, Run Free) exported
+the [hierarchy control](#synthetic-transform-hierarchy-control) in its
+current pose. The 2,533,196-byte GLB had SHA-256
+`d8680210d09c893ae8232d57afb6d43f3078da2a09d0c76d255da3eb0872e1f7`.
+The 4,328,304-byte OBJ archive had SHA-256
+`476f2af364514be98b3aec09275776233ed488cf663effbba0d4806eb0816185`.
+
+The mount scales Z by 0.94 and rotates about X by 12°. Its child
+bushing-3-7 rotates about Y by 30°. Removing shear from the combined
+transform in the local control displaced the bore by up to 259.807 µm.
+The [OBJ replay](../../scripts/check_web_scaled_obj.py) instead measured
+a maximum absolute radial change of 0.05434 µm over 16 transformed
+directions at each of three axial stations (−15, 0 and 15 mm in the
+local frame). All 3,376 triangle index triples agreed after removing
+the OBJ vertex offset. The largest paired displacement across 1,700
+vertices was 0.08279 µm. An independent Trimesh scene load and nearest
+vertex search reproduced that maximum. This verifies the geometry of
+one transformed component in the static export. No issue filed.
+
+```sh
+python -m scripts.check_web_scaled_obj web-scaled-fixture-001.glb web-scaled-fixture-001.zip
+```
